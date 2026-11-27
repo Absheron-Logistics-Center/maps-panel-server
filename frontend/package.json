@@ -13,7 +13,9 @@
     "lucide-react": "^0.452.0",
     "react": "^18.3.1",
     "react-dom": "^18.3.1",
-    "xlsx": "^0.18.5"
+    "xlsx": "^0.18.5",
+    "jszip": "^3.10.1",
+    "rrweb": "2.2.2"
   },
   "devDependencies": {
     "@vitejs/plugin-react": "^4.3.1",

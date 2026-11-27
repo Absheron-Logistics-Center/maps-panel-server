@@ -1,4 +1,5 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
+import feel from '../feel/feel.js';
 import { LogoMark } from './Logo.jsx';
 import { api, setToken } from '../api/client.js';
 import { Loader2 } from './icons.jsx';
@@ -15,6 +16,12 @@ export default function Login({ onLogin }) {
 
   const [error, setError] = useState('');
 
+  // 'shake' on a wrong password, 'leaving' while the card flies out on success
+  const [motion, setMotion] = useState('');
+  // after the entrance has played, the card stops animating on re-render
+  const [ready, setReady] = useState(false);
+  useEffect(() => { const t = setTimeout(() => setReady(true), 1100); return () => clearTimeout(t); }, []);
+
   async function submit(e) {
 
     e.preventDefault();
@@ -22,6 +29,7 @@ export default function Login({ onLogin }) {
     setLoading(true);
 
     setError('');
+
 
     try {
 
@@ -42,6 +50,12 @@ export default function Login({ onLogin }) {
         data.username
       );
 
+      feel.signal('success');
+
+      setMotion('leaving');
+
+      await new Promise(r => setTimeout(r, feel.reduceMotion() ? 0 : 280));
+
       onLogin(data);
 
     } catch (err) {
@@ -49,6 +63,12 @@ export default function Login({ onLogin }) {
       setError(
         err.message || 'Giriş alınmadı'
       );
+
+      feel.signal('error');
+
+      // two class names so a second wrong try shakes again
+      setReady(true);
+      setMotion(m => (m === 'shake' ? 'shake-b' : 'shake'));
 
     } finally {
 
@@ -60,7 +80,7 @@ export default function Login({ onLogin }) {
     <div className="login-wrap">
 <img src={BgLogin}  />
       <form
-        className="login-card"
+        className={`login-card ${ready ? 'ready' : ''} ${motion}`}
         onSubmit={submit}
       >
 

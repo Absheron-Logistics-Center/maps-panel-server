@@ -26,6 +26,7 @@ import { repackLanes as repackLanesNodes } from './laneRepack.js';
 import { autoNodeHeight } from './nodeMeasure.js';
 import { shapeImage } from './shapeImages.js';
 import { useLabels } from '../labels/LabelsContext.jsx';
+import { tidyEdges } from './ai/aiRoute.js';
 
 /* ============ Pill: navbar tab button. Its content is NOT a dropdown —
    the AdminPanel renders the open pill's content in a right sidebar. ============ */
@@ -44,7 +45,7 @@ function PillTab({ pid, icon, label, badge, openPill, setOpenPill }) {
   );
 }
 
-export default function AdminPanel({ process, selection, setSelection, updateProcess, onClose, onHeightChange, onSidebarChange, addStyle, setAddStyle, onAddShape, onArchive }) {
+export default function AdminPanel({ process, selection, setSelection, updateProcess, onClose, onHeightChange, onSidebarChange, addStyle, setAddStyle, onAddShape, onArchive, zoom = 1, onZoom }) {
   const [openPill, setOpenPill] = useState(null);
   const rootRef = useRef(null);
   const { t } = useLabels();
@@ -75,6 +76,8 @@ export default function AdminPanel({ process, selection, setSelection, updatePro
     { pid: 'addnode', icon: <Shapes size={14} />, label: t('panel.tab.addnode', 'Proseslər'),
       content: <NodesSection process={process} selection={selection} setSelection={setSelection}
         updateProcess={updateProcess} addStyle={addStyle} setAddStyle={setAddStyle} onAddShape={onAddShape} /> },
+    { pid: 'arrows', icon: <Waypoints size={14} />, label: t('panel.tab.arrows', 'Oxlar'), badge: process.edges.length,
+      content: <ArrowsSection process={process} updateProcess={updateProcess} /> },
     { pid: 'export', icon: <Share2 size={14} />, label: t('panel.tab.export', 'Paylaş'),
       content: <ExportShareSection process={process} /> },
     // { pid: 'canvas', icon: <SlidersHorizontal size={14} />, label: 'Canvas ölçüsü',
@@ -99,6 +102,15 @@ export default function AdminPanel({ process, selection, setSelection, updatePro
           <PillTab key={s.pid} pid={s.pid} icon={s.icon} label={s.label} badge={s.badge}
             openPill={openPill} setOpenPill={setOpenPill} />
         ))}
+        {onZoom && (
+          <div className="pill-zoom" title="Miqyas — yalnız diaqramı böyüdür/kiçildir (Ctrl + təkər)">
+            <button className="pill-zoom-btn" onClick={() => onZoom(zoom - 0.1)} aria-label="Kiçilt">−</button>
+            <input className="pill-zoom-range" type="range" min={25} max={200} step={5}
+              value={Math.round(zoom * 100)} onChange={e => onZoom(Number(e.target.value) / 100)} aria-label="Miqyas" />
+            <button className="pill-zoom-btn" onClick={() => onZoom(zoom + 0.1)} aria-label="Böyüt">+</button>
+            <button className="pill-zoom-pct" onClick={() => onZoom(1)} title="100%-ə qaytar">{Math.round(zoom * 100)}%</button>
+          </div>
+        )}
       </div>
 
       {openSection && (
@@ -114,6 +126,42 @@ export default function AdminPanel({ process, selection, setSelection, updatePro
       )}
 
     </aside>
+  );
+}
+
+/* ===================== Oxlar: tidy every arrow ===================== */
+function ArrowsSection({ process, updateProcess }) {
+  const [msg, setMsg] = useState('');
+  const routed = process.edges.filter(e => e.via?.length).length;
+  function tidy() {
+    try {
+      const edges = tidyEdges(process);
+      updateProcess(p => ({ ...p, edges }), 'tidy-edges');
+      setMsg(`${edges.length} ox səliqəyə salındı. Ctrl+Z ilə geri ala bilərsiniz.`);
+    } catch (e) {
+      setMsg('Alınmadı: ' + (e.message || e));
+    }
+  }
+  function reset() {
+    updateProcess(p => ({ ...p, edges: p.edges.map(({ via, viaFor, ...e }) => e) }), 'reset-edges');
+    setMsg('Bütün oxlar avtomatik marşruta qaytarıldı.');
+  }
+  return (
+    <div className="arrows-section">
+      <p className="arrows-help">
+        Hər oxu qutuların arasındakı boş yollardan, mümkün qədər az döngə ilə, digər oxları
+        kəsmədən və üst-üstə düşmədən yenidən çəkir. Qutu sonra yerini dəyişsə, onun oxları
+        avtomatik yenidən çəkilir.
+      </p>
+      <button className="arrows-btn primary" onClick={tidy}>
+        <Waypoints size={15} /> Bütün oxları səliqəyə sal
+      </button>
+      <button className="arrows-btn" onClick={reset} disabled={!routed}>
+        <RotateCcw size={14} /> Avtomatik marşruta qaytar
+      </button>
+      <div className="arrows-stat">{process.edges.length} ox · {routed} səliqəli marşrutla</div>
+      {msg && <div className="arrows-msg">{msg}</div>}
+    </div>
   );
 }
 

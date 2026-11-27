@@ -1,12 +1,18 @@
 import { useState, useEffect } from 'react';
+import FeelToggle from '../feel/FeelToggle.jsx';
 import { LogoFull } from './Logo.jsx';
 import { LogOut } from './icons.jsx';
-import { api, setToken } from '../api/client.js';
+import { api, setToken, logActivityLogout } from '../api/client.js';
 import { useLabels } from '../labels/LabelsContext.jsx';
 import TitleEditButton from './TitleEditButton.jsx';
+import { UpdateButton, HubAccount } from './UpdateCenter.jsx';
+import { AccountsButton } from './AccountsCenter.jsx';
+import { ActivityButton } from './ActivityCenter.jsx';
+import { canSection, SECTION_KINDS } from '../access.js';
 import Welcome1Img from '../assets/welcome/1.png';
 import Welcome2Img from '../assets/welcome/2.png';
 import Welcome3Img from '../assets/welcome/3.png';
+import Welcome4Img from '../assets/welcome/4.png';
 
 function fmtTime(d) {
   const h = d.getHours();
@@ -86,6 +92,7 @@ export default function SectionsHub({ onPick, onLogout }) {
   }
 
   function logout() {
+    logActivityLogout();
     setToken(null);
     localStorage.removeItem('role');
     localStorage.removeItem('username');
@@ -99,12 +106,19 @@ export default function SectionsHub({ onPick, onLogout }) {
           <div className="pill-chip">{fmtTime(now)}</div>
           <div className="pill-chip">{fmtDate(now)}</div>
         </div>
-        <button className="logout-btn" onClick={logout}>
-          <LogOut size={16} /><span>{tLabel('topbar.logout', 'Çıxış')}</span>
-        </button>
+        <div className="top-right">
+          <HubAccount />
+          <AccountsButton />
+          <ActivityButton />
+          <UpdateButton />
+          <FeelToggle />
+          <button className="logout-btn" onClick={logout}>
+            <LogOut size={16} /><span>{tLabel('topbar.logout', 'Çıxış')}</span>
+          </button>
+        </div>
       </div>
 <br />
-      <div className="home-wrap">
+      <div className="home-wrap hub-wrap">
         <LogoFull size="large" />
         <h2 className="home-title">
           {t('org_title', 'ABŞERON LOGİSTİKA MƏRKƏZİ')}
@@ -118,8 +132,15 @@ export default function SectionsHub({ onPick, onLogout }) {
           )}
         </h2>
 
+        {!SECTION_KINDS.some(canSection) && (
+          <div className="hub-no-access">
+            <b>Sizə hələ heç bir bölmə açılmayıb</b>
+            <span>Hansı bölmələri görə biləcəyinizi developer seçir. Ona müraciət edin.</span>
+          </div>
+        )}
         <div className="sections-grid">
-          <div className="tile-wrap">
+          {canSection('diagrams') && (
+          <div className="tile-wrap" data-pr="tile-diagrams">
             <button className="section-tile" onClick={() => onPick('diagrams')}>
               <div className="section-tile-icon"><img src={Welcome2Img} /></div>
               <div className="section-tile-title">{t('hub_diagrams_title', 'İş Axışları')}</div>
@@ -139,9 +160,11 @@ export default function SectionsHub({ onPick, onLogout }) {
               </div>
             )}
           </div>
+          )}
 
 
-          <div className="tile-wrap">
+          {canSection('pdfs') && (
+          <div className="tile-wrap" data-pr="tile-pdfs">
             <button className="section-tile" onClick={() => onPick('pdfs')}>
               <div className="section-tile-icon"><img src={Welcome1Img} /></div>
               <div className="section-tile-title">{t('hub_pdf_title', 'Normativ Sənədlər')}</div>
@@ -161,8 +184,10 @@ export default function SectionsHub({ onPick, onLogout }) {
               </div>
             )}
           </div>
+          )}
 
-          <div className="tile-wrap">
+          {canSection('templates') && (
+          <div className="tile-wrap" data-pr="tile-templates">
             <button className="section-tile" onClick={() => onPick('templates')}>
                <div className="section-tile-icon"><img src={Welcome3Img} /></div>
               <div className="section-tile-title">{t('hub_tmpl_title', 'Şablonlar')}</div>
@@ -182,6 +207,30 @@ export default function SectionsHub({ onPick, onLogout }) {
               </div>
             )}
           </div>
+          )}
+
+          {canSection('jobs') && (
+          <div className="tile-wrap" data-pr="tile-jobs">
+            <button className="section-tile" onClick={() => onPick('jobs')}>
+              <div className="section-tile-icon"><img src={Welcome4Img} /></div>
+              <div className="section-tile-title">{t('hub_jobs_title', 'Vəzifə Təlimatları')}</div>
+              <div className="section-tile-sub">{t('hub_jobs_sub', 'Struktur bölmələri üzrə vəzifələr')}</div>
+            </button>
+            {isAdmin && settings && (
+              <div className="tile-edit">
+                <TitleEditButton
+                  heading="Bölmə adını dəyiş"
+                  nameLabel="Başlıq"
+                  name0={t('hub_jobs_title', 'Vəzifə Təlimatları')}
+                  withSubtitle subtitleLabel="Alt yazı"
+                  subtitle0={t('hub_jobs_sub', 'Struktur bölmələri üzrə vəzifələr')}
+                  onSave={({ name, subtitle }) =>
+                    saveSettings({ hub_jobs_title: name, hub_jobs_sub: subtitle })}
+                />
+              </div>
+            )}
+          </div>
+          )}
         </div>
       </div>
     </>

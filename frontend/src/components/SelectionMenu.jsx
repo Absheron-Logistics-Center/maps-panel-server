@@ -11,7 +11,7 @@ import {
 } from 'lucide-react';
 import { SHAPES, STYLES, SHAPE_LABEL, STYLE_LABEL, nodeView, nodeDefaults } from './nodeStyle.js';
 import { IconPicker, Icon } from './iconLibrary.jsx';
-import { makeSection } from './infoModel.js';
+import PopupEditor from './PopupEditor.jsx';
 import { ColorField } from './AdminPanel.jsx';
 import { repackLanes } from './laneRepack.js';
 import { autoNodeHeight } from './nodeMeasure.js';
@@ -107,6 +107,32 @@ export default function SelectionMenu({ selection, process, updateProcess, setSe
   const rootRef = useRef(null);
   const [side, setSide] = useState('right');
   const [pos, setPos] = useState(() => clampMenuPos(anchorRect));
+  // the menu can be dragged away by its title row (e.g. off the arrow you are editing)
+  const [userPos, setUserPos] = useState(null);
+  function startMenuDrag(e) {
+    if (e.button !== 0 || e.target.closest('button')) return;
+    e.preventDefault();
+    const el = rootRef.current;
+    if (!el) return;
+    const r = el.getBoundingClientRect();
+    const dx = e.clientX - r.left, dy = e.clientY - r.top;
+    setOpenItem(null);
+    const move = (m) => {
+      const vw = window.innerWidth, vh = window.innerHeight;
+      setUserPos({
+        left: Math.max(MARGIN, Math.min(m.clientX - dx, vw - r.width - MARGIN)),
+        top: Math.max(MARGIN, Math.min(m.clientY - dy, vh - 40))
+      });
+    };
+    const up = () => {
+      window.removeEventListener('mousemove', move);
+      window.removeEventListener('mouseup', up);
+      document.body.classList.remove('sel-ctx-dragging');
+    };
+    document.body.classList.add('sel-ctx-dragging');
+    window.addEventListener('mousemove', move);
+    window.addEventListener('mouseup', up);
+  }
 
   // Re-clamp against the menu's actual rendered height (not a guess), and
   // keep re-checking if that height changes (e.g. a taller selection kind),
@@ -133,7 +159,7 @@ export default function SelectionMenu({ selection, process, updateProcess, setSe
   const prevSelKey = useRef(null);
   useEffect(() => {
     const key = selection ? `${selection.kind}-${selection.id}` : null;
-    if (prevSelKey.current !== key) setOpenItem(null);
+    if (prevSelKey.current !== key) { setOpenItem(null); setUserPos(null); }
     prevSelKey.current = key;
   }, [selection?.kind, selection?.id]);
 
@@ -143,7 +169,7 @@ export default function SelectionMenu({ selection, process, updateProcess, setSe
     function onDocDown(e) {
       // Grabbing an edge's endpoint circle (to drag/reconnect it) must NOT
       // deselect the edge — otherwise the handles vanish mid-drag.
-      if (e.target.closest && e.target.closest('.edge-endpoint')) return;
+      if (e.target.closest && e.target.closest('.edge-endpoint, .edge-grip')) return;
       if (rootRef.current && !rootRef.current.contains(e.target)) setSelection(null);
     }
     document.addEventListener('mousedown', onDocDown);
@@ -158,8 +184,8 @@ export default function SelectionMenu({ selection, process, updateProcess, setSe
     : `Node #${selection.id}`;
 
   return (
-    <div className="sel-ctx-menu" ref={rootRef} style={{ left: pos.left, top: pos.top }}>
-      <div className="sel-ctx-header">
+    <div className="sel-ctx-menu" ref={rootRef} style={{ left: (userPos || pos).left, top: (userPos || pos).top }}>
+      <div className="sel-ctx-header" onMouseDown={startMenuDrag} title="Tutub sürüşdürün">
         <span>{title}</span>
         <button className="sel-ctx-close" onClick={() => setSelection(null)} title="Bağla">
           <X size={13} />
@@ -216,9 +242,9 @@ function LaneMenu({ lane, laneIndex, process, updateProcess, openItem, setOpenIt
         </div>
         <div className="field-row two">
           <div><label>Y (top)</label><input type="number" value={lane.y} onChange={e => patch('y', Number(e.target.value))} /></div>
-          <div><label>Min hündürlük</label><input type="number" value={lane.h} onChange={e => patch('h', Number(e.target.value))} /></div>
+          <div><label>Min hündürlük</label><input type="number" value={lane.h} onChange={e => patch('minH', Number(e.target.value))} /></div>
         </div>
-        <div className="hint">Panel daxilində {nodeCount} node var. Hündürlük avtomatik tənzimlənir.</div>
+        <div className="hint">Panel daxilində {nodeCount} node var. Hündürlüyü panelin adının alt kənarından tutub çəkərək də dəyişə bilərsiniz; panel içindəki qutulardan kiçik olmur.</div>
       </MenuItem>
       <MenuItem pid="lane-del" icon={<Trash2 size={14} />} label={t('nodemenu.delete', 'Sil')} danger action={() => {
         if (!confirm('Bu paneli silmək istəyirsiniz?')) return;
@@ -342,7 +368,6 @@ function EdgeMenu({ index, process, updateProcess, openItem, setOpenItem, side, 
 /* ===================== Node ===================== */
 function NodeMenu({ node, process, updateProcess, openItem, setOpenItem, side, onDelete }) {
   const { t } = useLabels();
-  const [showPreview, setShowPreview] = useState(false);
   if (!node) return <div className="sel-ctx-empty">Node tapılmadı.</div>;
   const { shape, style } = nodeView(node);
 
@@ -367,7 +392,7 @@ function NodeMenu({ node, process, updateProcess, openItem, setOpenItem, side, o
       return { ...p, nodes: r.nodes, lanes: r.lanes };
     }, `node-${node.id}-shapestyle`);
   }
-  function patchInfo(field, value) { patch('info', { ...(node.info || {}), [field]: value }); }
+  function patchInfoFields(fields) { patch('info', { ...(node.info || {}), ...fields }); }
 
   /** Text edits keep the width fixed and grow the height to fit. */
   function patchText(value) {
@@ -417,20 +442,6 @@ function NodeMenu({ node, process, updateProcess, openItem, setOpenItem, side, o
       return { ...p, nodes: r.nodes, edges: newEdges, lanes: r.lanes };
     });
     onDelete();
-  }
-
-  const info = node.info || {};
-  const sections = info.sections || [];
-  function setSections(next) { patchInfo('sections', next); }
-  function addSection() { setSections([...sections, makeSection()]); }
-  function patchSection(i, fields) { setSections(sections.map((s, idx) => idx === i ? { ...s, ...fields } : s)); }
-  function removeSection(i) { setSections(sections.filter((_, idx) => idx !== i)); }
-  function moveSection(i, dir) {
-    const j = i + dir;
-    if (j < 0 || j >= sections.length) return;
-    const next = [...sections];
-    [next[i], next[j]] = [next[j], next[i]];
-    setSections(next);
   }
 
   return (
@@ -498,130 +509,10 @@ function NodeMenu({ node, process, updateProcess, openItem, setOpenItem, side, o
       </MenuItem>
 
       <MenuItem pid="popup" icon={<PopupIcon size={14} />} label={t('nodemenu.popup_tab', 'Popup')} openItem={openItem} setOpenItem={setOpenItem} side={side}>
-        {/* General — no longer a mandatory/fixed block: it has a colour and can
-            be emptied like any other section. */}
-        <div className="sec-editor">
-          <div className="sec-editor-head">
-            <IconPicker value={info.generalIcon || 'FileText'} color={info.generalColor} onChange={v => patchInfo('generalIcon', v)} />
-            <input className="sec-title" value={info.generalTitle || 'Ümumi məlumat'}
-              onChange={e => patchInfo('generalTitle', e.target.value)} placeholder="Bölmə adı" />
-            <div className="sec-actions">
-              <button className="icon-btn ghost danger" title="Boşalt"
-                onClick={() => patchInfo('general', [])}><Trash2 size={13} /></button>
-            </div>
-          </div>
-          <div className="sec-editor-row">
-            <ColorField label="" value={info.generalColor || ''}
-              onChange={v => patchInfo('generalColor', v)} onClear={() => patchInfo('generalColor', '')} />
-          </div>
-          <textarea rows={4} placeholder="Hər abzas boş sətirlə ayrılır"
-            value={(info.general || []).join('\n\n')}
-            onChange={e => patchInfo('general', e.target.value.split('\n\n').filter(Boolean))} />
-        </div>
-
-        {/* Custom sections */}
-        {sections.map((s, i) => (
-          <div className="sec-editor" key={s.id || i}>
-            <div className="sec-editor-head">
-              <IconPicker value={s.icon} color={s.color} onChange={v => patchSection(i, { icon: v })} />
-              <input className="sec-title" value={s.title}
-                onChange={e => patchSection(i, { title: e.target.value })} placeholder="Bölmə adı" />
-              <div className="sec-actions">
-                <button className="icon-btn ghost" title="Yuxarı" onClick={() => moveSection(i, -1)}><ArrowUp size={13} /></button>
-                <button className="icon-btn ghost" title="Aşağı" onClick={() => moveSection(i, 1)}><ArrowDown size={13} /></button>
-                <button className="icon-btn ghost danger" title="Sil" onClick={() => removeSection(i)}><Trash2 size={13} /></button>
-              </div>
-            </div>
-            <div className="sec-editor-row">
-              <div className="seg-toggle sm">
-                <button type="button" className={s.type !== 'list' ? 'on' : ''} onClick={() => patchSection(i, { type: 'text' })}>
-                  <Type size={12} /> Mətn
-                </button>
-                <button type="button" className={s.type === 'list' ? 'on' : ''} onClick={() => patchSection(i, { type: 'list' })}>
-                  <ListOrdered size={12} /> Siyahı
-                </button>
-              </div>
-              <ColorField label="" value={s.color || ''}
-                onChange={v => patchSection(i, { color: v })} onClear={() => patchSection(i, { color: '' })} />
-            </div>
-            <textarea rows={3}
-              placeholder={s.type === 'list' ? 'Hər sətir ayrı bənd' : 'Hər abzas boş sətirlə ayrılır'}
-              value={(s.items || []).join(s.type === 'list' ? '\n' : '\n\n')}
-              onChange={e => patchSection(i, {
-                items: e.target.value.split(s.type === 'list' ? '\n' : '\n\n').filter(Boolean)
-              })} />
-          </div>
-        ))}
-
-        {/* Risks — also optional now; leave empty to hide it entirely. */}
-        <div className="sec-editor">
-          <div className="sec-editor-head">
-            <IconPicker value={info.risksIcon || 'AlertTriangle'} color={info.risksColor} onChange={v => patchInfo('risksIcon', v)} />
-            <input className="sec-title" value={info.risksTitle || 'Mümkün risklər'}
-              onChange={e => patchInfo('risksTitle', e.target.value)} placeholder="Bölmə adı (məcburi deyil)" />
-            <div className="sec-actions">
-              <button className="icon-btn ghost danger" title="Boşalt"
-                onClick={() => patchInfo('risks', [])}><Trash2 size={13} /></button>
-            </div>
-          </div>
-          <div className="sec-editor-row">
-            <ColorField label="" value={info.risksColor || ''}
-              onChange={v => patchInfo('risksColor', v)} onClear={() => patchInfo('risksColor', '')} />
-          </div>
-          <textarea rows={3} placeholder="Hər sətir ayrı risk (boş buraxsanız görünməyəcək)"
-            value={(info.risks || []).join('\n')}
-            onChange={e => patchInfo('risks', e.target.value.split('\n').filter(Boolean))} />
-        </div>
-
-        <button className="btn" onClick={addSection}><Plus size={14} /> Yeni bölmə əlavə et</button>
-        <button className="btn preview-btn" style={{ marginTop: 8 }} onClick={() => setShowPreview(v => !v)}>
-          <Eye size={14} /><span>{showPreview ? 'Önizləməni bağla' : 'Popup önizləməsi'}</span>
-        </button>
-        {showPreview && <PopupPreview node={node} />}
+        <PopupEditor node={node} patchInfo={patchInfoFields} />
       </MenuItem>
 
       <MenuItem pid="node-del" icon={<Trash2 size={14} />} label={t('nodemenu.delete', 'Sil')} danger action={deleteNode} />
     </>
-  );
-}
-
-/* live popup preview inside the editor */
-function PopupPreview({ node }) {
-  const info = node.info || {};
-  const general = (info.general || []).filter(Boolean);
-  const risks = (info.risks || []).filter(Boolean);
-  const sections = (info.sections || []);
-  return (
-    <div className="popup-preview-card">
-      <div className="popup-preview-title">
-        <Icon name={node.icon || 'Square'} size={15} style={node.color ? { color: node.color } : undefined} /> {node.text}
-      </div>
-      {general.length > 0 && (
-        <>
-          <div className="popup-preview-heading" style={info.generalColor ? { color: info.generalColor } : undefined}><Icon name={info.generalIcon || 'FileText'} size={13} /> {info.generalTitle || 'Ümumi məlumat'}</div>
-          {general.map((p, i) => <p key={i} className="popup-preview-p">{p}</p>)}
-        </>
-      )}
-      {sections.map((s, i) => {
-        const items = (s.items || []).filter(Boolean);
-        if (!items.length) return null;
-        return (
-          <div key={s.id || i}>
-            <div className="popup-preview-heading" style={s.color ? { color: s.color } : undefined}>
-              <Icon name={s.icon} size={13} /> {s.title}
-            </div>
-            {s.type === 'list'
-              ? <ul className="popup-preview-list">{items.map((r, j) => <li key={j}>{r}</li>)}</ul>
-              : items.map((p, j) => <p key={j} className="popup-preview-p">{p}</p>)}
-          </div>
-        );
-      })}
-      {risks.length > 0 && (
-        <div className="popup-preview-risk-box">
-          <div className="popup-preview-heading preview-risks" style={info.risksColor ? { color: info.risksColor } : undefined}><Icon name={info.risksIcon || 'AlertTriangle'} size={13} /> {info.risksTitle || 'Mümkün risklər'}</div>
-          <ul className="popup-preview-list">{risks.map((r, i) => <li key={i}>{r}</li>)}</ul>
-        </div>
-      )}
-    </div>
   );
 }

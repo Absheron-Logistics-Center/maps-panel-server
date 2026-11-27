@@ -1,5 +1,5 @@
 // Diagram.jsx
-import { useState, useEffect, useCallback, useRef, useMemo } from 'react';
+import { useState, useEffect, useLayoutEffect, useCallback, useRef, useMemo } from 'react';
 import {
   ChevronLeft, LogOut, Edit3, Eye, EyeOff, Save, Loader2, CheckCircle2, AlertCircle, Undo2, Redo2,
   Maximize2, Minimize2, PanelRight, PanelRightOpen, X,
@@ -7,8 +7,8 @@ import {
 } from './icons.jsx';
 import { LogoFull } from './Logo.jsx';
 import { useLabels } from '../labels/LabelsContext.jsx';
-import { api, setToken } from '../api/client.js';
-import DiagramCanvas, { edgePoints, polylinesCross } from './DiagramCanvas.jsx';
+import { api, setToken, logActivityLogout } from '../api/client.js';
+import DiagramCanvas, { edgePoints, polylinesCross, effectiveVia } from './DiagramCanvas.jsx';
 import NodeModal from './NodeModal.jsx';
 import AdminPanel from './AdminPanel.jsx';
 import ErrorBoundary from './ErrorBoundary.jsx';
@@ -18,10 +18,15 @@ import { autoNodeHeight } from './nodeMeasure.js';
 import { nodeDefaults } from './nodeStyle.js';
 import { resolveNodePlacement } from './nodeLayout.js';
 import AiButton from './ai/AiButton.jsx';
-import AiSidebar from './ai/AiSidebar.jsx';
+import { AiBinding, useAi } from './ai/AiHost.jsx';
 import { StatusControl } from './Status.jsx';
 import SaveReminder from './SaveReminder.jsx';
+import NameModal from './NameModal.jsx';
+import { repackLanes } from './laneRepack.js';
 import { buildFromSpec, findLane, nextNodeId as nextFreeNodeId, portsFor, safeShape, safeStyle } from './ai/aiBuild.js';
+import { buildDiagramSvg } from './diagramExport.js';
+import { svgToAttachment } from './ai/aiAttachments.js';
+import { tidyEdges } from './ai/aiRoute.js';
 
 const DRAFT_KEY = (id) => `absheron_draft_${id}`;
 const DRAFT_TS_KEY = (id) => `absheron_draft_${id}_ts`;
@@ -61,67 +66,36 @@ function canvasDims(process) {
   };
 }
 
-/**
- * Repack lanes vertically so each lane fits its assigned nodes.
- * - Stacks lanes top-to-bottom starting at y=20.
- * - Each lane is just tall enough to fit its nodes (min LANE_MIN_H).
- * - Nodes get shifted with their lane so they stay visually positioned inside it.
- * - Nodes without a laneId (or with an invalid one) are auto-assigned to the
- *   nearest lane by Y center.
- *
- * Returns { lanes, nodes }.
- */
-function repackLanes(lanes, nodes) {
-  if (lanes.length === 0) return { lanes, nodes };
-
-  // 1. Ensure every node has a valid laneId. Infer from current Y if missing.
-  const tagged = nodes.map(n => {
-    if (n.laneId && lanes.some(l => l.id === n.laneId)) return n;
-    const cy = (n.y || 0) + (n.h || 100) / 2;
-    let best = lanes[0];
-    let bestDist = Infinity;
-    let contained = false;
-    for (const lane of lanes) {
-      if (cy >= lane.y && cy < lane.y + lane.h) {
-        best = lane; contained = true; break;
-      }
-      const dist = Math.min(Math.abs(cy - lane.y), Math.abs(cy - (lane.y + lane.h)));
-      if (!contained && dist < bestDist) { bestDist = dist; best = lane; }
-    }
-    return { ...n, laneId: best.id };
+// Bends of an arrow shaped by hand stay inside the lane they were put in: when
+// lanes move (a lane above grew or shrank) the bends move with their lane, the
+// same way the boxes do.
+function carryHandBends(prev, next) {
+  if (!prev || !next || prev.lanes === next.lanes || !next.lanes || !prev.lanes) return next;
+  if (!(next.edges || []).some(e => e.viaHand && e.via?.length)) return next;
+  const shift = {};
+  let any = false;
+  for (const l of prev.lanes) {
+    const n = next.lanes.find(x => x.id === l.id);
+    if (n && n.y !== l.y) { shift[l.id] = n.y - l.y; any = true; }
+  }
+  if (!any) return next;
+  const laneAt = y => prev.lanes.find(l => y >= l.y && y < l.y + l.h);
+  const edges = next.edges.map(e => {
+    if (!e.viaHand || !e.via?.length) return e;
+    let moved = false;
+    const via = e.via.map(v => {
+      const l = laneAt(v.y);
+      const d = l ? (shift[l.id] || 0) : 0;
+      if (d) moved = true;
+      return d ? { x: v.x, y: v.y + d } : v;
+    });
+    return moved ? { ...e, via } : e;
   });
-
-  // 2. Stack lanes; compute each lane's required height and the shift to apply to its nodes.
-  let cursorY = 20;
-  const shiftByLane = {};
-
-  const newLanes = lanes.map(lane => {
-    const laneNodes = tagged.filter(n => n.laneId === lane.id);
-
-    let height = LANE_MIN_H;
-    if (laneNodes.length > 0) {
-      // Measure how far down nodes extend, relative to the lane's *current* top.
-      const maxBottomRel = Math.max(
-        ...laneNodes.map(n => (n.y || 0) + (n.h || 100) - lane.y)
-      );
-      height = Math.max(LANE_MIN_H, maxBottomRel + LANE_PAD);
-    }
-
-    const newY = cursorY;
-    shiftByLane[lane.id] = newY - lane.y; // how far this lane is moving
-    cursorY += height;
-
-    return { ...lane, y: newY, h: height };
-  });
-
-  // 3. Apply shifts to nodes so they ride along with their lane.
-  const newNodes = tagged.map(n => ({
-    ...n,
-    y: Math.round((n.y || 0) + (shiftByLane[n.laneId] || 0))
-  }));
-
-  return { lanes: newLanes, nodes: newNodes };
+  return { ...next, edges };
 }
+
+// Lanes are stacked and sized by the one shared repack (it also keeps a lane
+// height set by hand and room for a long lane title).
 
 export default function Diagram({ processId, focusNodeId, onBack, onLogout }) {
   const role = localStorage.getItem('role');
@@ -141,6 +115,16 @@ export default function Diagram({ processId, focusNodeId, onBack, onLogout }) {
 
   // View: fit-to-width (no horizontal scroll) vs classic (native size)
   const [fitWidth, setFitWidth] = useState(false);
+  // Canvas zoom (right-side slider / Ctrl+wheel). Scales ONLY the diagram —
+  // boxes, text, arrows, lanes — never the top bar or editor panels.
+  const [zoom, setZoom] = useState(1);
+  const zoomRef = useRef(1);
+  zoomRef.current = zoom;
+  // "Safe area": only when the user scrolls (or drags a box) to the right
+  // end, the canvas grows by about one screen there — never on open — and
+  // shrinks back when they scroll away again and nothing was put there.
+  const [extra, setExtra] = useState({ w: 0, h: 0 });
+  useEffect(() => { setExtra({ w: 0, h: 0 }); }, [processId]);
   // Side panel open/close (edit mode)
   const [panelOpen, setPanelOpen] = useState(true);
   // Height of the floating navbar (AdminPanel), so the canvas can pad clear of it
@@ -156,6 +140,8 @@ export default function Diagram({ processId, focusNodeId, onBack, onLogout }) {
   const [serverProcess, setServerProcess] = useState(null);
   const [modalAnchorRect, setModalAnchorRect] = useState(null);
   const [interacting, setInteracting] = useState(false);
+  const interactingRef = useRef(false);
+  interactingRef.current = interacting;
   // Border style chosen in the "Node əlavə et" sidebar for new shapes.
   const [addStyle, setAddStyle] = useState('solid');
   // Presentation ("Təqdimat") mode: auto-walk every node id 1→last, scroll to
@@ -173,7 +159,7 @@ export default function Diagram({ processId, focusNodeId, onBack, onLogout }) {
   // A new edge awaiting confirmation because it would cross existing arrow(s).
   const [pendingEdge, setPendingEdge] = useState(null);
   // AI assistant sidebar (admin only).
-  const [aiOpen, setAiOpen] = useState(false);
+  const { open: aiOpen, setOpen: setAiOpen } = useAi();
 
   // Multi-select: set of node ids selected together (edit mode).
   const [selectedIds, setSelectedIds] = useState([]);
@@ -226,6 +212,7 @@ export default function Diagram({ processId, focusNodeId, onBack, onLogout }) {
   function applySnapshot(p) {
     setProcess(p);
     processRef.current = p;
+    localEditRef.current = true;
     setDirty(true);
   }
 
@@ -246,6 +233,45 @@ export default function Diagram({ processId, focusNodeId, onBack, onLogout }) {
   }
 
   useEffect(() => { load(); /* eslint-disable-next-line */ }, [processId]);
+
+  // Someone else saved this diagram: show their version right away. With
+  // unsaved changes of my own nothing is replaced; a notice lets me choose.
+  const [savedElsewhere, setSavedElsewhere] = useState(null);   // { name } | null
+  const [freshFrom, setFreshFrom] = useState(null);             // name shown for a moment after a live reload
+  async function takeServerVersion() {
+    try {
+      const p = await api.getProcess(processId);
+      const normalized = normalizeProcess(p);
+      localStorage.removeItem(DRAFT_KEY(processId));
+      localStorage.removeItem(DRAFT_TS_KEY(processId));
+      setServerProcess(normalized);
+      setStatus(p.status ?? null);
+      setProcess(normalized);
+      processRef.current = normalized;
+      resetHistory(normalized);
+      localEditRef.current = false;
+      setHasDraft(false);
+      setDirty(false);
+      setDraftTs(null);
+      return true;
+    } catch { return false; }
+  }
+  useEffect(() => {
+    const onSaved = async (ev) => {
+      const d = ev.detail || {};
+      if (String(d.id) !== String(processId)) return;
+      const who = d.name || d.by || '';
+      if (dirtyRef.current) { setSavedElsewhere({ name: who }); return; }
+      if (await takeServerVersion()) {
+        setSavedElsewhere(null);
+        setFreshFrom(who);
+        setTimeout(() => setFreshFrom(f => (f === who ? null : f)), 3500);
+      }
+    };
+    window.addEventListener('mp-saved', onSaved);
+    return () => window.removeEventListener('mp-saved', onSaved);
+    // eslint-disable-next-line
+  }, [processId]);
 
   // When opened from the list with a focused node, open that node's popup.
   useEffect(() => {
@@ -286,6 +312,8 @@ export default function Diagram({ processId, focusNodeId, onBack, onLogout }) {
       const typing = tag === 'input' || tag === 'textarea' || tag === 'select' || e.target.isContentEditable;
       const mod = e.metaKey || e.ctrlKey;
       const key = e.key.toLowerCase();
+      // Ctrl/Cmd+S: save now (it also saves by itself a moment after each change)
+      if (mod && key === 's') { e.preventDefault(); save(); return; }
 
       // Delete / Backspace removes the current selection (not while typing).
       if ((e.key === 'Delete' || e.key === 'Backspace') && !typing) {
@@ -376,6 +404,7 @@ export default function Diagram({ processId, focusNodeId, onBack, onLogout }) {
   }
 
   function discardDraft() {
+    localEditRef.current = false;
     localStorage.removeItem(DRAFT_KEY(processId));
     localStorage.removeItem(DRAFT_TS_KEY(processId));
     setProcess(serverProcess);
@@ -394,7 +423,7 @@ export default function Diagram({ processId, focusNodeId, onBack, onLogout }) {
    */
   function updateProcess(updater, tag) {
     const prev = processRef.current;
-    const next = typeof updater === 'function' ? updater(prev) : updater;
+    const next = carryHandBends(prev, typeof updater === 'function' ? updater(prev) : updater);
     if (next === prev) return;
 
     const now = Date.now();
@@ -415,6 +444,7 @@ export default function Diagram({ processId, focusNodeId, onBack, onLogout }) {
 
     setProcess(next);
     processRef.current = next;
+    localEditRef.current = true;
     setDirty(true);
     syncHistMeta();
   }
@@ -422,30 +452,54 @@ export default function Diagram({ processId, focusNodeId, onBack, onLogout }) {
   /** Live update with no history checkpoint (used during drag). */
   function updateProcessLive(updater) {
     const prev = processRef.current;
-    const next = typeof updater === 'function' ? updater(prev) : updater;
+    const next = carryHandBends(prev, typeof updater === 'function' ? updater(prev) : updater);
     setProcess(next);
     processRef.current = next;
+    localEditRef.current = true;
     setDirty(true);
   }
 
-  async function save() {
-    if (!process || saving) return;
+  // Saving is automatic: a moment after the last change the diagram is sent to
+  // the server (and everyone else's open copy updates). Ctrl+S / the AI's
+  // "save" still save at once.
+  const savingRef = useRef(false);
+  const [saveTick, setSaveTick] = useState(0);     // bumps when edits came in during a save
+  const [saveError, setSaveError] = useState('');
+  async function save(opts = {}) {
+    const snap = processRef.current;
+    if (!snap) return;
+    if (savingRef.current) { setSaveTick(n => n + 1); return; }
+    savingRef.current = true;
     setSaving(true);
     try {
-      await api.updateProcess(process.id, process);
-      localStorage.removeItem(DRAFT_KEY(processId));
-      localStorage.removeItem(DRAFT_TS_KEY(processId));
-      setDirty(false);
-      setHasDraft(false);
-      setDraftTs(null);
+      await api.updateProcess(snap.id, snap);
+      setSaveError('');
+      if (processRef.current === snap) {
+        localStorage.removeItem(DRAFT_KEY(processId));
+        localStorage.removeItem(DRAFT_TS_KEY(processId));
+        setDirty(false);
+        setHasDraft(false);
+        setDraftTs(null);
+      } else {
+        setSaveTick(n => n + 1);                    // more changes arrived meanwhile
+      }
       setSavedFlash(true);
       setTimeout(() => setSavedFlash(false), 2000);
     } catch (e) {
-      alert('Yadda saxlanılmadı: ' + e.message);
+      setSaveError(e.message || 'xəta');
+      if (!opts.auto) alert('Yadda saxlanılmadı: ' + e.message);
     } finally {
+      savingRef.current = false;
       setSaving(false);
     }
   }
+  const localEditRef = useRef(false);               // changed here in this visit (not just a restored draft)
+  useEffect(() => {
+    if (isViewer || !dirty || !process || !localEditRef.current || savedElsewhere) return undefined;
+    const t = setTimeout(() => save({ auto: true }), saveError ? 5000 : 1200);
+    return () => clearTimeout(t);
+    // eslint-disable-next-line
+  }, [process, dirty, saveTick, savedElsewhere, saveError]);
 
   async function changeStatus(next) {
     const prev = status;
@@ -465,6 +519,7 @@ export default function Diagram({ processId, focusNodeId, onBack, onLogout }) {
   }
 
   function logout() {
+    logActivityLogout();
     setToken(null);
     localStorage.removeItem('role');
     localStorage.removeItem('username');
@@ -585,6 +640,23 @@ export default function Diagram({ processId, focusNodeId, onBack, onLogout }) {
     setSelection({ kind: 'lane', id: laneIndex });
     setModalAnchorRect(rect || null);
   }, [editMode]);
+
+  // lane title: double click renames it, its bottom edge drags its height
+  const [laneRename, setLaneRename] = useState(null);   // lane index | null
+  const onLaneRename = useCallback((laneIndex) => {
+    setSelection(null);
+    setLaneRename(laneIndex);
+  }, []);
+  const onLaneResize = useCallback((laneIndex, h, done) => {
+    const apply = p => {
+      const lanes = p.lanes.map((l, i) => (i === laneIndex ? { ...l, minH: h } : l));
+      const r = repackLanes(lanes, p.nodes);
+      return { ...p, lanes: r.lanes, nodes: r.nodes };
+    };
+    if (done) updateProcess(apply, `lane-${laneIndex}-height`);
+    else updateProcessLive(apply);
+    /* eslint-disable-next-line */
+  }, []);
 
   const onEdgeClick = useCallback((edgeIndex, rect) => {
     if (!editMode) return;
@@ -713,7 +785,7 @@ export default function Diagram({ processId, focusNodeId, onBack, onLogout }) {
       // ignore an already-identical edge
       if (String(e.from) === String(fromId) && String(e.to) === String(toId)) return;
       const obs = p.nodes.filter(n => String(n.id) !== String(e.from) && String(n.id) !== String(e.to));
-      const pts = edgePoints(ef, et, e.s || 'right', e.e || 'left', e.via, obs);
+      const pts = edgePoints(ef, et, e.s || 'right', e.e || 'left', effectiveVia(e, ef, et), obs);
       if (polylinesCross(newPts, pts)) hits.push(`${e.from} → ${e.to}`);
     });
     return hits;
@@ -786,11 +858,28 @@ export default function Diagram({ processId, focusNodeId, onBack, onLogout }) {
       ...p,
       edges: p.edges.map((e, i) => {
         if (i !== edgeIndex) return e;
+        // a new end: its old hand-made bends no longer fit, start clean
+        const { via: _v, viaFor: _f, viaHand: _h, ...clean } = e;
+        const base = e.viaHand ? clean : e;
         return end === 'from'
-          ? { ...e, from: targetNodeId, s: targetSide }
-          : { ...e, to: targetNodeId, e: targetSide };
+          ? { ...base, from: targetNodeId, s: targetSide }
+          : { ...base, to: targetNodeId, e: targetSide };
       })
     }), `edge-${edgeIndex}-reconnect`);
+  }, []);
+
+  // one straight line of an arrow dragged to a new place (e.g. lower, to make room)
+  const onEdgeVia = useCallback((edgeIndex, via) => {
+    updateProcess(p => ({
+      ...p,
+      // a shape made by hand is kept when boxes move later (no viaFor: the
+      // bends stay where you put them and only the ends follow the boxes)
+      edges: p.edges.map((e, i) => {
+        if (i !== edgeIndex) return e;
+        const { viaFor: _old, ...rest } = e;
+        return { ...rest, via, viaHand: true };
+      })
+    }), `edge-${edgeIndex}-via`);
   }, []);
 
   const LABEL_BY_SHAPE = {
@@ -841,6 +930,99 @@ export default function Diagram({ processId, focusNodeId, onBack, onLogout }) {
     setSelection({ kind: 'node', id });
   }
 
+  /** Change zoom keeping one point of the diagram in place: the middle of the
+   *  view, or the mouse pointer (Ctrl + wheel). The new scroll position is set
+   *  before the screen is drawn (layout effect below), so nothing jumps. A run
+   *  of quick wheel steps keeps the first anchor until the screen catches up. */
+  const zoomAnchorRef = useRef(null);
+  function zoomAround(next, at) {
+    const z0 = zoomRef.current || 1;
+    const z1 = Math.round(Math.min(2, Math.max(0.25, next)) * 100) / 100;
+    setFitWidth(false);                           // zooming by hand leaves "Tam en"
+    if (z1 === z0 && !fitWidth) return;
+    const sc = containerRef.current;
+    if (sc && !zoomAnchorRef.current) {
+      const r = sc.getBoundingClientRect();
+      const ox = at ? at.x - r.left : sc.clientWidth / 2;
+      const oy = at ? at.y - r.top : sc.clientHeight / 2;
+      zoomAnchorRef.current = { x: (sc.scrollLeft + ox) / z0, y: (sc.scrollTop + oy) / z0, ox, oy };
+    }
+    zoomRef.current = z1;
+    setZoom(z1);
+  }
+
+  useEffect(() => {
+    const sc = containerRef.current;
+    if (!sc) return undefined;
+    let raf = 0, idle = 0;
+    // Grow: reaching the right end adds about one screen there (right only —
+    // below the last lane there is nothing to put, so no room is added there).
+    const check = () => {
+      raf = 0;
+      const z = zoomRef.current || 1;
+      const canScrollX = sc.scrollWidth > sc.clientWidth + 4;
+      const atRight = canScrollX && sc.scrollLeft + sc.clientWidth >= sc.scrollWidth - 24;
+      if (!atRight) return;
+      const maxW = (sc.clientWidth / z) * 8;
+      setExtra(e => {
+        const w = Math.min(maxW, e.w + sc.clientWidth / z);
+        return w === e.w ? e : { w, h: 0 };
+      });
+    };
+    // Shrink: once scrolling stops, the empty room beyond what is on screen
+    // is taken back. Boxes placed out there are part of the diagram, so the
+    // canvas always still fits them (the base size follows the content).
+    const trim = () => {
+      idle = 0;
+      // never pull the room away while a box is being dragged out there
+      if (interactingRef.current || document.body.classList.contains('dragging')) {
+        idle = setTimeout(trim, 400);
+        return;
+      }
+      const el = sc.querySelector('.diagram-canvas');
+      if (!el) return;
+      const z = zoomRef.current || 1;
+      const scR = sc.getBoundingClientRect(), elR = el.getBoundingClientRect();
+      // right edge of what is on screen now, in canvas units
+      const viewR = (scR.left + sc.clientWidth - elR.left) / z;
+      const screenW = sc.clientWidth / z;
+      setExtra(e => {
+        if (!e.w) return e;
+        const baseW = (parseFloat(el.style.width) || 0) - e.w;
+        // still out at the end -> keep one screen ahead; moved back -> none
+        const keepW = viewR >= baseW - 24 ? Math.ceil(viewR - baseW + screenW) : 0;
+        const w = Math.max(0, Math.min(e.w, keepW));
+        return w === e.w ? e : { w, h: 0 };
+      });
+    };
+    const onScroll = () => {
+      if (!raf) raf = requestAnimationFrame(check);
+      if (idle) clearTimeout(idle);
+      idle = setTimeout(trim, 350);
+    };
+    sc.addEventListener('scroll', onScroll, { passive: true });
+    return () => {
+      sc.removeEventListener('scroll', onScroll);
+      if (raf) cancelAnimationFrame(raf);
+      if (idle) clearTimeout(idle);
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [containerRef.current, loading]);
+
+  // Ctrl + mouse wheel zooms the canvas too (plain wheel still scrolls).
+  useEffect(() => {
+    const sc = containerRef.current;
+    if (!sc) return undefined;
+    const onWheel = (e) => {
+      if (!e.ctrlKey && !e.metaKey) return;
+      e.preventDefault();
+      zoomAround((zoomRef.current || 1) * (e.deltaY < 0 ? 1.1 : 1 / 1.1), { x: e.clientX, y: e.clientY });
+    };
+    sc.addEventListener('wheel', onWheel, { passive: false });
+    return () => sc.removeEventListener('wheel', onWheel);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [containerRef.current, loading]);
+
   /** Which lane is currently centered in the scroll viewport. */
   function viewportLaneId() {
     const p = processRef.current;
@@ -851,7 +1033,7 @@ export default function Diagram({ processId, focusNodeId, onBack, onLogout }) {
     const scRect = scroller.getBoundingClientRect();
     const cvRect = canvasEl.getBoundingClientRect();
     // Y in canvas coords at the vertical middle of the visible area.
-    const midCanvasY = (scRect.top + scRect.height / 2) - cvRect.top;
+    const midCanvasY = ((scRect.top + scRect.height / 2) - cvRect.top) / (zoomRef.current || 1);
     let best = p.lanes[0];
     for (const lane of p.lanes) {
       if (midCanvasY >= lane.y && midCanvasY < lane.y + lane.h) { best = lane; break; }
@@ -919,10 +1101,11 @@ export default function Diagram({ processId, focusNodeId, onBack, onLogout }) {
     // is correct regardless of what the canvas' offsetParent happens to be.
     const cv = canvasEl.getBoundingClientRect();
     const sc = scroller.getBoundingClientRect();
-    const nodeLeftInContent = (cv.left - sc.left) + scroller.scrollLeft + (node.x || 0);
-    const nodeTopInContent = (cv.top - sc.top) + scroller.scrollTop + (node.y || 0);
-    const left = nodeLeftInContent + (node.w || 0) / 2 - scroller.clientWidth / 2;
-    const top = nodeTopInContent + (node.h || 0) / 2 - scroller.clientHeight / 2;
+    const z = zoomRef.current || 1;
+    const nodeLeftInContent = (cv.left - sc.left) + scroller.scrollLeft + (node.x || 0) * z;
+    const nodeTopInContent = (cv.top - sc.top) + scroller.scrollTop + (node.y || 0) * z;
+    const left = nodeLeftInContent + (node.w || 0) * z / 2 - scroller.clientWidth / 2;
+    const top = nodeTopInContent + (node.h || 0) * z / 2 - scroller.clientHeight / 2;
     scroller.scrollTo({
       left: Math.max(0, left), top: Math.max(0, top),
       behavior: smooth ? 'smooth' : 'auto'
@@ -932,11 +1115,12 @@ export default function Diagram({ processId, focusNodeId, onBack, onLogout }) {
     const { canvasEl } = findScroller();
     if (!canvasEl || !node) return null;
     const r = canvasEl.getBoundingClientRect();
+    const z = zoomRef.current || 1;
     return {
-      left: r.left + (node.x || 0), top: r.top + (node.y || 0),
-      right: r.left + (node.x || 0) + (node.w || 0),
-      bottom: r.top + (node.y || 0) + (node.h || 0),
-      width: node.w || 0, height: node.h || 0
+      left: r.left + (node.x || 0) * z, top: r.top + (node.y || 0) * z,
+      right: r.left + ((node.x || 0) + (node.w || 0)) * z,
+      bottom: r.top + ((node.y || 0) + (node.h || 0)) * z,
+      width: (node.w || 0) * z, height: (node.h || 0) * z
     };
   }
 
@@ -1067,6 +1251,16 @@ export default function Diagram({ processId, focusNodeId, onBack, onLogout }) {
       } : null,
       hint: 'Bu, açıq diaqramın redaktə ekranıdır. Dəyişikliklər lokaldır — serverə yazmaq üçün "save" action-ı lazımdır.'
     };
+  }
+
+  // Picture of the diagram as it is right now (unsaved edits included), so the
+  // assistant can look at layout, crossings and lane fit — not just the JSON.
+  async function aiSnapshot() {
+    const p = processRef.current;
+    if (!p) throw new Error('Diaqram açıq deyil');
+    const { svg, width, height } = buildDiagramSvg(p);
+    const safe = String(p.title || 'diaqram').replace(/[\\/:*?"<>|]+/g, ' ').trim().slice(0, 60) || 'diaqram';
+    return svgToAttachment(svg, { width, height, name: `${safe}.png` });
   }
 
   async function runAiActions(actions) {
@@ -1227,6 +1421,11 @@ export default function Diagram({ processId, focusNodeId, onBack, onLogout }) {
           log.push('Yerləşmə səliqəyə salındı.');
           break;
         }
+        case 'tidy_edges': {
+          updateProcess(p => ({ ...p, edges: tidyEdges(p) }), 'tidy-edges');
+          log.push('Bütün oxlar səliqəyə salındı (kəsişmə və üst-üstə düşmə olmadan). Ctrl+Z ilə geri ala bilərsiniz.');
+          break;
+        }
         case 'save':
           await save();
           log.push('Yadda saxlanıldı.');
@@ -1249,6 +1448,28 @@ export default function Diagram({ processId, focusNodeId, onBack, onLogout }) {
     return log;
   }
 
+  // "Tam en" is just a zoom: the one that fits the whole diagram on screen. The
+  // canvas, the slider, cursors and Ctrl+wheel all use this same number.
+  const fitZoom = (() => {
+    if (!fitWidth || editMode || !process) return null;
+    const dims = canvasDims(process);
+    const availW = Math.max(0, containerW - 32), availH = Math.max(0, containerH - 32);
+    if (!dims.w || !dims.h || !availW || !availH) return null;
+    return Math.max(0.1, Math.floor(Math.min(1, availW / dims.w, availH / dims.h) * 100) / 100);
+  })();
+  const viewZoom = fitZoom ?? zoom;
+  zoomRef.current = viewZoom;
+  // after a zoom step, put the anchored point back under the pointer / centre
+  // before the screen is drawn
+  useLayoutEffect(() => {
+    const a = zoomAnchorRef.current;
+    zoomAnchorRef.current = null;
+    const sc = containerRef.current;
+    if (!a || !sc) return;
+    sc.scrollLeft = a.x * viewZoom - a.ox;
+    sc.scrollTop = a.y * viewZoom - a.oy;
+  }, [viewZoom]);
+
   return (
     <>
       <div className={`topbar ${presenting ? 'is-hidden' : ''}`}>
@@ -1265,7 +1486,12 @@ export default function Diagram({ processId, focusNodeId, onBack, onLogout }) {
           {!editMode && (
             <button
               className={`pill-chip edit-chip nospace ${fitWidth ? 'active' : ''}`}
-              onClick={() => setFitWidth(v => !v)}
+              onClick={() => {
+                if (fitWidth) { zoomRef.current = 1; setZoom(1); setFitWidth(false); return; }
+                setFitWidth(true);
+                const sc = containerRef.current;
+                if (sc) { sc.scrollLeft = 0; sc.scrollTop = 0; }
+              }}
               title={fitWidth ? 'Klassik görünüş' : 'Tam en (ekrana sığdır)'}
             >
               {fitWidth ? <Minimize2 size={16} /> : <Maximize2 size={16} />}
@@ -1323,19 +1549,16 @@ export default function Diagram({ processId, focusNodeId, onBack, onLogout }) {
           )}
 
           {!isViewer && editMode && (
-            <button
-              className={`pill-chip save-chip ${dirty ? 'dirty' : ''}`}
-              onClick={save}
-              disabled={saving || !dirty}
-            >
-              {saving
-                ? <Loader2 size={16} className="spin" />
-                : savedFlash
-                  ? <CheckCircle2 size={16} />
-                  : <Save size={16} />
-              }
-              <span>{saving ? t('topbar.saving', 'Saxlanılır...') : savedFlash ? t('topbar.saved', 'Saxlanıldı') : t('topbar.save', 'Yadda saxla')}</span>
-            </button>
+            saveError ? (
+              <button
+                className="pill-chip save-chip save-failed"
+                onClick={() => save()}
+                title={saveError}
+              >
+                <AlertCircle size={16} />
+                <span>{t('topbar.saveFailed', 'Saxlanmadı, yenidən cəhd et')}</span>
+              </button>
+            ) : null
           )}
 
           {!isViewer && (
@@ -1358,21 +1581,61 @@ export default function Diagram({ processId, focusNodeId, onBack, onLogout }) {
       </div>
 
       {isAdmin && !presenting && (
-        <AiSidebar
-          open={aiOpen}
-          onClose={() => setAiOpen(false)}
+        <AiBinding
           context={aiContext}
           runActions={runAiActions}
+          snapshot={aiSnapshot}
           suggestions={[
             'Bu diaqramı izah et',
             'SSO girişi üçün proses diaqramı qur',
             'Sonuncu addımdan sonra təsdiq mərhələsi əlavə et',
-            'Riskləri olmayan node-ları tap'
+            'Riskləri olmayan node-ları tap',
+            'Diaqramdakı məntiqi boşluqları və bağlanmamış budaqları yoxla'
           ]}
         />
       )}
 
-      {!isViewer && hasDraft && !editMode && !presenting && (
+      {laneRename != null && process?.lanes[laneRename] && (
+        <NameModal
+          heading={tByText('Paneli adlandır')}
+          nameLabel={tByText('Panel adı')}
+          name0={process.lanes[laneRename].label || ''}
+          onClose={() => setLaneRename(null)}
+          onSave={({ name }) => {
+            const idx = laneRename;
+            updateProcess(p => {
+              const lanes = p.lanes.map((l, i) => (i === idx ? { ...l, label: String(name || '').trim() || l.label } : l));
+              const r = repackLanes(lanes, p.nodes);
+              return { ...p, lanes: r.lanes, nodes: r.nodes };
+            }, `lane-${idx}-label`);
+            setLaneRename(null);
+          }}
+        />
+      )}
+
+      {savedElsewhere && !presenting && (
+        <div className="draft-banner">
+          <span className="draft-banner-icon"><AlertCircle size={16} /></span>
+          <div className="draft-banner-text">
+            <span className="draft-banner-title">{savedElsewhere.name} {tByText('bu diaqramı yadda saxladı')}</span>
+            <span className="draft-banner-time">{tByText('Sizin yadda saxlanmamış dəyişiklikləriniz var')}</span>
+          </div>
+          <div className="draft-banner-actions">
+            <button className="draft-btn primary" onClick={async () => { if (await takeServerVersion()) setSavedElsewhere(null); }}>
+              {tByText('Onun versiyasını aç')}
+            </button>
+            <button className="draft-btn" onClick={() => setSavedElsewhere(null)}>{tByText('Mənimkini saxla')}</button>
+          </div>
+        </div>
+      )}
+      {freshFrom && !savedElsewhere && !presenting && (
+        <div className="draft-banner saved-live" role="status">
+          <span className="draft-banner-icon ok"><CheckCircle2 size={16} /></span>
+          <span className="draft-banner-title">{freshFrom} {tByText('dəyişiklikləri yadda saxladı, ekranınız yeniləndi')}</span>
+        </div>
+      )}
+
+      {!isViewer && hasDraft && !editMode && !presenting && !savedElsewhere && (
         <div className="draft-banner">
           <span className="draft-banner-icon"><AlertCircle size={16} /></span>
           <div className="draft-banner-text">
@@ -1406,22 +1669,7 @@ export default function Diagram({ processId, focusNodeId, onBack, onLogout }) {
               <div className="empty-state error">{error}</div>
             )}
             {!loading && !error && process && (() => {
-              const pad = 32; // container padding (16 each side)
-              const dims = canvasDims(process);
-              const availW = Math.max(0, containerW - pad);
-              const availH = Math.max(0, containerH - pad);
-              const fit = fitWidth && !editMode && dims.w && dims.h && availW && availH;
-              const scale = fit
-                ? Math.min(1, availW / dims.w, availH / dims.h)
-                : 1;
-              const wrapStyle = scale < 1
-                ? {
-                    width: dims.w,
-                    height: dims.h,
-                    transform: `scale(${scale})`,
-                    transformOrigin: 'top left'
-                  }
-                : undefined;
+              const fit = fitZoom != null;
               const canvas = (
                 <DiagramCanvas
                   process={process}
@@ -1440,6 +1688,9 @@ export default function Diagram({ processId, focusNodeId, onBack, onLogout }) {
                   onNodeResize={onNodeResize}
                   onNodeResizeEnd={onNodeResizeEnd}
                   onEdgeReconnect={onEdgeReconnect}
+                  onEdgeVia={onEdgeVia}
+                  onLaneRename={onLaneRename}
+                  onLaneResize={onLaneResize}
                   onBackgroundClick={closeModal}
                   onSelectedRectChange={setModalAnchorRect}
                   onNodeInteractionStart={() => setInteracting(true)}
@@ -1451,13 +1702,18 @@ export default function Diagram({ processId, focusNodeId, onBack, onLogout }) {
                   patchSelectedNodes={patchSelectedNodes}
                   deleteSelectedNodes={deleteSelectedNodes}
                   presentActiveId={presenting ? (presentCurrent?.id ?? null) : null}
+                  zoom={viewZoom}
+                  extraW={fit ? 0 : extra.w}
+                  extraH={fit ? 0 : extra.h}
                 />
               );
-              return scale < 1
-                ? <div className="canvas-scale" style={wrapStyle}>{canvas}</div>
-                : canvas;
+              return canvas;
             })()}
           </div>
+          {!loading && !error && process && !(!isViewer && editMode && panelOpen) && (
+            <ZoomSlider zoom={viewZoom} onZoom={(z) => zoomAround(z)}
+              shifted={!isViewer && editMode && panelOpen && sidebarOpen} />
+          )}
         </div>
 
         {!isViewer && editMode && panelOpen && process && (
@@ -1474,6 +1730,8 @@ export default function Diagram({ processId, focusNodeId, onBack, onLogout }) {
             setAddStyle={setAddStyle}
             onAddShape={onAddShape}
             onArchive={onArchiveDiagram}
+            zoom={zoom}
+            onZoom={zoomAround}
           />
           </ErrorBoundary>
         )}
@@ -1643,4 +1901,24 @@ function normalizeProcess(p) {
     nodes,
     edges
   };
+}
+
+/* Top-right zoom control (view mode): semi-transparent, floats over the canvas, only
+   scales the diagram. 25%–200%, starts at 100%, click the % to reset. */
+function ZoomSlider({ zoom, onZoom, shifted }) {
+  const pct = Math.round(zoom * 100);
+  return (
+    <div className={`zoom-slider ${shifted ? 'shifted' : ''}`} onMouseDown={e => e.stopPropagation()}>
+      <button className="zoom-btn" onClick={() => onZoom(zoom - 0.1)} title="Kiçilt (Ctrl + təkər)" aria-label="Kiçilt">−</button>
+      <input
+        className="zoom-range"
+        type="range" min={25} max={200} step={5}
+        value={pct}
+        onChange={e => onZoom(Number(e.target.value) / 100)}
+        aria-label="Miqyas"
+      />
+      <button className="zoom-btn" onClick={() => onZoom(zoom + 0.1)} title="Böyüt (Ctrl + təkər)" aria-label="Böyüt">+</button>
+      <button className="zoom-pct" onClick={() => onZoom(1)} title="100%-ə qaytar">{pct}%</button>
+    </div>
+  );
 }

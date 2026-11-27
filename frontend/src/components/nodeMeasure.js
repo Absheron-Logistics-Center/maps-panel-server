@@ -40,6 +40,16 @@ export function autoNodeHeight(node, text) {
   const w = node.w || def.w;
   const { px, py } = paddings(shape);
 
+  // romb: number above the text, both inside the middle (styles.css .node.diamond)
+  if (shape === 'diamond') {
+    const el = getMeasurer();
+    el.style.width = `${Math.max(40, w * 0.52)}px`;
+    el.style.fontWeight = '500';
+    el.textContent = text || '';
+    const need = ((el.offsetHeight || 0) + 18) / 0.6;
+    return Math.ceil(Math.max(def.h, need) / SNAP) * SNAP;
+  }
+
   // content width = node width − paddings − id number column (16) − gap (12)
   let contentW = w - px * 2 - 16 - 12;
   const inset = SVG_INSET[shape];

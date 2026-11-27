@@ -1,9 +1,11 @@
 // DiagramCanvas.jsx
-import { useRef, useState, useMemo, useEffect } from 'react';
+import { useRef, useState, useMemo, useEffect, useLayoutEffect } from 'react';
 import { nodeView, SVG_SHAPES } from './nodeStyle.js';
 import { deriveAccentVars } from './colorUtils.js';
 import { shapeImage } from './shapeImages.js';
 import { useLabels } from '../labels/LabelsContext.jsx';
+import { rerouteStale } from './ai/aiRoute.js';
+import CanvasAddMenu from './CanvasAddMenu.jsx';
 
 const SNAP_SIZE = 10;
 const RAIL_W = 56;
@@ -37,6 +39,9 @@ export default function DiagramCanvas({
   onNodeResize,            // (nodeId, x, y, w, h) => void — live, while dragging a handle
   onNodeResizeEnd,         // (nodeId) => void — commits history once
   onEdgeReconnect,         // (edgeIndex, end('from'|'to'), targetNodeId, targetSide) => void
+  onEdgeVia,               // (edgeIndex, via, viaFor) => void — a line of an arrow was dragged to a new place
+  onLaneRename,            // (laneIndex) => void — double click on a lane title
+  onLaneResize,            // (laneIndex, height, done) => void — the lane's bottom edge dragged
   onBackgroundClick,       // () => void — click on empty canvas area (deselect)
   onSelectedRectChange,    // (rect) => void — the selected node's screen rect moved (drag/resize)
   onNodeInteractionStart,  // () => void — user just started actually moving/resizing/editing a node
@@ -47,8 +52,13 @@ export default function DiagramCanvas({
   onClearMultiSelect,      // () => void
   patchSelectedNodes,      // (patch) => void — apply to all selected
   deleteSelectedNodes,     // () => void
-  presentActiveId = null   // id of the node currently spotlighted in presentation (animates its incoming arrow)
+  presentActiveId = null,  // id of the node currently spotlighted in presentation (animates its incoming arrow)
+  zoom = 1,                // canvas zoom — scales ONLY the diagram
+  extraW = 0,              // room added when the user scrolls to the right edge
+  extraH = 0               // …and to the bottom edge
 }) {
+  const zoomRef = useRef(zoom);
+  zoomRef.current = zoom || 1;
   const { t } = useLabels();
   const canvasRef = useRef(null);
   const railLayerRef = useRef(null);
@@ -62,14 +72,13 @@ export default function DiagramCanvas({
   const [guides, setGuides] = useState(null); // { v: x|null, h: y|null } alignment guide lines
   const [dropPreview, setDropPreview] = useState(null); // { shape, x, y } while dragging a shape from the sidebar
   const [marquee, setMarquee] = useState(null); // { x0,y0,x1,y1 } rubber-band box in canvas coords
+  const [addMenu, setAddMenu] = useState(null); // { sx, sy, x, y } right click on an empty spot (edit mode)
   const [multiMenu, setMultiMenu] = useState(null); // { x, y } screen pos of multi-node context menu
   const didLinkRef = useRef(false);
   const didMarqueeRef = useRef(false);
   // Auto-scroll while dragging/resizing a node past the visible edge of the
   // canvas (fix 16) — without this the mouse simply runs out of screen to
   // move into, capping how far a node can grow or move.
-  const edgeScrollRafRef = useRef(null);
-  const edgeScrollVelRef = useRef(null);
   const multiSel = useMemo(() => new Set((selectedNodeIds || []).map(String)), [selectedNodeIds]);
 
   // Presentation: nodes that feed the current node via an incoming arrow —
@@ -91,67 +100,68 @@ export default function DiagramCanvas({
       ? Math.max(...process.lanes.map(l => (l.y || 0) + (l.h || 0)))
       : 200;
     return {
-      canvasW: Math.max(MIN_W, contentRight + PAD_RIGHT),
-      canvasH: Math.max(MIN_H, contentBottom + PAD_BOTTOM)
+      canvasW: Math.max(MIN_W, contentRight + PAD_RIGHT) + (extraW || 0),
+      canvasH: Math.max(MIN_H, contentBottom + PAD_BOTTOM) + (extraH || 0)
     };
-  }, [process.nodes, process.lanes]);
+  }, [process.nodes, process.lanes, extraW, extraH]);
 
+  // The lane titles stay on the left while the diagram scrolls sideways.
+  // This is done by CSS (position: sticky on .rail-layer), so they move in the
+  // same frame as the page; the old scroll handler lagged a frame behind and
+  // made the titles shake while scrolling.
+
+  // A box can be drawn taller than its saved height (long text, another font on
+  // this screen). Arrows are attached to the box as it is drawn, so they end on
+  // its real edge instead of inside it.
+  const [drawnH, setDrawnH] = useState({});
+  useLayoutEffect(() => {
+    const el = canvasRef.current;
+    if (!el) return;
+    const z = zoomRef.current || 1;
+    const next = {};
+    el.querySelectorAll('.node[data-nid]').forEach(n => {
+      const id = n.getAttribute('data-nid');
+      const node = process.nodes.find(x => String(x.id) === id);
+      if (!node) return;
+      const h = Math.round(n.getBoundingClientRect().height / z);
+      if (h > (node.h || 0) + 1) next[id] = h;
+    });
+    const a = JSON.stringify(next), b = JSON.stringify(drawnH);
+    if (a !== b) setDrawnH(next);
+  });
+  const edgeProcess = useMemo(() => {
+    const ids = Object.keys(drawnH);
+    if (!ids.length) return process;
+    return { ...process, nodes: process.nodes.map(n => (drawnH[String(n.id)] ? { ...n, h: drawnH[String(n.id)] } : n)) };
+  }, [process, drawnH]);
+
+  // dragging an arrow's end to another box: its menu steps aside until release
+  const reconnecting = !!link?.reconnect;
   useEffect(() => {
-    const canvas = canvasRef.current;
-    const scroller = canvas?.parentElement;
-    if (!canvas || !scroller) return;
-    let raf = 0;
-    const apply = () => {
-      raf = 0;
-      const layer = railLayerRef.current;
-      if (layer) layer.style.transform = `translateX(${scroller.scrollLeft}px)`;
-    };
-    const onScroll = () => { if (!raf) raf = requestAnimationFrame(apply); };
-    apply();
-    scroller.addEventListener('scroll', onScroll, { passive: true });
-    return () => {
-      scroller.removeEventListener('scroll', onScroll);
-      if (raf) cancelAnimationFrame(raf);
-    };
-  }, [canvasW, canvasH]);
+    if (!reconnecting) return undefined;
+    document.body.classList.add('mp-arrow-dragging');
+    return () => document.body.classList.remove('mp-arrow-dragging');
+  }, [reconnecting]);
 
+  // Screen point → diagram point. With CSS zoom the canvas is drawn bigger /
+  // smaller on screen, so divide the screen offset by the zoom.
   function toCanvasPoint(e) {
     const rect = canvasRef.current.getBoundingClientRect();
-    return { x: e.clientX - rect.left, y: e.clientY - rect.top };
+    const z = zoomRef.current;
+    return { x: (e.clientX - rect.left) / z, y: (e.clientY - rect.top) / z };
   }
 
   // While actively dragging or resizing, keep scrolling the canvas if the
   // cursor sits near the edge of the visible viewport — otherwise a node
   // near the right/bottom edge can't grow or move any further once the
   // mouse hits the edge of the screen (fix 16).
-  const EDGE_ZONE = 36, EDGE_MAX_SPEED = 18;
+  // The newest onMouseMove, so a scroll tick replays the pointer against the
+  // current drag state (the canvas slides under a still mouse).
+  const moveRef = useRef(null);
   function updateEdgeAutoScroll(e) {
-    const scroller = canvasRef.current?.parentElement;
-    if (!scroller) return;
-    const rect = scroller.getBoundingClientRect();
-    let vx = 0, vy = 0;
-    if (e.clientX > rect.right - EDGE_ZONE) vx = EDGE_MAX_SPEED * Math.min(1, (e.clientX - (rect.right - EDGE_ZONE)) / EDGE_ZONE);
-    else if (e.clientX < rect.left + EDGE_ZONE) vx = -EDGE_MAX_SPEED * Math.min(1, ((rect.left + EDGE_ZONE) - e.clientX) / EDGE_ZONE);
-    if (e.clientY > rect.bottom - EDGE_ZONE) vy = EDGE_MAX_SPEED * Math.min(1, (e.clientY - (rect.bottom - EDGE_ZONE)) / EDGE_ZONE);
-    else if (e.clientY < rect.top + EDGE_ZONE) vy = -EDGE_MAX_SPEED * Math.min(1, ((rect.top + EDGE_ZONE) - e.clientY) / EDGE_ZONE);
-
-    if (vx === 0 && vy === 0) { stopEdgeAutoScroll(); return; }
-    edgeScrollVelRef.current = { vx, vy };
-    if (!edgeScrollRafRef.current) {
-      const step = () => {
-        const vel = edgeScrollVelRef.current;
-        if (!vel) { edgeScrollRafRef.current = null; return; }
-        scroller.scrollLeft += vel.vx;
-        scroller.scrollTop += vel.vy;
-        edgeScrollRafRef.current = requestAnimationFrame(step);
-      };
-      edgeScrollRafRef.current = requestAnimationFrame(step);
-    }
+    edgeAutoScroll.update(canvasRef.current?.parentElement, e, ev => moveRef.current && moveRef.current(ev));
   }
-  function stopEdgeAutoScroll() {
-    edgeScrollVelRef.current = null;
-    if (edgeScrollRafRef.current) { cancelAnimationFrame(edgeScrollRafRef.current); edgeScrollRafRef.current = null; }
-  }
+  function stopEdgeAutoScroll() { edgeAutoScroll.stop(); }
 
   /* ---- sidebar shape drag-and-drop onto the canvas ---- */
   function shapeFromEvent(e) {
@@ -194,10 +204,11 @@ export default function DiagramCanvas({
   function reportSelectedRect(nodeId, x, y, w, h) {
     if (!onSelectedRectChange || String(nodeId) !== String(selectedNodeId)) return;
     const canvasRect = canvasRef.current.getBoundingClientRect();
+    const z = zoomRef.current;
     onSelectedRectChange({
-      left: canvasRect.left + x, top: canvasRect.top + y,
-      right: canvasRect.left + x + w, bottom: canvasRect.top + y + h,
-      width: w, height: h
+      left: canvasRect.left + x * z, top: canvasRect.top + y * z,
+      right: canvasRect.left + (x + w) * z, bottom: canvasRect.top + (y + h) * z,
+      width: w * z, height: h * z
     });
   }
 
@@ -226,6 +237,22 @@ export default function DiagramCanvas({
     e.preventDefault();
     e.stopPropagation();
     const from = anchor(node, side);
+    // An arrow already starts or ends on this side: grabbing the dot moves THAT
+    // arrow's end (what you mean when you grab it). Shift + drag still draws a
+    // new arrow from the same side.
+    if (!e.shiftKey) {
+      const id = String(node.id);
+      const here = process.edges
+        .map((ed, i) => (String(ed.from) === id && (ed.s || 'right') === side ? { i, end: 'from' }
+          : String(ed.to) === id && (ed.e || 'left') === side ? { i, end: 'to' } : null))
+        .filter(Boolean);
+      if (here.length) {
+        const pick = here.find(h => String(h.i) === String(selectedEdgeId)) || here[0];
+        setLink({ reconnect: { edgeIndex: pick.i, end: pick.end }, from, cur: from, overId: null });
+        if (onNodeInteractionStart) onNodeInteractionStart();
+        return;
+      }
+    }
     setLink({ fromId: node.id, fromSide: side, from, cur: from, overId: null });
     if (onNodeInteractionStart) onNodeInteractionStart();
   }
@@ -281,14 +308,17 @@ export default function DiagramCanvas({
     if (onNodeInteractionStart) onNodeInteractionStart();
   }
 
+  moveRef.current = onMouseMove;
   function onMouseMove(e) {
     if (marquee) {
       const pt = toCanvasPoint(e);
       setMarquee(prev => prev ? { ...prev, x1: pt.x, y1: pt.y } : prev);
+      updateEdgeAutoScroll(e);
       return;
     }
     if (link) {
       setLink(prev => prev ? { ...prev, cur: toCanvasPoint(e) } : prev);
+      updateEdgeAutoScroll(e);
       return;
     }
     if (resize) {
@@ -454,12 +484,23 @@ export default function DiagramCanvas({
   }
 
   const modalOpen = modalNodeId !== null && modalNodeId !== undefined;
+  const focusNeighbors = useMemo(() => {
+    const set = new Set();
+    if (!modalOpen) return set;
+    const id = String(modalNodeId);
+    for (const e of process.edges) {
+      if (String(e.from) === id) set.add(String(e.to));
+      if (String(e.to) === id) set.add(String(e.from));
+    }
+    return set;
+  }, [modalOpen, modalNodeId, process.edges]);
 
   return (
     <div
       ref={canvasRef}
       className={`diagram-canvas ${link ? 'linking' : ''} ${dropPreview ? 'drop-active' : ''}`}
-      style={{ width: canvasW, height: canvasH }}
+      style={{ width: canvasW, height: canvasH, ...(zoom !== 1 ? { zoom } : {}) }}
+      data-zoom={zoom}
       onMouseDown={(e) => {
         // Start a rubber-band selection when pressing on empty canvas in edit
         // mode (not on a node/handle, which stopPropagation on their own).
@@ -468,6 +509,14 @@ export default function DiagramCanvas({
         if (e.target !== e.currentTarget && !e.target.classList?.contains('lane-row')) return;
         const pt = toCanvasPoint(e);
         setMarquee({ x0: pt.x, y0: pt.y, x1: pt.x, y1: pt.y });
+      }}
+      onContextMenu={(e) => {
+        // right click on an empty spot: a menu to put a new box right there
+        if (!editMode || !onCanvasDropShape) return;
+        if (e.target !== e.currentTarget && !e.target.classList?.contains('lane-row')) return;
+        e.preventDefault();
+        const pt = toCanvasPoint(e);
+        setAddMenu({ sx: e.clientX, sy: e.clientY, x: pt.x, y: pt.y });
       }}
       onMouseMove={onMouseMove}
       onMouseUp={endDrag}
@@ -484,12 +533,40 @@ export default function DiagramCanvas({
             className="lane-rail"
             style={{ top: lane.y, height: lane.h, width: RAIL_W }}
             onClick={(e) => { e.stopPropagation(); onLaneClick(idx, e.currentTarget.getBoundingClientRect()); }}
+            onDoubleClick={(e) => { if (!editMode || !onLaneRename) return; e.stopPropagation(); onLaneRename(idx); }}
+            title={editMode ? 'İki dəfə basın: adını dəyişin' : undefined}
           >
-            <div className="lane-label">
-              {lane.label.split('\n').map((line, i, arr) => (
-                <span key={i}>{line}{i < arr.length - 1 && <br />}</span>
-              ))}
-            </div>
+            <LaneLabel label={lane.label} h={lane.h} />
+            {editMode && onLaneResize && (
+              <div
+                className="lane-resize"
+                title="Çəkin: panelin hündürlüyünü dəyişin"
+                onClick={(e) => e.stopPropagation()}
+                onDoubleClick={(e) => e.stopPropagation()}
+                onMouseDown={(e) => {
+                  if (e.button !== 0) return;
+                  e.stopPropagation();
+                  e.preventDefault();
+                  const startY = e.clientY, startH = lane.h;
+                  let h = startH;
+                  document.body.classList.add('lane-resizing');
+                  const move = (m) => {
+                    h = Math.max(40, Math.round((startH + (m.clientY - startY) / (zoomRef.current || 1)) / 10) * 10);
+                    onLaneResize(idx, h, false);
+                    edgeAutoScroll.update(canvasRef.current?.parentElement, m, move);
+                  };
+                  const up = () => {
+                    edgeAutoScroll.stop();
+                    window.removeEventListener('mousemove', move);
+                    window.removeEventListener('mouseup', up);
+                    document.body.classList.remove('lane-resizing');
+                    if (h !== startH) onLaneResize(idx, h, true);
+                  };
+                  window.addEventListener('mousemove', move);
+                  window.addEventListener('mouseup', up);
+                }}
+              />
+            )}
           </div>
         ))}
       </div>
@@ -504,7 +581,7 @@ export default function DiagramCanvas({
 
       {/* SVG edges (now clickable in edit mode) */}
       <Edges
-        process={process}
+        process={edgeProcess}
         width={canvasW}
         height={canvasH}
         editMode={editMode}
@@ -515,6 +592,11 @@ export default function DiagramCanvas({
         editingEdgeIndex={editingEdge?.index}
         onStartEdgeLabel={startEdgeLabel}
         presentActiveId={presentActiveId}
+        focusId={modalOpen ? modalNodeId : null}
+        moving={!!drag?.moved || !!resize}
+        movingIds={drag?.moved ? (drag.group && drag.group.length > 1 ? drag.group.map(g => String(g.id)) : [String(drag.nodeId)]) : resize ? [String(resize.nodeId)] : null}
+        zoom={zoom || 1}
+        onEdgeVia={onEdgeVia}
       />
 
       {link && (() => {
@@ -529,7 +611,7 @@ export default function DiagramCanvas({
           >
             <defs>
               <marker id="arrow-link" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-                <path d="M 0.5 1 L 9 5 L 0.5 9 z" fill={preview.color} />
+                <path d="M 1.6 1.9 L 8.3 5 L 1.6 8.1 Z" fill={preview.color} stroke={preview.color} strokeWidth="1.5" strokeLinejoin="round" />
               </marker>
             </defs>
             <path
@@ -583,6 +665,13 @@ export default function DiagramCanvas({
         return <div className="marquee-box" style={{ left: b.x, top: b.y, width: b.w, height: b.h }} />;
       })()}
 
+      {addMenu && editMode && (
+        <CanvasAddMenu
+          at={addMenu}
+          onPick={(shape, style) => onCanvasDropShape(shape, style, addMenu.x, addMenu.y)}
+          onClose={() => setAddMenu(null)}
+        />
+      )}
       {multiMenu && (
         <MultiNodeMenu
           x={multiMenu.x} y={multiMenu.y}
@@ -601,6 +690,8 @@ export default function DiagramCanvas({
           multiSel.has(String(node.id));
         const isMultiSel = multiSel.size > 1 && multiSel.has(String(node.id));
         const dimmed = modalOpen && !isSelected;
+        // the boxes right before / after the opened one only fade (no blur)
+        const focusNeighbor = dimmed && focusNeighbors.has(String(node.id));
         const isPresentSource = presentActiveId != null && !isSelected && presentSourceIds.has(String(node.id));
         const isLinkTarget = link && String(link.overId) === String(node.id) &&
           (link.reconnect || String(link.fromId) !== String(node.id));
@@ -615,6 +706,7 @@ export default function DiagramCanvas({
           isSelected ? 'selected' : '',
           isMultiSel ? 'multi-selected' : '',
           dimmed ? 'dimmed' : '',
+          focusNeighbor ? 'focus-neighbor' : '',
           isPresentSource ? 'present-source' : '',
           editMode ? 'editable' : '',
           drag?.nodeId === node.id ? 'dragging' : '',
@@ -627,6 +719,8 @@ export default function DiagramCanvas({
         // derive the full hover/selected/stroke-border variant set so every
         // state (not just the base fill) follows the custom color consistently.
         const nodeStyle = { left: node.x, top: node.y, width: node.w, minHeight: node.h };
+        // romb: keep the number and text inside its middle, away from the corners
+        if (shape === 'diamond') nodeStyle.padding = `${Math.round((node.h || 150) * 0.2)}px ${Math.round((node.w || 150) * 0.24)}px`;
         if (node.color) {
           const vars = deriveAccentVars(node.color);
           if (vars) Object.assign(nodeStyle, vars);
@@ -636,6 +730,7 @@ export default function DiagramCanvas({
           <div
             key={node.id}
             className={cls}
+            data-nid={node.id}
             style={nodeStyle}
             onMouseDown={(e) => { if (!isEditingText) onMouseDownNode(e, node); }}
             onMouseEnter={() => {
@@ -709,7 +804,9 @@ export default function DiagramCanvas({
               <div
                 key={side}
                 className={`link-handle ${side} ${shape === 'diamond' ? 'on-diamond' : ''}`}
-                title="Ox çəkmək üçün sürükləyin"
+                title={process.edges.some(ed => (String(ed.from) === String(node.id) && (ed.s || 'right') === side) || (String(ed.to) === String(node.id) && (ed.e || 'left') === side))
+                  ? 'Sürükləyin: buradakı oxun ucunu başqa yerə aparın (Shift + sürükləmə: yeni ox)'
+                  : 'Ox çəkmək üçün sürükləyin'}
                 onMouseDown={(e) => onHandleMouseDown(e, node, side)}
                 onClick={(e) => e.stopPropagation()}
               >
@@ -717,6 +814,9 @@ export default function DiagramCanvas({
               </div>
             ))}
 
+            {/* edit mode: one square frame for every shape, running exactly along
+                the box edge through the corner squares and the side circles */}
+            {editMode && (isSelected || isMultiSel) && <div className="sel-frame" aria-hidden="true" />}
             {editMode && !drag && !resize && isSelected && !isEditingText && CORNERS.map(corner => (
               <div
                 key={corner}
@@ -729,6 +829,28 @@ export default function DiagramCanvas({
           </div>
         );
       })}
+    </div>
+  );
+}
+
+/* Vertical lane name that never gets cut off: if it doesn't fit the rail at
+   12px, the font steps down (to 8px) until it does. */
+function LaneLabel({ label, h }) {
+  const ref = useRef(null);
+  const [size, setSize] = useState(12);
+  useEffect(() => { setSize(12); }, [label, h]);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const rail = el.parentElement;
+    const tooBig = el.scrollWidth > (rail?.clientWidth || 56) - 4 || el.scrollHeight > el.clientHeight + 1;
+    if (tooBig && size > 8) setSize(s => Math.max(8, +(s - 0.5).toFixed(1)));
+  });
+  return (
+    <div className="lane-label" ref={ref} style={size !== 12 ? { fontSize: size } : undefined} title={label}>
+      {String(label || '').split('\n').map((line, i, arr) => (
+        <span key={i}>{line}{i < arr.length - 1 && <br />}</span>
+      ))}
     </div>
   );
 }
@@ -866,13 +988,108 @@ function computeLinkPath(link, process) {
 }
 
 /* ====== SVG EDGES ====== */
-function Edges({ process, width, height, editMode, selectedEdgeId, onEdgeClick, onEdgeHandleMouseDown, reconnecting, editingEdgeIndex, onStartEdgeLabel, presentActiveId }) {
+function Edges({ process, width, height, editMode, selectedEdgeId, onEdgeClick, onEdgeHandleMouseDown, reconnecting, editingEdgeIndex, onStartEdgeLabel, presentActiveId, moving, movingIds = null, zoom = 1, onEdgeVia, focusId = null }) {
+  // dragging one straight line of the selected arrow (to make room, e.g. pull it lower)
+  const [segDrag, setSegDrag] = useState(null);   // { i, k, horiz, base, delta }
+  const svgRef = useRef(null);
+  const justDragged = useRef(false);
   const nodeMap = Object.fromEntries(process.nodes.map(n => [String(n.id), n]));
   // Fan-out offsets so several arrows sharing one node-side don't overlap.
   const offsets = useMemo(() => endpointOffsets(process), [process.edges, process.nodes]);
+  // Router-made arrows whose boxes moved / changed size get a fresh clean path
+  // (instead of dropping back to the simple router).
+  // (skipped while a box is being dragged — recomputed on drop)
+  // While boxes move, the other arrows keep the path they had (a click or a
+  // drag no longer makes every arrow jump to a different route and back).
+  const lastRerouted = useRef({});
+  const movingKey = movingIds ? movingIds.join(',') : '';
+  const rerouted = useMemo(() => {
+    if (!moving) {
+      const r = stalePaths(process);
+      lastRerouted.current = r;
+      return r;
+    }
+    const busy = new Set(movingIds || []);
+    const keep = {};
+    process.edges.forEach((e, i) => {
+      const prev = lastRerouted.current[i];
+      if (prev && !busy.has(String(e.from)) && !busy.has(String(e.to))) keep[i] = prev;
+    });
+    return keep;
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [process.edges, process.nodes, moving, movingKey]);
+  // exact polyline of every arrow, as drawn
+  const lines = useMemo(() => allEdgePoints(process, (e, i, a, b) => effectiveVia(e, a, b) || rerouted[i] || null, offsets),
+    [process.edges, process.nodes, rerouted, offsets]);
+
+  function startSegDrag(ev, i, k, base) {
+    ev.stopPropagation();
+    ev.preventDefault();
+    const a = base[k], b = base[k + 1];
+    const horiz = Math.abs(a.y - b.y) < 0.5;
+    // position in diagram units (the svg moves with the scroll, so a scroll
+    // while the line is held moves the line too)
+    const at = (m) => {
+      const r = svgRef.current?.getBoundingClientRect();
+      if (!r) return 0;
+      return ((horiz ? m.clientY - r.top : m.clientX - r.left) / (zoom || 1));
+    };
+    const start = at(ev);
+    let delta = 0;
+    setSegDrag({ i, k, horiz, base, delta: 0 });
+    const scroller = svgRef.current?.closest('.diagram-canvas')?.parentElement || svgRef.current?.parentElement?.parentElement;
+    // lines it can line up with: every other corner of this arrow (its ends
+    // included). Close to one (a few px) it clicks into line, so the arrow goes
+    // straight; moving on past it lets go again.
+    const here = horiz ? a.y : a.x;
+    const lineUp = base.filter((_, j) => j !== k && j !== k + 1).map(p => (horiz ? p.y : p.x));
+    const SNAP_PX = 7;
+    const move = (m) => {
+      const raw = at(m) - start;
+      let best = null, bd = SNAP_PX / Math.max(0.5, zoom || 1);
+      for (const c of lineUp) { const dd = Math.abs(here + raw - c); if (dd < bd) { bd = dd; best = c; } }
+      delta = best != null ? Math.round(best - here) : Math.round(raw);
+      // the arrow's menu steps aside while the line is held (back on release)
+      if (delta) document.body.classList.add('mp-arrow-dragging');
+      setSegDrag({ i, k, horiz, base, delta });
+      edgeAutoScroll.update(scroller, m, move);
+    };
+    const up = () => {
+      edgeAutoScroll.stop();
+      document.body.classList.remove('mp-arrow-dragging');
+      window.removeEventListener('mousemove', move);
+      window.removeEventListener('mouseup', up);
+      setSegDrag(null);
+      if (Math.abs(delta) < 3) return;          // a click, not a drag: the arrow's menu opens as usual
+      justDragged.current = true;
+      setTimeout(() => { justDragged.current = false; }, 0);
+      const e = process.edges[i];
+      const from = nodeMap[String(e.from)], to = nodeMap[String(e.to)];
+      if (!from || !to || !onEdgeVia) return;
+      const moved = moveSegment(base, k, delta);
+      onEdgeVia(i, viaFromPoints(moved), viaSignatureOf(from, to, e));
+    };
+    window.addEventListener('mousemove', move);
+    window.addEventListener('mouseup', up);
+  }
+  // pressing anywhere on the selected arrow and dragging moves the straight line under the pointer
+  function startNearestSegDrag(ev, i) {
+    const pts = lines[i];
+    const r = svgRef.current?.getBoundingClientRect();
+    if (!pts || !r) return;
+    const base = simplifyRoute(pts);
+    const x = (ev.clientX - r.left) / (zoom || 1), y = (ev.clientY - r.top) / (zoom || 1);
+    let best = -1, bd = 14;
+    for (let k = 1; k <= base.length - 3; k++) {
+      const d = distToSeg(x, y, base[k], base[k + 1]);
+      if (d < bd) { bd = d; best = k; }
+    }
+    if (best >= 0) startSegDrag(ev, i, best, base);
+  }
 
   return (
     <svg
+      ref={svgRef}
       className="edges"
       width={width}
       height={height}
@@ -881,10 +1098,11 @@ function Edges({ process, width, height, editMode, selectedEdgeId, onEdgeClick, 
       <defs>
         {/* context-stroke lets one marker follow whatever color each path uses */}
         <marker id="arrow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-          <path d="M 0.5 1 L 9 5 L 0.5 9 Z" fill="context-stroke" />
+          {/* soft (slightly rounded) corners on all three points */}
+          <path d="M 1.6 1.9 L 8.3 5 L 1.6 8.1 Z" fill="context-stroke" stroke="context-stroke" strokeWidth="1.5" strokeLinejoin="round" />
         </marker>
         <marker id="arrow-fallback" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-          <path d="M 0.5 1 L 9 5 L 0.5 9 Z" fill="var(--edge-color, var(--primary))" />
+          <path d="M 1.6 1.9 L 8.3 5 L 1.6 8.1 Z" fill="var(--edge-color, var(--primary))" stroke="var(--edge-color, var(--primary))" strokeWidth="1.5" strokeLinejoin="round" />
         </marker>
       </defs>
       {process.edges.map((e, i) => {
@@ -901,7 +1119,11 @@ function Edges({ process, width, height, editMode, selectedEdgeId, onEdgeClick, 
         const sSide = e.s || 'right';
         const eSide = e.e || 'left';
         const off = offsets[i] || { fromOff: 0, toOff: 0 };
-        const { d, mid } = edgeGeometry(from, to, sSide, eSide, e.via, obstacles, off.fromOff, off.toOff);
+        const dragging = segDrag && segDrag.i === i;
+        const pts = dragging ? moveSegment(segDrag.base, segDrag.k, segDrag.delta) : lines[i];
+        const d = pts ? roundedPath(pts, CORNER_R) : '';
+        const mid = pts ? polylineMidpoint(pts) : { x: 0, y: 0 };
+        void obstacles;
         const stroke = e.color || (e.dashed ? '#7ba0b3' : 'var(--edge-color, var(--primary))');
         const isSel = String(selectedEdgeId) === String(i);
         const fromPt = anchor(from, sSide, off.fromOff);
@@ -919,12 +1141,15 @@ function Edges({ process, width, height, editMode, selectedEdgeId, onEdgeClick, 
         // dim like every other edge.
         const presenting = presentActiveId != null;
         const flowIn = presenting && String(e.to) === String(presentActiveId);
-        const dimEdge = presenting && !flowIn;
+        // a box opened (its info window): only its own arrows stay clear
+        const focusing = !presenting && focusId != null;
+        const touchesFocus = focusing && (String(e.from) === String(focusId) || String(e.to) === String(focusId));
+        const dimEdge = (presenting && !flowIn) || (focusing && !touchesFocus);
         return (
           <g
             key={i}
-            className={`edge-group ${isSel ? 'sel' : ''}`}
-            style={{ opacity: dimEdge ? 0.2 : 1, transition: 'opacity 0.35s ease' }}
+            className={`edge-group ${isSel ? 'sel' : ''} ${dimEdge ? 'edge-dim' : ''}`}
+            style={{ opacity: dimEdge ? (focusing ? 0.28 : 0.2) : 1, transition: 'opacity 0.35s ease, filter 0.35s ease' }}
           >
             {/* selection glow underlay — follows this edge's own color, not the global theme */}
             {isSel && (
@@ -940,9 +1165,11 @@ function Edges({ process, width, height, editMode, selectedEdgeId, onEdgeClick, 
                 stroke="transparent"
                 strokeWidth="16"
                 strokeLinecap="round"
-                style={{ pointerEvents: 'stroke', cursor: 'pointer' }}
+                style={{ pointerEvents: 'stroke', cursor: isSel ? 'move' : 'pointer' }}
+                onMouseDown={(ev) => { if (isSel && ev.button === 0) startNearestSegDrag(ev, i); }}
                 onClick={(ev) => {
                   ev.stopPropagation();
+                  if (justDragged.current) return;
                   const pt = { left: ev.clientX, right: ev.clientX, top: ev.clientY, bottom: ev.clientY, width: 0, height: 0 };
                   onEdgeClick && onEdgeClick(i, pt);
                 }}
@@ -998,6 +1225,45 @@ function Edges({ process, width, height, editMode, selectedEdgeId, onEdgeClick, 
                   dominantBaseline="central" textAnchor="middle">{labelText}</text>
               </g>
             )}
+            {/* the selected arrow: a small grip on each of its straight lines — drag it to move that line */}
+            {editMode && isSel && !reconnecting && pts && (() => {
+              const base = dragging ? segDrag.base : simplifyRoute(pts);
+              const shown = dragging ? simplifyRoute(pts) : base;
+              const grips = [];
+              for (let k = 1; k <= shown.length - 3; k++) {
+                const a = shown[k], b = shown[k + 1];
+                const horiz = Math.abs(a.y - b.y) < 0.5, vert = Math.abs(a.x - b.x) < 0.5;
+                const len = Math.abs(a.x - b.x) + Math.abs(a.y - b.y);
+                if ((!horiz && !vert) || len < 26) continue;
+                if (dragging && !(segDrag.horiz ? horiz : vert)) continue;
+                // the grip sits in the middle of the line, unless the arrow's label
+                // (Bəli / Xeyr ...) is there: then it moves along the line, clear of it
+                let cx = (a.x + b.x) / 2, cy = (a.y + b.y) / 2;
+                if (hasLabel) {
+                  const clearW = (horiz ? labelW / 2 : 11) + 20;
+                  const near = (x, y) => Math.abs(x - mid.x) < (horiz ? clearW : 22) && Math.abs(y - mid.y) < (horiz ? 22 : clearW);
+                  if (near(cx, cy)) {
+                    const spots = [0.25, 0.75, 0.15, 0.85].map(t => ({ x: a.x + (b.x - a.x) * t, y: a.y + (b.y - a.y) * t }));
+                    const free = spots.find(p => !near(p.x, p.y));
+                    if (free) { cx = free.x; cy = free.y; }
+                    else if (horiz) { cx = mid.x + (cx >= mid.x ? 1 : -1) * clearW; }
+                    else { cy = mid.y + (cy >= mid.y ? 1 : -1) * clearW; }
+                  }
+                }
+                grips.push(
+                  <rect key={`g${k}`} className={`edge-grip ${dragging ? 'on' : ''}`}
+                    x={horiz ? cx - 12 : cx - 4} y={horiz ? cy - 4 : cy - 12}
+                    width={horiz ? 24 : 8} height={horiz ? 8 : 24} rx="4"
+                    stroke={stroke}
+                    style={{ pointerEvents: dragging ? 'none' : 'all', cursor: horiz ? 'ns-resize' : 'ew-resize' }}
+                    onMouseDown={(ev) => ev.button === 0 && startSegDrag(ev, i, k, base)}
+                  >
+                    <title>Sürükləyin: bu xətti yerindən tərpədin</title>
+                  </rect>
+                );
+              }
+              return grips;
+            })()}
             {/* draggable endpoint handles — drag onto a different node to reconnect */}
             {editMode && isSel && (
               <>
@@ -1020,6 +1286,106 @@ function Edges({ process, width, height, editMode, selectedEdgeId, onEdgeClick, 
       })}
     </svg>
   );
+}
+
+/* ====== scrolling the canvas while something is dragged to its edge ====== */
+// Near an edge of the visible area the canvas scrolls that way, slowly at
+// first and a bit faster the closer the pointer gets. Every tick replays the
+// last pointer position, so whatever is held keeps following the pointer.
+const edgeAutoScroll = (() => {
+  const ZONE = 70, MAX = 7;
+  let el = null, vel = null, raf = 0, last = null, tick = null;
+  function loop() {
+    if (!vel || !el) { raf = 0; return; }
+    const bx = el.scrollLeft, by = el.scrollTop;
+    el.scrollLeft += vel.vx;
+    el.scrollTop += vel.vy;
+    if ((el.scrollLeft !== bx || el.scrollTop !== by) && tick && last) tick(last);
+    raf = requestAnimationFrame(loop);
+  }
+  function speed(dist) {            // dist: how far inside the edge zone (0..1)
+    const t = Math.max(0, Math.min(1, dist));
+    return Math.max(1, Math.round(MAX * t * t));
+  }
+  return {
+    update(scroller, e, onTick) {
+      if (!scroller || !e) return;
+      el = scroller;
+      tick = onTick || null;
+      last = {
+        clientX: e.clientX, clientY: e.clientY, buttons: e.buttons, target: e.target,
+        shiftKey: e.shiftKey, altKey: e.altKey, ctrlKey: e.ctrlKey, metaKey: e.metaKey,
+        preventDefault() {}, stopPropagation() {}
+      };
+      const r = scroller.getBoundingClientRect();
+      // the toolbar floats over the top of the canvas: count from its bottom
+      let top = r.top;
+      const bar = document.querySelector('.diagram-toolbar, .editor-toolbar, .edit-toolbar');
+      if (bar) { const b = bar.getBoundingClientRect(); if (b.bottom > top && b.bottom < r.bottom - 100) top = b.bottom; }
+      let vx = 0, vy = 0;
+      if (e.clientX > r.right - ZONE) vx = speed((e.clientX - (r.right - ZONE)) / ZONE);
+      else if (e.clientX < r.left + ZONE) vx = -speed(((r.left + ZONE) - e.clientX) / ZONE);
+      if (e.clientY > r.bottom - ZONE) vy = speed((e.clientY - (r.bottom - ZONE)) / ZONE);
+      else if (e.clientY < top + ZONE) vy = -speed(((top + ZONE) - e.clientY) / ZONE);
+      if (!vx && !vy) { vel = null; return; }
+      vel = { vx, vy };
+      if (!raf) raf = requestAnimationFrame(loop);
+    },
+    stop() {
+      vel = null; tick = null; last = null;
+      if (raf) { cancelAnimationFrame(raf); raf = 0; }
+    }
+  };
+})();
+
+/* ====== dragging one line of an arrow ====== */
+// The route without in-between points on one straight line; the start and end
+// (the node points and their short stubs) always stay.
+function simplifyRoute(pts) {
+  const n = pts.length;
+  const out = [];
+  pts.forEach((p, j) => {
+    const q = { x: p.x, y: p.y, fixed: j <= 1 || j >= n - 2 };
+    const last = out[out.length - 1];
+    if (last && Math.abs(last.x - q.x) < 0.5 && Math.abs(last.y - q.y) < 0.5) { last.fixed = last.fixed || q.fixed; return; }
+    out.push(q);
+    while (out.length >= 3) {
+      const a = out[out.length - 3], b = out[out.length - 2], c = out[out.length - 1];
+      const col = (Math.abs(a.x - b.x) < 0.5 && Math.abs(b.x - c.x) < 0.5) || (Math.abs(a.y - b.y) < 0.5 && Math.abs(b.y - c.y) < 0.5);
+      if (col && !b.fixed) out.splice(out.length - 2, 1); else break;
+    }
+  });
+  return out;
+}
+// Line k (base[k] → base[k+1]) moved sideways by d. A fixed end (a node stub) stays
+// and gets a short connecting line, so the arrow stays attached to its box.
+function moveSegment(base, k, d) {
+  const a = base[k], b = base[k + 1];
+  const horiz = Math.abs(a.y - b.y) < 0.5;
+  const sh = p => (horiz ? { x: p.x, y: p.y + d } : { x: p.x + d, y: p.y });
+  const res = base.slice(0, k).map(p => ({ x: p.x, y: p.y }));
+  if (a.fixed) res.push({ x: a.x, y: a.y });
+  res.push(sh(a), sh(b));
+  if (b.fixed) res.push({ x: b.x, y: b.y });
+  base.slice(k + 2).forEach(p => res.push({ x: p.x, y: p.y }));
+  return res;
+}
+// The bend list pathPoints() draws from. pathPoints walks from the start stub to
+// each bend going across first, then up/down; on a right-angled line every
+// in-between corner can be used as a bend as it is.
+function viaFromPoints(pts) {
+  return pts.slice(2, -2).map(v => ({ x: Math.round(v.x), y: Math.round(v.y) }));
+}
+// the same key effectiveVia() checks: when a box moves later, the arrow is laid out cleanly again
+function viaSignatureOf(from, to, e) {
+  const r = n => `${Math.round(n.x)},${Math.round(n.y)},${Math.round(n.w)},${Math.round(n.h)}`;
+  return `${r(from)}|${r(to)}|${e.s || 'right'}|${e.e || 'left'}`;
+}
+function distToSeg(x, y, a, b) {
+  const dx = b.x - a.x, dy = b.y - a.y;
+  const L = dx * dx + dy * dy || 1;
+  const t = Math.max(0, Math.min(1, ((x - a.x) * dx + (y - a.y) * dy) / L));
+  return Math.hypot(x - (a.x + t * dx), y - (a.y + t * dy));
 }
 
 /* ====== marquee helpers ====== */
@@ -1151,11 +1517,42 @@ function stubPoint(pt, side, dist = STUB) {
   }
 }
 
+// The last straight bit before the arrowhead is longer than the start stub, so
+// a bend never sits right under the tip. It only grows where there is room:
+// never past the previous bend / the start, so no line doubles back.
+// arrowhead (~17 px) + the rounded corner (~10 px) + a visible straight bit
+const END_STUB = 46;
+function endStubLen(e, eSide, ref) {
+  const n = eSide === 'top' ? [0, -1] : eSide === 'bottom' ? [0, 1] : eSide === 'left' ? [-1, 0] : [1, 0];
+  const d = (ref.x - e.x) * n[0] + (ref.y - e.y) * n[1];
+  if (!(d > STUB)) return STUB;
+  return Math.min(END_STUB, d);
+}
+
 function pathPoints(from, to, sSide, eSide, via, sOff = 0, eOff = 0) {
   const s = anchor(from, sSide, sOff);
   const e = anchor(to, eSide, eOff);
   const sStub = stubPoint(s, sSide);
-  const eStub = stubPoint(e, eSide);
+  // an arrow entering from above/below: its last flat run must not sit right
+  // under the arrowhead; push it out to END_STUB when the line before allows
+  if (via && via.length && (eSide === 'top' || eSide === 'bottom')) {
+    const ny = eSide === 'bottom' ? 1 : -1;
+    const last = via[via.length - 1];
+    const prevY = via.length > 1 ? via[via.length - 2].y : sStub.y;
+    const d = (last.y - e.y) * ny;
+    if (d >= 0 && d < END_STUB) {
+      const want = Math.min(END_STUB, Math.max(d, (prevY - e.y) * ny));
+      if (want > d) via = [...via.slice(0, -1), { x: last.x, y: e.y + ny * want }];
+    }
+  }
+
+  // bend before the arrowhead: as far as the previous bend allows (via), or
+  // half way to the start (automatic route)
+  const eRef = via && via.length ? via[via.length - 1] : sStub;
+  const room = via && via.length ? endStubLen(e, eSide, eRef) : endStubLen(e, eSide, {
+    x: e.x + (eRef.x - e.x) / 2, y: e.y + (eRef.y - e.y) / 2
+  });
+  const eStub = stubPoint(e, eSide, room);
 
   if (via && via.length > 0) {
     const pts = [s, sStub];
@@ -1301,8 +1698,13 @@ function trySlideBend(pts, hitIdx, hitBox, boxes, stubStart, stubEnd) {
   const p1 = pts[hitIdx], p2 = pts[hitIdx + 1];
   const segVertical = Math.abs(p1.x - p2.x) < 0.5; // blocked segment runs along y
 
+  // The anchors (first/last point, on the node's side) and the short stubs
+  // right after/before them must never move: sliding them is what produced
+  // slanted segments and arrows that no longer touch their box.
+  const fixedPt = i => i <= 1 || i >= pts.length - 2;
   const tryNeighbor = (feedIdx, sharedIdx, boundaryIdx) => {
     if (feedIdx < 0 || feedIdx > pts.length - 1 || sharedIdx === boundaryIdx) return null;
+    if (fixedPt(feedIdx) || fixedPt(sharedIdx)) return null;
     const feed = pts[feedIdx], shared = pts[sharedIdx];
     const feedVertical = Math.abs(feed.x - shared.x) < 0.5;
     if (feedVertical === segVertical) return null; // not perpendicular — no run to slide
@@ -1402,6 +1804,21 @@ function roundedPath(points, r) {
   return d;
 }
 
+/** Every edge's routed polyline, exactly as drawn (bends, fan-out, avoidance). */
+export function allEdgePoints(process, viaFor, offsets) {
+  const nodeMap = Object.fromEntries((process.nodes || []).map(n => [String(n.id), n]));
+  return (process.edges || []).map((e, i) => {
+    const from = nodeMap[String(e.from)], to = nodeMap[String(e.to)];
+    if (!from || !to) return null;
+    const obstacles = process.nodes.filter(n => String(n.id) !== String(from.id) && String(n.id) !== String(to.id));
+    const off = offsets[i] || { fromOff: 0, toOff: 0 };
+    const via = viaFor(e, i, from, to);
+    let pts = pathPoints(from, to, e.s || 'right', e.e || 'left', via, off.fromOff, off.toOff);
+    if (!via || !via.length) pts = avoidObstacles(pts, obstacles);
+    return pts;
+  });
+}
+
 /* Returns the routed SVG path plus the geometric midpoint of the line,
    used to anchor an edge's text label on top of the arrow. */
 function edgeGeometry(from, to, sSide, eSide, via, obstacles, sOff = 0, eOff = 0) {
@@ -1412,6 +1829,31 @@ function edgeGeometry(from, to, sSide, eSide, via, obstacles, sOff = 0, eOff = 0
   return { d: roundedPath(points, CORNER_R), mid: polylineMidpoint(points) };
 }
 export { edgeGeometry };
+
+// Bend points saved by the AI router carry `viaFor` = where both boxes were
+// when the path was made. Once either box moves or is resized the bends are
+// stale, so the arrow goes back to automatic routing. Hand-placed bends (no
+// viaFor) are used exactly as before.
+export function effectiveVia(e, from, to) {
+  if (!e?.via || !e.via.length) return null;
+  if (!e.viaFor) return e.via;
+  const r = n => `${Math.round(n.x)},${Math.round(n.y)},${Math.round(n.w)},${Math.round(n.h)}`;
+  return e.viaFor === `${r(from)}|${r(to)}|${e.s || 'right'}|${e.e || 'left'}` ? e.via : null;
+}
+
+/** { edgeIndex: via } for router-made arrows whose saved bends are stale. */
+export function stalePaths(process) {
+  try {
+    const byId = new Map((process?.nodes || []).map(n => [String(n.id), n]));
+    return rerouteStale(process, e => {
+      if (!e?.viaFor || !e.via?.length) return false;
+      const a = byId.get(String(e.from)), b = byId.get(String(e.to));
+      return !!a && !!b && !effectiveVia(e, a, b);
+    });
+  } catch {
+    return {};
+  }
+}
 
 // The routed polyline (before corner-rounding) for an edge — used to test
 // whether a not-yet-created arrow would visually cross an existing one.
@@ -1525,3 +1967,4 @@ function MultiNodeMenu({ x, y, count, onClose, onColor, onStyle, onDelete }) {
     </div>
   );
 }
+export { polylineMidpoint as polylineMidpointExport };

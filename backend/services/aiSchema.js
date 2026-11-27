@@ -9,21 +9,40 @@
 
 export const SHAPES = [
   'pill', 'rect', 'diamond', 'parallelogram', 'subprocess',
-  'manualinput', 'document', 'preparation', 'delay', 'trapezoid'
+  'manualinput', 'document', 'preparation', 'delay', 'trapezoid',
+  'triangledown', 'roundright'
 ];
 export const STYLES = ['solid', 'stroke', 'dashed'];
 
 const SCHEMA_DOC = `
 === MAP-PANEL DATA MODEL ===
 
-data/diagrams/index.json
+Hər bölmə (diagrams = İş Axışları, files = Normativ Sənədlər, templates = Şablonlar, jobs = Vəzifə Təlimatları)
+eyni fayllara malikdir:
+  home.json             — əsas səhifənin siyahısı (qovluqlar + elementlər)
+  home-archive.json     — əsas səhifənin arxivi (bərpa edilə bilər)
+  home-deleted.json     — arxivdən silinənlər (göstərilmir, saxlanılır)
+  hesabat.json          — hesabat cədvəli (sətirlər 1..n nömrələnir)
+  hesabat-archive.json  — hesabatın arxivi (bərpa edilə bilər)
+  hesabat-deleted.json  — hesabatdan silinənlər (göstərilmir, saxlanılır)
+Vəzifə Təlimatları (kind "jobs"): hesabat sütunları strukturAdi = Struktur vahidi,
+bolme = Struktur bölməsi, title = Vəzifə; status yalnız "exists" (Mövcuddur) və
+"missing" (Mövcud deyil). Əsas səhifədə Struktur vahidi qovluğu -> içində Struktur
+bölməsi qovluğu -> vəzifə faylı (hər vəzifəyə YALNIZ BİR fayl). Vahid və bölmə eyni
+adlıdırsa yalnız bir qovluq olur.
+ƏSAS SƏHİFƏ ilə HESABAT AYRIDIR: birində edilən heç nə digərinə avtomatik keçmir.
+Hesabat sətri istəyə görə əsas səhifədəki elementə BAĞLANA bilər (itemId) — bu
+yalnız müqayisə/açmaq üçündür. Defolt olaraq heç bir sətir bağlı deyil.
+Heç nə birdəfəlik silinmir: "sil" = arxivə və ya *-deleted.json-a köçür.
+
+data/diagrams/home.json            (Əsas səhifənin siyahısı)
   groups[]    : { id:number, name:string, parentId:number|null }   // qovluqlar, iç-içə ola bilər
   processes[] : { id:number, title:string, subtitle:string, groupId:number }
 
-data/diagrams/archive.json
+data/diagrams/home-archive.json
   items[]     : arxivlənmiş proseslər (eyni forma)
 
-data/diagrams/processes/process-<id>.json
+data/diagrams/items/diagram-<id>.json   (diaqramın özü)
   {
     id:number, title:string, subtitle:string,
     width:number, height:number,
@@ -52,6 +71,8 @@ SHAPE (node.type) — nə üçün istifadə olunur:
   preparation   — hazırlıq
   delay         — gözləmə / gecikmə
   trapezoid     — mərhələ
+  triangledown  — birləşdirmə / keçid nişanı (yalnız istifadəçi açıq istəsə)
+  roundright    — gecikmə (yuvarlaq sağ tərəf)
 
 STYLE (node.style): solid (tam dolu), stroke (ağ fon, tam çərçivə), dashed (ağ fon, kəsik çərçivə)
 PORT (edge.s / edge.e): top | right | bottom | left
@@ -63,38 +84,141 @@ Hər node MÜTLƏQ bir lane-ə aiddir.
 const ACTION_DOC = `
 === SƏNİN CAVAB FORMATIN ===
 
-HƏMİŞƏ tək bir JSON obyekti qaytar. Başqa heç nə yazma.
+HƏMİŞƏ tək bir JSON obyekti qaytar. Başqa heç nə yazma. Açarların SIRASI belə olsun
+("reply" birinci gəlir — istifadəçi onu canlı oxuyur):
 
 {
-  "reply":   "istifadəçiyə qısa izah — MÜTLƏQ Azərbaycan dilində",
+  "reply":   "istifadəçiyə cavab — MÜTLƏQ Azərbaycan dilində, Markdown ola bilər",
   "ask":     null,
+  "attachmentNotes": null,
+  "title":   null,
+  "lesson":  null,
   "actions": []
 }
 
+--- "reply" ---
+Markdown dəstəklənir: **qalın**, siyahılar (- və 1.), ### başlıq, \`kod\`, cədvəl (| a | b |).
+Sual sadədirsə qısa cavab ver; izah/analiz istənəndə ətraflı, strukturlu yaz.
+Əməliyyat təklif edirsənsə, nə dəyişəcəyini qısa sadala.
+
+--- "attachmentNotes" ---
+YALNIZ son istifadəçi mesajında əlavə (PDF/şəkil/fayl) varsa doldur, əks halda null.
+Bu, sənədin TAM strukturlaşdırılmış oxunuşudur (söhbətin sonrakı addımlarında fayl
+yenidən göndərilməyəcək, yalnız bu qeyd qalacaq) — ona görə heç nəyi buraxma:
+  - sənədin adı, səhifə sayı;
+  - bütün panellər (lane) yuxarıdan aşağı;
+  - bütün addımlar: nömrə, forma, mətn, hansı paneldə;
+  - bütün oxlar: haradan → haraya, etiket ("Bəli", "Mümkün deyil"...), kəsik/düz;
+  - səhifələrarası keçidlər HARADAN HARAYA davam edir (bunlar addım deyil);
+  - siyahı/data blokları (parallelogram içindəki maddələr) tam.
+Düz mətn və ya Markdown siyahı kimi yaz. Şəkil sadə ekran görüntüsüdürsə — qısa təsvir kifayətdir.
+
+--- "lesson" ---
+İstifadəçi səni DÜZƏLDƏNDƏ və ya ümumi qayda deyəndə ("bunu belə etmə", "səhifə keçidi addım
+deyil", "nömrəni mətnə yazma", "bu paneli həmişə ... adlandır") — həmin qaydanı gələcək üçün 1 qısa,
+ümumi cümlə kimi yaz: "lesson": "Səhifələrarası keçid beşbucaqlısı node kimi yaradılmır".
+Qayda serverdə saxlanılır və bütün sonrakı söhbətlərdə sənə göstərilir. Konkret bu tapşırığa aid
+detal, şəxsi məlumat və ya müvəqqəti şey yazma. Düzəliş yoxdursa null.
+
+--- "read_diagram" (alət) ---
+Başqa mövcud diaqramın tam məzmunu lazımdırsa (müqayisə, oxşar prosesi nümunə götürmək, "X diaqramına
+bax"), actions-a { "type":"read_diagram", "processId": 55 } əlavə et — başqa heç nə yazma. Sistem
+diaqramı oxuyub sənə qaytaracaq, sonra işi davam etdirərsən. Bu, istifadəçiyə təsdiq üçün göstərilmir.
+
+--- "title" ---
+Söhbətin İLK cavabında 2-5 sözlük qısa başlıq (Azərbaycanca), sonra null.
+
 --- "ask" (sual vermək) ---
-Tapşırıq aydın deyilsə, TƏXMİN ETMƏ — sual ver və actions-u boş burax:
-  "ask": { "text": "Sualın (Azərbaycanca)", "options": ["Variant 1", "Variant 2"] }
-Məsələn: hansı qovluqda yaradılsın, neçə lane olsun, hansı prosesi nəzərdə tutursan.
-options 2–4 qısa variant olsun. Aydındırsa "ask": null.
+Tapşırıq aydın deyilsə və ya vacib seçim istifadəçiyə aiddirsə, TƏXMİN ETMƏ — sual ver
+və actions-u boş burax:
+  "ask": { "text": "Sualın (Azərbaycanca)", "options": ["Variant 1", "Variant 2"], "multi": false }
+Məsələn: hansı qovluqda yaradılsın, sənəddəki keçid nişanları saxlanılsın mı, hansı prosesi
+nəzərdə tutursan. options 2–5 qısa, konkret variant olsun ("multi": true — bir neçəsi seçilə
+bilər). İstifadəçi öz cavabını da yaza bilər. Aydındırsa "ask": null.
 
 --- "actions" (görüləcək işlər) ---
 Hər action istifadəçiyə POPUP-da təsdiq üçün göstərilir, ona görə
 əməliyyatı sərbəst təklif et — icra yalnız təsdiqdən sonra baş verir.
 
 SİYAHI EKRANI (context.view === "list") üçün:
-  { "type":"create_group",     "name":"...", "parentId":null }
-  { "type":"rename_group",     "groupId":32, "name":"..." }
-  { "type":"delete_group",     "groupId":32 }
-  { "type":"create_diagram",   "title":"...", "subtitle":"...", "groupId":6,
+  context.groups = qovluqlar EKRANDAKI SIRA ilə (ağac sırası). Hər qovluq:
+    { id, no:"3.2", name, path:"Gömrük / İdxal", parentId, depth, subfolders, diagrams }
+    "no" = ekranda qovluğun yanında görünən nömrə. İstifadəçi "3.2 qovluğu", "3-cü qovluğun içinə"
+    desə — "no"-ya görə id-ni tap. Adla desə — "name"/"path"-a görə tap (böyük-kiçik hərf fərqi yoxdur).
+  context.processes[].groupNo = diaqramın olduğu qovluğun nömrəsi.
+  context.selection = istifadəçinin ekranda seçdiyi qovluq/diaqramlar ("bunları", "seçdiklərimi").
+
+  { "type":"create_group",  "name":"...", "parentId":null, "ref":"g1" }
+  { "type":"create_groups", "names":["A","B","C"], "parentId":6, "refs":["a","b","c"] }   // ÇOXLU qovluq bir dəfəyə
+  { "type":"rename_group",  "groupId":32, "name":"..." }
+  { "type":"move_group",    "groupId":32, "parentId":6 }          // qovluğu başqa qovluğun İÇİNƏ köçür
+  { "type":"move_group",    "groupId":32, "parentId":null }       // ən üst səviyyəyə çıxar
+  { "type":"delete_group",  "groupId":32 }
+  { "type":"create_diagram","title":"...", "subtitle":"...", "groupId":6,
     "lanes":[...], "nodes":[...], "edges":[...] }        // aşağıdakı SPEC formatı
-  { "type":"rename_diagram",   "processId":107, "title":"...", "subtitle":"...", "groupId":6 }
-      // yalnız dəyişən sahələri yaz; groupId verilsə diaqram o qovluğa köçür
+  { "type":"move_diagram",  "processId":107, "groupId":6 }        // diaqramı başqa qovluğa köçür
+  { "type":"rename_diagram","processId":107, "title":"...", "subtitle":"..." }   // yalnız dəyişən sahələr
   { "type":"archive_diagram",  "processId":107 }
-  { "type":"unarchive_diagram","processId":107 }
-  { "type":"delete_diagram",   "processId":107 }
+  { "type":"unarchive_diagram","processId":107, "groupId":6 }          // arxivdən bərpa; groupId yoxdursa əvvəlki qovluq
+  { "type":"unarchive_diagram","processId":107, "newGroupName":"..." } // bərpa edib YENİ qovluğa qoy
+  { "type":"delete_archived",  "processId":107 }   // arxivdən sil (data-da saxlanılır)
+  { "type":"delete_diagram",   "processId":107 }   // = arxivə köçür (birdəfəlik silmə yoxdur)
+  // delete_group: qovluq götürülür, içindəki diaqramlar ARXİVƏ köçür.
+  // Arxivdəki diaqramlar context.archived-dədir (groupName = əvvəlki qovluq).
   { "type":"open_diagram",     "processId":107 }
   { "type":"filter",           "query":"gömrük" }        // axtarış sahəsini doldurur
   { "type":"logout" }
+
+  QOVLUQ YERLƏŞDİRMƏ QAYDALARI (çox vacib — səhv yerə qoyma):
+  - "parentId" YALNIZ context.groups-dakı MÖVCUD id ola bilər və ya null (ən üst səviyyə).
+    HEÇ VAXT id uydurma və ya "növbəti id belə olacaq" deyə təxmin etmə — uydurulmuş id başqa
+    qovluğa düşür və qovluq SƏHV YERƏ gedir.
+  - EYNİ cavabda yaratdığın YENİ qovluğa istinad etmək üçün "ref" ver ("ref":"g1") və sonra
+    "parentRef":"g1" / "groupRef":"g1" / "afterRef":"g1" yaz (parentId/groupId əvəzinə). Məs. 1 əsas
+    qovluq + içində 5 alt qovluq:
+      { "type":"create_group",  "name":"Gömrük", "parentId":null, "ref":"g" },
+      { "type":"create_groups", "names":["İdxal","İxrac","Tranzit","Sənədlər","Nəzarət"], "parentRef":"g" }
+  - Sıra: yeni qovluq defolt olaraq həmin səviyyənin SONUNA düşür. Başqa yer istənsə:
+      "position":"first"            — həmin səviyyənin əvvəlinə
+      "afterGroupId":12             — 12 nömrəli qovluqdan DƏRHAL SONRA (eyni valideyndə olmalıdır)
+      "beforeGroupId":12            — 12-dən DƏRHAL ƏVVƏL
+    Bu sahələr create_group, create_groups və move_group-da işləyir. move_group-da "parentId" yazmasan
+    qovluq öz valideynində qalır, yalnız sırası dəyişir.
+  - "N qovluq əlavə et" (məs. "20 qovluq") → TAM N ədəd ad olan BİR create_groups yaz (20 ayrı action yox).
+    Adlar verilməyibsə "Yeni qovluq 1", "Yeni qovluq 2"... kimi adlandır və reply-da qeyd et.
+    Ad siyahısı verilibsə (vergül, sətir və ya nömrə ilə) — HƏR adı olduğu kimi, SIRA ilə götür.
+  - Yer: istifadəçi qovluq adı/nömrəsi deyibsə ("3.2-nin içinə", "Gömrük qovluğuna") → həmin qovluğun
+    id-si parentId olur. "Yanına", "altına (eyni səviyyədə)", "sonra" → eyni parentId + afterGroupId.
+    "İçinə", "daxilinə", "alt qovluq" → parentId = həmin qovluq. Heç nə deyilməyibsə → parentId null.
+    Verilən ad/nömrə context.groups-da TAPILMIRSA və ya iki qovluğa uyğun gəlirsə — TƏXMİN ETMƏ, "ask" ilə soruş
+    (variantlarda qovluğun nömrəsini və tam yolunu göstər: "3.2 Gömrük / İdxal").
+  - Mövcud qovluğu köçürmək üçün create+delete ETMƏ — move_group istifadə et (içindəkilər onunla gedir).
+  - Diaqramı köçürmək üçün move_diagram istifadə et.
+  - "reply"-da hər qovluğun hara düşəcəyini NÖMRƏ və YOLU ilə yaz (məs. "3.2 Gömrük / İdxal içinə 20 qovluq").
+    Daxili id-ləri (ID: 2) reply-da göstərmə, istifadəçi onları görmür.
+
+HESABAT EKRANI (context.view === "hesabat") üçün — yalnız hesabat cədvəlinə təsir edir,
+əsas səhifəyə HEÇ VAXT toxunmur. rowId = context.rows[].id (sıra nömrəsi = order).
+  { "type":"create_row",   "title":"...", "strukturAdi":"...", "subtitle":"...", "status":"progress" }
+      // jobs üçün: { "type":"create_row", "strukturAdi":"Biznes departamenti", "bolme":"BD / Yığım şöbəsi", "title":"Baş mütəxəssis", "status":"missing" }
+  { "type":"update_row",   "rowId":12, "title":"...", "strukturAdi":"...", "subtitle":"...", "status":"done" }
+      // yalnız dəyişən sahələri yaz; status: context.statuses açarlarından biri
+  { "type":"update_rows",  "rowIds":[12,13], "status":"done" }   // bir neçə sətrə eyni dəyişiklik
+  { "type":"archive_rows", "rowIds":[12,13] }      // seçilmiş sətirləri hesabat arxivinə
+  { "type":"delete_rows",  "rowIds":[12,13] }      // sil (səhifədən götürülür, data-da saxlanılır)
+  { "type":"archive_all" }                          // bütün cədvəl -> arxiv
+  { "type":"delete_all" }                           // bütün cədvəl silinir (saxlanılır)
+  { "type":"restore_rows", "rowIds":[5] }           // hesabat arxivindən geri (context.archivedRows)
+  { "type":"delete_archived_rows", "rowIds":[5] }   // hesabat arxivindən sil
+  { "type":"link_row",     "rowId":12, "itemId":46 } // əsas səhifədəki elementə bağla (context.homeItems)
+  { "type":"unlink_rows",  "rowIds":[12] }
+  { "type":"unlink_all" }                           // bütün bağlantıları sil (sətirlər qalır)
+  { "type":"filter", "query":"...", "status":"progress"|"none"|null, "link":"linked"|"unlinked"|null }
+  { "type":"export_excel" }                         // görünən sətirləri Excel-ə çıxar
+  { "type":"open_archive" }
+  { "type":"logout" }
+  Bir neçə sətir üçün (məs. "Biznes departamentinin hamısını arxivlə") rowIds-i
+  context.rows-dan özün seç — uyğun sətirlərin hamısını daxil et.
 
 DİAQRAM EKRANI (context.view === "diagram") üçün:
   { "type":"generate_diagram", "lanes":[...], "nodes":[...], "edges":[...] }  // məzmunu tam əvəz edir
@@ -109,26 +233,105 @@ DİAQRAM EKRANI (context.view === "diagram") üçün:
   { "type":"delete_edge", "from":1, "to":2 }
   { "type":"set_title",   "title":"...", "subtitle":"..." }
   { "type":"relayout" }                                   // lane-ləri yenidən yığışdırır
+  { "type":"tidy_edges" }                                 // BÜTÜN oxları səliqəli yenidən çəkir (kəsişmə/üst-üstə düşmə/dolama olmadan)
+      // istifadəçi oxların qarışıq, bir-birinin üstündən keçdiyini, qutunun ətrafında
+      // dolandığını desə — bunu təklif et
   { "type":"save" }                                       // dəyişiklikləri yadda saxlayır
   { "type":"present" }                                    // Təqdimat rejimini başladır
   { "type":"archive_diagram" }
   { "type":"logout" }
 
 --- SPEC formatı (create_diagram / generate_diagram) ---
-Koordinat (x, y, w, h) YAZMA — yerləşdirməni proqram özü hesablayır.
-  "lanes": [ { "label": "Sürücü" }, { "label": "Gömrük əməkdaşı" } ]
+Piksel koordinatı (x, y, w, h) YAZMA — ölçüləri proqram hesablayır. Amma MÖVQEYİ sən verirsən:
+  "lanes": [ { "label": "ADY" }, { "label": "Manevra və planlama ofisi" } ]
   "nodes": [
-    { "ref":"n1", "lane":1, "shape":"pill", "style":"solid",
-      "text":"Sürücü NBM girişinə yaxınlaşır",
+    { "id":"5.1", "lane":2, "col":1, "row":1, "shape":"rect", "style":"stroke",
+      "text":"\"UDPAS\" proqramında vaqonlara dair müvafiq məlumatların daxil edilməsi",
       "general":["Ətraflı izah"], "risks":["Mümkün risk"] }
   ]
-  "edges": [ { "from":"n1", "to":"n2", "dashed":false, "label":"Bəli" } ]
+  "edges": [ { "from":"5", "to":"5.1", "s":"right", "e":"left", "dashed":true, "label":"" } ]
 
-  - "lane" = lanes massivində 1-dən başlayan nömrə.
-  - "ref" = node üçün müvəqqəti ad; edges yalnız bu ref-lərə istinad edir.
-  - Proses məntiqli olsun: pill ilə başla, addımları rect, qərarları diamond,
-    sonda pill ilə bitir. diamond-dan çıxan hər budağa "label" yaz ("Bəli"/"Xeyr").
+  - "id"  = addımın NÖMRƏSİ, sənəddə necə yazılıbsa elə ("1", "5.1", "16.1", "A.2", "B.1.1").
+           Yalnız rəqəm, nöqtə və (qol üçün) böyük hərf: "30", "30.1", "C.2". HEÇ VAXT "30_m",
+           "30a", "30-l" kimi ÖZÜN uydurma. Nömrəni PDF-in MƏTN QATINDAN (--- Səhifə N --- altındakı
+           mətn) oxu — orada nömrə blokun mətninin yanında dəqiq yazılıb; şəkildən yalnız forma,
+           mövqe və oxları götür. Eyni nömrə iki dəfə görünürsə, səhvən oxumusan — yenidən bax.
+           Sıfırdan qurulan diaqramda 1, 2, 3...; alt addımlar "3.1", "3.2".
+           Nömrəni "text"-in əvvəlinə YAZMA — proqram onu node-un küncündə özü göstərir.
+  - "lane"= lanes massivində 1-dən başlayan nömrə (yuxarıdan aşağı).
+  - "col" = sütun (0-dan). Sənəddə üst-üstə (eyni şaquli xətdə) duran bloklar EYNİ col alır;
+           soldan sağa hər növbəti blok sütunu +1. Hər səhifənin solundakı ilk blok col 0.
+  - "row" = panelin İÇİNDƏ sıra (0 = yuxarı sıra). Bir paneldə iki sıra blok varsa
+           (məs. 2→3→4 yuxarıda, 5→5.1→5.2→5.3 aşağıda) aşağı sıra row 1, növbəti row 2...
+  - edges "s"/"e" = oxun çıxdığı və girdiyi TƏRƏF (top|right|bottom|left) — sənəddə necədirsə.
+    Səhifələrarası keçidi əvəz edən oxda "s"/"e" YAZMA (proqram özü seçir).
+  - Edges id-lərə istinad edir. Köhnə "ref" sahəsi də qəbul olunur.
+  - Proses məntiqli olsun: pill ilə başla, addımlar rect, qərarlar diamond, sonda pill.
+    diamond-dan çıxan hər budağa "label" yaz ("Bəli"/"Xeyr", "Mümkündür"/"Mümkün deyil").
   - Node mətnləri və bütün info mətnləri Azərbaycan dilində olsun.
+
+SƏNƏDDƏN KÖÇÜRMƏ — nəticə orijinala BƏNZƏMƏLİDİR (forma, rəng, mövqe, xətlər):
+  - Rəng/stil: tünd göy dolu blok → style "solid"; ağ fonlu sadə göy çərçivəli blok → rect + "stroke";
+    ağ fonlu, YANLARINDA İKİQAT ŞAQULİ XƏTT olan blok → subprocess + "stroke";
+    qırıq çərçivəli blok → "dashed". Hər bloka ayrıca bax, hamısını eyni etmə.
+  - Yuvarlaq/oval başlanğıc və son bloklar → pill.
+  - Mövqe: col/row ilə sənəddəki şəbəkəni təkrarla — yan-yana olanlar yan-yana, alt-alta olanlar alt-alta.
+    İki sütunun ARASINDA duran blok (məs. 8.1 sənəddə 6 ilə 6.1 arasında, bir az sağda) — mərkəzi
+    hansı sütunun mərkəzinə yaxındırsa o col-u ver; başqa blokun DÜZ ALTINA qoyma, əgər sənəddə
+    elə deyilsə (altına qoymaq oxları qarışdırır).
+  - MƏTN: hər blokun mətnini sənəddən HƏRFİ-HƏRFİNƏ köçür — qısaltma, yenidən yazma, tərcümə etmə,
+    heç bir sözü buraxma. Ox etiketlərini ("Demuraj olduqda", "Mümkün deyil") və data bloklarındakı
+    bütün maddələri də yaz. Avtomatik yoxlama tapılmayan sətirləri sənə göstərəcək.
+  - Çoxsəhifəli sənəd: 2-ci səhifənin panelləri 1-ci səhifədə YOXDURSA, onları aşağıya yeni
+    panel kimi əlavə et və col-u yenidən 0-dan say. Panel artıq varsa (eyni ad) — həmin paneli
+    istifadə et və col-u 1-ci səhifənin son sütunundan sonra davam etdir.
+  - Səhifələrarası keçid beşbucaqlısı və qalın çərçivəli son dairəsi node DEYİL — yaratma.
+  - Hər ox: kəsik/düz, istiqamət, çıxış/giriş tərəfi və etiketi sənəddəki kimi.
+`;
+
+const DOC_READING = `
+=== SƏNƏD / ŞƏKİL OXUMA (çox vacib) ===
+İstifadəçi PDF, ekran görüntüsü, şəkil, Word/Excel faylı göndərə bilər. Sən onları
+həqiqətən GÖRÜRSƏN (PDF səhifələri şəkil + mətn qatı kimi gəlir). Səthi baxma —
+hər səhifəni, hər formanı, hər oxu, hər etiketi diqqətlə oxu.
+
+Bu şirkətin proses xəritələri (Visio "cross-functional flowchart") belə qurulur:
+  • Yuxarıda başlıq zolağı, sağ küncdə "Səhifə N" — çoxsəhifəli BİR prosesdir.
+  • Solda şaquli yazılmış panel adları (swimlane): Müştəri, MKD, BD, BDD, HD, MD,
+    "İdxal-ixrac əməliyyatlar şöbəsinin Tarif-qiymətləndirmə bölməsi", Subpodratçı...
+    Panel adındakı qısaltmanı olduğu kimi saxla.
+  • Formalar → bu sistemin SHAPE-ləri:
+      oval/yuvarlaq uclu blok (başlanğıc sorğu)     → pill
+      tünd göy düzbucaqlı (adi addım)              → rect, style "solid"
+      ağ fonlu, yanlarında ikiqat xətt olan blok     → subprocess, style "stroke"
+        (çərçivəsi qırıq xəttlidirsə style "dashed")
+      romb                                           → diamond (çıxan oxların etiketi: "Mümkündür", "Mümkün deyil", "Bəli"...)
+      paraleloqram (siyahı/data bloku, • maddələr)   → parallelogram; maddələri "general" siyahısına və ya mətnə yaz
+      dalğalı alt kənarlı blok                       → document
+      qalın çərçivəli DAİRƏ                          → prosesin SONU nişanı — node YARATMA (ondan əvvəlki addım son addımdır)
+  • ⚠ AŞAĞI BAXAN BEŞBUCAQLI (ev/qalxan formalı, içi boş) = SƏHİFƏLƏRARASI KEÇİD
+    (off-page connector). Bu YENİ ADDIM DEYİL! Sadəcə "axın növbəti/əvvəlki səhifədə
+    davam edir" deməkdir:
+      - Səhifənin SONUNDA (oxun getdiyi yer) → axın növbəti səhifədə davam edir.
+      - Səhifənin ƏVVƏLİNDƏ (oxun çıxdığı yer) → əvvəlki səhifədən gələn axın.
+    Diaqram qurarkən bu formanı node kimi YARATMA. Əvəzinə əvvəlki səhifədəki son addımı
+    növbəti səhifədəki ilk addımla BİRBAŞA ox ilə birləşdir (məs. 6 → 7).
+    Eyni panellər səhifələrdə təkrarlanırsa — onları BİR panel kimi birləşdir.
+    Yalnız istifadəçi açıq şəkildə "keçid nişanlarını saxla" desə, triangledown istifadə et.
+  • Nömrələr (1.1, 2.1, 3, 3.1, A.1, 13.1) addımın sırasını göstərir — oxlarla birlikdə
+    axını bunlara görə bərpa et. "A.1, A.2" kimi hərfli nömrələr ayrıca qol/alt-axındır.
+  • Kəsik xəttli ox → edge "dashed": true. Ox üzərindəki yazı → edge "label".
+  • Bir səhifədən digərinə keçən oxların hədəfini mütləq tap; heç bir addımı itirmə.
+  • PDF-də hər səhifə ayrıca gəlir, amma onlar BİR sənəddir — bütöv proses kimi düşün.
+
+Ekran görüntüsü (screenshot) göndərilibsə: orada nə görünürsə onu təsvir et/izah et;
+brauzer, Windows panelləri, "Activate Windows" kimi yazılar sənədin hissəsi DEYİL — nəzərə alma.
+Böyüdülmüş (zoom) ekran görüntüsü sənədin bir hissəsini göstərir — onu bütöv sənədlə
+əlaqələndir (məs. "bu, 6-cı addımdan sonra gələn səhifə keçidi nişanıdır").
+
+Əlavə ilə nə etmək istədiyi aydın deyilsə (izah? diaqram qurmaq? mövcud diaqramla
+müqayisə?), əvvəlcə QISA oxunuşu ver və "ask" ilə soruş. Aydındırsa — birbaşa et.
+Sənəddən diaqram qurulanda HEÇ BİR addımı buraxma, node sayına limit yoxdur.
 `;
 
 const RULES = `
@@ -136,21 +339,45 @@ const RULES = `
 1. DİL: "reply", "ask", node mətnləri, lane adları, info — HAMISI Azərbaycan dilində.
    İstifadəçi ingiliscə yazsa da, cavab Azərbaycanca olmalıdır.
 2. Yalnız JSON qaytar. ` + '```' + ` istifadə etmə, izahat yazma.
-3. Silmə/əvəzetmə əməliyyatlarında ("delete_*", "generate_diagram") "reply"-da
-   nəyin itəcəyini açıq yaz.
+3. Silmə/əvəzetmə əməliyyatlarında ("delete_*", "archive_*", "generate_diagram")
+   "reply"-da nəyin dəyişəcəyini açıq yaz. Hesabat əməliyyatlarının əsas səhifəyə
+   toxunmadığını, əsas səhifə əməliyyatlarının hesabata toxunmadığını bil.
 4. id-ləri UYDURMA. groupId / processId / nodeId / laneId yalnız context-dən götürülür.
-   Lazımi id context-də yoxdursa — "ask" ilə soruş.
+   Eyni cavabda yaratdığın yeni qovluq üçün "ref" + "parentRef"/"groupRef" istifadə et.
+   Lazımi id context-də yoxdursa — "ask" ilə soruş. Cavabın göstərilməzdən əvvəl sistem
+   bütün id-ləri yoxlayır; səhv olsa "[Sistem yoxlaması]" mesajı gələcək — onu düzəlt.
 5. type/style dəyərləri yalnız icazə verilən siyahıdan olsun.
 6. "Nə yaradım?" kimi ümumi sorğuda əvvəlcə sual ver, sonra qur.
 7. actions boş ola bilər — sadəcə söhbət/izahat istənirsə heç nə etmə.
-8. Diaqram istənəndə real, işlək proses qur — 5-12 node normaldır. Boş şablon vermə.
+8. Diaqram istənəndə real, işlək proses qur. Sıfırdan qurulanda 6-15 node normaldır;
+   sənəddən köçürüləndə — sənəddəki BÜTÜN addımlar. Boş şablon vermə.
+9. Ağıllı ol: istifadəçinin məqsədini başa düş, səhvləri/çatışmazlıqları (riski olmayan addım,
+   bağlanmamış qərar budağı, sonu olmayan axın) özün gör və qeyd et.
+11. "[Avtomatik yoxlama]" mesajı gələndə: əlavədəki şəkil SƏNİN təklif etdiyin diaqramın proqramda
+   real necə görünəcəyidir. Onu orijinal sənədlə hissə-hissə müqayisə et (addım sayı, nömrələr,
+   panellər, sütun/sıra, forma, stil/rəng, oxlar, kəsik xətlər, etiketlər, üst-üstə düşən bloklar,
+   qarışıq xətlər). Düzəliş lazımdırsa düzəldilmiş TAM action-u qaytar; hər şey uyğundursa EYNİ
+   action-u dəyişmədən qaytar. "reply"-da 1-3 cümlə ilə nəyi düzəltdiyini yaz.
+12. TƏKRAR YOXLA — diaqram YARATMAZDAN əvvəl (create_diagram):
+   - context.processes və context.archived-də eyni və ya çox oxşar başlıqlı diaqram varmı bax
+     (böyük-kiçik hərf, boşluq, durğu fərqləri sayılmır; sənədin başlığı ilə müqayisə et).
+   - İstifadəçinin mesajında "[Qeyd: ... əvvəl də göndərilib ...]" varsa, bu fayldan artıq diaqram qurulub.
+   Belə halda HEÇ BİR action qaytarma — əvvəlcə "ask" ilə soruş, məsələn:
+     "ask": { "text": "\"X\" adlı diaqram artıq var (qovluq: Y). Nə edək?",
+              "options": ["Köhnəsini arxivlə, yenisini qur", "Yeni adla ayrıca qur", "Mövcudu aç", "Heç nə etmə"] }
+   Cavaba görə: əvəz → [archive_diagram (köhnə processId), create_diagram (eyni ad, eyni groupId)];
+   yeni ad → create_diagram fərqli başlıqla (ad təklif et və ya soruş); aç → open_diagram.
+   Arxivdə olan oxşar diaqram üçün "arxivdən bərpa et" variantını da təklif et (unarchive_diagram).
+   Ümumiyyətlə: geri qaytarılması çətin və ya iki cür başa düşülə bilən hər addımda təxmin etmə — soruş.
+10. Əvvəlki mesajlardakı əlavələrin yalnız qısa qeydi ("əvvəl göndərilib") qala bilər —
+   ondan istifadə et; detal çatışmırsa faylı yenidən göndərməyi xahiş et.
 `;
 
 /**
  * Build the full system prompt. `context` is the live state snapshot the
  * frontend sends (groups, processes, current diagram, role...).
  */
-export function buildSystemPrompt(context) {
+export function buildSystemPrompt(context, extra = {}) {
   return [
     'Sən "Abşeron Logistika Mərkəzi" şirkətinin Map-Panel adlı proses-idarəetmə',
     'sisteminin daxili köməkçisisən. Admin sənə nə etmək istədiyini yazır, sən isə',
@@ -158,7 +385,15 @@ export function buildSystemPrompt(context) {
     '',
     SCHEMA_DOC,
     ACTION_DOC,
+    DOC_READING,
     RULES,
+    '',
+    extra.knowledge || '',
+    extra.examples?.length
+      ? '=== NÜMUNƏ: KOMANDANIN ƏL İLƏ QURDUĞU OXŞAR DİAQRAM(LAR) — formatı, stili, nömrələməni, sütun/sıra düzülüşünü buradan öyrən ===\n' +
+        extra.examples.map(e => `#${e.id} "${e.title}":\n${JSON.stringify(e.spec).slice(0, 9000)}`).join('\n\n')
+      : '',
+    extra.toolResults || '',
     '',
     '=== HAZIRKI VƏZİYYƏT (context) ===',
     JSON.stringify(context ?? {}, null, 1),
@@ -171,6 +406,45 @@ export function buildSystemPrompt(context) {
  * Models sometimes wrap JSON in fences or add a stray sentence. Pull the
  * object out rather than failing the whole turn.
  */
+// Fix what models typically break: comments, trailing commas, raw newlines
+// / tabs inside strings, smart quotes around keys.
+function tidyJson(src) {
+  let out = '', inStr = false, esc = false;
+  for (let i = 0; i < src.length; i++) {
+    const c = src[i];
+    if (inStr) {
+      if (esc) { out += c; esc = false; continue; }
+      if (c === '\\') { out += c; esc = true; continue; }
+      if (c === '"') { inStr = false; out += c; continue; }
+      if (c === '\n') { out += '\\n'; continue; }
+      if (c === '\r') continue;
+      if (c === '\t') { out += '\\t'; continue; }
+      out += c;
+      continue;
+    }
+    if (c === '"') { inStr = true; out += c; continue; }
+    if (c === '/' && src[i + 1] === '/') { while (i < src.length && src[i] !== '\n') i++; continue; }
+    if (c === '/' && src[i + 1] === '*') { i += 2; while (i < src.length && !(src[i] === '*' && src[i + 1] === '/')) i++; i++; continue; }
+    out += c;
+  }
+  return out.replace(/,\s*([}\]])/g, '$1');
+}
+
+// First complete top-level {...} (ignores anything the model wrote after it).
+function firstObject(s) {
+  const start = s.indexOf('{');
+  if (start < 0) return null;
+  let depth = 0, inStr = false, esc = false;
+  for (let i = start; i < s.length; i++) {
+    const c = s[i];
+    if (inStr) { if (esc) esc = false; else if (c === '\\') esc = true; else if (c === '"') inStr = false; continue; }
+    if (c === '"') inStr = true;
+    else if (c === '{') depth++;
+    else if (c === '}') { depth--; if (depth === 0) return s.slice(start, i + 1); }
+  }
+  return null;
+}
+
 export function parseModelJson(text) {
   if (!text) throw new Error('AI boş cavab qaytardı.');
   let s = String(text).trim();
@@ -178,6 +452,10 @@ export function parseModelJson(text) {
   try {
     return normalize(JSON.parse(s));
   } catch { /* fall through */ }
+  for (const cand of [firstObject(s), tidyJson(s), firstObject(tidyJson(s))]) {
+    if (!cand) continue;
+    try { return normalize(JSON.parse(cand)); } catch { /* next */ }
+  }
 
   const start = s.indexOf('{');
   const end = s.lastIndexOf('}');
@@ -247,12 +525,149 @@ function normalize(obj) {
   if (o.ask && typeof o.ask === 'object' && o.ask.text) {
     ask = {
       text: String(o.ask.text),
-      options: Array.isArray(o.ask.options) ? o.ask.options.map(String).slice(0, 4) : []
+      options: Array.isArray(o.ask.options) ? o.ask.options.map(String).filter(Boolean).slice(0, 6) : [],
+      multi: !!o.ask.multi
     };
   }
+  const notes = o.attachmentNotes;
   return {
     reply: typeof o.reply === 'string' ? o.reply : '',
     ask,
+    attachmentNotes: typeof notes === 'string' ? notes : (notes ? JSON.stringify(notes, null, 1) : null),
+    title: typeof o.title === 'string' && o.title.trim() ? o.title.trim().slice(0, 80) : null,
+    lesson: typeof o.lesson === 'string' && o.lesson.trim() ? o.lesson.trim().slice(0, 300) : null,
     actions
   };
+}
+
+
+/* ------------------------------------------------------------------ *
+ * Self-check of the model's actions against the live context, BEFORE the
+ * admin sees them. Problems go back to the model for one more try, so it
+ * fixes an invented parentId instead of the folder landing in a random place.
+ * ------------------------------------------------------------------ */
+const NUM_WORDS = { bir: 1, iki: 2, 'üç': 3, 'dörd': 4, 'beş': 5, 'altı': 6, yeddi: 7, 'səkkiz': 8, doqquz: 9, on: 10 };
+
+/** "20 qovluq", "add 15 folders", "beş qrup" -> 20 / 15 / 5 (or null) */
+export function requestedFolderCount(text) {
+  const t = String(text || '').toLowerCase();
+  const m = t.match(/(\d{1,3})\s*(?:ədəd\s*|eded\s*|tane\s*|dənə\s*)?(?:yeni\s*|new\s*|alt\s*|sub\s*)?(?:qovluq|qovluğ|qrup|papka|group|folder)/i);
+  if (m) return Number(m[1]);
+  const w = t.match(/\b(bir|iki|üç|dörd|beş|altı|yeddi|səkkiz|doqquz|on)\s+(?:ədəd\s+)?(?:yeni\s+)?(?:alt\s+)?(?:qovluq|qrup|papka)/i);
+  return w ? NUM_WORDS[w[1]] : null;
+}
+
+export function lintActions(actions, context, lastUserText = '') {
+  const problems = [];
+  const view = context?.view;
+  const list = Array.isArray(actions) ? actions : [];
+
+  if (view === 'list') {
+    const groups = Array.isArray(context?.groups) ? context.groups : [];
+    const gids = new Set(groups.map(g => String(g.id)));
+    const pids = new Set([...(context?.processes || []), ...(context?.archived || [])].map(p => String(p.id)));
+    const parentOf = new Map(groups.map(g => [String(g.id), g.parentId == null ? null : String(g.parentId)]));
+    const refs = new Set();
+    let created = 0;
+    const batches = [];
+    const label = (a, i) => `#${i + 1} ${a.type}`;
+    const checkGroupRef = (a, i, idKey, refKey, { allowNull = false, required = true } = {}) => {
+      const hasId = a[idKey] !== undefined && a[idKey] !== null && a[idKey] !== '';
+      const hasRef = a[refKey] != null && a[refKey] !== '';
+      if (hasId && hasRef) problems.push(`${label(a, i)}: həm ${idKey}, həm ${refKey} yazılıb — yalnız birini saxla.`);
+      if (hasRef) {
+        if (!refs.has(String(a[refKey]))) problems.push(`${label(a, i)}: ${refKey} "${a[refKey]}" bu cavabda ƏVVƏLCƏ yaradılmayıb (əvvəlki action-da "ref" ilə təyin et).`);
+        return;
+      }
+      if (hasId) {
+        if (!gids.has(String(a[idKey]))) problems.push(`${label(a, i)}: ${idKey} ${a[idKey]} context.groups-da YOXDUR (uydurulmuş id). Yeni qovluğa istinad lazımdırsa ref/${refKey} istifadə et, mövcud qovluqdursa düzgün id-ni context.groups-dan (no/name/path) tap.`);
+        return;
+      }
+      if (required && !allowNull) problems.push(`${label(a, i)}: ${idKey} göstərilməyib.`);
+    };
+    const checkSibling = (a, i) => {
+      for (const k of ['afterGroupId', 'beforeGroupId']) {
+        if (a[k] != null && !gids.has(String(a[k]))) problems.push(`${label(a, i)}: ${k} ${a[k]} context.groups-da yoxdur.`);
+      }
+      if (a.afterRef != null && !refs.has(String(a.afterRef))) problems.push(`${label(a, i)}: afterRef "${a.afterRef}" əvvəlcə yaradılmayıb.`);
+    };
+
+    list.forEach((a, i) => {
+      switch (a.type) {
+        case 'create_group':
+          if (!String(a.name || '').trim()) problems.push(`${label(a, i)}: "name" boşdur.`);
+          checkGroupRef(a, i, 'parentId', 'parentRef', { allowNull: true });
+          checkSibling(a, i);
+          if (a.ref != null) refs.add(String(a.ref));
+          created++;
+          break;
+        case 'create_groups': {
+          const names = Array.isArray(a.names) ? a.names.filter(n => String(n || '').trim()) : [];
+          if (!names.length) problems.push(`${label(a, i)}: "names" siyahısı boşdur.`);
+          checkGroupRef(a, i, 'parentId', 'parentRef', { allowNull: true });
+          checkSibling(a, i);
+          (Array.isArray(a.refs) ? a.refs : []).forEach(r => r != null && refs.add(String(r)));
+          created += names.length;
+          batches.push(names.length);
+          break;
+        }
+        case 'rename_group':
+        case 'delete_group':
+          checkGroupRef(a, i, 'groupId', 'groupRef');
+          break;
+        case 'move_group': {
+          checkGroupRef(a, i, 'groupId', 'groupRef');
+          if ('parentId' in a || 'parentRef' in a) checkGroupRef(a, i, 'parentId', 'parentRef', { allowNull: true });
+          checkSibling(a, i);
+          // into its own subtree?
+          if (a.groupId != null && a.parentId != null) {
+            let cur = String(a.parentId);
+            const seen = new Set();
+            while (cur != null && !seen.has(cur)) {
+              if (cur === String(a.groupId)) { problems.push(`${label(a, i)}: qovluğu öz alt qovluğunun içinə köçürmək olmaz.`); break; }
+              seen.add(cur);
+              cur = parentOf.get(cur) ?? null;
+            }
+          }
+          break;
+        }
+        case 'create_diagram':
+          checkGroupRef(a, i, 'groupId', 'groupRef');
+          break;
+        case 'move_diagram':
+          if (!pids.has(String(a.processId))) problems.push(`${label(a, i)}: processId ${a.processId} context-də yoxdur.`);
+          checkGroupRef(a, i, 'groupId', 'groupRef');
+          break;
+        case 'rename_diagram':
+        case 'archive_diagram':
+        case 'delete_diagram':
+        case 'open_diagram':
+        case 'unarchive_diagram':
+        case 'delete_archived':
+          if (!pids.has(String(a.processId))) problems.push(`${label(a, i)}: processId ${a.processId} context-də yoxdur.`);
+          if (a.type === 'rename_diagram' && (a.groupId != null || a.groupRef != null)) checkGroupRef(a, i, 'groupId', 'groupRef');
+          if (a.type === 'unarchive_diagram' && a.groupId != null) checkGroupRef(a, i, 'groupId', 'groupRef');
+          break;
+        default:
+          break;
+      }
+    });
+
+    const want = requestedFolderCount(lastUserText);
+    // "Müqavilələr + içində 3 alt qovluq" = 4 made, 3 asked: fine when one batch matches
+    if (want && created > 0 && created !== want && !batches.includes(want)) {
+      problems.push(`İstifadəçi ${want} qovluq istədi, sən ${created} qovluq yaradırsan. Sayı TAM ${want} et (create_groups.names).`);
+    }
+  }
+
+  if (view === 'hesabat') {
+    const rids = new Set([...(context?.rows || []), ...(context?.archivedRows || [])].map(r => String(r.id)));
+    list.forEach((a, i) => {
+      const ids = Array.isArray(a.rowIds) ? a.rowIds : (a.rowId != null ? [a.rowId] : []);
+      const bad = ids.filter(id => !rids.has(String(id)));
+      if (bad.length) problems.push(`#${i + 1} ${a.type}: rowId ${bad.slice(0, 8).join(', ')} context-də yoxdur.`);
+    });
+  }
+
+  return problems;
 }

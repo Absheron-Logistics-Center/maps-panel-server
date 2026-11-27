@@ -1,20 +1,29 @@
 import { useState, useEffect, useRef } from 'react';
 import { LogoFull } from './Logo.jsx';
 import {
-  Search, LogOut, Plus, Loader2, Trash2, ChevronLeft,
+  Search, LogOut, Plus, Loader2, ChevronLeft,
   ChevronRight, ChevronDown, ChevronsDownUp, ChevronsUpDown,
   Folder, FolderOpen, FolderPlus, Pencil, Edit3, GripVertical, Save, Check, Undo2
 } from './icons.jsx';
-import { Archive, ArchiveRestore, FileSpreadsheet } from 'lucide-react';
-import { api, setToken } from '../api/client.js';
+import { Archive, ArchiveRestore, FileSpreadsheet, Trash2, Copy, MoreHorizontal, FileText, FileJson } from 'lucide-react';
+import './homeArchive.css';
+import RestoreDialog from './RestoreDialog.jsx';
+import ArchiveSection from './ArchiveSection.jsx';
+import { useMarquee, MarqueeLayer } from './MarqueeSelect.jsx';
+import GroupExportDialog from './GroupExportDialog.jsx';
+import { canHesabat } from '../access.js';
+import { leave, expectArrival } from '../lib/motion.js';
+import { loadGroupHesabat, downloadGroupHesabatExcel, downloadGroupHesabatWord } from './groupHesabat.js';
+import { api, setToken, logActivityLogout } from '../api/client.js';
 import NameModal from './NameModal.jsx';
 import TitleEditButton from './TitleEditButton.jsx';
-import { StatusControl } from './Status.jsx';
+import { StatusControl, PROCESS_STATUS_META } from './Status.jsx';
 import { importDiagramFromExcel, downloadTemplate } from './excel.js';
 import { importDiagramFromJson } from './diagramExport.js';
 import AiButton from './ai/AiButton.jsx';
 import { useLabels } from '../labels/LabelsContext.jsx';
-import AiSidebar from './ai/AiSidebar.jsx';
+import { AiBinding, useAi } from './ai/AiHost.jsx';
+import Collapse from '../feel/Collapse.jsx';
 import { buildFromSpec } from './ai/aiBuild.js';
 
 function fmtTime(d) {
@@ -50,6 +59,17 @@ function ancestorGroupIds(groupId, gs) {
   return ids;
 }
 
+// a page with a "W": the Word download in the folder menu
+function WordIcon() {
+  return (
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+      <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+      <path d="M14 2v6h6" />
+      <path d="M8 12.5l1.3 5 1.7-4.2 1.7 4.2 1.3-5" />
+    </svg>
+  );
+}
+
 export default function Home({ onOpen, onLogout, onBack, onOpenSheets, focusProcessId }) {
   const { t, tByText, rawByText, LabelPen } = useLabels();
   const [now, setNow] = useState(new Date());
@@ -66,7 +86,19 @@ export default function Home({ onOpen, onLogout, onBack, onOpenSheets, focusProc
   const [busy, setBusy] = useState(false);
   const [settings, setSettings] = useState(null);
   const [pendingArchive, setPendingArchive] = useState(null); // process id awaiting confirm
-  const [aiOpen, setAiOpen] = useState(false);
+  const [restoreItem, setRestoreItem] = useState(null); // archived item in the restore dialog
+  const [groupMenu, setGroupMenu] = useState(null);     // group id whose ⋯ menu is open
+  const [exportFor, setExportFor] = useState(null);     // { group, format } for the download dialog
+  const [hesabatBusy, setHesabatBusy] = useState(null); // group id whose hesabat is being downloaded
+  const [copiedId, setCopiedId] = useState(null);
+  const [armed, setArmed] = useState(null); // 'g:<id>' | 'p:<id>' — dragging only starts from the grip
+  useEffect(() => {
+    const off = () => setArmed(null);
+    window.addEventListener('mouseup', off);
+    return () => window.removeEventListener('mouseup', off);
+  }, []);
+  const selecting = () => !!(window.getSelection && String(window.getSelection()).trim());
+  const { open: aiOpen, setOpen: setAiOpen } = useAi();
   const [sheetOptions, setSheetOptions] = useState([]);
   const searchInputRef = useRef(null);
   // ---- restoring position on return from a diagram (fix 15) ----
@@ -124,6 +156,93 @@ export default function Home({ onOpen, onLogout, onBack, onOpenSheets, focusProc
   const role = localStorage.getItem('role');
   const isViewer = role === 'viewer';
   const isAdmin = role === 'admin' || role === 'editor_2';
+  const mq = useMarquee(isAdmin);
+  const [mqBusy, setMqBusy] = useState(false);
+  // What the selection really covers: top folders (a subfolder of a selected
+  // folder is already inside it) and items that are not inside those folders.
+  function selectionScope() {
+    const gSel = new Set(mq.groupIds());
+    const roots = [...gSel].filter(id => {
+      let g = groups.find(x => x.id === id);
+      while (g && g.parentId != null) { if (gSel.has(g.parentId)) return false; g = groups.find(x => x.id === g.parentId); }
+      return !!groups.find(x => x.id === id);
+    });
+    const inFolders = new Set(roots.flatMap(id => collectDescendantGroupIds(id, groups)));
+    const folderItems = processes.filter(p => inFolders.has(Number(p.groupId)));
+    const items = mq.itemIds().map(id => processes.find(p => p.id === id)).filter(p => p && !inFolders.has(Number(p.groupId)));
+    return { roots, inFolders, folderItems, items };
+  }
+  function describe({ roots, folderItems, items }) {
+    return [items.length ? `${items.length} diaqram` : '', roots.length ? `${roots.length} qovluq (içində ${folderItems.length} diaqram)` : ''].filter(Boolean).join(' və ');
+  }
+  function dropFolders(roots, inFolders) {
+    if (!roots.length) return;
+    setGroups(prev => prev.filter(x => !inFolders.has(x.id)));
+    setProcesses(prev => prev.filter(p => !inFolders.has(Number(p.groupId))));
+    setDirty(true); // saved by auto-save; the backend archives what was inside
+  }
+  async function archiveSelected() {
+    const sc = selectionScope();
+    if (!sc.items.length && !sc.roots.length) return;
+    if (!confirm(`${describe(sc)} arxivə köçürülsün?\nOradan bərpa etmək olar.`)) return;
+    setMqBusy(true);
+    // everything selected falls, one after another, then the list closes up
+    const moves = [...sc.roots.map(g => `[data-sel="g:${g.id}"]`), ...sc.items.map(p => `[data-sel="p:${p.id}"]`)]
+      .map((sel, i) => leave(sel, 'fall', { delay: i * 70 }));
+    [...sc.items, ...sc.folderItems].forEach((p, i) => expectArrival(`[data-arch="${p.id}"]`, 'drop', { delay: Math.min(i, 8) * 110 }));
+    try {
+      for (const p of sc.items) await api.archiveProcess(p.id);
+      await Promise.all(moves.map(m => m.done));
+      const gone = new Set(sc.items.map(p => p.id));
+      setProcesses(prev => prev.filter(p => !gone.has(p.id)));
+      dropFolders(sc.roots, sc.inFolders);
+      mq.clear();
+      if (!sc.roots.length) await load();
+    } catch (err) { moves.forEach(m => m.undo()); alert('Arxivə köçürülə bilmədi: ' + err.message); load(); }
+    finally { setMqBusy(false); }
+  }
+  // every diagram in the order the page shows them: a folder's subfolders first, then its own diagrams
+  function diagramsInScreenOrder() {
+    const out = [];
+    const walk = (pid) => childGroupsOf(pid).forEach(g => { walk(g.id); itemsOfGroup(g.id).forEach(p => out.push(p)); });
+    walk(null);
+    return out;
+  }
+  // the hesabat rows of everything selected (folders with their subfolders, and single diagrams), in one Excel
+  async function exportSelectedHesabat() {
+    const sc = selectionScope();
+    if (!sc.items.length && !sc.roots.length) return;
+    setMqBusy(true);
+    try {
+      const picked = new Set([...sc.folderItems, ...sc.items].map(p => p.id));
+      const diagrams = diagramsInScreenOrder().filter(p => picked.has(p.id));
+      const folders = groups.filter(g => diagrams.some(p => Number(p.groupId) === Number(g.id)));
+      const data = await loadGroupHesabat({ folders, diagrams, t, tByText });
+      if (!data.rows.length) { alert('Seçilənlər üçün hesabatda sətir tapılmadı.'); return; }
+      const one = sc.roots.length === 1 && !sc.items.length ? groups.find(g => g.id === sc.roots[0]) : null;
+      await downloadGroupHesabatExcel({ name: one ? one.name : `Seçilmiş ${sc.roots.length + sc.items.length}` }, data);
+    } catch (err) { alert('Hesabat yüklənmədi: ' + (err.message || err)); }
+    finally { setMqBusy(false); }
+  }
+  async function deleteSelected() {
+    const sc = selectionScope();
+    const all = [...sc.items, ...sc.folderItems];
+    if (!all.length && !sc.roots.length) return;
+    if (!confirm(`${describe(sc)} silinsin?\n\nSəhifədən götürülür; nüsxəsi silinənlər faylında (data / Mongo) saxlanılır.`)) return;
+    setMqBusy(true);
+    const moves = [...sc.roots.map(g => `[data-sel="g:${g.id}"]`), ...sc.items.map(p => `[data-sel="p:${p.id}"]`)]
+      .map((sel, i) => leave(sel, 'trash', { delay: i * 70 }));
+    try {
+      for (const p of all) { await api.archiveProcess(p.id); await api.deleteArchivedProcess(p.id); }
+      await Promise.all(moves.map(m => m.done));
+      const gone = new Set(all.map(p => p.id));
+      setProcesses(prev => prev.filter(p => !gone.has(p.id)));
+      dropFolders(sc.roots, sc.inFolders);
+      mq.clear();
+      if (!sc.roots.length) await load();
+    } catch (err) { moves.forEach(m => m.undo()); alert('Silinə bilmədi: ' + err.message); load(); }
+    finally { setMqBusy(false); }
+  }
 
   useEffect(() => {
     const t = setInterval(() => setNow(new Date()), 1000);
@@ -200,6 +319,7 @@ export default function Home({ onOpen, onLogout, onBack, onOpenSheets, focusProc
   }
 
   function logout() {
+    logActivityLogout();
     setToken(null);
     localStorage.removeItem('role');
     localStorage.removeItem('username');
@@ -399,18 +519,22 @@ export default function Home({ onOpen, onLogout, onBack, onOpenSheets, focusProc
     setModal(null);
     setDirty(true);
   }
-  function deleteGroup(g) {
+  async function deleteGroup(g) {
     const count = itemsOfGroup(g.id).length;
     const subCount = childGroupsOf(g.id).length;
-    let msg = `"${g.name}" qrupunu silmək istəyirsiniz?`;
+    let msg = `"${g.name}" qovluğu siyahıdan götürülsün?`;
     if (count || subCount) {
-      msg = `"${g.name}" qrupunu`
-        + (subCount ? ` və ${subCount} alt qrupunu` : '')
-        + (count ? ` və içindəki ${count} diaqramı` : '')
-        + ` silmək istəyirsiniz? "Yadda saxla"ya basana qədər tətbiq olunmayacaq.`;
+      msg = `"${g.name}" qovluğu`
+        + (subCount ? ` və ${subCount} alt qovluğu` : '')
+        + ` siyahıdan götürülsün?`
+        + (count ? ` İçindəki ${count} diaqram ARXİVƏ köçürüləcək (oradan bərpa etmək olar).` : '');
     }
     if (!confirm(msg)) return;
     const allIds = collectDescendantGroupIds(g.id, groups);
+    // the folder falls; its diagrams land in the archive once it is saved
+    processes.filter(p => allIds.includes(Number(p.groupId)))
+      .forEach((p, i) => expectArrival(`[data-arch="${p.id}"]`, 'drop', { delay: Math.min(i, 8) * 110, within: 20000 }));
+    await leave(`[data-sel="g:${g.id}"]`, 'fall').done;
     setGroups(prev => prev.filter(x => !allIds.includes(x.id)));
     setProcesses(prev => prev.filter(p => !allIds.includes(Number(p.groupId))));
     setDirty(true);
@@ -593,15 +717,6 @@ export default function Home({ onOpen, onLogout, onBack, onOpenSheets, focusProc
     setModal(null);
     await load();
   }
-  async function deleteProcess(e, p) {
-    e.stopPropagation();
-    if (!confirm(`"${p.title}" diaqramını silmək istəyirsiniz? Geri alına bilməz.`)) return;
-    try {
-      await api.deleteProcess(p.id);
-      setProcesses(prev => prev.filter(x => x.id !== p.id));
-    } catch (err) { alert('Silinə bilmədi: ' + err.message); }
-  }
-
   async function changeStatus(p, status) {
     setProcesses(prev => prev.map(x => x.id === p.id ? { ...x, status } : x));
     try { await api.setProcessStatus(p.id, status); }
@@ -619,143 +734,352 @@ export default function Home({ onOpen, onLogout, onBack, onOpenSheets, focusProc
   }
   async function confirmArchive(e, p) {
     e.stopPropagation();
+    const move = leave(`[data-sel="p:${p.id}"]`, 'fall');
     try {
       await api.archiveProcess(p.id);
+      await move.done;
       setPendingArchive(null);
+      expectArrival(`[data-arch="${p.id}"]`, 'drop');
       await load();
       setArchiveOpen(true);
-    } catch (err) { alert('Arxivə köçürülə bilmədi: ' + err.message); }
+    } catch (err) { move.undo(); alert('Arxivə köçürülə bilmədi: ' + err.message); }
   }
-  async function unarchiveProcess(e, p) {
-    e.stopPropagation();
-    try {
-      await api.unarchiveProcess(p.id);
-      await load();
-    } catch (err) { alert('Bərpa edilə bilmədi: ' + err.message); }
-  }
+  // Delete from the archive: off the page; a copy stays in data/ + Mongo.
   async function deleteArchived(e, p) {
     e.stopPropagation();
-    if (!confirm(`"${p.title}" diaqramını tamamilə silmək istəyirsiniz? Geri alına bilməz.`)) return;
+    if (!confirm(`"${p.title || 'Diaqram'}" arxivdən silinsin?`)) return;
+    const move = leave(`[data-arch="${p.id}"]`, 'trash');
     try {
-      await api.deleteProcess(p.id);
+      await api.deleteArchivedProcess(p.id);
+      await move.done;
       setArchived(prev => prev.filter(x => x.id !== p.id));
-    } catch (err) { alert('Silinə bilmədi: ' + err.message); }
+    } catch (err) { move.undo(); alert('Silinə bilmədi: ' + err.message); }
   }
+  // Opens the "where should it go back?" dialog
+  function unarchiveProcess(e, p) {
+    e.stopPropagation();
+    setRestoreItem(p);
+  }
+  async function confirmRestore(target) {
+    const p = restoreItem;
+    setRestoreItem(null);                       // the window goes, so the row can be seen rising
+    const move = leave(`[data-arch="${p.id}"]`, 'float');
+    let r;
+    try { r = await api.unarchiveProcess(p.id, target); }
+    catch (err) { move.undo(); alert('Bərpa olunmadı: ' + err.message); return; }
+    await move.done;
+    expectArrival(`[data-sel="p:${p.id}"]`, 'rise');
+    await load();
+    const gid = r?.groupId;
+    if (gid != null) {
+      setExpanded(prev => ({ ...prev, [gid]: true }));
+      setHighlightId(p.id);
+      setTimeout(() => setHighlightId(null), 2500);
+      requestAnimationFrame(() => setTimeout(() => itemRefs.current[p.id]?.scrollIntoView({ block: 'center', behavior: 'smooth' }), 150));
+    }
+  }
+  // for the live cursors: the folders a diagram sits in (nearest first), to light up
+  // the folder of a diagram someone has open when that folder is closed here
+  useEffect(() => {
+    window.__mpFoldersOf = (id) => {
+      const p = processes.find(x => Number(x.id) === Number(id));
+      const out = [];
+      const seen = new Set();
+      let gid = p?.groupId;
+      while (gid != null && !seen.has(Number(gid))) {
+        seen.add(Number(gid)); out.push(gid);
+        const g = groups.find(x => Number(x.id) === Number(gid));
+        gid = g ? normPid(g) : null;
+      }
+      return out;
+    };
+    return () => { delete window.__mpFoldersOf; };
+  }, [processes, groups]);
 
   /* ---------- AI köməkçi ---------- */
   // Rebuilt on every turn (not memoised) so the model never reasons about a
   // group/process id that was renamed or deleted a moment ago.
+  // Folders go in screen (tree) order with the same number the admin sees
+  // next to them ("3.2") and their full path, so "put it in 3.2" or "inside
+  // Gömrük" maps to the right id instead of a guessed one.
   function aiContext() {
+    const byId = new Map(groups.map(g => [Number(g.id), g]));
+    const pathOf = (g) => {
+      const names = [];
+      let cur = g; const seen = new Set();
+      while (cur && !seen.has(cur.id)) { seen.add(cur.id); names.unshift(cur.name); const pid = normPid(cur); cur = pid != null ? byId.get(pid) : null; }
+      return names.join(' / ');
+    };
+    const tree = [];
+    const walk = (pid, depth) => {
+      childGroupsOf(pid).forEach(g => {
+        tree.push({
+          id: g.id, no: groupNumber(g), name: g.name, path: pathOf(g), parentId: normPid(g), depth,
+          subfolders: childGroupsOf(g.id).length,
+          diagrams: processes.filter(p => Number(p.groupId) === Number(g.id)).length
+        });
+        walk(g.id, depth + 1);
+      });
+    };
+    walk(null, 0);
+    const noOf = new Map(tree.map(g => [Number(g.id), g.no]));
+    let selection = null;
+    try {
+      const sg = mq.groupIds(), si = mq.itemIds();
+      if (sg.length || si.length) selection = { groupIds: sg, processIds: si };
+    } catch { /* no marquee */ }
     return {
       view: 'list',
       role,
-      groups: groups.map(g => ({ id: g.id, name: g.name, parentId: normPid(g) })),
-      processes: processes.map(p => ({ id: p.id, title: p.title, subtitle: p.subtitle, groupId: p.groupId })),
-      archived: archived.map(p => ({ id: p.id, title: p.title, subtitle: p.subtitle })),
+      groups: tree,
+      processes: processes.map(p => ({ id: p.id, title: p.title, subtitle: p.subtitle, groupId: p.groupId, groupNo: noOf.get(Number(p.groupId)) || null })),
+      archived: archived.map(p => ({ id: p.id, title: p.title, subtitle: p.subtitle, groupName: p.groupName || '' })),
+      selection,
+      openFolders: tree.filter(g => expanded[g.id]).map(g => g.id),
+      note: 'Əsas səhifə hesabatdan AYRIDIR. Silmə = arxivə köçürmə; arxivdən silinən data-da saxlanılır.',
       unsavedFolderChanges: dirty,
       currentSearch: query || null,
       hint: 'Bu, diaqramların siyahı ekranıdır. Diaqramın daxili node-larını dəyişmək üçün əvvəlcə open_diagram istifadə et.'
     };
   }
 
+  // Runs an approved batch against the server, one step after another, on a
+  // working copy of the folder list — so a folder made in step 1 really exists
+  // (with its real id) when step 2 puts 20 subfolders inside it. Folder
+  // positions are applied exactly (first / after X / before X / last).
   async function runAiActions(actions) {
     const log = [];
     let needsReload = false;
     let openAfter = null;
+    const touched = new Set();      // folders to show open afterwards
+    const madeNew = [];             // ids of folders created now
+
+    // anything still staged by hand goes to the server first
+    if (dirty) {
+      setSaving(true);
+      try { await doFlush(); } catch (e) { log.push('Xəta: yadda saxlanmamış qovluq dəyişiklikləri göndərilmədi. ' + e.message); setSaving(false); return log; }
+      setSaving(false);
+      needsReload = true;
+    }
+
+    let gs = [];
+    const fresh = async () => {
+      const data = await api.listProcesses();
+      gs = (data.groups || []).map(g => ({ id: Number(g.id), name: g.name, parentId: normPid(g) }));
+    };
+    const hasFolderWork = actions.some(a => /group|create_diagram|move_diagram|rename_diagram|unarchive/.test(a.type));
+    if (hasFolderWork) await fresh();
+
+    const refs = new Map();
+    const gName = (id) => gs.find(g => g.id === Number(id))?.name || `#${id}`;
+    const exists = (id) => gs.some(g => g.id === Number(id));
+    // id | ref -> real id; undefined = not given, null = top level, NaN = broken
+    function resolve(a, idKey, refKey) {
+      if (a[refKey] != null && a[refKey] !== '') {
+        const v = refs.get(String(a[refKey]));
+        return v == null ? NaN : v;
+      }
+      if (!(idKey in a)) return undefined;
+      if (a[idKey] === null || a[idKey] === '' || a[idKey] === 0) return null;
+      const n = Number(a[idKey]);
+      return exists(n) ? n : NaN;
+    }
+    let orderChanged = false;
+    // put `ids` (in this order) at the asked spot among their siblings
+    function place(ids, a) {
+      const after = a.afterRef != null ? refs.get(String(a.afterRef)) : (a.afterGroupId != null ? Number(a.afterGroupId) : null);
+      const before = a.beforeGroupId != null ? Number(a.beforeGroupId) : null;
+      const first = a.position === 'first';
+      if (after == null && before == null && !first) return; // default: last, already true for new ones
+      const moving = ids.map(id => gs.find(g => g.id === id)).filter(Boolean);
+      if (!moving.length) return;
+      const pid = moving[0].parentId;
+      const rest = gs.filter(g => !ids.includes(g.id));
+      const sibs = rest.filter(g => g.parentId === pid);
+      let at;
+      if (after != null && sibs.some(g => g.id === after)) at = rest.findIndex(g => g.id === after) + 1;
+      else if (before != null && sibs.some(g => g.id === before)) at = rest.findIndex(g => g.id === before);
+      else if (first && sibs.length) at = rest.findIndex(g => g.id === sibs[0].id);
+      else return;
+      rest.splice(at, 0, ...moving);
+      gs = rest;
+      orderChanged = true;
+    }
+    function isInside(child, ancestor) {
+      let cur = gs.find(g => g.id === child); const seen = new Set();
+      while (cur && !seen.has(cur.id)) { if (cur.id === ancestor) return true; seen.add(cur.id); cur = gs.find(g => g.id === cur.parentId); }
+      return false;
+    }
+    const where = (pid) => pid == null ? 'əsas siyahıda' : `"${gName(pid)}" içində`;
 
     for (const a of actions) {
-      switch (a.type) {
-        case 'create_group': {
-          // Staged exactly like the manual "Yeni qrup" flow — it lands in the
-          // tree straight away and goes to the server on "Hamısını yadda saxla".
-          const tempId = nextTempId();
-          setGroups(prev => [...prev, { id: tempId, name: a.name, parentId: a.parentId ?? null }]);
-          setExpanded(prev => ({ ...prev, [tempId]: true }));
-          setDirty(true);
-          log.push(`Qovluq yaradıldı: "${a.name}" (hələ yadda saxlanmayıb)`);
-          break;
+      try {
+        switch (a.type) {
+          case 'create_group':
+          case 'create_groups': {
+            const names = a.type === 'create_groups'
+              ? (Array.isArray(a.names) ? a.names : []).map(n => String(n || '').trim()).filter(Boolean)
+              : [String(a.name || '').trim()].filter(Boolean);
+            if (!names.length) { log.push('Xəta: qovluq adı verilməyib.'); break; }
+            const pid = resolve(a, 'parentId', 'parentRef');
+            if (Number.isNaN(pid)) { log.push(`Xəta: "${names[0]}" üçün göstərilən valideyn qovluq tapılmadı. Səhv yerə düşməsin deyə heç nə yaradılmadı.`); break; }
+            const parent = pid ?? null;
+            const ids = [];
+            for (let k = 0; k < names.length; k++) {
+              const g = await api.createGroup(names[k], parent);
+              const id = Number(g.id);
+              gs.push({ id, name: g.name, parentId: parent });
+              ids.push(id);
+              madeNew.push(id);
+              const ref = a.type === 'create_groups' ? a.refs?.[k] : a.ref;
+              if (ref != null) refs.set(String(ref), id);
+            }
+            place(ids, a);
+            if (parent != null) touched.add(parent);
+            log.push(names.length === 1
+              ? `Qovluq yaradıldı: "${names[0]}", ${where(parent)}`
+              : `${names.length} qovluq yaradıldı, ${where(parent)}`);
+            needsReload = true;
+            break;
+          }
+          case 'rename_group': {
+            const gid = resolve(a, 'groupId', 'groupRef');
+            if (gid == null || Number.isNaN(gid)) { log.push('Xəta: adı dəyişiləcək qovluq tapılmadı.'); break; }
+            await api.renameGroup(gid, a.name);
+            const g = gs.find(x => x.id === gid); if (g) g.name = a.name;
+            log.push(`Qovluq adlandırıldı: "${a.name}"`);
+            needsReload = true;
+            break;
+          }
+          case 'move_group': {
+            const gid = resolve(a, 'groupId', 'groupRef');
+            if (gid == null || Number.isNaN(gid)) { log.push('Xəta: köçürüləcək qovluq tapılmadı.'); break; }
+            const g = gs.find(x => x.id === gid);
+            const pid = resolve(a, 'parentId', 'parentRef');
+            if (Number.isNaN(pid)) { log.push(`Xəta: "${g?.name}" üçün hədəf qovluq tapılmadı, köçürülmədi.`); break; }
+            if (pid !== undefined && pid !== g.parentId) {
+              if (pid != null && (pid === gid || isInside(pid, gid))) { log.push(`Xəta: "${g.name}" öz alt qovluğunun içinə köçürülə bilməz.`); break; }
+              await api.moveGroup(gid, pid);
+              // a moved folder goes to the end of its new level unless told otherwise
+              gs = [...gs.filter(x => x.id !== gid), { ...g, parentId: pid }];
+              orderChanged = true;
+              if (pid != null) touched.add(pid);
+            }
+            place([gid], a);
+            log.push(`Qovluq köçürüldü: "${g.name}", ${where(pid === undefined ? g.parentId : pid)}`);
+            needsReload = true;
+            break;
+          }
+          case 'delete_group': {
+            const gid = resolve(a, 'groupId', 'groupRef');
+            if (gid == null || Number.isNaN(gid)) { log.push('Xəta: qovluq tapılmadı.'); break; }
+            const r = await api.deleteGroup(gid);
+            const gone = new Set([gid]);
+            let grew = true;
+            while (grew) { grew = false; gs.forEach(x => { if (x.parentId != null && gone.has(x.parentId) && !gone.has(x.id)) { gone.add(x.id); grew = true; } }); }
+            gs = gs.filter(x => !gone.has(x.id));
+            log.push(`Qovluq götürüldü${r?.archivedDiagrams ? `, ${r.archivedDiagrams} diaqram arxivə köçdü` : ''}.`);
+            needsReload = true;
+            break;
+          }
+          case 'create_diagram': {
+            let gid = resolve(a, 'groupId', 'groupRef');
+            if (gid === undefined) gid = gs[0]?.id ?? null;
+            if (gid == null || Number.isNaN(gid)) { log.push(`Xəta: "${a.title}" üçün qovluq tapılmadı, diaqram yaradılmadı.`); break; }
+            const built = buildFromSpec(a);
+            const p = await api.createProcess({
+              title: a.title || 'Yeni diaqram',
+              subtitle: a.subtitle || '',
+              groupId: gid,
+              width: built.width,
+              height: built.height,
+              lanes: built.lanes,
+              nodes: built.nodes,
+              edges: built.edges
+            });
+            touched.add(gid);
+            log.push(`Diaqram yaradıldı: "${p.title}", ${built.nodes.length} node, ${built.edges.length} əlaqə`);
+            needsReload = true;
+            openAfter = p.id;
+            break;
+          }
+          case 'move_diagram':
+          case 'rename_diagram': {
+            // Same call the "Redaktə et" modal makes — only the sent fields change.
+            const patchMeta = {};
+            if (a.title != null) patchMeta.title = a.title;
+            if (a.subtitle != null) patchMeta.subtitle = a.subtitle;
+            if (a.groupId != null || a.groupRef != null) {
+              const gid = resolve(a, 'groupId', 'groupRef');
+              if (gid == null || Number.isNaN(gid)) { log.push('Xəta: hədəf qovluq tapılmadı, diaqram köçürülmədi.'); break; }
+              patchMeta.groupId = gid;
+              touched.add(gid);
+            }
+            if (!Object.keys(patchMeta).length) { log.push('Dəyişiləcək sahə göstərilmədi.'); break; }
+            await api.updateProcessMeta(a.processId, patchMeta);
+            const title = patchMeta.title || processes.find(p => Number(p.id) === Number(a.processId))?.title || a.processId;
+            log.push(patchMeta.groupId != null && a.type === 'move_diagram'
+              ? `Diaqram köçürüldü: "${title}" → "${gName(patchMeta.groupId)}"`
+              : `Diaqram yeniləndi: "${title}"`);
+            needsReload = true;
+            break;
+          }
+          case 'archive_diagram':
+            await api.archiveProcess(a.processId);
+            log.push('Arxivə köçürüldü.');
+            needsReload = true;
+            break;
+          case 'unarchive_diagram': {
+            const gid = a.groupId != null || a.groupRef != null ? resolve(a, 'groupId', 'groupRef') : undefined;
+            if (Number.isNaN(gid)) { log.push('Xəta: bərpa üçün qovluq tapılmadı.'); break; }
+            await api.unarchiveProcess(a.processId, a.newGroupName ? { newGroupName: a.newGroupName } : (gid != null ? { groupId: gid } : {}));
+            log.push('Arxivdən çıxarıldı.');
+            needsReload = true;
+            break;
+          }
+          case 'delete_archived':
+            await api.deleteArchivedProcess(a.processId);
+            log.push('Arxivdən silindi (data-da saxlanılır).');
+            needsReload = true;
+            break;
+          case 'delete_diagram':
+            await api.archiveProcess(a.processId);
+            log.push('Diaqram arxivə köçürüldü (silinmir).');
+            needsReload = true;
+            break;
+          case 'open_diagram':
+            openAfter = a.processId;
+            log.push('Diaqram açılır...');
+            break;
+          case 'filter':
+            setQuery(a.query || '');
+            setSearchOpen(true);
+            log.push(`Filtr tətbiq olundu: "${a.query}"`);
+            break;
+          case 'logout':
+            logout();
+            return log;
+          default:
+            log.push(`Naməlum əməliyyat: ${a.type}`);
         }
-        case 'rename_group': {
-          setGroups(prev => prev.map(g => Number(g.id) === Number(a.groupId) ? { ...g, name: a.name } : g));
-          setDirty(true);
-          log.push(`Qovluq adlandırıldı: "${a.name}" (hələ yadda saxlanmayıb)`);
-          break;
-        }
-        case 'delete_group': {
-          const allIds = collectDescendantGroupIds(Number(a.groupId), groups);
-          setGroups(prev => prev.filter(x => !allIds.includes(x.id)));
-          setProcesses(prev => prev.filter(p => !allIds.includes(Number(p.groupId))));
-          setDirty(true);
-          log.push('Qovluq silindi (hələ yadda saxlanmayıb)');
-          break;
-        }
-        case 'create_diagram': {
-          // A staged folder has no server id yet, so flush first — same trick
-          // the "+" button uses.
-          const gid = await ensureGroupSaved(a.groupId ?? groups[0]?.id);
-          if (gid == null) { log.push('Xəta: qovluq təyin edilmədi.'); break; }
-          const built = buildFromSpec(a);
-          const p = await api.createProcess({
-            title: a.title || 'Yeni diaqram',
-            subtitle: a.subtitle || '',
-            groupId: gid,
-            width: built.width,
-            height: built.height,
-            lanes: built.lanes,
-            nodes: built.nodes,
-            edges: built.edges
-          });
-          log.push(`Diaqram yaradıldı: "${p.title}" — ${built.nodes.length} node, ${built.edges.length} əlaqə`);
-          needsReload = true;
-          openAfter = p.id;
-          break;
-        }
-        case 'rename_diagram': {
-          // Same call the \"Redaktə et\" modal makes — only the sent fields change.
-          const patch = {};
-          if (a.title != null) patch.title = a.title;
-          if (a.subtitle != null) patch.subtitle = a.subtitle;
-          if (a.groupId != null) patch.groupId = await ensureGroupSaved(a.groupId);
-          if (!Object.keys(patch).length) { log.push('Dəyişiləcək sahə göstərilmədi.'); break; }
-          await api.updateProcessMeta(a.processId, patch);
-          log.push(`Diaqram yeniləndi: "${patch.title || processes.find(p => Number(p.id) === Number(a.processId))?.title || a.processId}"`);
-          needsReload = true;
-          break;
-        }
-        case 'archive_diagram':
-          await api.archiveProcess(a.processId);
-          log.push('Arxivə köçürüldü.');
-          needsReload = true;
-          break;
-        case 'unarchive_diagram':
-          await api.unarchiveProcess(a.processId);
-          log.push('Arxivdən çıxarıldı.');
-          needsReload = true;
-          break;
-        case 'delete_diagram':
-          await api.deleteProcess(a.processId);
-          log.push('Diaqram silindi.');
-          needsReload = true;
-          break;
-        case 'open_diagram':
-          openAfter = a.processId;
-          log.push('Diaqram açılır...');
-          break;
-        case 'filter':
-          setQuery(a.query || '');
-          setSearchOpen(true);
-          log.push(`Filtr tətbiq olundu: "${a.query}"`);
-          break;
-        case 'logout':
-          logout();
-          return log;
-        default:
-          log.push(`Naməlum əməliyyat: ${a.type}`);
+      } catch (err) {
+        log.push(`Xəta (${a.type}): ${err.message || err}`);
       }
     }
 
+    if (orderChanged) {
+      try { await api.reorderGroups(gs.map(g => g.id)); }
+      catch (e) { log.push('Xəta: qovluq sırası saxlanmadı. ' + e.message); }
+    }
     if (needsReload) await load();
-    if (openAfter != null) { setAiOpen(false); onOpen(openAfter); }
+    // open the folders that just got something, so the result is visible
+    if (touched.size || madeNew.length) {
+      const open = new Set();
+      [...touched].forEach(id => ancestorGroupIds(id, gs).forEach(x => open.add(x)));
+      madeNew.forEach(id => { const g = gs.find(x => x.id === id); if (g?.parentId != null) ancestorGroupIds(g.parentId, gs).forEach(x => open.add(x)); });
+      if (open.size) setExpanded(prev => { const o = { ...prev }; open.forEach(id => { o[id] = true; }); return o; });
+    }
+    if (openAfter != null) onOpen(openAfter); // the assistant stays open on the diagram
     return log;
   }
 
@@ -769,12 +1093,61 @@ export default function Home({ onOpen, onLogout, onBack, onOpenSheets, focusProc
 
   const noResults = !loading && !error && groups.length === 0 && processes.length === 0;
 
+  /* ---------- copy name / folder downloads ---------- */
+  async function copyName(e, p) {
+    e.stopPropagation();
+    const text = p.title || '';
+    try { await navigator.clipboard.writeText(text); }
+    catch {
+      const ta = document.createElement('textarea');
+      ta.value = text; document.body.appendChild(ta); ta.select();
+      try { document.execCommand('copy'); } catch { /* ignore */ }
+      ta.remove();
+    }
+    setCopiedId(p.id);
+    setTimeout(() => setCopiedId(c => (c === p.id ? null : c)), 1400);
+  }
+  // every diagram in a folder and its subfolders, with the subfolder name
+  function deepItems(g) {
+    const out = itemsOfGroup(g.id).map(p => ({ ...p }));
+    for (const cg of childGroupsOf(g.id)) out.push(...deepItems(cg).map(p => ({ ...p, folder: p.folder || cg.name })));
+    return out;
+  }
+  // Only this folder's (and its subfolders') rows of the İş axışları hesabatı
+  async function exportGroupHesabat(g, format) {
+    setGroupMenu(null);
+    setHesabatBusy(g.id);
+    try {
+      const ids = new Set(collectDescendantGroupIds(g.id, groups).map(Number));
+      const folders = groups.filter(x => ids.has(Number(x.id)));
+      const diagrams = diagramsInScreenOrder().filter(p => ids.has(Number(p.groupId)));
+      const data = await loadGroupHesabat({ folders, diagrams, t, tByText });
+      if (!data.rows.length) { alert(`"${g.name}" qovluğu üçün hesabatda sətir tapılmadı.`); return; }
+      if (format === 'word') await downloadGroupHesabatWord(g, data);
+      else await downloadGroupHesabatExcel(g, data);
+    } catch (e) {
+      alert('Hesabat yüklənmədi: ' + (e.message || e));
+    } finally {
+      setHesabatBusy(null);
+    }
+  }
+
+  useEffect(() => {
+    if (groupMenu == null) return;
+    const close = (e) => { if (!e.target.closest?.('.gm-wrap')) setGroupMenu(null); };
+    document.addEventListener('mousedown', close);
+    return () => document.removeEventListener('mousedown', close);
+  }, [groupMenu]);
+
   /* ---------- recursive group render ---------- */
   function renderGroup(g, depth) {
     const fullItems = itemsOfGroup(g.id);
     const items = fullItems.filter(matches);
     const children = childGroupsOf(g.id);
-    const total = fullItems.length;
+    // count includes subfolders, so a folder whose files sit in a subfolder doesn't show 0
+    const deepIds = new Set(collectDescendantGroupIds(g.id, groups).map(Number));
+    const total = processes.filter(p => deepIds.has(Number(p.groupId))).length;
+    const directCount = fullItems.length;
 
     if (q && !groupHasMatchDeep(g)) return null;
     if (isViewer && !groupHasAnyItemsDeep(g)) return null;
@@ -789,33 +1162,62 @@ export default function Home({ onOpen, onLogout, onBack, onOpenSheets, focusProc
     return (
       <div
         key={g.id}
-        className={`group-card ${isOpen ? 'open' : ''} ${isNestTarget ? 'drag-nest' : (isGroupOver ? 'drag-over' : '')} ${depth > 0 ? 'nested' : ''}`}
+        className={`group-card ${mq.isSel(`g:${g.id}`) ? 'is-selected' : ''} ${isOpen ? 'open' : ''} ${isNestTarget ? 'drag-nest' : (isGroupOver ? 'drag-over' : '')} ${depth > 0 ? 'nested' : ''}`}
         style={depth > 0 ? { marginLeft: 0, borderRadius: '12px' } : undefined}
         title={isNestTarget ? `"${draggingG.name}" bura köçürüləcək` : undefined}
       >
         <div
+          data-sel={`g:${g.id}`}
           className="group-head"
-          onClick={() => toggleGroup(g.id)}
-          draggable={dndOn}
+          onClick={() => { if (!selecting()) toggleGroup(g.id); }}
+          draggable={dndOn && armed === `g:${g.id}`}
           onDragStart={e => onGroupDragStart(e, g.id)}
           onDragOver={e => onGroupDragOver(e, g.id)}
           onDrop={e => onGroupDrop(e, g.id)}
           onDragEnd={onGroupDragEnd}
         >
           {dndOn && (
-            <span className="order-grip group-grip" title="Sürüklə" onClick={e => e.stopPropagation()}>
+            <span className="order-grip group-grip" title="Sürüklə" onClick={e => e.stopPropagation()} onMouseDown={() => setArmed(`g:${g.id}`)}>
               <GripVertical size={15} />
             </span>
           )}
           <span className="folder-no">{folderNo}</span>
           <span className="group-chevron">
-            {isOpen ? <ChevronDown size={18} /> : <ChevronRight size={18} />}
+            <ChevronRight size={18} />
           </span>
           <span className="group-folder">
             {isOpen ? <FolderOpen size={18} /> : <Folder size={18} />}
           </span>
           <span className="group-name">{g.name}</span>
-          <span className="group-count">{total}</span>
+          <span className="group-count" title={total !== directCount ? `${directCount} bu qovluqda, ${total - directCount} alt qovluqlarda` : undefined}>{total}</span>
+
+          <span className="gm-wrap" onClick={e => e.stopPropagation()}>
+            <button className="group-act-btn" title="Yüklə" disabled={hesabatBusy === g.id}
+              onClick={() => setGroupMenu(m => (m === g.id ? null : g.id))}>
+              {hesabatBusy === g.id ? <Loader2 size={16} className="spin" /> : <MoreHorizontal size={16} />}
+            </button>
+            {groupMenu === g.id && (
+              <div className="gm-menu">
+                <button onClick={() => { setGroupMenu(null); setExportFor({ group: g, format: 'pdf' }); }}>
+                  <FileText size={16} /><span>PDF olaraq yüklə<small>Albom və ya kitab · seçərək</small></span>
+                </button>
+                <button onClick={() => { setGroupMenu(null); setExportFor({ group: g, format: 'json' }); }}>
+                  <FileJson size={16} /><span>JSON məlumat olaraq yüklə<small>Diaqramların datası · seçərək</small></span>
+                </button>
+                {canHesabat('diagrams') && (
+                  <>
+                    <i className="gm-sep" />
+                    <button onClick={() => exportGroupHesabat(g, 'excel')}>
+                      <FileSpreadsheet size={16} /><span>Hesabatı Excel olaraq yüklə<small>Yalnız bu qovluğun hesabatı</small></span>
+                    </button>
+                    <button onClick={() => exportGroupHesabat(g, 'word')}>
+                      <WordIcon /><span>Hesabatı Word olaraq yüklə<small>Yalnız bu qovluğun hesabatı</small></span>
+                    </button>
+                  </>
+                )}
+              </div>
+            )}
+          </span>
 
           {!isViewer && (
             <span className="group-actions" onClick={e => e.stopPropagation()}>
@@ -836,15 +1238,15 @@ export default function Home({ onOpen, onLogout, onBack, onOpenSheets, focusProc
                 onClick={() => setModal({ type: 'group-rename', group: g })}>
                 <Pencil size={15} />
               </button>
-              <button className="group-act-btn danger" title="Qrupu sil"
+              <button className="group-act-btn danger" title="Qovluğu götür (diaqramlar arxivə)"
                 onClick={() => deleteGroup(g)}>
-                <Trash2 size={15} />
+                <Archive size={15} />
               </button>
             </span>
           )}
         </div>
 
-        {isOpen && (
+        <Collapse open={isOpen} sound={!q}>
           <div className="group-body">
             {children.length === 0 && items.length === 0 && (
               <div className="child-empty">Bu qrupda diaqram yoxdur.</div>
@@ -860,22 +1262,38 @@ export default function Home({ onOpen, onLogout, onBack, onOpenSheets, focusProc
                 <div
                   key={p.id}
                   ref={el => { if (el) itemRefs.current[p.id] = el; }}
-                  className={`process-item diagram-row ${isItemOver ? 'drag-over' : ''} ${highlightId === p.id ? 'just-opened' : ''}`}
-                  onClick={() => onOpen(p.id)}
-                  draggable={dndOn}
+                  data-sel={`p:${p.id}`}
+                  className={`process-item diagram-row ${mq.isSel(`p:${p.id}`) ? 'is-selected' : ''} ${isItemOver ? 'drag-over' : ''} ${highlightId === p.id ? 'just-opened' : ''}`}
+                  onClick={() => { if (!selecting()) onOpen(p.id); }}
+                  draggable={dndOn && armed === `p:${p.id}`}
                   onDragStart={e => onItemDragStart(e, g.id, p.id)}
                   onDragOver={e => onItemDragOver(e, g.id, p.id)}
                   onDrop={e => onItemDrop(e, g.id, p.id)}
                   onDragEnd={onItemDragEnd}
                 >
                   {dndOn && (
-                    <span className="order-grip item-grip" title="Sürüklə" onClick={e => e.stopPropagation()}>
+                    <span className="order-grip item-grip" title="Sürüklə" onClick={e => e.stopPropagation()} onMouseDown={() => setArmed(`p:${p.id}`)}>
                       <GripVertical size={14} />
                     </span>
                   )}
                   <div className="num">{folderNo}.{itemNo}</div>
                   <div className="label">
-                    <span className="row-title">{p.title}</span>
+                    <span className="row-title">
+                      {(() => { const t = String(p.title || ''); const i = t.lastIndexOf(' '); return i > 0 ? t.slice(0, i + 1) : ''; })()}
+                      <span className="title-tail">
+                      {(() => { const t = String(p.title || ''); const i = t.lastIndexOf(' '); return i > 0 ? t.slice(i + 1) : t; })()}
+                      <button
+                        draggable={false}
+                        onMouseDown={(e) => e.stopPropagation()}
+                        type="button"
+                        className={`copy-name ${copiedId === p.id ? 'done' : ''}`}
+                        title={copiedId === p.id ? 'Kopyalandı' : 'Adı kopyala'}
+                        onClick={(e) => copyName(e, p)}
+                      >
+                        {copiedId === p.id ? <Check size={13} /> : <Copy size={13} />}
+                      </button>
+                      </span>
+                    </span>
                     {p.subtitle ? <span className="row-subtitle">{p.subtitle}</span> : null}
                   </div>
                   <div className="row-status" onClick={e => e.stopPropagation()}>
@@ -885,7 +1303,7 @@ export default function Home({ onOpen, onLogout, onBack, onOpenSheets, focusProc
                     <div className="row-actions" onClick={e => e.stopPropagation()}>
                       {pendingArchive === p.id ? (
                         <div className="archive-confirm">
-                          <span className="archive-confirm-q"> </span>
+                          <span className="archive-confirm-q">Arxivə köçürülsün?</span>
                           <button className="action-btn confirm-yes" title="Təsdiq et"
                             onClick={(e) => confirmArchive(e, p)}>
                             <Archive size={15} /><span>Təsdiq</span>
@@ -905,10 +1323,6 @@ export default function Home({ onOpen, onLogout, onBack, onOpenSheets, focusProc
                             onClick={(e) => requestArchive(e, p)}>
                             <Archive size={16} />
                           </button>
-                          <button className="action-btn" title="Sil"
-                            onClick={(e) => deleteProcess(e, p)}>
-                            <Trash2 size={16} />
-                          </button>
                         </>
                       )}
                     </div>
@@ -917,7 +1331,7 @@ export default function Home({ onOpen, onLogout, onBack, onOpenSheets, focusProc
               );
             })}
           </div>
-        )}
+        </Collapse>
       </div>
     );
   }
@@ -1002,6 +1416,7 @@ export default function Home({ onOpen, onLogout, onBack, onOpenSheets, focusProc
         </div>
       )}
       <br />
+      {isAdmin && <MarqueeLayer m={mq} itemWord={'diaqram'} busy={mqBusy} onArchive={archiveSelected} onDelete={deleteSelected} onExcel={canHesabat('diagrams') ? exportSelectedHesabat : undefined} />}
       <div className="home-wrap">
         <LogoFull size="large" />
         <h2 className="home-title">
@@ -1021,7 +1436,7 @@ export default function Home({ onOpen, onLogout, onBack, onOpenSheets, focusProc
           {loading && <div className="empty-state"><Loader2 size={20} className="spin" />Yüklənir...</div>}
           {error && !loading && <div className="empty-state error">{error}</div>}
           {noResults && <div className="empty-state">Heç bir qrup yoxdur</div>}
-        {!isViewer && !loading && onOpenSheets && (
+        {(!isViewer || canHesabat('diagrams')) && !loading && onOpenSheets && (
             <button className="process-item create-btn sheets-open-btn" onClick={onOpenSheets} disabled={busy}>
               <div className="num"><FileSpreadsheet size={20} /></div>
               <div className="label">{t('home.open_sheets', 'İş axışların hesabatı')}</div>
@@ -1049,58 +1464,31 @@ export default function Home({ onOpen, onLogout, onBack, onOpenSheets, focusProc
           {!isViewer && !loading && !error && archived.length > 0 && (() => {
             const items = archived.filter(Boolean).filter(matches);
             if (q && items.length === 0) return null;
-            const isOpen = q ? true : archiveOpen;
             return (
-              <div className={`group-card archive-card ${isOpen ? 'open' : ''}`}>
-                <div className="group-head" onClick={() => setArchiveOpen(v => !v)}>
-                  <span className="group-chevron">
-                    {isOpen ? <ChevronDown size={18} /> : <ChevronRight size={18} />}
-                  </span>
-                  <span className="group-folder"><Archive size={17} /></span>
-                  <span className="group-name">Arxiv</span>
-                  <span className="group-count">{archived.length}</span>
-                </div>
-                {isOpen && (
-                  <div className="group-body">
-                    {items.map((p) => (
-                      <div key={p.id} className="process-item diagram-row archived-row" onClick={() => onOpen(p.id)}>
-                        <div className="num"><Archive size={14} /></div>
-                        <div className="label">
-                          <span className="row-title">{p.title}</span>
-                          {p.subtitle ? <span className="row-subtitle">{p.subtitle}</span> : null}
-                        </div>
-                        {!isViewer && (
-                          <div className="row-actions" onClick={e => e.stopPropagation()}>
-                            <button className="action-btn" title="Arxivdən çıxar"
-                              onClick={(e) => unarchiveProcess(e, p)}>
-                              <ArchiveRestore size={16} />
-                            </button>
-                            <button className="action-btn" title="Tamamilə sil"
-                              onClick={(e) => deleteArchived(e, p)}>
-                              <Trash2 size={16} />
-                            </button>
-                          </div>
-                        )}
-                      </div>
-                    ))}
-                  </div>
-                )}
-              </div>
+              <ArchiveSection
+                items={items}
+                total={archived.length}
+                open={q ? true : archiveOpen}
+                onToggle={() => setArchiveOpen(v => !v)}
+                statusMeta={PROCESS_STATUS_META}
+                onOpen={(p) => onOpen(p.id)}
+                onRestore={unarchiveProcess}
+                onDelete={deleteArchived}
+              />
             );
           })()}
         </div>
       </div>
 
       {isAdmin && (
-        <AiSidebar
-          open={aiOpen}
-          onClose={() => setAiOpen(false)}
+        <AiBinding
           context={aiContext}
           runActions={runAiActions}
           suggestions={[
             'SSO mövzusunda proses diaqramı yarat',
             'Yeni qovluq yarat: Təhlükəsizlik prosesləri',
             'Gömrüklə bağlı diaqramları tap',
+            'PDF proses xəritəsini yükləyib ondan diaqram yaratmaq istəyirəm',
             'Nə edə bilərsən?'
           ]}
         />
@@ -1123,6 +1511,22 @@ export default function Home({ onOpen, onLogout, onBack, onOpenSheets, focusProc
           sheetOptions={sheetOptions}
           withImport onImport={importDiagramExcel} onImportJson={importDiagramJson} onTemplate={downloadTemplate}
           onClose={() => setModal(null)} onSave={saveDiagramCreate} />
+      )}
+      {exportFor && (
+        <GroupExportDialog
+          group={exportFor.group}
+          items={deepItems(exportFor.group)}
+          initialFormat={exportFor.format}
+          onClose={() => setExportFor(null)}
+        />
+      )}
+      {restoreItem && (
+        <RestoreDialog
+          item={restoreItem}
+          groups={groups}
+          onConfirm={confirmRestore}
+          onClose={() => setRestoreItem(null)}
+        />
       )}
       {modal?.type === 'diagram-edit' && (
         <NameModal heading="Diaqramı redaktə et" nameLabel="İş axışının adı" withSubtitle

@@ -1,0 +1,110 @@
+/* Developer's activity page (ActivityCenter.jsx). One colour for amounts: the app's own. */
+.upd-sheet.act-sheet { width: min(940px, 100%); height: min(780px, calc(100vh - 32px)); }
+.act-body { gap: 22px; padding-bottom: 26px; }
+.act-back { width: 30px; height: 30px; border-radius: 9px; display: grid; place-items: center; border: none; background: var(--primary-soft); color: var(--primary-dark); cursor: pointer; }
+.act-back:hover { background: var(--primary-lighter); }
+.act-range { display: inline-flex; padding: 3px; border-radius: 10px; background: var(--bg-soft); gap: 2px; }
+.act-range button {
+  border: none; background: transparent; padding: 5px 11px; border-radius: 8px; cursor: pointer;
+  font: inherit; font-size: 12.5px; font-weight: 600; color: var(--text-secondary);
+}
+.act-range button.on { background: var(--surface); color: var(--primary-darker); box-shadow: 0 1px 2px rgba(31, 68, 86, .12); }
+.act-range button:focus-visible, .act-person:focus-visible, .act-col:focus-visible { outline: none; box-shadow: var(--ring); }
+
+.act-error { padding: 10px 12px; border-radius: 10px; background: #fef2f2; color: #b91c1c; font-size: 13px; }
+.act-empty { display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 60px 20px; color: var(--text-secondary); font-size: 13px; text-align: center; }
+.act-empty b { color: var(--text-primary); font-size: 14px; }
+.act-none { font-size: 13px; color: var(--text-muted); padding: 6px 0; }
+
+.act-lead { font-size: 14px; line-height: 1.6; color: var(--text-primary); max-width: 70ch; }
+.act-lead b { font-weight: 700; color: var(--primary-darker); }
+.act-lead span { display: block; margin-top: 2px; font-size: 12px; color: var(--text-muted); }
+
+.act-sec { display: flex; flex-direction: column; gap: 10px; }
+.act-sec h4 { font-size: 13px; font-weight: 700; color: var(--text-primary); }
+.act-sec h4 em { margin-left: 8px; font-style: normal; font-weight: 500; font-size: 12px; color: var(--text-muted); }
+
+/* people */
+.act-people { display: flex; flex-direction: column; border: 1px solid var(--border-soft); border-radius: 14px; overflow: hidden; }
+.act-person {
+  display: grid; grid-template-columns: 34px minmax(150px, 1.1fr) minmax(120px, 2fr) 92px 46px; align-items: center; gap: 12px;
+  padding: 10px 14px; border: none; background: var(--surface); text-align: left; cursor: pointer; font: inherit;
+}
+.act-person + .act-person { border-top: 1px solid var(--border-soft); }
+.act-person:hover { background: var(--primary-soft); }
+.act-av { width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; font-size: 12px; font-weight: 800; }
+.act-who { display: flex; flex-direction: column; min-width: 0; }
+.act-who b { font-size: 13.5px; color: var(--text-primary); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.act-who small { font-size: 11.5px; color: var(--text-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.act-bar { position: relative; height: 10px; border-radius: 5px; background: var(--bg-soft); overflow: hidden; }
+.act-bar i { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 5px; background: var(--primary); }
+.act-val { font-size: 12.5px; font-weight: 700; color: var(--text-primary); text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.act-logins { display: inline-flex; align-items: center; justify-content: flex-end; gap: 4px; font-size: 12px; color: var(--text-secondary); font-variant-numeric: tabular-nums; }
+
+/* facts about one person */
+.act-facts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+.act-facts > div { display: flex; flex-direction: column; gap: 2px; padding: 12px 14px; border-radius: 12px; background: var(--bg-soft); }
+.act-facts span { font-size: 12px; color: var(--text-secondary); }
+.act-facts b { font-size: 18px; font-weight: 800; color: var(--primary-darker); font-variant-numeric: tabular-nums; }
+.act-facts small { font-size: 11.5px; color: var(--text-muted); }
+
+/* columns: one per day */
+.act-cols { display: flex; flex-direction: column; gap: 6px; }
+.act-cols-plot {
+  display: flex; align-items: flex-end; gap: 2px; height: 150px; padding: 0 2px;
+  border-bottom: 1px solid var(--border); background: repeating-linear-gradient(to top, transparent 0 49px, var(--border-soft) 49px 50px);
+}
+.act-col { position: relative; flex: 1; height: 100%; display: flex; align-items: flex-end; border: none; background: transparent; padding: 0 1px; cursor: default; }
+.act-col.pick { cursor: pointer; }
+.act-col i { display: block; width: 100%; max-width: 34px; margin: 0 auto; border-radius: 4px 4px 0 0; background: var(--primary); opacity: .85; }
+.act-col:hover i, .act-col.sel i { opacity: 1; }
+.act-col.sel i { background: var(--primary-darker); }
+.act-cols-axis { display: flex; gap: 2px; padding: 0 2px; }
+.act-cols-axis span { flex: 1; text-align: center; font-size: 10.5px; color: var(--text-muted); white-space: nowrap; font-variant-numeric: tabular-nums; }
+
+/* a day from 00 to 24 */
+.act-lines { display: flex; flex-direction: column; gap: 8px; }
+.act-line { display: flex; align-items: center; gap: 12px; }
+.act-line-name { width: 150px; flex: none; font-size: 12.5px; font-weight: 600; color: var(--text-primary); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.act-track { position: relative; flex: 1; height: 18px; border-radius: 6px; background: var(--bg-soft); }
+.act-hour { position: absolute; top: 0; bottom: 0; width: 1px; background: var(--border); }
+.act-seg { position: absolute; top: 3px; bottom: 3px; min-width: 3px; border-radius: 4px; background: var(--primary); }
+.act-seg:hover { background: var(--primary-darker); }
+.act-hours { flex: 1; display: flex; justify-content: space-between; font-size: 10.5px; color: var(--text-muted); font-variant-numeric: tabular-nums; }
+
+/* tooltip */
+.act-tip {
+  position: absolute; left: 50%; bottom: calc(100% + 8px); transform: translateX(-50%); z-index: 5; pointer-events: none;
+  display: flex; flex-direction: column; align-items: center; gap: 1px; white-space: nowrap;
+  padding: 6px 9px; border-radius: 8px; background: var(--text-primary, #1f2937); color: #fff; font-size: 11.5px; font-weight: 500;
+  box-shadow: 0 6px 16px rgba(15, 23, 42, .2);
+}
+.act-tip b { font-size: 12.5px; font-weight: 700; }
+.act-col .act-tip { bottom: calc(100% - 4px); }
+
+/* sections used */
+.act-secs { display: flex; flex-direction: column; gap: 8px; }
+.act-secrow { display: grid; grid-template-columns: minmax(150px, 1fr) minmax(120px, 2fr) 92px; align-items: center; gap: 12px; font-size: 13px; color: var(--text-primary); }
+
+/* log */
+.act-log { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; border: 1px solid var(--border-soft); border-radius: 14px; overflow: hidden; }
+.act-log li { display: flex; align-items: center; gap: 12px; padding: 9px 14px; font-size: 13px; color: var(--text-primary); }
+.act-log li + li { border-top: 1px solid var(--border-soft); }
+.act-ico { width: 26px; height: 26px; flex: none; border-radius: 8px; display: grid; place-items: center; background: var(--bg-soft); color: var(--text-secondary); }
+.act-ico.login { background: rgba(22, 163, 74, .1); color: #15803d; }
+.act-ico.logout { background: rgba(220, 38, 38, .08); color: #b91c1c; }
+.act-ico.session { background: var(--primary-soft); color: var(--primary-dark); }
+.act-log-main { flex: 1; min-width: 0; display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 6px; }
+.act-log-main b { font-weight: 700; }
+.act-log-main b::before { content: ''; display: inline-block; width: 8px; height: 8px; margin-right: 6px; border-radius: 50%; background: var(--c); vertical-align: 1px; }
+.act-log-main small { flex-basis: 100%; font-size: 11.5px; color: var(--text-muted); }
+.act-log time { font-size: 12px; color: var(--text-secondary); white-space: nowrap; font-variant-numeric: tabular-nums; }
+
+@media (max-width: 720px) {
+  .act-person { grid-template-columns: 34px 1fr 80px; }
+  .act-person .act-bar, .act-person .act-logins { display: none; }
+  .act-facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .act-line-name { width: 90px; }
+  .upd-head { flex-wrap: wrap; }
+}
+@media (prefers-reduced-motion: reduce) { .act-tip { transition: none; } }

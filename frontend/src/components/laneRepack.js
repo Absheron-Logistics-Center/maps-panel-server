@@ -9,6 +9,19 @@
 // Returns { lanes, nodes }.
 const LANE_PAD = 20;
 const LANE_MIN_H = 160;
+const LANE_HAND_MIN = 60;    // the smallest a lane can be made by hand
+
+// The lane name is written vertically in the 56px rail: about 3 lines of
+// 12px bold text fit side by side. A long name ("Səhmdar Cəmiyyətin
+// Marketinq və kommunikasiya departamenti") needs a taller lane, otherwise
+// the rail cuts it off.
+export function laneLabelMinH(label) {
+  const lines = String(label || '').split('\n');
+  const longest = Math.max(...lines.map(l => l.length), 0);
+  const explicit = lines.length;
+  const perLine = explicit >= 3 ? longest : Math.ceil(String(label || '').length / 3);
+  return Math.ceil(perLine * 7.6) + 36;
+}
 
 export function repackLanes(lanes, nodes) {
   if (!lanes || lanes.length === 0) return { lanes: lanes || [], nodes: nodes || [] };
@@ -33,10 +46,15 @@ export function repackLanes(lanes, nodes) {
   const shiftByLane = {};
   const newLanes = lanes.map(lane => {
     const laneNodes = tagged.filter(n => n.laneId === lane.id);
-    let height = LANE_MIN_H;
+    // a height set by hand (dragging the lane's bottom edge, or "Min hündürlük")
+    // is kept; the lane still never gets shorter than its boxes or its title
+    const minH = lane.minH != null
+      ? Math.max(LANE_HAND_MIN, Number(lane.minH) || 0, laneLabelMinH(lane.label))
+      : Math.max(LANE_MIN_H, laneLabelMinH(lane.label));
+    let height = minH;
     if (laneNodes.length > 0) {
       const maxBottomRel = Math.max(...laneNodes.map(n => (n.y || 0) + (n.h || 100) - lane.y));
-      height = Math.max(LANE_MIN_H, maxBottomRel + LANE_PAD);
+      height = Math.max(minH, maxBottomRel + LANE_PAD);
     }
     const newY = cursorY;
     shiftByLane[lane.id] = newY - lane.y;

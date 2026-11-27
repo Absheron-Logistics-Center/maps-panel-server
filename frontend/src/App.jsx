@@ -1,5 +1,5 @@
 import { useState, useEffect, useRef } from 'react';
-import { api, getToken, setToken } from './api/client.js';
+import { api, getToken, setToken, logActivityLogout } from './api/client.js';
 
 import Login from './components/Login.jsx';
 import SectionsHub from './components/SectionsHub.jsx';
@@ -7,9 +7,18 @@ import Home from './components/Home.jsx';
 import Diagram from './components/Diagram.jsx';
 import PdfList from './components/pdfs/PdfList.jsx';
 import TemplateList from './components/pdfs/TemplateList.jsx';
+import JobList from './components/pdfs/JobList.jsx';
 import SheetsPage from './components/SheetsPage.jsx';
 import EditorBar from './components/EditorBar.jsx';
+import { syncMyInterface, AutoUpdater } from './components/UpdateCenter.jsx';
+import PresenceLayer from './components/PresenceLayer.jsx';
+import { AiProvider } from './components/ai/AiHost.jsx';
+import WelcomeSplash from './components/WelcomeSplash.jsx';
+import WhatsNew, { shouldShowWhatsNew } from './components/WhatsNew.jsx';
+import { ChangePasswordModal } from './components/AccountsCenter.jsx';
 import { LabelsProvider } from './labels/LabelsContext.jsx';
+import { PlaceholderPens } from './labels/AutoLabel.jsx';
+import { canView, canList, canHesabat } from './access.js';
 
 // ---------------------------------------------------------------------
 // URL <-> view sync. The app has no router (views are just React state),
@@ -24,7 +33,9 @@ import { LabelsProvider } from './labels/LabelsContext.jsx';
 // BASE_PATH). Vite bakes this in from VITE_BASE at build time. Every
 // pushed/parsed URL below is relative to this — it must stay in front
 // of the app's own routes rather than get replaced by them.
-const BASE = (import.meta.env.BASE_URL || '/').replace(/\/+$/, ''); // '' or e.g. '/maps-panel'
+// '' or e.g. '/maps-panel'. An interface version is served from
+// <base>/ui/<version>/ (its files), but its page addresses stay <base>/…
+const BASE = (import.meta.env.BASE_URL || '/').replace(/\/ui\/[^/]+\/?$/, '').replace(/\/+$/, '');
 
 function withBase(subPath) {
   return BASE + subPath;
@@ -43,11 +54,13 @@ function pathForView(view, { processId, sheetsKind } = {}) {
   if (view === 'sheets') {
     if (sheetsKind === 'pdfs') return '/normativ-senedler/hesabat';
     if (sheetsKind === 'templates') return '/sablonlar/hesabat';
+    if (sheetsKind === 'jobs') return '/vezife-telimatlari/hesabat';
     return '/is-axislari/hesabat';
   }
   if (view === 'diagrams') return '/is-axislari';
   if (view === 'pdfs') return '/normativ-senedler';
   if (view === 'templates') return '/sablonlar';
+  if (view === 'jobs') return '/vezife-telimatlari';
   if (view === 'hub') return '/hub';
   return '/';
 }
@@ -64,11 +77,28 @@ function viewFromPath(pathname) {
     if (parts[1] === 'hesabat') return { view: 'sheets', sheetsKind: 'pdfs' };
     return { view: 'pdfs' };
   }
+  if (parts[0] === 'vezife-telimatlari') {
+    if (parts[1] === 'hesabat') return { view: 'sheets', sheetsKind: 'jobs' };
+    return { view: 'jobs' };
+  }
   if (parts[0] === 'sablonlar') {
     if (parts[1] === 'hesabat') return { view: 'sheets', sheetsKind: 'templates' };
     return { view: 'templates' };
   }
   return null;
+}
+
+// who is logged in, for the parts that read it straight from localStorage
+function rememberUser(u) {
+  localStorage.setItem('role', u.role);
+  localStorage.setItem('username', u.username);
+  localStorage.setItem('displayName', u.name || u.username);
+  if (u.dev) localStorage.setItem('dev', '1'); else localStorage.removeItem('dev');
+  // an İstifadəçi's sections (null for everyone else = all)
+  if (Array.isArray(u.access)) localStorage.setItem('access', JSON.stringify(u.access)); else localStorage.removeItem('access');
+}
+function forgetUser() {
+  ['role', 'username', 'displayName', 'dev', 'access'].forEach(k => localStorage.removeItem(k));
 }
 
 export default function App() {
@@ -86,7 +116,18 @@ export default function App() {
   // templates list after opening it from a Sheets row (see openSheetItem).
   const [pdfsFocusId, setPdfsFocusId] = useState(null);
   const [templatesFocusId, setTemplatesFocusId] = useState(null);
+  const [jobsFocusId, setJobsFocusId] = useState(null);
   const [bootChecking, setBootChecking] = useState(true);
+  const [welcome, setWelcome] = useState(null); // admin name, shown once right after login
+  // new features since the last update: shown once per login (WhatsNew.jsx)
+  const [whatsNew, setWhatsNew] = useState(false);
+  useEffect(() => { setWhatsNew(shouldShowWhatsNew(user)); }, [user?.username, user?.role]);
+  function takeWelcome() {
+    try {
+      const n = sessionStorage.getItem('mp-welcome');
+      if (n) { sessionStorage.removeItem('mp-welcome'); setWelcome(n); }
+    } catch { /* ignore */ }
+  }
   // A diagram id parsed from a share link (?d=<id>&n=<nodeId>), pending until
   // the user is authenticated. Kept in a ref so it survives re-renders.
   const pendingShare = useRef(null);
@@ -121,6 +162,8 @@ export default function App() {
   function restoreFromUrl() {
     const parsed = viewFromPath(stripBase(window.location.pathname));
     if (!parsed) { setView('hub'); return; }
+    // a section this login may not open: back to the hub
+    if (!canView(parsed.view, parsed.sheetsKind)) { setView('hub'); return; }
     if (parsed.view === 'diagram') {
       setProcessId(parsed.processId);
       setLastOpenedProcessId(parsed.processId);
@@ -142,15 +185,16 @@ export default function App() {
       }
       try {
         const me = await api.me();
+        // this user is on another interface version than this page → load theirs
+        if (await syncMyInterface()) return;
         setUser(me);
-        localStorage.setItem('role', me.role);
-        localStorage.setItem('username', me.username);
+        rememberUser(me);
+        takeWelcome();
         if (!consumeShare()) restoreFromUrl();
       } catch (e) {
         console.error(e);
         setToken(null);
-        localStorage.removeItem('role');
-        localStorage.removeItem('username');
+        forgetUser();
       } finally {
         setBootChecking(false);
       }
@@ -182,17 +226,39 @@ export default function App() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [user]);
 
-  function onLogin(data) {
+  async function onLogin(data) {
+    rememberUser(data);
+    // the welcome survives the reload onto this user's own interface version
+    if (data.role === 'admin') { try { sessionStorage.setItem('mp-welcome', data.name || data.username); } catch { /* ignore */ } }
+    if (await syncMyInterface()) return;
     setUser(data);
-    localStorage.setItem('role', data.role);
-    localStorage.setItem('username', data.username);
+    takeWelcome();
     if (!consumeShare()) restoreFromUrl();
   }
 
+  // Screen time for the developer's activity page: one beat a minute while this
+  // person is really using the panel (tab in front, moved or typed in the last 5 min).
+  const pageNow = useRef('/hub');
+  pageNow.current = pathForView(view, { processId, sheetsKind });
+  useEffect(() => {
+    if (!user || user.dev || view === 'login') return undefined;
+    let lastInput = Date.now();
+    const mark = () => { lastInput = Date.now(); };
+    const evs = ['pointermove', 'pointerdown', 'keydown', 'wheel', 'touchstart'];
+    evs.forEach(e => window.addEventListener(e, mark, { passive: true }));
+    const beat = () => {
+      if (document.visibilityState !== 'visible' || Date.now() - lastInput > 5 * 60000) return;
+      api.activityBeat(pageNow.current).catch(() => {});
+    };
+    const first = setTimeout(beat, 8000);
+    const t = setInterval(beat, 60000);
+    return () => { clearTimeout(first); clearInterval(t); evs.forEach(e => window.removeEventListener(e, mark)); };
+  }, [user?.username, user?.dev, view === 'login']);
+
   function onLogout() {
+    logActivityLogout();
     setToken(null);
-    localStorage.removeItem('role');
-    localStorage.removeItem('username');
+    forgetUser();
     setUser(null);
     setProcessId(null);
     setView('login');
@@ -200,9 +266,13 @@ export default function App() {
   }
 
   function pickSection(key) {
+    // only the hesabat is open for this section: go straight to it
+    if (!canList(key) && canHesabat(key)) { openSheets(key); return; }
+    if (!canList(key)) return;
     if (key === 'diagrams') setView('diagrams');
     else if (key === 'pdfs') setView('pdfs');
     else if (key === 'templates') setView('templates');
+    else if (key === 'jobs') setView('jobs');
   }
 
   function openProcess(id, nodeId = null) {
@@ -224,8 +294,10 @@ export default function App() {
   }
 
   function backFromSheets() {
+    if (!canList(sheetsKind)) { setView('hub'); return; }
     if (sheetsKind === 'pdfs') setView('pdfs');
     else if (sheetsKind === 'templates') setView('templates');
+    else if (sheetsKind === 'jobs') setView('jobs');
     else setView('diagrams');
   }
 
@@ -233,7 +305,7 @@ export default function App() {
   // to — the "open" button next to the trash can on the sheets table.
   function openSheetItem(kind, row) {
     const itemId = row?.itemId ?? row?.processId;
-    if (itemId == null) return;
+    if (itemId == null || !canList(kind)) return;
     if (kind === 'diagrams') {
       openProcess(itemId);
     } else if (kind === 'pdfs') {
@@ -242,6 +314,9 @@ export default function App() {
     } else if (kind === 'templates') {
       setTemplatesFocusId(itemId);
       setView('templates');
+    } else if (kind === 'jobs') {
+      setJobsFocusId(itemId);
+      setView('jobs');
     }
   }
 
@@ -310,6 +385,17 @@ export default function App() {
       );
     }
 
+    if (view === 'jobs') {
+      return (
+        <JobList
+          onBack={backToHub}
+          onLogout={onLogout}
+          onOpenSheets={() => openSheets('jobs')}
+          focusItemId={jobsFocusId}
+        />
+      );
+    }
+
     if (view === 'diagram') {
       return (
         <Diagram
@@ -327,8 +413,25 @@ export default function App() {
 
   return (
     <LabelsProvider enabled={!!user}>
+      {user && view !== 'login' && !user.mustChange && !welcome && whatsNew && (
+        <WhatsNew user={user} onClose={() => setWhatsNew(false)} />
+      )}
+      <AiProvider enabled={user?.role === 'admin' && view !== 'login'}>
       {user?.role === 'editor_2' && <EditorBar onLogout={onLogout} />}
       {renderView()}
+      {user && view !== 'login' && (
+        <PresenceLayer
+          page={pathForView(view, { processId, sheetsKind })}
+          me={user}
+        />
+      )}
+      {user?.mustChange && (
+        <ChangePasswordModal forced onDone={() => setUser(u => ({ ...u, mustChange: false }))} onLogout={onLogout} />
+      )}
+      {user && view !== 'login' && <AutoUpdater />}
+      {user && view !== 'login' && <PlaceholderPens />}
+      {welcome && <WelcomeSplash name={welcome} onDone={() => setWelcome(null)} />}
+      </AiProvider>
     </LabelsProvider>
   );
 }

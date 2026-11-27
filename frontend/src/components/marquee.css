@@ -1,0 +1,78 @@
+/* Desktop-style drag selection on the Home pages (MarqueeSelect.jsx).
+   Its own class: the diagram editor's .marquee-box is position: absolute, and sharing
+   the name moved this box away from the pointer once the page was scrolled. */
+.home-marquee-box {
+  position: fixed; z-index: 9000; pointer-events: none;
+  border: 1.5px solid var(--primary, #3a7894); background: rgba(58, 120, 148, .09); border-radius: 8px;
+}
+body.sel-dragging, body.sel-dragging * { user-select: none !important; cursor: default !important; }
+
+/* Selected folders and rows: the app's own colours, and the grip turns into a tick */
+.group-card.is-selected > .group-head,
+.process-item.is-selected {
+  background: var(--primary-soft, #e8eff4) !important;
+  box-shadow: inset 0 0 0 1.5px var(--primary-light, #adc8d3), 0 1px 2px rgba(31, 68, 86, .06);
+  border-radius: 12px;
+}
+.group-card.is-selected > .group-head .group-name,
+.process-item.is-selected .row-title { color: var(--primary-darker, #1f4456); }
+.group-card.is-selected > .group-head .group-grip,
+.process-item.is-selected .item-grip { opacity: 1 !important; }
+.group-card.is-selected > .group-head .group-grip svg,
+.process-item.is-selected .item-grip svg { visibility: hidden; }
+.group-card.is-selected > .group-head .group-grip,
+.process-item.is-selected .item-grip { position: relative; }
+.group-card.is-selected > .group-head .group-grip::after,
+.process-item.is-selected .item-grip::after {
+  content: ''; position: absolute; left: 50%; top: 50%; width: 17px; height: 17px; margin: -8.5px 0 0 -8.5px;
+  border-radius: 50%; background: var(--primary, #3a7894) no-repeat center / 11px 11px
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E");
+  animation: sel-tick .18s cubic-bezier(.3, 1.5, .5, 1);
+}
+@keyframes sel-tick { from { transform: scale(.4); opacity: 0; } }
+
+/* the bar at the bottom: a white card like the rest of the page */
+.sel-bar {
+  position: fixed; left: 50%; bottom: 22px; transform: translateX(-50%); z-index: 8000;
+  display: flex; align-items: center; gap: 6px; padding: 7px 7px 7px 10px;
+  background: var(--surface, #fff); color: var(--text-primary, #1f2937);
+  border: 1px solid var(--border-soft, #e2e8f0); border-radius: 16px;
+  box-shadow: 0 18px 40px rgba(31, 68, 86, .16), 0 2px 6px rgba(31, 68, 86, .06);
+  font-size: 14px; animation: sel-in .18s ease-out;
+}
+.sel-bar-count { display: inline-flex; align-items: center; gap: 8px; font-weight: 600; margin-right: 4px; white-space: nowrap; color: var(--primary-darker, #1f4456); }
+.sel-bar-count b {
+  display: inline-grid; place-items: center; min-width: 26px; height: 26px; padding: 0 7px; border-radius: 9px;
+  background: var(--primary, #3a7894); color: #fff; font-size: 13px;
+}
+.sel-bar-count em { font-style: normal; font-weight: 500; color: var(--text-secondary, #64748b); }
+.sel-bar-sep { width: 1px; height: 22px; background: var(--border-soft, #e2e8f0); margin: 0 4px; }
+.sel-btn {
+  display: inline-flex; align-items: center; gap: 6px; height: 34px; padding: 0 12px; border: 1px solid transparent; border-radius: 10px;
+  background: transparent; color: var(--text-primary, #1f2937); font: inherit; font-size: 13.5px; font-weight: 600; cursor: pointer;
+}
+.sel-btn svg { color: var(--primary, #3a7894); }
+.sel-btn:hover:not(:disabled) { background: var(--primary-soft, #e8eff4); border-color: var(--primary-lighter, #c8dae3); }
+.sel-btn.danger svg { color: #dc2626; }
+.sel-btn.danger:hover:not(:disabled) { background: #fef2f2; border-color: #fecaca; color: #b91c1c; }
+.sel-btn:disabled { opacity: .5; cursor: default; }
+.sel-btn:focus-visible, .sel-x:focus-visible { outline: none; box-shadow: 0 0 0 3px rgba(58, 120, 148, .3); }
+.sel-x { width: 34px; height: 34px; border: 0; border-radius: 10px; background: transparent; color: var(--text-secondary, #64748b); cursor: pointer; display: grid; place-items: center; }
+.sel-x:hover { background: var(--bg-soft, #f1f5f9); color: var(--text-primary, #1f2937); }
+
+.sel-menu {
+  position: fixed; z-index: 9100; min-width: 200px; padding: 6px; border-radius: 12px;
+  background: #fff; border: 1px solid #e2e8f0; box-shadow: 0 14px 36px rgba(15, 23, 42, .18); animation: sel-in .12s ease-out;
+}
+.sel-menu-head { padding: 6px 10px 8px; font-size: 12px; color: #64748b; }
+.sel-menu button {
+  display: flex; align-items: center; gap: 10px; width: 100%; padding: 8px 10px; border: 0; border-radius: 8px;
+  background: transparent; color: #0f172a; font: inherit; font-size: 14px; cursor: pointer; text-align: left;
+}
+.sel-menu button:hover:not(:disabled) { background: #f1f5f9; }
+.sel-menu button.danger { color: #dc2626; }
+.sel-menu button.danger:hover:not(:disabled) { background: #fef2f2; }
+.sel-menu-sep { height: 1px; background: #e2e8f0; margin: 4px 2px; }
+@keyframes sel-in { from { opacity: 0; transform: translate(-50%, 6px); } }
+.sel-menu { animation-name: none; }
+@media (max-width: 640px) { .sel-bar { left: 12px; right: 12px; transform: none; flex-wrap: wrap; } .sel-bar-sep { display: none; } }

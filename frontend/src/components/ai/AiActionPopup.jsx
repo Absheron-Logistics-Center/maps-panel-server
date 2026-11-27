@@ -3,10 +3,36 @@
 // approved. One popup per batch: every action in the batch is listed, and the
 // admin can drop individual ones before confirming.
 
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { X, Trash2, Plus, Edit3, Save, Folder, Archive, Search, Play, LogOut, Check, Loader2 } from '../icons.jsx';
 import { Sparkles, ArrowRight, ExternalLink } from 'lucide-react';
-import { describeAction } from './aiActions.js';
+import { describeAction, withRefs } from './aiActions.js';
+import { buildFromSpec } from './aiBuild.js';
+import { buildDiagramSvg } from '../diagramExport.js';
+
+// What a create/generate_diagram will really look like — drawn by the same
+// code the PDF export uses, so the admin sees the result before approving.
+function DiagramPreview({ action }) {
+  const [url, setUrl] = useState(null);
+  const [big, setBig] = useState(false);
+  useEffect(() => {
+    let u = null;
+    try {
+      const built = buildFromSpec(action);
+      const { svg } = buildDiagramSvg({ ...built, title: action.title || '' });
+      u = URL.createObjectURL(new Blob([svg], { type: 'image/svg+xml;charset=utf-8' }));
+      setUrl(u);
+    } catch { setUrl(null); }
+    return () => { if (u) URL.revokeObjectURL(u); };
+  }, [action]);
+  if (!url) return null;
+  return (
+    <div className={`ai-act-preview ${big ? 'big' : ''}`} onClick={() => setBig(v => !v)} title={big ? 'Kiçilt' : 'Böyüt'}>
+      <img src={url} alt="Önizləmə" />
+      <span className="ai-act-preview-hint">{big ? 'Kiçiltmək üçün klikləyin' : 'Önizləmə — böyütmək üçün klikləyin'}</span>
+    </div>
+  );
+}
 
 const ICONS = {
   trash: Trash2, plus: Plus, edit: Edit3, save: Save, folder: Folder,
@@ -18,7 +44,8 @@ export default function AiActionPopup({ actions, context, onCancel, onConfirm })
   const [skipped, setSkipped] = useState([]);   // indexes the admin dropped
   const [running, setRunning] = useState(false);
 
-  const described = actions.map(a => ({ a, d: describeAction(a, context) }));
+  const refCtx = withRefs(context, actions);
+  const described = actions.map(a => ({ a, d: describeAction(a, refCtx) }));
   const kept = described.filter((_, i) => !skipped.includes(i));
   const anyDanger = kept.some(x => x.d.danger);
 
@@ -65,6 +92,7 @@ export default function AiActionPopup({ actions, context, onCancel, onConfirm })
                 <div className="ai-act-body">
                   <div className="ai-act-title">{d.title}</div>
                   {d.detail && <div className="ai-act-detail">{d.detail}</div>}
+                  {(a.type === 'create_diagram' || a.type === 'generate_diagram') && !off && <DiagramPreview action={a} />}
                 </div>
               </div>
             );

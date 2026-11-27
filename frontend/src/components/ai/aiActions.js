@@ -5,12 +5,53 @@
 
 function groupName(ctx, id) {
   const g = (ctx?.groups || []).find(x => Number(x.id) === Number(id));
-  return g ? `"${g.name}"` : `#${id}`;
+  if (!g) return `#${id} (tapılmadı)`;
+  return `${g.no ? g.no + ' ' : ''}"${g.path || g.name}"`;
+}
+// A folder given by id OR by a ref to a folder made earlier in the same batch.
+function groupTarget(ctx, a, idKey, refKey) {
+  if (a[refKey] != null) {
+    const n = ctx?.__refs?.[String(a[refKey])];
+    return n ? `yeni "${n}"` : `yeni qovluq (${a[refKey]})`;
+  }
+  if (a[idKey] == null) return null;
+  return groupName(ctx, a[idKey]);
+}
+function placeText(ctx, a) {
+  if (a.afterRef != null) return `, ${groupTarget(ctx, { r: a.afterRef }, 'x', 'r')} qovluğundan sonra`;
+  if (a.afterGroupId != null) return `, ${groupName(ctx, a.afterGroupId)} qovluğundan sonra`;
+  if (a.beforeGroupId != null) return `, ${groupName(ctx, a.beforeGroupId)} qovluğundan əvvəl`;
+  if (a.position === 'first') return ', ən əvvələ';
+  return '';
+}
+
+/** Names of the folders a batch creates, by their ref — for the popup text. */
+export function withRefs(ctx, actions) {
+  const refs = {};
+  for (const a of actions || []) {
+    if (a.type === 'create_group' && a.ref != null) refs[String(a.ref)] = a.name;
+    if (a.type === 'create_groups' && Array.isArray(a.refs)) a.refs.forEach((r, i) => { if (r != null) refs[String(r)] = a.names?.[i]; });
+  }
+  return { ...(ctx || {}), __refs: refs };
 }
 function procName(ctx, id) {
   const all = [...(ctx?.processes || []), ...(ctx?.archived || [])];
   const p = all.find(x => Number(x.id) === Number(id));
   return p ? `"${p.title}"` : `#${id}`;
+}
+function rowName(ctx, id) {
+  const all = [...(ctx?.rows || []), ...(ctx?.archivedRows || [])];
+  const r = all.find(x => Number(x.id) === Number(id));
+  return r ? `${r.order ? `№${r.order} ` : ''}"${(r.title || 'Adsız').slice(0, 60)}"` : `#${id}`;
+}
+function rowList(ctx, a) {
+  const ids = Array.isArray(a.rowIds) ? a.rowIds : (a.rowId != null ? [a.rowId] : []);
+  const names = ids.slice(0, 6).map(id => rowName(ctx, id));
+  return `${ids.length} sətir${names.length ? ':\n' + names.join('\n') : ''}${ids.length > 6 ? `\n… və daha ${ids.length - 6}` : ''}`;
+}
+function itemName(ctx, id) {
+  const it = (ctx?.homeItems || []).find(x => Number(x.id) === Number(id));
+  return it ? `"${it.title}"` : `#${id}`;
 }
 function nodeName(ctx, id) {
   const n = (ctx?.diagram?.nodes || []).find(x => String(x.id) === String(id));
@@ -33,28 +74,48 @@ function specSummary(a) {
  */
 export function describeAction(a, ctx) {
   switch (a.type) {
-    case 'create_group':
+    case 'create_group': {
+      const parent = groupTarget(ctx, a, 'parentId', 'parentRef');
       return {
         title: 'Yeni qovluq yarat',
-        detail: `"${a.name}"` + (a.parentId ? ` — ${groupName(ctx, a.parentId)} qovluğunun içində` : ' — əsas siyahıda'),
+        detail: `"${a.name}": ${parent ? `${parent} içində` : 'əsas siyahıda'}${placeText(ctx, a)}`,
         icon: 'folder'
       };
+    }
+    case 'create_groups': {
+      const names = (a.names || []).filter(Boolean);
+      const parent = groupTarget(ctx, a, 'parentId', 'parentRef');
+      const shown = names.slice(0, 8).map(n => `• ${n}`).join('\n');
+      return {
+        title: `${names.length} yeni qovluq yarat`,
+        detail: `Yer: ${parent ? `${parent} içində` : 'əsas siyahıda'}${placeText(ctx, a)}\n${shown}${names.length > 8 ? `\n… və daha ${names.length - 8}` : ''}`,
+        icon: 'folder'
+      };
+    }
+    case 'move_group': {
+      const what = groupTarget(ctx, a, 'groupId', 'groupRef');
+      const hasParent = 'parentId' in a || a.parentRef != null;
+      const to = hasParent ? (groupTarget(ctx, a, 'parentId', 'parentRef') ? `${groupTarget(ctx, a, 'parentId', 'parentRef')} içinə` : 'əsas siyahıya (ən üst səviyyə)') : 'eyni yerdə, yeni sıra';
+      return { title: 'Qovluğu köçür', detail: `${what} → ${to}${placeText(ctx, a)}\nİçindəki qovluq və diaqramlar onunla birlikdə gedir.`, icon: 'folder' };
+    }
     case 'rename_group':
       return {
         title: 'Qovluğun adını dəyiş',
-        detail: `${groupName(ctx, a.groupId)} → "${a.name}"`,
+        detail: `${groupTarget(ctx, a, 'groupId', 'groupRef')} → "${a.name}"`,
         icon: 'edit'
       };
     case 'delete_group':
       return {
-        title: 'Qovluğu sil',
-        detail: `${groupName(ctx, a.groupId)} — alt qovluqları və içindəki diaqramlarla birlikdə silinəcək.`,
-        danger: true, icon: 'trash'
+        title: 'Qovluğu götür',
+        detail: `${groupTarget(ctx, a, 'groupId', 'groupRef')}: qovluq siyahıdan götürülür, içindəki diaqramlar ARXİVƏ köçür (bərpa etmək olar).`,
+        danger: true, icon: 'archive'
       };
+    case 'move_diagram':
+      return { title: 'Diaqramı köçür', detail: `${procName(ctx, a.processId)} → ${groupTarget(ctx, a, 'groupId', 'groupRef')}`, icon: 'folder' };
     case 'create_diagram':
       return {
         title: 'Yeni diaqram yarat',
-        detail: `"${a.title}"${a.subtitle ? ` (${a.subtitle})` : ''} — ${groupName(ctx, a.groupId)} qovluğunda.\n${specSummary(a)} qurulacaq və açılacaq.`,
+        detail: `"${a.title}"${a.subtitle ? ` (${a.subtitle})` : ''}, ${groupTarget(ctx, a, 'groupId', 'groupRef') || 'ilk qovluq'} qovluğunda.\n${specSummary(a)} qurulacaq və açılacaq.`,
         icon: 'plus'
       };
     case 'generate_diagram':
@@ -69,7 +130,7 @@ export function describeAction(a, ctx) {
         detail: `${procName(ctx, a.processId)}\n` + [
           a.title != null ? `ad → "${a.title}"` : null,
           a.subtitle != null ? `alt ad → "${a.subtitle}"` : null,
-          a.groupId != null ? `qovluq → ${groupName(ctx, a.groupId)}` : null
+          a.groupId != null || a.groupRef != null ? `qovluq → ${groupTarget(ctx, a, 'groupId', 'groupRef')}` : null
         ].filter(Boolean).join('\n'),
         icon: 'edit'
       };
@@ -80,17 +141,58 @@ export function describeAction(a, ctx) {
         icon: 'archive'
       };
     case 'unarchive_diagram':
-      return { title: 'Arxivdən çıxar', detail: procName(ctx, a.processId), icon: 'archive' };
-    case 'delete_diagram':
       return {
-        title: 'Diaqramı sil',
-        detail: `${procName(ctx, a.processId)} — geri alına bilməz.`,
-        danger: true, icon: 'trash'
+        title: 'Arxivdən bərpa et',
+        detail: `${procName(ctx, a.processId)}` + (a.newGroupName ? ` → yeni qovluq "${a.newGroupName}"` : a.groupId != null ? ` → ${groupName(ctx, a.groupId)}` : ' → əvvəlki qovluğa'),
+        icon: 'archive'
       };
+    case 'delete_diagram':
+      return { title: 'Arxivə köçür', detail: `${procName(ctx, a.processId)} — birdəfəlik silinmir, arxivdən bərpa etmək olar.`, icon: 'archive' };
+    case 'delete_archived':
+      return { title: 'Arxivdən sil', detail: `${procName(ctx, a.processId)} — səhifədən götürülür, data-da saxlanılır.`, danger: true, icon: 'trash' };
+
+    /* ---- Hesabat ---- */
+    case 'create_row':
+      return { title: 'Hesabata sətir əlavə et', detail: `"${a.title || ''}"${a.strukturAdi ? ` — ${a.strukturAdi}` : ''}`, icon: 'plus' };
+    case 'update_row':
+    case 'update_rows':
+      return {
+        title: 'Hesabat sətrini yenilə',
+        detail: `${rowList(ctx, a)}\n` + ['title', 'strukturAdi', 'subtitle', 'status'].filter(f => a[f] != null).map(f => `${f} → "${a[f]}"`).join('\n'),
+        icon: 'edit'
+      };
+    case 'archive_rows':
+      return { title: 'Hesabat arxivinə köçür', detail: rowList(ctx, a) + '\nƏsas səhifəyə toxunulmur.', icon: 'archive' };
+    case 'delete_rows':
+      return { title: 'Hesabatdan sil', detail: rowList(ctx, a) + '\nData-da saxlanılır, əsas səhifəyə toxunulmur.', danger: true, icon: 'trash' };
+    case 'archive_all':
+      return { title: 'Bütün hesabatı arxivə köçür', detail: `${(ctx?.rows || []).length} sətir. Əsas səhifəyə toxunulmur.`, danger: true, icon: 'archive' };
+    case 'delete_all':
+      return { title: 'Bütün hesabatı sil', detail: `${(ctx?.rows || []).length} sətir səhifədən götürülür (data-da saxlanılır). Əsas səhifəyə toxunulmur.`, danger: true, icon: 'trash' };
+    case 'restore_rows':
+      return { title: 'Hesabat arxivindən qaytar', detail: rowList(ctx, a), icon: 'archive' };
+    case 'delete_archived_rows':
+      return { title: 'Hesabat arxivindən sil', detail: rowList(ctx, a), danger: true, icon: 'trash' };
+    case 'link_row':
+      return { title: 'Sətri bağla', detail: `${rowName(ctx, a.rowId)} → ${itemName(ctx, a.itemId)}`, icon: 'arrow' };
+    case 'unlink_rows':
+      return { title: 'Bağlantını sil', detail: rowList(ctx, a), icon: 'edit' };
+    case 'unlink_all': {
+      const n = (ctx?.rows || []).filter(r => r.linkedItemId != null).length;
+      return { title: 'Bütün bağlantıları sil', detail: `${n} bağlı sətir əlaqəsiz olacaq. Sətirlər və əsas səhifə dəyişmir.`, icon: 'edit' };
+    }
+    case 'export_excel':
+      return { title: 'Excel-ə çıxart', detail: 'Görünən sətirlər Excel faylına yazılacaq.', icon: 'save' };
+    case 'open_archive':
+      return { title: 'Arxivi aç', detail: 'Hesabat arxivi göstəriləcək.', icon: 'open' };
     case 'open_diagram':
       return { title: 'Diaqramı aç', detail: procName(ctx, a.processId), icon: 'open' };
     case 'filter':
-      return { title: 'Axtarışda filtrlə', detail: `"${a.query}"`, icon: 'search' };
+      return {
+        title: 'Filtrlə',
+        detail: [a.query ? `"${a.query}"` : null, a.status ? `status: ${a.status}` : null, a.link ? (a.link === 'linked' ? 'yalnız bağlı' : 'yalnız əlaqəsiz') : null].filter(Boolean).join(' · ') || 'filtrlər sıfırlanır',
+        icon: 'search'
+      };
     case 'add_lane':
       return { title: 'Panel əlavə et', detail: `"${a.label}"`, icon: 'plus' };
     case 'delete_lane':
@@ -144,6 +246,8 @@ export function describeAction(a, ctx) {
       };
     case 'relayout':
       return { title: 'Yerləşməni səliqəyə sal', detail: 'Panellər node-lara uyğun yenidən yığışdırılacaq.', icon: 'sparkles' };
+    case 'tidy_edges':
+      return { title: 'Oxları səliqəyə sal', detail: 'Bütün oxlar boş yollardan, kəsişmədən və üst-üstə düşmədən yenidən çəkiləcək.', icon: 'sparkles' };
     case 'save':
       return { title: 'Yadda saxla', detail: 'Dəyişikliklər serverə yazılacaq.', icon: 'save' };
     case 'present':

@@ -1,0 +1,217 @@
+// routes/presence.js — live cursors: who is on which page and where their
+// mouse is, Figma-style. Works on the own server (one process holds every
+// connection). On Vercel each request can land on a different instance, so
+// the panel does not start it there.
+//
+//   GET  /api/presence/stream?token=…&cid=…   Server-Sent Events
+//        event: hello   { cid, color, roster }
+//        event: roster  [ { cid, username, name, color, page, title } ]   who is online, where
+//        event: cur     { cid, x, y, m, v }                               a cursor moved
+//        event: bye     { cid }
+//   POST /api/presence   { cid, page, title, x, y, m, v }
+//
+// Live view (like TeamViewer, watch only): someone opens another person's screen.
+//   POST /api/presence/watch { cid, target, on }   start / stop watching
+//        → the watched person gets  event: watch { count, names, full }  and, while
+//          count > 0, records their page with rrweb and sends it:
+//   POST /api/presence/rr    { cid, events }        → watchers get  event: rr { from, events }
+//        when the watched person leaves:  event: rr-end { from }
+import { Router } from 'express';
+import jwt from 'jsonwebtoken';
+import { isDisabled } from '../services/accounts.js';
+
+const router = Router();
+const clients = new Map(); // cid -> { res, username, name, color, page, title, last }
+const watching = new Map(); // watched cid -> Set of watcher cids
+
+const COLORS = ['#F7CF5B', '#6B7A99', '#7DD3FC', '#F7900A', '#4CAF6A', '#E0218A', '#1A73E8', '#8B5CF6', '#14B8A6', '#EF4444'];
+function colorFor(username) {
+  let h = 0;
+  for (const c of String(username)) h = (h * 31 + c.charCodeAt(0)) >>> 0;
+  return COLORS[h % COLORS.length];
+}
+
+const validCid = c => /^[a-z0-9-]{6,40}$/i.test(String(c || ''));
+
+function write(res, event, data) {
+  if (res.writableEnded) return;
+  res.write(`event: ${event}\ndata: ${JSON.stringify(data)}\n\n`);
+}
+
+// Who may see whose cursor:
+//   the developer's cursor is seen by nobody but the developer;
+//   an İstifadəçi (viewer) does not see admins' or editors' cursors either, only other İstifadəçis.
+function canSee(viewer, other) {
+  if (other.dev && !viewer.dev) return false;
+  if (viewer.role === 'viewer' && other.role !== 'viewer') return false;
+  return true;
+}
+function roster(viewer) {
+  return [...clients.entries()]
+    .filter(([, c]) => !viewer || canSee(viewer, c))
+    .map(([cid, c]) => ({
+      cid, username: c.username, name: c.name, color: c.color, page: c.page, title: c.title, since: c.since
+    }));
+}
+// tell the watched person who is watching (the developer is never named, only counted);
+// full: a new watcher needs the whole page once
+function tellWatched(target, full = false) {
+  const t = clients.get(target);
+  if (!t) return;
+  const set = watching.get(target) || new Set();
+  const ws = [...set].map(w => clients.get(w)).filter(Boolean);
+  write(t.res, 'watch', { count: ws.length, names: [...new Set(ws.filter(w => !w.dev).map(w => w.name))], full });
+}
+function stopWatching(watcherCid) {
+  for (const [target, set] of watching) {
+    if (set.delete(watcherCid)) {
+      if (!set.size) watching.delete(target);
+      tellWatched(target);
+    }
+  }
+}
+
+// A diagram was saved: everyone else's open copy of it reloads (see Diagram.jsx)
+export function announceSaved(info) {
+  for (const [id, c] of clients) {
+    if (id === info.cid) continue;
+    write(c.res, 'saved', { id: info.id, by: info.by, name: info.name });
+  }
+}
+
+let rosterTimer = null;
+function broadcastRoster() {
+  // many joins/leaves at once (a restart) → one message
+  if (rosterTimer) return;
+  rosterTimer = setTimeout(() => {
+    rosterTimer = null;
+    for (const c of clients.values()) write(c.res, 'roster', roster(c));
+  }, 120);
+}
+
+export async function presenceStream(req, res) {
+  const token = String(req.query.token || '');
+  const cid = String(req.query.cid || '');
+  let user;
+  try { user = jwt.verify(token, process.env.JWT_SECRET || 'absheron-secret'); }
+  catch { return res.status(401).json({ error: 'Unauthorized' }); }
+  if (!validCid(cid)) return res.status(400).json({ error: 'cid' });
+  if (await isDisabled(user.username, !!user.builtin).catch(() => false)) return res.status(401).json({ error: 'Hesab deaktiv edilib' });
+
+  res.status(200);
+  res.setHeader('Content-Type', 'text/event-stream; charset=utf-8');
+  res.setHeader('Cache-Control', 'no-cache, no-transform');
+  res.setHeader('Connection', 'keep-alive');
+  res.setHeader('X-Accel-Buffering', 'no');
+  res.flushHeaders?.();
+  res.write('retry: 2000\n\n');
+
+  const old = clients.get(cid);
+  if (old) { try { old.res.end(); } catch { /* ignore */ } }
+  const c = {
+    res, username: user.username, name: user.name || user.username, color: colorFor(user.username),
+    role: user.role, dev: !!user.dev,
+    page: String(req.query.page || ''), title: String(req.query.title || '').slice(0, 120), since: Date.now(), last: Date.now()
+  };
+  clients.set(cid, c);
+  write(res, 'hello', { cid, color: c.color, roster: roster(c) });
+  broadcastRoster();
+
+  const ping = setInterval(() => { if (!res.writableEnded) res.write(': ping\n\n'); }, 20000);
+  req.on('close', () => {
+    clearInterval(ping);
+    if (clients.get(cid)?.res === res) {
+      clients.delete(cid);
+      stopWatching(cid);
+      const ws = watching.get(cid);
+      if (ws) {
+        for (const w of ws) { const wc = clients.get(w); if (wc) write(wc.res, 'rr-end', { from: cid }); }
+        watching.delete(cid);
+      }
+      for (const o of clients.values()) if (canSee(o, c)) write(o.res, 'bye', { cid });
+      broadcastRoster();
+    }
+  });
+}
+
+const num = v => (typeof v === 'number' && Number.isFinite(v) ? Math.round(v * 10000) / 10000 : null);
+const px = v => (typeof v === 'number' && Number.isFinite(v) ? Math.round(v * 10) / 10 : null);
+// a menu someone has open (status list, folder ⋯ menu): drawn read-only on the others' screens
+function cleanPop(p) {
+  if (p === null) return null;
+  if (!p || typeof p !== 'object' || typeof p.o !== 'string' || p.o.length > 80) return undefined;
+  if (typeof p.html !== 'string' || p.html.length > 30000) return undefined;
+  return { o: p.o, dx: px(p.dx), dy: px(p.dy), w: px(p.w), h: px(p.h), html: p.html };
+}
+
+router.post('/', (req, res) => {
+  const b = req.body || {};
+  const c = clients.get(String(b.cid || ''));
+  if (!c || c.username !== req.user.username) return res.status(204).end();
+  c.last = Date.now();
+  const page = typeof b.page === 'string' ? b.page.slice(0, 200) : c.page;
+  const title = typeof b.title === 'string' ? b.title.slice(0, 120) : c.title;
+  if (page !== c.page || title !== c.title) {
+    c.page = page; c.title = title;
+    broadcastRoster();
+  }
+  const msg = {
+    cid: b.cid,
+    x: b.m === 'd' ? px(b.x) : num(b.x), y: b.m === 'd' ? px(b.y) : num(b.y),
+    // f = both axes are fractions of the page area, p = x fraction + y pixels,
+    // d = diagram units on the diagram canvas (the same spot at any zoom)
+    m: b.m === 'f' || b.m === 'd' ? b.m : 'p',
+    v: b.v !== false,
+    // the element under the pointer (see PresenceLayer.jsx), so it lands on the same thing on every screen
+    a: typeof b.a === 'string' && b.a.length <= 80 ? b.a : null,
+    // L/R: pixels from the element's left/right edge; P: pixels from its top-left (a nearby element); F: fractions
+    am: ['L', 'R', 'P'].includes(b.am) ? b.am : 'F',
+    ax: ['L', 'R', 'P'].includes(b.am) ? px(b.ax) : num(b.ax),
+    ay: b.am === 'P' ? px(b.ay) : num(b.ay),
+    // the folders around it (nearest first), for screens where that folder is closed
+    ap: Array.isArray(b.ap) ? b.ap.filter(x => typeof x === 'string' && x.length <= 80).slice(0, 6) : []
+  };
+  if ('pop' in b) { const pop = cleanPop(b.pop); if (pop !== undefined) msg.pop = pop; }
+  for (const [cid, o] of clients) {
+    if (cid !== b.cid && o.page === c.page && canSee(o, c)) write(o.res, 'cur', msg);
+  }
+  res.status(204).end();
+});
+
+// drop connections that went silent (laptop closed without a clean close)
+setInterval(() => {
+  const now = Date.now();
+  for (const [cid, c] of clients) {
+    if (now - c.last > 10 * 60 * 1000 && c.res.writableEnded) clients.delete(cid);
+  }
+}, 60000).unref();
+
+export default router;
+
+router.post('/watch', (req, res) => {
+  const { cid, target, on } = req.body || {};
+  const me = clients.get(String(cid || ''));
+  if (!me || me.username !== req.user.username) return res.status(409).json({ error: 'Canlı bağlantı yoxdur, səhifəni yeniləyin' });
+  if (!on) {
+    const set = watching.get(String(target || ''));
+    if (set?.delete(cid)) { if (!set.size) watching.delete(target); tellWatched(target); }
+    return res.status(204).end();
+  }
+  const t = clients.get(String(target || ''));
+  if (!t) return res.status(404).json({ error: 'Bu adam artıq paneldə deyil' });
+  if (me.role === 'viewer' || !canSee(me, t) || t.username === me.username) return res.status(403).json({ error: 'Bu ekrana baxmağa icazə yoxdur' });
+  if (!watching.has(target)) watching.set(target, new Set());
+  watching.get(target).add(cid);
+  tellWatched(target, true);
+  res.json({ ok: true, name: t.name, color: t.color, page: t.page });
+});
+
+router.post('/rr', (req, res) => {
+  const { cid, events } = req.body || {};
+  const me = clients.get(String(cid || ''));
+  if (!me || me.username !== req.user.username || !Array.isArray(events)) return res.status(204).end();
+  const set = watching.get(cid);
+  if (!set?.size) return res.status(410).end();             // nobody is watching any more: stop recording
+  for (const w of set) { const wc = clients.get(w); if (wc) write(wc.res, 'rr', { from: cid, events }); }
+  res.status(204).end();
+});
