@@ -1,0 +1,903 @@
+{
+  "id": 133,
+  "title": "MƏRKƏZDƏ İSTEHSALAT TƏCRÜBƏSİ PROSESİNİN İDARƏ EDİLMƏSİ",
+  "subtitle": "ALM-IMS-PRD-IRID-004",
+  "width": 9920,
+  "height": 1353,
+  "lanes": [
+    {
+      "id": "lane-1794840331775-0",
+      "label": "Təhsil müəssisəsi",
+      "y": 20,
+      "h": 160
+    },
+    {
+      "id": "lane-1794840331775-1",
+      "label": "Arxiv və kargüzarlıq şöbəsi",
+      "y": 180,
+      "h": 270
+    },
+    {
+      "id": "lane-1794840331775-2",
+      "label": "İstedadların cəlbi və idarə olunması şöbəsi (İCİŞ)",
+      "y": 450,
+      "h": 360
+    },
+    {
+      "id": "lane-1794840331775-3",
+      "label": "Aidiyyəti struktur vahidinin rəhbəri / Təcrübə rəhbəri",
+      "y": 810,
+      "h": 420
+    },
+    {
+      "id": "lane-1794840331775-4",
+      "label": "Təhlükəsizlik, KN və SƏTƏM şöbəsi",
+      "y": 1230,
+      "h": 368
+    },
+    {
+      "id": "lane-1794840331775-5",
+      "label": "Təcrübəçi",
+      "y": 1598,
+      "h": 160
+    }
+  ],
+  "nodes": [
+    {
+      "id": 1,
+      "type": "pill",
+      "style": "solid",
+      "x": 110,
+      "y": 60,
+      "laneId": "lane-1794840331775-0",
+      "w": 260,
+      "h": 70,
+      "text": "İHS-in adına rəsmi təcrübə müraciəti göndərir",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 2,
+      "type": "rect",
+      "style": "solid",
+      "x": 460,
+      "y": 220,
+      "laneId": "lane-1794840331775-1",
+      "w": 240,
+      "h": 70,
+      "text": "Rəsmi məktubu qəbul edib qeydiyyata alır",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 3,
+      "type": "rect",
+      "style": "solid",
+      "x": 460,
+      "y": 360,
+      "laneId": "lane-1794840331775-1",
+      "w": 240,
+      "h": 70,
+      "text": "Müraciəti İRİD-ə yönləndirir",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 4,
+      "type": "rect",
+      "style": "solid",
+      "x": 770,
+      "y": 490,
+      "laneId": "lane-1794840331775-2",
+      "w": 240,
+      "h": 70,
+      "text": "Məktubu və tələbə siyahısını yoxlayır",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 5,
+      "type": "rect",
+      "style": "solid",
+      "x": 770,
+      "y": 600,
+      "laneId": "lane-1794840331775-2",
+      "w": 240,
+      "h": 70,
+      "text": "Tələbələrin ixtisasını və təcrübə müddətini təhlil edir",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 6,
+      "type": "rect",
+      "style": "solid",
+      "x": 770,
+      "y": 710,
+      "laneId": "lane-1794840331775-2",
+      "w": 240,
+      "h": 80,
+      "text": "Qəbul imkanlarını və təhlükəsizlik tələblərini müzakirə edir",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 7,
+      "type": "diamond",
+      "style": "solid",
+      "x": 1110,
+      "y": 490,
+      "laneId": "lane-1794840331775-2",
+      "w": 160,
+      "h": 150,
+      "text": "Təcrübənin təşkili mümkündürmü?",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 30,
+      "type": "rect",
+      "style": "solid",
+      "x": 1360,
+      "y": 350,
+      "laneId": "lane-1794840331775-1",
+      "w": 240,
+      "h": 70,
+      "text": "Uyğun olmayan müraciətə dair cavabı rəsmiləşdirir",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 8,
+      "type": "rect",
+      "style": "solid",
+      "x": 1360,
+      "y": 530,
+      "laneId": "lane-1794840331775-2",
+      "w": 240,
+      "h": 70,
+      "text": "Uyğun təcrübə müddətini və tələbə sayını dəqiqləşdirir",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 9,
+      "type": "rect",
+      "style": "solid",
+      "x": 1740,
+      "y": 530,
+      "laneId": "lane-1794840331775-2",
+      "w": 240,
+      "h": 70,
+      "text": "Təcrübə keçiriləcək struktur vahidini razılaşdırır",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 10,
+      "type": "rect",
+      "style": "solid",
+      "x": 2070,
+      "y": 855,
+      "laneId": "lane-1794840331775-3",
+      "w": 240,
+      "h": 70,
+      "text": "Təcrübə rəhbərini müəyyən edir",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 11,
+      "type": "rect",
+      "style": "solid",
+      "x": 2070,
+      "y": 1000,
+      "laneId": "lane-1794840331775-3",
+      "w": 240,
+      "h": 70,
+      "text": "Təcrübə rəhbəri barədə İCİŞ-ə məlumat verir",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 12,
+      "type": "rect",
+      "style": "solid",
+      "x": 2070,
+      "y": 1140,
+      "laneId": "lane-1794840331775-3",
+      "w": 240,
+      "h": 70,
+      "text": "Təcrübə proqramını hazırlayır",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 13,
+      "type": "rect",
+      "style": "solid",
+      "x": 2390,
+      "y": 530,
+      "laneId": "lane-1794840331775-2",
+      "w": 240,
+      "h": 70,
+      "text": "Tələbələrin ilkin sənədlərini toplayır",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 14,
+      "type": "rect",
+      "style": "solid",
+      "x": 2730,
+      "y": 530,
+      "laneId": "lane-1794840331775-2",
+      "w": 240,
+      "h": 70,
+      "text": "Təcrübəçi siyahısını və giriş məlumatlarını dəqiqləşdirir",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 15,
+      "type": "diamond",
+      "style": "solid",
+      "x": 3060,
+      "y": 490,
+      "laneId": "lane-1794840331775-2",
+      "w": 160,
+      "h": 150,
+      "text": "İlkin sənədləşmə tamamlanıbmı?",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 16,
+      "type": "rect",
+      "style": "solid",
+      "x": 3310,
+      "y": 530,
+      "laneId": "lane-1794840331775-2",
+      "w": 240,
+      "h": 70,
+      "text": "İştirakçı siyahısının təsdiqini və məlumatlandırmanı tamamlayır",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 17,
+      "type": "rect",
+      "style": "solid",
+      "x": 3310,
+      "y": 670,
+      "laneId": "lane-1794840331775-2",
+      "w": 240,
+      "h": 80,
+      "text": "Təsdiqlənmiş siyahını Təhlükəsizlik şöbəsinə göndərir",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 18,
+      "type": "rect",
+      "style": "solid",
+      "x": 3630,
+      "y": 1270,
+      "laneId": "lane-1794840331775-4",
+      "w": 240,
+      "h": 70,
+      "text": "Təcrübəçilərin giriş-çıxışını siyahı üzrə qeydiyyata alır",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 19,
+      "type": "rect",
+      "style": "solid",
+      "x": 3630,
+      "y": 1388,
+      "laneId": "lane-1794840331775-4",
+      "w": 240,
+      "h": 70,
+      "text": "Təcrübəçilərə giriş təlimatı keçirir",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 20,
+      "type": "rect",
+      "style": "solid",
+      "x": 3630,
+      "y": 1508,
+      "laneId": "lane-1794840331775-4",
+      "w": 240,
+      "h": 70,
+      "text": "SƏTƏM giriş təlimatını qeydiyyata alır",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 21,
+      "type": "rect",
+      "style": "solid",
+      "x": 3900,
+      "y": 855,
+      "laneId": "lane-1794840331775-3",
+      "w": 240,
+      "h": 70,
+      "text": "Təcrübəçini proqram üzrə fəaliyyətə yönləndirir",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 22,
+      "type": "rect",
+      "style": "solid",
+      "x": 4280,
+      "y": 855,
+      "laneId": "lane-1794840331775-3",
+      "w": 240,
+      "h": 70,
+      "text": "Təcrübəçinin gündəlik fəaliyyətinə nəzarət edir",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 23,
+      "type": "rect",
+      "style": "solid",
+      "x": 4560,
+      "y": 1638,
+      "laneId": "lane-1794840331775-5",
+      "w": 240,
+      "h": 70,
+      "text": "Öyrəndiklərini təcrübə gündəliyində qeyd edir",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 24,
+      "type": "rect",
+      "style": "solid",
+      "x": 4900,
+      "y": 855,
+      "laneId": "lane-1794840331775-3",
+      "w": 240,
+      "h": 70,
+      "text": "Təcrübəçinin davamiyyətini izləyir",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 25,
+      "type": "rect",
+      "style": "solid",
+      "x": 4900,
+      "y": 990,
+      "laneId": "lane-1794840331775-3",
+      "w": 240,
+      "h": 80,
+      "text": "Təcrübəçinin nəticələrini meyarlara əsasən qiymətləndirir",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 26,
+      "type": "rect",
+      "style": "solid",
+      "x": 4900,
+      "y": 1128,
+      "laneId": "lane-1794840331775-3",
+      "w": 240,
+      "h": 70,
+      "text": "Yekun rəy hazırlayıb İCİŞ-ə təqdim edir",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    }
+  ],
+  "edges": [
+    {
+      "from": 1,
+      "to": 2,
+      "s": "right",
+      "e": "left",
+      "dashed": false,
+      "via": [
+        {
+          "x": 388,
+          "y": 95
+        },
+        {
+          "x": 442,
+          "y": 95
+        },
+        {
+          "x": 442,
+          "y": 255
+        }
+      ],
+      "viaFor": "110,60,260,70|460,220,240,70|right|left"
+    },
+    {
+      "from": 3,
+      "to": 4,
+      "s": "right",
+      "e": "left",
+      "dashed": false,
+      "via": [
+        {
+          "x": 1048,
+          "y": 255
+        },
+        {
+          "x": 1102,
+          "y": 255
+        },
+        {
+          "x": 1102,
+          "y": 575
+        }
+      ],
+      "viaFor": "790,220,240,70|1120,540,240,70|right|left"
+    },
+    {
+      "from": 6,
+      "to": 7,
+      "s": "right",
+      "e": "left",
+      "dashed": false,
+      "via": [
+        {
+          "x": 2038,
+          "y": 575
+        },
+        {
+          "x": 2095,
+          "y": 575
+        }
+      ],
+      "viaFor": "1780,535,240,80|2110,500,160,150|right|left"
+    },
+    {
+      "from": 7,
+      "to": 8,
+      "s": "right",
+      "e": "left",
+      "dashed": false,
+      "via": [
+        {
+          "x": 2285,
+          "y": 575
+        },
+        {
+          "x": 2342,
+          "y": 575
+        }
+      ],
+      "viaFor": "2110,500,160,150|2360,540,240,70|right|left",
+      "label": "Bəli"
+    },
+    {
+      "from": 7,
+      "to": 30,
+      "s": "top",
+      "e": "left",
+      "dashed": false,
+      "via": [
+        {
+          "x": 2190,
+          "y": 485
+        },
+        {
+          "x": 2190,
+          "y": 385
+        },
+        {
+          "x": 2342,
+          "y": 385
+        }
+      ],
+      "viaFor": "2110,500,160,150|2360,350,240,70|top|left",
+      "label": "Xeyr"
+    },
+    {
+      "from": 8,
+      "to": 9,
+      "s": "right",
+      "e": "left",
+      "dashed": false,
+      "via": [
+        {
+          "x": 2618,
+          "y": 575
+        },
+        {
+          "x": 2672,
+          "y": 575
+        }
+      ],
+      "viaFor": "2360,540,240,70|2690,540,240,70|right|left"
+    },
+    {
+      "from": 9,
+      "to": 10,
+      "s": "right",
+      "e": "left",
+      "dashed": false,
+      "via": [
+        {
+          "x": 2948,
+          "y": 575
+        },
+        {
+          "x": 3002,
+          "y": 575
+        },
+        {
+          "x": 3002,
+          "y": 900
+        }
+      ],
+      "viaFor": "2690,540,240,70|3020,865,240,70|right|left"
+    },
+    {
+      "from": 12,
+      "to": 13,
+      "s": "right",
+      "e": "left",
+      "dashed": false,
+      "via": [
+        {
+          "x": 3938,
+          "y": 900
+        },
+        {
+          "x": 3992,
+          "y": 900
+        },
+        {
+          "x": 3992,
+          "y": 575
+        }
+      ],
+      "viaFor": "3680,865,240,70|4010,540,240,70|right|left"
+    },
+    {
+      "from": 13,
+      "to": 14,
+      "s": "right",
+      "e": "left",
+      "dashed": false,
+      "via": [
+        {
+          "x": 4268,
+          "y": 575
+        },
+        {
+          "x": 4322,
+          "y": 575
+        }
+      ],
+      "viaFor": "4010,540,240,70|4340,540,240,70|right|left"
+    },
+    {
+      "from": 14,
+      "to": 15,
+      "s": "right",
+      "e": "left",
+      "dashed": false,
+      "via": [
+        {
+          "x": 4598,
+          "y": 575
+        },
+        {
+          "x": 4655,
+          "y": 575
+        }
+      ],
+      "viaFor": "4340,540,240,70|4670,500,160,150|right|left"
+    },
+    {
+      "from": 15,
+      "to": 16,
+      "s": "right",
+      "e": "left",
+      "dashed": false,
+      "via": [
+        {
+          "x": 4845,
+          "y": 575
+        },
+        {
+          "x": 4902,
+          "y": 575
+        }
+      ],
+      "viaFor": "4670,500,160,150|4920,540,240,70|right|left",
+      "label": "Bəli"
+    },
+    {
+      "from": 15,
+      "to": 13,
+      "s": "bottom",
+      "e": "bottom",
+      "dashed": false,
+      "via": [
+        {
+          "x": 4750,
+          "y": 665
+        },
+        {
+          "x": 4130,
+          "y": 665
+        },
+        {
+          "x": 4130,
+          "y": 628
+        }
+      ],
+      "viaFor": "4670,500,160,150|4010,540,240,70|bottom|bottom",
+      "label": "Xeyr"
+    },
+    {
+      "from": 17,
+      "to": 18,
+      "s": "right",
+      "e": "left",
+      "dashed": false,
+      "via": [
+        {
+          "x": 5508,
+          "y": 575
+        },
+        {
+          "x": 5562,
+          "y": 575
+        },
+        {
+          "x": 5562,
+          "y": 1068
+        }
+      ],
+      "viaFor": "5250,535,240,80|5580,1033,240,70|right|left"
+    },
+    {
+      "from": 20,
+      "to": 21,
+      "s": "right",
+      "e": "bottom",
+      "dashed": false,
+      "via": [
+        {
+          "x": 6498,
+          "y": 1068
+        },
+        {
+          "x": 6552,
+          "y": 1068
+        },
+        {
+          "x": 6552,
+          "y": 900
+        }
+      ],
+      "viaFor": "6240,1033,240,70|6570,865,240,70|right|left"
+    },
+    {
+      "from": 21,
+      "to": 22,
+      "s": "right",
+      "e": "left",
+      "dashed": false,
+      "via": [
+        {
+          "x": 6828,
+          "y": 900
+        },
+        {
+          "x": 6882,
+          "y": 900
+        }
+      ],
+      "viaFor": "6570,865,240,70|6900,865,240,70|right|left"
+    },
+    {
+      "from": 22,
+      "to": 23,
+      "s": "right",
+      "e": "left",
+      "dashed": false,
+      "via": [
+        {
+          "x": 7158,
+          "y": 900
+        },
+        {
+          "x": 7212,
+          "y": 900
+        },
+        {
+          "x": 7212,
+          "y": 1228
+        }
+      ],
+      "viaFor": "6900,865,240,70|7230,1193,240,70|right|left"
+    },
+    {
+      "from": 23,
+      "to": 24,
+      "s": "right",
+      "e": "left",
+      "dashed": false,
+      "via": [
+        {
+          "x": 7488,
+          "y": 1228
+        },
+        {
+          "x": 7542,
+          "y": 1228
+        },
+        {
+          "x": 7542,
+          "y": 900
+        }
+      ],
+      "viaFor": "7230,1193,240,70|7560,865,240,70|right|left"
+    },
+    {
+      "from": 25,
+      "to": 26,
+      "s": "bottom",
+      "e": "top",
+      "dashed": false,
+      "via": [
+        {
+          "x": 8148,
+          "y": 900
+        },
+        {
+          "x": 8202,
+          "y": 900
+        }
+      ],
+      "viaFor": "7890,860,240,80|8220,865,240,70|right|left"
+    },
+    {
+      "from": 2,
+      "to": 3,
+      "s": "bottom",
+      "e": "top"
+    },
+    {
+      "from": 24,
+      "to": 25,
+      "s": "bottom",
+      "e": "top"
+    },
+    {
+      "from": 19,
+      "to": 20,
+      "s": "bottom",
+      "e": "top"
+    },
+    {
+      "from": 18,
+      "to": 19,
+      "s": "bottom",
+      "e": "top"
+    },
+    {
+      "from": 4,
+      "to": 5,
+      "s": "bottom",
+      "e": "top"
+    },
+    {
+      "from": 5,
+      "to": 6,
+      "s": "bottom",
+      "e": "top"
+    },
+    {
+      "from": 16,
+      "to": 17,
+      "s": "bottom",
+      "e": "top"
+    },
+    {
+      "from": 10,
+      "to": 11,
+      "s": "bottom",
+      "e": "top"
+    },
+    {
+      "from": 11,
+      "to": 12,
+      "s": "bottom",
+      "e": "top"
+    }
+  ]
+}

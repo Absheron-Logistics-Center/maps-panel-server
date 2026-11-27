@@ -1,0 +1,725 @@
+{
+  "id": 110,
+  "title": "Əməkhaqqı və işçi ödənişlərinin hesablanması və uçotu",
+  "subtitle": "ALM-IMS-FIN-011",
+  "width": 7800,
+  "height": 900,
+  "lanes": [
+    {
+      "id": "lane-1794494298365-0",
+      "label": "MD / Mühsaibatlıq şöbəsi - Mühasib",
+      "y": 20,
+      "h": 500
+    },
+    {
+      "id": "lane-1794494298365-1",
+      "label": "İRİD Direktoru",
+      "y": 520,
+      "h": 360
+    },
+    {
+      "id": "lane-1794494298365-2",
+      "label": "Mühasibatlıq şöbəsinin müdiri  - Baş mühasib",
+      "y": 880,
+      "h": 200
+    },
+    {
+      "id": "lane-1794494298365-3",
+      "label": "Struktur bölmələrin rəhbərləri",
+      "y": 1080,
+      "h": 170
+    }
+  ],
+  "nodes": [
+    {
+      "id": 1,
+      "type": "pill",
+      "style": "solid",
+      "x": 110,
+      "y": 70,
+      "laneId": "lane-1794494298365-0",
+      "w": 260,
+      "h": 100,
+      "text": "Hesabat ayı üzrə əməkhaqqı hesablanması prosesinin başlanması və ödəniş qrafikinin müəyyənləşdirilməsi",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 2,
+      "type": "rect",
+      "style": "solid",
+      "x": 460,
+      "y": 570,
+      "laneId": "lane-1794494298365-1",
+      "w": 240,
+      "h": 100,
+      "text": "Birinci 15 günlük dövr üzrə əməkdaşların davamiyyət və faktiki iş saatları məlumatlarının hazırlanması",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 3,
+      "type": "rect",
+      "style": "solid",
+      "x": 460,
+      "y": 750,
+      "laneId": "lane-1794494298365-1",
+      "w": 240,
+      "h": 80,
+      "text": "Davamiyyət və iş saatları məlumatlarının Mühasibatlıq şöbəsinə təqdim edilməsi",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 4,
+      "type": "rect",
+      "style": "solid",
+      "x": 760,
+      "y": 70,
+      "laneId": "lane-1794494298365-0",
+      "w": 280,
+      "h": 100,
+      "text": "Daxil olmuş davamiyyət məlumatlarının əməkhaqqı hesablanması üçün yoxlanılması və zəruri dəqiqləşdirmələrin aparılması",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 6,
+      "type": "rect",
+      "style": "solid",
+      "x": 780,
+      "y": 370,
+      "laneId": "lane-1794494298365-0",
+      "w": 240,
+      "h": 100,
+      "text": "Avans ödəniş reyestrinin hazırlanması və müəyyən edilmiş qaydada təsdiqə təqdim edilməsi",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 7,
+      "type": "rect",
+      "style": "solid",
+      "x": 1110,
+      "y": 920,
+      "laneId": "lane-1794494298365-2",
+      "w": 240,
+      "h": 120,
+      "text": "Təsdiqlənmiş avans reyestrinin ödəniş üçün yönləndirilməsi və bank əməliyyatı üzrə təsdiqin alınması",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 8,
+      "type": "rect",
+      "style": "solid",
+      "x": 1410,
+      "y": 85,
+      "laneId": "lane-1794494298365-0",
+      "w": 240,
+      "h": 70,
+      "text": "Avans ödənişlərinin mühasibat uçotunda əks etdirilməsi",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 9,
+      "type": "rect",
+      "style": "solid",
+      "x": 1700,
+      "y": 570,
+      "laneId": "lane-1794494298365-1",
+      "w": 280,
+      "h": 100,
+      "text": "İkinci 15 günlük dövr və bütöv ay üzrə yekun davamiyyət və iş saatları məlumatlarının hazırlanaraq Mühasibatlığa təqdim edilməsi",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 10,
+      "type": "rect",
+      "style": "solid",
+      "x": 2040,
+      "y": 60,
+      "laneId": "lane-1794494298365-0",
+      "w": 240,
+      "h": 120,
+      "text": "Yekun davamiyyətin, əməkhaqqı hesablanmasına təsir edən HR məlumatlarının və müvafiq əmrlərin yoxlanılması",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 11,
+      "type": "rect",
+      "style": "solid",
+      "x": 2040,
+      "y": 230,
+      "laneId": "lane-1794494298365-0",
+      "w": 240,
+      "h": 100,
+      "text": "Aylıq əməkhaqqının, məzuniyyət, xəstəlik və digər tətbiq olunan işçi ödənişlərinin hesablanması",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 12,
+      "type": "rect",
+      "style": "solid",
+      "x": 2040,
+      "y": 380,
+      "laneId": "lane-1794494298365-0",
+      "w": 240,
+      "h": 120,
+      "text": "Əməkhaqqından qanunvericiliklə müəyyən edilmiş vergi, sosial sığorta və digər tutulmaların hesablanması",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 13,
+      "type": "rect",
+      "style": "solid",
+      "x": 2370,
+      "y": 70,
+      "laneId": "lane-1794494298365-0",
+      "w": 240,
+      "h": 100,
+      "text": "Ödənilmiş avans nəzərə alınmaqla ikinci 15 günlük dövr üzrə yekun ödəniləcək məbləğlərin hesablanması",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 14,
+      "type": "rect",
+      "style": "solid",
+      "x": 2680,
+      "y": 940,
+      "laneId": "lane-1794494298365-2",
+      "w": 240,
+      "h": 80,
+      "text": "Yekun əməkhaqqı reyestrinin hazırlanması, yoxlanılması və təsdiqinin təmin edilməsi",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 15,
+      "type": "rect",
+      "style": "solid",
+      "x": 3010,
+      "y": 940,
+      "laneId": "lane-1794494298365-2",
+      "w": 240,
+      "h": 80,
+      "text": "İkinci əməkhaqqı ödənişinin icraya yönləndirilməsi və bank təsdiqinin əldə edilməsi",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 16,
+      "type": "rect",
+      "style": "solid",
+      "x": 3340,
+      "y": 70,
+      "laneId": "lane-1794494298365-0",
+      "w": 240,
+      "h": 100,
+      "text": "Yekun əməkhaqqı ödənişlərinin və hesablanmış öhdəliklərin mühasibat uçotunda əks etdirilməsi",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 17,
+      "type": "rect",
+      "style": "solid",
+      "x": 3640,
+      "y": 1130,
+      "laneId": "lane-1794494298365-3",
+      "w": 280,
+      "h": 100,
+      "text": "İkinci əməkhaqqı ödənişindən sonra aylıq mükafat və bonuslar üzrə əsaslandırılmış sorğuların İRİD-ə təqdim edilməsi",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 18,
+      "type": "rect",
+      "style": "solid",
+      "x": 3980,
+      "y": 560,
+      "laneId": "lane-1794494298365-1",
+      "w": 280,
+      "h": 120,
+      "text": "Mükafat və bonus sorğularının əməkdaşların davamiyyət məlumatları əsasında yoxlanılması və müvafiq təsdiq prosesinə yönləndirilməsi",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 19,
+      "type": "rect",
+      "style": "solid",
+      "x": 4000,
+      "y": 740,
+      "laneId": "lane-1794494298365-1",
+      "w": 240,
+      "h": 120,
+      "text": "Mükafat və bonusların təsdiqlənməsi, müvafiq əmrin rəsmiləşdirilməsi və Mühasibatlıq şöbəsinə təqdim edilməsi",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 20,
+      "type": "rect",
+      "style": "solid",
+      "x": 4330,
+      "y": 60,
+      "laneId": "lane-1794494298365-0",
+      "w": 240,
+      "h": 120,
+      "text": "Əmrlə əsasən mükafat və bonusların, müvafiq tutulmaların hesablanması və ödəniş reyestrinin hazırlanması",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 21,
+      "type": "rect",
+      "style": "solid",
+      "x": 4630,
+      "y": 960,
+      "laneId": "lane-1794494298365-2",
+      "w": 280,
+      "h": 100,
+      "text": "Mükafat və bonus ödənişlərinin təsdiqlənərək icraya yönləndirilməsi, ödəniş təsdiqlərinin alınması və mühasibat uçotunda əks etdirilməsi",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 22,
+      "type": "pill",
+      "style": "solid",
+      "x": 4970,
+      "y": 60,
+      "laneId": "lane-1794494298365-0",
+      "w": 300,
+      "h": 120,
+      "text": "Əməkhaqqı, avans, yekun ödəniş, mükafat və bonuslar üzrə hesablaşmaların üzləşdirilməsi, sənədlərin arxivləşdirilməsi və prosesin yekunlaşdırılması",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    }
+  ],
+  "edges": [
+    {
+      "from": 1,
+      "to": 2,
+      "s": "right",
+      "e": "left",
+      "dashed": false,
+      "via": [
+        {
+          "x": 388,
+          "y": 120
+        },
+        {
+          "x": 442,
+          "y": 120
+        },
+        {
+          "x": 442,
+          "y": 320
+        }
+      ],
+      "viaFor": "110,70,260,100|460,270,240,100|right|left"
+    },
+    {
+      "from": 3,
+      "to": 4,
+      "s": "right",
+      "e": "left",
+      "dashed": false,
+      "via": [
+        {
+          "x": 1048,
+          "y": 320
+        },
+        {
+          "x": 1102,
+          "y": 320
+        },
+        {
+          "x": 1102,
+          "y": 120
+        }
+      ],
+      "viaFor": "790,280,240,80|1120,70,280,100|right|left"
+    },
+    {
+      "from": 6,
+      "to": 7,
+      "s": "right",
+      "e": "left",
+      "dashed": false,
+      "via": [
+        {
+          "x": 2118,
+          "y": 120
+        },
+        {
+          "x": 2172,
+          "y": 120
+        },
+        {
+          "x": 2172,
+          "y": 520
+        }
+      ],
+      "viaFor": "1860,70,240,100|2190,460,240,120|right|left"
+    },
+    {
+      "from": 7,
+      "to": 8,
+      "s": "right",
+      "e": "left",
+      "dashed": false,
+      "via": [
+        {
+          "x": 2448,
+          "y": 520
+        },
+        {
+          "x": 2502,
+          "y": 520
+        },
+        {
+          "x": 2502,
+          "y": 120
+        }
+      ],
+      "viaFor": "2190,460,240,120|2520,85,240,70|right|left"
+    },
+    {
+      "from": 8,
+      "to": 9,
+      "s": "right",
+      "e": "left",
+      "dashed": false,
+      "via": [
+        {
+          "x": 2778,
+          "y": 120
+        },
+        {
+          "x": 2832,
+          "y": 120
+        },
+        {
+          "x": 2832,
+          "y": 320
+        }
+      ],
+      "viaFor": "2520,85,240,70|2850,270,280,100|right|left"
+    },
+    {
+      "from": 9,
+      "to": 10,
+      "s": "right",
+      "e": "left",
+      "dashed": false,
+      "via": [
+        {
+          "x": 3148,
+          "y": 320
+        },
+        {
+          "x": 3202,
+          "y": 320
+        },
+        {
+          "x": 3202,
+          "y": 120
+        }
+      ],
+      "viaFor": "2850,270,280,100|3220,60,240,120|right|left"
+    },
+    {
+      "from": 12,
+      "to": 13,
+      "s": "right",
+      "e": "left",
+      "dashed": false,
+      "via": [
+        {
+          "x": 4138,
+          "y": 120
+        },
+        {
+          "x": 4192,
+          "y": 120
+        }
+      ],
+      "viaFor": "3880,60,240,120|4210,70,240,100|right|left"
+    },
+    {
+      "from": 13,
+      "to": 14,
+      "s": "right",
+      "e": "left",
+      "dashed": false,
+      "via": [
+        {
+          "x": 4468,
+          "y": 120
+        },
+        {
+          "x": 4522,
+          "y": 120
+        },
+        {
+          "x": 4522,
+          "y": 520
+        }
+      ],
+      "viaFor": "4210,70,240,100|4540,480,240,80|right|left"
+    },
+    {
+      "from": 14,
+      "to": 15,
+      "s": "right",
+      "e": "left",
+      "dashed": false,
+      "via": [
+        {
+          "x": 4798,
+          "y": 520
+        },
+        {
+          "x": 4852,
+          "y": 520
+        }
+      ],
+      "viaFor": "4540,480,240,80|4870,480,240,80|right|left"
+    },
+    {
+      "from": 15,
+      "to": 16,
+      "s": "right",
+      "e": "left",
+      "dashed": false,
+      "via": [
+        {
+          "x": 5128,
+          "y": 520
+        },
+        {
+          "x": 5182,
+          "y": 520
+        },
+        {
+          "x": 5182,
+          "y": 120
+        }
+      ],
+      "viaFor": "4870,480,240,80|5200,70,240,100|right|left"
+    },
+    {
+      "from": 16,
+      "to": 17,
+      "s": "right",
+      "e": "left",
+      "dashed": false,
+      "via": [
+        {
+          "x": 5458,
+          "y": 120
+        },
+        {
+          "x": 5512,
+          "y": 120
+        },
+        {
+          "x": 5512,
+          "y": 710
+        }
+      ],
+      "viaFor": "5200,70,240,100|5530,660,280,100|right|left"
+    },
+    {
+      "from": 17,
+      "to": 18,
+      "s": "right",
+      "e": "left",
+      "dashed": false,
+      "via": [
+        {
+          "x": 5828,
+          "y": 710
+        },
+        {
+          "x": 5882,
+          "y": 710
+        },
+        {
+          "x": 5882,
+          "y": 320
+        }
+      ],
+      "viaFor": "5530,660,280,100|5900,260,280,120|right|left"
+    },
+    {
+      "from": 19,
+      "to": 20,
+      "s": "right",
+      "e": "left",
+      "dashed": false,
+      "via": [
+        {
+          "x": 6528,
+          "y": 320
+        },
+        {
+          "x": 6582,
+          "y": 320
+        },
+        {
+          "x": 6582,
+          "y": 120
+        }
+      ],
+      "viaFor": "6270,260,240,120|6600,60,240,120|right|left"
+    },
+    {
+      "from": 20,
+      "to": 21,
+      "s": "right",
+      "e": "left",
+      "dashed": false,
+      "via": [
+        {
+          "x": 6858,
+          "y": 120
+        },
+        {
+          "x": 6912,
+          "y": 120
+        },
+        {
+          "x": 6912,
+          "y": 520
+        }
+      ],
+      "viaFor": "6600,60,240,120|6930,470,280,100|right|left"
+    },
+    {
+      "from": 21,
+      "to": 22,
+      "s": "right",
+      "e": "left",
+      "dashed": false,
+      "via": [
+        {
+          "x": 7228,
+          "y": 520
+        },
+        {
+          "x": 7282,
+          "y": 520
+        },
+        {
+          "x": 7282,
+          "y": 120
+        }
+      ],
+      "viaFor": "6930,470,280,100|7300,60,300,120|right|left"
+    },
+    {
+      "from": 2,
+      "to": 3,
+      "s": "bottom",
+      "e": "top"
+    },
+    {
+      "from": 18,
+      "to": 19,
+      "s": "bottom",
+      "e": "top"
+    },
+    {
+      "from": 4,
+      "to": 6,
+      "s": "bottom",
+      "e": "top"
+    },
+    {
+      "from": 10,
+      "to": 11,
+      "s": "bottom",
+      "e": "top"
+    },
+    {
+      "from": 11,
+      "to": 12,
+      "s": "bottom",
+      "e": "top"
+    }
+  ]
+}

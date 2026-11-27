@@ -1,0 +1,641 @@
+{
+  "id": 111,
+  "title": "Əsas vəsaitlərin və mal-material ehtiyatlarının uçotu",
+  "subtitle": "ALM-IMS-FIN-012",
+  "width": 5250,
+  "height": 990,
+  "lanes": [
+    {
+      "id": "lane-1794494714287-0",
+      "label": "Aidiyyəti struktur bölmə / Təchizat şöbəsi",
+      "y": 20,
+      "h": 470
+    },
+    {
+      "id": "lane-1794494714287-1",
+      "label": "MD / Mühsaibatlıq şöbəsi - Mühasib",
+      "y": 490,
+      "h": 370
+    },
+    {
+      "id": "lane-1794494714287-2",
+      "label": "Rəhbərlik / İnventarizasiya komissiyası",
+      "y": 860,
+      "h": 320
+    }
+  ],
+  "nodes": [
+    {
+      "id": 1,
+      "type": "pill",
+      "style": "solid",
+      "x": 110,
+      "y": 60,
+      "laneId": "lane-1794494714287-0",
+      "w": 260,
+      "h": 100,
+      "text": "Əsas vəsait və ya mal-material ehtiyatının Mərkəzə daxil olması və qəbul prosesinin başlanması",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 2,
+      "type": "rect",
+      "style": "solid",
+      "x": 120,
+      "y": 210,
+      "laneId": "lane-1794494714287-0",
+      "w": 240,
+      "h": 100,
+      "text": "Daxil olmuş aktiv və ehtiyatların miqdarının, komplektliyinin və vəziyyətinin yoxlanılması",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 3,
+      "type": "rect",
+      "style": "solid",
+      "x": 120,
+      "y": 370,
+      "laneId": "lane-1794494714287-0",
+      "w": 240,
+      "h": 100,
+      "text": "Təhvil-təslim, mədaxil və digər əsaslandırıcı sənədlərin rəsmiləşdirilərək Mühasibatlığa təqdim edilməsi",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 4,
+      "type": "rect",
+      "style": "solid",
+      "x": 390,
+      "y": 555,
+      "laneId": "lane-1794494714287-1",
+      "w": 240,
+      "h": 100,
+      "text": "İlkin sənədlərin MÜH-01 prosesindəki uçot qeydləri ilə və faktiki qəbul məlumatları ilə uyğunlaşdırılması",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 5,
+      "type": "rect",
+      "style": "solid",
+      "x": 390,
+      "y": 710,
+      "laneId": "lane-1794494714287-1",
+      "w": 240,
+      "h": 120,
+      "text": "Qəbul edilmiş obyektin uçot siyasətinə əsasən təsnifatının və müvafiq uçot kateqoriyasının müəyyənləşdirilməsi",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 6,
+      "type": "diamond",
+      "style": "solid",
+      "x": 760,
+      "y": 530,
+      "laneId": "lane-1794494714287-1",
+      "w": 160,
+      "h": 150,
+      "text": "Obyekt əsas vəsait kimi tanınırmı?",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 7,
+      "type": "rect",
+      "style": "solid",
+      "x": 1210,
+      "y": 565,
+      "laneId": "lane-1794494714287-1",
+      "w": 240,
+      "h": 80,
+      "text": "Əsas vəsaitin ilkin dəyərinin və istismara hazır olma tarixinin müəyyənləşdirilməsi",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 8,
+      "type": "rect",
+      "style": "solid",
+      "x": 1540,
+      "y": 555,
+      "laneId": "lane-1794494714287-1",
+      "w": 240,
+      "h": 100,
+      "text": "Əsas vəsaitə inventar nömrəsinin verilməsi, uçot kartının və analitik hesabının yaradılması",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 9,
+      "type": "rect",
+      "style": "solid",
+      "x": 1870,
+      "y": 60,
+      "laneId": "lane-1794494714287-0",
+      "w": 240,
+      "h": 100,
+      "text": "Əsas vəsaitin istifadə üçün təhvil verilməsinin rəsmiləşdirilməsi və məsul şəxsin müəyyənləşdirilməsi",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 10,
+      "type": "rect",
+      "style": "solid",
+      "x": 2240,
+      "y": 60,
+      "laneId": "lane-1794494714287-0",
+      "w": 240,
+      "h": 100,
+      "text": "Əsas vəsaitin yerdəyişməsi və digər sənədləşdirilmiş hərəkətləri üzrə uçot məlumatlarının yenilənməsi",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 11,
+      "type": "rect",
+      "style": "solid",
+      "x": 2220,
+      "y": 570,
+      "laneId": "lane-1794494714287-1",
+      "w": 280,
+      "h": 120,
+      "text": "Amortizasiyaya məruz qalan əsas vəsaitlər üzrə dövri amortizasiya məbləğlərinin hesablanması və uçota alınması",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": "6.1",
+      "type": "subprocess",
+      "style": "stroke",
+      "x": 1840,
+      "y": 545,
+      "laneId": "lane-1794494714287-1",
+      "w": 240,
+      "h": 100,
+      "text": "Mal-material ehtiyatları üzrə nomenklatura, ölçü vahidi, anbar və analitik uçot kodlarının müəyyənləşdirilməsi",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": "6.2",
+      "type": "subprocess",
+      "style": "stroke",
+      "x": 1840,
+      "y": 380,
+      "laneId": "lane-1794494714287-0",
+      "w": 240,
+      "h": 80,
+      "text": "Mal-material ehtiyatlarının anbar mədaxilinin rəsmiləşdirilməsi və qalıqlarda əks etdirilməsi",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": "6.3",
+      "type": "subprocess",
+      "style": "stroke",
+      "x": 1840,
+      "y": 230,
+      "laneId": "lane-1794494714287-0",
+      "w": 240,
+      "h": 80,
+      "text": "Təsdiq edilmiş tələbnamələr əsasında materialların verilməsi və məxaric sənədlərin hazırlanması",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 12,
+      "type": "rect",
+      "style": "solid",
+      "x": 2220,
+      "y": 740,
+      "laneId": "lane-1794494714287-1",
+      "w": 280,
+      "h": 100,
+      "text": "Materialların sərfi və daxili yerdəyişmələrinin müvafiq dəyər və uçot hesabları üzrə qeydə alınması",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 13,
+      "type": "rect",
+      "style": "solid",
+      "x": 2570,
+      "y": 320,
+      "laneId": "lane-1794494714287-0",
+      "w": 260,
+      "h": 100,
+      "text": "Anbar üzrə mal-material qalıqlarının analitik mühasibat uçotu məlumatları ilə üzləşdirilməsi",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 14,
+      "type": "rect",
+      "style": "solid",
+      "x": 2560,
+      "y": 570,
+      "laneId": "lane-1794494714287-1",
+      "w": 280,
+      "h": 120,
+      "text": "Əsas vəsait və mal-material ehtiyatları üzrə analitik uçot registrlərinin Baş kitab məlumatları ilə uyğunlaşdırılması",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 15,
+      "type": "rect",
+      "style": "solid",
+      "x": 2560,
+      "y": 890,
+      "laneId": "lane-1794494714287-2",
+      "w": 280,
+      "h": 100,
+      "text": "Müəyyən edilmiş qaydada inventarizasiyanın təşkili, komissiyanın və yoxlama qrafikinin təsdiqlənməsi",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 16,
+      "type": "rect",
+      "style": "solid",
+      "x": 2560,
+      "y": 1040,
+      "laneId": "lane-1794494714287-2",
+      "w": 280,
+      "h": 120,
+      "text": "Əsas vəsait və ehtiyatların faktiki mövcudluğunun yoxlanılması və inventarizasiya siyahılarının hazırlanması",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 17,
+      "type": "rect",
+      "style": "solid",
+      "x": 2910,
+      "y": 570,
+      "laneId": "lane-1794494714287-1",
+      "w": 270,
+      "h": 110,
+      "text": "Faktiki göstəricilərin uçot qalıqları ilə qarşılaşdırılması və aşkar edilmiş fərqlərin sənədləşdirilməsi",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 18,
+      "type": "rect",
+      "style": "solid",
+      "x": 3190,
+      "y": 890,
+      "laneId": "lane-1794494714287-2",
+      "w": 310,
+      "h": 110,
+      "text": "Uyğunsuzluq, köhnəlmə, yararsızlıq və silinmə halları üzrə müvafiq akt və əsaslandırmaların hazırlanması",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 19,
+      "type": "rect",
+      "style": "solid",
+      "x": 3185,
+      "y": 1055,
+      "laneId": "lane-1794494714287-2",
+      "w": 320,
+      "h": 90,
+      "text": "İnventarizasiya nəticələrinin, tələb olunan düzəlişlərin və silinmə sənədlərinin daxili səlahiyyətlərə uyğun təsdiqlənməsi",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 20,
+      "type": "rect",
+      "style": "solid",
+      "x": 3450,
+      "y": 720,
+      "laneId": "lane-1794494714287-1",
+      "w": 280,
+      "h": 100,
+      "text": "Təsdiqlənmiş inventarizasiya fərqlərinin, dəyər düzəlişlərinin və silinmə əməliyyatlarının uçotda əks etdirilməsi",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 21,
+      "type": "pill",
+      "style": "solid",
+      "x": 3440,
+      "y": 545,
+      "laneId": "lane-1794494714287-1",
+      "w": 300,
+      "h": 100,
+      "text": "Uçot qalıqlarının yekunlaşdırılması, sənədlərin arxivləşdirilməsi və məlumatların aylıq bağlanış prosesinə ötürülməsi",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    }
+  ],
+  "edges": [
+    {
+      "from": 3,
+      "to": 4,
+      "s": "bottom",
+      "e": "top",
+      "dashed": false,
+      "via": [
+        {
+          "x": 910,
+          "y": 178
+        },
+        {
+          "x": 910,
+          "y": 407
+        }
+      ],
+      "viaFor": "790,60,240,100|790,425,240,100|bottom|top"
+    },
+    {
+      "from": 6,
+      "to": 7,
+      "s": "right",
+      "e": "left",
+      "dashed": false,
+      "via": [
+        {
+          "x": 1625,
+          "y": 475
+        },
+        {
+          "x": 1682,
+          "y": 475
+        }
+      ],
+      "viaFor": "1450,400,160,150|1700,435,240,80|right|left",
+      "label": "Bəli"
+    },
+    {
+      "from": 7,
+      "to": 8,
+      "s": "right",
+      "e": "left",
+      "dashed": false,
+      "via": [
+        {
+          "x": 1958,
+          "y": 475
+        },
+        {
+          "x": 2012,
+          "y": 475
+        }
+      ],
+      "viaFor": "1700,435,240,80|2030,425,240,100|right|left"
+    },
+    {
+      "from": 9,
+      "to": 10,
+      "s": "right",
+      "e": "left",
+      "dashed": false,
+      "via": [
+        {
+          "x": 2618,
+          "y": 110
+        },
+        {
+          "x": 2672,
+          "y": 110
+        }
+      ],
+      "viaFor": "2360,60,240,100|2690,60,240,100|right|left"
+    },
+    {
+      "from": 6,
+      "to": "6.1",
+      "s": "bottom",
+      "e": "bottom",
+      "dashed": true,
+      "via": [
+        {
+          "x": 1530,
+          "y": 565
+        },
+        {
+          "x": 2480,
+          "y": 565
+        },
+        {
+          "x": 2480,
+          "y": 553
+        }
+      ],
+      "viaFor": "1450,400,160,150|2360,415,240,120|bottom|bottom",
+      "label": "Xeyr"
+    },
+    {
+      "from": "6.3",
+      "to": 12,
+      "s": "right",
+      "e": "left",
+      "dashed": true,
+      "via": [
+        {
+          "x": 2618,
+          "y": 270
+        },
+        {
+          "x": 2672,
+          "y": 270
+        },
+        {
+          "x": 2672,
+          "y": 660
+        }
+      ],
+      "viaFor": "2360,220,240,100|2690,610,240,100|right|left"
+    },
+    {
+      "from": 1,
+      "to": 2,
+      "s": "bottom",
+      "e": "top"
+    },
+    {
+      "from": 2,
+      "to": 3,
+      "s": "bottom",
+      "e": "top"
+    },
+    {
+      "from": 4,
+      "to": 5,
+      "s": "bottom",
+      "e": "top"
+    },
+    {
+      "from": 5,
+      "to": 6,
+      "s": "right",
+      "e": "left"
+    },
+    {
+      "from": 8,
+      "to": 9,
+      "s": "top",
+      "e": "left"
+    },
+    {
+      "from": "6.1",
+      "to": "6.2",
+      "s": "top",
+      "e": "bottom"
+    },
+    {
+      "from": "6.2",
+      "to": "6.3",
+      "s": "top",
+      "e": "bottom"
+    },
+    {
+      "from": 10,
+      "to": 11,
+      "s": "bottom",
+      "e": "top"
+    },
+    {
+      "from": 11,
+      "to": 12,
+      "s": "bottom",
+      "e": "top"
+    },
+    {
+      "from": 12,
+      "to": 13,
+      "s": "right",
+      "e": "left"
+    },
+    {
+      "from": 13,
+      "to": 14,
+      "s": "bottom",
+      "e": "top"
+    },
+    {
+      "from": 14,
+      "to": 15,
+      "s": "bottom",
+      "e": "top"
+    },
+    {
+      "from": 15,
+      "to": 16,
+      "s": "bottom",
+      "e": "top"
+    },
+    {
+      "from": 16,
+      "to": 17,
+      "s": "right",
+      "e": "bottom"
+    },
+    {
+      "from": 17,
+      "to": 18,
+      "s": "right",
+      "e": "top"
+    },
+    {
+      "from": 18,
+      "to": 19,
+      "s": "bottom",
+      "e": "top"
+    },
+    {
+      "from": 19,
+      "to": 20,
+      "s": "right",
+      "e": "bottom"
+    },
+    {
+      "from": 20,
+      "to": 21,
+      "s": "top",
+      "e": "bottom"
+    }
+  ]
+}

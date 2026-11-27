@@ -1,0 +1,727 @@
+{
+  "id": 136,
+  "title": "AE - Müddəti bitən müqavilələrin müddətinin uzadılması prosesi (Müştəri_Satınalma)",
+  "subtitle": "HD-AE-PROC-001",
+  "width": 4460,
+  "height": 900,
+  "lanes": [
+    {
+      "id": "lane-1795616944846-0",
+      "label": "HD MKİŞ",
+      "y": 20,
+      "h": 200
+    },
+    {
+      "id": "lane-1795616944846-1",
+      "label": "Abşeron Express MMC",
+      "y": 220,
+      "h": 230
+    },
+    {
+      "id": "lane-1795616944846-2",
+      "label": "Direktor",
+      "y": 450,
+      "h": 160
+    },
+    {
+      "id": "lane-1795616944846-3",
+      "label": "İRİD Arxiv və Kargüzarlıq Ş.",
+      "y": 610,
+      "h": 160
+    }
+  ],
+  "nodes": [
+    {
+      "id": 1,
+      "type": "pill",
+      "style": "stroke",
+      "x": 110,
+      "y": 75,
+      "laneId": "lane-1795616944846-0",
+      "w": 260,
+      "h": 90,
+      "text": "Müqavilələr reyestrindən müddəti bitəcək müqavilələrin siyahısının çıxarılması",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 2,
+      "type": "rect",
+      "style": "stroke",
+      "x": 460,
+      "y": 80,
+      "laneId": "lane-1795616944846-0",
+      "w": 260,
+      "h": 80,
+      "text": "Siyahı üzrə məlumatların aidiyyəti şəxslərlə e-poçt vasitəsilə paylaşılması",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 3,
+      "type": "rect",
+      "style": "stroke",
+      "x": 460,
+      "y": 295,
+      "laneId": "lane-1795616944846-1",
+      "w": 260,
+      "h": 80,
+      "text": "Əməkdaşlığın davam edib-etməməsi haqqında qeydlərin HD MKİŞ ilə paylaşılması",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": "3.0",
+      "type": "diamond",
+      "style": "stroke",
+      "x": 860,
+      "y": 260,
+      "laneId": "lane-1795616944846-1",
+      "w": 160,
+      "h": 150,
+      "text": "Kontragentlə əməkdaşlığın davam etməsi",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": "3.1",
+      "type": "rect",
+      "style": "stroke",
+      "x": 810,
+      "y": 80,
+      "laneId": "lane-1795616944846-0",
+      "w": 260,
+      "h": 80,
+      "text": "Müqavilələr reyestrində müqavilə statusunun \"Müddəti bitib\" kimi yenilənməsi",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 4,
+      "type": "rect",
+      "style": "stroke",
+      "x": 1160,
+      "y": 80,
+      "laneId": "lane-1795616944846-0",
+      "w": 260,
+      "h": 80,
+      "text": "Müqavilələr reyestrində müqavilə statusunun \"Prosesdədir\" kimi yenilənməsi",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 5,
+      "type": "rect",
+      "style": "stroke",
+      "x": 1510,
+      "y": 80,
+      "laneId": "lane-1795616944846-0",
+      "w": 260,
+      "h": 80,
+      "text": "Müddəti uzadılacaq müqavilələrin müvafiq sorğu reyestrində qeydiyyata alınması",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 6,
+      "type": "rect",
+      "style": "stroke",
+      "x": 1510,
+      "y": 295,
+      "laneId": "lane-1795616944846-1",
+      "w": 260,
+      "h": 80,
+      "text": "Kontragentlə əlaqə qurulması və müddət uzatmayla bağlı məlumatlandırma",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": "6.0",
+      "type": "diamond",
+      "style": "stroke",
+      "x": 1910,
+      "y": 260,
+      "laneId": "lane-1795616944846-1",
+      "w": 160,
+      "h": 150,
+      "text": "Kontragentin əlavə razılaşma ilə razılaşması",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": "6.1",
+      "type": "subprocess",
+      "style": "stroke",
+      "x": 2210,
+      "y": 285,
+      "laneId": "lane-1795616944846-1",
+      "w": 260,
+      "h": 100,
+      "text": "Yeni müqavilə bağlanması (\"ABŞERON EXPRESS MMC Müqavilələrinə rəsmiləşdirilməsi prosesi\"nə bax)",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 7,
+      "type": "rect",
+      "style": "stroke",
+      "x": 1860,
+      "y": 85,
+      "laneId": "lane-1795616944846-0",
+      "w": 260,
+      "h": 70,
+      "text": "Əlavə razılaşmanın tərtibi və əməliyyatçıya yönləndirilməsi",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 8,
+      "type": "rect",
+      "style": "stroke",
+      "x": 2560,
+      "y": 285,
+      "laneId": "lane-1795616944846-1",
+      "w": 260,
+      "h": 100,
+      "text": "Əlavə razılaşmanın kontragent tərəfindən imzalanıb gönderilməsinin mütəmadi izlənməsi",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 9,
+      "type": "rect",
+      "style": "stroke",
+      "x": 2560,
+      "y": 650,
+      "laneId": "lane-1795616944846-3",
+      "w": 260,
+      "h": 80,
+      "text": "Kontragent tərəfindən göndərilən əlavə razılaşmanın Abşeron Express MMC-yə təhvil verilməsi",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 10,
+      "type": "rect",
+      "style": "stroke",
+      "x": 2910,
+      "y": 300,
+      "laneId": "lane-1795616944846-1",
+      "w": 260,
+      "h": 70,
+      "text": "Əlavə razılaşmanın Direktor tərəfindən imzalanmasının təşkili",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 11,
+      "type": "rect",
+      "style": "stroke",
+      "x": 2910,
+      "y": 490,
+      "laneId": "lane-1795616944846-2",
+      "w": 260,
+      "h": 70,
+      "text": "Əlavə razılaşmanın iki nüsxədə imzalanması",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 12,
+      "type": "rect",
+      "style": "stroke",
+      "x": 3260,
+      "y": 295,
+      "laneId": "lane-1795616944846-1",
+      "w": 260,
+      "h": 80,
+      "text": "İmzalanmış əlavə razılaşmanın kontragent nüsxəsinin çatdırılmasının təşkili",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 13,
+      "type": "rect",
+      "style": "stroke",
+      "x": 3260,
+      "y": 655,
+      "laneId": "lane-1795616944846-3",
+      "w": 260,
+      "h": 70,
+      "text": "Əlavə razılaşmanın çatdırılması üçün kuryerə təhvil verilməsi",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 14,
+      "type": "rect",
+      "style": "stroke",
+      "x": 3610,
+      "y": 295,
+      "laneId": "lane-1795616944846-1",
+      "w": 300,
+      "h": 80,
+      "text": "İmzalanmış əlavə razılaşmanın Abşeron Express MMC nüsxəsinin HD MKİŞ-ə təqdimi",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 15,
+      "type": "rect",
+      "style": "stroke",
+      "x": 3610,
+      "y": 60,
+      "laneId": "lane-1795616944846-0",
+      "w": 300,
+      "h": 120,
+      "text": "Əlavə razılaşmanın skan edilmiş və fiziki nüsxələrinin müvafiq elektron və fiziki qovluqlara yerləşdirilməsi və müqavilənin cari statusunun \"Aktiv\" olaraq dəyişdirilməsi",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 16,
+      "type": "pill",
+      "style": "stroke",
+      "x": 4000,
+      "y": 75,
+      "laneId": "lane-1795616944846-0",
+      "w": 260,
+      "h": 90,
+      "text": "Sorğu reyestrində əlavə razılaşma ilə bağlı cari statusun dəyişdirilməsi",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    }
+  ],
+  "edges": [
+    {
+      "from": 1,
+      "to": 2,
+      "s": "right",
+      "e": "left",
+      "dashed": false,
+      "via": [
+        {
+          "x": 388,
+          "y": 120
+        },
+        {
+          "x": 442,
+          "y": 120
+        }
+      ],
+      "viaFor": "110,75,260,90|460,80,260,80|right|left"
+    },
+    {
+      "from": 2,
+      "to": 3,
+      "s": "bottom",
+      "e": "top",
+      "dashed": false,
+      "via": [
+        {
+          "x": 590,
+          "y": 178
+        },
+        {
+          "x": 590,
+          "y": 277
+        }
+      ],
+      "viaFor": "460,80,260,80|460,295,260,80|bottom|top"
+    },
+    {
+      "from": 3,
+      "to": "3.0",
+      "s": "right",
+      "e": "left",
+      "dashed": false,
+      "via": [
+        {
+          "x": 738,
+          "y": 335
+        },
+        {
+          "x": 845,
+          "y": 335
+        }
+      ],
+      "viaFor": "460,295,260,80|860,260,160,150|right|left"
+    },
+    {
+      "from": "3.0",
+      "to": "3.1",
+      "s": "top",
+      "e": "bottom",
+      "dashed": false,
+      "via": [
+        {
+          "x": 940,
+          "y": 245
+        },
+        {
+          "x": 940,
+          "y": 178
+        }
+      ],
+      "viaFor": "860,260,160,150|810,80,260,80|top|bottom",
+      "label": "Xeyr"
+    },
+    {
+      "from": "3.0",
+      "to": 4,
+      "s": "right",
+      "e": "left",
+      "dashed": false,
+      "via": [
+        {
+          "x": 1035,
+          "y": 335
+        },
+        {
+          "x": 1142,
+          "y": 335
+        },
+        {
+          "x": 1142,
+          "y": 120
+        }
+      ],
+      "viaFor": "860,260,160,150|1160,80,260,80|right|left",
+      "label": "Bəli"
+    },
+    {
+      "from": 4,
+      "to": 5,
+      "s": "right",
+      "e": "left",
+      "dashed": false,
+      "via": [
+        {
+          "x": 1438,
+          "y": 120
+        },
+        {
+          "x": 1492,
+          "y": 120
+        }
+      ],
+      "viaFor": "1160,80,260,80|1510,80,260,80|right|left"
+    },
+    {
+      "from": 5,
+      "to": 6,
+      "s": "bottom",
+      "e": "top",
+      "dashed": false,
+      "via": [
+        {
+          "x": 1640,
+          "y": 178
+        },
+        {
+          "x": 1640,
+          "y": 277
+        }
+      ],
+      "viaFor": "1510,80,260,80|1510,295,260,80|bottom|top"
+    },
+    {
+      "from": 6,
+      "to": "6.0",
+      "s": "right",
+      "e": "left",
+      "dashed": false,
+      "via": [
+        {
+          "x": 1788,
+          "y": 335
+        },
+        {
+          "x": 1895,
+          "y": 335
+        }
+      ],
+      "viaFor": "1510,295,260,80|1910,260,160,150|right|left"
+    },
+    {
+      "from": "6.0",
+      "to": 7,
+      "s": "top",
+      "e": "bottom",
+      "dashed": false,
+      "via": [
+        {
+          "x": 1990,
+          "y": 245
+        },
+        {
+          "x": 1990,
+          "y": 173
+        }
+      ],
+      "viaFor": "1910,260,160,150|1860,85,260,70|top|bottom",
+      "label": "Bəli"
+    },
+    {
+      "from": "6.0",
+      "to": "6.1",
+      "s": "right",
+      "e": "left",
+      "dashed": false,
+      "via": [
+        {
+          "x": 2085,
+          "y": 335
+        },
+        {
+          "x": 2192,
+          "y": 335
+        }
+      ],
+      "viaFor": "1910,260,160,150|2210,285,260,100|right|left",
+      "label": "Xeyr"
+    },
+    {
+      "from": 7,
+      "to": 8,
+      "s": "right",
+      "e": "left",
+      "dashed": false,
+      "via": [
+        {
+          "x": 2138,
+          "y": 120
+        },
+        {
+          "x": 2515,
+          "y": 120
+        },
+        {
+          "x": 2515,
+          "y": 335
+        },
+        {
+          "x": 2542,
+          "y": 335
+        }
+      ],
+      "viaFor": "1860,85,260,70|2560,285,260,100|right|left"
+    },
+    {
+      "from": 8,
+      "to": 9,
+      "s": "bottom",
+      "e": "top",
+      "dashed": false,
+      "via": [
+        {
+          "x": 2690,
+          "y": 403
+        },
+        {
+          "x": 2690,
+          "y": 632
+        }
+      ],
+      "viaFor": "2560,285,260,100|2560,650,260,80|bottom|top"
+    },
+    {
+      "from": 9,
+      "to": 10,
+      "s": "right",
+      "e": "left",
+      "dashed": false,
+      "via": [
+        {
+          "x": 2838,
+          "y": 690
+        },
+        {
+          "x": 2892,
+          "y": 690
+        },
+        {
+          "x": 2892,
+          "y": 335
+        }
+      ],
+      "viaFor": "2560,650,260,80|2910,300,260,70|right|left"
+    },
+    {
+      "from": 10,
+      "to": 11,
+      "s": "bottom",
+      "e": "top",
+      "dashed": false,
+      "via": [
+        {
+          "x": 3040,
+          "y": 388
+        },
+        {
+          "x": 3040,
+          "y": 472
+        }
+      ],
+      "viaFor": "2910,300,260,70|2910,490,260,70|bottom|top"
+    },
+    {
+      "from": 11,
+      "to": 12,
+      "s": "right",
+      "e": "left",
+      "dashed": false,
+      "via": [
+        {
+          "x": 3188,
+          "y": 525
+        },
+        {
+          "x": 3242,
+          "y": 525
+        },
+        {
+          "x": 3242,
+          "y": 335
+        }
+      ],
+      "viaFor": "2910,490,260,70|3260,295,260,80|right|left"
+    },
+    {
+      "from": 12,
+      "to": 13,
+      "s": "bottom",
+      "e": "top",
+      "dashed": false,
+      "via": [
+        {
+          "x": 3390,
+          "y": 393
+        },
+        {
+          "x": 3390,
+          "y": 637
+        }
+      ],
+      "viaFor": "3260,295,260,80|3260,655,260,70|bottom|top"
+    },
+    {
+      "from": 13,
+      "to": 14,
+      "s": "right",
+      "e": "left",
+      "dashed": false,
+      "via": [
+        {
+          "x": 3538,
+          "y": 690
+        },
+        {
+          "x": 3592,
+          "y": 690
+        },
+        {
+          "x": 3592,
+          "y": 335
+        }
+      ],
+      "viaFor": "3260,655,260,70|3610,295,300,80|right|left"
+    },
+    {
+      "from": 14,
+      "to": 15,
+      "s": "top",
+      "e": "bottom",
+      "dashed": false,
+      "via": [
+        {
+          "x": 3760,
+          "y": 277
+        },
+        {
+          "x": 3760,
+          "y": 198
+        }
+      ],
+      "viaFor": "3610,295,300,80|3610,60,300,120|top|bottom"
+    },
+    {
+      "from": 15,
+      "to": 16,
+      "s": "right",
+      "e": "left",
+      "dashed": false,
+      "via": [
+        {
+          "x": 3928,
+          "y": 120
+        },
+        {
+          "x": 3982,
+          "y": 120
+        }
+      ],
+      "viaFor": "3610,60,300,120|4000,75,260,90|right|left"
+    }
+  ]
+}

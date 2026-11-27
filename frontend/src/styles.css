@@ -3953,3 +3953,23 @@ body.lane-resizing, body.lane-resizing * { cursor: ns-resize !important; user-se
   .wn-body { padding: 16px 18px 4px; } .wn-foot { padding: 12px 18px 16px; } .wn-title { font-size: 18px; }
 }
 @media (prefers-reduced-motion: reduce) { .wn-media img, .wn-card, .wn-backdrop { animation: none; } }
+
+/* GitHub push (developer, own server) */
+.gh-form { display: flex; flex-direction: column; gap: 8px; }
+.gh-form label { display: grid; grid-template-columns: 70px 1fr; align-items: center; gap: 10px; font-size: 12.5px; color: var(--text-secondary); }
+.gh-form input, .gh-push input {
+  height: 34px; padding: 0 10px; border: 1px solid var(--border); border-radius: 9px; font: inherit; font-size: 13px;
+  color: var(--text-primary); background: var(--surface);
+}
+.gh-form input:focus, .gh-push input:focus { outline: none; border-color: var(--primary); box-shadow: var(--ring); }
+.gh-hint { font-size: 11.5px; }
+.gh-row { display: flex; justify-content: flex-end; gap: 8px; }
+.gh-ready { display: flex; flex-direction: column; gap: 10px; }
+.gh-repo { display: flex; align-items: center; gap: 8px; font-size: 13.5px; }
+.gh-link { margin-left: auto; border: none; background: none; color: var(--primary-dark); font: inherit; font-size: 12.5px; font-weight: 600; cursor: pointer; }
+.gh-link:hover { text-decoration: underline; }
+.gh-push { display: flex; gap: 8px; }
+.gh-push input { flex: 1; min-width: 0; }
+.gh-progress { display: flex; align-items: center; gap: 10px; font-size: 13px; color: var(--text-secondary); }
+.gh-progress .upd-bar { flex: 1; }
+.gh-last a { display: inline-flex; align-items: center; gap: 2px; color: var(--primary-dark); font-weight: 600; }

@@ -1,0 +1,491 @@
+{
+  "id": 149,
+  "title": "ALM - MŞ iclaslarının idarə olunması prosesi",
+  "subtitle": "HD-ALM-PROC-008",
+  "width": 3410,
+  "height": 900,
+  "lanes": [
+    {
+      "id": "lane-1795687809646-0",
+      "label": "İdarə Heyəti",
+      "y": 20,
+      "h": 170
+    },
+    {
+      "id": "lane-1795687809646-1",
+      "label": "Katib",
+      "y": 190,
+      "h": 200
+    },
+    {
+      "id": "lane-1795687809646-2",
+      "label": "Müşahidə Şurası",
+      "y": 390,
+      "h": 230
+    }
+  ],
+  "nodes": [
+    {
+      "id": 1,
+      "type": "pill",
+      "style": "stroke",
+      "x": 110,
+      "y": 60,
+      "laneId": "lane-1795687809646-0",
+      "w": 260,
+      "h": 90,
+      "text": "Gündəlikdəki məsələlərin müəyyənləşdirilməsi və MŞ üzvləri ilə razılaşdırılması",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 2,
+      "type": "rect",
+      "style": "stroke",
+      "x": 460,
+      "y": 70,
+      "laneId": "lane-1795687809646-0",
+      "w": 300,
+      "h": 70,
+      "text": "Gündəlikdəki məsələlərlə bağlı zəruri məlumatların katibə yönləndirilməsi",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 3,
+      "type": "rect",
+      "style": "stroke",
+      "x": 110,
+      "y": 255,
+      "laneId": "lane-1795687809646-1",
+      "w": 260,
+      "h": 70,
+      "text": "İclas vaxtının MŞ üzvləri ilə razılaşdırılması",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 4,
+      "type": "rect",
+      "style": "stroke",
+      "x": 460,
+      "y": 230,
+      "laneId": "lane-1795687809646-1",
+      "w": 300,
+      "h": 120,
+      "text": "İclas gündəliyinin tərtib edilməsi və Outlook vasitəsilə İH və MŞ üzvlərinə və dəvət olunan digər şəxslərə elektron (“digital calendar”) bildirişin göndərilməsi",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 5,
+      "type": "rect",
+      "style": "stroke",
+      "x": 850,
+      "y": 255,
+      "laneId": "lane-1795687809646-1",
+      "w": 260,
+      "h": 70,
+      "text": "İclas materiallarının iclas iştirakçıları ilə paylaşılması",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 6,
+      "type": "rect",
+      "style": "stroke",
+      "x": 1200,
+      "y": 255,
+      "laneId": "lane-1795687809646-1",
+      "w": 260,
+      "h": 70,
+      "text": "İclasın təşkili",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 7,
+      "type": "rect",
+      "style": "stroke",
+      "x": 1550,
+      "y": 250,
+      "laneId": "lane-1795687809646-1",
+      "w": 260,
+      "h": 80,
+      "text": "İclas protokolunun tərtib edilməsi və protokol layihəsinin MŞ üzvləri ilə razılaşdırılması",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": "7.0",
+      "type": "diamond",
+      "style": "stroke",
+      "x": 1600,
+      "y": 430,
+      "laneId": "lane-1795687809646-2",
+      "w": 160,
+      "h": 150,
+      "text": "Protokolun təsdiqlənməsi",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": "7.1",
+      "type": "rect",
+      "style": "stroke",
+      "x": 1900,
+      "y": 465,
+      "laneId": "lane-1795687809646-2",
+      "w": 260,
+      "h": 80,
+      "text": "Protokol layihəsinə müvafiq düzəlişlərin edilməsi və katibə yönləndirilməsi",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": "7.2",
+      "type": "rect",
+      "style": "stroke",
+      "x": 1900,
+      "y": 255,
+      "laneId": "lane-1795687809646-1",
+      "w": 260,
+      "h": 70,
+      "text": "Protokol layihəsinin MŞ üzvləri ilə yenidən razılaşdırılması",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 8,
+      "type": "rect",
+      "style": "stroke",
+      "x": 2250,
+      "y": 250,
+      "laneId": "lane-1795687809646-1",
+      "w": 260,
+      "h": 80,
+      "text": "Protokolun yekun formasının MŞ üzvləri tərəfindən imzalanmasının təşkili",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 9,
+      "type": "rect",
+      "style": "stroke",
+      "x": 2600,
+      "y": 470,
+      "laneId": "lane-1795687809646-2",
+      "w": 260,
+      "h": 70,
+      "text": "Protokolun bir nüsxədə imzalanması",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 10,
+      "type": "pill",
+      "style": "stroke",
+      "x": 2950,
+      "y": 240,
+      "laneId": "lane-1795687809646-1",
+      "w": 260,
+      "h": 100,
+      "text": "Protokolun skan edilmiş və fiziki nüsxələrinin müvafiq elektron və fiziki qovluqlara yerləşdirilməsi",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    }
+  ],
+  "edges": [
+    {
+      "from": 1,
+      "to": 2,
+      "s": "right",
+      "e": "left",
+      "dashed": false,
+      "via": [
+        {
+          "x": 388,
+          "y": 105
+        },
+        {
+          "x": 442,
+          "y": 105
+        }
+      ],
+      "viaFor": "110,60,260,90|460,70,300,70|right|left"
+    },
+    {
+      "from": 2,
+      "to": 4,
+      "s": "bottom",
+      "e": "top",
+      "dashed": false,
+      "via": [
+        {
+          "x": 610,
+          "y": 158
+        },
+        {
+          "x": 610,
+          "y": 212
+        }
+      ],
+      "viaFor": "460,70,300,70|460,230,300,120|bottom|top"
+    },
+    {
+      "from": 3,
+      "to": 4,
+      "s": "right",
+      "e": "left",
+      "dashed": false,
+      "via": [
+        {
+          "x": 388,
+          "y": 290
+        },
+        {
+          "x": 442,
+          "y": 290
+        }
+      ],
+      "viaFor": "110,255,260,70|460,230,300,120|right|left"
+    },
+    {
+      "from": 4,
+      "to": 5,
+      "s": "right",
+      "e": "left",
+      "dashed": false,
+      "via": [
+        {
+          "x": 778,
+          "y": 290
+        },
+        {
+          "x": 832,
+          "y": 290
+        }
+      ],
+      "viaFor": "460,230,300,120|850,255,260,70|right|left"
+    },
+    {
+      "from": 5,
+      "to": 6,
+      "s": "right",
+      "e": "left",
+      "dashed": false,
+      "via": [
+        {
+          "x": 1128,
+          "y": 290
+        },
+        {
+          "x": 1182,
+          "y": 290
+        }
+      ],
+      "viaFor": "850,255,260,70|1200,255,260,70|right|left"
+    },
+    {
+      "from": 6,
+      "to": 7,
+      "s": "right",
+      "e": "left",
+      "dashed": false,
+      "via": [
+        {
+          "x": 1478,
+          "y": 290
+        },
+        {
+          "x": 1532,
+          "y": 290
+        }
+      ],
+      "viaFor": "1200,255,260,70|1550,250,260,80|right|left"
+    },
+    {
+      "from": 7,
+      "to": "7.0",
+      "s": "bottom",
+      "e": "top",
+      "dashed": false,
+      "via": [
+        {
+          "x": 1680,
+          "y": 348
+        },
+        {
+          "x": 1680,
+          "y": 415
+        }
+      ],
+      "viaFor": "1550,250,260,80|1600,430,160,150|bottom|top"
+    },
+    {
+      "from": "7.0",
+      "to": "7.1",
+      "s": "right",
+      "e": "left",
+      "dashed": false,
+      "via": [
+        {
+          "x": 1775,
+          "y": 505
+        },
+        {
+          "x": 1882,
+          "y": 505
+        }
+      ],
+      "viaFor": "1600,430,160,150|1900,465,260,80|right|left",
+      "label": "Xeyr"
+    },
+    {
+      "from": "7.1",
+      "to": "7.2",
+      "s": "top",
+      "e": "bottom",
+      "dashed": false,
+      "via": [
+        {
+          "x": 2030,
+          "y": 447
+        },
+        {
+          "x": 2030,
+          "y": 343
+        }
+      ],
+      "viaFor": "1900,465,260,80|1900,255,260,70|top|bottom"
+    },
+    {
+      "from": "7.2",
+      "to": 8,
+      "s": "right",
+      "e": "left",
+      "dashed": false,
+      "via": [
+        {
+          "x": 2178,
+          "y": 290
+        },
+        {
+          "x": 2232,
+          "y": 290
+        }
+      ],
+      "viaFor": "1900,255,260,70|2250,250,260,80|right|left"
+    },
+    {
+      "from": "7.0",
+      "to": 8,
+      "s": "bottom",
+      "e": "bottom",
+      "dashed": false,
+      "via": [
+        {
+          "x": 1680,
+          "y": 595
+        },
+        {
+          "x": 1680,
+          "y": 624
+        },
+        {
+          "x": 2380,
+          "y": 624
+        },
+        {
+          "x": 2380,
+          "y": 348
+        }
+      ],
+      "viaFor": "1600,430,160,150|2250,250,260,80|bottom|bottom",
+      "label": "Bəli"
+    },
+    {
+      "from": 8,
+      "to": 9,
+      "s": "right",
+      "e": "left",
+      "dashed": false,
+      "via": [
+        {
+          "x": 2528,
+          "y": 290
+        },
+        {
+          "x": 2582,
+          "y": 290
+        },
+        {
+          "x": 2582,
+          "y": 505
+        }
+      ],
+      "viaFor": "2250,250,260,80|2600,470,260,70|right|left"
+    },
+    {
+      "from": 9,
+      "to": 10,
+      "s": "right",
+      "e": "left",
+      "dashed": false,
+      "via": [
+        {
+          "x": 2878,
+          "y": 505
+        },
+        {
+          "x": 2932,
+          "y": 505
+        },
+        {
+          "x": 2932,
+          "y": 290
+        }
+      ],
+      "viaFor": "2600,470,260,70|2950,240,260,100|right|left"
+    }
+  ]
+}

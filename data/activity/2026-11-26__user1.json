@@ -1,0 +1,49 @@
+{
+  "date": "2026-11-26",
+  "username": "user1",
+  "minutes": 4,
+  "pages": {
+    "diagrams": 2,
+    "diagram": 1,
+    "hub": 1
+  },
+  "sessions": [
+    {
+      "start": "2026-11-26T11:42:49.937Z",
+      "end": "2026-11-26T11:45:41.947Z"
+    },
+    {
+      "start": "2026-11-26T13:21:36.491Z",
+      "end": "2026-11-26T13:22:36.491Z"
+    }
+  ],
+  "events": [
+    {
+      "t": "2026-11-26T11:43:41.456Z",
+      "type": "login",
+      "ip": "172.25.51.230",
+      "device": "Chrome, Windows"
+    },
+    {
+      "t": "2026-11-26T11:46:40.857Z",
+      "type": "logout",
+      "ip": "172.25.51.230",
+      "device": "Chrome, Windows"
+    },
+    {
+      "t": "2026-11-26T13:22:28.026Z",
+      "type": "login",
+      "ip": "172.25.51.230",
+      "device": "Chrome, Windows"
+    },
+    {
+      "t": "2026-11-26T13:23:26.422Z",
+      "type": "logout",
+      "ip": "172.25.51.230",
+      "device": "Chrome, Windows"
+    }
+  ],
+  "lastMinute": 29928322,
+  "name": "user",
+  "role": "viewer"
+}

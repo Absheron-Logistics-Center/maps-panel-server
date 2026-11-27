@@ -1,12 +1,11 @@
 {
-  "version": "1.5.5",
-  "date": "2026-11-26",
+  "version": "1.5.7",
+  "date": "2026-11-27",
   "title": null,
   "notes": [
-    "Yeniləmədən sonra hər kəsə bir dəfə Yeniliklər pəncərəsi açılır: hər yeni funksiya bir səhifədə, ekranın şəkli və qısa izahı ilə",
-    "Hər kəs yalnız özünə aid olanları görür: istifadəçi baxış funksiyalarını, admin redaktə funksiyalarını da",
-    "1.4.0-1.5.4-dəki hər şey də bu paketdədir"
+    "GitHub bölməsində nümunə repo artıq sizin repodur: Absheron-Logistics-Center/maps-panel-server",
+    "1.4.0-1.5.6-dakı hər şey də bu paketdədir"
   ],
-  "installedAt": "2026-11-26T13:24:22.443Z",
+  "installedAt": "2026-11-27T06:20:56.213Z",
   "installedBy": "Developer"
 }

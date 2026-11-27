@@ -1,0 +1,715 @@
+{
+  "id": 72,
+  "title": "Dəmir yolu ilə idxal olunan konteyner yüklərinin \"qapıdan-qapıya\" xidməti çərçivəsində birbaşa müştərinin təyin etdiyi ünvana çatdırılmasına dair iş axını",
+  "subtitle": "ALC-IMS-PRC-SWIN-1/2",
+  "width": 5125,
+  "height": 1700,
+  "lanes": [
+    {
+      "id": "lane-1793688673806-0",
+      "label": "ADY",
+      "y": 20,
+      "h": 190
+    },
+    {
+      "id": "lane-1793688673806-1",
+      "label": "Manevra və planlama ofisi",
+      "y": 210,
+      "h": 430
+    },
+    {
+      "id": "lane-1793688673806-2",
+      "label": "Vahid Pəncərə departamenti",
+      "y": 640,
+      "h": 310
+    },
+    {
+      "id": "lane-1793688673806-3",
+      "label": "Müştəri",
+      "y": 950,
+      "h": 160
+    },
+    {
+      "id": "lane-1793688673806-4",
+      "label": "Sahə əməliyyatları ofisi",
+      "y": 1110,
+      "h": 220
+    },
+    {
+      "id": "lane-1793688673806-5",
+      "label": "DGK",
+      "y": 1330,
+      "h": 170
+    },
+    {
+      "id": "lane-1793688673806-6",
+      "label": "TIR parkı",
+      "y": 1500,
+      "h": 160
+    }
+  ],
+  "nodes": [
+    {
+      "id": 1,
+      "type": "pill",
+      "style": "solid",
+      "x": 85,
+      "y": 50,
+      "laneId": "lane-1793688673806-0",
+      "w": 200,
+      "h": 140,
+      "text": "1. Qatarın Abşeron yük dəmiryolu stansiyasından Mərkəzin qəbul-göndərmə parkına gətirilməsi",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 2,
+      "type": "rect",
+      "style": "solid",
+      "x": 355,
+      "y": 240,
+      "laneId": "lane-1793688673806-1",
+      "w": 200,
+      "h": 120,
+      "text": "2. Qatara dair sənədlərin qəbulu və hərəkət tərkibinin tormoz başmaqları ilə bərkidilməsi",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 3,
+      "type": "rect",
+      "style": "solid",
+      "x": 625,
+      "y": 240,
+      "laneId": "lane-1793688673806-1",
+      "w": 200,
+      "h": 70,
+      "text": "3. Natura vərəqəsinin tərtib edilməsi",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 4,
+      "type": "rect",
+      "style": "solid",
+      "x": 900,
+      "y": 240,
+      "laneId": "lane-1793688673806-1",
+      "w": 200,
+      "h": 140,
+      "text": "4. Kommersiya baxışının təşkil edilməsi və zəruri hallarda uyğunsuzluqların qeydiyyatının aparılması",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 5,
+      "type": "rect",
+      "style": "solid",
+      "x": 625,
+      "y": 330,
+      "laneId": "lane-1793688673806-1",
+      "w": 200,
+      "h": 70,
+      "text": "5. Sənədlərin VPD-yə təhvil verilməsi",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 6,
+      "type": "subprocess",
+      "style": "stroke",
+      "x": 895,
+      "y": 360,
+      "laneId": "lane-1793688673806-1",
+      "w": 210,
+      "h": 100,
+      "text": "5.1 \"UDPAS\" proqramında vaqonlara dair müvafiq məlumatların daxil edilməsi",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 7,
+      "type": "subprocess",
+      "style": "stroke",
+      "x": 895,
+      "y": 440,
+      "laneId": "lane-1793688673806-1",
+      "w": 210,
+      "h": 80,
+      "text": "5.2 Vaqonların aidiyyəti üzrə Mərkəzin terminal yollarına yerləşdirilməsi",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 8,
+      "type": "subprocess",
+      "style": "stroke",
+      "x": 895,
+      "y": 540,
+      "laneId": "lane-1793688673806-1",
+      "w": 210,
+      "h": 80,
+      "text": "5.3 Hərəkət tərkibinin tormoz başmaqların quraşdırılması",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 9,
+      "type": "rect",
+      "style": "solid",
+      "x": 1175,
+      "y": 1140,
+      "laneId": "lane-1793688673806-4",
+      "w": 200,
+      "h": 70,
+      "text": "5.3.1 Konteynerə vizual baxışın keçirilməsi",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 10,
+      "type": "rect",
+      "style": "solid",
+      "x": 900,
+      "y": 670,
+      "laneId": "lane-1793688673806-2",
+      "w": 200,
+      "h": 70,
+      "text": "6. Yükə dair sənədlərin qəbulu və çeşidlənməsi",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 11,
+      "type": "rect",
+      "style": "solid",
+      "x": 1175,
+      "y": 670,
+      "laneId": "lane-1793688673806-2",
+      "w": 200,
+      "h": 100,
+      "text": "7. Sənədlərin emalı və müvafiq məlumatların \"UDPAS\" proqramına əlavə edilməsi",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 12,
+      "type": "subprocess",
+      "style": "stroke",
+      "x": 1445,
+      "y": 670,
+      "laneId": "lane-1793688673806-2",
+      "w": 210,
+      "h": 80,
+      "text": "7.1 SMGS yük qaiməsinin 1-ci və 2-ci nüsxələrinin möhürlənməsi",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 13,
+      "type": "subprocess",
+      "style": "stroke",
+      "x": 1725,
+      "y": 670,
+      "laneId": "lane-1793688673806-2",
+      "w": 210,
+      "h": 80,
+      "text": "7.2 SMGS yük qaiməsinin 2-ci və 3-cü nüsxələrinin ADY-yə təhvil verilməsi",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 14,
+      "type": "rect",
+      "style": "solid",
+      "x": 1175,
+      "y": 810,
+      "laneId": "lane-1793688673806-2",
+      "w": 200,
+      "h": 120,
+      "text": "8. Müştəri ilə əlaqə yaradılması və yükün Mərkəzə çatması barədə məlumat verilməsi",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 15,
+      "type": "rect",
+      "style": "solid",
+      "x": 1450,
+      "y": 810,
+      "laneId": "lane-1793688673806-2",
+      "w": 200,
+      "h": 120,
+      "text": "9. Yükə dair sənədləri gömrük rəsmiləşdirilməsi məqsədilə müştəriyə təqdim edilməsi",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 16,
+      "type": "rect",
+      "style": "solid",
+      "x": 1730,
+      "y": 980,
+      "laneId": "lane-1793688673806-3",
+      "w": 200,
+      "h": 80,
+      "text": "10. Gömrük rəsmiləşdirilməsinin həyata keçirilməsi",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 17,
+      "type": "rect",
+      "style": "solid",
+      "x": 2005,
+      "y": 670,
+      "laneId": "lane-1793688673806-2",
+      "w": 200,
+      "h": 100,
+      "text": "11. Cəmiyyət tərəfindən gösteriləcək xidmətlərə dair sifariş sənədinin hazırlanması",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 18,
+      "type": "rect",
+      "style": "solid",
+      "x": 2275,
+      "y": 980,
+      "laneId": "lane-1793688673806-3",
+      "w": 200,
+      "h": 70,
+      "text": "12. Ödənişin həyata keçirilməsi",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 19,
+      "type": "rect",
+      "style": "solid",
+      "x": 2545,
+      "y": 670,
+      "laneId": "lane-1793688673806-2",
+      "w": 200,
+      "h": 100,
+      "text": "13. Ödənişin qəbul edilməsi və müştərinin yükaşırma sahəsinə yönləndirilməsi",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 20,
+      "type": "rect",
+      "style": "solid",
+      "x": 2815,
+      "y": 980,
+      "laneId": "lane-1793688673806-3",
+      "w": 200,
+      "h": 70,
+      "text": "14. Müvafiq yükaşırma sahəsinə yaxınlaşması",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 21,
+      "type": "rect",
+      "style": "solid",
+      "x": 3085,
+      "y": 1140,
+      "laneId": "lane-1793688673806-4",
+      "w": 200,
+      "h": 170,
+      "text": "15. Sənədlərin yoxlanılması və Cəmiyyət tərəfindən gösterilən xidmətlərə dair terminal rüsumların tam şəkildə ödənilməsinin nəzərdən keçirilməsi",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 22,
+      "type": "rect",
+      "style": "solid",
+      "x": 3355,
+      "y": 1140,
+      "laneId": "lane-1793688673806-4",
+      "w": 200,
+      "h": 170,
+      "text": "16. Mərkəzin TIR parkında olan əvvəlcədən qeydiyyatda olan müştərinin yük avtomobilinə \"UDPAS\" proqramı üzərindən çağırış verilməsi",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 23,
+      "type": "subprocess",
+      "style": "stroke",
+      "x": 3625,
+      "y": 1530,
+      "laneId": "lane-1793688673806-6",
+      "w": 210,
+      "h": 80,
+      "text": "16.1 Yük avtomobilinin Mərkəzə daxil olmasının təmin edilməsi",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 24,
+      "type": "rect",
+      "style": "solid",
+      "x": 3630,
+      "y": 1140,
+      "laneId": "lane-1793688673806-4",
+      "w": 200,
+      "h": 100,
+      "text": "17. Yükün aşırılması üçün zəruri işçi qüvvəsi və texniki resursların cəlb edilməsi",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 25,
+      "type": "rect",
+      "style": "solid",
+      "x": 3905,
+      "y": 1140,
+      "laneId": "lane-1793688673806-4",
+      "w": 200,
+      "h": 80,
+      "text": "18. Yükaşırma əməliyyatının icra edilməsi",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 26,
+      "type": "rect",
+      "style": "solid",
+      "x": 4175,
+      "y": 1140,
+      "laneId": "lane-1793688673806-4",
+      "w": 200,
+      "h": 150,
+      "text": "19. Yükaşırma əməliyyatı bitdikdən sonra \"UDPAS\" proqramı üzərindən yük avtomobilinin Mərkəzdən çıxışına dair buraxılışın verilməsi",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 27,
+      "type": "subprocess",
+      "style": "stroke",
+      "x": 4445,
+      "y": 1140,
+      "laneId": "lane-1793688673806-4",
+      "w": 210,
+      "h": 150,
+      "text": "19.1 Yükaşırma əməliyyatı başa çatdıqdan sonra \"UDPAS\" proqramı üzərindən yük avtomobilinin Mərkəzdən çıxışına dair buraxılışın verilməsi",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 28,
+      "type": "rect",
+      "style": "solid",
+      "x": 4450,
+      "y": 1360,
+      "laneId": "lane-1793688673806-5",
+      "w": 200,
+      "h": 120,
+      "text": "20. Konteynerin nəzərdən keçirilməsi, konteynerin çıxışına dair buraxılışın verilməsi",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 29,
+      "type": "pill",
+      "style": "solid",
+      "x": 4725,
+      "y": 1530,
+      "laneId": "lane-1793688673806-6",
+      "w": 200,
+      "h": 90,
+      "text": "21. Yük avtomobilinin Mərkəzdən çıxışının təmin edilməsi",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    }
+  ],
+  "edges": [
+    {
+      "from": 1,
+      "to": 2,
+      "s": "right",
+      "e": "left",
+      "dashed": false
+    },
+    {
+      "from": 2,
+      "to": 3,
+      "s": "right",
+      "e": "left",
+      "dashed": false
+    },
+    {
+      "from": 3,
+      "to": 4,
+      "s": "right",
+      "e": "left",
+      "dashed": false
+    },
+    {
+      "from": 2,
+      "to": 5,
+      "s": "right",
+      "e": "left",
+      "dashed": false
+    },
+    {
+      "from": 5,
+      "to": 6,
+      "s": "right",
+      "e": "left",
+      "dashed": true
+    },
+    {
+      "from": 5,
+      "to": 7,
+      "s": "right",
+      "e": "left",
+      "dashed": true
+    },
+    {
+      "from": 5,
+      "to": 8,
+      "s": "right",
+      "e": "left",
+      "dashed": true
+    },
+    {
+      "from": 8,
+      "to": 9,
+      "s": "bottom",
+      "e": "top",
+      "dashed": true
+    },
+    {
+      "from": 5,
+      "to": 10,
+      "s": "bottom",
+      "e": "top",
+      "dashed": false
+    },
+    {
+      "from": 10,
+      "to": 11,
+      "s": "right",
+      "e": "left",
+      "dashed": false
+    },
+    {
+      "from": 11,
+      "to": 12,
+      "s": "right",
+      "e": "left",
+      "dashed": true
+    },
+    {
+      "from": 12,
+      "to": 13,
+      "s": "right",
+      "e": "left",
+      "dashed": false
+    },
+    {
+      "from": 10,
+      "to": 14,
+      "s": "right",
+      "e": "left",
+      "dashed": false
+    },
+    {
+      "from": 11,
+      "to": 15,
+      "s": "right",
+      "e": "left",
+      "dashed": false
+    },
+    {
+      "from": 15,
+      "to": 16,
+      "s": "right",
+      "e": "left",
+      "dashed": false
+    },
+    {
+      "from": 16,
+      "to": 17,
+      "s": "top",
+      "e": "bottom",
+      "dashed": false
+    },
+    {
+      "from": 17,
+      "to": 18,
+      "s": "bottom",
+      "e": "top",
+      "dashed": false
+    },
+    {
+      "from": 18,
+      "to": 19,
+      "s": "top",
+      "e": "bottom",
+      "dashed": false
+    },
+    {
+      "from": 19,
+      "to": 20,
+      "s": "bottom",
+      "e": "top",
+      "dashed": false
+    },
+    {
+      "from": 20,
+      "to": 21,
+      "s": "right",
+      "e": "left",
+      "dashed": false
+    },
+    {
+      "from": 21,
+      "to": 22,
+      "s": "right",
+      "e": "left",
+      "dashed": false
+    },
+    {
+      "from": 22,
+      "to": 23,
+      "s": "bottom",
+      "e": "top",
+      "dashed": true
+    },
+    {
+      "from": 22,
+      "to": 24,
+      "s": "right",
+      "e": "left",
+      "dashed": false
+    },
+    {
+      "from": 24,
+      "to": 25,
+      "s": "right",
+      "e": "left",
+      "dashed": false
+    },
+    {
+      "from": 25,
+      "to": 26,
+      "s": "right",
+      "e": "left",
+      "dashed": false
+    },
+    {
+      "from": 26,
+      "to": 27,
+      "s": "right",
+      "e": "left",
+      "dashed": true
+    },
+    {
+      "from": 26,
+      "to": 28,
+      "s": "right",
+      "e": "left",
+      "dashed": false
+    },
+    {
+      "from": 28,
+      "to": 29,
+      "s": "right",
+      "e": "left",
+      "dashed": false
+    }
+  ]
+}

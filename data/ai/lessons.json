@@ -1,0 +1,70 @@
+[
+  {
+    "id": "l-mweqa7ws",
+    "text": "İstifadəçi 24-cü qovluqdan arxivlənmiş elementi sil deyəndə həmin qovluqdan arxivə getmiş konkret diaqram delete_archived action-u ilə arxivdən silinməlidir.",
+    "by": "kenan",
+    "chatId": "chat-mwepzun7-0",
+    "at": 1794559318156,
+    "count": 1
+  },
+  {
+    "id": "l-mweq8zrd",
+    "text": "İstifadəçi 24-cü qovluqdan arxivlənmiş elementi sil deyəndə sistem onu arxivdən tam silməlidir (delete_archived).",
+    "by": "kenan",
+    "chatId": "chat-mwepzun7-0",
+    "at": 1794559260937,
+    "count": 1
+  },
+  {
+    "id": "l-mweq7qpv",
+    "text": "men ona arxidven 24 cu yeni arxivledikini sill dyeenden o yanlisiqlar arxivda https://github.com/Absheron-Logistics-Center/maps-panel-server bu silir",
+    "by": "kenan",
+    "chatId": null,
+    "at": 1794559202563,
+    "count": 1,
+    "removed": true,
+    "removedBy": "kenan",
+    "removedAt": 1794559227764
+  },
+  {
+    "id": "l-mwdntj1m",
+    "text": "Paralel qollarda ox kəsişməsinin qarşısını almaq üçün qolların row və col koordinatları arasında boşluq buraxılmalıdır.",
+    "by": "namig",
+    "chatId": "chat-mw0ct3vl-0",
+    "at": 1794494714027,
+    "count": 1
+  },
+  {
+    "id": "l-mwdblhgu",
+    "text": "Oxların kəsişməməsi üçün budaqlanan yollar (Bank/Kassa) fərqli sətirlərdə/sütunlarda yerləşdirilməlidir.",
+    "by": "admin_2",
+    "chatId": "chat-mw0ct3vl-0",
+    "at": 1794474183342,
+    "count": 1
+  },
+  {
+    "id": "l-mwang0yk",
+    "text": "Sənəddəki ID nömrələri dəyişdirilməməli və xüsusi sonluqlar (_alt) əvəzinə orijinal nömrələr istifadə edilməlidir.",
+    "by": "admin_2",
+    "chatId": "chat-mw0ct3vl-0",
+    "at": 1794312685532,
+    "count": 1
+  },
+  {
+    "id": "l-mwajcb5z",
+    "text": "Çoxsəhifəli proseslərdə səhifələrarası keçidlər birbaşa uyğun addımlarla birləşdirilir.",
+    "by": "admin_2",
+    "chatId": "chat-mw0ct3vl-0",
+    "at": 1794305793671,
+    "count": 2,
+    "lastAt": 1794307983574
+  },
+  {
+    "id": "l-mwahzex5",
+    "text": "Sənəddə nömrəsi olmayan romb və ya digər bloklar üçün id sahəsinə mətn yazılmır, id unikal nömrə (məs. 1.1) və ya boş saxlanılırsa proqram nömrə göstərmir.",
+    "by": "admin_2",
+    "chatId": "chat-mw0ct3vl-0",
+    "at": 1794303512393,
+    "count": 1
+  }
+]

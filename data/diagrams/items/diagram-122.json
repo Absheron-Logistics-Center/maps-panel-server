@@ -1,0 +1,969 @@
+{
+  "id": 122,
+  "title": "MÜQAVİLƏLƏRİN İDARƏ EDİLMƏSİ (yeni)",
+  "subtitle": "HD-01 | ALC-IMS-PRD-LEGD-1/1",
+  "width": 10440,
+  "height": 1080,
+  "lanes": [
+    {
+      "id": "lane-1794650492970-0",
+      "label": "Sifarişçi struktur vahid / Vahid Pəncərə departamenti",
+      "y": 20,
+      "h": 200
+    },
+    {
+      "id": "lane-1794650492970-1",
+      "label": "Müqavilələr və korporativ işlər şöbəsi (MKİŞ)",
+      "y": 220,
+      "h": 220
+    },
+    {
+      "id": "lane-1794650492970-2",
+      "label": "Hüquqi təminat şöbəsi",
+      "y": 440,
+      "h": 220
+    },
+    {
+      "id": "lane-1794650492970-3",
+      "label": "Aidiyyəti struktur vahidlər / Maliyyə departamenti",
+      "y": 660,
+      "h": 200
+    },
+    {
+      "id": "lane-1794650492970-4",
+      "label": "Cəmiyyətin səlahiyyətli imza sahibi / Kontragent",
+      "y": 860,
+      "h": 180
+    }
+  ],
+  "nodes": [
+    {
+      "id": 1,
+      "type": "pill",
+      "style": "solid",
+      "x": 110,
+      "y": 60,
+      "laneId": "lane-1794650492970-0",
+      "w": 300,
+      "h": 120,
+      "text": "Müqavilə bağlanılması, mövcud müqaviləyə əlavə/dəyişiklik və ya xitam ehtiyacının yaranması; müraciətin aidiyyəti üzrə qəbul edilməsi.",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 2,
+      "type": "rect",
+      "style": "solid",
+      "x": 500,
+      "y": 60,
+      "laneId": "lane-1794650492970-0",
+      "w": 320,
+      "h": 120,
+      "text": "Terminal üzrə dəyişdirilməmiş standart müqavilələr üçün müraciət VPD-yə; digər müqavilə, əlavə, dəyişiklik və xitam üçün Əlavə 5 məlumatları ilə MKİŞ-ə e-poçt sorğusu təqdim edilir.",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 3,
+      "type": "rect",
+      "style": "solid",
+      "x": 910,
+      "y": 270,
+      "laneId": "lane-1794650492970-1",
+      "w": 280,
+      "h": 120,
+      "text": "MKİŞ-ə daxil olan sorğu Əlavə 9 sorğu reyestrində qeyd olunur; aidiyyəti icraçı eyni kontragentlə eyni predmetli müqavilənin mövcudluğunu müvafiq reyestrdə yoxlayır.",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 4,
+      "type": "rect",
+      "style": "solid",
+      "x": 1280,
+      "y": 260,
+      "laneId": "lane-1794650492970-1",
+      "w": 320,
+      "h": 140,
+      "text": "Əlavə 4 üzrə tələb olunan kontragent sənədləri, sifariş məlumatları və zəruri rekvizitlər alınır; çatışmazlıqlar kontragentdən tamamlanır. Çatışmayan məcburi sənədlərlə bağlı qeyd-şərtli viza imkanı nəzərə alınır.",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 5,
+      "type": "rect",
+      "style": "solid",
+      "x": 1690,
+      "y": 490,
+      "laneId": "lane-1794650492970-2",
+      "w": 320,
+      "h": 120,
+      "text": "Kontragentin rezidentliyi, vergi və hüquqi məlumatları, imza səlahiyyəti və zəruri digər sənədlər prosedurun Əlavə 2 tələblərinə əsasən yoxlanılır; riskli vergi ödəyicisi üzrə xüsusi razılıq şərtləri tətbiq edilir.",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 6,
+      "type": "rect",
+      "style": "solid",
+      "x": 2100,
+      "y": 270,
+      "laneId": "lane-1794650492970-1",
+      "w": 320,
+      "h": 120,
+      "text": "Müqavilə/əlavə üçün mövcud təsdiqlənmiş standart forma və ya kontragent forması müəyyənləşdirilir. Xidmətin kontragent formasında rəsmiləşdirildiyi xüsusi halda yazılı əsaslandırma və HD hüquqi rəyi alınır.",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 7,
+      "type": "rect",
+      "style": "solid",
+      "x": 2510,
+      "y": 60,
+      "laneId": "lane-1794650492970-0",
+      "w": 320,
+      "h": 120,
+      "text": "Tətbiq olunduqda terminal müştərisi üzrə dəyişdirilməmiş standart müqavilə tam məlumat alındıqdan sonra təcili halda dərhal, digər halda həmin iş günü tərtib edilir və müştəriyə imzaya təqdim olunur.",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 8,
+      "type": "rect",
+      "style": "solid",
+      "x": 2920,
+      "y": 260,
+      "laneId": "lane-1794650492970-1",
+      "w": 320,
+      "h": 140,
+      "text": "Digər standart müqavilə tam məlumat alındıqdan sonra təcili halda dərhal, digər halda həmin iş günü MKİŞ tərəfindən; kontragent formasındakı sənəd isə kontragent və ya MKİŞ tərəfindən (MKİŞ-də 1 iş günü) tərtib olunur.",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 9,
+      "type": "rect",
+      "style": "solid",
+      "x": 3330,
+      "y": 480,
+      "laneId": "lane-1794650492970-2",
+      "w": 320,
+      "h": 140,
+      "text": "Əlavə, dəyişiklik və ya xitam sazişi üzrə mövcud nümunəvi forma varsa MKİŞ tərəfindən 1 iş günündə (əsaslandırılmış təcili halda həmin gün); yoxdursa Hüquqi təminat şöbəsindən layihə 1–2 iş günündə tələb edilir.",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 10,
+      "type": "rect",
+      "style": "solid",
+      "x": 3740,
+      "y": 270,
+      "laneId": "lane-1794650492970-1",
+      "w": 280,
+      "h": 120,
+      "text": "Layihəyə unikal identifikasiya və əlavələrə ardıcıl nömrə verilir; preambula, rekvizit, valyuta, ƏDV, dil, imza və mətnin texniki tərtibat tələbləri yoxlanılır.",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 11,
+      "type": "rect",
+      "style": "solid",
+      "x": 4110,
+      "y": 270,
+      "laneId": "lane-1794650492970-1",
+      "w": 280,
+      "h": 120,
+      "text": "Hazırlanmış layihə kontragentə ilkin baxış və rəy üçün təqdim olunur; kontragent formasındakı layihə paralel hüquqi baxış üçün Hüquqi təminat şöbəsinə göndərilir.",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 12,
+      "type": "rect",
+      "style": "solid",
+      "x": 4480,
+      "y": 480,
+      "laneId": "lane-1794650492970-2",
+      "w": 320,
+      "h": 140,
+      "text": "Kontragent forması və ya standart formaya təklif olunan dəyişikliklər üzrə hüquqi baxış həyata keçirilir (standart dəyişiklikdə 3 iş günü; qeyri-standartda adi 3, geniş araşdırmada 5 iş günü); əlavələr üzrə aidiyyəti 1–2 iş günü müddəti tətbiq edilir.",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 13,
+      "type": "rect",
+      "style": "solid",
+      "x": 4890,
+      "y": 700,
+      "laneId": "lane-1794650492970-3",
+      "w": 280,
+      "h": 120,
+      "text": "Müqavilənin predmeti, kommersiya, əməliyyat və icra şərtləri aidiyyəti struktur vahidlərlə razılaşdırılır; ehtiyac olduqda rəy və dəyişikliklər layihədə nəzərə alınır.",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 14,
+      "type": "rect",
+      "style": "solid",
+      "x": 5260,
+      "y": 700,
+      "laneId": "lane-1794650492970-3",
+      "w": 320,
+      "h": 120,
+      "text": "Maliyyə şərtlərinə dəyişiklik olduqda Maliyyə departamenti yazışmaya daxil edilir və rəy alınır (standart müqavilələr üzrə 3 iş gününədək); əlavələrin maliyyə dəyişiklikləri də razılaşdırılır.",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 15,
+      "type": "rect",
+      "style": "solid",
+      "x": 5670,
+      "y": 490,
+      "laneId": "lane-1794650492970-2",
+      "w": 320,
+      "h": 120,
+      "text": "Hüquqi, maliyyə və kommersiya qeydləri üzrə tərəflərlə yazışma aparılır; qarşılıqlı razılaşdırılmış mətn formalaşdırılır, qalmaqda olan risklər üzrə tələb olunduqda hüquqi rəy və qeyd-şərt hazırlanır.",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 16,
+      "type": "rect",
+      "style": "solid",
+      "x": 6080,
+      "y": 270,
+      "laneId": "lane-1794650492970-1",
+      "w": 320,
+      "h": 120,
+      "text": "İdarə Heyətinin qərarı ilə təsdiqlənmiş və dəyişdirilməmiş nümunəvi müqavilə istisna olmaqla, layihə prosedura uyğun viza blankı, hüquqi rəy və digər tələb olunan sənədlərlə birlikdə aidiyyəti vizalara təqdim edilir.",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 17,
+      "type": "rect",
+      "style": "solid",
+      "x": 6490,
+      "y": 270,
+      "laneId": "lane-1794650492970-1",
+      "w": 320,
+      "h": 120,
+      "text": "Razılaşdırılmış müqavilə və ya əlavə səlahiyyətli imza sahibinə təqdim edilir: terminal üzrə etibarnaməli VPD rəhbərinə VPD, İdarə Heyəti sədrinə təqdim edilən sənədi MKİŞ yönləndirir.",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 18,
+      "type": "rect",
+      "style": "solid",
+      "x": 6900,
+      "y": 900,
+      "laneId": "lane-1794650492970-4",
+      "w": 280,
+      "h": 100,
+      "text": "Müqavilə və ya əlavə Cəmiyyət adından İdarə Heyətinin sədri və ya müvafiq etibarnamə ilə səlahiyyət verilmiş şəxs tərəfindən imzalanır.",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 19,
+      "type": "rect",
+      "style": "solid",
+      "x": 7270,
+      "y": 270,
+      "laneId": "lane-1794650492970-1",
+      "w": 320,
+      "h": 120,
+      "text": "Sənəd kontragentə imza üçün çatdırılır və Cəmiyyətə məxsus qarşılıqlı imzalanmış nüsxənin qaytarılması izlənilir; qaytarılmanın təminində sifarişçi struktur vahid məsuliyyət daşıyır.",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 20,
+      "type": "rect",
+      "style": "solid",
+      "x": 7680,
+      "y": 260,
+      "laneId": "lane-1794650492970-1",
+      "w": 280,
+      "h": 140,
+      "text": "İmzalanmış sənədlər və əlavələr müqavilələr reyestrində qeydiyyata alınır; VPD standart terminal müqavilələrini aylıq arxivləşdirib növbəti ayın ilk həftəsində MKİŞ-ə təhvil verir.",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 21,
+      "type": "rect",
+      "style": "solid",
+      "x": 8050,
+      "y": 280,
+      "laneId": "lane-1794650492970-1",
+      "w": 280,
+      "h": 100,
+      "text": "Müqavilə, əlavələr, viza blankları və hüquqi rəylər kağız qovluqda və məhdud girişli elektron arxivdə əlaqəli şəkildə saxlanılır.",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 22,
+      "type": "rect",
+      "style": "solid",
+      "x": 8420,
+      "y": 270,
+      "laneId": "lane-1794650492970-1",
+      "w": 280,
+      "h": 120,
+      "text": "İmzalanmış sənədin elektron nüsxəsi sifarişçi və digər aidiyyəti vahidlərə e-poçtla təqdim olunur; tətbiq olunan proqram təminatına daxil edilməsi üçün paylaşılır.",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 23,
+      "type": "rect",
+      "style": "solid",
+      "x": 8790,
+      "y": 270,
+      "laneId": "lane-1794650492970-1",
+      "w": 280,
+      "h": 120,
+      "text": "Müqavilə və əlavələrin qüvvədəolma müddətləri proqram təminatı mövcud olduqda onunla, əks halda daxili izləmə vasitəsilə izlənilir; yaxınlaşan tarixlər üzrə xatırlatma aparılır.",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 24,
+      "type": "rect",
+      "style": "solid",
+      "x": 9160,
+      "y": 710,
+      "laneId": "lane-1794650492970-3",
+      "w": 280,
+      "h": 100,
+      "text": "Müddətin başa çatması barədə aidiyyəti struktur vahidə məlumat verilir və onun mövqeyi əsasında uzadılma ehtiyacı müəyyənləşdirilir.",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 25,
+      "type": "rect",
+      "style": "solid",
+      "x": 9530,
+      "y": 700,
+      "laneId": "lane-1794650492970-3",
+      "w": 320,
+      "h": 120,
+      "text": "Uzadılma tələb olunduqda kontragentlə razılıq əsasında yeni müqavilə və ya əlavə hazırlanması prosedurun müvafiq tərtibat və razılaşdırma qaydaları ilə aparılır; yenilənmiş tarixlər qeyd edilir.",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 26,
+      "type": "pill",
+      "style": "solid",
+      "x": 9940,
+      "y": 270,
+      "laneId": "lane-1794650492970-1",
+      "w": 300,
+      "h": 120,
+      "text": "Qüvvədə olan sənədlər üzrə arxiv və müddətlərin izlənilməsi davam etdirilir; iş axışı müvafiq müqavilənin idarə edilməsinin davamlı mərhələsi ilə tamamlanır.",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    }
+  ],
+  "edges": [
+    {
+      "from": 1,
+      "to": 2,
+      "s": "right",
+      "e": "left",
+      "dashed": false,
+      "via": [
+        {
+          "x": 428,
+          "y": 120
+        },
+        {
+          "x": 482,
+          "y": 120
+        }
+      ],
+      "viaFor": "110,60,300,120|500,60,320,120|right|left"
+    },
+    {
+      "from": 2,
+      "to": 3,
+      "s": "right",
+      "e": "left",
+      "dashed": false,
+      "via": [
+        {
+          "x": 838,
+          "y": 120
+        },
+        {
+          "x": 892,
+          "y": 120
+        },
+        {
+          "x": 892,
+          "y": 330
+        }
+      ],
+      "viaFor": "500,60,320,120|910,270,280,120|right|left"
+    },
+    {
+      "from": 3,
+      "to": 4,
+      "s": "right",
+      "e": "left",
+      "dashed": false,
+      "via": [
+        {
+          "x": 1208,
+          "y": 330
+        },
+        {
+          "x": 1262,
+          "y": 330
+        }
+      ],
+      "viaFor": "910,270,280,120|1280,260,320,140|right|left"
+    },
+    {
+      "from": 4,
+      "to": 5,
+      "s": "right",
+      "e": "left",
+      "dashed": false,
+      "via": [
+        {
+          "x": 1618,
+          "y": 330
+        },
+        {
+          "x": 1672,
+          "y": 330
+        },
+        {
+          "x": 1672,
+          "y": 550
+        }
+      ],
+      "viaFor": "1280,260,320,140|1690,490,320,120|right|left"
+    },
+    {
+      "from": 5,
+      "to": 6,
+      "s": "right",
+      "e": "left",
+      "dashed": false,
+      "via": [
+        {
+          "x": 2028,
+          "y": 550
+        },
+        {
+          "x": 2082,
+          "y": 550
+        },
+        {
+          "x": 2082,
+          "y": 330
+        }
+      ],
+      "viaFor": "1690,490,320,120|2100,270,320,120|right|left"
+    },
+    {
+      "from": 6,
+      "to": 7,
+      "s": "right",
+      "e": "left",
+      "dashed": false,
+      "via": [
+        {
+          "x": 2438,
+          "y": 330
+        },
+        {
+          "x": 2492,
+          "y": 330
+        },
+        {
+          "x": 2492,
+          "y": 120
+        }
+      ],
+      "viaFor": "2100,270,320,120|2510,60,320,120|right|left"
+    },
+    {
+      "from": 7,
+      "to": 8,
+      "s": "right",
+      "e": "left",
+      "dashed": false,
+      "via": [
+        {
+          "x": 2848,
+          "y": 120
+        },
+        {
+          "x": 2902,
+          "y": 120
+        },
+        {
+          "x": 2902,
+          "y": 330
+        }
+      ],
+      "viaFor": "2510,60,320,120|2920,260,320,140|right|left"
+    },
+    {
+      "from": 8,
+      "to": 9,
+      "s": "right",
+      "e": "left",
+      "dashed": false,
+      "via": [
+        {
+          "x": 3258,
+          "y": 330
+        },
+        {
+          "x": 3312,
+          "y": 330
+        },
+        {
+          "x": 3312,
+          "y": 550
+        }
+      ],
+      "viaFor": "2920,260,320,140|3330,480,320,140|right|left"
+    },
+    {
+      "from": 9,
+      "to": 10,
+      "s": "right",
+      "e": "left",
+      "dashed": false,
+      "via": [
+        {
+          "x": 3668,
+          "y": 550
+        },
+        {
+          "x": 3722,
+          "y": 550
+        },
+        {
+          "x": 3722,
+          "y": 330
+        }
+      ],
+      "viaFor": "3330,480,320,140|3740,270,280,120|right|left"
+    },
+    {
+      "from": 10,
+      "to": 11,
+      "s": "right",
+      "e": "left",
+      "dashed": false,
+      "via": [
+        {
+          "x": 4038,
+          "y": 330
+        },
+        {
+          "x": 4092,
+          "y": 330
+        }
+      ],
+      "viaFor": "3740,270,280,120|4110,270,280,120|right|left"
+    },
+    {
+      "from": 11,
+      "to": 12,
+      "s": "right",
+      "e": "left",
+      "dashed": false,
+      "via": [
+        {
+          "x": 4408,
+          "y": 330
+        },
+        {
+          "x": 4462,
+          "y": 330
+        },
+        {
+          "x": 4462,
+          "y": 550
+        }
+      ],
+      "viaFor": "4110,270,280,120|4480,480,320,140|right|left"
+    },
+    {
+      "from": 12,
+      "to": 13,
+      "s": "right",
+      "e": "left",
+      "dashed": false,
+      "via": [
+        {
+          "x": 4818,
+          "y": 550
+        },
+        {
+          "x": 4872,
+          "y": 550
+        },
+        {
+          "x": 4872,
+          "y": 760
+        }
+      ],
+      "viaFor": "4480,480,320,140|4890,700,280,120|right|left"
+    },
+    {
+      "from": 13,
+      "to": 14,
+      "s": "right",
+      "e": "left",
+      "dashed": false,
+      "via": [
+        {
+          "x": 5188,
+          "y": 760
+        },
+        {
+          "x": 5242,
+          "y": 760
+        }
+      ],
+      "viaFor": "4890,700,280,120|5260,700,320,120|right|left"
+    },
+    {
+      "from": 14,
+      "to": 15,
+      "s": "right",
+      "e": "left",
+      "dashed": false,
+      "via": [
+        {
+          "x": 5598,
+          "y": 760
+        },
+        {
+          "x": 5652,
+          "y": 760
+        },
+        {
+          "x": 5652,
+          "y": 550
+        }
+      ],
+      "viaFor": "5260,700,320,120|5670,490,320,120|right|left"
+    },
+    {
+      "from": 15,
+      "to": 16,
+      "s": "right",
+      "e": "left",
+      "dashed": false,
+      "via": [
+        {
+          "x": 6008,
+          "y": 550
+        },
+        {
+          "x": 6062,
+          "y": 550
+        },
+        {
+          "x": 6062,
+          "y": 330
+        }
+      ],
+      "viaFor": "5670,490,320,120|6080,270,320,120|right|left"
+    },
+    {
+      "from": 16,
+      "to": 17,
+      "s": "right",
+      "e": "left",
+      "dashed": false,
+      "via": [
+        {
+          "x": 6418,
+          "y": 330
+        },
+        {
+          "x": 6472,
+          "y": 330
+        }
+      ],
+      "viaFor": "6080,270,320,120|6490,270,320,120|right|left"
+    },
+    {
+      "from": 17,
+      "to": 18,
+      "s": "right",
+      "e": "left",
+      "dashed": false,
+      "via": [
+        {
+          "x": 6828,
+          "y": 330
+        },
+        {
+          "x": 6882,
+          "y": 330
+        },
+        {
+          "x": 6882,
+          "y": 950
+        }
+      ],
+      "viaFor": "6490,270,320,120|6900,900,280,100|right|left"
+    },
+    {
+      "from": 18,
+      "to": 19,
+      "s": "right",
+      "e": "left",
+      "dashed": false,
+      "via": [
+        {
+          "x": 7198,
+          "y": 950
+        },
+        {
+          "x": 7252,
+          "y": 950
+        },
+        {
+          "x": 7252,
+          "y": 330
+        }
+      ],
+      "viaFor": "6900,900,280,100|7270,270,320,120|right|left"
+    },
+    {
+      "from": 19,
+      "to": 20,
+      "s": "right",
+      "e": "left",
+      "dashed": false,
+      "via": [
+        {
+          "x": 7608,
+          "y": 330
+        },
+        {
+          "x": 7662,
+          "y": 330
+        }
+      ],
+      "viaFor": "7270,270,320,120|7680,260,280,140|right|left"
+    },
+    {
+      "from": 20,
+      "to": 21,
+      "s": "right",
+      "e": "left",
+      "dashed": false,
+      "via": [
+        {
+          "x": 7978,
+          "y": 330
+        },
+        {
+          "x": 8032,
+          "y": 330
+        }
+      ],
+      "viaFor": "7680,260,280,140|8050,280,280,100|right|left"
+    },
+    {
+      "from": 21,
+      "to": 22,
+      "s": "right",
+      "e": "left",
+      "dashed": false,
+      "via": [
+        {
+          "x": 8348,
+          "y": 330
+        },
+        {
+          "x": 8402,
+          "y": 330
+        }
+      ],
+      "viaFor": "8050,280,280,100|8420,270,280,120|right|left"
+    },
+    {
+      "from": 22,
+      "to": 23,
+      "s": "right",
+      "e": "left",
+      "dashed": false,
+      "via": [
+        {
+          "x": 8718,
+          "y": 330
+        },
+        {
+          "x": 8772,
+          "y": 330
+        }
+      ],
+      "viaFor": "8420,270,280,120|8790,270,280,120|right|left"
+    },
+    {
+      "from": 23,
+      "to": 24,
+      "s": "right",
+      "e": "left",
+      "dashed": false,
+      "via": [
+        {
+          "x": 9088,
+          "y": 330
+        },
+        {
+          "x": 9142,
+          "y": 330
+        },
+        {
+          "x": 9142,
+          "y": 760
+        }
+      ],
+      "viaFor": "8790,270,280,120|9160,710,280,100|right|left"
+    },
+    {
+      "from": 24,
+      "to": 25,
+      "s": "right",
+      "e": "left",
+      "dashed": false,
+      "via": [
+        {
+          "x": 9458,
+          "y": 760
+        },
+        {
+          "x": 9512,
+          "y": 760
+        }
+      ],
+      "viaFor": "9160,710,280,100|9530,700,320,120|right|left"
+    },
+    {
+      "from": 25,
+      "to": 26,
+      "s": "right",
+      "e": "left",
+      "dashed": false,
+      "via": [
+        {
+          "x": 9868,
+          "y": 760
+        },
+        {
+          "x": 9922,
+          "y": 760
+        },
+        {
+          "x": 9922,
+          "y": 330
+        }
+      ],
+      "viaFor": "9530,700,320,120|9940,270,300,120|right|left"
+    }
+  ]
+}

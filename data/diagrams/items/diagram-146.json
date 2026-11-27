@@ -1,0 +1,575 @@
+{
+  "id": 146,
+  "title": "XAL - Müqavilələrinin rəsmiləşdirilməsi prosesi",
+  "subtitle": "HD-XİAN-PROC-002",
+  "width": 5390,
+  "height": 900,
+  "lanes": [
+    {
+      "id": "lane-1795686939013-0",
+      "label": "XIAN ABSHERON LOGISTICS CO., LTD",
+      "y": 20,
+      "h": 230
+    },
+    {
+      "id": "lane-1795686939013-1",
+      "label": "HD MKİŞ",
+      "y": 250,
+      "h": 180
+    },
+    {
+      "id": "lane-1795686939013-2",
+      "label": "HD HTKŞ",
+      "y": 430,
+      "h": 180
+    },
+    {
+      "id": "lane-1795686939013-3",
+      "label": "Direktor",
+      "y": 610,
+      "h": 160
+    }
+  ],
+  "nodes": [
+    {
+      "id": 1,
+      "type": "pill",
+      "style": "stroke",
+      "x": 110,
+      "y": 90,
+      "laneId": "lane-1795686939013-0",
+      "w": 260,
+      "h": 90,
+      "text": "Kontragentlə danışıqların tamamlanması, müqavilə şərtlərinin müəyyən edilməsi",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 2,
+      "type": "rect",
+      "style": "stroke",
+      "x": 460,
+      "y": 95,
+      "laneId": "lane-1795686939013-0",
+      "w": 260,
+      "h": 80,
+      "text": "Kontragentin reyestrdə yoxlanılması (daha əvvəl müqavilə olub-olmaması)",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": "2.0",
+      "type": "diamond",
+      "style": "stroke",
+      "x": 810,
+      "y": 60,
+      "laneId": "lane-1795686939013-0",
+      "w": 160,
+      "h": 150,
+      "text": "Müqavilə mövcuddur?",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": "2.1",
+      "type": "rect",
+      "style": "stroke",
+      "x": 1060,
+      "y": 100,
+      "laneId": "lane-1795686939013-0",
+      "w": 260,
+      "h": 70,
+      "text": "Sorğunun ləğv edilməsi",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 3,
+      "type": "rect",
+      "style": "stroke",
+      "x": 1410,
+      "y": 85,
+      "laneId": "lane-1795686939013-0",
+      "w": 300,
+      "h": 100,
+      "text": "Yeni müqavilə sorğusunun müvafiq sorğu reyestrində qeydiyyata alınması və zəruri məlumat /sənədlərin tələb edilməsi",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 4,
+      "type": "rect",
+      "style": "stroke",
+      "x": 1800,
+      "y": 100,
+      "laneId": "lane-1795686939013-0",
+      "w": 260,
+      "h": 70,
+      "text": "Müqavilə layihəsinin tərtib edilməsi və kontragentə təqdimi",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": "4.0",
+      "type": "diamond",
+      "style": "stroke",
+      "x": 2150,
+      "y": 60,
+      "laneId": "lane-1795686939013-0",
+      "w": 160,
+      "h": 150,
+      "text": "Kontragentin müqavilə ilə razılaşması",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": "4.1",
+      "type": "rect",
+      "style": "stroke",
+      "x": 2400,
+      "y": 100,
+      "laneId": "lane-1795686939013-0",
+      "w": 260,
+      "h": 70,
+      "text": "Müqavilə layihəsinin HD MKİŞ-ə yönləndirilməsi",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": "4.2",
+      "type": "rect",
+      "style": "stroke",
+      "x": 2400,
+      "y": 290,
+      "laneId": "lane-1795686939013-1",
+      "w": 260,
+      "h": 100,
+      "text": "Sorğunun müvafiq sorğu reyestrində qeydə alınması və rəy verilməsi üçün HD HTKŞ-yə yönləndirilməsi",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": "4.3",
+      "type": "rect",
+      "style": "stroke",
+      "x": 2400,
+      "y": 470,
+      "laneId": "lane-1795686939013-2",
+      "w": 260,
+      "h": 100,
+      "text": "Kontragentin təkliflərinə rəy verilməsi və zəruri olduqda, aidiyyəti struktur vahidlərlə razılaşdırılması",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": "4.4",
+      "type": "rect",
+      "style": "stroke",
+      "x": 2750,
+      "y": 480,
+      "laneId": "lane-1795686939013-2",
+      "w": 260,
+      "h": 80,
+      "text": "Hüquqi rəyin kontragentlə paylaşılması və şərtlərin razılaşdırılması",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": "4.5",
+      "type": "rect",
+      "style": "stroke",
+      "x": 3100,
+      "y": 470,
+      "laneId": "lane-1795686939013-2",
+      "w": 300,
+      "h": 100,
+      "text": "Müqavilə layihəsinin yekun statusu barədə kontragentin, Xian Absheron Logistics Co., Ltd və HD MKİŞ-in məlumatlandırılması",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": "4.6",
+      "type": "rect",
+      "style": "stroke",
+      "x": 3100,
+      "y": 300,
+      "laneId": "lane-1795686939013-1",
+      "w": 300,
+      "h": 80,
+      "text": "Xian Absheron Logistics Co., Ltd tərəfindən təsdiqləyici e-poçtun arxivlənməsi",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 5,
+      "type": "rect",
+      "style": "stroke",
+      "x": 3490,
+      "y": 100,
+      "laneId": "lane-1795686939013-0",
+      "w": 260,
+      "h": 70,
+      "text": "Müqavilənin imzalanmasının təşkili",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 6,
+      "type": "rect",
+      "style": "stroke",
+      "x": 3490,
+      "y": 650,
+      "laneId": "lane-1795686939013-3",
+      "w": 260,
+      "h": 70,
+      "text": "Müqavilənin iki nüsxədə imzalanması",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 7,
+      "type": "rect",
+      "style": "stroke",
+      "x": 3840,
+      "y": 100,
+      "laneId": "lane-1795686939013-0",
+      "w": 260,
+      "h": 70,
+      "text": "İmzalanmış müqavilənin kontragentə çatdırılmasının təşkili",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 8,
+      "type": "rect",
+      "style": "stroke",
+      "x": 4190,
+      "y": 95,
+      "laneId": "lane-1795686939013-0",
+      "w": 260,
+      "h": 80,
+      "text": "Kontragentdən imzalanmış müqavilənin geri alınması üçün mütəmadi əlaqə saxlanılması",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 9,
+      "type": "rect",
+      "style": "stroke",
+      "x": 4540,
+      "y": 95,
+      "laneId": "lane-1795686939013-0",
+      "w": 300,
+      "h": 80,
+      "text": "Kontragent tərəfindən geri qaytarılan müqavilənin skan formasının HD MKİŞ-ə yönləndirilməsi",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 10,
+      "type": "rect",
+      "style": "stroke",
+      "x": 4540,
+      "y": 290,
+      "laneId": "lane-1795686939013-1",
+      "w": 300,
+      "h": 100,
+      "text": "Sorğu reyestrində müqavilə ilə bağlı cari statusun dəyişdirilməsi və elektron nüsxənin müvafiq qovluğa yerləşdirilməsi",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 11,
+      "type": "pill",
+      "style": "stroke",
+      "x": 4930,
+      "y": 295,
+      "laneId": "lane-1795686939013-1",
+      "w": 260,
+      "h": 90,
+      "text": "UDPAS proqram təminatında kontragent profilinin yaradılması",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    }
+  ],
+  "edges": [
+    {
+      "from": 1,
+      "to": 2,
+      "s": "right",
+      "e": "left",
+      "dashed": false,
+      "via": [
+        {
+          "x": 388,
+          "y": 135
+        },
+        {
+          "x": 442,
+          "y": 135
+        }
+      ],
+      "viaFor": "110,90,260,90|460,95,260,80|right|left"
+    },
+    {
+      "from": 2,
+      "to": "2.0",
+      "s": "right",
+      "e": "left",
+      "dashed": false,
+      "via": [
+        {
+          "x": 738,
+          "y": 135
+        },
+        {
+          "x": 795,
+          "y": 135
+        }
+      ],
+      "viaFor": "460,95,260,80|810,60,160,150|right|left"
+    },
+    {
+      "from": "2.0",
+      "to": "2.1",
+      "s": "right",
+      "e": "left",
+      "dashed": false,
+      "via": [
+        {
+          "x": 985,
+          "y": 135
+        },
+        {
+          "x": 1042,
+          "y": 135
+        }
+      ],
+      "viaFor": "810,60,160,150|1060,100,260,70|right|left",
+      "label": "Bəli"
+    },
+    {
+      "from": "2.0",
+      "to": 3,
+      "s": "top",
+      "e": "left",
+      "dashed": false,
+      "via": [
+        {
+          "x": 890,
+          "y": 45
+        },
+        {
+          "x": 890,
+          "y": 16
+        },
+        {
+          "x": 1392,
+          "y": 16
+        },
+        {
+          "x": 1392,
+          "y": 135
+        }
+      ],
+      "viaFor": "810,60,160,150|1410,85,300,100|top|left",
+      "label": "Xeyr"
+    },
+    {
+      "from": 3,
+      "to": 4,
+      "s": "right",
+      "e": "left",
+      "dashed": false,
+      "via": [
+        {
+          "x": 1728,
+          "y": 135
+        },
+        {
+          "x": 1782,
+          "y": 135
+        }
+      ],
+      "viaFor": "1410,85,300,100|1800,100,260,70|right|left"
+    },
+    {
+      "from": 4,
+      "to": "4.0",
+      "s": "right",
+      "e": "left",
+      "dashed": false,
+      "via": [
+        {
+          "x": 2078,
+          "y": 135
+        },
+        {
+          "x": 2135,
+          "y": 135
+        }
+      ],
+      "viaFor": "1800,100,260,70|2150,60,160,150|right|left"
+    },
+    {
+      "from": "4.0",
+      "to": 5,
+      "s": "top",
+      "e": "left",
+      "dashed": false,
+      "via": [
+        {
+          "x": 2230,
+          "y": 45
+        },
+        {
+          "x": 2230,
+          "y": 16
+        },
+        {
+          "x": 3472,
+          "y": 16
+        },
+        {
+          "x": 3472,
+          "y": 135
+        }
+      ],
+      "viaFor": "2150,60,160,150|3490,100,260,70|top|left",
+      "label": "Bəli"
+    },
+    {
+      "from": "4.0",
+      "to": "4.1",
+      "s": "right",
+      "e": "left",
+      "dashed": false,
+      "via": [
+        {
+          "x": 2325,
+          "y": 135
+        },
+        {
+          "x": 2382,
+          "y": 135
+        }
+      ],
+      "viaFor": "2150,60,160,150|2400,100,260,70|right|left",
+      "label": "Xeyr"
+    },
+    {
+      "from": "4.1",
+      "to": "4.2",
+      "s": "bottom",
+      "e": "top",
+      "dashed": false,
+      "via": [
+        {
+          "x": 2530,
+          "y": 188
+        },
+        {
+          "x": 2530,
+          "y": 272
+        }
+      ],
+      "viaFor": "2400,100,260,70|2400,290,260,100|bottom|top"
+    },
+    {
+      "from": "4.2",
+      "to": "4.3",
+      "s": "bottom",
+      "e": "top",
+      "dashed": false,
+      "via": [
+        {
+          "x": 2530,
+          "y": 408
+        },
+        {
+          "x": 2530,
+          "y": 452
+        }
+      ],
+      "viaFor": "2400,290,260,100|2400,470,260,100|bottom|top"
+    },
+    {
+      "from": "4.3",
+      "to": "4.4",
+      "s": "right",
+      "e": "left",
+      "dashed": false,
+      "via": [
+        {
+          "x": 2678,
+          "y": 520
+        },
+        {
+          "x": 2732,
+          "y": 520
+        }
+      ],
+      "viaFor": "2400,470,260,100|2750,480,260,80|right|left"
+    }
+  ]
+}

@@ -1,0 +1,1014 @@
+{
+  "id": 134,
+  "title": "MƏRKƏZDƏ ÖDƏNİŞLİ TƏCRÜBƏ PROSESİNİN İDARƏ EDİLMƏSİ",
+  "subtitle": "ALM-IMS-PRD-IRID-005",
+  "width": 9360,
+  "height": 1190,
+  "lanes": [
+    {
+      "id": "lane-1794840578385-0",
+      "label": "İstedadların cəlbi və idarə olunması şöbəsi (İCİŞ)",
+      "y": 20,
+      "h": 400
+    },
+    {
+      "id": "lane-1794840578385-1",
+      "label": "İRİD direktoru / İdarə Heyəti",
+      "y": 420,
+      "h": 160
+    },
+    {
+      "id": "lane-1794840578385-2",
+      "label": "Struktur vahidinin rəhbəri / Təcrübə rəhbəri",
+      "y": 580,
+      "h": 430
+    },
+    {
+      "id": "lane-1794840578385-3",
+      "label": "Əmək münasibətləri şöbəsi (ƏMRŞ)",
+      "y": 1010,
+      "h": 210
+    },
+    {
+      "id": "lane-1794840578385-4",
+      "label": "Təhlükəsizlik / KN və SƏTƏM şöbəsi",
+      "y": 1220,
+      "h": 390
+    }
+  ],
+  "nodes": [
+    {
+      "id": 1,
+      "type": "pill",
+      "style": "solid",
+      "x": 110,
+      "y": 120,
+      "laneId": "lane-1794840578385-0",
+      "w": 260,
+      "h": 70,
+      "text": "Gələcək kadr və təcrübəçi ehtiyacını müəyyən edir.",
+      "info": {
+        "general": [
+          "İcraçı: İCİŞ / Struktur vahidinin rəhbəri",
+          "Prosedur istinadı: 5-ci bölmə: Ödənişli təcrübə proqramı, abzas 1–2"
+        ]
+      }
+    },
+    {
+      "id": 2,
+      "type": "rect",
+      "style": "solid",
+      "x": 460,
+      "y": 465,
+      "laneId": "lane-1794840578385-1",
+      "w": 240,
+      "h": 70,
+      "text": "Vakansiya perspektivini və kadr planını nəzərdən keçirir.",
+      "info": {
+        "general": [
+          "İcraçı: İCİŞ / İRİD direktoru",
+          "Prosedur istinadı: Ödənişli təcrübə proqramı, abzas 2"
+        ]
+      }
+    },
+    {
+      "id": 3,
+      "type": "rect",
+      "style": "solid",
+      "x": 790,
+      "y": 120,
+      "laneId": "lane-1794840578385-0",
+      "w": 240,
+      "h": 70,
+      "text": "Strukturun təcrübəçi qəbul imkanını qiymətləndirir.",
+      "info": {
+        "general": [
+          "İcraçı: İCİŞ / Struktur vahidinin rəhbəri",
+          "Prosedur istinadı: Ödənişli təcrübə proqramı, abzas 2"
+        ]
+      }
+    },
+    {
+      "id": 4,
+      "type": "diamond",
+      "style": "solid",
+      "x": 1170,
+      "y": 70,
+      "laneId": "lane-1794840578385-0",
+      "w": 160,
+      "h": 170,
+      "text": "Təcrübə proqramının təşkili mümkündürmü?",
+      "info": {
+        "general": [
+          "İcraçı: İCİŞ / Struktur vahidinin rəhbəri",
+          "Prosedur istinadı: Ödənişli təcrübə proqramı, abzas 2",
+          "Qeyd: Şərt fiquru diaqramda keçidə xidmət edir; ayrıca təsdiq səlahiyyəti yaratmır."
+        ]
+      }
+    },
+    {
+      "id": 29,
+      "type": "pill",
+      "style": "solid",
+      "x": 1120,
+      "y": 310,
+      "laneId": "lane-1794840578385-0",
+      "w": 260,
+      "h": 90,
+      "text": "Qəbul imkanı olmadığından proqramın təşkili davam etdirilmir.",
+      "info": {
+        "general": [
+          "İcraçı: İCİŞ",
+          "Prosedur istinadı: Ödənişli təcrübə proqramı, abzas 2 — qərar qolunun texniki ifadəsi"
+        ]
+      }
+    },
+    {
+      "id": 5,
+      "type": "rect",
+      "style": "solid",
+      "x": 1470,
+      "y": 120,
+      "laneId": "lane-1794840578385-0",
+      "w": 240,
+      "h": 70,
+      "text": "Təcrübənin məqsədini və iştirakçı profilini müəyyən edir.",
+      "info": {
+        "general": [
+          "İcraçı: İCİŞ / Struktur vahidinin rəhbəri",
+          "Prosedur istinadı: Ödənişli təcrübə proqramı, abzas 1–2, 5"
+        ]
+      }
+    },
+    {
+      "id": 6,
+      "type": "rect",
+      "style": "solid",
+      "x": 1470,
+      "y": 240,
+      "laneId": "lane-1794840578385-0",
+      "w": 240,
+      "h": 70,
+      "text": "Namizəd cəlbi mənbələrini müəyyən edir.",
+      "info": {
+        "general": [
+          "İcraçı: İCİŞ",
+          "Prosedur istinadı: Ödənişli təcrübə proqramı, abzas 3"
+        ]
+      }
+    },
+    {
+      "id": 7,
+      "type": "rect",
+      "style": "solid",
+      "x": 1780,
+      "y": 120,
+      "laneId": "lane-1794840578385-0",
+      "w": 240,
+      "h": 70,
+      "text": "Rəsmi kanallardan namizədləri cəlb edir.",
+      "info": {
+        "general": [
+          "İcraçı: İCİŞ",
+          "Prosedur istinadı: Ödənişli təcrübə proqramı, abzas 3"
+        ]
+      }
+    },
+    {
+      "id": 8,
+      "type": "rect",
+      "style": "solid",
+      "x": 2110,
+      "y": 120,
+      "laneId": "lane-1794840578385-0",
+      "w": 240,
+      "h": 70,
+      "text": "Namizədlərin ixtisas və əsas biliklərini qiymətləndirir.",
+      "info": {
+        "general": [
+          "İcraçı: İCİŞ / Struktur vahidinin rəhbəri",
+          "Prosedur istinadı: Ödənişli təcrübə proqramı, abzas 4"
+        ]
+      }
+    },
+    {
+      "id": 9,
+      "type": "rect",
+      "style": "solid",
+      "x": 2110,
+      "y": 230,
+      "laneId": "lane-1794840578385-0",
+      "w": 240,
+      "h": 80,
+      "text": "Motivasiya, ünsiyyət və öyrənmə potensialını qiymətləndirir.",
+      "info": {
+        "general": [
+          "İcraçı: İCİŞ / Struktur vahidinin rəhbəri",
+          "Prosedur istinadı: Ödənişli təcrübə proqramı, abzas 4"
+        ]
+      }
+    },
+    {
+      "id": 10,
+      "type": "diamond",
+      "style": "solid",
+      "x": 2450,
+      "y": 60,
+      "laneId": "lane-1794840578385-0",
+      "w": 160,
+      "h": 190,
+      "text": "Proqrama uyğun namizəd müəyyən edilibmi?",
+      "info": {
+        "general": [
+          "İcraçı: İCİŞ / Struktur vahidinin rəhbəri",
+          "Prosedur istinadı: Ödənişli təcrübə proqramı, abzas 4",
+          "Qeyd: Şərt fiquru diaqramda keçidə xidmət edir; ayrıca təsdiq səlahiyyəti yaratmır."
+        ]
+      }
+    },
+    {
+      "id": 11,
+      "type": "rect",
+      "style": "solid",
+      "x": 2620,
+      "y": 625,
+      "laneId": "lane-1794840578385-2",
+      "w": 240,
+      "h": 70,
+      "text": "Təcrübə rəhbərini müəyyən edir.",
+      "info": {
+        "general": [
+          "İcraçı: Struktur vahidinin rəhbəri",
+          "Prosedur istinadı: Təcrübə proseslərinin təşkili, təcrübə rəhbəri haqqında abzaslar; ödənişli təcrübə, abzas 5"
+        ]
+      }
+    },
+    {
+      "id": 12,
+      "type": "rect",
+      "style": "solid",
+      "x": 2620,
+      "y": 740,
+      "laneId": "lane-1794840578385-2",
+      "w": 240,
+      "h": 70,
+      "text": "Ödənişli təcrübə proqramını hazırlayır.",
+      "info": {
+        "general": [
+          "İcraçı: İCİŞ / Struktur rəhbəri / Təcrübə rəhbəri",
+          "Prosedur istinadı: Ödənişli təcrübə proqramı, abzas 5; Əlavə 5"
+        ]
+      }
+    },
+    {
+      "id": 13,
+      "type": "rect",
+      "style": "solid",
+      "x": 2620,
+      "y": 870,
+      "laneId": "lane-1794840578385-2",
+      "w": 240,
+      "h": 70,
+      "text": "Müddət, iş qrafiki və təlim mövzularını müəyyən edir.",
+      "info": {
+        "general": [
+          "İcraçı: İCİŞ / Struktur rəhbəri / Təcrübə rəhbəri",
+          "Prosedur istinadı: Ödənişli təcrübə proqramı, abzas 5"
+        ]
+      }
+    },
+    {
+      "id": 14,
+      "type": "rect",
+      "style": "solid",
+      "x": 2920,
+      "y": 625,
+      "laneId": "lane-1794840578385-2",
+      "w": 240,
+      "h": 70,
+      "text": "Tapşırıqları və qiymətləndirmə meyarlarını qeyd edir.",
+      "info": {
+        "general": [
+          "İcraçı: İCİŞ / Struktur rəhbəri / Təcrübə rəhbəri",
+          "Prosedur istinadı: Ödənişli təcrübə proqramı, abzas 5; Əlavə 5"
+        ]
+      }
+    },
+    {
+      "id": 15,
+      "type": "rect",
+      "style": "solid",
+      "x": 3250,
+      "y": 460,
+      "laneId": "lane-1794840578385-1",
+      "w": 240,
+      "h": 80,
+      "text": "Təcrübə rəhbərinə ödəniş mexanizmini qərar və əmrlə rəsmiləşdirir.",
+      "info": {
+        "general": [
+          "İcraçı: İRİD direktoru / İdarə Heyəti",
+          "Prosedur istinadı: Ödənişli təcrübə proqramı, abzas 6",
+          "Qeyd: İRİD direktorunun təklifi və İH qərarı əsasında əmr ilə tənzimlənir; iştirakçının ödənişi ilə eyniləşdirilmir."
+        ]
+      }
+    },
+    {
+      "id": 16,
+      "type": "rect",
+      "style": "solid",
+      "x": 3550,
+      "y": 1090,
+      "laneId": "lane-1794840578385-3",
+      "w": 240,
+      "h": 70,
+      "text": "Əmək münasibətləri və ödəniş şərtlərini razılaşdırır.",
+      "info": {
+        "general": [
+          "İcraçı: İCİŞ / ƏMRŞ",
+          "Prosedur istinadı: Ödənişli təcrübə proqramı, abzas 7"
+        ]
+      }
+    },
+    {
+      "id": 17,
+      "type": "rect",
+      "style": "solid",
+      "x": 3880,
+      "y": 1090,
+      "laneId": "lane-1794840578385-3",
+      "w": 240,
+      "h": 70,
+      "text": "Müqaviləni və aidiyyəti qəbul sənədlərini rəsmiləşdirir.",
+      "info": {
+        "general": [
+          "İcraçı: ƏMRŞ",
+          "Prosedur istinadı: Məsuliyyət, bənd 3.8; ödənişli təcrübə proqramı, abzas 7"
+        ]
+      }
+    },
+    {
+      "id": 18,
+      "type": "diamond",
+      "style": "solid",
+      "x": 4210,
+      "y": 1050,
+      "laneId": "lane-1794840578385-3",
+      "w": 160,
+      "h": 150,
+      "text": "İlkin sənədləşmə tamamlanıbmı?",
+      "info": {
+        "general": [
+          "İcraçı: İCİŞ / ƏMRŞ",
+          "Prosedur istinadı: Təcrübə prosesinin addımları, 5-ci sətir; ödənişli təcrübə proqramı, abzas 7",
+          "Qeyd: Şərt fiquru diaqramda keçidə xidmət edir; ayrıca təsdiq səlahiyyəti yaratmır."
+        ]
+      }
+    },
+    {
+      "id": 19,
+      "type": "rect",
+      "style": "solid",
+      "x": 4460,
+      "y": 1260,
+      "laneId": "lane-1794840578385-4",
+      "w": 240,
+      "h": 80,
+      "text": "Təsdiqlənmiş iştirakçı siyahısını buraxılışa təqdim edir.",
+      "info": {
+        "general": [
+          "İcraçı: İCİŞ / Təhlükəsizlik şöbəsi",
+          "Prosedur istinadı: Təcrübə prosesinin addımları, 5–6-cı sətirlər; məsuliyyət, bənd 3.7"
+        ]
+      }
+    },
+    {
+      "id": 20,
+      "type": "rect",
+      "style": "solid",
+      "x": 4460,
+      "y": 1400,
+      "laneId": "lane-1794840578385-4",
+      "w": 240,
+      "h": 70,
+      "text": "Təsdiqlənmiş siyahı üzrə giriş-çıxışa nəzarət edir.",
+      "info": {
+        "general": [
+          "İcraçı: Təhlükəsizlik şöbəsi",
+          "Prosedur istinadı: Məsuliyyət, bənd 3.7; təcrübə prosesinin addımları, 6-cı sətir"
+        ]
+      }
+    },
+    {
+      "id": 21,
+      "type": "rect",
+      "style": "solid",
+      "x": 4460,
+      "y": 1520,
+      "laneId": "lane-1794840578385-4",
+      "w": 240,
+      "h": 70,
+      "text": "Giriş təlimatı keçirir və qeydiyyat aparır.",
+      "info": {
+        "general": [
+          "İcraçı: KN və SƏTƏM üzrə məsul struktur",
+          "Prosedur istinadı: Məsuliyyət, bənd 3.6; təcrübə prosesinin addımları, 7-ci sətir"
+        ]
+      }
+    },
+    {
+      "id": 22,
+      "type": "rect",
+      "style": "solid",
+      "x": 4830,
+      "y": 625,
+      "laneId": "lane-1794840578385-2",
+      "w": 240,
+      "h": 70,
+      "text": "Təcrübəçini proqram üzrə iş başında yönləndirir.",
+      "info": {
+        "general": [
+          "İcraçı: Təcrübə rəhbəri",
+          "Prosedur istinadı: Ödənişli təcrübə proqramı, abzas 5, 8"
+        ]
+      }
+    },
+    {
+      "id": 23,
+      "type": "rect",
+      "style": "solid",
+      "x": 5170,
+      "y": 625,
+      "laneId": "lane-1794840578385-2",
+      "w": 240,
+      "h": 70,
+      "text": "Tapşırıqların icrasını və qaydalara riayəti izləyir.",
+      "info": {
+        "general": [
+          "İcraçı: Təcrübə rəhbəri / Struktur vahidinin rəhbəri",
+          "Prosedur istinadı: Ödənişli təcrübə proqramı, abzas 8"
+        ]
+      }
+    },
+    {
+      "id": 24,
+      "type": "rect",
+      "style": "solid",
+      "x": 5170,
+      "y": 760,
+      "laneId": "lane-1794840578385-2",
+      "w": 240,
+      "h": 70,
+      "text": "Davamiyyəti izləyir və uçot məlumatlarını uzlaşdırır.",
+      "info": {
+        "general": [
+          "İcraçı: Təcrübə rəhbəri / İCİŞ / ƏMRŞ",
+          "Prosedur istinadı: Ödənişli təcrübə proqramı, abzas 7–8; təcrübə prosesinin təşkili, davamiyyət haqqında abzas"
+        ]
+      }
+    },
+    {
+      "id": 25,
+      "type": "rect",
+      "style": "solid",
+      "x": 5170,
+      "y": 910,
+      "laneId": "lane-1794840578385-2",
+      "w": 240,
+      "h": 80,
+      "text": "Təcrübəçinin nəticələrini və gələcək iş potensialını qiymətləndirir.",
+      "info": {
+        "general": [
+          "İcraçı: Təcrübə rəhbəri",
+          "Prosedur istinadı: Ödənişli təcrübə proqramı, abzas 9"
+        ]
+      }
+    },
+    {
+      "id": 26,
+      "type": "rect",
+      "style": "solid",
+      "x": 5470,
+      "y": 630,
+      "laneId": "lane-1794840578385-2",
+      "w": 240,
+      "h": 70,
+      "text": "Yekun rəy və qiymətləndirmə nəticələrini təqdim edir.",
+      "info": {
+        "general": [
+          "İcraçı: Təcrübə rəhbəri / İCİŞ",
+          "Prosedur istinadı: Təcrübə prosesinin addımları, 9-cu sətir; ödənişli təcrübə proqramı, abzas 9"
+        ]
+      }
+    },
+    {
+      "id": 27,
+      "type": "rect",
+      "style": "solid",
+      "x": 5790,
+      "y": 115,
+      "laneId": "lane-1794840578385-0",
+      "w": 240,
+      "h": 80,
+      "text": "Nəticələri hesabatda və ehtiyat kadr bazasında nəzərə alır.",
+      "info": {
+        "general": [
+          "İcraçı: İCİŞ",
+          "Prosedur istinadı: Təcrübə proseslərinin təşkili, hesabatlılıq haqqında abzaslar"
+        ]
+      }
+    },
+    {
+      "id": 28,
+      "type": "pill",
+      "style": "solid",
+      "x": 6120,
+      "y": 120,
+      "laneId": "lane-1794840578385-0",
+      "w": 260,
+      "h": 70,
+      "text": "Təcrübə sənədlərini toplayır və prosesin yekununu qeyd edir.",
+      "info": {
+        "general": [
+          "İcraçı: İCİŞ",
+          "Prosedur istinadı: Təcrübə prosesinin addımları, 10-cu sətir; sənədləşdirilmiş informasiyanın idarə edilməsi"
+        ]
+      }
+    }
+  ],
+  "edges": [
+    {
+      "from": 1,
+      "to": 2,
+      "s": "right",
+      "e": "left",
+      "dashed": false,
+      "via": [
+        {
+          "x": 388,
+          "y": 155
+        },
+        {
+          "x": 442,
+          "y": 155
+        },
+        {
+          "x": 442,
+          "y": 520
+        }
+      ],
+      "viaFor": "110,120,260,70|460,485,240,70|right|left"
+    },
+    {
+      "from": 2,
+      "to": 3,
+      "s": "right",
+      "e": "left",
+      "dashed": false,
+      "via": [
+        {
+          "x": 718,
+          "y": 520
+        },
+        {
+          "x": 772,
+          "y": 520
+        },
+        {
+          "x": 772,
+          "y": 155
+        }
+      ],
+      "viaFor": "460,485,240,70|790,120,240,70|right|left"
+    },
+    {
+      "from": 3,
+      "to": 4,
+      "s": "right",
+      "e": "left",
+      "dashed": false,
+      "via": [
+        {
+          "x": 1048,
+          "y": 155
+        },
+        {
+          "x": 1155,
+          "y": 155
+        }
+      ],
+      "viaFor": "790,120,240,70|1170,70,160,170|right|left"
+    },
+    {
+      "from": 4,
+      "to": 5,
+      "s": "right",
+      "e": "left",
+      "dashed": false,
+      "via": [
+        {
+          "x": 1345,
+          "y": 155
+        },
+        {
+          "x": 1452,
+          "y": 155
+        }
+      ],
+      "viaFor": "1170,70,160,170|1470,120,240,70|right|left",
+      "label": "Bəli"
+    },
+    {
+      "from": 4,
+      "to": 29,
+      "s": "bottom",
+      "e": "top",
+      "dashed": false,
+      "via": [
+        {
+          "x": 1250,
+          "y": 255
+        },
+        {
+          "x": 1250,
+          "y": 292
+        }
+      ],
+      "viaFor": "1170,70,160,170|1120,310,260,90|bottom|top",
+      "label": "Xeyr"
+    },
+    {
+      "from": 6,
+      "to": 7,
+      "s": "right",
+      "e": "bottom",
+      "dashed": false,
+      "via": [
+        {
+          "x": 2058,
+          "y": 155
+        },
+        {
+          "x": 2112,
+          "y": 155
+        }
+      ],
+      "viaFor": "1800,120,240,70|2130,120,240,70|right|left"
+    },
+    {
+      "from": 7,
+      "to": 8,
+      "s": "right",
+      "e": "left",
+      "dashed": false,
+      "via": [
+        {
+          "x": 2388,
+          "y": 155
+        },
+        {
+          "x": 2442,
+          "y": 155
+        }
+      ],
+      "viaFor": "2130,120,240,70|2460,120,240,70|right|left"
+    },
+    {
+      "from": 9,
+      "to": 10,
+      "s": "right",
+      "e": "left",
+      "dashed": false,
+      "via": [
+        {
+          "x": 3048,
+          "y": 155
+        },
+        {
+          "x": 3105,
+          "y": 155
+        }
+      ],
+      "viaFor": "2790,115,240,80|3120,60,160,190|right|left"
+    },
+    {
+      "from": 10,
+      "to": 7,
+      "s": "top",
+      "e": "top",
+      "dashed": false,
+      "via": [
+        {
+          "x": 3200,
+          "y": 46
+        },
+        {
+          "x": 3200,
+          "y": 16
+        },
+        {
+          "x": 2250,
+          "y": 16
+        },
+        {
+          "x": 2250,
+          "y": 102
+        }
+      ],
+      "viaFor": "3120,60,160,190|2130,120,240,70|top|top",
+      "label": "Xeyr"
+    },
+    {
+      "from": 10,
+      "to": 11,
+      "s": "bottom",
+      "e": "left",
+      "dashed": false,
+      "via": [
+        {
+          "x": 3200,
+          "y": 264
+        },
+        {
+          "x": 3200,
+          "y": 680
+        },
+        {
+          "x": 3352,
+          "y": 680
+        }
+      ],
+      "viaFor": "3120,60,160,190|3370,645,240,70|bottom|left",
+      "label": "Bəli"
+    },
+    {
+      "from": 14,
+      "to": 15,
+      "s": "right",
+      "e": "left",
+      "dashed": false,
+      "via": [
+        {
+          "x": 4618,
+          "y": 680
+        },
+        {
+          "x": 4672,
+          "y": 680
+        },
+        {
+          "x": 4672,
+          "y": 520
+        }
+      ],
+      "viaFor": "4360,645,240,70|4690,480,240,80|right|left"
+    },
+    {
+      "from": 15,
+      "to": 16,
+      "s": "right",
+      "e": "left",
+      "dashed": false,
+      "via": [
+        {
+          "x": 4948,
+          "y": 520
+        },
+        {
+          "x": 5002,
+          "y": 520
+        },
+        {
+          "x": 5002,
+          "y": 875
+        }
+      ],
+      "viaFor": "4690,480,240,80|5020,840,240,70|right|left"
+    },
+    {
+      "from": 16,
+      "to": 17,
+      "s": "right",
+      "e": "left",
+      "dashed": false,
+      "via": [
+        {
+          "x": 5278,
+          "y": 875
+        },
+        {
+          "x": 5332,
+          "y": 875
+        }
+      ],
+      "viaFor": "5020,840,240,70|5350,840,240,70|right|left"
+    },
+    {
+      "from": 17,
+      "to": 18,
+      "s": "right",
+      "e": "left",
+      "dashed": false,
+      "via": [
+        {
+          "x": 5608,
+          "y": 875
+        },
+        {
+          "x": 5665,
+          "y": 875
+        }
+      ],
+      "viaFor": "5350,840,240,70|5680,800,160,150|right|left"
+    },
+    {
+      "from": 18,
+      "to": 17,
+      "s": "bottom",
+      "e": "bottom",
+      "dashed": false,
+      "via": [
+        {
+          "x": 5760,
+          "y": 965
+        },
+        {
+          "x": 5760,
+          "y": 990
+        },
+        {
+          "x": 5470,
+          "y": 990
+        },
+        {
+          "x": 5470,
+          "y": 928
+        }
+      ],
+      "viaFor": "5680,800,160,150|5350,840,240,70|bottom|bottom",
+      "label": "Xeyr"
+    },
+    {
+      "from": 18,
+      "to": 19,
+      "s": "right",
+      "e": "left",
+      "dashed": false,
+      "via": [
+        {
+          "x": 5855,
+          "y": 875
+        },
+        {
+          "x": 5912,
+          "y": 875
+        },
+        {
+          "x": 5912,
+          "y": 1070
+        }
+      ],
+      "viaFor": "5680,800,160,150|5930,1030,240,80|right|left",
+      "label": "Bəli"
+    },
+    {
+      "from": 21,
+      "to": 22,
+      "s": "right",
+      "e": "bottom",
+      "dashed": false,
+      "via": [
+        {
+          "x": 6848,
+          "y": 1070
+        },
+        {
+          "x": 6902,
+          "y": 1070
+        },
+        {
+          "x": 6902,
+          "y": 680
+        }
+      ],
+      "viaFor": "6590,1035,240,70|6920,645,240,70|right|left"
+    },
+    {
+      "from": 22,
+      "to": 23,
+      "s": "right",
+      "e": "left",
+      "dashed": false,
+      "via": [
+        {
+          "x": 7178,
+          "y": 680
+        },
+        {
+          "x": 7232,
+          "y": 680
+        }
+      ],
+      "viaFor": "6920,645,240,70|7250,645,240,70|right|left"
+    },
+    {
+      "from": 26,
+      "to": 27,
+      "s": "right",
+      "e": "bottom",
+      "dashed": false,
+      "via": [
+        {
+          "x": 8498,
+          "y": 680
+        },
+        {
+          "x": 8552,
+          "y": 680
+        },
+        {
+          "x": 8552,
+          "y": 155
+        }
+      ],
+      "viaFor": "8240,645,240,70|8570,115,240,80|right|left"
+    },
+    {
+      "from": 27,
+      "to": 28,
+      "s": "right",
+      "e": "left",
+      "dashed": false,
+      "via": [
+        {
+          "x": 8828,
+          "y": 155
+        },
+        {
+          "x": 8882,
+          "y": 155
+        }
+      ],
+      "viaFor": "8570,115,240,80|8900,120,260,70|right|left"
+    },
+    {
+      "from": 5,
+      "to": 6,
+      "s": "bottom",
+      "e": "top"
+    },
+    {
+      "from": 8,
+      "to": 9,
+      "s": "bottom",
+      "e": "top"
+    },
+    {
+      "from": 11,
+      "to": 12,
+      "s": "bottom",
+      "e": "top"
+    },
+    {
+      "from": 12,
+      "to": 13,
+      "s": "bottom",
+      "e": "top"
+    },
+    {
+      "from": 13,
+      "to": 14,
+      "s": "right",
+      "e": "bottom"
+    },
+    {
+      "from": 25,
+      "to": 26,
+      "s": "right",
+      "e": "bottom"
+    },
+    {
+      "from": 23,
+      "to": 24,
+      "s": "bottom",
+      "e": "top"
+    },
+    {
+      "from": 24,
+      "to": 25,
+      "s": "bottom",
+      "e": "top"
+    },
+    {
+      "from": 19,
+      "to": 20,
+      "s": "bottom",
+      "e": "top"
+    },
+    {
+      "from": 20,
+      "to": 21,
+      "s": "bottom",
+      "e": "top"
+    }
+  ]
+}

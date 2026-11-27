@@ -1,0 +1,562 @@
+{
+  "id": 114,
+  "title": "BÜDCƏ İCRASININ MONİTORİNQİ VƏ KƏNARLAŞMALARIN TƏHLİLİ",
+  "subtitle": "ALM-İMS-BAD-002",
+  "width": 7380,
+  "height": 986,
+  "lanes": [
+    {
+      "id": "lane-1794564412957-0",
+      "label": "Hesabatlılıq və təhlil şöbəsi əməkdaşı",
+      "y": 20,
+      "h": 600
+    },
+    {
+      "id": "lane-1794564412957-1",
+      "label": "Hesabatlılıq və təhlil şöbə müdiri",
+      "y": 620,
+      "h": 170
+    },
+    {
+      "id": "lane-1794564412957-2",
+      "label": "Mühasibatlıq şöbəsi",
+      "y": 790,
+      "h": 170
+    }
+  ],
+  "nodes": [
+    {
+      "id": 1,
+      "type": "pill",
+      "style": "solid",
+      "x": 100,
+      "y": 40,
+      "laneId": "lane-1794564412957-0",
+      "w": 300,
+      "h": 120,
+      "text": "Hesabat ayı başa çatdıqdan sonra büdcə icrasının aylıq monitorinqini başladır, hesabatın hazırlanması qrafikini və məsul icraçıları müəyyən edir.",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 2,
+      "type": "rect",
+      "style": "solid",
+      "x": 100,
+      "y": 230,
+      "laneId": "lane-1794564412957-0",
+      "w": 300,
+      "h": 120,
+      "text": "HT-01 üzrə təsdiqlənmiş büdcənin müvafiq ay və maddələr üzrə plan göstəricilərini 1C-nin “Büdcə” modulundan əldə edir.",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 3,
+      "type": "rect",
+      "style": "solid",
+      "x": 100,
+      "y": 410,
+      "laneId": "lane-1794564412957-0",
+      "w": 300,
+      "h": 120,
+      "text": "Hesabat ayına aid faktiki gəlir və xərc göstəricilərini 1C və UDEPAS sistemlərindən, həmçinin bağlanış məlumatlarından əldə edir.",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 4,
+      "type": "subprocess",
+      "style": "stroke",
+      "x": 100,
+      "y": 840,
+      "laneId": "lane-1794564412957-2",
+      "w": 300,
+      "h": 100,
+      "text": "Dövr ərzində büdcə limitləri üzrə yoxlanılmış satınalma tələbnamələri və büdcədənkənar xərclərə dair məlumatları şöbəyə təqdim edir.",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 5,
+      "type": "rect",
+      "style": "solid",
+      "x": 510,
+      "y": 40,
+      "laneId": "lane-1794564412957-0",
+      "w": 320,
+      "h": 100,
+      "text": "Plan və fakt məlumatlarının dövr, xidmət istiqaməti, struktur bölmə və büdcə maddələri üzrə eyni təsnifatda olmasını yoxlayır.",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 6,
+      "type": "rect",
+      "style": "solid",
+      "x": 500,
+      "y": 220,
+      "laneId": "lane-1794564412957-0",
+      "w": 340,
+      "h": 120,
+      "text": "Faktiki göstəricilərdə çatışmayan və ya uyğunsuz uçot məlumatlarını Mühasibatlıqla dəqiqləşdirir; bağlanmış dövrün təsdiqlənmiş məlumatlarını əsas götürür.",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 7,
+      "type": "rect",
+      "style": "solid",
+      "x": 510,
+      "y": 410,
+      "laneId": "lane-1794564412957-0",
+      "w": 320,
+      "h": 120,
+      "text": "Gəlir maddələri üzrə təsdiqlənmiş planı faktiki nəticələrlə müqayisə edir.",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 8,
+      "type": "rect",
+      "style": "solid",
+      "x": 910,
+      "y": 40,
+      "laneId": "lane-1794564412957-0",
+      "w": 280,
+      "h": 100,
+      "text": "Xərc maddələri üzrə təsdiqlənmiş planı faktiki nəticələrlə müqayisə edir.",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 9,
+      "type": "rect",
+      "style": "solid",
+      "x": 910,
+      "y": 220,
+      "laneId": "lane-1794564412957-0",
+      "w": 280,
+      "h": 120,
+      "text": "Mərkəzin ümumi büdcəsi və aidiyyəti struktur bölmələri üzrə plan–fakt göstəricilərini konsolidasiya edir.",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 10,
+      "type": "rect",
+      "style": "solid",
+      "x": 910,
+      "y": 410,
+      "laneId": "lane-1794564412957-0",
+      "w": 280,
+      "h": 120,
+      "text": "Maddələr, struktur bölmələr və ümumi büdcə üzrə kənarlaşmaları məbləğ və faiz ifadəsində hesablayır.",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 11,
+      "type": "rect",
+      "style": "solid",
+      "x": 1290,
+      "y": 40,
+      "laneId": "lane-1794564412957-0",
+      "w": 280,
+      "h": 120,
+      "text": "Kənarlaşmaları daxili plandakı hədlərlə tutuşdurur: xərc maddələrində ±10%, gəlirin proqnozdan azalmasında 10%, ümumi büdcədə ±15%.",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 12,
+      "type": "rect",
+      "style": "solid",
+      "x": 1290,
+      "y": 220,
+      "laneId": "lane-1794564412957-0",
+      "w": 280,
+      "h": 120,
+      "text": "Büdcə limitinin aşılması, büdcədənkənar xərclər və diqqət tələb edən gəlir azalmaları barədə kənarlaşma siyahısı formalaşdırır.",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 13,
+      "type": "rect",
+      "style": "solid",
+      "x": 1280,
+      "y": 410,
+      "laneId": "lane-1794564412957-0",
+      "w": 300,
+      "h": 120,
+      "text": "Əhəmiyyətli kənarlaşmalar üzrə aidiyyəti struktur bölmələrdən səbəb və izahların təqdim edilməsini tələb edir.",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 14,
+      "type": "subprocess",
+      "style": "stroke",
+      "x": 1280,
+      "y": 820,
+      "laneId": "lane-1794564412957-2",
+      "w": 300,
+      "h": 100,
+      "text": "Faktiki icraya təsir edən amilləri, gecikmələri, tarif və qiymət dəyişikliklərini, eləcə də zəruri əsaslandırıcı sənədləri təqdim edir.",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 15,
+      "type": "rect",
+      "style": "solid",
+      "x": 1630,
+      "y": 210,
+      "laneId": "lane-1794564412957-0",
+      "w": 300,
+      "h": 110,
+      "text": "Alınmış izahları təhlil edir, kənarlaşmaların səbəblərini qiymətləndirir və mümkün düzəldici tədbirləri müəyyən edir.",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 16,
+      "type": "diamond",
+      "style": "solid",
+      "x": 2000,
+      "y": 110,
+      "laneId": "lane-1794564412957-0",
+      "w": 260,
+      "h": 310,
+      "text": "QƏRAR: Kənarlaşmalar müəyyən edilmiş hədləri aşır və ya rəhbərliyin ayrıca qərarını tələb edirmi?",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 17,
+      "type": "rect",
+      "style": "solid",
+      "x": 2250,
+      "y": 480,
+      "laneId": "lane-1794564412957-0",
+      "w": 280,
+      "h": 120,
+      "text": "Həddi aşan və ya büdcədənkənar hallar üzrə əsaslandırma, maliyyə təsiri və tədbir təkliflərini ayrıca rəhbərlik baxışına hazırlayır.",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 18,
+      "type": "rect",
+      "style": "solid",
+      "x": 2510,
+      "y": 215,
+      "laneId": "lane-1794564412957-0",
+      "w": 280,
+      "h": 100,
+      "text": "Plan–fakt cədvəlləri, kənarlaşmalar, səbəblər və tədbir təklifləri əsasında aylıq büdcə icrası hesabatını yekunlaşdırır.",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 19,
+      "type": "rect",
+      "style": "solid",
+      "x": 2510,
+      "y": 50,
+      "laneId": "lane-1794564412957-0",
+      "w": 280,
+      "h": 100,
+      "text": "Aylıq hesabatın rəqəmlərini, əsaslandırmalarını və tövsiyələrini yoxlayır, təqdimata hazır yekun variantı razılaşdırır.",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 20,
+      "type": "rect",
+      "style": "solid",
+      "x": 2730,
+      "y": 650,
+      "laneId": "lane-1794564412957-1",
+      "w": 280,
+      "h": 120,
+      "text": "Aylıq büdcə icrası hesabatını növbəti ayın ilk 10 günü ərzində İdarə Heyətinə təqdim edir.",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 21,
+      "type": "rect",
+      "style": "solid",
+      "x": 3080,
+      "y": 650,
+      "laneId": "lane-1794564412957-1",
+      "w": 280,
+      "h": 120,
+      "text": "Hesabatı və əhəmiyyətli kənarlaşmaları müzakirə edir, zəruri tədbirlər və büdcə dəyişikliyi ilə bağlı səlahiyyətli qərarları müəyyən edir.",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 22,
+      "type": "pill",
+      "style": "solid",
+      "x": 3070,
+      "y": 35,
+      "laneId": "lane-1794564412957-0",
+      "w": 300,
+      "h": 100,
+      "text": "Qərar və tapşırıqları aidiyyəti icraçılara çatdırır, icra izlənməsini növbəti monitorinq dövrünə ötürür və sənədləri arxivləşdirir.",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    }
+  ],
+  "edges": [
+    {
+      "from": 15,
+      "to": 16,
+      "s": "right",
+      "e": "left",
+      "dashed": false,
+      "via": [
+        {
+          "x": 4748,
+          "y": 215
+        },
+        {
+          "x": 4805,
+          "y": 215
+        }
+      ],
+      "viaFor": "4450,165,280,100|4820,60,160,310|right|left"
+    },
+    {
+      "from": 16,
+      "to": 17,
+      "s": "bottom",
+      "e": "left",
+      "dashed": false,
+      "label": "Bəli"
+    },
+    {
+      "from": 17,
+      "to": 18,
+      "s": "right",
+      "e": "bottom",
+      "dashed": false,
+      "via": [
+        {
+          "x": 5368,
+          "y": 480
+        },
+        {
+          "x": 5580,
+          "y": 480
+        },
+        {
+          "x": 5580,
+          "y": 283
+        }
+      ],
+      "viaFor": "5070,430,280,100|5440,165,280,100|right|bottom"
+    },
+    {
+      "from": 16,
+      "to": 18,
+      "s": "right",
+      "e": "left",
+      "dashed": false,
+      "label": "Xeyr"
+    },
+    {
+      "from": 20,
+      "to": 21,
+      "s": "right",
+      "e": "left",
+      "dashed": false,
+      "via": [
+        {
+          "x": 6438,
+          "y": 660
+        },
+        {
+          "x": 6492,
+          "y": 660
+        }
+      ],
+      "viaFor": "6180,610,240,100|6510,610,280,100|right|left"
+    },
+    {
+      "from": 21,
+      "to": 22,
+      "s": "top",
+      "e": "bottom"
+    },
+    {
+      "from": 1,
+      "to": 2,
+      "s": "bottom",
+      "e": "top"
+    },
+    {
+      "from": 2,
+      "to": 3,
+      "s": "bottom",
+      "e": "top"
+    },
+    {
+      "from": 3,
+      "to": 4,
+      "s": "bottom",
+      "e": "top",
+      "dashed": true
+    },
+    {
+      "from": 4,
+      "to": 5,
+      "s": "right",
+      "e": "left"
+    },
+    {
+      "from": 5,
+      "to": 6,
+      "s": "bottom",
+      "e": "top"
+    },
+    {
+      "from": 6,
+      "to": 7,
+      "s": "bottom",
+      "e": "top"
+    },
+    {
+      "from": 7,
+      "to": 8,
+      "s": "right",
+      "e": "left"
+    },
+    {
+      "from": 8,
+      "to": 9,
+      "s": "bottom",
+      "e": "top"
+    },
+    {
+      "from": 9,
+      "to": 10,
+      "s": "bottom",
+      "e": "top"
+    },
+    {
+      "from": 10,
+      "to": 11,
+      "s": "right",
+      "e": "left"
+    },
+    {
+      "from": 11,
+      "to": 12,
+      "s": "bottom",
+      "e": "top"
+    },
+    {
+      "from": 12,
+      "to": 13,
+      "s": "bottom",
+      "e": "top"
+    },
+    {
+      "from": 13,
+      "to": 14,
+      "s": "bottom",
+      "e": "top",
+      "dashed": true
+    },
+    {
+      "from": 14,
+      "to": 15,
+      "s": "right",
+      "e": "bottom",
+      "dashed": true
+    },
+    {
+      "from": 18,
+      "to": 19,
+      "s": "top",
+      "e": "bottom"
+    },
+    {
+      "from": 19,
+      "to": 20,
+      "s": "right",
+      "e": "top"
+    }
+  ]
+}

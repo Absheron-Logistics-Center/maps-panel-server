@@ -1,0 +1,657 @@
+{
+  "id": 88,
+  "title": "Terminal xidmətləri çərçivəsində xərclərin tanınması üzrə iş axını",
+  "subtitle": "ALM-IMS-FIN-005",
+  "width": 3910,
+  "height": 1410,
+  "lanes": [
+    {
+      "id": "lane-1794305314094-0",
+      "label": "Sifarişçi struktur vahidi",
+      "y": 20,
+      "h": 210
+    },
+    {
+      "id": "lane-1794305314094-1",
+      "label": "MD /  Mühasibatlıq şöbəsi",
+      "y": 230,
+      "h": 340
+    },
+    {
+      "id": "lane-1794305314094-2",
+      "label": "Təchizat şöbəsi",
+      "y": 570,
+      "h": 160
+    },
+    {
+      "id": "lane-1794305314094-3",
+      "label": "MD / Büdcə və hesabatlıq şöbəsi",
+      "y": 730,
+      "h": 350
+    },
+    {
+      "id": "lane-1794305314094-4",
+      "label": "İdarə Heyətinin Sədri",
+      "y": 1080,
+      "h": 210
+    }
+  ],
+  "nodes": [
+    {
+      "id": 1,
+      "type": "pill",
+      "style": "solid",
+      "x": 110,
+      "y": 100,
+      "laneId": "lane-1794305314094-0",
+      "w": 260,
+      "h": 70,
+      "text": "“1C” proqramında xərc sorğusunun yaradılması",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 2,
+      "type": "diamond",
+      "style": "solid",
+      "x": 160,
+      "y": 270,
+      "laneId": "lane-1794305314094-1",
+      "w": 160,
+      "h": 150,
+      "text": "Sorğu düzgün tərtib edilib?",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": "2.1",
+      "type": "subprocess",
+      "style": "stroke",
+      "x": 460,
+      "y": 310,
+      "laneId": "lane-1794305314094-1",
+      "w": 260,
+      "h": 70,
+      "text": "Düzəlişlərin aparılması üçün geri qaytarılması",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": "2.2",
+      "type": "subprocess",
+      "style": "stroke",
+      "x": 460,
+      "y": 100,
+      "laneId": "lane-1794305314094-0",
+      "w": 260,
+      "h": 70,
+      "text": "Sifarişə aidiyyəti üzrə düzəlişlərin edilməsi",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 3,
+      "type": "rect",
+      "style": "solid",
+      "x": 810,
+      "y": 295,
+      "laneId": "lane-1794305314094-1",
+      "w": 240,
+      "h": 80,
+      "text": "Sorğuya dair elektron qaimə-fakturanın qəbul edilməsi (kontragent rezident olduqda)",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 4,
+      "type": "rect",
+      "style": "solid",
+      "x": 1140,
+      "y": 610,
+      "laneId": "lane-1794305314094-2",
+      "w": 280,
+      "h": 80,
+      "text": "Elektron qaimə-fakturanın düzgünlüyünün təsdiq edilməsi",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 5,
+      "type": "rect",
+      "style": "solid",
+      "x": 1140,
+      "y": 295,
+      "laneId": "lane-1794305314094-1",
+      "w": 280,
+      "h": 100,
+      "text": "Subpodratçının təqdim etdiyi elektron qaimə-fakturanın, təhvil-təslim aktının və hesab-fakturanın sorğuya əlavə edilməsi",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 14,
+      "type": "rect",
+      "style": "solid",
+      "x": 3430,
+      "y": 300,
+      "laneId": "lane-1794305314094-1",
+      "w": 310,
+      "h": 90,
+      "text": "“1C” proqramında satınalma sifarişinin yaradılması (PO) və zəruri sənədlərin əlavə edilməsi",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 6,
+      "type": "diamond",
+      "style": "solid",
+      "x": 1840,
+      "y": 60,
+      "laneId": "lane-1794305314094-0",
+      "w": 160,
+      "h": 150,
+      "text": "Sifarişin təsdiqi",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 7,
+      "type": "diamond",
+      "style": "solid",
+      "x": 1840,
+      "y": 910,
+      "laneId": "lane-1794305314094-3",
+      "w": 160,
+      "h": 150,
+      "text": "Sifarişin təsdiqi",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 8,
+      "type": "diamond",
+      "style": "solid",
+      "x": 2140,
+      "y": 1120,
+      "laneId": "lane-1794305314094-4",
+      "w": 160,
+      "h": 150,
+      "text": "Sifarişin təsdiqi",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": "7.1",
+      "type": "subprocess",
+      "style": "stroke",
+      "x": 2090,
+      "y": 480,
+      "laneId": "lane-1794305314094-1",
+      "w": 260,
+      "h": 70,
+      "text": "Sifarişə aidiyyəti düzəlişlərin edilməsi",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 9,
+      "type": "rect",
+      "style": "solid",
+      "x": 2430,
+      "y": 950,
+      "laneId": "lane-1794305314094-3",
+      "w": 260,
+      "h": 70,
+      "text": "Xərc sənədinin “1C” proqramında işlənilməsi",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 10,
+      "type": "rect",
+      "style": "solid",
+      "x": 2780,
+      "y": 950,
+      "laneId": "lane-1794305314094-3",
+      "w": 240,
+      "h": 70,
+      "text": "Kreditor, borc siyahısının təqdim edilməsi",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": "10.1",
+      "type": "document",
+      "style": "stroke",
+      "x": 3110,
+      "y": 930,
+      "laneId": "lane-1794305314094-3",
+      "w": 270,
+      "h": 110,
+      "text": "Kreditor və Debitor hesabatının yenilənməsi",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 11,
+      "type": "rect",
+      "style": "solid",
+      "x": 2780,
+      "y": 775,
+      "laneId": "lane-1794305314094-3",
+      "w": 240,
+      "h": 70,
+      "text": "Borc öhdəlikləri üzrə prioritenin müəyyən edilməsi",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 12,
+      "type": "rect",
+      "style": "solid",
+      "x": 3110,
+      "y": 770,
+      "laneId": "lane-1794305314094-3",
+      "w": 260,
+      "h": 80,
+      "text": "Uyğun hesab edilən ödənişlərin müəyyənləşdirilməsi və İdarə Heyətinin sədri ilə razılaşdırılması",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 13,
+      "type": "rect",
+      "style": "solid",
+      "x": 3120,
+      "y": 310,
+      "laneId": "lane-1794305314094-1",
+      "w": 240,
+      "h": 70,
+      "text": "Ödənişlərin həyata keçirilməsi",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 15,
+      "type": "pill",
+      "style": "solid",
+      "x": 3430,
+      "y": 450,
+      "laneId": "lane-1794305314094-1",
+      "w": 310,
+      "h": 70,
+      "text": "Ödənişlərin “1C” proqramında tanıdılması",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": "8.1",
+      "type": "subprocess",
+      "style": "stroke",
+      "x": 2430,
+      "y": 1160,
+      "laneId": "lane-1794305314094-4",
+      "w": 260,
+      "h": 70,
+      "text": "Sifarişə aidiyyəti düzəlişlərin edilməsi",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    }
+  ],
+  "edges": [
+    {
+      "from": 1,
+      "to": 2,
+      "s": "bottom",
+      "e": "top",
+      "dashed": false,
+      "via": [
+        {
+          "x": 240,
+          "y": 188
+        },
+        {
+          "x": 240,
+          "y": 275
+        }
+      ],
+      "viaFor": "110,100,260,70|160,290,160,150|bottom|top"
+    },
+    {
+      "from": 2,
+      "to": "2.1",
+      "s": "right",
+      "e": "left",
+      "dashed": false,
+      "via": [
+        {
+          "x": 335,
+          "y": 365
+        },
+        {
+          "x": 442,
+          "y": 365
+        }
+      ],
+      "viaFor": "160,290,160,150|460,330,260,70|right|left",
+      "label": "Xeyr"
+    },
+    {
+      "from": "2.1",
+      "to": "2.2",
+      "s": "top",
+      "e": "bottom",
+      "dashed": false,
+      "via": [
+        {
+          "x": 590,
+          "y": 312
+        },
+        {
+          "x": 590,
+          "y": 188
+        }
+      ],
+      "viaFor": "460,330,260,70|460,100,260,70|top|bottom"
+    },
+    {
+      "from": "2.2",
+      "to": 1,
+      "s": "left",
+      "e": "right",
+      "dashed": false,
+      "via": [
+        {
+          "x": 442,
+          "y": 135
+        },
+        {
+          "x": 388,
+          "y": 135
+        }
+      ],
+      "viaFor": "460,100,260,70|110,100,260,70|left|right"
+    },
+    {
+      "from": 7,
+      "to": 8,
+      "s": "bottom",
+      "e": "left",
+      "dashed": false,
+      "via": [
+        {
+          "x": 1920,
+          "y": 1115
+        },
+        {
+          "x": 1920,
+          "y": 1255
+        },
+        {
+          "x": 3145,
+          "y": 1255
+        }
+      ],
+      "viaFor": "1840,950,160,150|3160,1180,160,150|bottom|left",
+      "label": "Bəli"
+    },
+    {
+      "from": 6,
+      "to": "7.1",
+      "s": "right",
+      "e": "top",
+      "dashed": false,
+      "via": [
+        {
+          "x": 2015,
+          "y": 135
+        },
+        {
+          "x": 2220,
+          "y": 135
+        },
+        {
+          "x": 2220,
+          "y": 482
+        }
+      ],
+      "viaFor": "1840,60,160,150|2090,500,260,70|right|top",
+      "label": "Xeyr"
+    },
+    {
+      "from": 7,
+      "to": "7.1",
+      "s": "right",
+      "e": "left",
+      "dashed": false,
+      "via": [
+        {
+          "x": 2015,
+          "y": 1025
+        },
+        {
+          "x": 2045,
+          "y": 1025
+        },
+        {
+          "x": 2045,
+          "y": 545
+        },
+        {
+          "x": 2072,
+          "y": 545
+        }
+      ],
+      "viaFor": "1840,950,160,150|2090,500,260,70|right|left",
+      "label": "Xeyr"
+    },
+    {
+      "from": 9,
+      "to": 10,
+      "s": "right",
+      "e": "left",
+      "dashed": false,
+      "via": [
+        {
+          "x": 2368,
+          "y": 1025
+        },
+        {
+          "x": 2422,
+          "y": 1025
+        }
+      ],
+      "viaFor": "2090,990,260,70|2440,990,240,70|right|left"
+    },
+    {
+      "from": 10,
+      "to": "10.1",
+      "s": "right",
+      "e": "left",
+      "dashed": true,
+      "via": [
+        {
+          "x": 2698,
+          "y": 1025
+        },
+        {
+          "x": 2752,
+          "y": 1025
+        }
+      ],
+      "viaFor": "2440,990,240,70|2770,990,260,70|right|left"
+    },
+    {
+      "from": 10,
+      "to": 11,
+      "s": "top",
+      "e": "bottom",
+      "dashed": false,
+      "via": [
+        {
+          "x": 2560,
+          "y": 972
+        },
+        {
+          "x": 2560,
+          "y": 903
+        }
+      ],
+      "viaFor": "2440,990,240,70|2440,815,240,70|top|bottom"
+    },
+    {
+      "from": 11,
+      "to": 12,
+      "s": "right",
+      "e": "left",
+      "dashed": false,
+      "via": [
+        {
+          "x": 2698,
+          "y": 850
+        },
+        {
+          "x": 2752,
+          "y": 850
+        }
+      ],
+      "viaFor": "2440,815,240,70|2770,810,260,80|right|left"
+    },
+    {
+      "from": 2,
+      "to": 3,
+      "s": "bottom",
+      "e": "bottom",
+      "label": "Bəli"
+    },
+    {
+      "from": 3,
+      "to": 4,
+      "s": "right",
+      "e": "left"
+    },
+    {
+      "from": 4,
+      "to": 5,
+      "s": "top",
+      "e": "bottom"
+    },
+    {
+      "from": 6,
+      "to": 7,
+      "s": "bottom",
+      "e": "top",
+      "label": "Bəli"
+    },
+    {
+      "from": "7.1",
+      "to": 8,
+      "s": "bottom",
+      "e": "top"
+    },
+    {
+      "from": "8.1",
+      "to": 9,
+      "s": "top",
+      "e": "bottom"
+    },
+    {
+      "from": 8,
+      "to": "8.1",
+      "s": "bottom",
+      "e": "bottom",
+      "label": "Xeyr"
+    },
+    {
+      "from": 8,
+      "to": 9,
+      "s": "right",
+      "e": "left",
+      "label": "Bəli"
+    },
+    {
+      "from": 12,
+      "to": 13,
+      "s": "top",
+      "e": "bottom"
+    },
+    {
+      "from": 13,
+      "to": 14,
+      "s": "right",
+      "e": "left"
+    },
+    {
+      "from": 14,
+      "to": 15,
+      "s": "bottom",
+      "e": "top"
+    },
+    {
+      "from": 5,
+      "to": 6,
+      "s": "top",
+      "e": "left"
+    }
+  ]
+}

@@ -9,7 +9,8 @@ import { AutoLabel } from '../labels/AutoLabel.jsx';
 import { createPortal } from 'react-dom';
 import {
   X, UploadCloud, Check, Loader2, AlertTriangle, RotateCcw, ChevronDown, FileCode2,
-  MonitorCog, Server, PackageCheck, CircleDot, History, RefreshCw, Sparkles, Bell, Send
+  MonitorCog, Server, PackageCheck, CircleDot, History, RefreshCw, Sparkles, Bell, Send,
+  GitCommitHorizontal, ExternalLink
 } from 'lucide-react';
 import { systemApi } from '../api/systemClient.js';
 
@@ -239,6 +240,7 @@ export default function UpdateCenter({ initial, onClose }) {
         {!info.supervised && (
           <p className="upd-note"><AlertTriangle size={14} /> Server köhnə qaydada işləyir. Bu versiyanı quraşdırdıqdan sonra xidməti bir dəfə əl ilə yenidən başladın; ondan sonra yeniləmələr dayanmadan quraşdırılacaq.</p>
         )}
+        <GithubSection />
         {(info.history || []).length > 0 && (
           <div className="upd-section">
             <h4 className="upd-h"><History size={14} /> Tarixçə</h4>
@@ -305,6 +307,111 @@ export default function UpdateCenter({ initial, onClose }) {
       </div>
     </div>,
     document.body
+  );
+}
+
+/* GitHub: the developer sends everything on this server (code + data) to the
+   repo as one commit. backend/services/githubPush.js */
+function GithubSection() {
+  const [gh, setGh] = useState(null);
+  const [edit, setEdit] = useState(false);
+  const [form, setForm] = useState({ repo: '', branch: 'main', token: '' });
+  const [msg, setMsg] = useState('');
+  const [err, setErr] = useState('');
+  const [saving, setSaving] = useState(false);
+
+  async function load() {
+    try {
+      const g = await systemApi.github();
+      setGh(g);
+      return g;
+    } catch (e) { setErr(e.message); return null; }
+  }
+  useEffect(() => { load(); }, []);
+  // while a push runs, follow its progress
+  useEffect(() => {
+    if (!gh?.running) return undefined;
+    const t = setInterval(load, 1000);
+    return () => clearInterval(t);
+  }, [gh?.running]);
+
+  if (!gh) return null;
+  const showForm = edit || !gh.configured;
+
+  async function saveCfg() {
+    setSaving(true); setErr('');
+    try {
+      const g = await systemApi.githubConfig({ repo: form.repo || gh.repo, branch: form.branch || gh.branch, token: form.token || undefined });
+      setGh(g); setEdit(false); setForm(f => ({ ...f, token: '' }));
+    } catch (e) { setErr(e.message); }
+    finally { setSaving(false); }
+  }
+  async function push() {
+    setErr('');
+    try {
+      await systemApi.githubPush(msg);
+      setMsg('');
+      setGh(g => ({ ...g, running: true, progress: { step: 'Başlayır', done: 0, total: 0 } }));
+    } catch (e) { setErr(e.message); }
+  }
+
+  const last = gh.last;
+  const p = gh.progress;
+  return (
+    <div className="upd-section gh-section">
+      <h4 className="upd-h"><GitCommitHorizontal size={14} /> GitHub</h4>
+      {showForm ? (
+        <div className="gh-form">
+          <p className="upd-muted">Serverdəki hər şey (kod və data) GitHub reposuna bir commit kimi göndərilir. Token yalnız bu serverdə saxlanılır, GitHub-a göndərilmir.</p>
+          <label><span>Repo</span>
+            <input value={form.repo || gh.repo || ''} placeholder="Absheron-Logistics-Center/maps-panel-server" onChange={e => setForm(f => ({ ...f, repo: e.target.value }))} />
+          </label>
+          <label><span>Branch</span>
+            <input value={form.branch || gh.branch || 'main'} placeholder="main" onChange={e => setForm(f => ({ ...f, branch: e.target.value }))} />
+          </label>
+          <label><span>Token</span>
+            <input type="password" autoComplete="off" value={form.token} placeholder={gh.hasToken ? 'Saxlanılıb (dəyişmək üçün yenisini yazın)' : 'github_pat_...'}
+              onChange={e => setForm(f => ({ ...f, token: e.target.value }))} />
+          </label>
+          <p className="upd-muted gh-hint">Token: GitHub, Settings, Developer settings, Fine-grained token. Yalnız bu repo, "Contents: Read and write".</p>
+          <div className="gh-row">
+            {gh.configured && <button type="button" className="upd-btn ghost" onClick={() => { setEdit(false); setErr(''); }}>Ləğv et</button>}
+            <button type="button" className="upd-btn primary" disabled={saving || (!gh.hasToken && !form.token) || !(form.repo || gh.repo)} onClick={saveCfg}>
+              {saving ? <Loader2 size={14} className="upd-spin" /> : <Check size={14} />} Yadda saxla
+            </button>
+          </div>
+        </div>
+      ) : (
+        <div className="gh-ready">
+          <div className="gh-repo">
+            <b>{gh.repo}</b><span className="upd-tag">{gh.branch}</span>
+            <button type="button" className="gh-link" onClick={() => { setEdit(true); setForm({ repo: gh.repo, branch: gh.branch, token: '' }); }}>Dəyiş</button>
+          </div>
+          {gh.running ? (
+            <div className="gh-progress">
+              <Loader2 size={16} className="upd-spin" />
+              <span>{p?.step || 'Göndərilir'}{p?.total ? `: ${p.done} / ${p.total}` : ''}</span>
+              {p?.total > 0 && <span className="upd-bar"><i style={{ width: `${Math.round((p.done / p.total) * 100)}%` }} /></span>}
+            </div>
+          ) : (
+            <div className="gh-push">
+              <input value={msg} onChange={e => setMsg(e.target.value)} placeholder="Qeyd (istəyə görə): nə dəyişdi" maxLength={200}
+                onKeyDown={e => { if (e.key === 'Enter') push(); }} />
+              <button type="button" className="upd-btn primary" onClick={push}><Send size={14} /> GitHub-a göndər</button>
+            </div>
+          )}
+          {last && !gh.running && (
+            <p className="upd-muted gh-last">
+              Son göndərmə: {fmtDate(last.at)}{last.by ? `, ${last.by}` : ''}.{' '}
+              {last.nothing ? 'Dəyişiklik yox idi.' : <>{last.changed} fayl. <a href={last.url} target="_blank" rel="noreferrer">Commit <ExternalLink size={11} /></a></>}
+              {last.skipped?.length > 0 && ` ${last.skipped.length} böyük fayl (50 MB+) göndərilmədi.`}
+            </p>
+          )}
+          {gh.lastError && !gh.running && <p className="upd-note bad"><AlertTriangle size={14} /> {gh.lastError.error}</p>}
+        </div>
+      )}
+      {err && <p className="upd-note bad"><AlertTriangle size={14} /> {err}</p>}
+    </div>
   );
 }
 

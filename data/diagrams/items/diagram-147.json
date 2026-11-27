@@ -1,0 +1,399 @@
+{
+  "id": 147,
+  "title": "Müqavilələrin şablon formalarının hazırlanması prosesi",
+  "subtitle": "HD-ALM-PROC-006",
+  "width": 2830,
+  "height": 900,
+  "lanes": [
+    {
+      "id": "lane-1795687187015-0",
+      "label": "Sifarişçi struktur vahidi",
+      "y": 20,
+      "h": 180
+    },
+    {
+      "id": "lane-1795687187015-1",
+      "label": "HD HTKŞ",
+      "y": 200,
+      "h": 180
+    },
+    {
+      "id": "lane-1795687187015-2",
+      "label": "MD",
+      "y": 380,
+      "h": 160
+    }
+  ],
+  "nodes": [
+    {
+      "id": 1,
+      "type": "pill",
+      "style": "stroke",
+      "x": 110,
+      "y": 75,
+      "laneId": "lane-1795687187015-0",
+      "w": 300,
+      "h": 70,
+      "text": "Yeni müqavilə formasının hazırlanması barədə sorğunun verilməsi",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 2,
+      "type": "rect",
+      "style": "stroke",
+      "x": 110,
+      "y": 240,
+      "laneId": "lane-1795687187015-1",
+      "w": 300,
+      "h": 100,
+      "text": "Müqavilə şablonunun hazırlanması üçün zəruri şərtlərin dairəsinin müəyyənləşdirilməsi və sifarişçi struktur vahidə təqdim edilməsi",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 3,
+      "type": "rect",
+      "style": "stroke",
+      "x": 500,
+      "y": 70,
+      "laneId": "lane-1795687187015-0",
+      "w": 300,
+      "h": 80,
+      "text": "Müqavilə şablonunun hazırlanması üçün zəruri şərtlər barədə HTKŞ-yə yazılı formada məlumat verilməsi",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 4,
+      "type": "rect",
+      "style": "stroke",
+      "x": 500,
+      "y": 240,
+      "laneId": "lane-1795687187015-1",
+      "w": 300,
+      "h": 100,
+      "text": "Verilmiş məlumatlara əsasən, müqavilə şablonunun hazırlanması və sifarişçi struktur vahidə baxış üçün təqdim edilməsi",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 5,
+      "type": "rect",
+      "style": "stroke",
+      "x": 890,
+      "y": 60,
+      "laneId": "lane-1795687187015-0",
+      "w": 260,
+      "h": 100,
+      "text": "HTKŞ tərəfindən təqdim edilən şablonun əməliyyat şərtlərinə uyğunluğunun yoxlanılması və təsdiqi",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 6,
+      "type": "rect",
+      "style": "stroke",
+      "x": 890,
+      "y": 250,
+      "laneId": "lane-1795687187015-1",
+      "w": 260,
+      "h": 80,
+      "text": "Müqavilə şablonunun maliyyə şərtlərinin yoxlanması və təsdiqi üçün MD-yə təqdim edilməsi",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 7,
+      "type": "rect",
+      "style": "stroke",
+      "x": 890,
+      "y": 420,
+      "laneId": "lane-1795687187015-2",
+      "w": 260,
+      "h": 70,
+      "text": "Müqavilə şablonunun maliyyə şərtlərinin yoxlanması və təsdiqi",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 8,
+      "type": "rect",
+      "style": "stroke",
+      "x": 1240,
+      "y": 250,
+      "laneId": "lane-1795687187015-1",
+      "w": 300,
+      "h": 80,
+      "text": "Müqavilə şablonunun sifarişçi struktur vahid və MD tərəfindən yekun təsdiq edilənə qədər danışıqların aparılması",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 9,
+      "type": "rect",
+      "style": "stroke",
+      "x": 1630,
+      "y": 255,
+      "laneId": "lane-1795687187015-1",
+      "w": 260,
+      "h": 70,
+      "text": "Müqavilə şablonunun yekun formasının İH ilə razılaşdırılması",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 10,
+      "type": "rect",
+      "style": "stroke",
+      "x": 1980,
+      "y": 240,
+      "laneId": "lane-1795687187015-1",
+      "w": 300,
+      "h": 100,
+      "text": "Müqavilə şablonunun yekun formasının texniki tələblərə uyğun çərçivəyə salınması və zəruri olduqda, xarici dillərə tərcüməsinin təşkili",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 11,
+      "type": "pill",
+      "style": "stroke",
+      "x": 2370,
+      "y": 245,
+      "laneId": "lane-1795687187015-1",
+      "w": 260,
+      "h": 90,
+      "text": "Müqavilə şablonunun vahid server qovluğa yerləşdirilərək, istifadəyə verilməsi",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    }
+  ],
+  "edges": [
+    {
+      "from": 1,
+      "to": 2,
+      "s": "bottom",
+      "e": "top",
+      "dashed": false,
+      "via": [
+        {
+          "x": 260,
+          "y": 163
+        },
+        {
+          "x": 260,
+          "y": 222
+        }
+      ],
+      "viaFor": "110,75,300,70|110,240,300,100|bottom|top"
+    },
+    {
+      "from": 2,
+      "to": 3,
+      "s": "right",
+      "e": "left",
+      "dashed": false,
+      "via": [
+        {
+          "x": 428,
+          "y": 290
+        },
+        {
+          "x": 482,
+          "y": 290
+        },
+        {
+          "x": 482,
+          "y": 110
+        }
+      ],
+      "viaFor": "110,240,300,100|500,70,300,80|right|left"
+    },
+    {
+      "from": 3,
+      "to": 4,
+      "s": "bottom",
+      "e": "top",
+      "dashed": false,
+      "via": [
+        {
+          "x": 650,
+          "y": 168
+        },
+        {
+          "x": 650,
+          "y": 222
+        }
+      ],
+      "viaFor": "500,70,300,80|500,240,300,100|bottom|top"
+    },
+    {
+      "from": 4,
+      "to": 5,
+      "s": "right",
+      "e": "left",
+      "dashed": false,
+      "via": [
+        {
+          "x": 818,
+          "y": 290
+        },
+        {
+          "x": 872,
+          "y": 290
+        },
+        {
+          "x": 872,
+          "y": 110
+        }
+      ],
+      "viaFor": "500,240,300,100|890,60,260,100|right|left"
+    },
+    {
+      "from": 5,
+      "to": 6,
+      "s": "bottom",
+      "e": "top",
+      "dashed": false,
+      "via": [
+        {
+          "x": 1020,
+          "y": 178
+        },
+        {
+          "x": 1020,
+          "y": 232
+        }
+      ],
+      "viaFor": "890,60,260,100|890,250,260,80|bottom|top"
+    },
+    {
+      "from": 6,
+      "to": 7,
+      "s": "bottom",
+      "e": "top",
+      "dashed": false,
+      "via": [
+        {
+          "x": 1020,
+          "y": 348
+        },
+        {
+          "x": 1020,
+          "y": 402
+        }
+      ],
+      "viaFor": "890,250,260,80|890,420,260,70|bottom|top"
+    },
+    {
+      "from": 7,
+      "to": 8,
+      "s": "right",
+      "e": "left",
+      "dashed": false,
+      "via": [
+        {
+          "x": 1168,
+          "y": 455
+        },
+        {
+          "x": 1222,
+          "y": 455
+        },
+        {
+          "x": 1222,
+          "y": 290
+        }
+      ],
+      "viaFor": "890,420,260,70|1240,250,300,80|right|left"
+    },
+    {
+      "from": 8,
+      "to": 9,
+      "s": "right",
+      "e": "left",
+      "dashed": false,
+      "via": [
+        {
+          "x": 1558,
+          "y": 290
+        },
+        {
+          "x": 1612,
+          "y": 290
+        }
+      ],
+      "viaFor": "1240,250,300,80|1630,255,260,70|right|left"
+    },
+    {
+      "from": 9,
+      "to": 10,
+      "s": "right",
+      "e": "left",
+      "dashed": false,
+      "via": [
+        {
+          "x": 1908,
+          "y": 290
+        },
+        {
+          "x": 1962,
+          "y": 290
+        }
+      ],
+      "viaFor": "1630,255,260,70|1980,240,300,100|right|left"
+    },
+    {
+      "from": 10,
+      "to": 11,
+      "s": "right",
+      "e": "left",
+      "dashed": false,
+      "via": [
+        {
+          "x": 2298,
+          "y": 290
+        },
+        {
+          "x": 2352,
+          "y": 290
+        }
+      ],
+      "viaFor": "1980,240,300,100|2370,245,260,90|right|left"
+    }
+  ]
+}

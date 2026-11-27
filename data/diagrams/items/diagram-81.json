@@ -1,0 +1,593 @@
+{
+  "id": 81,
+  "title": "Müştəri məmnuniyyətinin ölçülməsinə dair iş axını",
+  "subtitle": "ALC-IMS-PRC-MCD-1/2-FC-1/2",
+  "width": 2200,
+  "height": 1078,
+  "lanes": [
+    {
+      "id": "lane-1794300273335-0",
+      "label": "Marketinq və Kommunikasiya Şöbəsi",
+      "y": 20,
+      "h": 460
+    },
+    {
+      "id": "lane-1794300273335-1",
+      "label": "ƏKTD",
+      "y": 480,
+      "h": 160
+    },
+    {
+      "id": "lane-1794300273335-2",
+      "label": "Mərkəzin aidiyyəti struktur vahidi və ya törəmə müəssisə",
+      "y": 640,
+      "h": 160
+    },
+    {
+      "id": "lane-1794300273335-3",
+      "label": "İdarə Heyəti Sədri",
+      "y": 800,
+      "h": 160
+    },
+    {
+      "id": "lane-1794300273335-4",
+      "label": "LİOD",
+      "y": 960,
+      "h": 160
+    }
+  ],
+  "nodes": [
+    {
+      "id": 1,
+      "type": "pill",
+      "style": "solid",
+      "x": 110,
+      "y": 60,
+      "laneId": "lane-1794300273335-0",
+      "w": 260,
+      "h": 90,
+      "text": "Müştəri məmnuniyyətinin ölçülməsi planının hazırlanması və Sədr ilə razılaşdırılması",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 2,
+      "type": "rect",
+      "style": "solid",
+      "x": 110,
+      "y": 225,
+      "laneId": "lane-1794300273335-0",
+      "w": 260,
+      "h": 70,
+      "text": "Müştəri bazasının tələb edilməsi",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 3,
+      "type": "rect",
+      "style": "solid",
+      "x": 110,
+      "y": 520,
+      "laneId": "lane-1794300273335-1",
+      "w": 260,
+      "h": 70,
+      "text": "Müştəri bazasının təqdim edilməsi",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 4,
+      "type": "rect",
+      "style": "solid",
+      "x": 460,
+      "y": 70,
+      "laneId": "lane-1794300273335-0",
+      "w": 240,
+      "h": 80,
+      "text": "Müştərilərlə əlaqə saxlanılaraq məmnuniyyət sorğusunun təşkili",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 5,
+      "type": "rect",
+      "style": "solid",
+      "x": 460,
+      "y": 220,
+      "laneId": "lane-1794300273335-0",
+      "w": 240,
+      "h": 80,
+      "text": "Müştəri rəylərinin və qeydlərinin qeydiyyata alınması",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": "5.1",
+      "type": "subprocess",
+      "style": "dashed",
+      "x": 460,
+      "y": 340,
+      "laneId": "lane-1794300273335-0",
+      "w": 240,
+      "h": 120,
+      "text": "Müştəri bazasında müəyyən edilmiş çatışmazlıqların “Uyğunsuzluqlar cədvəli”ndə qeyd edilməsi və ƏKTD-yə göndərilməsi",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": "5.2",
+      "type": "subprocess",
+      "style": "dashed",
+      "x": 460,
+      "y": 520,
+      "laneId": "lane-1794300273335-1",
+      "w": 240,
+      "h": 80,
+      "text": "“Uyğunsuzluqlar cədvəli”nin aidiyyəti struktur vahidə yönləndirilməsi",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": "5.3",
+      "type": "subprocess",
+      "style": "dashed",
+      "x": 460,
+      "y": 680,
+      "laneId": "lane-1794300273335-2",
+      "w": 240,
+      "h": 70,
+      "text": "Uyğunsuzluqlar üzrə düzəlişlərin təmin edilməsi",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 6,
+      "type": "rect",
+      "style": "solid",
+      "x": 790,
+      "y": 70,
+      "laneId": "lane-1794300273335-0",
+      "w": 300,
+      "h": 80,
+      "text": "Müştəri məmnuniyyətinin ölçülməsi nəticələrinin icmallaşdırılması",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 7,
+      "type": "rect",
+      "style": "solid",
+      "x": 1180,
+      "y": 70,
+      "laneId": "lane-1794300273335-0",
+      "w": 270,
+      "h": 80,
+      "text": "Narazılıqların kök səbəblərinin araşdırılması",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 8,
+      "type": "rect",
+      "style": "solid",
+      "x": 1180,
+      "y": 220,
+      "laneId": "lane-1794300273335-0",
+      "w": 270,
+      "h": 80,
+      "text": "Sorğu nəticələrinin ümumiləşdirilərək Sədrin baxışına təqdim edilməsi",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 9,
+      "type": "rect",
+      "style": "solid",
+      "x": 1180,
+      "y": 850,
+      "laneId": "lane-1794300273335-3",
+      "w": 270,
+      "h": 70,
+      "text": "Narazılıqların LİOD-a ötürülməsi",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 10,
+      "type": "rect",
+      "style": "solid",
+      "x": 1180,
+      "y": 1010,
+      "laneId": "lane-1794300273335-4",
+      "w": 270,
+      "h": 80,
+      "text": "Narazılıqların kök səbəblərin araşdırılması",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 11,
+      "type": "rect",
+      "style": "solid",
+      "x": 1510,
+      "y": 1000,
+      "laneId": "lane-1794300273335-4",
+      "w": 240,
+      "h": 100,
+      "text": "Zəruri hallarda narazılıq səbəblərinin aradan qaldırılması üçün tədbirlər planın hazırlanması",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 12,
+      "type": "rect",
+      "style": "solid",
+      "x": 1820,
+      "y": 1015,
+      "laneId": "lane-1794300273335-4",
+      "w": 300,
+      "h": 70,
+      "text": "Araşdırma nəticələrinin Sədrə məruzə edilməsi",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 13,
+      "type": "rect",
+      "style": "solid",
+      "x": 1820,
+      "y": 840,
+      "laneId": "lane-1794300273335-3",
+      "w": 300,
+      "h": 80,
+      "text": "Araşdırma nəticələrinin qiymətləndirilməsi və müvafiq qərarın verilməsi",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 14,
+      "type": "rect",
+      "style": "solid",
+      "x": 2210,
+      "y": 680,
+      "laneId": "lane-1794300273335-2",
+      "w": 260,
+      "h": 100,
+      "text": "Qərarın tələblərinə uyğun olaraq çatışmazlıqların aidiyyəti struktur vahid tərəfindən aradan qaldırılması",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 15,
+      "type": "pill",
+      "style": "solid",
+      "x": 2210,
+      "y": 1000,
+      "laneId": "lane-1794300273335-4",
+      "w": 260,
+      "h": 100,
+      "text": "Qərarın icrasına nəzarətin edilməsi, tədbirlər icra edildikdən sonra Sədrin və MKD-nin məlumatlandırılması",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    }
+  ],
+  "edges": [
+    {
+      "from": 1,
+      "to": 2,
+      "s": "bottom",
+      "e": "top",
+      "dashed": false,
+      "via": [
+        {
+          "x": 240,
+          "y": 168
+        },
+        {
+          "x": 240,
+          "y": 207
+        }
+      ],
+      "viaFor": "110,60,260,90|110,225,260,70|bottom|top"
+    },
+    {
+      "from": 2,
+      "to": 3,
+      "s": "bottom",
+      "e": "top",
+      "dashed": false,
+      "via": [
+        {
+          "x": 240,
+          "y": 313
+        },
+        {
+          "x": 240,
+          "y": 372
+        }
+      ],
+      "viaFor": "110,225,260,70|110,390,260,70|bottom|top"
+    },
+    {
+      "from": 3,
+      "to": 4,
+      "s": "right",
+      "e": "left",
+      "dashed": false,
+      "via": [
+        {
+          "x": 388,
+          "y": 425
+        },
+        {
+          "x": 442,
+          "y": 425
+        },
+        {
+          "x": 442,
+          "y": 115
+        }
+      ],
+      "viaFor": "110,390,260,70|460,65,240,80|right|left"
+    },
+    {
+      "from": 4,
+      "to": 5,
+      "s": "bottom",
+      "e": "top",
+      "dashed": false,
+      "via": [
+        {
+          "x": 580,
+          "y": 163
+        },
+        {
+          "x": 580,
+          "y": 202
+        }
+      ],
+      "viaFor": "460,65,240,80|460,220,240,80|bottom|top"
+    },
+    {
+      "from": "5.1",
+      "to": "5.2",
+      "s": "bottom",
+      "e": "top",
+      "dashed": true,
+      "via": [
+        {
+          "x": 940,
+          "y": 328
+        },
+        {
+          "x": 940,
+          "y": 372
+        }
+      ],
+      "viaFor": "790,210,300,100|790,390,300,70|bottom|top"
+    },
+    {
+      "from": "5.2",
+      "to": "5.3",
+      "s": "bottom",
+      "e": "top",
+      "dashed": true,
+      "via": [
+        {
+          "x": 940,
+          "y": 478
+        },
+        {
+          "x": 940,
+          "y": 547
+        }
+      ],
+      "viaFor": "790,390,300,70|790,565,300,70|bottom|top"
+    },
+    {
+      "from": 6,
+      "to": 7,
+      "s": "right",
+      "e": "left",
+      "dashed": false,
+      "via": [
+        {
+          "x": 1108,
+          "y": 105
+        },
+        {
+          "x": 1162,
+          "y": 105
+        }
+      ],
+      "viaFor": "790,70,300,70|1180,70,260,70|right|left"
+    },
+    {
+      "from": 7,
+      "to": 8,
+      "s": "bottom",
+      "e": "top",
+      "dashed": false,
+      "via": [
+        {
+          "x": 1310,
+          "y": 158
+        },
+        {
+          "x": 1310,
+          "y": 197
+        }
+      ],
+      "viaFor": "1180,70,260,70|1180,215,260,90|bottom|top"
+    },
+    {
+      "from": 9,
+      "to": 10,
+      "s": "bottom",
+      "e": "top",
+      "dashed": false,
+      "via": [
+        {
+          "x": 240,
+          "y": 831
+        },
+        {
+          "x": 240,
+          "y": 895
+        }
+      ],
+      "viaFor": "110,743,260,70|110,913,260,70|bottom|top"
+    },
+    {
+      "from": 10,
+      "to": 11,
+      "s": "right",
+      "e": "left",
+      "dashed": false,
+      "via": [
+        {
+          "x": 388,
+          "y": 948
+        },
+        {
+          "x": 442,
+          "y": 948
+        }
+      ],
+      "viaFor": "110,913,260,70|460,898,240,100|right|left"
+    },
+    {
+      "from": 11,
+      "to": 12,
+      "s": "right",
+      "e": "left",
+      "dashed": false,
+      "via": [
+        {
+          "x": 718,
+          "y": 948
+        },
+        {
+          "x": 772,
+          "y": 948
+        }
+      ],
+      "viaFor": "460,898,240,100|790,913,300,70|right|left"
+    },
+    {
+      "from": 12,
+      "to": 13,
+      "s": "top",
+      "e": "bottom",
+      "dashed": false,
+      "via": [
+        {
+          "x": 940,
+          "y": 895
+        },
+        {
+          "x": 940,
+          "y": 836
+        }
+      ],
+      "viaFor": "790,913,300,70|790,738,300,80|top|bottom"
+    },
+    {
+      "from": 14,
+      "to": 15,
+      "s": "bottom",
+      "e": "top",
+      "dashed": false,
+      "via": [
+        {
+          "x": 1310,
+          "y": 668
+        },
+        {
+          "x": 1310,
+          "y": 880
+        }
+      ],
+      "viaFor": "1180,550,260,100|1180,898,260,100|bottom|top"
+    },
+    {
+      "from": 5,
+      "to": "5.1",
+      "s": "bottom",
+      "e": "top"
+    },
+    {
+      "from": 8,
+      "to": 9,
+      "s": "bottom",
+      "e": "top"
+    },
+    {
+      "from": 13,
+      "to": 14,
+      "s": "top",
+      "e": "left"
+    },
+    {
+      "from": 5,
+      "to": 6,
+      "s": "right",
+      "e": "bottom"
+    }
+  ]
+}

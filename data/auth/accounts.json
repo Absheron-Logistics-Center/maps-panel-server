@@ -1,0 +1,83 @@
+{
+  "users": [
+    {
+      "username": "developer",
+      "name": "Developer",
+      "role": "developer",
+      "hash": "scrypt$KCQldWzbO0Tv/ZnMFm2ieA==$B5yVc+p1aEfSbH46rkH91NsHxdVDYFJMgn3buxVaCOQ=",
+      "mustChange": false,
+      "createdAt": "2026-11-12T08:59:14.327Z",
+      "createdBy": "system",
+      "passwordChangedAt": "2026-11-25T08:18:23.045Z"
+    },
+    {
+      "username": "kenan",
+      "name": "Kenan Musali",
+      "role": "admin",
+      "hash": "scrypt$KxNivEEBsvFdU4ZIqggUIg==$Q0MfDrkbB6QxhNzwdXJnhpo8w5BwpmxOnRnTr/Q4ymY=",
+      "mustChange": false,
+      "disabled": false,
+      "createdAt": "2026-11-12T09:11:58.930Z",
+      "createdBy": "developer"
+    },
+    {
+      "username": "namig",
+      "name": "Namig Naghiyev",
+      "role": "admin",
+      "hash": "scrypt$QuUNrAUESeoAQBs+oE/Myg==$CfEvYVy6jU97dXswnGUI3ZCspnC3rps6rDYN/RJsWUM=",
+      "mustChange": false,
+      "disabled": false,
+      "createdAt": "2026-11-12T09:59:54.600Z",
+      "createdBy": "developer"
+    },
+    {
+      "username": "heydar",
+      "name": "Heydər Şi̇ri̇n",
+      "role": "admin",
+      "hash": "scrypt$CCi0VxgHE97mXTIqgOnU/Q==$kcs++m+cPSHvltPMlc6qOPG0sKIFOGxsFHxnrbRfx1s=",
+      "mustChange": false,
+      "disabled": false,
+      "createdAt": "2026-11-12T10:03:44.934Z",
+      "createdBy": "developer"
+    },
+    {
+      "username": "user1",
+      "name": "user",
+      "role": "viewer",
+      "hash": "scrypt$7UEl3NYA3a2vEuohX2u+VA==$moS1U+sibP6V/A3oxs3aqmqPaqhyeGioYYnOu3Z1mmM=",
+      "mustChange": false,
+      "disabled": false,
+      "createdAt": "2026-11-24T11:39:47.059Z",
+      "createdBy": "developer",
+      "access": [
+        "diagrams"
+      ]
+    },
+    {
+      "username": "editor",
+      "name": "Editor",
+      "role": "editor_2",
+      "hash": "scrypt$l56sqmaLL7yipT6l+eL9Nw==$xTYbGyKlx/Y8t1xue1nsASYEPWgSs/JnYCKL71aC74g=",
+      "mustChange": false,
+      "disabled": false,
+      "createdAt": "2026-11-25T08:17:45.081Z",
+      "createdBy": "developer"
+    }
+  ],
+  "builtins": {
+    "admin_123e123": {
+      "disabled": true
+    },
+    "user": {
+      "disabled": true,
+      "name": "usersd"
+    },
+    "admin_2": {
+      "disabled": true
+    },
+    "editor_2": {
+      "disabled": true
+    }
+  },
+  "updatedAt": "2026-11-25T08:18:23.045Z"
+}

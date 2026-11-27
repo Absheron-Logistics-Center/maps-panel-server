@@ -1,0 +1,70 @@
+{
+  "id": "chat-mw983p6j-1",
+  "title": "Salamlaşma",
+  "view": "İş axışları",
+  "createdAt": 1794226471582,
+  "createdBy": "admin_2",
+  "updatedAt": 1794226471582,
+  "updatedBy": "admin_2",
+  "tokensIn": 17354,
+  "tokensOut": 113,
+  "messages": [
+    {
+      "id": "u-mw9843fm-2",
+      "role": "user",
+      "content": "salam",
+      "at": 1794226468450
+    },
+    {
+      "id": "a-mw9843fm-3",
+      "role": "assistant",
+      "content": "Salam! Sizə necə kömək edə bilərəm? İş axışları (diaqramlar), normativ sənədlər, vəzifə təlimatları və ya hesabatlarla bağlı istənilən əməliyyatı icra etməyə hazıram.",
+      "thought": "",
+      "failovers": [],
+      "at": 1794226468450,
+      "ask": null,
+      "actions": [],
+      "actionsState": null,
+      "attachmentNotes": null,
+      "title": "Salamlaşma",
+      "meta": {
+        "provider": "gemini",
+        "model": "gemini-3.5-flash",
+        "tokensIn": 17354,
+        "tokensOut": 113,
+        "truncated": false,
+        "attempts": [
+          {
+            "provider": "gemini",
+            "model": "gemini-3.5-flash",
+            "ok": true
+          }
+        ],
+        "usage": {
+          "day": "2026-11-09",
+          "requestsToday": 1,
+          "requestsThisMinute": 1,
+          "tokensIn": 17354,
+          "tokensOut": 113,
+          "errors": 0,
+          "failovers": 0,
+          "byModel": {
+            "gemini:gemini-3.5-flash": 1
+          },
+          "lastAt": 1794226469182,
+          "instanceStartedAt": 1794226432428
+        },
+        "limits": {
+          "rpm": 15,
+          "rpd": 1500,
+          "tpm": 1000000
+        },
+        "read": [],
+        "examples": [],
+        "lessonSaved": null
+      },
+      "lesson": null,
+      "isCheck": false
+    }
+  ]
+}

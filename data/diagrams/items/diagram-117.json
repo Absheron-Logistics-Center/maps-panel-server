@@ -1,0 +1,483 @@
+{
+  "id": 117,
+  "title": "MALİYYƏ VƏ BİZNES TƏHLİLLƏRİNİN APARILMASI",
+  "subtitle": "ALM-İMS-BAD-005",
+  "width": 7180,
+  "height": 900,
+  "lanes": [
+    {
+      "id": "lane-1794634955313-0",
+      "label": "MD / Büdcə və hesabatlıq şöbəsi müdiri ",
+      "y": 20,
+      "h": 170
+    },
+    {
+      "id": "lane-1794634955313-1",
+      "label": "MD / Büdcə və hesabatlıq şöbəsi  əməkdaşı",
+      "y": 190,
+      "h": 350
+    },
+    {
+      "id": "lane-1794634955313-2",
+      "label": "MD / Mühasibatlıq şöbəsi",
+      "y": 540,
+      "h": 170
+    },
+    {
+      "id": "lane-1794634955313-3",
+      "label": "Aidiyyəti struktur bölmələr",
+      "y": 710,
+      "h": 170
+    }
+  ],
+  "nodes": [
+    {
+      "id": 1,
+      "type": "pill",
+      "style": "solid",
+      "x": 110,
+      "y": 70,
+      "laneId": "lane-1794634955313-0",
+      "w": 300,
+      "h": 100,
+      "text": "Rəhbərliyin sorğusu və ya təsdiqlənmiş iş planı əsasında maliyyə və biznes təhlili prosesinin başlanması.",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 2,
+      "type": "rect",
+      "style": "solid",
+      "x": 120,
+      "y": 240,
+      "laneId": "lane-1794634955313-1",
+      "w": 280,
+      "h": 100,
+      "text": "Təhlilin məqsədinin, əhatə dairəsinin, hesabat dövrünün və gözlənilən nəticələrin müəyyənləşdirilməsi.",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 3,
+      "type": "rect",
+      "style": "solid",
+      "x": 120,
+      "y": 390,
+      "laneId": "lane-1794634955313-1",
+      "w": 280,
+      "h": 120,
+      "text": "Təhlildə istifadə olunacaq göstəricilərin, məlumat mənbələrinin və hesablama metodikasının müəyyənləşdirilməsi.",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 4,
+      "type": "rect",
+      "style": "solid",
+      "x": 115,
+      "y": 570,
+      "laneId": "lane-1794634955313-2",
+      "w": 290,
+      "h": 120,
+      "text": "Təhlil dövrünə aid gəlir, xərc və digər maliyyə məlumatlarının uçot sistemindən təqdim edilməsi.",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 5,
+      "type": "rect",
+      "style": "solid",
+      "x": 120,
+      "y": 740,
+      "laneId": "lane-1794634955313-3",
+      "w": 280,
+      "h": 120,
+      "text": "Xidmət həcmləri, müştərilər, müqavilələr, tariflər və digər əməliyyat göstəricilərinin təqdim edilməsi.",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 6,
+      "type": "rect",
+      "style": "solid",
+      "x": 480,
+      "y": 240,
+      "laneId": "lane-1794634955313-1",
+      "w": 220,
+      "h": 100,
+      "text": "Büdcə, plan–fakt və əvvəlki idarəetmə hesabatlarından müqayisə üçün zəruri məlumatların alınması.",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 7,
+      "type": "rect",
+      "style": "solid",
+      "x": 460,
+      "y": 740,
+      "laneId": "lane-1794634955313-3",
+      "w": 260,
+      "h": 120,
+      "text": "Təhlil edilən fəaliyyət üzrə resurs istifadəsi, layihə xərcləri və digər əlavə əsaslandırıcı məlumatların təqdim edilməsi.",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 8,
+      "type": "rect",
+      "style": "solid",
+      "x": 760,
+      "y": 240,
+      "laneId": "lane-1794634955313-1",
+      "w": 280,
+      "h": 120,
+      "text": "Toplanmış məlumatların tamlığının, dövr və mənbə uyğunluğunun yoxlanılması, aşkar edilmiş fərqlərin dəqiqləşdirilməsi.",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 9,
+      "type": "rect",
+      "style": "solid",
+      "x": 760,
+      "y": 400,
+      "laneId": "lane-1794634955313-1",
+      "w": 280,
+      "h": 100,
+      "text": "Gəlirlərin xidmət, müştəri, müqavilə, layihə və ya fəaliyyət istiqamətləri üzrə qruplaşdırılması.",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 10,
+      "type": "rect",
+      "style": "solid",
+      "x": 1110,
+      "y": 240,
+      "laneId": "lane-1794634955313-1",
+      "w": 280,
+      "h": 100,
+      "text": "Xərclərin təhlil məqsədinə uyğun birbaşa, dolayı, sabit və dəyişən kateqoriyalar üzrə təsnifləşdirilməsi.",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 11,
+      "type": "rect",
+      "style": "solid",
+      "x": 1110,
+      "y": 400,
+      "laneId": "lane-1794634955313-1",
+      "w": 280,
+      "h": 120,
+      "text": "Birbaşa xərclərin aidiyyəti fəaliyyətlərə bağlanması və bölüşdürülən xərclərin əsaslandırılmış metodika üzrə paylanması.",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 12,
+      "type": "rect",
+      "style": "solid",
+      "x": 1460,
+      "y": 240,
+      "laneId": "lane-1794634955313-1",
+      "w": 280,
+      "h": 120,
+      "text": "Xidmət və fəaliyyət istiqamətləri üzrə ümumi maya dəyərinin və uyğun olduqda vahid xidmətə düşən xərcin hesablanması.",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 13,
+      "type": "rect",
+      "style": "solid",
+      "x": 1460,
+      "y": 400,
+      "laneId": "lane-1794634955313-1",
+      "w": 280,
+      "h": 100,
+      "text": "Gəlir, xərc, marja, mənfəət və rentabellik göstəricilərinin mövcud məlumatlar əsasında hesablanması.",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 14,
+      "type": "rect",
+      "style": "solid",
+      "x": 1790,
+      "y": 240,
+      "laneId": "lane-1794634955313-1",
+      "w": 240,
+      "h": 120,
+      "text": "Müştəri, xidmət, layihə və fəaliyyət istiqamətləri üzrə maliyyə nəticələrinin müqayisəli qiymətləndirilməsi.",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 15,
+      "type": "rect",
+      "style": "solid",
+      "x": 1790,
+      "y": 400,
+      "laneId": "lane-1794634955313-1",
+      "w": 240,
+      "h": 100,
+      "text": "Təhlil nəticələrinin təsdiqlənmiş büdcə, əvvəlki dövrlər və mövcud hədəflərlə müqayisəsi.",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 16,
+      "type": "rect",
+      "style": "solid",
+      "x": 2060,
+      "y": 240,
+      "laneId": "lane-1794634955313-1",
+      "w": 280,
+      "h": 100,
+      "text": "Tarif, xidmət həcmi, xərc və digər əsas amillərin dəyişməsi üzrə alternativ ssenarilərin hesablanması.",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 17,
+      "type": "rect",
+      "style": "solid",
+      "x": 2060,
+      "y": 400,
+      "laneId": "lane-1794634955313-1",
+      "w": 280,
+      "h": 100,
+      "text": "Nəticələrə təsir edən əsas amillərin, maliyyə risklərinin və səmərəlilik imkanlarının müəyyənləşdirilməsi.",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 18,
+      "type": "rect",
+      "style": "solid",
+      "x": 2390,
+      "y": 240,
+      "laneId": "lane-1794634955313-1",
+      "w": 280,
+      "h": 140,
+      "text": "Maliyyə nəticələrinin yaxşılaşdırılması üzrə alternativ tədbirlərin qiymətləndirilməsi, yekun təhlil və tövsiyələrin hazırlanması.",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 19,
+      "type": "rect",
+      "style": "solid",
+      "x": 2390,
+      "y": 40,
+      "laneId": "lane-1794634955313-0",
+      "w": 280,
+      "h": 120,
+      "text": "Təhlilin hesablamalarının, fərziyyələrinin və nəticələrinin yoxlanılması, zəruri dəqiqləşdirmələrin aparılması və razılaşdırılması.",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 20,
+      "type": "pill",
+      "style": "solid",
+      "x": 2760,
+      "y": 40,
+      "laneId": "lane-1794634955313-0",
+      "w": 300,
+      "h": 120,
+      "text": "Yekun analitik hesabatın rəhbərliyə təqdim edilməsi, sənədlərin arxivləşdirilməsi və qəbul edilmiş tapşırıqların izlənilməsi üçün ötürülməsi.",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    }
+  ],
+  "edges": [
+    {
+      "from": 19,
+      "to": 20,
+      "s": "right",
+      "e": "left",
+      "dashed": false,
+      "via": [
+        {
+          "x": 6608,
+          "y": 120
+        },
+        {
+          "x": 6662,
+          "y": 120
+        }
+      ],
+      "viaFor": "6310,60,280,120|6680,60,300,120|right|left"
+    },
+    {
+      "from": 1,
+      "to": 2,
+      "s": "bottom",
+      "e": "top"
+    },
+    {
+      "from": 2,
+      "to": 3,
+      "s": "bottom",
+      "e": "top"
+    },
+    {
+      "from": 3,
+      "to": 4,
+      "s": "bottom",
+      "e": "top"
+    },
+    {
+      "from": 4,
+      "to": 5,
+      "s": "bottom",
+      "e": "top"
+    },
+    {
+      "from": 5,
+      "to": 6,
+      "s": "right",
+      "e": "left"
+    },
+    {
+      "from": 6,
+      "to": 7,
+      "s": "bottom",
+      "e": "top"
+    },
+    {
+      "from": 8,
+      "to": 9,
+      "s": "bottom",
+      "e": "top"
+    },
+    {
+      "from": 9,
+      "to": 10,
+      "s": "right",
+      "e": "left"
+    },
+    {
+      "from": 10,
+      "to": 11,
+      "s": "bottom",
+      "e": "top"
+    },
+    {
+      "from": 11,
+      "to": 12,
+      "s": "right",
+      "e": "left"
+    },
+    {
+      "from": 12,
+      "to": 13,
+      "s": "bottom",
+      "e": "top"
+    },
+    {
+      "from": 13,
+      "to": 14,
+      "s": "right",
+      "e": "left"
+    },
+    {
+      "from": 14,
+      "to": 15,
+      "s": "bottom",
+      "e": "top"
+    },
+    {
+      "from": 16,
+      "to": 17,
+      "s": "bottom",
+      "e": "top"
+    },
+    {
+      "from": 15,
+      "to": 16,
+      "s": "right",
+      "e": "left"
+    },
+    {
+      "from": 17,
+      "to": 18,
+      "s": "right",
+      "e": "bottom"
+    },
+    {
+      "from": 18,
+      "to": 19,
+      "s": "top",
+      "e": "bottom"
+    },
+    {
+      "from": 7,
+      "to": 8,
+      "s": "right",
+      "e": "left"
+    }
+  ]
+}

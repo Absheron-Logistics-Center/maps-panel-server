@@ -1,0 +1,425 @@
+{
+  "id": 85,
+  "title": "Beynəlxalq yükdaşıma çərçivəsində gəlirlərin tanınması üzrə iş axını (sonradan ödəniş – “postpayment” əsasında)",
+  "subtitle": "ALM-IMS-FIN-002",
+  "width": 2320,
+  "height": 930,
+  "lanes": [
+    {
+      "id": "lane-1794302277423-0",
+      "label": "BDD Təhlil və hesabatlıq şöbəsi",
+      "y": 20,
+      "h": 200
+    },
+    {
+      "id": "lane-1794302277423-1",
+      "label": "MD Büdcə və hesabatlıq şöbəsi",
+      "y": 220,
+      "h": 380
+    },
+    {
+      "id": "lane-1794302277423-2",
+      "label": "MD Mühasibatlıq şöbəsi",
+      "y": 600,
+      "h": 160
+    },
+    {
+      "id": "lane-1794302277423-3",
+      "label": "Müştəri",
+      "y": 760,
+      "h": 160
+    }
+  ],
+  "nodes": [
+    {
+      "id": 1,
+      "type": "pill",
+      "style": "solid",
+      "x": 110,
+      "y": 75,
+      "laneId": "lane-1794302277423-0",
+      "w": 260,
+      "h": 70,
+      "text": "Proqramda gəlir tanınması sorğusunun yaradılması",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 2,
+      "type": "diamond",
+      "style": "solid",
+      "x": 160,
+      "y": 260,
+      "laneId": "lane-1794302277423-1",
+      "w": 160,
+      "h": 150,
+      "text": "Sifariş düzgün tərtib edilib?",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": "2.1",
+      "type": "subprocess",
+      "style": "stroke",
+      "x": 460,
+      "y": 300,
+      "laneId": "lane-1794302277423-1",
+      "w": 260,
+      "h": 70,
+      "text": "Düzəlişlərin aparılması üçün geri qaytarılması",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": "2.2",
+      "type": "subprocess",
+      "style": "stroke",
+      "x": 460,
+      "y": 75,
+      "laneId": "lane-1794302277423-0",
+      "w": 260,
+      "h": 70,
+      "text": "Sifarişə aidiyyəti üzrə düzəlişlərin edilməsi",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 3,
+      "type": "rect",
+      "style": "solid",
+      "x": 480,
+      "y": 470,
+      "laneId": "lane-1794302277423-1",
+      "w": 240,
+      "h": 80,
+      "text": "Proqramda hesab-fakturanın və təhvil-təslim aktının yaradılması",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 4,
+      "type": "rect",
+      "style": "solid",
+      "x": 480,
+      "y": 660,
+      "laneId": "lane-1794302277423-2",
+      "w": 240,
+      "h": 80,
+      "text": "Elektron qaimə-fakturanın yaradılması (rezident müştərilər üçün)",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 5,
+      "type": "rect",
+      "style": "solid",
+      "x": 780,
+      "y": 460,
+      "laneId": "lane-1794302277423-1",
+      "w": 280,
+      "h": 120,
+      "text": "Elektron qaimə-fakturanın (müştəri rezident olduqda), təhvil-təslim aktının və hesab-fakturanın BDD-yə təqdim edilməsi",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 6,
+      "type": "rect",
+      "style": "solid",
+      "x": 780,
+      "y": 80,
+      "laneId": "lane-1794302277423-0",
+      "w": 280,
+      "h": 120,
+      "text": "Elektron qaimə-fakturanın (müştəri rezident olduqda), təhvil-təslim aktının və hesab-fakturanın müştəriyə göndərilməsi",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 7,
+      "type": "rect",
+      "style": "solid",
+      "x": 1070,
+      "y": 800,
+      "laneId": "lane-1794302277423-3",
+      "w": 280,
+      "h": 80,
+      "text": "Təhvil-təslim aktının imzalanması və BDD-yə qaytarılması",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": "7.1",
+      "type": "subprocess",
+      "style": "stroke",
+      "x": 1260,
+      "y": 90,
+      "laneId": "lane-1794302277423-0",
+      "w": 260,
+      "h": 80,
+      "text": "İmzalı təhvil-təslim aktının MD-nin Büdcə və hesabatlıq şöbəsinə təhvil verilməsi",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 8,
+      "type": "rect",
+      "style": "solid",
+      "x": 1460,
+      "y": 800,
+      "laneId": "lane-1794302277423-3",
+      "w": 260,
+      "h": 70,
+      "text": "Hesab-faktura əsasında ödənişin həyata keçirilməsi",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 9,
+      "type": "rect",
+      "style": "solid",
+      "x": 1650,
+      "y": 650,
+      "laneId": "lane-1794302277423-2",
+      "w": 260,
+      "h": 70,
+      "text": "Bank mədaxillərinin “1C” proqramında tanıdılması",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 10,
+      "type": "pill",
+      "style": "solid",
+      "x": 1650,
+      "y": 320,
+      "laneId": "lane-1794302277423-1",
+      "w": 260,
+      "h": 100,
+      "text": "Debitor hesabatInın hazırlanması və müştəri ilə üzləşmə aktının imzalanma prosesinin təşkil edilməsi",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    }
+  ],
+  "edges": [
+    {
+      "from": 1,
+      "to": 2,
+      "s": "bottom",
+      "e": "top",
+      "dashed": false,
+      "via": [
+        {
+          "x": 240,
+          "y": 163
+        },
+        {
+          "x": 240,
+          "y": 225
+        }
+      ],
+      "viaFor": "110,75,260,70|160,240,160,150|bottom|top"
+    },
+    {
+      "from": 2,
+      "to": "2.1",
+      "s": "right",
+      "e": "left",
+      "dashed": false,
+      "via": [
+        {
+          "x": 335,
+          "y": 315
+        },
+        {
+          "x": 442,
+          "y": 315
+        }
+      ],
+      "viaFor": "160,240,160,150|460,280,260,70|right|left",
+      "label": "Xeyr"
+    },
+    {
+      "from": "2.1",
+      "to": "2.2",
+      "s": "top",
+      "e": "bottom",
+      "dashed": false,
+      "via": [
+        {
+          "x": 590,
+          "y": 262
+        },
+        {
+          "x": 590,
+          "y": 163
+        }
+      ],
+      "viaFor": "460,280,260,70|460,75,260,70|top|bottom"
+    },
+    {
+      "from": "2.2",
+      "to": 1,
+      "s": "left",
+      "e": "right",
+      "dashed": false,
+      "via": [
+        {
+          "x": 442,
+          "y": 110
+        },
+        {
+          "x": 388,
+          "y": 110
+        }
+      ],
+      "viaFor": "460,75,260,70|110,75,260,70|left|right"
+    },
+    {
+      "from": 2,
+      "to": 3,
+      "s": "bottom",
+      "e": "left",
+      "dashed": false,
+      "via": [
+        {
+          "x": 240,
+          "y": 405
+        },
+        {
+          "x": 240,
+          "y": 490
+        },
+        {
+          "x": 792,
+          "y": 490
+        }
+      ],
+      "viaFor": "160,240,160,150|810,450,240,80|bottom|left",
+      "label": "Bəli"
+    },
+    {
+      "from": 3,
+      "to": 4,
+      "s": "bottom",
+      "e": "top",
+      "dashed": false,
+      "via": [
+        {
+          "x": 930,
+          "y": 548
+        },
+        {
+          "x": 930,
+          "y": 592
+        }
+      ],
+      "viaFor": "810,450,240,80|810,610,240,80|bottom|top"
+    },
+    {
+      "from": 5,
+      "to": 6,
+      "s": "top",
+      "e": "bottom",
+      "dashed": false,
+      "via": [
+        {
+          "x": 1280,
+          "y": 247
+        },
+        {
+          "x": 1280,
+          "y": 178
+        }
+      ],
+      "viaFor": "1140,265,280,100|1140,60,280,100|top|bottom"
+    },
+    {
+      "from": 9,
+      "to": 10,
+      "s": "top",
+      "e": "bottom",
+      "dashed": false,
+      "via": [
+        {
+          "x": 1990,
+          "y": 597
+        },
+        {
+          "x": 1990,
+          "y": 383
+        }
+      ],
+      "viaFor": "1860,615,260,70|1860,265,260,100|top|bottom"
+    },
+    {
+      "from": 4,
+      "to": 5,
+      "s": "right",
+      "e": "bottom"
+    },
+    {
+      "from": 6,
+      "to": 7,
+      "s": "right",
+      "e": "top"
+    },
+    {
+      "from": 8,
+      "to": 9,
+      "s": "right",
+      "e": "bottom"
+    },
+    {
+      "from": 7,
+      "to": 8,
+      "s": "bottom",
+      "e": "bottom"
+    },
+    {
+      "from": 7,
+      "to": "7.1",
+      "s": "right",
+      "e": "bottom"
+    }
+  ]
+}

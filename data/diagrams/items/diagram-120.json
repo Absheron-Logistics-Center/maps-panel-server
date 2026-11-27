@@ -1,0 +1,596 @@
+{
+  "id": 120,
+  "title": "TÖRƏMƏ MÜƏSSİSƏLƏRİN MALİYYƏ HESABATLARININ KONSOLİDASİYASI VƏ TƏHLİLİ",
+  "subtitle": "ALM-İMS-BAD-008",
+  "width": 8200,
+  "height": 900,
+  "lanes": [
+    {
+      "id": "lane-1794636077293-0",
+      "label": "MD / Büdcə və hesabatlıq şöbəsi  müdiri ",
+      "y": 20,
+      "h": 160
+    },
+    {
+      "id": "lane-1794636077293-1",
+      "label": "MD / Büdcə və hesabatlıq şöbəsi  əməkdaşı",
+      "y": 180,
+      "h": 280
+    },
+    {
+      "id": "lane-1794636077293-2",
+      "label": "MD / Mühasibatlıq şöbəsi",
+      "y": 460,
+      "h": 160
+    },
+    {
+      "id": "lane-1794636077293-3",
+      "label": "Törəmə müəssisələrin maliyyə/mühasibatlıq bölmələri",
+      "y": 620,
+      "h": 160
+    }
+  ],
+  "nodes": [
+    {
+      "id": 1,
+      "type": "pill",
+      "style": "solid",
+      "x": 110,
+      "y": 60,
+      "laneId": "lane-1794636077293-0",
+      "w": 300,
+      "h": 100,
+      "text": "Konsolidasiya prosesinin başlanması, hesabat dövrünün, təqdimetmə qrafikinin və məsul şəxslərin müəyyənləşdirilməsi",
+      "info": {
+        "general": [
+          "İcraçı: Hesabatlılıq və təhlil şöbəsinin müdiri"
+        ],
+        "risks": [
+          "Təqdimetmə qrafikinin və məsul şəxslərin vaxtında müəyyənləşdirilməməsi konsolidasiya prosesini gecikdirə bilər."
+        ]
+      }
+    },
+    {
+      "id": 2,
+      "type": "rect",
+      "style": "solid",
+      "x": 105,
+      "y": 210,
+      "laneId": "lane-1794636077293-1",
+      "w": 310,
+      "h": 120,
+      "text": "Qrupun təsdiqlənmiş strukturu, iştirak payları və nəzarət məlumatları əsasında konsolidasiyaya daxil ediləcək müəssisələrin siyahısının dəqiqləşdirilməsi",
+      "info": {
+        "general": [
+          "İcraçı: Maliyyə departamenti / Hesabatlılıq və təhlil şöbəsi",
+          "Konsolidasiya perimetrinin mülkiyyət və nəzarət əsasında müəyyən edilməsi (IFRS 10)."
+        ],
+        "risks": [
+          "Konsolidasiya əhatəsinə daxil edilməli müəssisənin kənarda qalması və ya iştirak payının səhv götürülməsi."
+        ]
+      }
+    },
+    {
+      "id": 3,
+      "type": "rect",
+      "style": "solid",
+      "x": 480,
+      "y": 210,
+      "laneId": "lane-1794636077293-1",
+      "w": 270,
+      "h": 120,
+      "text": "Törəmə müəssisələrə hesabat formalarının, tələb olunan məlumatların və təqdimetmə müddətlərinin göndərilməsi",
+      "info": {
+        "general": [
+          "İcraçı: Hesabatlılıq və təhlil şöbəsi"
+        ],
+        "risks": [
+          "Standart formaların vaxtında göndərilməməsi müxtəlif formatlı məlumatların gəlməsinə səbəb ola bilər."
+        ]
+      }
+    },
+    {
+      "id": 4,
+      "type": "rect",
+      "style": "solid",
+      "x": 470,
+      "y": 640,
+      "laneId": "lane-1794636077293-3",
+      "w": 290,
+      "h": 110,
+      "text": "Hesabat dövrü üzrə mühasibat bağlanışının tamamlanması və maliyyə hesabatlarının hazırlanması",
+      "info": {
+        "general": [
+          "İcraçı: Törəmə müəssisələrin maliyyə/mühasibatlıq bölmələri",
+          "MÜH-08 üzrə dövrün uçot bağlanışının tamamlanmış məlumatlarına əsaslanır."
+        ],
+        "risks": [
+          "Törəmə müəssisələrdə mühasibat bağlanışının gecikməsi və ya natamam aparılması."
+        ]
+      }
+    },
+    {
+      "id": 5,
+      "type": "rect",
+      "style": "solid",
+      "x": 820,
+      "y": 640,
+      "laneId": "lane-1794636077293-3",
+      "w": 280,
+      "h": 110,
+      "text": "Dövriyyə-qalıq cədvəllərinin, balansın, mənfəət-zərər və pul axını məlumatlarının, analitik açıqlamaların təqdim edilməsi",
+      "info": {
+        "general": [
+          "İcraçı: Törəmə müəssisələrin maliyyə/mühasibatlıq bölmələri"
+        ],
+        "risks": [
+          "Analitik açıqlamaların və ya maliyyə hesabatı komponentlərinin natamam təqdim olunması."
+        ]
+      }
+    },
+    {
+      "id": 6,
+      "type": "rect",
+      "style": "solid",
+      "x": 820,
+      "y": 480,
+      "laneId": "lane-1794636077293-2",
+      "w": 280,
+      "h": 100,
+      "text": "Abşeron Logistika Mərkəzinin eyni hesabat dövrü üzrə bağlanmış mühasibat və maliyyə məlumatlarının təqdim edilməsi",
+      "info": {
+        "general": [
+          "İcraçı: Mərkəzin Mühasibatlıq şöbəsi"
+        ],
+        "risks": [
+          "Ana müəssisənin məlumatlarının törəmələrlə eyni hesabat dövrünə uyğun olmaması."
+        ]
+      }
+    },
+    {
+      "id": 7,
+      "type": "rect",
+      "style": "solid",
+      "x": 1110,
+      "y": 200,
+      "laneId": "lane-1794636077293-1",
+      "w": 280,
+      "h": 100,
+      "text": "Daxil olmuş hesabat paketlərinin qəbul edilməsi, qeydiyyata alınması və vahid konsolidasiya bazasında toplanması",
+      "info": {
+        "general": [
+          "İcraçı: Hesabatlılıq və təhlil şöbəsi"
+        ],
+        "risks": [
+          "Hesabat paketlərinin itməsi və ya köhnə versiyanın bazaya daxil edilməsi."
+        ]
+      }
+    },
+    {
+      "id": 8,
+      "type": "rect",
+      "style": "solid",
+      "x": 1105,
+      "y": 340,
+      "laneId": "lane-1794636077293-1",
+      "w": 290,
+      "h": 90,
+      "text": "Hesabatların tamlığının, dövr uyğunluğunun, istifadə olunan valyutanın və uçot prinsiplərinin yoxlanılması",
+      "info": {
+        "general": [
+          "İcraçı: Hesabatlılıq və təhlil şöbəsi"
+        ],
+        "risks": [
+          "Valyuta, hesabat dövrü və ya uçot prinsiplərindəki fərqlərin vaxtında aşkar edilməməsi."
+        ]
+      }
+    },
+    {
+      "id": 9,
+      "type": "rect",
+      "style": "solid",
+      "x": 1450,
+      "y": 200,
+      "laneId": "lane-1794636077293-1",
+      "w": 300,
+      "h": 100,
+      "text": "Aşkar edilmiş məlumat çatışmazlıqlarının və uyğunsuzluqların dəqiqləşdirilməsi, zəruri düzəliş edilmiş hesabatların alınması",
+      "info": {
+        "general": [
+          "İcraçı: Hesabatlılıq və təhlil şöbəsi / Törəmə müəssisələr"
+        ],
+        "risks": [
+          "Düzəliş edilmiş məlumatların gec təqdim olunması və ya fərqlərin izahsız qalması."
+        ]
+      }
+    },
+    {
+      "id": 10,
+      "type": "rect",
+      "style": "solid",
+      "x": 1450,
+      "y": 340,
+      "laneId": "lane-1794636077293-1",
+      "w": 300,
+      "h": 90,
+      "text": "Müəssisələrin hesab və hesabat maddələrinin vahid qrup hesabat strukturuna uyğunlaşdırılması",
+      "info": {
+        "general": [
+          "İcraçı: Hesabatlılıq və təhlil şöbəsi"
+        ],
+        "risks": [
+          "Hesablar planının qrup strukturuna yanlış xəritələnməsi (mapping)."
+        ]
+      }
+    },
+    {
+      "id": 11,
+      "type": "rect",
+      "style": "solid",
+      "x": 1790,
+      "y": 200,
+      "laneId": "lane-1794636077293-1",
+      "w": 280,
+      "h": 100,
+      "text": "Konsolidasiya məqsədilə uçot siyasəti fərqlərinin və zəruri valyuta çevirmələrinin müəyyənləşdirilərək müvafiq düzəlişlərin hazırlanması",
+      "info": {
+        "general": [
+          "İcraçı: Hesabatlılıq və təhlil şöbəsi"
+        ],
+        "risks": [
+          "Yanlış məzənnə və ya uçot siyasəti fərqlərinin nəzərə alınmaması nəticəsində təhriflər."
+        ]
+      }
+    },
+    {
+      "id": 12,
+      "type": "rect",
+      "style": "solid",
+      "x": 1790,
+      "y": 340,
+      "laneId": "lane-1794636077293-1",
+      "w": 280,
+      "h": 80,
+      "text": "Uyğunlaşdırılmış hesabat göstəricilərinin dövriyyə-qalıq məlumatları və müvafiq izahatlarla qarşılaşdırılması",
+      "info": {
+        "general": [
+          "İcraçı: Hesabatlılıq və təhlil şöbəsi"
+        ],
+        "risks": [
+          "Uyğunlaşdırma zamanı balans bərabərliyinin və ya ilkin qalıqların pozulması."
+        ]
+      }
+    },
+    {
+      "id": 13,
+      "type": "rect",
+      "style": "solid",
+      "x": 1790,
+      "y": 490,
+      "laneId": "lane-1794636077293-2",
+      "w": 280,
+      "h": 100,
+      "text": "Qrupdaxili debitor-kreditor, borc, satış, alış, xidmət, faiz və digər qarşılıqlı əməliyyatların reyestrlərinin təqdim edilməsi",
+      "info": {
+        "general": [
+          "İcraçı: Mərkəzin və törəmə müəssisələrin mühasibatlıq bölmələri"
+        ],
+        "risks": [
+          "Qrupdaxili əməliyyatların reyestrlərə tam daxil edilməməsi."
+        ]
+      }
+    },
+    {
+      "id": 14,
+      "type": "rect",
+      "style": "solid",
+      "x": 2110,
+      "y": 200,
+      "laneId": "lane-1794636077293-1",
+      "w": 280,
+      "h": 100,
+      "text": "Qrupdaxili əməliyyat və qalıqların qarşılıqlı üzləşdirilməsi, aşkar edilmiş fərqlərin araşdırılması və dəqiqləşdirilməsi",
+      "info": {
+        "general": [
+          "İcraçı: Hesabatlılıq və təhlil şöbəsi / Aidiyyəti mühasibatlıq bölmələri"
+        ],
+        "risks": [
+          "İki tərəf arasında üzləşməyən qalıqların araşdırılmadan konsolidasiyaya ötürülməsi."
+        ]
+      }
+    },
+    {
+      "id": 15,
+      "type": "rect",
+      "style": "solid",
+      "x": 2110,
+      "y": 340,
+      "laneId": "lane-1794636077293-1",
+      "w": 280,
+      "h": 100,
+      "text": "Qrupdaxili borcların, gəlir-xərclərin, köçürmələrin və digər qarşılıqlı əməliyyatların konsolidasiyada ləğvi üzrə düzəlişlərin hazırlanması",
+      "info": {
+        "general": [
+          "İcraçı: Hesabatlılıq və təhlil şöbəsi"
+        ],
+        "risks": [
+          "Qrupdaxili əməliyyatların ləğv edilməməsi qrupun gəlir və borclarının süni şişməsinə səbəb ola bilər."
+        ]
+      }
+    },
+    {
+      "id": 16,
+      "type": "rect",
+      "style": "solid",
+      "x": 2440,
+      "y": 200,
+      "laneId": "lane-1794636077293-1",
+      "w": 330,
+      "h": 100,
+      "text": "Ana müəssisənin törəmələrə investisiyaları ilə müvafiq kapital paylarının konsolidasiya qaydasında qarşılaşdırılması və zəruri düzəlişlərin hazırlanması",
+      "info": {
+        "general": [
+          "İcraçı: Hesabatlılıq və təhlil şöbəsi"
+        ],
+        "risks": [
+          "İnvestisiya və kapital paylarının qarşılaşdırılmasında hesablama səhvləri."
+        ]
+      }
+    },
+    {
+      "id": 17,
+      "type": "rect",
+      "style": "solid",
+      "x": 2440,
+      "y": 340,
+      "laneId": "lane-1794636077293-1",
+      "w": 330,
+      "h": 100,
+      "text": "Tətbiq olunduqda qrupdaxili əməliyyatlardan yaranmış reallaşmamış mənfəətin, qeyri-nəzarət paylarının və digər konsolidasiya düzəlişlərinin hesablanması",
+      "info": {
+        "general": [
+          "İcraçı: Hesabatlılıq və təhlil şöbəsi"
+        ],
+        "risks": [
+          "Reallaşmamış mənfəət və ya qeyri-nəzarət paylarının yanlış hesablanması."
+        ]
+      }
+    },
+    {
+      "id": 18,
+      "type": "rect",
+      "style": "solid",
+      "x": 2820,
+      "y": 200,
+      "laneId": "lane-1794636077293-1",
+      "w": 280,
+      "h": 100,
+      "text": "Ana və törəmə müəssisələrin maliyyə göstəricilərinin maddələr üzrə birləşdirilməsi, konsolidasiya düzəlişlərinin tətbiqi",
+      "info": {
+        "general": [
+          "İcraçı: Hesabatlılıq və təhlil şöbəsi"
+        ],
+        "risks": [
+          "Düzəlişlərin tətbiqi zamanı düstur və ya maddə uyğunsuzluğu xətaları."
+        ]
+      }
+    },
+    {
+      "id": 19,
+      "type": "rect",
+      "style": "solid",
+      "x": 2820,
+      "y": 340,
+      "laneId": "lane-1794636077293-1",
+      "w": 280,
+      "h": 100,
+      "text": "Konsolidasiya edilmiş maliyyə vəziyyəti, mənfəət-zərər və pul axını hesabatlarının, tələb olunan əlavə açıqlamaların hazırlanması",
+      "info": {
+        "general": [
+          "İcraçı: Hesabatlılıq və təhlil şöbəsi"
+        ],
+        "risks": [
+          "Maliyyə hesabatları arasında (balans, mənfəət-zərər, pul axını) əlaqənin pozulması."
+        ]
+      }
+    },
+    {
+      "id": 20,
+      "type": "rect",
+      "style": "solid",
+      "x": 3150,
+      "y": 200,
+      "laneId": "lane-1794636077293-1",
+      "w": 280,
+      "h": 100,
+      "text": "Törəmələr və qrup üzrə gəlir, xərc, mənfəətlilik, likvidlik və digər əsas maliyyə göstəricilərinin müqayisəli təhlili",
+      "info": {
+        "general": [
+          "İcraçı: Hesabatlılıq və təhlil şöbəsi",
+          "HT-04 və HT-05 hesabatları ilə əlaqəli analitik nəticələrin çıxarılması."
+        ],
+        "risks": [
+          "Əsas maliyyə tendensiyalarının və risklərin düzgün şərh olunmaması."
+        ]
+      }
+    },
+    {
+      "id": 21,
+      "type": "rect",
+      "style": "solid",
+      "x": 3150,
+      "y": 50,
+      "laneId": "lane-1794636077293-0",
+      "w": 280,
+      "h": 100,
+      "text": "Konsolidasiya hesablamalarının, üzləşdirmələrin, maliyyə təhlilinin və yekun hesabat paketinin yoxlanılması və razılaşdırılması",
+      "info": {
+        "general": [
+          "İcraçı: Hesabatlılıq və təhlil şöbəsinin müdiri / Maliyyə departamentinin rəhbəri"
+        ],
+        "risks": [
+          "Rəhbərlik yoxlaması olmadan xətaların yekun təqdimata keçməsi."
+        ]
+      }
+    },
+    {
+      "id": 22,
+      "type": "pill",
+      "style": "solid",
+      "x": 3470,
+      "y": 50,
+      "laneId": "lane-1794636077293-0",
+      "w": 300,
+      "h": 100,
+      "text": "Yekun hesabatın rəhbərliyə təqdim edilməsi, təsdiqlənmiş versiyanın və konsolidasiya sənədlərinin arxivləşdirilməsi",
+      "info": {
+        "general": [
+          "İcraçı: Maliyyə departamentinin rəhbəri / Hesabatlılıq və təhlil şöbəsi"
+        ],
+        "risks": [
+          "Təsdiqlənmiş yekun sənədlərin və işçi faylların arxivləşdirilməməsi."
+        ]
+      }
+    }
+  ],
+  "edges": [
+    {
+      "from": 21,
+      "to": 22,
+      "s": "right",
+      "e": "left",
+      "dashed": false,
+      "via": [
+        {
+          "x": 7628,
+          "y": 110
+        },
+        {
+          "x": 7682,
+          "y": 110
+        }
+      ],
+      "viaFor": "7330,60,280,100|7700,60,300,100|right|left"
+    },
+    {
+      "from": 1,
+      "to": 2,
+      "s": "bottom",
+      "e": "top"
+    },
+    {
+      "from": 2,
+      "to": 3,
+      "s": "right",
+      "e": "left"
+    },
+    {
+      "from": 3,
+      "to": 4,
+      "s": "bottom",
+      "e": "top"
+    },
+    {
+      "from": 4,
+      "to": 5,
+      "s": "right",
+      "e": "left"
+    },
+    {
+      "from": 5,
+      "to": 6,
+      "s": "top",
+      "e": "bottom"
+    },
+    {
+      "from": 6,
+      "to": 7,
+      "s": "top",
+      "e": "left"
+    },
+    {
+      "from": 7,
+      "to": 8,
+      "s": "bottom",
+      "e": "top"
+    },
+    {
+      "from": 8,
+      "to": 9,
+      "s": "right",
+      "e": "left"
+    },
+    {
+      "from": 9,
+      "to": 10,
+      "s": "bottom",
+      "e": "top"
+    },
+    {
+      "from": 10,
+      "to": 11,
+      "s": "right",
+      "e": "left"
+    },
+    {
+      "from": 11,
+      "to": 12,
+      "s": "bottom",
+      "e": "top"
+    },
+    {
+      "from": 14,
+      "to": 15,
+      "s": "bottom",
+      "e": "top"
+    },
+    {
+      "from": 12,
+      "to": 13,
+      "s": "bottom",
+      "e": "top"
+    },
+    {
+      "from": 13,
+      "to": 14,
+      "s": "right",
+      "e": "left"
+    },
+    {
+      "from": 15,
+      "to": 16,
+      "s": "right",
+      "e": "left"
+    },
+    {
+      "from": 16,
+      "to": 17,
+      "s": "bottom",
+      "e": "top"
+    },
+    {
+      "from": 17,
+      "to": 18,
+      "s": "right",
+      "e": "left"
+    },
+    {
+      "from": 18,
+      "to": 19,
+      "s": "bottom",
+      "e": "top"
+    },
+    {
+      "from": 19,
+      "to": 20,
+      "s": "right",
+      "e": "bottom"
+    },
+    {
+      "from": 20,
+      "to": 21,
+      "s": "top",
+      "e": "bottom"
+    }
+  ]
+}

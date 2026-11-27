@@ -1,0 +1,541 @@
+{
+  "id": 128,
+  "title": "MÖVCUD MÜŞTƏRİLƏRLƏ XİDMƏT VƏ MÜNASİBƏTLƏRİN İDARƏ EDİLMƏSİ",
+  "subtitle": "ALM-İMS-BD-005",
+  "width": 6780,
+  "height": 900,
+  "lanes": [
+    {
+      "id": "lane-1794661838824-0",
+      "label": "Ölkədaxili logistika şöbəsi",
+      "y": 20,
+      "h": 390
+    }
+  ],
+  "nodes": [
+    {
+      "id": 1,
+      "type": "pill",
+      "style": "solid",
+      "x": 110,
+      "y": 30,
+      "laneId": "lane-1794661838824-0",
+      "w": 260,
+      "h": 70,
+      "text": "Mövcud müştərilərin siyahısı nəzərdən keçirilir.",
+      "info": {
+        "general": [
+          "Müştəri siyahısının formalaşdırılması və təhlili"
+        ]
+      }
+    },
+    {
+      "id": 2,
+      "type": "rect",
+      "style": "solid",
+      "x": 120,
+      "y": 130,
+      "laneId": "lane-1794661838824-0",
+      "w": 240,
+      "h": 70,
+      "text": "Hər müştəri üzrə göstərilən xidmətlər dəqiqləşdirilir.",
+      "info": {
+        "general": [
+          "Cari xidmət portfelinin nəzərdən keçirilməsi"
+        ]
+      }
+    },
+    {
+      "id": 3,
+      "type": "rect",
+      "style": "solid",
+      "x": 120,
+      "y": 230,
+      "laneId": "lane-1794661838824-0",
+      "w": 240,
+      "h": 70,
+      "text": "Müştəri ilə əlaqə saxlanılır.",
+      "info": {
+        "general": [
+          "İşgüzar kommunikasiyanın qurulması"
+        ]
+      }
+    },
+    {
+      "id": 4,
+      "type": "rect",
+      "style": "solid",
+      "x": 420,
+      "y": 34,
+      "laneId": "lane-1794661838824-0",
+      "w": 240,
+      "h": 70,
+      "text": "Görüş və ya danışıq üçün vaxt razılaşdırılır.",
+      "info": {
+        "general": [
+          "Görüş vaxtının təyin edilməsi"
+        ]
+      }
+    },
+    {
+      "id": 5,
+      "type": "rect",
+      "style": "solid",
+      "x": 420,
+      "y": 130,
+      "laneId": "lane-1794661838824-0",
+      "w": 240,
+      "h": 70,
+      "text": "Görüşdə cari xidmətlər barədə müştərinin rəyi alınır.",
+      "info": {
+        "general": [
+          "Cari xidmətlərlə bağlı rəy və təkliflərin öyrənilməsi"
+        ]
+      }
+    },
+    {
+      "id": 6,
+      "type": "rect",
+      "style": "solid",
+      "x": 420,
+      "y": 230,
+      "laneId": "lane-1794661838824-0",
+      "w": 240,
+      "h": 70,
+      "text": "Müştərinin yaxın dövr üzrə logistika ehtiyacları öyrənilir.",
+      "info": {
+        "general": [
+          "Gələcək dövr üzrə planların dəqiqləşdirilməsi"
+        ]
+      }
+    },
+    {
+      "id": 7,
+      "type": "rect",
+      "style": "solid",
+      "x": 710,
+      "y": 30,
+      "laneId": "lane-1794661838824-0",
+      "w": 240,
+      "h": 70,
+      "text": "Gələcək xidmət tələbləri və gözləntiləri qeyd edilir.",
+      "info": {
+        "general": [
+          "Gözləntilər və tələblərin qeydiyyatı"
+        ]
+      }
+    },
+    {
+      "id": 8,
+      "type": "rect",
+      "style": "solid",
+      "x": 710,
+      "y": 130,
+      "laneId": "lane-1794661838824-0",
+      "w": 240,
+      "h": 70,
+      "text": "Müştərinin xidmətlərdən məmnunluğu öyrənilir.",
+      "info": {
+        "general": [
+          "Məmnunluq səviyyəsinin qiymətləndirilməsi"
+        ]
+      }
+    },
+    {
+      "id": 9,
+      "type": "rect",
+      "style": "solid",
+      "x": 710,
+      "y": 230,
+      "laneId": "lane-1794661838824-0",
+      "w": 240,
+      "h": 70,
+      "text": "Əlavə xidmətə uyğun müştəri ehtiyacları müəyyən edilir.",
+      "info": {
+        "general": [
+          "Kross-satış imkanlarının dəqiqləşdirilməsi"
+        ]
+      }
+    },
+    {
+      "id": 10,
+      "type": "rect",
+      "style": "solid",
+      "x": 1010,
+      "y": 30,
+      "laneId": "lane-1794661838824-0",
+      "w": 240,
+      "h": 80,
+      "text": "Mərkəzin uyğun digər xidmətləri müştəriyə təqdim edilir.",
+      "info": {
+        "general": [
+          "Alternativ və əlavə xidmətlərin təqdimatı"
+        ]
+      }
+    },
+    {
+      "id": 11,
+      "type": "rect",
+      "style": "solid",
+      "x": 1010,
+      "y": 140,
+      "laneId": "lane-1794661838824-0",
+      "w": 240,
+      "h": 70,
+      "text": "Əlavə əməkdaşlıq imkanları müştəri ilə müzakirə edilir.",
+      "info": {
+        "general": [
+          "Əməkdaşlığın genişləndirilməsi müzakirəsi"
+        ]
+      }
+    },
+    {
+      "id": 12,
+      "type": "rect",
+      "style": "solid",
+      "x": 1010,
+      "y": 250,
+      "laneId": "lane-1794661838824-0",
+      "w": 240,
+      "h": 80,
+      "text": "Müştərinin təklif olunan xidmətlər barədə rəyi qeyd edilir.",
+      "info": {
+        "general": [
+          "Müştəri mövqeyinin qeydiyyatı"
+        ]
+      }
+    },
+    {
+      "id": 13,
+      "type": "diamond",
+      "style": "solid",
+      "x": 1380,
+      "y": 24,
+      "laneId": "lane-1794661838824-0",
+      "w": 210,
+      "h": 180,
+      "text": "Müştəri əlavə xidmətlə maraqlanırmı?",
+      "info": {
+        "general": [
+          "Qərar nöqtəsi: Əlavə xidmət marağı"
+        ]
+      }
+    },
+    {
+      "id": "14.1",
+      "type": "rect",
+      "style": "solid",
+      "x": 1365,
+      "y": 260,
+      "laneId": "lane-1794661838824-0",
+      "w": 240,
+      "h": 70,
+      "text": "Maraqlanılan xidmətin növü və həcmi dəqiqləşdirilir.",
+      "info": {
+        "general": [
+          "Əlavə xidmət parametrinin müəyyənləşdirilməsi"
+        ]
+      }
+    },
+    {
+      "id": "14.2",
+      "type": "rect",
+      "style": "solid",
+      "x": 1680,
+      "y": 255,
+      "laneId": "lane-1794661838824-0",
+      "w": 240,
+      "h": 80,
+      "text": "Əlavə xidmət sorğusu satış və müqavilələşmə prosesinə yönləndirilir.",
+      "info": {
+        "general": [
+          "BD-01 satış prosesinə müraciətin ötürülməsi"
+        ]
+      }
+    },
+    {
+      "id": "14.3",
+      "type": "rect",
+      "style": "solid",
+      "x": 2030,
+      "y": 260,
+      "laneId": "lane-1794661838824-0",
+      "w": 240,
+      "h": 70,
+      "text": "Sorğunun icra vəziyyəti müştəri ilə əlaqədə izlənilir.",
+      "info": {
+        "general": [
+          "Satış sorğusunun statusuna nəzarət"
+        ]
+      }
+    },
+    {
+      "id": 15,
+      "type": "rect",
+      "style": "solid",
+      "x": 2240,
+      "y": 70,
+      "laneId": "lane-1794661838824-0",
+      "w": 290,
+      "h": 90,
+      "text": "Mövcud xidmətlər üzrə əməkdaşlığın davamı dəqiqləşdirilir.",
+      "info": {
+        "general": [
+          "Cari xidmətlərin davamlılığının təmin edilməsi"
+        ]
+      }
+    },
+    {
+      "id": 16,
+      "type": "rect",
+      "style": "solid",
+      "x": 2610,
+      "y": 70,
+      "laneId": "lane-1794661838824-0",
+      "w": 250,
+      "h": 90,
+      "text": "Xidmətlə bağlı yaranan məsələlər aidiyyəti bölmələrlə əlaqələndirilir.",
+      "info": {
+        "general": [
+          "Əməliyyat və daxil olan məsələlərin tənzimlənməsi"
+        ]
+      }
+    },
+    {
+      "id": 17,
+      "type": "rect",
+      "style": "solid",
+      "x": 2615,
+      "y": 190,
+      "laneId": "lane-1794661838824-0",
+      "w": 240,
+      "h": 80,
+      "text": "Satışın artırılması və əməkdaşlığın davamı üçün addımlar müəyyən edilir.",
+      "info": {
+        "general": [
+          "Strateji addımların və inkişaf planının müəyyənləşdirilməsi"
+        ]
+      }
+    },
+    {
+      "id": 18,
+      "type": "pill",
+      "style": "solid",
+      "x": 2605,
+      "y": 300,
+      "laneId": "lane-1794661838824-0",
+      "w": 260,
+      "h": 90,
+      "text": "Növbəti əlaqə və inkişaf tədbirləri müştəri üzrə qeyd edilir.",
+      "info": {
+        "general": [
+          "Prosesin yekunu və qeydlərin saxlanılması"
+        ]
+      }
+    }
+  ],
+  "edges": [
+    {
+      "from": 13,
+      "to": "14.1",
+      "s": "bottom",
+      "e": "top",
+      "dashed": false,
+      "via": [
+        {
+          "x": 4170,
+          "y": 225
+        },
+        {
+          "x": 4170,
+          "y": 310
+        },
+        {
+          "x": 4322,
+          "y": 310
+        }
+      ],
+      "viaFor": "4090,60,160,150|4340,275,240,70|bottom|left",
+      "label": "Bəli"
+    },
+    {
+      "from": "14.1",
+      "to": "14.2",
+      "s": "right",
+      "e": "left",
+      "dashed": false,
+      "via": [
+        {
+          "x": 4598,
+          "y": 310
+        },
+        {
+          "x": 4652,
+          "y": 310
+        }
+      ],
+      "viaFor": "4340,275,240,70|4670,270,240,80|right|left"
+    },
+    {
+      "from": "14.2",
+      "to": "14.3",
+      "s": "right",
+      "e": "left",
+      "dashed": false,
+      "via": [
+        {
+          "x": 4928,
+          "y": 310
+        },
+        {
+          "x": 4982,
+          "y": 310
+        }
+      ],
+      "viaFor": "4670,270,240,80|5000,275,240,70|right|left"
+    },
+    {
+      "from": "14.3",
+      "to": 15,
+      "s": "right",
+      "e": "bottom",
+      "dashed": false,
+      "via": [
+        {
+          "x": 5258,
+          "y": 310
+        },
+        {
+          "x": 5450,
+          "y": 310
+        },
+        {
+          "x": 5450,
+          "y": 193
+        }
+      ],
+      "viaFor": "5000,275,240,70|5330,95,240,80|right|bottom"
+    },
+    {
+      "from": 13,
+      "to": 15,
+      "s": "right",
+      "e": "left",
+      "dashed": false,
+      "via": [
+        {
+          "x": 4265,
+          "y": 135
+        },
+        {
+          "x": 5312,
+          "y": 135
+        }
+      ],
+      "viaFor": "4090,60,160,150|5330,95,240,80|right|left",
+      "label": "Xeyr"
+    },
+    {
+      "from": 15,
+      "to": 16,
+      "s": "right",
+      "e": "left",
+      "dashed": false,
+      "via": [
+        {
+          "x": 5588,
+          "y": 135
+        },
+        {
+          "x": 5642,
+          "y": 135
+        }
+      ],
+      "viaFor": "5330,95,240,80|5660,95,240,80|right|left"
+    },
+    {
+      "from": 10,
+      "to": 11,
+      "s": "bottom",
+      "e": "top"
+    },
+    {
+      "from": 11,
+      "to": 12,
+      "s": "bottom",
+      "e": "top"
+    },
+    {
+      "from": 8,
+      "to": 9,
+      "s": "bottom",
+      "e": "top"
+    },
+    {
+      "from": 7,
+      "to": 8,
+      "s": "bottom",
+      "e": "top"
+    },
+    {
+      "from": 4,
+      "to": 5,
+      "s": "bottom",
+      "e": "top"
+    },
+    {
+      "from": 5,
+      "to": 6,
+      "s": "bottom",
+      "e": "top"
+    },
+    {
+      "from": 16,
+      "to": 17,
+      "s": "bottom",
+      "e": "top"
+    },
+    {
+      "from": 17,
+      "to": 18,
+      "s": "bottom",
+      "e": "top"
+    },
+    {
+      "from": 1,
+      "to": 2,
+      "s": "bottom",
+      "e": "top"
+    },
+    {
+      "from": 2,
+      "to": 3,
+      "s": "bottom",
+      "e": "top"
+    },
+    {
+      "from": 3,
+      "to": 4,
+      "s": "right",
+      "e": "left"
+    },
+    {
+      "from": 6,
+      "to": 7,
+      "s": "right",
+      "e": "left"
+    },
+    {
+      "from": 9,
+      "to": 10,
+      "s": "right",
+      "e": "left"
+    },
+    {
+      "from": 12,
+      "to": 13,
+      "s": "right",
+      "e": "left"
+    }
+  ]
+}

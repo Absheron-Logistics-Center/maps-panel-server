@@ -1,0 +1,474 @@
+{
+  "id": 113,
+  "title": "Büdcənin hazırlanması və təsdiqinin təşkili",
+  "subtitle": "HT-01",
+  "width": 6780,
+  "height": 900,
+  "lanes": [
+    {
+      "id": "lane-1794562892023-0",
+      "label": "Hesabatlılıq və təhlil şöbəsi",
+      "y": 20,
+      "h": 490
+    },
+    {
+      "id": "lane-1794562892023-1",
+      "label": "İdarə Heyəti və Maliyyə departamentinin rəhbərliyi",
+      "y": 510,
+      "h": 250
+    },
+    {
+      "id": "lane-1794562892023-2",
+      "label": "Aidiyyəti struktur bölmələr / İRİD",
+      "y": 760,
+      "h": 170
+    }
+  ],
+  "nodes": [
+    {
+      "id": 1,
+      "type": "pill",
+      "style": "solid",
+      "x": 110,
+      "y": 60,
+      "laneId": "lane-1794562892023-0",
+      "w": 300,
+      "h": 120,
+      "text": "Növbəti maliyyə ili üzrə büdcə planlama prosesinin başlanması, iş qrafikinin və məsul şəxslərin müəyyənləşdirilməsi (əsas planlama dövrü: 15 noyabr–15 dekabr).",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 2,
+      "type": "rect",
+      "style": "solid",
+      "x": 120,
+      "y": 220,
+      "laneId": "lane-1794562892023-0",
+      "w": 280,
+      "h": 100,
+      "text": "UDEPAS və 1C sistemlərindən əvvəlki ilin təsdiqlənmiş büdcəsi və faktiki icra göstəricilərinin əldə edilməsi.",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 3,
+      "type": "rect",
+      "style": "solid",
+      "x": 120,
+      "y": 370,
+      "laneId": "lane-1794562892023-0",
+      "w": 280,
+      "h": 100,
+      "text": "Gəlir və xərc maddələri üzrə plan–fakt müqayisəsinin aparılması, davamlı kənarlaşmaların və sabit xərc strukturunun müəyyənləşdirilməsi.",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 4,
+      "type": "rect",
+      "style": "solid",
+      "x": 490,
+      "y": 70,
+      "laneId": "lane-1794562892023-0",
+      "w": 280,
+      "h": 100,
+      "text": "Əvvəlki dövrün təsdiqlənmiş və faktiki göstəriciləri əsasında növbəti il üçün baza büdcənin Excel-də formalaşdırılması.",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 5,
+      "type": "rect",
+      "style": "solid",
+      "x": 490,
+      "y": 570,
+      "laneId": "lane-1794562892023-1",
+      "w": 280,
+      "h": 100,
+      "text": "İdarə Heyətinin maliyyə siyasətinə əsasən növbəti il üçün ümumi və ya maddələr üzrə diferensial artım parametrinin müəyyənləşdirilməsi.",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 6,
+      "type": "rect",
+      "style": "solid",
+      "x": 490,
+      "y": 220,
+      "laneId": "lane-1794562892023-0",
+      "w": 280,
+      "h": 100,
+      "text": "Təsdiq olunmuş artım parametrinin baza büdcəyə tətbiqi və ilkin gəlir–xərc proqnozunun hazırlanması.",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 7,
+      "type": "rect",
+      "style": "solid",
+      "x": 490,
+      "y": 370,
+      "laneId": "lane-1794562892023-0",
+      "w": 280,
+      "h": 100,
+      "text": "İnflyasiya, bazar qiymətləri, xidmət tarifləri, əməkhaqqı fondu, müqavilə öhdəlikləri və strateji prioritetlər üzrə düzəliş ehtiyaclarının təhlili.",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 8,
+      "type": "rect",
+      "style": "solid",
+      "x": 840,
+      "y": 60,
+      "laneId": "lane-1794562892023-0",
+      "w": 280,
+      "h": 120,
+      "text": "Zərurət olduqda yalnız yeni layihələr, xüsusi ehtiyaclar və əsaslandırma tələb edən maddələr üzrə aidiyyəti struktur bölmələrdən əlavə məlumatların istənilməsi.",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 9,
+      "type": "rect",
+      "style": "solid",
+      "x": 840,
+      "y": 810,
+      "laneId": "lane-1794562892023-2",
+      "w": 280,
+      "h": 100,
+      "text": "Tələb olunan xüsusi məlumatların, xərc/gəlir əsaslandırmalarının və təkliflərin Maliyyə departamentinə təqdim edilməsi (sorğu olduqda).",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 10,
+      "type": "rect",
+      "style": "solid",
+      "x": 1180,
+      "y": 60,
+      "laneId": "lane-1794562892023-0",
+      "w": 280,
+      "h": 120,
+      "text": "Daxil olan əsaslandırmaların yoxlanılması; yeni layihə, struktur dəyişikliyi, tarif artımı və optimallaşdırma üzrə korrektələrin büdcə layihəsinə daxil edilməsi.",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 11,
+      "type": "rect",
+      "style": "solid",
+      "x": 1180,
+      "y": 220,
+      "laneId": "lane-1794562892023-0",
+      "w": 280,
+      "h": 120,
+      "text": "Gəlir və xərc maddələrinin vahid illik büdcədə konsolidasiyası, xərc kateqoriyaları üzrə ehtiyatın (tətbiq edilərsə) nəzərə alınması və layihənin yekunlaşdırılması.",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 12,
+      "type": "rect",
+      "style": "solid",
+      "x": 1180,
+      "y": 370,
+      "laneId": "lane-1794562892023-0",
+      "w": 280,
+      "h": 120,
+      "text": "Konsolidasiya edilmiş büdcə layihəsinin daxili nəzərdən keçirilməsi, hesablamaların və əsaslandırmaların yoxlanılması, təqdimatın hazırlanması.",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 13,
+      "type": "rect",
+      "style": "solid",
+      "x": 1180,
+      "y": 595,
+      "laneId": "lane-1794562892023-1",
+      "w": 280,
+      "h": 100,
+      "text": "Yekun büdcə layihəsinin və əsaslandırıcı materialların müzakirə və təsdiq üçün İdarə Heyətinə təqdim edilməsi.",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 14,
+      "type": "diamond",
+      "style": "solid",
+      "x": 1570,
+      "y": 550,
+      "laneId": "lane-1794562892023-1",
+      "w": 160,
+      "h": 190,
+      "text": "Təqdim edilmiş növbəti il büdcə layihəsi təsdiq edilirmi?",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 15,
+      "type": "pill",
+      "style": "stroke",
+      "x": 1520,
+      "y": 70,
+      "laneId": "lane-1794562892023-0",
+      "w": 260,
+      "h": 90,
+      "text": "İdarə Heyətinin iradlarına uyğun büdcə layihəsinin dəqiqləşdirilməsi və yenidən təsdiq üçün təqdim edilməsi.",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 16,
+      "type": "rect",
+      "style": "solid",
+      "x": 1870,
+      "y": 70,
+      "laneId": "lane-1794562892023-0",
+      "w": 280,
+      "h": 100,
+      "text": "İdarə Heyətinin təsdiq qərarının əldə edilməsi, təsdiqlənmiş büdcənin yekun versiyasının və maliyyə limitlərinin rəsmiləşdirilməsi.",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 17,
+      "type": "rect",
+      "style": "solid",
+      "x": 1870,
+      "y": 230,
+      "laneId": "lane-1794562892023-0",
+      "w": 280,
+      "h": 100,
+      "text": "Təsdiqlənmiş büdcə maddələrinin və limitlərinin 1C proqramının «Büdcə» moduluna daxil edilməsi və ilkin uyğunluğunun yoxlanılması.",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 18,
+      "type": "rect",
+      "style": "solid",
+      "x": 1870,
+      "y": 790,
+      "laneId": "lane-1794562892023-2",
+      "w": 280,
+      "h": 120,
+      "text": "Təsdiqlənmiş büdcənin və struktur bölmələrə aid limitlərin məlumat üçün təqdim edilməsi, sənəd dövriyyəsi qaydasında çatdırılmasının təmin olunması.",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 19,
+      "type": "pill",
+      "style": "solid",
+      "x": 2210,
+      "y": 350,
+      "laneId": "lane-1794562892023-0",
+      "w": 300,
+      "h": 120,
+      "text": "Büdcə layihəsi, təsdiq sənədləri və yekun versiyanın arxivləşdirilməsi; təsdiqlənmiş plan məlumatlarının HT-02 «Büdcə icrasının monitorinqi» prosesinə ötürülməsi.",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    }
+  ],
+  "edges": [
+    {
+      "from": 13,
+      "to": 14,
+      "s": "right",
+      "e": "left",
+      "dashed": false,
+      "via": [
+        {
+          "x": 4748,
+          "y": 355
+        },
+        {
+          "x": 4855,
+          "y": 355
+        }
+      ],
+      "viaFor": "4490,305,240,100|4870,260,160,190|right|left"
+    },
+    {
+      "from": 14,
+      "to": 15,
+      "s": "top",
+      "e": "bottom",
+      "dashed": false,
+      "label": "Xeyr"
+    },
+    {
+      "from": 14,
+      "to": 16,
+      "s": "right",
+      "e": "left",
+      "dashed": false,
+      "via": [
+        {
+          "x": 5045,
+          "y": 355
+        },
+        {
+          "x": 5152,
+          "y": 355
+        },
+        {
+          "x": 5152,
+          "y": 120
+        }
+      ],
+      "viaFor": "4870,260,160,190|5170,70,280,100|right|left",
+      "label": "Bəli"
+    },
+    {
+      "from": 18,
+      "to": 19,
+      "s": "right",
+      "e": "bottom"
+    },
+    {
+      "from": 17,
+      "to": 18,
+      "s": "bottom",
+      "e": "top"
+    },
+    {
+      "from": 16,
+      "to": 17,
+      "s": "bottom",
+      "e": "top"
+    },
+    {
+      "from": 1,
+      "to": 2,
+      "s": "bottom",
+      "e": "top"
+    },
+    {
+      "from": 2,
+      "to": 3,
+      "s": "bottom",
+      "e": "top"
+    },
+    {
+      "from": 3,
+      "to": 4,
+      "s": "right",
+      "e": "left"
+    },
+    {
+      "from": 4,
+      "to": 6,
+      "s": "bottom",
+      "e": "top"
+    },
+    {
+      "from": 6,
+      "to": 7,
+      "s": "bottom",
+      "e": "top"
+    },
+    {
+      "from": 7,
+      "to": 5,
+      "s": "bottom",
+      "e": "top"
+    },
+    {
+      "from": 5,
+      "to": 8,
+      "s": "right",
+      "e": "left"
+    },
+    {
+      "from": 8,
+      "to": 9,
+      "s": "bottom",
+      "e": "top"
+    },
+    {
+      "from": 9,
+      "to": 10,
+      "s": "right",
+      "e": "left"
+    },
+    {
+      "from": 10,
+      "to": 11,
+      "s": "bottom",
+      "e": "top"
+    },
+    {
+      "from": 11,
+      "to": 12,
+      "s": "bottom",
+      "e": "top"
+    },
+    {
+      "from": 12,
+      "to": 13,
+      "s": "bottom",
+      "e": "top"
+    }
+  ]
+}

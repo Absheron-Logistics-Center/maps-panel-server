@@ -17,7 +17,7 @@ Owner: Kenan Musali (he is the "developer" account). Sections:
 | Vəzifə təlimatları | `jobs` | Job descriptions per Struktur vahidi / bölmə / Vəzifə + hesabat |
 
 It runs in two places that share **one MongoDB**:
-1. **Vercel** (deployed by GitHub push).
+1. **Vercel** (deployed by GitHub push). Repo: https://github.com/Absheron-Logistics-Center/maps-panel-server
 2. **The owner's own Windows server** (`172.25.60.81`, served under `/maps-panel`, Windows service
    `MapsPanel`). This one is updated with **update zips** through the in-app updater (see below).
 
@@ -100,6 +100,7 @@ mirrors to `data/` and keeps working from disk if Mongo is down.
 | Screen time, logins/logouts, developer dashboard | `ActivityCenter.jsx`, `activity.css`, `backend/routes/activity.js` |
 | Accounts + İstifadəçi access picker | `AccountsCenter.jsx`, `routes/users.js`, `access.js` |
 | Updates UI, role badge | `UpdateCenter.jsx` |
+| "GitHub-a göndər" (developer, own server: code + data to the repo, token in `.mp-secrets/`) | `services/githubPush.js`, `routes/system.js`, `GithubSection` in `UpdateCenter.jsx` |
 | Animations | `lib/motion.js`, `feel/feel.js` |
 | UI text editor | `build/autoLabels.js`, `labels/AutoLabel.jsx`, `routes/labels.js` |
 
@@ -130,8 +131,8 @@ mirrors to `data/` and keeps working from disk if Mongo is down.
   stored per day per user in `data/activity/<date>__<user>.json`.
 
 ## "Yeniliklər" tour (WhatsNew.jsx): update it with every FEATURE release
-After an update each login sees a large window once, one page per NEW FEATURE (never bug fixes;
-the owner was explicit). When you add features:
+After an update each admin/developer login sees a large window once, one page per NEW FEATURE
+(never bug fixes; the owner was explicit). İstifadəçi (viewer) and editor_2 accounts never get it. When you add features:
 1. Render a picture of the real screen for each new feature with Playwright on the test copy
    (viewport 1500x900, deviceScaleFactor 2), crop to a 5:3 area and resize to exactly 1200x720 JPEG
    (PIL, quality ~84). Never use the owner's own screenshots. Save in `frontend/src/assets/whatsnew/`.

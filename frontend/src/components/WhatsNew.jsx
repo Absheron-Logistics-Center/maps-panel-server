@@ -2,12 +2,12 @@
 // NEW FEATURES once (bug fixes are not shown here). One page per feature, each
 // with a picture of the real screen, all the same size. Each login sees it once
 // per tour (remembered in this browser); "Keç" closes it for good.
+// Shown to admins and the developer only (the owner's wish), never to İstifadəçi accounts.
 //
 // To show a new tour later: add pages, and change TOUR_ID.
 import { useEffect, useMemo, useState, useCallback } from 'react';
 import { createPortal } from 'react-dom';
 import { X, ChevronLeft, ChevronRight, Sparkles } from 'lucide-react';
-import { canList, canHesabat } from '../access.js';
 
 import imgPresence from '../assets/whatsnew/presence.jpg';
 import imgLive from '../assets/whatsnew/livewatch.jpg';
@@ -22,9 +22,11 @@ const TOUR_ID = 'v1.5';
 const KEY = u => `mp-whatsnew:${u || 'anon'}`;
 
 // who: 'all' | 'admin' (admins and the developer) | a function(role) => bool
+// Only admins and the developer get the tour: İstifadəçi (viewer) and text-editor
+// accounts never see it (the pictures show the admin screen they do not have).
 const PAGES = [
   {
-    id: 'presence', who: 'all', img: imgPresence,
+    id: 'presence', who: 'admin', img: imgPresence,
     title: 'Kim haradadır, canlı görün',
     text: 'Başqalarının siçanı sizin ekranınızda da görünür. Kimsə diaqram açanda siyahıda həmin diaqram (bağlı qovluqdadırsa, qovluq) onun rəngində işıqlanır və "diaqramı açıb" yazılır. Açdıqları menyu və pəncərələr də sizdə görünür.'
   },
@@ -34,7 +36,7 @@ const PAGES = [
     text: 'Kiminsə adına (siçanın altında və ya "diaqramı açıb" yazısına) basın: onun ekranı canlı açılır, nə etdiyini addım-addım görürsünüz. Yalnız baxmaq olur, heç nə klikləmək olmur. Həmin adamın küncündə "Ekranınız canlı göstərilir" yazısı çıxır.'
   },
   {
-    id: 'hesabat', who: role => role !== 'editor_2' && canList('diagrams') && canHesabat('diagrams'), img: imgHesabat,
+    id: 'hesabat', who: 'admin', img: imgHesabat,
     title: 'Yalnız bir qovluğun hesabatı',
     text: 'Qovluğun ⋯ menyusundan yalnız həmin qovluğun hesabatını Excel və ya Word olaraq yükləyin. Bir neçə qovluq və diaqram seçəndə aşağıdakı paneldə "Hesabat (Excel)" düyməsi hamısını bir faylda verir.'
   },
@@ -72,7 +74,8 @@ function pagesFor(role) {
 }
 
 export function shouldShowWhatsNew(user) {
-  if (!user) return false;
+  // only admins and the developer: İstifadəçi and text-editor accounts never get the tour
+  if (!user || user.role !== 'admin') return false;
   try { return localStorage.getItem(KEY(user.username)) !== TOUR_ID && pagesFor(user.role).length > 0; }
   catch { return false; }
 }

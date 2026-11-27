@@ -1,0 +1,515 @@
+{
+  "id": 119,
+  "title": "ƏMƏLİYYAT VƏ XİDMƏT GƏLİRLƏRİNİN TAMLIĞININ VƏ TARİFLƏRƏ UYĞUNLUĞUNUN YOXLANILMASI",
+  "subtitle": "ALM-İMS-BAD-007",
+  "width": 8200,
+  "height": 900,
+  "lanes": [
+    {
+      "id": "lane-1794635900147-0",
+      "label": "MD / Büdcə və hesabatlıq şöbəsi  müdiri ",
+      "y": 20,
+      "h": 160
+    },
+    {
+      "id": "lane-1794635900147-1",
+      "label": "MD / Büdcə və hesabatlıq şöbəsi  əməkdaşı",
+      "y": 180,
+      "h": 280
+    },
+    {
+      "id": "lane-1794635900147-2",
+      "label": "MD / Mühasibatlıq şöbəsi",
+      "y": 460,
+      "h": 164
+    },
+    {
+      "id": "lane-1794635900147-3",
+      "label": "Aidiyyəti struktur bölmələr",
+      "y": 624,
+      "h": 340
+    }
+  ],
+  "nodes": [
+    {
+      "id": 1,
+      "type": "pill",
+      "style": "solid",
+      "x": 110,
+      "y": 60,
+      "laneId": "lane-1794635900147-0",
+      "w": 300,
+      "h": 100,
+      "text": "Xidmət gəlirlərinin yoxlanılması prosesinin başlanması, hesabat dövrünün, əhatə dairəsinin və məsul icraçıların müəyyənləşdirilməsi",
+      "info": {
+        "general": [
+          "İcraçı: Hesabatlılıq və təhlil şöbəsinin müdiri"
+        ]
+      }
+    },
+    {
+      "id": 2,
+      "type": "rect",
+      "style": "solid",
+      "x": 120,
+      "y": 484,
+      "laneId": "lane-1794635900147-2",
+      "w": 280,
+      "h": 100,
+      "text": "Hesabat dövrü üzrə uçota alınmış xidmət gəlirlərinin və müştərilər üzrə hesablaşma məlumatlarının təqdim edilməsi",
+      "info": {
+        "general": [
+          "İcraçı: Mühasibatlıq şöbəsi"
+        ]
+      }
+    },
+    {
+      "id": 3,
+      "type": "rect",
+      "style": "solid",
+      "x": 120,
+      "y": 654,
+      "laneId": "lane-1794635900147-3",
+      "w": 280,
+      "h": 120,
+      "text": "Vaqon və konteynerlərin qəbulu, boşaldılması, yüklənməsi, saxlanılması və digər əməliyyatlar üzrə sistem və faktiki məlumatların təqdim edilməsi",
+      "info": {
+        "general": [
+          "İcraçı: Dəmir yolu və konteyner əməliyyatlarına məsul struktur bölmə"
+        ]
+      }
+    },
+    {
+      "id": 4,
+      "type": "rect",
+      "style": "solid",
+      "x": 120,
+      "y": 824,
+      "laneId": "lane-1794635900147-3",
+      "w": 280,
+      "h": 110,
+      "text": "Yükləmə-boşaltma, əl yükü və digər terminal xidmətləri üzrə faktiki əməliyyat həcmlərinin təqdim edilməsi",
+      "info": {
+        "general": [
+          "İcraçı: Yük əməliyyatlarına məsul struktur bölmə"
+        ]
+      }
+    },
+    {
+      "id": 5,
+      "type": "rect",
+      "style": "solid",
+      "x": 460,
+      "y": 654,
+      "laneId": "lane-1794635900147-3",
+      "w": 290,
+      "h": 120,
+      "text": "Daxili və beynəlxalq yükdaşıma xidmətləri üzrə icra edilmiş sifarişlərin və müvafiq xidmət məlumatlarının təqdim edilməsi",
+      "info": {
+        "general": [
+          "İcraçı: Daşıma əməliyyatlarına məsul struktur bölmə"
+        ]
+      }
+    },
+    {
+      "id": 6,
+      "type": "rect",
+      "style": "solid",
+      "x": 460,
+      "y": 824,
+      "laneId": "lane-1794635900147-3",
+      "w": 290,
+      "h": 120,
+      "text": "Ofis, anbar və Biznes Park üzrə icarə müqavilələrinin, istifadə müddətlərinin və faktiki istifadə göstəricilərinin təqdim edilməsi",
+      "info": {
+        "general": [
+          "İcraçı: İcarə və əmlakın idarə edilməsinə məsul struktur bölmə"
+        ]
+      }
+    },
+    {
+      "id": 7,
+      "type": "rect",
+      "style": "solid",
+      "x": 800,
+      "y": 654,
+      "laneId": "lane-1794635900147-3",
+      "w": 290,
+      "h": 120,
+      "text": "Yük və minik avtomobillərinin giriş-çıxış sayı, dayanma müddəti və göstərilmiş parkinq xidmətlərinə dair məlumatların təqdim edilməsi",
+      "info": {
+        "general": [
+          "İcraçı: TIR park və parkinq əməliyyatlarına məsul struktur bölmə"
+        ]
+      }
+    },
+    {
+      "id": 8,
+      "type": "rect",
+      "style": "solid",
+      "x": 800,
+      "y": 824,
+      "laneId": "lane-1794635900147-3",
+      "w": 290,
+      "h": 120,
+      "text": "Xidmət sifarişlərinin, faktiki icra statuslarının və digər gəlir yaradan əməliyyatların məlumatlarının təqdim edilməsi",
+      "info": {
+        "general": [
+          "İcraçı: Vahid Pəncərə / Aidiyyəti struktur bölmələr"
+        ]
+      }
+    },
+    {
+      "id": 9,
+      "type": "rect",
+      "style": "solid",
+      "x": 1140,
+      "y": 654,
+      "laneId": "lane-1794635900147-3",
+      "w": 300,
+      "h": 120,
+      "text": "Qüvvədə olan tariflərin, müqavilə qiymətlərinin, təsdiqlənmiş güzəştlərin və cərimə şərtlərinin təqdim edilməsi",
+      "info": {
+        "general": [
+          "İcraçı: Kommersiya / Aidiyyəti struktur bölmələr"
+        ]
+      }
+    },
+    {
+      "id": 10,
+      "type": "rect",
+      "style": "solid",
+      "x": 1140,
+      "y": 484,
+      "laneId": "lane-1794635900147-2",
+      "w": 300,
+      "h": 120,
+      "text": "Hesablanmış gəlirlər, elektron qaimələr, düzəliş və ləğv sənədləri üzrə məlumatların təqdim edilməsi",
+      "info": {
+        "general": [
+          "İcraçı: Mühasibatlıq şöbəsi"
+        ]
+      }
+    },
+    {
+      "id": 11,
+      "type": "rect",
+      "style": "solid",
+      "x": 1490,
+      "y": 200,
+      "laneId": "lane-1794635900147-1",
+      "w": 280,
+      "h": 100,
+      "text": "Bütün məlumatların xidmət növü, müştəri, sifariş, müqavilə, tarix və əməliyyat həcmi üzrə vahid nəzarət reyestrində birləşdirilməsi",
+      "info": {
+        "general": [
+          "İcraçı: Hesabatlılıq və təhlil şöbəsi"
+        ]
+      }
+    },
+    {
+      "id": 12,
+      "type": "rect",
+      "style": "solid",
+      "x": 1490,
+      "y": 340,
+      "laneId": "lane-1794635900147-1",
+      "w": 280,
+      "h": 100,
+      "text": "Əməliyyat məlumatlarının tamlığının, təkrar qeydlərin və ləğv edilmiş əməliyyatların düzgün əks etdirilməsinin yoxlanılması",
+      "info": {
+        "general": [
+          "İcraçı: Hesabatlılıq və təhlil şöbəsi"
+        ]
+      }
+    },
+    {
+      "id": 13,
+      "type": "rect",
+      "style": "solid",
+      "x": 1830,
+      "y": 200,
+      "laneId": "lane-1794635900147-1",
+      "w": 280,
+      "h": 100,
+      "text": "Faktiki icra edilmiş xidmətlərin sifariş və hesablaşma sənədləri ilə qarşılaşdırılması, hesablanmamış xidmətlərin müəyyənləşdirilməsi",
+      "info": {
+        "general": [
+          "İcraçı: Hesabatlılıq və təhlil şöbəsi"
+        ]
+      }
+    },
+    {
+      "id": 14,
+      "type": "rect",
+      "style": "solid",
+      "x": 1830,
+      "y": 340,
+      "laneId": "lane-1794635900147-1",
+      "w": 280,
+      "h": 100,
+      "text": "Hər xidmətə uyğun qüvvədə olan tarifin, müqavilə qiymətinin və təsdiqlənmiş güzəşt şərtlərinin müəyyənləşdirilməsi",
+      "info": {
+        "general": [
+          "İcraçı: Hesabatlılıq və təhlil şöbəsi"
+        ]
+      }
+    },
+    {
+      "id": 15,
+      "type": "rect",
+      "style": "solid",
+      "x": 2170,
+      "y": 200,
+      "laneId": "lane-1794635900147-1",
+      "w": 280,
+      "h": 100,
+      "text": "Xidmətlərin sayı, həcmi, çəkisi, sahəsi və ya müddəti əsasında tətbiq olunan tariflər üzrə hesablanmalı əsas gəlirin müəyyənləşdirilməsi",
+      "info": {
+        "general": [
+          "İcraçı: Hesabatlılıq və təhlil şöbəsi"
+        ]
+      }
+    },
+    {
+      "id": 16,
+      "type": "rect",
+      "style": "solid",
+      "x": 2170,
+      "y": 340,
+      "laneId": "lane-1794635900147-1",
+      "w": 280,
+      "h": 80,
+      "text": "Əlavə xidmət, saxlanma və cərimə məbləğlərinin, həmçinin təsdiqlənmiş güzəşt və düzəlişlərin nəzərə alınması",
+      "info": {
+        "general": [
+          "İcraçı: Hesabatlılıq və təhlil şöbəsi"
+        ]
+      }
+    },
+    {
+      "id": 17,
+      "type": "rect",
+      "style": "solid",
+      "x": 2500,
+      "y": 200,
+      "laneId": "lane-1794635900147-1",
+      "w": 280,
+      "h": 100,
+      "text": "Hesablanmalı yekun xidmət gəlirlərinin faktiki hesablanmış və uçota alınmış gəlirlərlə müqayisəsi",
+      "info": {
+        "general": [
+          "İcraçı: Hesabatlılıq və təhlil şöbəsi"
+        ]
+      }
+    },
+    {
+      "id": 18,
+      "type": "rect",
+      "style": "solid",
+      "x": 2500,
+      "y": 340,
+      "laneId": "lane-1794635900147-1",
+      "w": 280,
+      "h": 100,
+      "text": "Hesablanmamış xidmətlərin, tarif fərqlərinin, səhv güzəştlərin, cərimə və digər gəlir uyğunsuzluqlarının müəyyənləşdirilməsi",
+      "info": {
+        "general": [
+          "İcraçı: Hesabatlılıq və təhlil şöbəsi"
+        ]
+      }
+    },
+    {
+      "id": 19,
+      "type": "rect",
+      "style": "solid",
+      "x": 2840,
+      "y": 200,
+      "laneId": "lane-1794635900147-1",
+      "w": 280,
+      "h": 100,
+      "text": "Müəyyən edilmiş fərqlərin səbəblərinin araşdırılması və təsdiqedici sənədlər əsasında dəqiqləşdirilməsi",
+      "info": {
+        "general": [
+          "İcraçı: Hesabatlılıq və təhlil şöbəsi / Aidiyyəti struktur bölmələr"
+        ]
+      }
+    },
+    {
+      "id": 20,
+      "type": "rect",
+      "style": "solid",
+      "x": 2840,
+      "y": 330,
+      "laneId": "lane-1794635900147-1",
+      "w": 280,
+      "h": 100,
+      "text": "Əsaslandırılmış düzəlişlərin müvafiq icraçılara yönləndirilməsi, icra statuslarının izlənilməsi və nəticələrin üzləşdirilməsi",
+      "info": {
+        "general": [
+          "İcraçı: Hesabatlılıq və təhlil şöbəsi / Mühasibatlıq şöbəsi / Aidiyyəti bölmələr"
+        ]
+      }
+    },
+    {
+      "id": 21,
+      "type": "rect",
+      "style": "solid",
+      "x": 3160,
+      "y": 200,
+      "laneId": "lane-1794635900147-1",
+      "w": 330,
+      "h": 100,
+      "text": "Xidmət növləri üzrə yoxlama nəticələrinin, aşkar edilmiş fərqlərin və mümkün gəlir itkilərinin əks olunduğu yekun nəzarət hesabatının hazırlanması",
+      "info": {
+        "general": [
+          "İcraçı: Hesabatlılıq və təhlil şöbəsi"
+        ]
+      }
+    },
+    {
+      "id": 22,
+      "type": "pill",
+      "style": "solid",
+      "x": 3150,
+      "y": 30,
+      "laneId": "lane-1794635900147-0",
+      "w": 350,
+      "h": 100,
+      "text": "Nəzarət hesabatının yoxlanılması, rəhbərliyə təqdim edilməsi, icrası tamamlanmamış tədbirlərin izlənilməsi və sənədlərin arxivləşdirilməsi",
+      "info": {
+        "general": [
+          "İcraçı: Hesabatlılıq və təhlil şöbəsinin müdiri / Maliyyə departamentinin rəhbəri"
+        ]
+      }
+    }
+  ],
+  "edges": [
+    {
+      "from": 1,
+      "to": 2,
+      "s": "bottom",
+      "e": "top"
+    },
+    {
+      "from": 2,
+      "to": 3,
+      "s": "bottom",
+      "e": "top"
+    },
+    {
+      "from": 3,
+      "to": 4,
+      "s": "bottom",
+      "e": "top"
+    },
+    {
+      "from": 4,
+      "to": 5,
+      "s": "right",
+      "e": "left"
+    },
+    {
+      "from": 5,
+      "to": 6,
+      "s": "bottom",
+      "e": "top"
+    },
+    {
+      "from": 6,
+      "to": 7,
+      "s": "right",
+      "e": "left"
+    },
+    {
+      "from": 7,
+      "to": 8,
+      "s": "bottom",
+      "e": "top"
+    },
+    {
+      "from": 8,
+      "to": 9,
+      "s": "right",
+      "e": "left"
+    },
+    {
+      "from": 9,
+      "to": 10,
+      "s": "top",
+      "e": "bottom"
+    },
+    {
+      "from": 10,
+      "to": 11,
+      "s": "top",
+      "e": "left"
+    },
+    {
+      "from": 11,
+      "to": 12,
+      "s": "bottom",
+      "e": "top"
+    },
+    {
+      "from": 12,
+      "to": 13,
+      "s": "right",
+      "e": "left"
+    },
+    {
+      "from": 13,
+      "to": 14,
+      "s": "bottom",
+      "e": "top"
+    },
+    {
+      "from": 14,
+      "to": 15,
+      "s": "right",
+      "e": "left"
+    },
+    {
+      "from": 15,
+      "to": 16,
+      "s": "bottom",
+      "e": "top"
+    },
+    {
+      "from": 16,
+      "to": 17,
+      "s": "right",
+      "e": "left"
+    },
+    {
+      "from": 17,
+      "to": 18,
+      "s": "bottom",
+      "e": "top"
+    },
+    {
+      "from": 18,
+      "to": 19,
+      "s": "right",
+      "e": "left"
+    },
+    {
+      "from": 19,
+      "to": 20,
+      "s": "bottom",
+      "e": "top"
+    },
+    {
+      "from": 20,
+      "to": 21,
+      "s": "right",
+      "e": "left"
+    },
+    {
+      "from": 21,
+      "to": 22,
+      "s": "top",
+      "e": "bottom"
+    }
+  ]
+}

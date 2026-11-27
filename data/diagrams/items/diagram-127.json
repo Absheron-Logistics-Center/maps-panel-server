@@ -1,0 +1,547 @@
+{
+  "id": 127,
+  "title": "MÜŞTƏRİ PORTFELİNİN VƏ SATIŞ NƏTİCƏLƏRİNİN MONİTORİNQİ",
+  "subtitle": "ALM-İMS-BD-004",
+  "width": 6780,
+  "height": 900,
+  "lanes": [
+    {
+      "id": "lane-1794661398507-0",
+      "label": "Ölkədaxili logistika şöbəsi",
+      "y": 20,
+      "h": 390
+    },
+    {
+      "id": "lane-1794661398507-1",
+      "label": "Biznes departamentinin direktoru",
+      "y": 410,
+      "h": 160
+    }
+  ],
+  "nodes": [
+    {
+      "id": 1,
+      "type": "pill",
+      "style": "solid",
+      "x": 110,
+      "y": 50,
+      "laneId": "lane-1794661398507-0",
+      "w": 260,
+      "h": 90,
+      "text": "Mövcud müştərilərin məlumatlarını bazaya daxil edilir.",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 2,
+      "type": "rect",
+      "style": "solid",
+      "x": 120,
+      "y": 170,
+      "laneId": "lane-1794661398507-0",
+      "w": 240,
+      "h": 70,
+      "text": "Potensial müştərilər barədə məlumatlar bazaya əlavə edilir.",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 3,
+      "type": "rect",
+      "style": "solid",
+      "x": 120,
+      "y": 300,
+      "laneId": "lane-1794661398507-0",
+      "w": 240,
+      "h": 70,
+      "text": "Müştəri əlaqə məlumatları yoxlanılır və yenilənir.",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 4,
+      "type": "rect",
+      "style": "solid",
+      "x": 460,
+      "y": 60,
+      "laneId": "lane-1794661398507-0",
+      "w": 240,
+      "h": 80,
+      "text": "Göndərilmiş kommersiya təklifləri müştərilər üzrə qeyd edilir.",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 5,
+      "type": "rect",
+      "style": "solid",
+      "x": 460,
+      "y": 170,
+      "laneId": "lane-1794661398507-0",
+      "w": 240,
+      "h": 70,
+      "text": "Bağlanmış müqavilələrin məlumatları qeyd edilir.",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 6,
+      "type": "rect",
+      "style": "solid",
+      "x": 460,
+      "y": 300,
+      "laneId": "lane-1794661398507-0",
+      "w": 240,
+      "h": 70,
+      "text": "Göstərilən xidmətlər üzrə satış məlumatları uçota alınır.",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 7,
+      "type": "rect",
+      "style": "solid",
+      "x": 760,
+      "y": 65,
+      "laneId": "lane-1794661398507-0",
+      "w": 240,
+      "h": 70,
+      "text": "Satış məlumatları müştərilər üzrə qruplaşdırılır.",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 8,
+      "type": "rect",
+      "style": "solid",
+      "x": 760,
+      "y": 170,
+      "laneId": "lane-1794661398507-0",
+      "w": 240,
+      "h": 80,
+      "text": "Satış məlumatları xidmət istiqamətləri üzrə qruplaşdırılır.",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 9,
+      "type": "rect",
+      "style": "solid",
+      "x": 760,
+      "y": 300,
+      "laneId": "lane-1794661398507-0",
+      "w": 240,
+      "h": 70,
+      "text": "Hesabat dövrü üzrə satış həcmləri hesablanır.",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 10,
+      "type": "rect",
+      "style": "solid",
+      "x": 1070,
+      "y": 65,
+      "laneId": "lane-1794661398507-0",
+      "w": 240,
+      "h": 70,
+      "text": "Hər müştəri üzrə satış nəticələri çıxarılır.",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 11,
+      "type": "rect",
+      "style": "solid",
+      "x": 1070,
+      "y": 170,
+      "laneId": "lane-1794661398507-0",
+      "w": 240,
+      "h": 70,
+      "text": "Xidmət istiqamətləri üzrə satış nəticələri çıxarılır.",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 12,
+      "type": "rect",
+      "style": "solid",
+      "x": 1070,
+      "y": 295,
+      "laneId": "lane-1794661398507-0",
+      "w": 240,
+      "h": 80,
+      "text": "Satış nəticələri müəyyən edilmiş hədəflərlə müqayisə edilir.",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 13,
+      "type": "diamond",
+      "style": "solid",
+      "x": 1400,
+      "y": 60,
+      "laneId": "lane-1794661398507-0",
+      "w": 200,
+      "h": 200,
+      "text": "Satış nəticələrində hədəfdən kənarlaşma varmı?",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": "14.1",
+      "type": "rect",
+      "style": "solid",
+      "x": 1380,
+      "y": 310,
+      "laneId": "lane-1794661398507-0",
+      "w": 240,
+      "h": 70,
+      "text": "Hədəfdən kənarlaşan göstəricilər ayrılır.",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": "14.2",
+      "type": "rect",
+      "style": "solid",
+      "x": 1690,
+      "y": 305,
+      "laneId": "lane-1794661398507-0",
+      "w": 240,
+      "h": 80,
+      "text": "Kənarlaşma səbəbləri satış məlumatları əsasında təhlil edilir.",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": "14.3",
+      "type": "rect",
+      "style": "solid",
+      "x": 1990,
+      "y": 300,
+      "laneId": "lane-1794661398507-0",
+      "w": 250,
+      "h": 90,
+      "text": "Kənarlaşmalar üzrə qısa təkliflər hazırlanır.",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 15,
+      "type": "rect",
+      "style": "solid",
+      "x": 2210,
+      "y": 125,
+      "laneId": "lane-1794661398507-0",
+      "w": 240,
+      "h": 70,
+      "text": "Satış göstəriciləri və təhlil nəticələri ümumiləşdirilir.",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 16,
+      "type": "rect",
+      "style": "solid",
+      "x": 2560,
+      "y": 120,
+      "laneId": "lane-1794661398507-0",
+      "w": 240,
+      "h": 80,
+      "text": "Dövri satış hesabatı hazırlanaraq departament direktoruna təqdim edilir.",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 17,
+      "type": "rect",
+      "style": "solid",
+      "x": 2770,
+      "y": 430,
+      "laneId": "lane-1794661398507-1",
+      "w": 240,
+      "h": 80,
+      "text": "Satış nəticələri barədə hesabat müvafiq rəhbərliyə təqdim edilir.",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 18,
+      "type": "pill",
+      "style": "solid",
+      "x": 2960,
+      "y": 120,
+      "laneId": "lane-1794661398507-0",
+      "w": 260,
+      "h": 90,
+      "text": "Aylıq satış nəticələri KPI hesablanması üçün aidiyyəti departamentə ötürülür.",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    }
+  ],
+  "edges": [
+    {
+      "from": 13,
+      "to": "14.1",
+      "s": "bottom",
+      "e": "top",
+      "dashed": false,
+      "via": [
+        {
+          "x": 4170,
+          "y": 245
+        },
+        {
+          "x": 4170,
+          "y": 330
+        },
+        {
+          "x": 4322,
+          "y": 330
+        }
+      ],
+      "viaFor": "4090,60,160,170|4340,295,240,70|bottom|left",
+      "label": "Bəli"
+    },
+    {
+      "from": 13,
+      "to": 15,
+      "s": "right",
+      "e": "left",
+      "dashed": false,
+      "via": [
+        {
+          "x": 4265,
+          "y": 145
+        },
+        {
+          "x": 5312,
+          "y": 145
+        }
+      ],
+      "viaFor": "4090,60,160,170|5330,110,240,70|right|left",
+      "label": "Xeyr"
+    },
+    {
+      "from": "14.1",
+      "to": "14.2",
+      "s": "right",
+      "e": "left",
+      "dashed": false,
+      "via": [
+        {
+          "x": 4598,
+          "y": 330
+        },
+        {
+          "x": 4652,
+          "y": 330
+        }
+      ],
+      "viaFor": "4340,295,240,70|4670,290,240,80|right|left"
+    },
+    {
+      "from": "14.2",
+      "to": "14.3",
+      "s": "right",
+      "e": "left",
+      "dashed": false,
+      "via": [
+        {
+          "x": 4928,
+          "y": 330
+        },
+        {
+          "x": 4982,
+          "y": 330
+        }
+      ],
+      "viaFor": "4670,290,240,80|5000,295,240,70|right|left"
+    },
+    {
+      "from": "14.3",
+      "to": 15,
+      "s": "right",
+      "e": "bottom",
+      "dashed": false,
+      "via": [
+        {
+          "x": 5258,
+          "y": 330
+        },
+        {
+          "x": 5450,
+          "y": 330
+        },
+        {
+          "x": 5450,
+          "y": 198
+        }
+      ],
+      "viaFor": "5000,295,240,70|5330,110,240,70|right|bottom"
+    },
+    {
+      "from": 15,
+      "to": 16,
+      "s": "right",
+      "e": "left",
+      "dashed": false,
+      "via": [
+        {
+          "x": 5588,
+          "y": 145
+        },
+        {
+          "x": 5642,
+          "y": 145
+        }
+      ],
+      "viaFor": "5330,110,240,70|5660,105,240,80|right|left"
+    },
+    {
+      "from": 1,
+      "to": 2,
+      "s": "bottom",
+      "e": "top"
+    },
+    {
+      "from": 2,
+      "to": 3,
+      "s": "bottom",
+      "e": "top"
+    },
+    {
+      "from": 3,
+      "to": 4,
+      "s": "right",
+      "e": "left"
+    },
+    {
+      "from": 4,
+      "to": 5,
+      "s": "bottom",
+      "e": "top"
+    },
+    {
+      "from": 5,
+      "to": 6,
+      "s": "bottom",
+      "e": "top"
+    },
+    {
+      "from": 6,
+      "to": 7,
+      "s": "right",
+      "e": "left"
+    },
+    {
+      "from": 7,
+      "to": 8,
+      "s": "bottom",
+      "e": "top"
+    },
+    {
+      "from": 8,
+      "to": 9,
+      "s": "bottom",
+      "e": "top"
+    },
+    {
+      "from": 9,
+      "to": 10,
+      "s": "right",
+      "e": "left"
+    },
+    {
+      "from": 10,
+      "to": 11,
+      "s": "bottom",
+      "e": "top"
+    },
+    {
+      "from": 11,
+      "to": 12,
+      "s": "bottom",
+      "e": "top"
+    },
+    {
+      "from": 12,
+      "to": 13,
+      "s": "right",
+      "e": "left"
+    },
+    {
+      "from": 16,
+      "to": 17,
+      "s": "right",
+      "e": "top"
+    },
+    {
+      "from": 17,
+      "to": 18,
+      "s": "right",
+      "e": "bottom"
+    }
+  ]
+}

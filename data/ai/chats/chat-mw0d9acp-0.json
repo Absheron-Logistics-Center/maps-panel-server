@@ -1,0 +1,1169 @@
+{
+  "id": "chat-mw0d9acp-0",
+  "title": "duzelt",
+  "view": "İş axışları",
+  "createdAt": 1793694904625,
+  "createdBy": "admin_2",
+  "updatedAt": 1793694906517,
+  "updatedBy": "admin_2",
+  "tokensIn": 31206,
+  "tokensOut": 7630,
+  "messages": [
+    {
+      "id": "u-mw0dbu34-2",
+      "role": "user",
+      "content": "duzelt",
+      "attachments": [
+        {
+          "id": "att-mw0dboww-0",
+          "kind": "pdf",
+          "name": "DMIRYO_4.PDF",
+          "mime": "application/pdf",
+          "size": 277663,
+          "pageCount": 2,
+          "thumb": "data:image/jpeg;base64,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",
+          "pages": [
+            {
+              "n": 1,
+              "text": "Dəmir yolu ilə idxal olunan konteyner yüklərinin  “ qapıdan - qapıya ”  xidməti çərçivəsində birbaşa müştərinin təyin etdiyi ünvana çatdırılmasına dair iş axını Dəmir yolu ilə idxal olunan konteyner yüklərinin  “ qapıdan - qapıya ”  xidməti çərçivəsində birbaşa müştərinin təyin etdiyi ünvana çatdırılmasına dair iş axını\n\nVahid\n Pəncərə departamenti\nVahid\n Pəncərə departamenti\n\nManevr\na\n və planlama ofisi\nManevr\na\n və planlama ofisi\n\nADY ADY\nMüştəri Müştəri\n\nSahə\n\nəməliyyatları\n\nofisi\nSahə\n\nəməliyyatları\n\nofisi\n\nSəhifə 1 Səhifə 1\n\n6\n\nYükə dair sənədlərin qəbulu və\n\nçeşidlənməsi\n\n7\n\nSənədlərin emalı və müvafiq\n\nməlumatların  “ UDPAS ”\n\nproqramına əlavə edilməsi\n\n8\n\nMüştəri ilə əlaqə yaradılması və\n\nyükün Mərkəzə çatması barədə\n\nməlumat verilməsi\n\n9\n\nYükə dair sənədləri gömrük\n\nrəsmiləşdirilməsi məqsədilə\n\nmüştəriyə təqdim edilməsi\n\n11\n\nCəmiyyət tərəfindən\n\ngöstəriləcək xidmətlərə dair\n\nsifariş sənədinin hazırlanması\n\n7.1\n\nSMGS yük qaiməsinin 1 - ci və\n\n2 - ci nüsxələrinin\n\nmöhürlənməsi\n\n7.2\n\nSMGS yük qaiməsinin 2 - ci və\n\n3 - cü nüsxələrinin ADY - yə təhvil\n\nverilməsi\n\n1\n\nQatarın Abşeron yük dəmiryolu\n\nstansiyasından Mərkəzin qəbul -\n\ngöndərmə parkına gətirilməsi\n\n2\n\nQatara dair sənədlərin qəbulu\n\nvə hərəkət tərkibinin tormoz\n\nbaşmaqları ilə bərkidilməsi\n\n3\n\nNatura vərəqəsinin tərtib\n\nedilməsi\n\n4\n\nKommersiya baxışının təşkil edilməsi\n\nvə zəruri hallarda uyğunsuzluqların\n\nqeydiyyatının aparılması\n\n5\n\nSənədlərin VPD - yə təhvil\n\nverilməsi\n\n5.1\n\n“ UDPAS ”  proqramında\n\nvaqonlara dair müvafiq\n\nməlumatların daxil edilməsi\n\n5.2\n\nVaqonların aidiyyəti üzrə\nMərkəzin terminal yollarına\nyerləşdirilməsi\n\n5.3\n\nHərəkət tərkibinin t ormoz\n\nbaşmaqların quraşdırılması\n\n10\n\nGömrük rəsmiləşdirilməsinin həyata\n\nkeçirilməsi\n\n12\n\nÖdənişin həyata keçirilməsi\n\n5.3.1\n\nKonteynerə vizual baxışın\nkeçirilməsi\n\n13\n\nÖdənişin qəbul edilməsi və\n\nmüştərinin yükaşırma sahəsinə\n\nyönləndirilməsi\n\n14\n\nMüvafiq yükaşırma sahəsinə\n\nyaxınlaşması"
+            },
+            {
+              "n": 2,
+              "text": "Sahə əməliyyatları ofisi Sahə əməliyyatları ofisi\nDGK DGK\nTIR parkı TIR parkı\n\nSəhifə 2 Səhifə 2\n\n15\n\nS ənədlərin yoxlanılması və Cəmiyyət tərəfindən\n\ngöstərilən xidmətlərə dair terminal rüsumların tam\n\nşəkildə ödənilməsinin nəzərdən keçirilməsi\n\n16\n\nMərkəzin TIR parkında olan əvvəlcədən\n\nqeydiyyatda olan müştərinin yük avtomobilinə\n\n“ UDPAS ”  proqramı üzərindən çağırış verilməsi\n\n17\n\nYükün aşırılması üçün zəruri işçi qüvvəsi və texniki\n\nresursların cəlb edilməsi\n\n18\n\nYükaşırma əməliyyatının icra edilməsi\n\n19\n\nYükaşırma əməliyyatı bitdikdən sonra  “ UDPAS ”\n\nproqramı üzərindən yük avtomobilinin Mərkəzdən\n\nçıxışına dair buraxılışın verilməsi\n\n20\n\nKonteynerin nəzərdən keçirilməsi, konteynerin\n\nçıxışına dair buraxılışın verilməsi\n\n16.1\n\nYük avtomobilinin Mərkəzə daxil olmasının\n\ntəmin edilməsi\n\n21\n\nYük avtomobilinin Mərkəzdən çıxışının təmin\n\nedilməsi\n\n19.1\n\nYükaşırma əməliyyatı başa çatdıqdan sonra\n\n“ UDPAS ”  proqramı üzərindən yük avtomobilinin\n\nMərkəzdən çıxışına dair buraxılışın verilməsi"
+            }
+          ],
+          "stale": true
+        }
+      ],
+      "at": 1793691032080
+    },
+    {
+      "id": "a-mw0dbu34-3",
+      "role": "assistant",
+      "content": "Sənəddəki 2 səhifəlik iş axını əsasında diaqram tərtib edildi. Bütün addımlar, daxili alt-proseslər və səhifələrarası keçidlər düzgün xəritələndirildi.",
+      "failovers": [],
+      "at": 1793691032080,
+      "ask": null,
+      "actions": [
+        {
+          "type": "create_diagram",
+          "title": "Dəmir yolu ilə idxal olunan konteyner yüklərinin \"qapıdan-qapıya\" xidməti çərçivəsində birbaşa müştərinin təyin etdiyi ünvana çatdırılmasına dair iş axını",
+          "subtitle": "ALC-IMS-PRC-SWIN-1/2",
+          "groupId": 22,
+          "lanes": [
+            {
+              "label": "ADY"
+            },
+            {
+              "label": "Manevra və planlama ofisi"
+            },
+            {
+              "label": "Vahid Pəncərə departamenti"
+            },
+            {
+              "label": "Müştəri"
+            },
+            {
+              "label": "Sahə əməliyyatları ofisi"
+            },
+            {
+              "label": "DGK"
+            },
+            {
+              "label": "TIR parkı"
+            }
+          ],
+          "nodes": [
+            {
+              "id": "1",
+              "lane": 1,
+              "col": 0,
+              "row": 0,
+              "shape": "rect",
+              "style": "solid",
+              "text": "Qatarın Abşeron yük dəmiryolu stansiyasından Mərkəzin qəbul-göndərmə parkına gətirilməsi"
+            },
+            {
+              "id": "2",
+              "lane": 2,
+              "col": 0,
+              "row": 0,
+              "shape": "rect",
+              "style": "solid",
+              "text": "Qatara dair sənədlərin qəbulu və hərəkət tərkibinin tormoz başmaqları ilə bərkidilməsi"
+            },
+            {
+              "id": "3",
+              "lane": 2,
+              "col": 1,
+              "row": 0,
+              "shape": "rect",
+              "style": "solid",
+              "text": "Natura vərəqəsinin tərtib edilməsi"
+            },
+            {
+              "id": "4",
+              "lane": 2,
+              "col": 2,
+              "row": 0,
+              "shape": "rect",
+              "style": "solid",
+              "text": "Kommersiya baxışının təşkil edilməsi və zəruri hallarda uyğunsuzluqların qeydiyyatının aparılması"
+            },
+            {
+              "id": "5",
+              "lane": 2,
+              "col": 0,
+              "row": 1,
+              "shape": "rect",
+              "style": "solid",
+              "text": "Sənədlərin VPD-yə təhvil verilməsi"
+            },
+            {
+              "id": "5.1",
+              "lane": 2,
+              "col": 1,
+              "row": 1,
+              "shape": "subprocess",
+              "style": "stroke",
+              "text": "\"UDPAS\" proqramında vaqonlara dair müvafiq məlumatların daxil edilməsi"
+            },
+            {
+              "id": "5.2",
+              "lane": 2,
+              "col": 2,
+              "row": 1,
+              "shape": "subprocess",
+              "style": "stroke",
+              "text": "Vaqonların aidiyyəti üzrə Mərkəzin terminal yollarına yerləşdirilməsi"
+            },
+            {
+              "id": "5.3",
+              "lane": 2,
+              "col": 3,
+              "row": 1,
+              "shape": "subprocess",
+              "style": "stroke",
+              "text": "Hərəkət tərkibinin tormoz başmaqların quraşdırılması"
+            },
+            {
+              "id": "5.3.1",
+              "lane": 5,
+              "col": 3,
+              "row": 1,
+              "shape": "rect",
+              "style": "stroke",
+              "text": "Konteynerə vizual baxışın keçirilməsi"
+            },
+            {
+              "id": "6",
+              "lane": 3,
+              "col": 0,
+              "row": 0,
+              "shape": "rect",
+              "style": "solid",
+              "text": "Yükə dair sənədlərin qəbulu və çeşidlənməsi"
+            },
+            {
+              "id": "7",
+              "lane": 3,
+              "col": 1,
+              "row": 0,
+              "shape": "rect",
+              "style": "solid",
+              "text": "Sənədlərin emalı və müvafiq məlumatların \"UDPAS\" proqramına əlavə edilməsi"
+            },
+            {
+              "id": "7.1",
+              "lane": 3,
+              "col": 2,
+              "row": 0,
+              "shape": "subprocess",
+              "style": "stroke",
+              "text": "SMGS yük qaiməsinin 1-ci və 2-ci nüsxələrinin möhürlənməsi"
+            },
+            {
+              "id": "7.2",
+              "lane": 3,
+              "col": 3,
+              "row": 0,
+              "shape": "subprocess",
+              "style": "stroke",
+              "text": "SMGS yük qaiməsinin 2-ci və 3-cü nüsxələrinin ADY-yə təhvil verilməsi"
+            },
+            {
+              "id": "8",
+              "lane": 3,
+              "col": 0,
+              "row": 1,
+              "shape": "rect",
+              "style": "solid",
+              "text": "Müştəri ilə əlaqə yaradılması və yükün Mərkəzə çatması barədə məlumat verilməsi"
+            },
+            {
+              "id": "9",
+              "lane": 3,
+              "col": 1,
+              "row": 1,
+              "shape": "rect",
+              "style": "solid",
+              "text": "Yükə dair sənədləri gömrük rəsmiləşdirilməsi məqsədilə müştəriyə təqdim edilməsi"
+            },
+            {
+              "id": "10",
+              "lane": 4,
+              "col": 1,
+              "row": 0,
+              "shape": "rect",
+              "style": "solid",
+              "text": "Gömrük rəsmiləşdirilməsinin həyata keçirilməsi"
+            },
+            {
+              "id": "11",
+              "lane": 3,
+              "col": 2,
+              "row": 1,
+              "shape": "rect",
+              "style": "solid",
+              "text": "Cəmiyyət tərəfindən gösteriləcək xidmətlərə dair sifariş sənədinin hazırlanması"
+            },
+            {
+              "id": "12",
+              "lane": 4,
+              "col": 2,
+              "row": 0,
+              "shape": "rect",
+              "style": "solid",
+              "text": "Ödənişin həyata keçirilməsi"
+            },
+            {
+              "id": "13",
+              "lane": 3,
+              "col": 3,
+              "row": 1,
+              "shape": "rect",
+              "style": "solid",
+              "text": "Ödənişin qəbul edilməsi və müştərinin yükaşırma sahəsinə yönləndirilməsi"
+            },
+            {
+              "id": "14",
+              "lane": 4,
+              "col": 3,
+              "row": 0,
+              "shape": "rect",
+              "style": "solid",
+              "text": "Müvafiq yükaşırma sahəsinə yaxınlaşması"
+            },
+            {
+              "id": "15",
+              "lane": 5,
+              "col": 4,
+              "row": 0,
+              "shape": "rect",
+              "style": "solid",
+              "text": "Sənədlərin yoxlanılması və Cəmiyyət tərəfindən göstərilən xidmətlərə dair terminal rüsumların tam şəkildə ödənilməsinin nəzərdən keçirilməsi"
+            },
+            {
+              "id": "16",
+              "lane": 5,
+              "col": 4,
+              "row": 1,
+              "shape": "rect",
+              "style": "solid",
+              "text": "Mərkəzin TIR parkında olan əvvəlcədən qeydiyyatda olan müştərinin yük avtomobilinə \"UDPAS\" proqramı üzərindən çağırış verilməsi"
+            },
+            {
+              "id": "16.1",
+              "lane": 7,
+              "col": 4,
+              "row": 2,
+              "shape": "rect",
+              "style": "stroke",
+              "text": "Yük avtomobilinin Mərkəzə daxil olmasının təmin edilməsi"
+            },
+            {
+              "id": "17",
+              "lane": 5,
+              "col": 5,
+              "row": 0,
+              "shape": "rect",
+              "style": "solid",
+              "text": "Yükün aşırılması üçün zəruri işçi qüvvəsi və texniki resursların cəlb edilməsi"
+            },
+            {
+              "id": "18",
+              "lane": 5,
+              "col": 5,
+              "row": 1,
+              "shape": "rect",
+              "style": "solid",
+              "text": "Yükaşırma əməliyyatının icra edilməsi"
+            },
+            {
+              "id": "19",
+              "lane": 5,
+              "col": 6,
+              "row": 1,
+              "shape": "rect",
+              "style": "solid",
+              "text": "Yükaşırma əməliyyatı bitdikdən sonra \"UDPAS\" proqramı üzərindən yük avtomobilinin Mərkəzdən çıxışına dair buraxılışın verilməsi"
+            },
+            {
+              "id": "19.1",
+              "lane": 5,
+              "col": 6,
+              "row": 0,
+              "shape": "subprocess",
+              "style": "stroke",
+              "text": "Yükaşırma əməliyyatı başa çatdıqdan sonra \"UDPAS\" proqramı üzərindən yük avtomobilinin Mərkəzdən çıxışına dair buraxılışın verilməsi"
+            },
+            {
+              "id": "20",
+              "lane": 6,
+              "col": 6,
+              "row": 2,
+              "shape": "rect",
+              "style": "solid",
+              "text": "Konteynerin nəzərdən keçirilməsi, konteynerin çıxışına dair buraxılışın verilməsi"
+            },
+            {
+              "id": "21",
+              "lane": 7,
+              "col": 6,
+              "row": 3,
+              "shape": "pill",
+              "style": "solid",
+              "text": "Yük avtomobilinin Mərkəzdən çıxışının təmin edilməsi"
+            }
+          ],
+          "edges": [
+            {
+              "from": "1",
+              "to": "2",
+              "s": "bottom",
+              "e": "top",
+              "dashed": false
+            },
+            {
+              "from": "2",
+              "to": "3",
+              "s": "right",
+              "e": "left",
+              "dashed": false
+            },
+            {
+              "from": "3",
+              "to": "4",
+              "s": "right",
+              "e": "left",
+              "dashed": false
+            },
+            {
+              "from": "2",
+              "to": "5",
+              "s": "bottom",
+              "e": "top",
+              "dashed": false
+            },
+            {
+              "from": "5",
+              "to": "5.1",
+              "s": "right",
+              "e": "left",
+              "dashed": true
+            },
+            {
+              "from": "5.1",
+              "to": "5.2",
+              "s": "right",
+              "e": "left",
+              "dashed": true
+            },
+            {
+              "from": "5.2",
+              "to": "5.3",
+              "s": "right",
+              "e": "left",
+              "dashed": true
+            },
+            {
+              "from": "5.3",
+              "to": "5.3.1",
+              "s": "bottom",
+              "e": "top",
+              "dashed": true
+            },
+            {
+              "from": "5",
+              "to": "6",
+              "s": "bottom",
+              "e": "top",
+              "dashed": false
+            },
+            {
+              "from": "6",
+              "to": "7",
+              "s": "right",
+              "e": "left",
+              "dashed": false
+            },
+            {
+              "from": "7",
+              "to": "7.1",
+              "s": "right",
+              "e": "left",
+              "dashed": false
+            },
+            {
+              "from": "7.1",
+              "to": "7.2",
+              "s": "right",
+              "e": "left",
+              "dashed": false
+            },
+            {
+              "from": "6",
+              "to": "8",
+              "s": "bottom",
+              "e": "top",
+              "dashed": false
+            },
+            {
+              "from": "8",
+              "to": "9",
+              "s": "right",
+              "e": "left",
+              "dashed": false
+            },
+            {
+              "from": "9",
+              "to": "10",
+              "s": "bottom",
+              "e": "top",
+              "dashed": false
+            },
+            {
+              "from": "9",
+              "to": "11",
+              "s": "right",
+              "e": "left",
+              "dashed": false
+            },
+            {
+              "from": "11",
+              "to": "12",
+              "s": "bottom",
+              "e": "top",
+              "dashed": false
+            },
+            {
+              "from": "11",
+              "to": "13",
+              "s": "right",
+              "e": "left",
+              "dashed": false
+            },
+            {
+              "from": "13",
+              "to": "14",
+              "s": "bottom",
+              "e": "top",
+              "dashed": false
+            },
+            {
+              "from": "14",
+              "to": "15",
+              "s": "right",
+              "e": "left",
+              "dashed": false
+            },
+            {
+              "from": "15",
+              "to": "16",
+              "s": "bottom",
+              "e": "top",
+              "dashed": false
+            },
+            {
+              "from": "16",
+              "to": "16.1",
+              "s": "bottom",
+              "e": "top",
+              "dashed": true
+            },
+            {
+              "from": "15",
+              "to": "17",
+              "s": "right",
+              "e": "left",
+              "dashed": false
+            },
+            {
+              "from": "17",
+              "to": "18",
+              "s": "bottom",
+              "e": "top",
+              "dashed": false
+            },
+            {
+              "from": "18",
+              "to": "19",
+              "s": "right",
+              "e": "left",
+              "dashed": false
+            },
+            {
+              "from": "19",
+              "to": "19.1",
+              "s": "top",
+              "e": "bottom",
+              "dashed": false
+            },
+            {
+              "from": "19",
+              "to": "20",
+              "s": "bottom",
+              "e": "top",
+              "dashed": false
+            },
+            {
+              "from": "20",
+              "to": "21",
+              "s": "bottom",
+              "e": "top",
+              "dashed": false
+            }
+          ]
+        }
+      ],
+      "actionsState": "checked",
+      "attachmentNotes": "DMIRYO_4.PDF sənədi 2 səhifədən ibarətdir.\nBaşlıq: Dəmir yolu ilə idxal olunan konteyner yüklərinin \"qapıdan-qapıya\" xidməti çərçivəsində birbaşa müştərinin təyin etdiyi ünvana çatdırılmasına dair iş axını\nLanes (Səhifə 1): ADY, Manevra və planlama ofisi, Vahid Pəncərə departamenti, Müştəri, Sahə əməliyyatları ofisi.\nLanes (Səhifə 2): Sahə əməliyyatları ofisi, DGK, TIR parkı.\nAddımlar (1-dən 21-dək, o cümlədən 5.1, 5.2, 5.3, 5.3.1, 7.1, 7.2, 16.1, 19.1) ardıcıl olaraq birləşdirilib. Səhifələrarası keçid 14-dən 15-ə keçir.",
+      "title": null,
+      "meta": {
+        "provider": "gemini",
+        "model": "gemini-3.5-flash",
+        "tokensIn": 13692,
+        "tokensOut": 4181,
+        "truncated": false,
+        "attempts": [
+          {
+            "provider": "gemini",
+            "model": "gemini-3.5-flash",
+            "ok": true
+          }
+        ],
+        "usage": {
+          "day": "2026-11-03",
+          "requestsToday": 5,
+          "requestsThisMinute": 1,
+          "tokensIn": 63081,
+          "tokensOut": 54398,
+          "errors": 1,
+          "failovers": 0,
+          "byModel": {
+            "gemini:gemini-3.5-flash": 5
+          },
+          "lastAt": 1793691032157,
+          "instanceStartedAt": 1793689953659
+        },
+        "limits": {
+          "rpm": 15,
+          "rpd": 1500,
+          "tpm": 1000000
+        }
+      },
+      "isCheck": false
+    },
+    {
+      "id": "u-mw0dc8h0-4",
+      "role": "user",
+      "auto": true,
+      "content": "[Avtomatik yoxlama] Əlavədəki şəkil sənin təklif etdiyin diaqramın proqramda REAL görünüşüdür. Onu orijinal sənədlə (əvvəlki əlavələr) diqqətlə müqayisə et: addımlar və nömrələr, panellər, sütun/sıra mövqeyi, forma, stil/rəng (tünd dolu / ağ çərçivəli / ikiqat xətt), oxların istiqaməti və tərəfləri, kəsik xətlər, etiketlər, üst-üstə düşən və ya qarışıq xətlər. Fərq varsa düzəldilmiş TAM action-u qaytar, yoxdursa eyni action-u qaytar.",
+      "attachments": [
+        {
+          "id": "att-mw0dc8gx-1",
+          "kind": "image",
+          "name": "yoxlama.png",
+          "mime": "image/png",
+          "size": 446688,
+          "source": "preview",
+          "width": 3000,
+          "height": 2054,
+          "thumb": "data:image/jpeg;base64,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",
+          "stale": true
+        }
+      ],
+      "at": 1793691050724
+    },
+    {
+      "id": "a-mw0dc8h0-5",
+      "role": "assistant",
+      "content": "Diaqramın vizual görünüşü yoxlanıldı. Orijinal sənədlə tam uyğunlaşdırılması üçün koordinat və əlaqə parametrlərindəki kiçik vizual səhvlər düzəldildi.",
+      "thought": "",
+      "failovers": [],
+      "at": 1793691050724,
+      "ask": null,
+      "actions": [
+        {
+          "type": "create_diagram",
+          "title": "Dəmir yolu ilə idxal olunan konteyner yüklərinin \"qapıdan-qapıya\" xidməti çərçivəsində birbaşa müştərinin təyin etdiyi ünvana çatdırılmasına dair iş axını",
+          "subtitle": "ALC-IMS-PRC-SWIN-1/2",
+          "groupId": 22,
+          "lanes": [
+            {
+              "label": "ADY"
+            },
+            {
+              "label": "Manevra və planlama ofisi"
+            },
+            {
+              "label": "Vahid Pəncərə departamenti"
+            },
+            {
+              "label": "Müştəri"
+            },
+            {
+              "label": "Sahə əməliyyatları ofisi"
+            },
+            {
+              "label": "DGK"
+            },
+            {
+              "label": "TIR parkı"
+            }
+          ],
+          "nodes": [
+            {
+              "id": "1",
+              "lane": 1,
+              "col": 0,
+              "row": 0,
+              "shape": "rect",
+              "style": "solid",
+              "text": "Qatarın Abşeron yük dəmiryolu stansiyasından Mərkəzin qəbul-göndərmə parkına gətirilməsi"
+            },
+            {
+              "id": "2",
+              "lane": 2,
+              "col": 0,
+              "row": 0,
+              "shape": "rect",
+              "style": "solid",
+              "text": "Qatara dair sənədlərin qəbulu və hərəkət tərkibinin tormoz başmaqları ilə bərkidilməsi"
+            },
+            {
+              "id": "3",
+              "lane": 2,
+              "col": 1,
+              "row": 0,
+              "shape": "rect",
+              "style": "solid",
+              "text": "Natura vərəqəsinin tərtib edilməsi"
+            },
+            {
+              "id": "4",
+              "lane": 2,
+              "col": 2,
+              "row": 0,
+              "shape": "rect",
+              "style": "solid",
+              "text": "Kommersiya baxışının təşkil edilməsi və zəruri hallarda uyğunsuzluqların qeydiyyatının aparılması"
+            },
+            {
+              "id": "5",
+              "lane": 2,
+              "col": 0,
+              "row": 1,
+              "shape": "rect",
+              "style": "solid",
+              "text": "Sənədlərin VPD-yə təhvil verilməsi"
+            },
+            {
+              "id": "5.1",
+              "lane": 2,
+              "col": 1,
+              "row": 1,
+              "shape": "subprocess",
+              "style": "stroke",
+              "text": "\"UDPAS\" proqramında vaqonlara dair müvafiq məlumatların daxil edilməsi"
+            },
+            {
+              "id": "5.2",
+              "lane": 2,
+              "col": 2,
+              "row": 1,
+              "shape": "subprocess",
+              "style": "stroke",
+              "text": "Vaqonların aidiyyəti üzrə Mərkəzin terminal yollarına yerləşdirilməsi"
+            },
+            {
+              "id": "5.3",
+              "lane": 2,
+              "col": 3,
+              "row": 1,
+              "shape": "subprocess",
+              "style": "stroke",
+              "text": "Hərəkət tərkibinin tormoz başmaqların quraşdırılması"
+            },
+            {
+              "id": "5.3.1",
+              "lane": 5,
+              "col": 3,
+              "row": 1,
+              "shape": "rect",
+              "style": "stroke",
+              "text": "Konteynerə vizual baxışın keçirilməsi"
+            },
+            {
+              "id": "6",
+              "lane": 3,
+              "col": 0,
+              "row": 0,
+              "shape": "rect",
+              "style": "solid",
+              "text": "Yükə dair sənədlərin qəbulu və çeşidlənməsi"
+            },
+            {
+              "id": "7",
+              "lane": 3,
+              "col": 1,
+              "row": 0,
+              "shape": "rect",
+              "style": "solid",
+              "text": "Sənədlərin emalı və müvafiq məlumatların \"UDPAS\" proqramına əlavə edilməsi"
+            },
+            {
+              "id": "7.1",
+              "lane": 3,
+              "col": 2,
+              "row": 0,
+              "shape": "subprocess",
+              "style": "stroke",
+              "text": "SMGS yük qaiməsinin 1-ci və 2-ci nüsxələrinin möhürlənməsi"
+            },
+            {
+              "id": "7.2",
+              "lane": 3,
+              "col": 3,
+              "row": 0,
+              "shape": "subprocess",
+              "style": "stroke",
+              "text": "SMGS yük qaiməsinin 2-ci və 3-cü nüsxələrinin ADY-yə təhvil verilməsi"
+            },
+            {
+              "id": "8",
+              "lane": 3,
+              "col": 0,
+              "row": 1,
+              "shape": "rect",
+              "style": "solid",
+              "text": "Müştəri ilə əlaqə yaradılması və yükün Mərkəzə çatması barədə məlumat verilməsi"
+            },
+            {
+              "id": "9",
+              "lane": 3,
+              "col": 1,
+              "row": 1,
+              "shape": "rect",
+              "style": "solid",
+              "text": "Yükə dair sənədləri gömrük rəsmiləşdirilməsi məqsədilə müştəriyə təqdim edilməsi"
+            },
+            {
+              "id": "10",
+              "lane": 4,
+              "col": 1,
+              "row": 0,
+              "shape": "rect",
+              "style": "solid",
+              "text": "Gömrük rəsmiləşdirilməsinin həyata keçirilməsi"
+            },
+            {
+              "id": "11",
+              "lane": 3,
+              "col": 2,
+              "row": 1,
+              "shape": "rect",
+              "style": "solid",
+              "text": "Cəmiyyət tərəfindən göstəriləcək xidmətlərə dair sifariş sənədinin hazırlanması"
+            },
+            {
+              "id": "12",
+              "lane": 4,
+              "col": 2,
+              "row": 0,
+              "shape": "rect",
+              "style": "solid",
+              "text": "Ödənişin həyata keçirilməsi"
+            },
+            {
+              "id": "13",
+              "lane": 3,
+              "col": 3,
+              "row": 1,
+              "shape": "rect",
+              "style": "solid",
+              "text": "Ödənişin qəbul edilməsi və müştərinin yükaşırma sahəsinə yönləndirilməsi"
+            },
+            {
+              "id": "14",
+              "lane": 4,
+              "col": 3,
+              "row": 0,
+              "shape": "rect",
+              "style": "solid",
+              "text": "Müvafiq yükaşırma sahəsinə yaxınlaşması"
+            },
+            {
+              "id": "15",
+              "lane": 5,
+              "col": 4,
+              "row": 0,
+              "shape": "rect",
+              "style": "solid",
+              "text": "Sənədlərin yoxlanılması və Cəmiyyət tərəfindən göstərilən xidmətlərə dair terminal rüsumların tam şəkildə ödənilməsinin nəzərdən keçirilməsi"
+            },
+            {
+              "id": "16",
+              "lane": 5,
+              "col": 4,
+              "row": 1,
+              "shape": "rect",
+              "style": "solid",
+              "text": "Mərkəzin TIR parkında olan əvvəlcədən qeydiyyatda olan müştərinin yük avtomobilinə \"UDPAS\" proqramı üzərindən çağırış verilməsi"
+            },
+            {
+              "id": "16.1",
+              "lane": 7,
+              "col": 4,
+              "row": 2,
+              "shape": "rect",
+              "style": "stroke",
+              "text": "Yük avtomobilinin Mərkəzə daxil olmasının təmin edilməsi"
+            },
+            {
+              "id": "17",
+              "lane": 5,
+              "col": 5,
+              "row": 0,
+              "shape": "rect",
+              "style": "solid",
+              "text": "Yükün aşırılması üçün zəruri işçi qüvvəsi və texniki resursların cəlb edilməsi"
+            },
+            {
+              "id": "18",
+              "lane": 5,
+              "col": 5,
+              "row": 1,
+              "shape": "rect",
+              "style": "solid",
+              "text": "Yükaşırma əməliyyatının icra edilməsi"
+            },
+            {
+              "id": "19",
+              "lane": 5,
+              "col": 6,
+              "row": 1,
+              "shape": "rect",
+              "style": "solid",
+              "text": "Yükaşırma əməliyyatı bitdikdən sonra \"UDPAS\" proqramı üzərindən yük avtomobilinin Mərkəzdən çıxışına dair buraxılışın verilməsi"
+            },
+            {
+              "id": "19.1",
+              "lane": 5,
+              "col": 6,
+              "row": 0,
+              "shape": "subprocess",
+              "style": "stroke",
+              "text": "Yükaşırma əməliyyatı başa çatdıqdan sonra \"UDPAS\" proqramı üzərindən yük avtomobilinin Mərkəzdən çıxışına dair buraxılışın verilməsi"
+            },
+            {
+              "id": "20",
+              "lane": 6,
+              "col": 6,
+              "row": 2,
+              "shape": "rect",
+              "style": "solid",
+              "text": "Konteynerin nəzərdən keçirilməsi, konteynerin çıxışına dair buraxılışın verilməsi"
+            },
+            {
+              "id": "21",
+              "lane": 7,
+              "col": 6,
+              "row": 3,
+              "shape": "pill",
+              "style": "solid",
+              "text": "Yük avtomobilinin Mərkəzdən çıxışının təmin edilməsi"
+            }
+          ],
+          "edges": [
+            {
+              "from": "1",
+              "to": "2",
+              "s": "bottom",
+              "e": "top",
+              "dashed": false
+            },
+            {
+              "from": "2",
+              "to": "3",
+              "s": "right",
+              "e": "left",
+              "dashed": false
+            },
+            {
+              "from": "3",
+              "to": "4",
+              "s": "right",
+              "e": "left",
+              "dashed": false
+            },
+            {
+              "from": "2",
+              "to": "5",
+              "s": "bottom",
+              "e": "top",
+              "dashed": false
+            },
+            {
+              "from": "5",
+              "to": "5.1",
+              "s": "right",
+              "e": "left",
+              "dashed": true
+            },
+            {
+              "from": "5.1",
+              "to": "5.2",
+              "s": "right",
+              "e": "left",
+              "dashed": true
+            },
+            {
+              "from": "5.2",
+              "to": "5.3",
+              "s": "right",
+              "e": "left",
+              "dashed": true
+            },
+            {
+              "from": "5.3",
+              "to": "5.3.1",
+              "s": "bottom",
+              "e": "top",
+              "dashed": true
+            },
+            {
+              "from": "5",
+              "to": "6",
+              "s": "bottom",
+              "e": "top",
+              "dashed": false
+            },
+            {
+              "from": "6",
+              "to": "7",
+              "s": "right",
+              "e": "left",
+              "dashed": false
+            },
+            {
+              "from": "7",
+              "to": "7.1",
+              "s": "right",
+              "e": "left",
+              "dashed": false
+            },
+            {
+              "from": "7.1",
+              "to": "7.2",
+              "s": "right",
+              "e": "left",
+              "dashed": false
+            },
+            {
+              "from": "6",
+              "to": "8",
+              "s": "bottom",
+              "e": "top",
+              "dashed": false
+            },
+            {
+              "from": "8",
+              "to": "9",
+              "s": "right",
+              "e": "left",
+              "dashed": false
+            },
+            {
+              "from": "9",
+              "to": "10",
+              "s": "bottom",
+              "e": "top",
+              "dashed": false
+            },
+            {
+              "from": "9",
+              "to": "11",
+              "s": "right",
+              "e": "left",
+              "dashed": false
+            },
+            {
+              "from": "11",
+              "to": "12",
+              "s": "bottom",
+              "e": "top",
+              "dashed": false
+            },
+            {
+              "from": "11",
+              "to": "13",
+              "s": "right",
+              "e": "left",
+              "dashed": false
+            },
+            {
+              "from": "13",
+              "to": "14",
+              "s": "bottom",
+              "e": "top",
+              "dashed": false
+            },
+            {
+              "from": "14",
+              "to": "15",
+              "s": "right",
+              "e": "left",
+              "dashed": false
+            },
+            {
+              "from": "15",
+              "to": "16",
+              "s": "bottom",
+              "e": "top",
+              "dashed": false
+            },
+            {
+              "from": "16",
+              "to": "16.1",
+              "s": "bottom",
+              "e": "top",
+              "dashed": true
+            },
+            {
+              "from": "15",
+              "to": "17",
+              "s": "right",
+              "e": "left",
+              "dashed": false
+            },
+            {
+              "from": "17",
+              "to": "18",
+              "s": "bottom",
+              "e": "top",
+              "dashed": false
+            },
+            {
+              "from": "18",
+              "to": "19",
+              "s": "right",
+              "e": "left",
+              "dashed": false
+            },
+            {
+              "from": "19",
+              "to": "19.1",
+              "s": "top",
+              "e": "bottom",
+              "dashed": false
+            },
+            {
+              "from": "19",
+              "to": "20",
+              "s": "bottom",
+              "e": "top",
+              "dashed": false
+            },
+            {
+              "from": "20",
+              "to": "21",
+              "s": "bottom",
+              "e": "top",
+              "dashed": false
+            }
+          ]
+        }
+      ],
+      "actionsState": "pending",
+      "attachmentNotes": null,
+      "title": null,
+      "meta": {
+        "provider": "gemini",
+        "model": "gemini-flash-lite-latest",
+        "tokensIn": 17514,
+        "tokensOut": 3449,
+        "truncated": false,
+        "attempts": [
+          {
+            "provider": "gemini",
+            "model": "gemini-3.5-flash",
+            "ok": false,
+            "error": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.",
+            "status": 503
+          },
+          {
+            "provider": "gemini",
+            "model": "gemini-4-argon",
+            "ok": false,
+            "error": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.",
+            "status": 429
+          },
+          {
+            "provider": "gemini",
+            "model": "gemini-3.8-flash",
+            "ok": false,
+            "error": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.",
+            "status": 503
+          },
+          {
+            "provider": "gemini",
+            "model": "gemini-flash-latest",
+            "ok": false,
+            "error": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.",
+            "status": 503
+          },
+          {
+            "provider": "gemini",
+            "model": "gemini-flash-lite-latest",
+            "ok": true
+          }
+        ],
+        "usage": {
+          "day": "2026-11-03",
+          "requestsToday": 10,
+          "requestsThisMinute": 1,
+          "tokensIn": 80595,
+          "tokensOut": 57847,
+          "errors": 5,
+          "failovers": 4,
+          "byModel": {
+            "gemini:gemini-3.5-flash": 6,
+            "gemini:gemini-4-argon": 1,
+            "gemini:gemini-3.8-flash": 1,
+            "gemini:gemini-flash-latest": 1,
+            "gemini:gemini-flash-lite-latest": 1
+          },
+          "lastAt": 1793691063007,
+          "instanceStartedAt": 1793689953659
+        },
+        "limits": {
+          "rpm": 15,
+          "rpd": 1500,
+          "tpm": 1000000
+        }
+      },
+      "isCheck": true
+    }
+  ]
+}

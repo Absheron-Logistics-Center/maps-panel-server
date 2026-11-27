@@ -1,0 +1,483 @@
+{
+  "id": 118,
+  "title": "DEBİTOR VƏ KREDİTOR BORCLARININ MALİYYƏ TƏHLİLİ",
+  "subtitle": "ALM-İMS-BAD-006",
+  "width": 7500,
+  "height": 900,
+  "lanes": [
+    {
+      "id": "lane-1794635773256-0",
+      "label": "MD / Büdcə və hesabatlıq şöbəsi  müdiri ",
+      "y": 20,
+      "h": 170
+    },
+    {
+      "id": "lane-1794635773256-1",
+      "label": "MD / Büdcə və hesabatlıq şöbəsi əməkdaşı",
+      "y": 190,
+      "h": 290
+    },
+    {
+      "id": "lane-1794635773256-2",
+      "label": "MD / Mühasibatlıq şöbəsi",
+      "y": 480,
+      "h": 160
+    },
+    {
+      "id": "lane-1794635773256-3",
+      "label": "Aidiyyəti struktur bölmələr",
+      "y": 640,
+      "h": 160
+    }
+  ],
+  "nodes": [
+    {
+      "id": 1,
+      "type": "pill",
+      "style": "solid",
+      "x": 110,
+      "y": 70,
+      "laneId": "lane-1794635773256-0",
+      "w": 300,
+      "h": 100,
+      "text": "Dövri debitor və kreditor borcları təhlilinə başlanılması, hesabat tarixinin, əhatə dairəsinin və məsul icraçıların müəyyənləşdirilməsi.",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 2,
+      "type": "rect",
+      "style": "solid",
+      "x": 140,
+      "y": 504,
+      "laneId": "lane-1794635773256-2",
+      "w": 240,
+      "h": 100,
+      "text": "Hesabat tarixinə müştərilər və təchizatçılar üzrə analitik debitor və kreditor qalıqlarının təqdim edilməsi.",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 3,
+      "type": "rect",
+      "style": "solid",
+      "x": 420,
+      "y": 504,
+      "laneId": "lane-1794635773256-2",
+      "w": 280,
+      "h": 100,
+      "text": "Hesabat dövründə daxil olmuş ödənişlər, həyata keçirilmiş köçürmələr və qarşılıqlı hesablaşma nəticələrinin təqdim edilməsi.",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 4,
+      "type": "rect",
+      "style": "solid",
+      "x": 420,
+      "y": 210,
+      "laneId": "lane-1794635773256-1",
+      "w": 280,
+      "h": 100,
+      "text": "Müqavilələr, hesablaşma sənədləri və razılaşdırılmış şərtlər əsasında borcların ödəniş tarixlərinin dəqiqləşdirilməsi.",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 5,
+      "type": "rect",
+      "style": "solid",
+      "x": 720,
+      "y": 670,
+      "laneId": "lane-1794635773256-3",
+      "w": 280,
+      "h": 100,
+      "text": "Müştərilər üzrə gözlənilən ödəniş tarixləri, mübahisəli məbləğlər və gecikmələrin mümkün səbəbləri barədə məlumatların təqdim edilməsi.",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 6,
+      "type": "rect",
+      "style": "solid",
+      "x": 1040,
+      "y": 665,
+      "laneId": "lane-1794635773256-3",
+      "w": 290,
+      "h": 110,
+      "text": "Təchizatçılar üzrə gözlənilən ödənişlər, müqavilə öhdəlikləri və vaxtı çatan borclar barədə əlavə məlumatların təqdim edilməsi.",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 7,
+      "type": "rect",
+      "style": "solid",
+      "x": 1040,
+      "y": 210,
+      "laneId": "lane-1794635773256-1",
+      "w": 290,
+      "h": 100,
+      "text": "Debitor və kreditor məlumatlarının qarşı tərəf, müqavilə, sənəd, valyuta, ödəniş tarixi və məbləğ üzrə vahid təhlil bazasında toplanması.",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 8,
+      "type": "rect",
+      "style": "solid",
+      "x": 1380,
+      "y": 210,
+      "laneId": "lane-1794635773256-1",
+      "w": 280,
+      "h": 100,
+      "text": "Məlumatların Baş kitab və analitik uçot qalıqları ilə uyğunluğunun yoxlanılması, fərqlərin aidiyyəti mühasiblə dəqiqləşdirilməsi.",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 9,
+      "type": "rect",
+      "style": "solid",
+      "x": 1710,
+      "y": 210,
+      "laneId": "lane-1794635773256-1",
+      "w": 280,
+      "h": 100,
+      "text": "Debitor və kreditor borclarının ayrı reyestrlərdə təsnifləşdirilməsi, avansların və mübahisəli qalıqların ayrıca göstərilməsi.",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 10,
+      "type": "rect",
+      "style": "solid",
+      "x": 1710,
+      "y": 360,
+      "laneId": "lane-1794635773256-1",
+      "w": 280,
+      "h": 100,
+      "text": "Hesabat tarixi ilə müqavilə üzrə ödəniş müddəti müqayisə edilərək borcların cari və gecikmiş yaşlandırma intervallarına bölünməsi.",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 11,
+      "type": "rect",
+      "style": "solid",
+      "x": 2050,
+      "y": 210,
+      "laneId": "lane-1794635773256-1",
+      "w": 270,
+      "h": 80,
+      "text": "Gecikmiş debitor borclarının məbləğ, gecikmə günü, müştəri və müqavilə üzrə müəyyənləşdirilməsi.",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 12,
+      "type": "rect",
+      "style": "solid",
+      "x": 2045,
+      "y": 360,
+      "laneId": "lane-1794635773256-1",
+      "w": 280,
+      "h": 90,
+      "text": "Kreditor borclarının vaxtı çatmış, gecikmiş və yaxın dövrdə ödənilməli hissələrinin müəyyənləşdirilməsi.",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 13,
+      "type": "rect",
+      "style": "solid",
+      "x": 2390,
+      "y": 210,
+      "laneId": "lane-1794635773256-1",
+      "w": 270,
+      "h": 100,
+      "text": "Debitor borcları üzrə müştəri konsentrasiyasının, uzunmüddətli gecikmələrin və mübahisəli məbləğlərin təhlili.",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 14,
+      "type": "rect",
+      "style": "solid",
+      "x": 2385,
+      "y": 355,
+      "laneId": "lane-1794635773256-1",
+      "w": 280,
+      "h": 100,
+      "text": "Kreditor borcları üzrə ödəniş yükünün, müqavilə müddətlərinin və mümkün gecikmə nəticələrinin qiymətləndirilməsi.",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 15,
+      "type": "rect",
+      "style": "solid",
+      "x": 2710,
+      "y": 210,
+      "laneId": "lane-1794635773256-1",
+      "w": 310,
+      "h": 110,
+      "text": "Borcların əvvəlki dövr, dövriyyə və təsdiqlənmiş plan göstəriciləri ilə müqayisəsi, əsas dəyişikliklərin müəyyənləşdirilməsi.",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 16,
+      "type": "rect",
+      "style": "solid",
+      "x": 2710,
+      "y": 360,
+      "laneId": "lane-1794635773256-1",
+      "w": 310,
+      "h": 100,
+      "text": "Gecikmiş daxilolmaların və yaxınlaşan ödənişlərin likvidliyə mümkün təsirinin HT-03 pul axını proqnozu ilə əlaqələndirilərək qiymətləndirilməsi.",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 17,
+      "type": "rect",
+      "style": "solid",
+      "x": 3100,
+      "y": 210,
+      "laneId": "lane-1794635773256-1",
+      "w": 280,
+      "h": 100,
+      "text": "Əhəmiyyətli borc riskləri üzrə gecikmə səbəblərinin, qarşı tərəflərlə aparılan işlərin və gözlənilən həll müddətlərinin dəqiqləşdirilməsi.",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 18,
+      "type": "rect",
+      "style": "solid",
+      "x": 3100,
+      "y": 355,
+      "laneId": "lane-1794635773256-1",
+      "w": 280,
+      "h": 100,
+      "text": "Riskli borclar üzrə prioritetlərin, təklif edilən tədbirlərin, məsul şəxslərin və izləmə tarixlərinin əks olunduğu analitik hesabatın hazırlanması.",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 19,
+      "type": "rect",
+      "style": "solid",
+      "x": 3430,
+      "y": 50,
+      "laneId": "lane-1794635773256-0",
+      "w": 280,
+      "h": 100,
+      "text": "Təhlil nəticələrinin, risk qiymətləndirmələrinin və tövsiyələrin yoxlanılması, dəqiqləşdirilməsi və təqdimat üçün razılaşdırılması.",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 20,
+      "type": "pill",
+      "style": "solid",
+      "x": 3800,
+      "y": 40,
+      "laneId": "lane-1794635773256-0",
+      "w": 380,
+      "h": 120,
+      "text": "Yekun hesabatın rəhbərliyə və aidiyyəti strukturlara təqdim edilməsi, tədbirlərin növbəti dövrdə izlənilməsi üçün qeydiyyatı və sənədlərin arxivləşdirilməsi.",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    }
+  ],
+  "edges": [
+    {
+      "from": 19,
+      "to": 20,
+      "s": "right",
+      "e": "left",
+      "dashed": false,
+      "via": [
+        {
+          "x": 6928,
+          "y": 120
+        },
+        {
+          "x": 6982,
+          "y": 120
+        }
+      ],
+      "viaFor": "6630,70,280,100|7000,60,300,120|right|left"
+    },
+    {
+      "from": 18,
+      "to": 19,
+      "s": "right",
+      "e": "bottom"
+    },
+    {
+      "from": 1,
+      "to": 2,
+      "s": "bottom",
+      "e": "top"
+    },
+    {
+      "from": 2,
+      "to": 3,
+      "s": "right",
+      "e": "left"
+    },
+    {
+      "from": 3,
+      "to": 4,
+      "s": "top",
+      "e": "bottom"
+    },
+    {
+      "from": 4,
+      "to": 5,
+      "s": "right",
+      "e": "top"
+    },
+    {
+      "from": 5,
+      "to": 6,
+      "s": "right",
+      "e": "left"
+    },
+    {
+      "from": 6,
+      "to": 7,
+      "s": "top",
+      "e": "bottom"
+    },
+    {
+      "from": 7,
+      "to": 8,
+      "s": "right",
+      "e": "left"
+    },
+    {
+      "from": 8,
+      "to": 9,
+      "s": "right",
+      "e": "left"
+    },
+    {
+      "from": 9,
+      "to": 10,
+      "s": "bottom",
+      "e": "top"
+    },
+    {
+      "from": 10,
+      "to": 11,
+      "s": "right",
+      "e": "left"
+    },
+    {
+      "from": 11,
+      "to": 12,
+      "s": "bottom",
+      "e": "top"
+    },
+    {
+      "from": 12,
+      "to": 13,
+      "s": "right",
+      "e": "left"
+    },
+    {
+      "from": 13,
+      "to": 14,
+      "s": "bottom",
+      "e": "top"
+    },
+    {
+      "from": 14,
+      "to": 15,
+      "s": "right",
+      "e": "left"
+    },
+    {
+      "from": 15,
+      "to": 16,
+      "s": "bottom",
+      "e": "top"
+    },
+    {
+      "from": 16,
+      "to": 17,
+      "s": "right",
+      "e": "left"
+    },
+    {
+      "from": 17,
+      "to": 18,
+      "s": "bottom",
+      "e": "top"
+    }
+  ]
+}

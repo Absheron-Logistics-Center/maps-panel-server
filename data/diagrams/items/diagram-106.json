@@ -1,0 +1,639 @@
+{
+  "id": 106,
+  "title": "Bank və kassa əməliyyatlarının aparılması, uçotu və üzləşdirilməsi",
+  "subtitle": "ALM-IMS-FIN-007",
+  "width": 5620,
+  "height": 1070,
+  "lanes": [
+    {
+      "id": "lane-1794474183536-0",
+      "label": "Aidiyyəti struktur bölmə",
+      "y": 20,
+      "h": 200
+    },
+    {
+      "id": "lane-1794474183536-1",
+      "label": "MD / Mühasibatlıq şöbəsi - Mühasib",
+      "y": 220,
+      "h": 450
+    },
+    {
+      "id": "lane-1794474183536-2",
+      "label": "MD / Mühasibatlıq şöbəsi - Baş mühasib",
+      "y": 670,
+      "h": 330
+    },
+    {
+      "id": "lane-1794474183536-3",
+      "label": "Kassir / Məsul şəxs",
+      "y": 1000,
+      "h": 280
+    }
+  ],
+  "nodes": [
+    {
+      "id": 1,
+      "type": "pill",
+      "style": "solid",
+      "x": 110,
+      "y": 60,
+      "laneId": "lane-1794474183536-0",
+      "w": 300,
+      "h": 140,
+      "text": "Bank və ya kassa vasitəsilə həyata keçiriləcək ödəniş, yaxud daxilolma üzrə əsaslandırıcı sənədlərin hazırlanması və Mühasibatlıq şöbəsinə təqdim edilməsi",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 2,
+      "type": "rect",
+      "style": "solid",
+      "x": 490,
+      "y": 240,
+      "laneId": "lane-1794474183536-1",
+      "w": 280,
+      "h": 110,
+      "text": "Təqdim edilmiş sənədlərin qəbul edilməsi, tamlığının və müvafiq təsdiqlərinin yoxlanılması",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 3,
+      "type": "rect",
+      "style": "solid",
+      "x": 490,
+      "y": 380,
+      "laneId": "lane-1794474183536-1",
+      "w": 280,
+      "h": 120,
+      "text": "Sənədlərin yoxlanılması nəticəsində aşkar edilmiş çatışmazlıqların aidiyyəti struktur bölmə ilə aradan qaldırılması və sənəd paketinin tamamlanması",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 4,
+      "type": "rect",
+      "style": "solid",
+      "x": 490,
+      "y": 530,
+      "laneId": "lane-1794474183536-1",
+      "w": 280,
+      "h": 120,
+      "text": "Ödəniş və ya daxilolma əməliyyatının növünün, məbləğinin, təyinatının və qarşı tərəf məlumatlarının müəyyənləşdirilməsi",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 5,
+      "type": "diamond",
+      "style": "solid",
+      "x": 870,
+      "y": 260,
+      "laneId": "lane-1794474183536-1",
+      "w": 160,
+      "h": 170,
+      "text": "Əməliyyat bank vasitəsilə həyata keçirilir?",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 6,
+      "type": "rect",
+      "style": "solid",
+      "x": 1330,
+      "y": 285,
+      "laneId": "lane-1794474183536-1",
+      "w": 280,
+      "h": 120,
+      "text": "Bank vasitəsilə aparılacaq ödəniş üzrə ödəniş tapşırığının hazırlanması və ya bank daxilolması üzrə müvafiq məlumatların əldə edilməsi",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 7,
+      "type": "rect",
+      "style": "solid",
+      "x": 1330,
+      "y": 700,
+      "laneId": "lane-1794474183536-2",
+      "w": 280,
+      "h": 120,
+      "text": "Bank ödənişinin müəyyən edilmiş səlahiyyətlər çərçivəsində təsdiqlənməsi və icraya yönləndirilməsi; daxilolmalar üzrə bank təsdiqinin əsas götürülməsi",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 8,
+      "type": "rect",
+      "style": "solid",
+      "x": 1700,
+      "y": 295,
+      "laneId": "lane-1794474183536-1",
+      "w": 240,
+      "h": 100,
+      "text": "Bank ödənişinin və ya daxilolmasının icra statusunun yoxlanılması, bank çıxarışının əldə edilməsi",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 9,
+      "type": "rect",
+      "style": "solid",
+      "x": 1700,
+      "y": 450,
+      "laneId": "lane-1794474183536-1",
+      "w": 240,
+      "h": 80,
+      "text": "Bank çıxarışında əks olunan əməliyyatların müvafiq sənədlərlə qarşılaşdırılması",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": "5.1",
+      "type": "rect",
+      "style": "solid",
+      "x": 1330,
+      "y": 1040,
+      "laneId": "lane-1794474183536-3",
+      "w": 280,
+      "h": 80,
+      "text": "Kassa mədaxil və ya məxaric əməliyyatı üzrə müvafiq sənədlərin hazırlanması",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": "5.2",
+      "type": "rect",
+      "style": "solid",
+      "x": 1700,
+      "y": 880,
+      "laneId": "lane-1794474183536-2",
+      "w": 240,
+      "h": 100,
+      "text": "Kassa məxaric əməliyyatının müvafiq qaydada təsdiqlənməsi və icraya yönləndirilməsi",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": "5.3",
+      "type": "rect",
+      "style": "solid",
+      "x": 1990,
+      "y": 1030,
+      "laneId": "lane-1794474183536-3",
+      "w": 240,
+      "h": 100,
+      "text": "Nağd vəsaitin qəbul edilməsi və ya verilməsi, əməliyyatın təsdiqedici sənədlərlə rəsmiləşdirilməsi",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": "5.4",
+      "type": "rect",
+      "style": "solid",
+      "x": 1990,
+      "y": 1160,
+      "laneId": "lane-1794474183536-3",
+      "w": 240,
+      "h": 100,
+      "text": "Kassa əməliyyatının kassa kitabında və ya müvafiq uçot reyestrində qeydiyyata alınması",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 10,
+      "type": "rect",
+      "style": "solid",
+      "x": 2280,
+      "y": 440,
+      "laneId": "lane-1794474183536-1",
+      "w": 240,
+      "h": 100,
+      "text": "Bank və ya kassa əməliyyatının mühasibat uçotu sistemində müvafiq hesablar üzrə qeydə alınması",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 11,
+      "type": "rect",
+      "style": "solid",
+      "x": 2280,
+      "y": 295,
+      "laneId": "lane-1794474183536-1",
+      "w": 240,
+      "h": 100,
+      "text": "Mühasibat uçotunda qeydə alınmış əməliyyatların bank çıxarışları və ya kassa sənədləri ilə üzləşdirilməsi",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 12,
+      "type": "rect",
+      "style": "solid",
+      "x": 2570,
+      "y": 295,
+      "laneId": "lane-1794474183536-1",
+      "w": 280,
+      "h": 100,
+      "text": "Aşkar edilmiş fərqlərin araşdırılması, əsaslandırılmış düzəlişlərin aparılması və uçot məlumatlarının uyğunlaşdırılması",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 13,
+      "type": "rect",
+      "style": "solid",
+      "x": 2570,
+      "y": 470,
+      "laneId": "lane-1794474183536-1",
+      "w": 280,
+      "h": 80,
+      "text": "Bank hesabları və kassa üzrə faktiki və uçot qalıqlarının qarşılaşdırılması",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 14,
+      "type": "diamond",
+      "style": "solid",
+      "x": 2940,
+      "y": 250,
+      "laneId": "lane-1794474183536-1",
+      "w": 160,
+      "h": 190,
+      "text": "Bank və kassa qalıqları uçot məlumatlarına uyğundurmu?",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 15,
+      "type": "rect",
+      "style": "solid",
+      "x": 3270,
+      "y": 285,
+      "laneId": "lane-1794474183536-1",
+      "w": 280,
+      "h": 120,
+      "text": "Bank və kassa əməliyyatları üzrə sənədlərin sistemləşdirilməsi, müvafiq uçot qeydləri ilə əlaqələndirilməsi və arxivləşdirilməsi",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 16,
+      "type": "pill",
+      "style": "solid",
+      "x": 3280,
+      "y": 480,
+      "laneId": "lane-1794474183536-1",
+      "w": 260,
+      "h": 90,
+      "text": "Bank və kassa əməliyyatları üzrə uçot və üzləşdirmə prosesinin yekunlaşdırılması",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    }
+  ],
+  "edges": [
+    {
+      "from": 4,
+      "to": 5,
+      "s": "right",
+      "e": "left",
+      "dashed": false,
+      "via": [
+        {
+          "x": 1498,
+          "y": 355
+        },
+        {
+          "x": 1555,
+          "y": 355
+        }
+      ],
+      "viaFor": "1200,305,280,100|1570,270,160,170|right|left"
+    },
+    {
+      "from": 5,
+      "to": 6,
+      "s": "right",
+      "e": "left",
+      "dashed": false,
+      "via": [
+        {
+          "x": 1745,
+          "y": 355
+        },
+        {
+          "x": 1802,
+          "y": 355
+        }
+      ],
+      "viaFor": "1570,270,160,170|1820,305,280,100|right|left",
+      "label": "Bəli"
+    },
+    {
+      "from": 6,
+      "to": 7,
+      "s": "bottom",
+      "e": "top",
+      "dashed": false,
+      "via": [
+        {
+          "x": 1960,
+          "y": 423
+        },
+        {
+          "x": 1960,
+          "y": 512
+        }
+      ],
+      "viaFor": "1820,305,280,100|1820,530,280,120|bottom|top"
+    },
+    {
+      "from": 7,
+      "to": 8,
+      "s": "right",
+      "e": "left",
+      "dashed": false,
+      "via": [
+        {
+          "x": 2118,
+          "y": 590
+        },
+        {
+          "x": 2172,
+          "y": 590
+        },
+        {
+          "x": 2172,
+          "y": 355
+        }
+      ],
+      "viaFor": "1820,530,280,120|2190,305,240,100|right|left"
+    },
+    {
+      "from": 9,
+      "to": 10,
+      "s": "right",
+      "e": "left",
+      "dashed": false,
+      "via": [
+        {
+          "x": 2778,
+          "y": 355
+        },
+        {
+          "x": 3162,
+          "y": 355
+        }
+      ],
+      "viaFor": "2520,315,240,80|3180,305,240,100|right|left"
+    },
+    {
+      "from": 5,
+      "to": "5.1",
+      "s": "bottom",
+      "e": "left",
+      "dashed": false,
+      "via": [
+        {
+          "x": 1650,
+          "y": 455
+        },
+        {
+          "x": 1650,
+          "y": 940
+        },
+        {
+          "x": 1802,
+          "y": 940
+        }
+      ],
+      "viaFor": "1570,270,160,170|1820,900,280,80|bottom|left",
+      "label": "Xeyr"
+    },
+    {
+      "from": "5.4",
+      "to": 10,
+      "s": "right",
+      "e": "bottom",
+      "dashed": false,
+      "via": [
+        {
+          "x": 3108,
+          "y": 940
+        },
+        {
+          "x": 3300,
+          "y": 940
+        },
+        {
+          "x": 3300,
+          "y": 423
+        }
+      ],
+      "viaFor": "2850,890,240,100|3180,305,240,100|right|bottom"
+    },
+    {
+      "from": 11,
+      "to": 12,
+      "s": "right",
+      "e": "left",
+      "dashed": false,
+      "via": [
+        {
+          "x": 3768,
+          "y": 355
+        },
+        {
+          "x": 3822,
+          "y": 355
+        }
+      ],
+      "viaFor": "3510,305,240,100|3840,305,280,100|right|left"
+    },
+    {
+      "from": 13,
+      "to": 14,
+      "s": "right",
+      "e": "bottom",
+      "dashed": false,
+      "via": [
+        {
+          "x": 4468,
+          "y": 355
+        },
+        {
+          "x": 4525,
+          "y": 355
+        }
+      ],
+      "viaFor": "4210,315,240,80|4540,260,160,190|right|left"
+    },
+    {
+      "from": 14,
+      "to": 15,
+      "s": "right",
+      "e": "left",
+      "dashed": false,
+      "via": [
+        {
+          "x": 4715,
+          "y": 355
+        },
+        {
+          "x": 4772,
+          "y": 355
+        }
+      ],
+      "viaFor": "4540,260,160,190|4790,305,280,100|right|left",
+      "label": "Bəli"
+    },
+    {
+      "from": 14,
+      "to": 12,
+      "s": "top",
+      "e": "top",
+      "dashed": true,
+      "via": [
+        {
+          "x": 4620,
+          "y": 246
+        },
+        {
+          "x": 4620,
+          "y": 220
+        },
+        {
+          "x": 3980,
+          "y": 220
+        },
+        {
+          "x": 3980,
+          "y": 287
+        }
+      ],
+      "viaFor": "4540,260,160,190|3840,305,280,100|top|top",
+      "label": "Xeyr"
+    },
+    {
+      "from": 1,
+      "to": 2,
+      "s": "bottom",
+      "e": "left"
+    },
+    {
+      "from": 2,
+      "to": 3,
+      "s": "bottom",
+      "e": "top"
+    },
+    {
+      "from": 3,
+      "to": 4,
+      "s": "bottom",
+      "e": "top"
+    },
+    {
+      "from": 8,
+      "to": 9,
+      "s": "bottom",
+      "e": "top"
+    },
+    {
+      "from": "5.3",
+      "to": "5.4",
+      "s": "bottom",
+      "e": "top"
+    },
+    {
+      "from": 12,
+      "to": 13,
+      "s": "bottom",
+      "e": "top"
+    },
+    {
+      "from": 15,
+      "to": 16,
+      "s": "bottom",
+      "e": "top"
+    },
+    {
+      "from": "5.1",
+      "to": "5.2",
+      "s": "right",
+      "e": "bottom"
+    },
+    {
+      "from": "5.2",
+      "to": "5.3",
+      "s": "right",
+      "e": "top"
+    },
+    {
+      "from": 10,
+      "to": 11,
+      "s": "top",
+      "e": "bottom"
+    }
+  ]
+}

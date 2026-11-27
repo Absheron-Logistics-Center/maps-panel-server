@@ -1,0 +1,1117 @@
+{
+  "id": 103,
+  "title": "İlkin mühasibat sənədlərinin idarə edilməsi və təsərrüfat əməliyyatlarının uçota alınması",
+  "subtitle": "ALM-IMS-FIN-006",
+  "width": 9720,
+  "height": 1060,
+  "lanes": [
+    {
+      "id": "lane-1794465378697-0",
+      "label": "Aidiyyəti struktur bölmə",
+      "y": 20,
+      "h": 160
+    },
+    {
+      "id": "lane-1794465378697-1",
+      "label": "Aidiyyəti struktur bölmə rəhbəri",
+      "y": 180,
+      "h": 160
+    },
+    {
+      "id": "lane-1794465378697-2",
+      "label": "MD / Mühasibatlıq şöbəsi - Mühasib",
+      "y": 340,
+      "h": 500
+    },
+    {
+      "id": "lane-1794465378697-3",
+      "label": "MD / Mühasibatlıq şöbəsinin müdiri / Baş mühasib",
+      "y": 840,
+      "h": 180
+    }
+  ],
+  "nodes": [
+    {
+      "id": 1,
+      "type": "pill",
+      "style": "solid",
+      "x": 110,
+      "y": 60,
+      "laneId": "lane-1794465378697-0",
+      "w": 260,
+      "h": 100,
+      "text": "Təsərrüfat əməliyyatının (mal/xidmət alışı, xidmət göstərilməsi, material hərəkəti və s.) baş verməsi",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 2,
+      "type": "rect",
+      "style": "solid",
+      "x": 460,
+      "y": 70,
+      "laneId": "lane-1794465378697-0",
+      "w": 240,
+      "h": 80,
+      "text": "Əməliyyata uyğun ilkin sənədlərin hazırlanması və ya əldə edilməsi",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 3,
+      "type": "rect",
+      "style": "solid",
+      "x": 700,
+      "y": 220,
+      "laneId": "lane-1794465378697-1",
+      "w": 240,
+      "h": 80,
+      "text": "Faktiki icranın və sənədlərin səlahiyyət çərçivəsində təsdiqlənməsi",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 4,
+      "type": "rect",
+      "style": "solid",
+      "x": 920,
+      "y": 70,
+      "laneId": "lane-1794465378697-0",
+      "w": 240,
+      "h": 80,
+      "text": "İlkin sənəd paketinin Mühasibatlıq şöbəsinə təqdim edilməsi",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 5,
+      "type": "rect",
+      "style": "solid",
+      "x": 1120,
+      "y": 385,
+      "laneId": "lane-1794465378697-2",
+      "w": 240,
+      "h": 70,
+      "text": "Sənədlərin qəbul və daxilolma reyestrində qeydiyyatı",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 6,
+      "type": "rect",
+      "style": "solid",
+      "x": 1120,
+      "y": 615,
+      "laneId": "lane-1794465378697-2",
+      "w": 240,
+      "h": 70,
+      "text": "Sənədin mühasibat uçotuna aidiyyətinin araşdırılması",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 7,
+      "type": "diamond",
+      "style": "solid",
+      "x": 1620,
+      "y": 415,
+      "laneId": "lane-1794465378697-2",
+      "w": 160,
+      "h": 150,
+      "text": "Sənəd mühasibat uçotuna aiddirmi?",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": "7.1",
+      "type": "pill",
+      "style": "stroke",
+      "x": 1570,
+      "y": 630,
+      "laneId": "lane-1794465378697-2",
+      "w": 260,
+      "h": 70,
+      "text": "Səbəb göstərilərək qaytarılır və proses bağlanır",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 8,
+      "type": "rect",
+      "style": "solid",
+      "x": 2000,
+      "y": 455,
+      "laneId": "lane-1794465378697-2",
+      "w": 240,
+      "h": 70,
+      "text": "Sənədin məcburi rekvizitlərinin yoxlanılması",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 9,
+      "type": "rect",
+      "style": "solid",
+      "x": 2000,
+      "y": 640,
+      "laneId": "lane-1794465378697-2",
+      "w": 240,
+      "h": 70,
+      "text": "Əsaslandırıcı sənədlərin tamlığının yoxlanılması",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 10,
+      "type": "diamond",
+      "style": "solid",
+      "x": 2340,
+      "y": 410,
+      "laneId": "lane-1794465378697-2",
+      "w": 160,
+      "h": 150,
+      "text": "Sənəd paketi tam və düzgündürmü?",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 11,
+      "type": "rect",
+      "style": "solid",
+      "x": 2650,
+      "y": 445,
+      "laneId": "lane-1794465378697-2",
+      "w": 240,
+      "h": 80,
+      "text": "Müqavilə, sifariş və faktiki əməliyyat məlumatlarının qarşılaşdırılması",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 12,
+      "type": "rect",
+      "style": "solid",
+      "x": 2650,
+      "y": 615,
+      "laneId": "lane-1794465378697-2",
+      "w": 240,
+      "h": 100,
+      "text": "Elektron qaimənin mövcudluğu və əməliyyat üzrə tələb edilib-edilmədiyinin yoxlanılması",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 13,
+      "type": "diamond",
+      "style": "solid",
+      "x": 3010,
+      "y": 415,
+      "laneId": "lane-1794465378697-2",
+      "w": 160,
+      "h": 150,
+      "text": "Elektron qaimə tələb olunurmu?",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 14,
+      "type": "rect",
+      "style": "solid",
+      "x": 3420,
+      "y": 440,
+      "laneId": "lane-1794465378697-2",
+      "w": 240,
+      "h": 100,
+      "text": "Daxil olan elektron qaimənin yoxlanılması və ya göndərilməli elektron qaimənin hazırlanması",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 15,
+      "type": "rect",
+      "style": "solid",
+      "x": 3420,
+      "y": 585,
+      "laneId": "lane-1794465378697-2",
+      "w": 240,
+      "h": 80,
+      "text": "Elektron qaimənin müqavilə, akt və digər sənədlərlə uyğunluğunun yoxlanılması",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 16,
+      "type": "diamond",
+      "style": "solid",
+      "x": 3840,
+      "y": 415,
+      "laneId": "lane-1794465378697-2",
+      "w": 160,
+      "h": 150,
+      "text": "Elektron qaimə düzgündürmü?",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 17,
+      "type": "rect",
+      "style": "solid",
+      "x": 4120,
+      "y": 440,
+      "laneId": "lane-1794465378697-2",
+      "w": 250,
+      "h": 100,
+      "text": "Məbləğlərin, vergi göstəricilərinin və hesablamaların yoxlanılması",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 18,
+      "type": "rect",
+      "style": "solid",
+      "x": 4620,
+      "y": 440,
+      "laneId": "lane-1794465378697-2",
+      "w": 240,
+      "h": 100,
+      "text": "Əməliyyatın mühasibat proqramında əvvəllər qeydə alınıb-alınmadığının yoxlanılması",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 19,
+      "type": "diamond",
+      "style": "solid",
+      "x": 5020,
+      "y": 415,
+      "laneId": "lane-1794465378697-2",
+      "w": 160,
+      "h": 150,
+      "text": "Əməliyyat təkrar uçota alınıbmı?",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": "19.1",
+      "type": "pill",
+      "style": "stroke",
+      "x": 4970,
+      "y": 670,
+      "laneId": "lane-1794465378697-2",
+      "w": 260,
+      "h": 70,
+      "text": "Təkrar araşdırılır və əsassız ikinci qeyd bağlanır",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 20,
+      "type": "rect",
+      "style": "solid",
+      "x": 5380,
+      "y": 440,
+      "laneId": "lane-1794465378697-2",
+      "w": 240,
+      "h": 100,
+      "text": "Əməliyyatın gəlir, xərc, aktiv, öhdəlik, avans və digər kateqoriyaya aid edilməsinin müəyyənləşdirilməsi",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 21,
+      "type": "rect",
+      "style": "solid",
+      "x": 5380,
+      "y": 580,
+      "laneId": "lane-1794465378697-2",
+      "w": 240,
+      "h": 80,
+      "text": "Gəlir/xərcin tanınma əsasının, hesabat dövrünün və analitik mərkəzin müəyyənləşdirilməsi",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 22,
+      "type": "rect",
+      "style": "solid",
+      "x": 5380,
+      "y": 700,
+      "laneId": "lane-1794465378697-2",
+      "w": 240,
+      "h": 80,
+      "text": "Debet-kredit hesablarının seçilməsi və müxabirləşmənin hazırlanması",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 23,
+      "type": "diamond",
+      "style": "solid",
+      "x": 5820,
+      "y": 365,
+      "laneId": "lane-1794465378697-2",
+      "w": 160,
+      "h": 220,
+      "text": "Daxili səlahiyyət qaydalarına görə əlavə təsdiq tələb olunurmu?",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 24,
+      "type": "diamond",
+      "style": "solid",
+      "x": 5820,
+      "y": 850,
+      "laneId": "lane-1794465378697-3",
+      "w": 160,
+      "h": 150,
+      "text": "Əməliyyat təsdiqlənirmi?",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 25,
+      "type": "rect",
+      "style": "solid",
+      "x": 6270,
+      "y": 435,
+      "laneId": "lane-1794465378697-2",
+      "w": 240,
+      "h": 80,
+      "text": "Təsdiqlənmiş əməliyyatın mühasibat proqramına daxil edilməsi",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 26,
+      "type": "rect",
+      "style": "solid",
+      "x": 6650,
+      "y": 440,
+      "laneId": "lane-1794465378697-2",
+      "w": 240,
+      "h": 70,
+      "text": "Sistem məlumatlarının ilkin sənədlərlə qarşılaşdırılması",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 27,
+      "type": "diamond",
+      "style": "solid",
+      "x": 6960,
+      "y": 400,
+      "laneId": "lane-1794465378697-2",
+      "w": 160,
+      "h": 150,
+      "text": "Uçot qeydi düzgündürmü?",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 28,
+      "type": "rect",
+      "style": "solid",
+      "x": 7210,
+      "y": 435,
+      "laneId": "lane-1794465378697-2",
+      "w": 240,
+      "h": 80,
+      "text": "Müxabirləşmənin yekun qeydə alınması və uçot registrində əks etdirilməsi",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 29,
+      "type": "rect",
+      "style": "solid",
+      "x": 7210,
+      "y": 585,
+      "laneId": "lane-1794465378697-2",
+      "w": 240,
+      "h": 80,
+      "text": "İlkin sənədlərin uçot qeydi ilə əlaqələndirilməsi və arxivləşdirilməsi",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 30,
+      "type": "pill",
+      "style": "solid",
+      "x": 7200,
+      "y": 720,
+      "laneId": "lane-1794465378697-2",
+      "w": 260,
+      "h": 100,
+      "text": "Sənəd statusunun yekunlaşdırılması və uçot məlumatlarının sonrakı proseslər üçün əlçatan edilməsi",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    }
+  ],
+  "edges": [
+    {
+      "from": 1,
+      "to": 2,
+      "s": "right",
+      "e": "left",
+      "dashed": false,
+      "via": [
+        {
+          "x": 388,
+          "y": 110
+        },
+        {
+          "x": 442,
+          "y": 110
+        }
+      ],
+      "viaFor": "110,60,260,100|460,70,240,80|right|left"
+    },
+    {
+      "from": 2,
+      "to": 3,
+      "s": "bottom",
+      "e": "left",
+      "dashed": false,
+      "via": [
+        {
+          "x": 718,
+          "y": 110
+        },
+        {
+          "x": 772,
+          "y": 110
+        },
+        {
+          "x": 772,
+          "y": 280
+        }
+      ],
+      "viaFor": "460,70,240,80|790,240,240,80|right|left"
+    },
+    {
+      "from": 3,
+      "to": 4,
+      "s": "right",
+      "e": "bottom",
+      "dashed": false,
+      "via": [
+        {
+          "x": 1048,
+          "y": 280
+        },
+        {
+          "x": 1102,
+          "y": 280
+        },
+        {
+          "x": 1102,
+          "y": 110
+        }
+      ],
+      "viaFor": "790,240,240,80|1120,70,240,80|right|left"
+    },
+    {
+      "from": 6,
+      "to": 7,
+      "s": "right",
+      "e": "left",
+      "dashed": false,
+      "via": [
+        {
+          "x": 2038,
+          "y": 510
+        },
+        {
+          "x": 2145,
+          "y": 510
+        }
+      ],
+      "viaFor": "1780,475,240,70|2160,435,160,150|right|left"
+    },
+    {
+      "from": 7,
+      "to": "7.1",
+      "s": "bottom",
+      "e": "top",
+      "dashed": true,
+      "via": [
+        {
+          "x": 2240,
+          "y": 600
+        },
+        {
+          "x": 2240,
+          "y": 662
+        }
+      ],
+      "viaFor": "2160,435,160,150|2110,680,260,70|bottom|top",
+      "label": "Xeyr"
+    },
+    {
+      "from": 7,
+      "to": 8,
+      "s": "right",
+      "e": "left",
+      "dashed": false,
+      "via": [
+        {
+          "x": 2335,
+          "y": 510
+        },
+        {
+          "x": 2442,
+          "y": 510
+        }
+      ],
+      "viaFor": "2160,435,160,150|2460,475,240,70|right|left",
+      "label": "Bəli"
+    },
+    {
+      "from": 9,
+      "to": 10,
+      "s": "right",
+      "e": "bottom",
+      "dashed": false,
+      "via": [
+        {
+          "x": 3048,
+          "y": 510
+        },
+        {
+          "x": 3105,
+          "y": 510
+        }
+      ],
+      "viaFor": "2790,475,240,70|3120,435,160,150|right|left"
+    },
+    {
+      "from": 10,
+      "to": 11,
+      "s": "right",
+      "e": "left",
+      "dashed": false,
+      "via": [
+        {
+          "x": 3295,
+          "y": 510
+        },
+        {
+          "x": 3352,
+          "y": 510
+        }
+      ],
+      "viaFor": "3120,435,160,150|3370,470,240,80|right|left",
+      "label": "Bəli"
+    },
+    {
+      "from": 10,
+      "to": 8,
+      "s": "top",
+      "e": "top",
+      "dashed": true,
+      "via": [
+        {
+          "x": 3200,
+          "y": 420
+        },
+        {
+          "x": 2580,
+          "y": 420
+        },
+        {
+          "x": 2580,
+          "y": 457
+        }
+      ],
+      "viaFor": "3120,435,160,150|2460,475,240,70|top|top",
+      "label": "Xeyr"
+    },
+    {
+      "from": 12,
+      "to": 13,
+      "s": "right",
+      "e": "left",
+      "dashed": false,
+      "via": [
+        {
+          "x": 3958,
+          "y": 510
+        },
+        {
+          "x": 4015,
+          "y": 510
+        }
+      ],
+      "viaFor": "3700,470,240,80|4030,435,160,150|right|left"
+    },
+    {
+      "from": 13,
+      "to": 14,
+      "s": "right",
+      "e": "left",
+      "dashed": false,
+      "via": [
+        {
+          "x": 4205,
+          "y": 510
+        },
+        {
+          "x": 4262,
+          "y": 510
+        }
+      ],
+      "viaFor": "4030,435,160,150|4280,460,240,100|right|left",
+      "label": "Bəli"
+    },
+    {
+      "from": 13,
+      "to": 17,
+      "s": "bottom",
+      "e": "bottom",
+      "dashed": true,
+      "via": [
+        {
+          "x": 4110,
+          "y": 600
+        },
+        {
+          "x": 5310,
+          "y": 600
+        },
+        {
+          "x": 5310,
+          "y": 568
+        }
+      ],
+      "viaFor": "4030,435,160,150|5190,470,240,80|bottom|bottom",
+      "label": "Xeyr"
+    },
+    {
+      "from": 15,
+      "to": 16,
+      "s": "right",
+      "e": "bottom",
+      "dashed": false,
+      "via": [
+        {
+          "x": 4868,
+          "y": 510
+        },
+        {
+          "x": 4925,
+          "y": 510
+        }
+      ],
+      "viaFor": "4610,470,240,80|4940,435,160,150|right|left"
+    },
+    {
+      "from": 16,
+      "to": 17,
+      "s": "right",
+      "e": "left",
+      "dashed": false,
+      "via": [
+        {
+          "x": 5115,
+          "y": 510
+        },
+        {
+          "x": 5172,
+          "y": 510
+        }
+      ],
+      "viaFor": "4940,435,160,150|5190,470,240,80|right|left",
+      "label": "Bəli"
+    },
+    {
+      "from": 16,
+      "to": 14,
+      "s": "top",
+      "e": "top",
+      "dashed": true,
+      "via": [
+        {
+          "x": 5020,
+          "y": 420
+        },
+        {
+          "x": 4400,
+          "y": 420
+        },
+        {
+          "x": 4400,
+          "y": 442
+        }
+      ],
+      "viaFor": "4940,435,160,150|4280,460,240,100|top|top",
+      "label": "Xeyr"
+    },
+    {
+      "from": 18,
+      "to": 19,
+      "s": "right",
+      "e": "left",
+      "dashed": false,
+      "via": [
+        {
+          "x": 5778,
+          "y": 510
+        },
+        {
+          "x": 5885,
+          "y": 510
+        }
+      ],
+      "viaFor": "5520,460,240,100|5900,435,160,150|right|left"
+    },
+    {
+      "from": 19,
+      "to": 20,
+      "s": "right",
+      "e": "left",
+      "dashed": false,
+      "via": [
+        {
+          "x": 6075,
+          "y": 510
+        },
+        {
+          "x": 6182,
+          "y": 510
+        }
+      ],
+      "viaFor": "5900,435,160,150|6200,460,240,100|right|left",
+      "label": "Xeyr"
+    },
+    {
+      "from": 19,
+      "to": "19.1",
+      "s": "bottom",
+      "e": "top",
+      "dashed": true,
+      "via": [
+        {
+          "x": 5980,
+          "y": 600
+        },
+        {
+          "x": 5980,
+          "y": 662
+        }
+      ],
+      "viaFor": "5900,435,160,150|5850,680,260,70|bottom|top",
+      "label": "Bəli"
+    },
+    {
+      "from": 22,
+      "to": 23,
+      "s": "right",
+      "e": "left",
+      "dashed": false,
+      "via": [
+        {
+          "x": 7118,
+          "y": 510
+        },
+        {
+          "x": 7175,
+          "y": 510
+        }
+      ],
+      "viaFor": "6860,470,240,80|7190,400,160,220|right|left"
+    },
+    {
+      "from": 23,
+      "to": 25,
+      "s": "right",
+      "e": "left",
+      "dashed": true,
+      "via": [
+        {
+          "x": 7365,
+          "y": 510
+        },
+        {
+          "x": 7672,
+          "y": 510
+        }
+      ],
+      "viaFor": "7190,400,160,220|7690,470,240,80|right|left",
+      "label": "Xeyr"
+    },
+    {
+      "from": 24,
+      "to": 25,
+      "s": "right",
+      "e": "bottom",
+      "dashed": true,
+      "via": [
+        {
+          "x": 7615,
+          "y": 905
+        },
+        {
+          "x": 7810,
+          "y": 905
+        },
+        {
+          "x": 7810,
+          "y": 568
+        }
+      ],
+      "viaFor": "7440,830,160,150|7690,470,240,80|right|bottom",
+      "label": "Bəli"
+    },
+    {
+      "from": 25,
+      "to": 26,
+      "s": "right",
+      "e": "left",
+      "dashed": false,
+      "via": [
+        {
+          "x": 7948,
+          "y": 510
+        },
+        {
+          "x": 8002,
+          "y": 510
+        }
+      ],
+      "viaFor": "7690,470,240,80|8020,475,240,70|right|left"
+    },
+    {
+      "from": 26,
+      "to": 27,
+      "s": "right",
+      "e": "left",
+      "dashed": false,
+      "via": [
+        {
+          "x": 8278,
+          "y": 510
+        },
+        {
+          "x": 8335,
+          "y": 510
+        }
+      ],
+      "viaFor": "8020,475,240,70|8350,435,160,150|right|left"
+    },
+    {
+      "from": 27,
+      "to": 28,
+      "s": "right",
+      "e": "left",
+      "dashed": false,
+      "via": [
+        {
+          "x": 8525,
+          "y": 510
+        },
+        {
+          "x": 8582,
+          "y": 510
+        }
+      ],
+      "viaFor": "8350,435,160,150|8600,470,240,80|right|left",
+      "label": "Bəli"
+    },
+    {
+      "from": 27,
+      "to": 25,
+      "s": "top",
+      "e": "top",
+      "dashed": true,
+      "via": [
+        {
+          "x": 8430,
+          "y": 420
+        },
+        {
+          "x": 7810,
+          "y": 420
+        },
+        {
+          "x": 7810,
+          "y": 452
+        }
+      ],
+      "viaFor": "8350,435,160,150|7690,470,240,80|top|top",
+      "label": "Xeyr"
+    },
+    {
+      "from": 5,
+      "to": 6,
+      "s": "bottom",
+      "e": "top"
+    },
+    {
+      "from": 11,
+      "to": 12,
+      "s": "bottom",
+      "e": "top"
+    },
+    {
+      "from": 8,
+      "to": 9,
+      "s": "bottom",
+      "e": "top"
+    },
+    {
+      "from": 14,
+      "to": 15,
+      "s": "bottom",
+      "e": "top"
+    },
+    {
+      "from": 20,
+      "to": 21,
+      "s": "bottom",
+      "e": "top"
+    },
+    {
+      "from": 28,
+      "to": 29,
+      "s": "bottom",
+      "e": "top"
+    },
+    {
+      "from": 21,
+      "to": 22,
+      "s": "bottom",
+      "e": "top"
+    },
+    {
+      "from": 29,
+      "to": 30,
+      "s": "bottom",
+      "e": "top"
+    },
+    {
+      "from": 23,
+      "to": 24,
+      "s": "bottom",
+      "e": "top",
+      "label": "Bəli",
+      "dashed": true
+    },
+    {
+      "from": 24,
+      "to": 17,
+      "s": "left",
+      "e": "bottom",
+      "dashed": true,
+      "label": "Xeyr"
+    },
+    {
+      "from": 17,
+      "to": 18,
+      "s": "right",
+      "e": "left"
+    },
+    {
+      "from": 4,
+      "to": 5,
+      "s": "right",
+      "e": "top"
+    }
+  ]
+}

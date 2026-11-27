@@ -1,0 +1,670 @@
+{
+  "id": 79,
+  "title": "Ekspedisiya xidmətlərin göstərilməsi çərçivəsində ixrac əməliyyatlarına dair daxil olmuş müştəri sorğularının emalı və icrasına dair iş axını",
+  "subtitle": "20.5",
+  "width": 8420,
+  "height": 2378,
+  "lanes": [
+    {
+      "id": "lane-1794298070988-0",
+      "label": "Müştəri",
+      "y": 20,
+      "h": 230
+    },
+    {
+      "id": "lane-1794298070988-1",
+      "label": "Səhmdar Cəmiyyətin Marketinq və kommunikasiya departamenti",
+      "y": 250,
+      "h": 188
+    },
+    {
+      "id": "lane-1794298070988-2",
+      "label": "Səhmdar Cəmiyyətinin digər struktur vahidi",
+      "y": 438,
+      "h": 160
+    },
+    {
+      "id": "lane-1794298070988-3",
+      "label": "Əməliyyat şöbəsi",
+      "y": 598,
+      "h": 330
+    },
+    {
+      "id": "lane-1794298070988-4",
+      "label": "Logistika şöbəsi",
+      "y": 928,
+      "h": 390
+    },
+    {
+      "id": "lane-1794298070988-5",
+      "label": "Subpodratçı",
+      "y": 1318,
+      "h": 160
+    },
+    {
+      "id": "lane-1794298070988-6",
+      "label": "Səhmdar Cəmiyyətin Hüquq departamenti",
+      "y": 1478,
+      "h": 200
+    },
+    {
+      "id": "lane-1794298070988-7",
+      "label": "Direktor",
+      "y": 1678,
+      "h": 160
+    },
+    {
+      "id": "lane-1794298070988-8",
+      "label": "Mühasibatlıq şöbəsi",
+      "y": 1838,
+      "h": 180
+    },
+    {
+      "id": "lane-1794298070988-9",
+      "label": "Baş mühasib",
+      "y": 2018,
+      "h": 160
+    },
+    {
+      "id": "lane-1794298070988-10",
+      "label": "Səhmdar Cəmiyyətinin Vahid pəncərə departamenti",
+      "y": 2178,
+      "h": 160
+    }
+  ],
+  "nodes": [
+    {
+      "id": "1.1",
+      "type": "pill",
+      "style": "solid",
+      "x": 110,
+      "y": 90,
+      "laneId": "lane-1794298070988-0",
+      "w": 260,
+      "h": 90,
+      "text": "Sorğunun Cəmiyyətin rəsmi kommunikasiya vasitələr üzərindən yaradılması",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": "1.2",
+      "type": "pill",
+      "style": "solid",
+      "x": 460,
+      "y": 85,
+      "laneId": "lane-1794298070988-0",
+      "w": 260,
+      "h": 100,
+      "text": "Sorğunun Səhmdar Cəmiyyətinin struktur vahidlərinə müraciət edilməklə formalaşdırılması",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": "1.3",
+      "type": "pill",
+      "style": "solid",
+      "x": 810,
+      "y": 100,
+      "laneId": "lane-1794298070988-0",
+      "w": 260,
+      "h": 70,
+      "text": "Sorğunu Cəmiyyətə müraciət edilməklə formalaşdırılması",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": "2.1",
+      "type": "rect",
+      "style": "solid",
+      "x": 110,
+      "y": 290,
+      "laneId": "lane-1794298070988-1",
+      "w": 260,
+      "h": 80,
+      "text": "Sorğunun emal edilməsi və əməliyyat zərurəti yarandıqda aidiyyəti üzrə ötürülməsi",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": "2.2",
+      "type": "rect",
+      "style": "solid",
+      "x": 460,
+      "y": 478,
+      "laneId": "lane-1794298070988-2",
+      "w": 260,
+      "h": 80,
+      "text": "Sorğunun emal edilməsi və əməliyyat zərurəti yarandıqda aidiyyəti üzrə ötürülməsi",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 3,
+      "type": "rect",
+      "style": "solid",
+      "x": 810,
+      "y": 663,
+      "laneId": "lane-1794298070988-3",
+      "w": 260,
+      "h": 70,
+      "text": "Sorğunun qəbul edilməsi və emalı",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 4,
+      "type": "rect",
+      "style": "solid",
+      "x": 1160,
+      "y": 663,
+      "laneId": "lane-1794298070988-3",
+      "w": 240,
+      "h": 70,
+      "text": "Yükə dair zəruri məlumatların tələb edilməsi",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 5,
+      "type": "rect",
+      "style": "solid",
+      "x": 1490,
+      "y": 100,
+      "laneId": "lane-1794298070988-0",
+      "w": 240,
+      "h": 70,
+      "text": "Zəruri məlumatların təqdim edilməsi",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 6,
+      "type": "diamond",
+      "style": "solid",
+      "x": 1530,
+      "y": 968,
+      "laneId": "lane-1794298070988-4",
+      "w": 160,
+      "h": 150,
+      "text": "Təklifin hazırlanması",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 7,
+      "type": "rect",
+      "style": "solid",
+      "x": 1820,
+      "y": 1008,
+      "laneId": "lane-1794298070988-4",
+      "w": 240,
+      "h": 70,
+      "text": "Subpodratçının seçilməsi və sorğunun göndərilməsi",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 8,
+      "type": "rect",
+      "style": "solid",
+      "x": 2150,
+      "y": 1358,
+      "laneId": "lane-1794298070988-5",
+      "w": 240,
+      "h": 70,
+      "text": "Təklifin hazırlanması və təqdim edilməsi",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 9,
+      "type": "rect",
+      "style": "solid",
+      "x": 2480,
+      "y": 1003,
+      "laneId": "lane-1794298070988-4",
+      "w": 240,
+      "h": 80,
+      "text": "Təkliflərin müqayisəli cədvəlinin tərtibi və uyğun təklifin seçilməsi",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 10,
+      "type": "rect",
+      "style": "solid",
+      "x": 2810,
+      "y": 993,
+      "laneId": "lane-1794298070988-4",
+      "w": 240,
+      "h": 100,
+      "text": "Sorğunun icrasına dair xərclərin hesablanması və maya dəyərinin formalaşdırılması",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 11,
+      "type": "rect",
+      "style": "solid",
+      "x": 3140,
+      "y": 1003,
+      "laneId": "lane-1794298070988-4",
+      "w": 240,
+      "h": 80,
+      "text": "Mənfəət dərəcəsinin Cəmiyyətin direktoru ilə müzakirə edilməsi",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 12,
+      "type": "rect",
+      "style": "solid",
+      "x": 3140,
+      "y": 1718,
+      "laneId": "lane-1794298070988-7",
+      "w": 240,
+      "h": 70,
+      "text": "Mənfəət dərəcəsinin müəyyən edilməsi",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 13,
+      "type": "rect",
+      "style": "solid",
+      "x": 3470,
+      "y": 993,
+      "laneId": "lane-1794298070988-4",
+      "w": 240,
+      "h": 100,
+      "text": "Müştəri tələbləri əsasında qiymət təklifinin formalaşdırılması və rəsmi şəkildə təqdim edilməsi",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 14,
+      "type": "diamond",
+      "style": "solid",
+      "x": 3850,
+      "y": 60,
+      "laneId": "lane-1794298070988-0",
+      "w": 160,
+      "h": 150,
+      "text": "Təklif üzrə qərar verir",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": "14.1",
+      "type": "subprocess",
+      "style": "stroke",
+      "x": 3800,
+      "y": 1178,
+      "laneId": "lane-1794298070988-4",
+      "w": 260,
+      "h": 100,
+      "text": "İmtinanın səbəblərini müştəridən dəqiqləşdirilməsi, mümkün olduqda alternativ təklifin hazırlanması",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": "A.1",
+      "type": "subprocess",
+      "style": "dashed",
+      "x": 4150,
+      "y": 1008,
+      "laneId": "lane-1794298070988-4",
+      "w": 300,
+      "h": 70,
+      "text": "Münasibətlərin rəsmiləşdirilməsi məqsədilə müraciətin edilməsi",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": "A.2",
+      "type": "subprocess",
+      "style": "stroke",
+      "x": 4150,
+      "y": 1518,
+      "laneId": "lane-1794298070988-6",
+      "w": 300,
+      "h": 120,
+      "text": "Müştəri ilə münasibətlərin rəsmiləşdirdilməsi və bağlanmış müqavilə əsasında “UDPAS” proqramında müştəri profilinin formalaşdırılması",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 15,
+      "type": "rect",
+      "style": "solid",
+      "x": 4540,
+      "y": 1008,
+      "laneId": "lane-1794298070988-4",
+      "w": 240,
+      "h": 70,
+      "text": "Sorğunun icra üçün Əməliyyat şöbəsinə yönəldirilməsi",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 16,
+      "type": "rect",
+      "style": "solid",
+      "x": 4870,
+      "y": 638,
+      "laneId": "lane-1794298070988-3",
+      "w": 280,
+      "h": 120,
+      "text": "Müştəri sorğusuna əsasən proqramda sifarişin yaradılması və müştəriyə təqdim ediləcək ödəniş sənədlərinin hazırlanması üçün sifarişin təsdiqə göndərilməsi",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 17,
+      "type": "rect",
+      "style": "solid",
+      "x": 4870,
+      "y": 1193,
+      "laneId": "lane-1794298070988-4",
+      "w": 280,
+      "h": 70,
+      "text": "Sifarişin yoxlanılması və təsdiq edilməsi",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 18,
+      "type": "rect",
+      "style": "solid",
+      "x": 5240,
+      "y": 648,
+      "laneId": "lane-1794298070988-3",
+      "w": 240,
+      "h": 100,
+      "text": "Ödəniş sənədlərinin hazırlanması üçün e-poçt vasitəsilə Mühasibatlıq şöbəsinə müraciətin edilməsi",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 19,
+      "type": "rect",
+      "style": "solid",
+      "x": 5240,
+      "y": 1878,
+      "laneId": "lane-1794298070988-8",
+      "w": 240,
+      "h": 100,
+      "text": "Daxil olan müraciətin proqramdakı sifarişlə uyğunluğun yoxlanılması və təsdiq edilməsi",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 20,
+      "type": "rect",
+      "style": "solid",
+      "x": 5570,
+      "y": 1888,
+      "laneId": "lane-1794298070988-8",
+      "w": 240,
+      "h": 80,
+      "text": "Hesab-fakturanın tərtib edilməsi və təsdiqə göndərilməsi",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 21,
+      "type": "rect",
+      "style": "solid",
+      "x": 5570,
+      "y": 2058,
+      "laneId": "lane-1794298070988-9",
+      "w": 240,
+      "h": 70,
+      "text": "Hesab-fakturanın yoxlanılması və təsdiq ediməsi",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 22,
+      "type": "rect",
+      "style": "solid",
+      "x": 5900,
+      "y": 1888,
+      "laneId": "lane-1794298070988-8",
+      "w": 240,
+      "h": 80,
+      "text": "Hesab-fakturanın Cəmiyyətin direktoruna təsdiq üçün təqdim edilməsi",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 23,
+      "type": "rect",
+      "style": "solid",
+      "x": 5900,
+      "y": 1718,
+      "laneId": "lane-1794298070988-7",
+      "w": 240,
+      "h": 70,
+      "text": "Hesab-fakturanın yoxlanılması və təsdiq ediməsi",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": "23.1",
+      "type": "subprocess",
+      "style": "stroke",
+      "x": 6230,
+      "y": 1888,
+      "laneId": "lane-1794298070988-8",
+      "w": 260,
+      "h": 80,
+      "text": "Müştəri rezident olduqda, elektron qaimə-fakturanın tərtib ediməsi",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 24,
+      "type": "rect",
+      "style": "solid",
+      "x": 6230,
+      "y": 663,
+      "laneId": "lane-1794298070988-3",
+      "w": 260,
+      "h": 70,
+      "text": "Hesab-fakturanın müştəriyə təqdim edilməsi",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 25,
+      "type": "rect",
+      "style": "solid",
+      "x": 6580,
+      "y": 100,
+      "laneId": "lane-1794298070988-0",
+      "w": 240,
+      "h": 70,
+      "text": "Hesab-faktura əsasında ödənişin edilməsi",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 26,
+      "type": "rect",
+      "style": "solid",
+      "x": 6910,
+      "y": 648,
+      "laneId": "lane-1794298070988-3",
+      "w": 240,
+      "h": 100,
+      "text": "Podkodların əldə edilməsi məqsədilə “ADY Express”in əməliyyat proqramında sifarişin yaradılması",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 27,
+      "type": "rect",
+      "style": "solid",
+      "x": 6910,
+      "y": 818,
+      "laneId": "lane-1794298070988-3",
+      "w": 240,
+      "h": 70,
+      "text": "Podkodların əldə edilməsi",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": "B.1",
+      "type": "subprocess",
+      "style": "dashed",
+      "x": 7240,
+      "y": 983,
+      "laneId": "lane-1794298070988-4",
+      "w": 300,
+      "h": 120,
+      "text": "Yüklərin digər ölkələrin üzərindən daşınması nəzərdə tutulduqda, həmin ölkələrdə fəaliyyət göstərən subpodratçıya müraciətin edilməsi və podkodun əldə edilməsi",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": "C.1",
+      "type": "subprocess",
+      "style": "stroke",
+      "x": 7630,
+      "y": 648,
+      "laneId": "lane-1794298070988-3",
+      "w": 260,
+      "h": 100,
+      "text": "Müştəriyə vaqon ayrılması nəzərdə tutulduqda, vaqon sahib(lər)inə sorğunun göndərilməsi",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 28,
+      "type": "rect",
+      "style": "solid",
+      "x": 7980,
+      "y": 663,
+      "laneId": "lane-1794298070988-3",
+      "w": 240,
+      "h": 70,
+      "text": "Yeni addım",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    }
+  ],
+  "edges": []
+}

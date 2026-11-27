@@ -1,0 +1,122 @@
+{
+  "id": 82,
+  "title": "Müştəri şikayətlərinin idarə edilməsinə dair iş axını",
+  "subtitle": "",
+  "width": 2200,
+  "height": 900,
+  "lanes": [
+    {
+      "id": "lane-1794301032812-0",
+      "label": "Müştəri",
+      "y": 20,
+      "h": 170
+    },
+    {
+      "id": "lane-1794301032812-1",
+      "label": "MKD",
+      "y": 190,
+      "h": 160
+    },
+    {
+      "id": "lane-1794301032812-2",
+      "label": "LİOD",
+      "y": 350,
+      "h": 160
+    },
+    {
+      "id": "lane-1794301032812-3",
+      "label": "Sədr",
+      "y": 510,
+      "h": 160
+    },
+    {
+      "id": "lane-1794301032812-4",
+      "label": "Cəmiyyətin aidiyyəti struktur vahidi və ya törəmə müəssisə",
+      "y": 670,
+      "h": 188
+    }
+  ],
+  "nodes": [
+    {
+      "id": 1,
+      "type": "pill",
+      "style": "solid",
+      "x": 110,
+      "y": 60,
+      "laneId": "lane-1794301032812-0",
+      "w": 260,
+      "h": 90,
+      "text": "Cəmiyyətin rəsmi kommunikasiya vasitələri üzərindən şikayətin edilməsi",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 2,
+      "type": "rect",
+      "style": "solid",
+      "x": 110,
+      "y": 230,
+      "laneId": "lane-1794301032812-1",
+      "w": 260,
+      "h": 80,
+      "text": "Daxil olmuş şikayətin “Müştəri şikayətlərinin qeydiyyatı cədvəli”ndə qeydiyyata alınması",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": "2.1",
+      "type": "rect",
+      "style": "stroke",
+      "x": 460,
+      "y": 230,
+      "laneId": "lane-1794301032812-1",
+      "w": 260,
+      "h": 80,
+      "text": "Zərurət yarandıqda müştəridən əlavə dəqiqləşdirici məlumatların alınması",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 3,
+      "type": "rect",
+      "style": "solid",
+      "x": 810,
+      "y": 230,
+      "laneId": "lane-1794301032812-1",
+      "w": 240,
+      "h": 80,
+      "text": "Şikayətin nəzərdən keçirilməsi və ilkin araşdırmanın aparılması",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 4,
+      "type": "rect",
+      "style": "solid",
+      "x": 1140,
+      "y": 235,
+      "laneId": "lane-1794301032812-1",
+      "w": 240,
+      "h": 70,
+      "text": "Yeni addım",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    }
+  ],
+  "edges": []
+}

@@ -1,0 +1,347 @@
+{
+  "id": 129,
+  "title": "Helpdesk proseslərinin icrası",
+  "subtitle": "ALM-IMS -İT-001",
+  "width": 3440,
+  "height": 900,
+  "lanes": [
+    {
+      "id": "lane-1794662838245-0",
+      "label": "İstifadəçilər \\ Əməkdaşlar",
+      "y": 20,
+      "h": 160
+    },
+    {
+      "id": "lane-1794662838245-1",
+      "label": "Help desk üzrə əməkdaşlar",
+      "y": 180,
+      "h": 410
+    },
+    {
+      "id": "lane-1794662838245-2",
+      "label": "İT struktur rəhbəri \\ Şöbə müdiri",
+      "y": 590,
+      "h": 290
+    }
+  ],
+  "nodes": [
+    {
+      "id": 1,
+      "type": "pill",
+      "style": "solid",
+      "x": 110,
+      "y": 60,
+      "laneId": "lane-1794662838245-0",
+      "w": 260,
+      "h": 90,
+      "text": "Texniki nasazlığın kateqoriyası və təsviri ilə proqramda sorğu təqdim edilir.",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 2,
+      "type": "rect",
+      "style": "solid",
+      "x": 110,
+      "y": 200,
+      "laneId": "lane-1794662838245-1",
+      "w": 260,
+      "h": 90,
+      "text": "Sorğu hazır proqram təminatında qəbul və qeyd edilir.",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 3,
+      "type": "rect",
+      "style": "solid",
+      "x": 110,
+      "y": 345,
+      "laneId": "lane-1794662838245-1",
+      "w": 260,
+      "h": 80,
+      "text": "Sorğunun kateqoriyası və həlli mexanizmi inzibatçı tərəfindən müəyyən edilir. ",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 4,
+      "type": "diamond",
+      "style": "solid",
+      "x": 470,
+      "y": 300,
+      "laneId": "lane-1794662838245-1",
+      "w": 250,
+      "h": 170,
+      "text": "Sorğu ümumi sistem üçün riskli əhəmiyyət kəsb edirmi?",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": "4.1",
+      "type": "pill",
+      "style": "stroke",
+      "x": 710,
+      "y": 750,
+      "laneId": "lane-1794662838245-2",
+      "w": 250,
+      "h": 90,
+      "text": "Riskli sorğunun həlli İT şöbə müdirinin öz iştirakı ilə təmin edilir",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 5,
+      "type": "rect",
+      "style": "solid",
+      "x": 850,
+      "y": 500,
+      "laneId": "lane-1794662838245-1",
+      "w": 240,
+      "h": 70,
+      "text": "Sorğu üzrə həll Help desk üzrə mütəxəssisə ötürülür.",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 6,
+      "type": "diamond",
+      "style": "solid",
+      "x": 1120,
+      "y": 310,
+      "laneId": "lane-1794662838245-1",
+      "w": 220,
+      "h": 220,
+      "text": "Sorğunun icrası daxili resurslar hesabına mümkündürmü?",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 7,
+      "type": "rect",
+      "style": "solid",
+      "x": 1430,
+      "y": 370,
+      "laneId": "lane-1794662838245-1",
+      "w": 370,
+      "h": 100,
+      "text": "Sorğu icra edilir. Problem öz həllini tapır. Proqramda status «baxılır» və ya «tamamlanıb» kimi qeyd olunur.",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 8,
+      "type": "rect",
+      "style": "solid",
+      "x": 1430,
+      "y": 610,
+      "laneId": "lane-1794662838245-2",
+      "w": 360,
+      "h": 120,
+      "text": "İcrası mümkün olmayan sorğu arxivləşdirilir və üçüncü tərəfə yönləndirilməsi üçün gözlədilir. Proqramda status «gözləmə» kimi qeyd olunur.",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 9,
+      "type": "pill",
+      "style": "solid",
+      "x": 1860,
+      "y": 720,
+      "laneId": "lane-1794662838245-2",
+      "w": 360,
+      "h": 140,
+      "text": "Strukturlar üzrə müraciət sayı, «tamamlanıb», «baxılır», «gözləmə» statusları və rəy barədə e-mail və proqram hesabatı struktur rəhbəri tərəfindən izlənilir.",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    }
+  ],
+  "edges": [
+    {
+      "from": 4,
+      "to": "4.1",
+      "s": "bottom",
+      "e": "left",
+      "dashed": false,
+      "via": [
+        {
+          "x": 1200,
+          "y": 385
+        },
+        {
+          "x": 1200,
+          "y": 470
+        },
+        {
+          "x": 1352,
+          "y": 470
+        }
+      ],
+      "viaFor": "1120,220,160,150|1370,430,240,80|bottom|left",
+      "label": "Bəli"
+    },
+    {
+      "from": 4,
+      "to": 5,
+      "s": "right",
+      "e": "top",
+      "dashed": true,
+      "via": [
+        {
+          "x": 1295,
+          "y": 295
+        },
+        {
+          "x": 1820,
+          "y": 295
+        },
+        {
+          "x": 1820,
+          "y": 597
+        }
+      ],
+      "viaFor": "1120,220,160,150|1700,615,240,70|right|top",
+      "label": "Xeyr"
+    },
+    {
+      "from": 5,
+      "to": 6,
+      "s": "right",
+      "e": "left",
+      "dashed": false,
+      "via": [
+        {
+          "x": 1958,
+          "y": 650
+        },
+        {
+          "x": 2015,
+          "y": 650
+        },
+        {
+          "x": 2015,
+          "y": 295
+        }
+      ],
+      "viaFor": "1700,615,240,70|2030,220,160,150|right|left"
+    },
+    {
+      "from": 6,
+      "to": 7,
+      "s": "right",
+      "e": "left",
+      "dashed": false,
+      "via": [
+        {
+          "x": 2205,
+          "y": 295
+        },
+        {
+          "x": 2262,
+          "y": 295
+        }
+      ],
+      "viaFor": "2030,220,160,150|2280,255,240,80|right|left",
+      "label": "Bəli"
+    },
+    {
+      "from": 6,
+      "to": 8,
+      "s": "bottom",
+      "e": "left",
+      "dashed": true,
+      "via": [
+        {
+          "x": 2110,
+          "y": 385
+        },
+        {
+          "x": 2110,
+          "y": 470
+        },
+        {
+          "x": 2262,
+          "y": 470
+        }
+      ],
+      "viaFor": "2030,220,160,150|2280,430,240,80|bottom|left",
+      "label": "Xeyr"
+    },
+    {
+      "from": 7,
+      "to": 9,
+      "s": "right",
+      "e": "top",
+      "dashed": false,
+      "via": [
+        {
+          "x": 2538,
+          "y": 295
+        },
+        {
+          "x": 2750,
+          "y": 295
+        },
+        {
+          "x": 2750,
+          "y": 572
+        }
+      ],
+      "viaFor": "2280,255,240,80|2610,590,280,120|right|top"
+    },
+    {
+      "from": 8,
+      "to": 9,
+      "s": "bottom",
+      "e": "left"
+    },
+    {
+      "from": 1,
+      "to": 2,
+      "s": "bottom",
+      "e": "top"
+    },
+    {
+      "from": 2,
+      "to": 3,
+      "s": "bottom",
+      "e": "top"
+    },
+    {
+      "from": 3,
+      "to": 4,
+      "s": "right",
+      "e": "left"
+    }
+  ]
+}

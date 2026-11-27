@@ -1,0 +1,229 @@
+{
+  "id": 38,
+  "title": "Büdcə planlama və icrasına nəzarət proses axışı",
+  "subtitle": "ALM-İMS-BAD-001",
+  "width": 2200,
+  "height": 960,
+  "lanes": [
+    {
+      "id": "lane-1786087055838",
+      "label": "MD / Büdcə və hesabatlıq şöbəsi",
+      "y": 20,
+      "h": 190
+    },
+    {
+      "id": "lane-1786087064848",
+      "label": "İdarə Heyəti",
+      "y": 210,
+      "h": 180
+    },
+    {
+      "id": "lane-1786087073186",
+      "label": "Struktur Vahidləri",
+      "y": 390,
+      "h": 180
+    },
+    {
+      "id": "lane-1786087151173",
+      "label": "İdarə heyəti və Maliyyə departamenti",
+      "y": 570,
+      "h": 230
+    }
+  ],
+  "nodes": [
+    {
+      "id": 1,
+      "type": "pill",
+      "style": "solid",
+      "x": 110,
+      "y": 80,
+      "laneId": "lane-1786087055838",
+      "w": 310,
+      "h": 90,
+      "text": "Əvvəlki ilin büdcəsi və faktiki icra göstəriciləri əsasında baza göstəricilərinin formalaşdırılması",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 2,
+      "type": "rect",
+      "style": "solid",
+      "x": 120,
+      "y": 260,
+      "laneId": "lane-1786087064848",
+      "w": 290,
+      "h": 70,
+      "text": "Artım parametrinin müzakirəsi və tətbiqi\n",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 3,
+      "type": "rect",
+      "style": "solid",
+      "x": 500,
+      "y": 80,
+      "laneId": "lane-1786087055838",
+      "w": 370,
+      "h": 80,
+      "text": "Strateji korrektələrin icrası(zərurət olduqda aidiyyəti struktur vahidlərlə birlikdə)",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 4,
+      "type": "rect",
+      "style": "solid",
+      "x": 950,
+      "y": 85,
+      "laneId": "lane-1786087055838",
+      "w": 370,
+      "h": 70,
+      "text": "Büdcənin Konsolidasiyası və təqdimatı\n",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 5,
+      "type": "rect",
+      "style": "solid",
+      "x": 950,
+      "y": 260,
+      "laneId": "lane-1786087064848",
+      "w": 370,
+      "h": 70,
+      "text": "Yekun büdcənin təsdiqlənməsi",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 6,
+      "type": "rect",
+      "style": "solid",
+      "x": 950,
+      "y": 430,
+      "laneId": "lane-1786087073186",
+      "w": 370,
+      "h": 100,
+      "text": "Büdcədən istifadə müraciətlərinin edilməsi(satınalma tələbi əsasında)",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 7,
+      "type": "rect",
+      "style": "solid",
+      "x": 1370,
+      "y": 85,
+      "laneId": "lane-1786087055838",
+      "w": 370,
+      "h": 70,
+      "text": "Büdcə nəzarəti və tələbnamələrin yoxlanılması",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 8,
+      "type": "rect",
+      "style": "solid",
+      "x": 1800,
+      "y": 80,
+      "laneId": "lane-1786087055838",
+      "w": 370,
+      "h": 80,
+      "text": "Büdcə icrası üzrə dövri hesabatın hazırlanması və rəhbərliyə təqdim edilməsi",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 9,
+      "type": "pill",
+      "style": "solid",
+      "x": 1800,
+      "y": 590,
+      "laneId": "lane-1786087151173",
+      "w": 370,
+      "h": 70,
+      "text": "Büdcə icrasının dövri təhlili",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    }
+  ],
+  "edges": [
+    {
+      "from": 1,
+      "to": 2,
+      "s": "bottom",
+      "e": "top"
+    },
+    {
+      "from": 2,
+      "to": 3,
+      "s": "right",
+      "e": "bottom"
+    },
+    {
+      "from": 3,
+      "to": 4,
+      "s": "right",
+      "e": "left"
+    },
+    {
+      "from": 4,
+      "to": 5,
+      "s": "bottom",
+      "e": "top"
+    },
+    {
+      "from": 5,
+      "to": 6,
+      "s": "bottom",
+      "e": "top"
+    },
+    {
+      "from": 7,
+      "to": 8,
+      "s": "right",
+      "e": "left"
+    },
+    {
+      "from": 8,
+      "to": 9,
+      "s": "bottom",
+      "e": "top"
+    },
+    {
+      "from": 4,
+      "to": 7,
+      "s": "right",
+      "e": "left"
+    }
+  ]
+}

@@ -1,0 +1,539 @@
+{
+  "id": 112,
+  "title": "Aylıq və illik mühasibat bağlanışının aparılması",
+  "subtitle": "ALM-IMS-FIN-013",
+  "width": 7720,
+  "height": 900,
+  "lanes": [
+    {
+      "id": "lane-1794495233366-0",
+      "label": "MD / Mühasibatlıq şöbəsi - Mühasib",
+      "y": 20,
+      "h": 380
+    },
+    {
+      "id": "lane-1794495233366-1",
+      "label": "Mühasibatlıq şöbəsinin müdiri / Baş mühasib",
+      "y": 400,
+      "h": 170
+    },
+    {
+      "id": "lane-1794495233366-2",
+      "label": "İllik inventarizasiya komissiyası / Səlahiyyətli şəxs",
+      "y": 570,
+      "h": 160
+    }
+  ],
+  "nodes": [
+    {
+      "id": 1,
+      "type": "pill",
+      "style": "solid",
+      "x": 110,
+      "y": 24,
+      "laneId": "lane-1794495233366-0",
+      "w": 260,
+      "h": 90,
+      "text": "Hesabat ayının və ya ilinin başa çatması ilə mühasibat bağlanışı prosesinin başlanması",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 2,
+      "type": "rect",
+      "style": "solid",
+      "x": 120,
+      "y": 450,
+      "laneId": "lane-1794495233366-1",
+      "w": 240,
+      "h": 100,
+      "text": "Bağlanış qrafikinin, son müddətlərin və məsul mühasiblərin müəyyənləşdirilməsi",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 3,
+      "type": "rect",
+      "style": "solid",
+      "x": 430,
+      "y": 20,
+      "laneId": "lane-1794495233366-0",
+      "w": 280,
+      "h": 80,
+      "text": "Mühasibatlıq prosesləri üzrə yekun uçot məlumatlarının və əlaqəli sənədlərin əldə edilməsi",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 4,
+      "type": "rect",
+      "style": "solid",
+      "x": 430,
+      "y": 140,
+      "laneId": "lane-1794495233366-0",
+      "w": 280,
+      "h": 100,
+      "text": "Hesabat dövrünə aid bütün təsərrüfat əməliyyatlarının uçotda əks etdirilməsinin və sənədlərin tamlığının yoxlanılması",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 5,
+      "type": "rect",
+      "style": "solid",
+      "x": 430,
+      "y": 280,
+      "laneId": "lane-1794495233366-0",
+      "w": 280,
+      "h": 100,
+      "text": "Gəlir və xərclərin düzgün hesabat dövrünə aid edilməsinin, gecikmiş sənədlərin və uçot tarixlərinin yoxlanılması",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 6,
+      "type": "rect",
+      "style": "solid",
+      "x": 790,
+      "y": 14,
+      "laneId": "lane-1794495233366-0",
+      "w": 240,
+      "h": 100,
+      "text": "Bank və kassa hesabları üzrə yekun uçot qalıqlarının üzləşdirmə nəticələri ilə uyğunlaşdırılması",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 7,
+      "type": "rect",
+      "style": "solid",
+      "x": 790,
+      "y": 150,
+      "laneId": "lane-1794495233366-0",
+      "w": 240,
+      "h": 100,
+      "text": "Debitor və kreditor borclarının analitik uçot, qarşılıqlı hesablaşma və təsdiqləyici sənədlərlə üzləşdirilməsi",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 8,
+      "type": "rect",
+      "style": "solid",
+      "x": 790,
+      "y": 280,
+      "laneId": "lane-1794495233366-0",
+      "w": 240,
+      "h": 100,
+      "text": "Əməkhaqqı, işçi ödənişləri, avanslar və digər işçi hesablaşmaları üzrə qalıqların yoxlanılması",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 9,
+      "type": "rect",
+      "style": "solid",
+      "x": 1080,
+      "y": 10,
+      "laneId": "lane-1794495233366-0",
+      "w": 290,
+      "h": 100,
+      "text": "Vergi və digər məcburi ödənişlər üzrə hesablanmış öhdəliklərin və uçot qalıqlarının uyğunluğunun yoxlanılması",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 10,
+      "type": "rect",
+      "style": "solid",
+      "x": 1080,
+      "y": 150,
+      "laneId": "lane-1794495233366-0",
+      "w": 290,
+      "h": 100,
+      "text": "Əsas vəsait, amortizasiya və mal-material ehtiyatları üzrə analitik uçot məlumatlarının Baş kitabla üzləşdirilməsi",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 11,
+      "type": "rect",
+      "style": "solid",
+      "x": 1080,
+      "y": 280,
+      "laneId": "lane-1794495233366-0",
+      "w": 290,
+      "h": 140,
+      "text": "Hesablanmış, lakin sənədləşməsi tamamlanmamış xərclərin, əvvəlcədən ödənilmiş xərclərin və təxirə salınmış gəlirlərin dövr üzrə dəqiqləşdirilməsi",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 12,
+      "type": "rect",
+      "style": "solid",
+      "x": 1430,
+      "y": 10,
+      "laneId": "lane-1794495233366-0",
+      "w": 310,
+      "h": 110,
+      "text": "Amortizasiya və digər dövri hesablamaların uçotda düzgün əks etdirilməsinin yoxlanılması",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 14,
+      "type": "rect",
+      "style": "solid",
+      "x": 1430,
+      "y": 170,
+      "laneId": "lane-1794495233366-0",
+      "w": 310,
+      "h": 120,
+      "text": "Üzləşdirmələr zamanı müəyyən edilmiş uyğunsuzluqların araşdırılması və əsaslandırılmış düzəliş müxabirləşmələrinin aparılması",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 15,
+      "type": "diamond",
+      "style": "solid",
+      "x": 1770,
+      "y": 140,
+      "laneId": "lane-1794495233366-0",
+      "w": 170,
+      "h": 160,
+      "text": "Bağlanış illikdir?",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 16,
+      "type": "rect",
+      "style": "solid",
+      "x": 2020,
+      "y": 610,
+      "laneId": "lane-1794495233366-2",
+      "w": 280,
+      "h": 100,
+      "text": "İllik inventarizasiya nəticələrinin və təsdiqlənmiş fərqlərin mühasibat uçotunda tam əks etdirilməsinin yoxlanılması",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 17,
+      "type": "rect",
+      "style": "solid",
+      "x": 2020,
+      "y": 165,
+      "laneId": "lane-1794495233366-0",
+      "w": 280,
+      "h": 100,
+      "text": "İllik yekun üzrə əlavə qiymətləndirmə, ehtiyat, təsnifat və digər əsaslandırılmış bağlanış düzəlişlərinin aparılması",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 18,
+      "type": "rect",
+      "style": "solid",
+      "x": 2370,
+      "y": 175,
+      "laneId": "lane-1794495233366-0",
+      "w": 240,
+      "h": 80,
+      "text": "Düzəlişlərdən sonra yekun dövriyyə-qalıq cədvəlinin formalaşdırılması",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 19,
+      "type": "rect",
+      "style": "solid",
+      "x": 2370,
+      "y": 280,
+      "laneId": "lane-1794495233366-0",
+      "w": 240,
+      "h": 100,
+      "text": "Dövriyyə-qalıq cədvəlinin, analitik hesabların və əsas maliyyə göstəricilərinin yekun nəzarətdən keçirilməsi",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 20,
+      "type": "rect",
+      "style": "solid",
+      "x": 2370,
+      "y": 430,
+      "laneId": "lane-1794495233366-1",
+      "w": 240,
+      "h": 120,
+      "text": "Bağlanış nəticələrinin yoxlanılması, zəruri dəqiqləşdirmələrin tamamlanması və yekun təsdiqlənməsi",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 21,
+      "type": "rect",
+      "style": "solid",
+      "x": 2370,
+      "y": 610,
+      "laneId": "lane-1794495233366-2",
+      "w": 240,
+      "h": 100,
+      "text": "Hesabat dövrünün uçot sistemində bağlanması, sonrakı dəyişikliklərin səlahiyyətli nəzarətə alınması",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 22,
+      "type": "pill",
+      "style": "solid",
+      "x": 2690,
+      "y": 170,
+      "laneId": "lane-1794495233366-0",
+      "w": 260,
+      "h": 90,
+      "text": "Yekun dövriyyə-qalıq cədvəlinin və mühasibat məlumatlarının ötürülməsi",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    }
+  ],
+  "edges": [
+    {
+      "from": 2,
+      "to": 3,
+      "s": "right",
+      "e": "left",
+      "dashed": false,
+      "via": [
+        {
+          "x": 718,
+          "y": 350
+        },
+        {
+          "x": 772,
+          "y": 350
+        },
+        {
+          "x": 772,
+          "y": 135
+        }
+      ],
+      "viaFor": "460,300,240,100|790,85,240,100|right|left"
+    },
+    {
+      "from": 15,
+      "to": 16,
+      "s": "bottom",
+      "e": "left",
+      "dashed": false,
+      "via": [
+        {
+          "x": 5030,
+          "y": 225
+        },
+        {
+          "x": 5030,
+          "y": 540
+        },
+        {
+          "x": 5182,
+          "y": 540
+        }
+      ],
+      "viaFor": "4950,60,160,150|5200,490,280,100|bottom|left",
+      "label": "Bəli"
+    },
+    {
+      "from": 17,
+      "to": 18,
+      "s": "right",
+      "e": "left",
+      "dashed": false,
+      "via": [
+        {
+          "x": 5868,
+          "y": 135
+        },
+        {
+          "x": 5922,
+          "y": 135
+        }
+      ],
+      "viaFor": "5570,85,280,100|5940,95,240,80|right|left"
+    },
+    {
+      "from": 14,
+      "to": 15,
+      "s": "right",
+      "e": "left"
+    },
+    {
+      "from": 15,
+      "to": 18,
+      "s": "top",
+      "e": "top",
+      "label": "Xüe"
+    },
+    {
+      "from": 21,
+      "to": 22,
+      "s": "right",
+      "e": "bottom"
+    },
+    {
+      "from": 3,
+      "to": 4,
+      "s": "bottom",
+      "e": "top"
+    },
+    {
+      "from": 4,
+      "to": 5,
+      "s": "bottom",
+      "e": "top"
+    },
+    {
+      "from": 5,
+      "to": 6,
+      "s": "right",
+      "e": "left"
+    },
+    {
+      "from": 6,
+      "to": 7,
+      "s": "bottom",
+      "e": "top"
+    },
+    {
+      "from": 7,
+      "to": 8,
+      "s": "bottom",
+      "e": "top"
+    },
+    {
+      "from": 8,
+      "to": 9,
+      "s": "right",
+      "e": "left"
+    },
+    {
+      "from": 9,
+      "to": 10,
+      "s": "bottom",
+      "e": "top"
+    },
+    {
+      "from": 10,
+      "to": 11,
+      "s": "bottom",
+      "e": "top"
+    },
+    {
+      "from": 11,
+      "to": 12,
+      "s": "right",
+      "e": "left"
+    },
+    {
+      "from": 12,
+      "to": 14,
+      "s": "bottom",
+      "e": "top"
+    },
+    {
+      "from": 18,
+      "to": 19,
+      "s": "bottom",
+      "e": "top"
+    },
+    {
+      "from": 19,
+      "to": 20,
+      "s": "bottom",
+      "e": "top"
+    },
+    {
+      "from": 20,
+      "to": 21,
+      "s": "bottom",
+      "e": "top"
+    },
+    {
+      "from": 1,
+      "to": 2,
+      "s": "bottom",
+      "e": "top"
+    },
+    {
+      "from": 16,
+      "to": 17,
+      "s": "top",
+      "e": "bottom"
+    }
+  ]
+}

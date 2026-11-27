@@ -1,0 +1,1527 @@
+{
+  "id": 75,
+  "title": "Ekspedisiya xidmətlərin göstərilməsi çərçivəsində idxal və tranzit əməliyyatlarına dair daxil olmuş müştəri sorğularının emalı və icrasına dair iş axını (yeni)",
+  "subtitle": "AE-İMS-PRD-004",
+  "width": 7510,
+  "height": 2268,
+  "lanes": [
+    {
+      "id": "lane-1793695106280-0",
+      "label": "Müştəri",
+      "y": 20,
+      "h": 230
+    },
+    {
+      "id": "lane-1793695106280-1",
+      "label": "Səhmdar Cəmiyyətin Marketinq və kommunikasiya departamenti",
+      "y": 250,
+      "h": 188
+    },
+    {
+      "id": "lane-1793695106280-2",
+      "label": "Səhmdar Cəmiyyətinin digər struktur vahidi",
+      "y": 438,
+      "h": 160
+    },
+    {
+      "id": "lane-1793695106280-3",
+      "label": "Əməliyyat şöbəsi",
+      "y": 598,
+      "h": 360
+    },
+    {
+      "id": "lane-1793695106280-4",
+      "label": "Logistika şöbəsi",
+      "y": 958,
+      "h": 410
+    },
+    {
+      "id": "lane-1793695106280-5",
+      "label": "Subpodratçı",
+      "y": 1368,
+      "h": 160
+    },
+    {
+      "id": "lane-1793695106280-6",
+      "label": "Səhmdar Cəmiyyətin Hüquq departamenti",
+      "y": 1528,
+      "h": 200
+    },
+    {
+      "id": "lane-1793695106280-7",
+      "label": "Direktor",
+      "y": 1728,
+      "h": 160
+    },
+    {
+      "id": "lane-1793695106280-8",
+      "label": "Mühasibatlıq şöbəsi",
+      "y": 1888,
+      "h": 180
+    },
+    {
+      "id": "lane-1793695106280-9",
+      "label": "Baş mühasib",
+      "y": 2068,
+      "h": 160
+    }
+  ],
+  "nodes": [
+    {
+      "id": "1.1",
+      "type": "rect",
+      "style": "stroke",
+      "x": 110,
+      "y": 95,
+      "laneId": "lane-1793695106280-0",
+      "w": 260,
+      "h": 80,
+      "text": "Sorğunun Cəmiyyətin rəsmi kommunikasiya vasitələr üzərindən yaradılması",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": "1.2",
+      "type": "rect",
+      "style": "stroke",
+      "x": 460,
+      "y": 95,
+      "laneId": "lane-1793695106280-0",
+      "w": 260,
+      "h": 80,
+      "text": "Sorğunun Səhmdar Cəmiyyətinin struktur vahidlərinə müraciət edilməklə formalaşdırılması",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": "1.3",
+      "type": "rect",
+      "style": "stroke",
+      "x": 810,
+      "y": 100,
+      "laneId": "lane-1793695106280-0",
+      "w": 260,
+      "h": 70,
+      "text": "Sorğunu Cəmiyyətə müraciət edilməklə formalaşdırılması",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": "2.1",
+      "type": "rect",
+      "style": "solid",
+      "x": 110,
+      "y": 290,
+      "laneId": "lane-1793695106280-1",
+      "w": 260,
+      "h": 80,
+      "text": "Sorğunun emal edilməsi və əməliyyat zərurəti yarandıqda aidiyyəti üzrə ötürülməsi",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": "2.2",
+      "type": "rect",
+      "style": "solid",
+      "x": 460,
+      "y": 478,
+      "laneId": "lane-1793695106280-2",
+      "w": 260,
+      "h": 80,
+      "text": "Sorğunun emal edilməsi və əməliyyat zərurəti yarandıqda aidiyyəti üzrə ötürülməsi",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 3,
+      "type": "rect",
+      "style": "solid",
+      "x": 460,
+      "y": 663,
+      "laneId": "lane-1793695106280-3",
+      "w": 260,
+      "h": 70,
+      "text": "Sorğunun qəbul edilməsi və emalı",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 4,
+      "type": "rect",
+      "style": "solid",
+      "x": 810,
+      "y": 663,
+      "laneId": "lane-1793695106280-3",
+      "w": 260,
+      "h": 70,
+      "text": "Yükə dair zəruri məlumatların tələb edilməsi",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 5,
+      "type": "rect",
+      "style": "solid",
+      "x": 1160,
+      "y": 100,
+      "laneId": "lane-1793695106280-0",
+      "w": 240,
+      "h": 70,
+      "text": "Zəruri məlumatların təqdim edilməsi",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 6,
+      "type": "diamond",
+      "style": "solid",
+      "x": 1200,
+      "y": 998,
+      "laneId": "lane-1793695106280-4",
+      "w": 160,
+      "h": 150,
+      "text": "Təklifin hazırlanması",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 7,
+      "type": "rect",
+      "style": "solid",
+      "x": 1490,
+      "y": 1038,
+      "laneId": "lane-1793695106280-4",
+      "w": 240,
+      "h": 70,
+      "text": "Subpodratçının seçilməsi və sorğunun göndərilməsi",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 8,
+      "type": "rect",
+      "style": "solid",
+      "x": 1490,
+      "y": 1408,
+      "laneId": "lane-1793695106280-5",
+      "w": 240,
+      "h": 70,
+      "text": "Təklifin hazırlanması və təqdim edilməsi",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 9,
+      "type": "rect",
+      "style": "solid",
+      "x": 1820,
+      "y": 1033,
+      "laneId": "lane-1793695106280-4",
+      "w": 240,
+      "h": 80,
+      "text": "Təkliflərin müqayisəli cədvəlinin tərtibi və uyğun təklifin seçilməsi",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 10,
+      "type": "rect",
+      "style": "solid",
+      "x": 2150,
+      "y": 1023,
+      "laneId": "lane-1793695106280-4",
+      "w": 240,
+      "h": 100,
+      "text": "Sorğunun icrasına dair xərclərin hesablanması və maya dəyərinin formalaşdırılması",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 11,
+      "type": "rect",
+      "style": "solid",
+      "x": 2480,
+      "y": 1033,
+      "laneId": "lane-1793695106280-4",
+      "w": 240,
+      "h": 80,
+      "text": "Mənfəət dərəcəsinin Cəmiyyətin direktoru ilə müzakirə edilməsi",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 12,
+      "type": "rect",
+      "style": "solid",
+      "x": 2480,
+      "y": 1768,
+      "laneId": "lane-1793695106280-7",
+      "w": 240,
+      "h": 70,
+      "text": "Mənfəət dərəcəsinin müəyyən edilməsi",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 13,
+      "type": "rect",
+      "style": "solid",
+      "x": 2810,
+      "y": 1023,
+      "laneId": "lane-1793695106280-4",
+      "w": 240,
+      "h": 100,
+      "text": "Müştəri tələbləri əsasında qiymət təklifinin formalaşdırılması və rəsmi şəkildə təqdim edilməsi",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 14,
+      "type": "diamond",
+      "style": "solid",
+      "x": 2850,
+      "y": 60,
+      "laneId": "lane-1793695106280-0",
+      "w": 160,
+      "h": 150,
+      "text": "Təklif üzrə qərar verir",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": "14.1",
+      "type": "rect",
+      "style": "stroke",
+      "x": 3140,
+      "y": 1023,
+      "laneId": "lane-1793695106280-4",
+      "w": 260,
+      "h": 100,
+      "text": "İmtinanın səbəblərini müştəridən dəqiqləşdirilməsi, mümkün olduqda alternativ təklifin hazırlanması",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": "A.1",
+      "type": "subprocess",
+      "style": "stroke",
+      "x": 3490,
+      "y": 1038,
+      "laneId": "lane-1793695106280-4",
+      "w": 300,
+      "h": 70,
+      "text": "Münasibətlərin rəsmiləşdirilməsi məqsədilə müraciətin edilməsi",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": "A.2",
+      "type": "subprocess",
+      "style": "dashed",
+      "x": 3490,
+      "y": 1568,
+      "laneId": "lane-1793695106280-6",
+      "w": 300,
+      "h": 120,
+      "text": "Müştəri ilə münasibətlərin rəsmiləşdirdilməsi və bağlanmış müqavilə əsasında “UDPAS” proqramında müştəri profilinin formalaşdırılması",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 15,
+      "type": "rect",
+      "style": "solid",
+      "x": 3880,
+      "y": 1038,
+      "laneId": "lane-1793695106280-4",
+      "w": 280,
+      "h": 70,
+      "text": "Sorğunun icra üçün Əməliyyat şöbəsinə yönəldirilməsi",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 16,
+      "type": "rect",
+      "style": "solid",
+      "x": 3880,
+      "y": 638,
+      "laneId": "lane-1793695106280-3",
+      "w": 280,
+      "h": 120,
+      "text": "Müştəri sorğusuna əsasən proqramda sifarişin yaradılması və müştəriyə təqdim ediləcək ödəniş sənədlərinin hazırlanması üçün sifarişin təsdiqə göndərilməsi",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 17,
+      "type": "rect",
+      "style": "solid",
+      "x": 4250,
+      "y": 1038,
+      "laneId": "lane-1793695106280-4",
+      "w": 240,
+      "h": 70,
+      "text": "Sifarişin yoxlanılması və təsdiq edilməsi",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 18,
+      "type": "rect",
+      "style": "solid",
+      "x": 4580,
+      "y": 648,
+      "laneId": "lane-1793695106280-3",
+      "w": 240,
+      "h": 100,
+      "text": "Ödəniş sənədlərinin hazırlanması üçün e-poçt vasitəsilə Mühasibatlıq şöbəsinə müraciətin edilməsi",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 19,
+      "type": "rect",
+      "style": "solid",
+      "x": 4580,
+      "y": 1928,
+      "laneId": "lane-1793695106280-8",
+      "w": 240,
+      "h": 100,
+      "text": "Daxil olan müraciətin proqramdakı sifarişlə uyğunluğun yoxlanılması və təsdiq edilməsi",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 20,
+      "type": "rect",
+      "style": "solid",
+      "x": 4910,
+      "y": 1938,
+      "laneId": "lane-1793695106280-8",
+      "w": 240,
+      "h": 80,
+      "text": "Hesab-fakturanın tərtib edilməsi və təsdiqə göndərilməsi",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 21,
+      "type": "rect",
+      "style": "solid",
+      "x": 4910,
+      "y": 2108,
+      "laneId": "lane-1793695106280-9",
+      "w": 240,
+      "h": 70,
+      "text": "Hesab-fakturanın yoxlanılması və təsdiq ediməsi",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 22,
+      "type": "rect",
+      "style": "solid",
+      "x": 5240,
+      "y": 1938,
+      "laneId": "lane-1793695106280-8",
+      "w": 240,
+      "h": 80,
+      "text": "Hesab-fakturanın Cəmiyyətin direktoruna təsdiq üçün təqdim edilməsi",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 23,
+      "type": "rect",
+      "style": "solid",
+      "x": 5240,
+      "y": 1768,
+      "laneId": "lane-1793695106280-7",
+      "w": 240,
+      "h": 70,
+      "text": "Hesab-fakturanın yoxlanılması və təsdiq ediməsi",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": "23.1",
+      "type": "rect",
+      "style": "stroke",
+      "x": 5570,
+      "y": 1938,
+      "laneId": "lane-1793695106280-8",
+      "w": 260,
+      "h": 80,
+      "text": "Müştəri rezident olduqda, elektron qaimə-fakturanın tərtib ediməsi",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 24,
+      "type": "rect",
+      "style": "solid",
+      "x": 5570,
+      "y": 663,
+      "laneId": "lane-1793695106280-3",
+      "w": 260,
+      "h": 70,
+      "text": "Hesab-fakturanın müştəriyə təqdim edilməsi",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 25,
+      "type": "rect",
+      "style": "solid",
+      "x": 5570,
+      "y": 100,
+      "laneId": "lane-1793695106280-0",
+      "w": 260,
+      "h": 70,
+      "text": "Hesab-faktura əsasında ödənişin edilməsi",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 26,
+      "type": "rect",
+      "style": "solid",
+      "x": 5920,
+      "y": 658,
+      "laneId": "lane-1793695106280-3",
+      "w": 300,
+      "h": 80,
+      "text": "Podkodların əldə edilməsi məqsədilə “ADY Express”in əməliyyat proqramında sifarişin yaradılması",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 27,
+      "type": "rect",
+      "style": "solid",
+      "x": 6310,
+      "y": 663,
+      "laneId": "lane-1793695106280-3",
+      "w": 260,
+      "h": 70,
+      "text": "Podkodların əldə edilməsi",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": "B.1",
+      "type": "subprocess",
+      "style": "stroke",
+      "x": 5920,
+      "y": 1208,
+      "laneId": "lane-1793695106280-4",
+      "w": 300,
+      "h": 120,
+      "text": "Yüklərin digər ölkələrin üzərindən daşınması nəzərdə tutulduqda, həmin ölkələrdə fəaliyyət göstərən subpodratçıya müraciətin edilməsi və podkodun əldə edilməsi",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": "C.1",
+      "type": "subprocess",
+      "style": "stroke",
+      "x": 6310,
+      "y": 818,
+      "laneId": "lane-1793695106280-3",
+      "w": 260,
+      "h": 100,
+      "text": "Müştəriyə vaqon ayrılması nəzərdə tutulduqda, vaqon sahib(lər)inə sorğunun göndərilməsi",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 28,
+      "type": "rect",
+      "style": "solid",
+      "x": 6660,
+      "y": 658,
+      "laneId": "lane-1793695106280-3",
+      "w": 240,
+      "h": 80,
+      "text": "İnstruksiya sənədin formalaşdırılması və müştəriyə təqdim edilməsi",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 29,
+      "type": "rect",
+      "style": "solid",
+      "x": 6660,
+      "y": 85,
+      "laneId": "lane-1793695106280-0",
+      "w": 240,
+      "h": 100,
+      "text": "SMGS yük qaiməsinin tərtib edilməsi üçün instruksiya sənədinin yük göndərənə göndərilməsi",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": "30_m",
+      "type": "rect",
+      "style": "solid",
+      "x": 6990,
+      "y": 100,
+      "laneId": "lane-1793695106280-0",
+      "w": 320,
+      "h": 70,
+      "text": "Möhürlənmiş SMGS yük qaiməsinin Əməliyyat şöbəsinə təqdim edilməsi",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 31,
+      "type": "rect",
+      "style": "solid",
+      "x": 6990,
+      "y": 1013,
+      "laneId": "lane-1793695106280-4",
+      "w": 320,
+      "h": 120,
+      "text": "SMGS yük qaiməsinin proqramda qeydiyyata alınması. Həmçinin B.1 və (və ya) C.1 bəndlərində nəzərdə tutulan proseslər baş verdikdə, SMGS yük qaiməsinin aidiyyəti üzrə yönləndirilməsi.",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": "30_l",
+      "type": "rect",
+      "style": "solid",
+      "x": 6990,
+      "y": 828,
+      "laneId": "lane-1793695106280-3",
+      "w": 320,
+      "h": 80,
+      "text": "Yükün təyinat ünvanına qədər daşınma prosesinin izlənilməsi və aidiyyəti tərəflərlə koordinasiyanın təşkili",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    }
+  ],
+  "edges": [
+    {
+      "from": "1.1",
+      "to": "2.1",
+      "s": "bottom",
+      "e": "top",
+      "dashed": false,
+      "via": [
+        {
+          "x": 240,
+          "y": 193
+        },
+        {
+          "x": 240,
+          "y": 272
+        }
+      ],
+      "viaFor": "110,95,260,80|110,290,260,80|bottom|top"
+    },
+    {
+      "from": "1.2",
+      "to": "2.2",
+      "s": "bottom",
+      "e": "top",
+      "dashed": false,
+      "via": [
+        {
+          "x": 590,
+          "y": 193
+        },
+        {
+          "x": 590,
+          "y": 460
+        }
+      ],
+      "viaFor": "460,95,260,80|460,478,260,80|bottom|top"
+    },
+    {
+      "from": "1.3",
+      "to": 3,
+      "s": "left",
+      "e": "right",
+      "dashed": false,
+      "via": [
+        {
+          "x": 792,
+          "y": 135
+        },
+        {
+          "x": 738,
+          "y": 135
+        },
+        {
+          "x": 738,
+          "y": 688
+        }
+      ],
+      "viaFor": "810,100,260,70|460,663,260,70|left|right"
+    },
+    {
+      "from": "2.1",
+      "to": 3,
+      "s": "right",
+      "e": "left",
+      "dashed": false,
+      "via": [
+        {
+          "x": 388,
+          "y": 330
+        },
+        {
+          "x": 442,
+          "y": 330
+        },
+        {
+          "x": 442,
+          "y": 698
+        }
+      ],
+      "viaFor": "110,290,260,80|460,663,260,70|right|left"
+    },
+    {
+      "from": "2.2",
+      "to": 3,
+      "s": "bottom",
+      "e": "top",
+      "dashed": false,
+      "via": [
+        {
+          "x": 590,
+          "y": 576
+        },
+        {
+          "x": 590,
+          "y": 645
+        }
+      ],
+      "viaFor": "460,478,260,80|460,663,260,70|bottom|top"
+    },
+    {
+      "from": 3,
+      "to": 4,
+      "s": "right",
+      "e": "left",
+      "dashed": false,
+      "via": [
+        {
+          "x": 738,
+          "y": 708
+        },
+        {
+          "x": 792,
+          "y": 708
+        },
+        {
+          "x": 792,
+          "y": 698
+        }
+      ],
+      "viaFor": "460,663,260,70|810,663,260,70|right|left"
+    },
+    {
+      "from": 4,
+      "to": 5,
+      "s": "right",
+      "e": "left",
+      "dashed": false,
+      "via": [
+        {
+          "x": 1088,
+          "y": 698
+        },
+        {
+          "x": 1142,
+          "y": 698
+        },
+        {
+          "x": 1142,
+          "y": 135
+        }
+      ],
+      "viaFor": "810,663,260,70|1160,100,240,70|right|left"
+    },
+    {
+      "from": 5,
+      "to": 6,
+      "s": "bottom",
+      "e": "top",
+      "dashed": false,
+      "via": [
+        {
+          "x": 1280,
+          "y": 188
+        },
+        {
+          "x": 1280,
+          "y": 983
+        }
+      ],
+      "viaFor": "1160,100,240,70|1200,998,160,150|bottom|top"
+    },
+    {
+      "from": 6,
+      "to": 7,
+      "s": "right",
+      "e": "left",
+      "dashed": false,
+      "via": [
+        {
+          "x": 1375,
+          "y": 1073
+        },
+        {
+          "x": 1472,
+          "y": 1073
+        }
+      ],
+      "viaFor": "1200,998,160,150|1490,1038,240,70|right|left",
+      "label": "Mümkündür"
+    },
+    {
+      "from": 7,
+      "to": 8,
+      "s": "bottom",
+      "e": "top",
+      "dashed": false,
+      "via": [
+        {
+          "x": 1610,
+          "y": 1126
+        },
+        {
+          "x": 1610,
+          "y": 1390
+        }
+      ],
+      "viaFor": "1490,1038,240,70|1490,1408,240,70|bottom|top"
+    },
+    {
+      "from": 8,
+      "to": 9,
+      "s": "right",
+      "e": "left",
+      "dashed": false,
+      "via": [
+        {
+          "x": 1748,
+          "y": 1443
+        },
+        {
+          "x": 1802,
+          "y": 1443
+        },
+        {
+          "x": 1802,
+          "y": 1073
+        }
+      ],
+      "viaFor": "1490,1408,240,70|1820,1033,240,80|right|left"
+    },
+    {
+      "from": 9,
+      "to": 10,
+      "s": "right",
+      "e": "left",
+      "dashed": false,
+      "via": [
+        {
+          "x": 2078,
+          "y": 1073
+        },
+        {
+          "x": 2132,
+          "y": 1073
+        }
+      ],
+      "viaFor": "1820,1033,240,80|2150,1023,240,100|right|left"
+    },
+    {
+      "from": 10,
+      "to": 11,
+      "s": "right",
+      "e": "left",
+      "dashed": false,
+      "via": [
+        {
+          "x": 2408,
+          "y": 1073
+        },
+        {
+          "x": 2462,
+          "y": 1073
+        }
+      ],
+      "viaFor": "2150,1023,240,100|2480,1033,240,80|right|left"
+    },
+    {
+      "from": 11,
+      "to": 12,
+      "s": "bottom",
+      "e": "top",
+      "dashed": false,
+      "via": [
+        {
+          "x": 2600,
+          "y": 1131
+        },
+        {
+          "x": 2600,
+          "y": 1750
+        }
+      ],
+      "viaFor": "2480,1033,240,80|2480,1768,240,70|bottom|top"
+    },
+    {
+      "from": 12,
+      "to": 13,
+      "s": "right",
+      "e": "left",
+      "dashed": false,
+      "via": [
+        {
+          "x": 2738,
+          "y": 1803
+        },
+        {
+          "x": 2792,
+          "y": 1803
+        },
+        {
+          "x": 2792,
+          "y": 1073
+        }
+      ],
+      "viaFor": "2480,1768,240,70|2810,1023,240,100|right|left"
+    },
+    {
+      "from": 13,
+      "to": 14,
+      "s": "top",
+      "e": "bottom",
+      "dashed": false,
+      "via": [
+        {
+          "x": 2930,
+          "y": 1005
+        },
+        {
+          "x": 2930,
+          "y": 225
+        }
+      ],
+      "viaFor": "2810,1023,240,100|2850,60,160,150|top|bottom"
+    },
+    {
+      "from": 14,
+      "to": "14.1",
+      "s": "right",
+      "e": "top",
+      "dashed": false,
+      "label": "İmtina edir"
+    },
+    {
+      "from": "14.1",
+      "to": 13,
+      "s": "left",
+      "e": "right",
+      "dashed": false,
+      "via": [
+        {
+          "x": 3122,
+          "y": 1073
+        },
+        {
+          "x": 3068,
+          "y": 1073
+        }
+      ],
+      "viaFor": "3140,1023,260,100|2810,1023,240,100|left|right"
+    },
+    {
+      "from": 14,
+      "to": 15,
+      "s": "top",
+      "e": "left",
+      "dashed": true,
+      "via": [
+        {
+          "x": 2930,
+          "y": 45
+        },
+        {
+          "x": 2930,
+          "y": 16
+        },
+        {
+          "x": 3862,
+          "y": 16
+        },
+        {
+          "x": 3862,
+          "y": 1073
+        }
+      ],
+      "viaFor": "2850,60,160,150|3880,1038,280,70|top|left",
+      "label": "Mövcud müştəri"
+    },
+    {
+      "from": 14,
+      "to": "A.1",
+      "s": "right",
+      "e": "left",
+      "dashed": false,
+      "label": "Təklifi qəbul edir (Yeni müştəri)"
+    },
+    {
+      "from": "A.1",
+      "to": "A.2",
+      "s": "bottom",
+      "e": "top",
+      "dashed": false,
+      "via": [
+        {
+          "x": 3640,
+          "y": 1126
+        },
+        {
+          "x": 3640,
+          "y": 1550
+        }
+      ],
+      "viaFor": "3490,1038,300,70|3490,1568,300,120|bottom|top"
+    },
+    {
+      "from": "A.2",
+      "to": 15,
+      "s": "right",
+      "e": "bottom",
+      "dashed": true,
+      "via": [
+        {
+          "x": 3808,
+          "y": 1628
+        },
+        {
+          "x": 4020,
+          "y": 1628
+        },
+        {
+          "x": 4020,
+          "y": 1126
+        }
+      ],
+      "viaFor": "3490,1568,300,120|3880,1038,280,70|right|bottom"
+    },
+    {
+      "from": 15,
+      "to": 16,
+      "s": "top",
+      "e": "bottom",
+      "dashed": false,
+      "via": [
+        {
+          "x": 4020,
+          "y": 1020
+        },
+        {
+          "x": 4020,
+          "y": 776
+        }
+      ],
+      "viaFor": "3880,1038,280,70|3880,638,280,120|top|bottom"
+    },
+    {
+      "from": 16,
+      "to": 17,
+      "s": "right",
+      "e": "left",
+      "dashed": false,
+      "via": [
+        {
+          "x": 4178,
+          "y": 698
+        },
+        {
+          "x": 4232,
+          "y": 698
+        },
+        {
+          "x": 4232,
+          "y": 1073
+        }
+      ],
+      "viaFor": "3880,638,280,120|4250,1038,240,70|right|left"
+    },
+    {
+      "from": 17,
+      "to": 18,
+      "s": "right",
+      "e": "left",
+      "dashed": false,
+      "via": [
+        {
+          "x": 4508,
+          "y": 1073
+        },
+        {
+          "x": 4562,
+          "y": 1073
+        },
+        {
+          "x": 4562,
+          "y": 698
+        }
+      ],
+      "viaFor": "4250,1038,240,70|4580,648,240,100|right|left"
+    },
+    {
+      "from": 18,
+      "to": 19,
+      "s": "bottom",
+      "e": "top",
+      "dashed": false,
+      "via": [
+        {
+          "x": 4700,
+          "y": 766
+        },
+        {
+          "x": 4700,
+          "y": 1910
+        }
+      ],
+      "viaFor": "4580,648,240,100|4580,1928,240,100|bottom|top"
+    },
+    {
+      "from": 19,
+      "to": 20,
+      "s": "right",
+      "e": "left",
+      "dashed": false,
+      "via": [
+        {
+          "x": 4838,
+          "y": 1978
+        },
+        {
+          "x": 4892,
+          "y": 1978
+        }
+      ],
+      "viaFor": "4580,1928,240,100|4910,1938,240,80|right|left"
+    },
+    {
+      "from": 20,
+      "to": 21,
+      "s": "bottom",
+      "e": "top",
+      "dashed": false,
+      "via": [
+        {
+          "x": 5030,
+          "y": 2036
+        },
+        {
+          "x": 5030,
+          "y": 2090
+        }
+      ],
+      "viaFor": "4910,1938,240,80|4910,2108,240,70|bottom|top"
+    },
+    {
+      "from": 20,
+      "to": 22,
+      "s": "right",
+      "e": "left",
+      "dashed": false,
+      "via": [
+        {
+          "x": 5168,
+          "y": 1978
+        },
+        {
+          "x": 5222,
+          "y": 1978
+        }
+      ],
+      "viaFor": "4910,1938,240,80|5240,1938,240,80|right|left"
+    },
+    {
+      "from": 22,
+      "to": 23,
+      "s": "top",
+      "e": "bottom",
+      "dashed": false,
+      "via": [
+        {
+          "x": 5360,
+          "y": 1920
+        },
+        {
+          "x": 5360,
+          "y": 1856
+        }
+      ],
+      "viaFor": "5240,1938,240,80|5240,1768,240,70|top|bottom"
+    },
+    {
+      "from": 23,
+      "to": "23.1",
+      "s": "right",
+      "e": "left",
+      "dashed": false,
+      "via": [
+        {
+          "x": 5498,
+          "y": 1803
+        },
+        {
+          "x": 5552,
+          "y": 1803
+        },
+        {
+          "x": 5552,
+          "y": 1978
+        }
+      ],
+      "viaFor": "5240,1768,240,70|5570,1938,260,80|right|left"
+    },
+    {
+      "from": "23.1",
+      "to": 24,
+      "s": "top",
+      "e": "bottom",
+      "dashed": false,
+      "via": [
+        {
+          "x": 5700,
+          "y": 1920
+        },
+        {
+          "x": 5700,
+          "y": 751
+        }
+      ],
+      "viaFor": "5570,1938,260,80|5570,663,260,70|top|bottom"
+    },
+    {
+      "from": 24,
+      "to": 25,
+      "s": "top",
+      "e": "bottom",
+      "dashed": false,
+      "via": [
+        {
+          "x": 5700,
+          "y": 645
+        },
+        {
+          "x": 5700,
+          "y": 188
+        }
+      ],
+      "viaFor": "5570,663,260,70|5570,100,260,70|top|bottom"
+    },
+    {
+      "from": 25,
+      "to": 26,
+      "s": "right",
+      "e": "left",
+      "dashed": false,
+      "via": [
+        {
+          "x": 5848,
+          "y": 135
+        },
+        {
+          "x": 5902,
+          "y": 135
+        },
+        {
+          "x": 5902,
+          "y": 698
+        }
+      ],
+      "viaFor": "5570,100,260,70|5920,658,300,80|right|left"
+    },
+    {
+      "from": 26,
+      "to": 27,
+      "s": "right",
+      "e": "left",
+      "dashed": false,
+      "via": [
+        {
+          "x": 6238,
+          "y": 698
+        },
+        {
+          "x": 6292,
+          "y": 698
+        }
+      ],
+      "viaFor": "5920,658,300,80|6310,663,260,70|right|left"
+    },
+    {
+      "from": 26,
+      "to": "B.1",
+      "s": "bottom",
+      "e": "top",
+      "dashed": true,
+      "via": [
+        {
+          "x": 6070,
+          "y": 756
+        },
+        {
+          "x": 6070,
+          "y": 1190
+        }
+      ],
+      "viaFor": "5920,658,300,80|5920,1208,300,120|bottom|top"
+    },
+    {
+      "from": 27,
+      "to": "C.1",
+      "s": "bottom",
+      "e": "top",
+      "dashed": true,
+      "via": [
+        {
+          "x": 6440,
+          "y": 751
+        },
+        {
+          "x": 6440,
+          "y": 800
+        }
+      ],
+      "viaFor": "6310,663,260,70|6310,818,260,100|bottom|top"
+    },
+    {
+      "from": 27,
+      "to": 28,
+      "s": "right",
+      "e": "left",
+      "dashed": false,
+      "via": [
+        {
+          "x": 6588,
+          "y": 698
+        },
+        {
+          "x": 6642,
+          "y": 698
+        }
+      ],
+      "viaFor": "6310,663,260,70|6660,658,240,80|right|left"
+    },
+    {
+      "from": 28,
+      "to": 29,
+      "s": "top",
+      "e": "bottom",
+      "dashed": false,
+      "via": [
+        {
+          "x": 6780,
+          "y": 640
+        },
+        {
+          "x": 6780,
+          "y": 203
+        }
+      ],
+      "viaFor": "6660,658,240,80|6660,85,240,100|top|bottom"
+    },
+    {
+      "from": 29,
+      "to": "30_m",
+      "s": "right",
+      "e": "left",
+      "dashed": false,
+      "via": [
+        {
+          "x": 6918,
+          "y": 135
+        },
+        {
+          "x": 6972,
+          "y": 135
+        }
+      ],
+      "viaFor": "6660,85,240,100|6990,100,320,70|right|left"
+    },
+    {
+      "from": "30_m",
+      "to": 31,
+      "s": "right",
+      "e": "right",
+      "dashed": false,
+      "via": [
+        {
+          "x": 7328,
+          "y": 135
+        },
+        {
+          "x": 7354,
+          "y": 135
+        },
+        {
+          "x": 7354,
+          "y": 1073
+        },
+        {
+          "x": 7328,
+          "y": 1073
+        }
+      ],
+      "viaFor": "6990,100,320,70|6990,1013,320,120|right|right"
+    },
+    {
+      "from": 31,
+      "to": "30_l",
+      "s": "top",
+      "e": "bottom",
+      "dashed": false,
+      "via": [
+        {
+          "x": 7150,
+          "y": 995
+        },
+        {
+          "x": 7150,
+          "y": 926
+        }
+      ],
+      "viaFor": "6990,1013,320,120|6990,828,320,80|top|bottom"
+    }
+  ]
+}

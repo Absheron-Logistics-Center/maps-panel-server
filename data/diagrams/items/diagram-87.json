@@ -1,0 +1,395 @@
+{
+  "id": 87,
+  "title": "Terminal xidmətləri çərçivəsində gəlirlərin tanınması üzrə iş axını",
+  "subtitle": "ALM-IMS-FIN-004",
+  "width": 2200,
+  "height": 1050,
+  "lanes": [
+    {
+      "id": "lane-1794303742977-0",
+      "label": "Vahid pəncərə departamenti / Müştəri xidməti şöbəsi",
+      "y": 20,
+      "h": 630
+    },
+    {
+      "id": "lane-1794303742977-1",
+      "label": "MD / Mühasibatlıq şöbəsi",
+      "y": 650,
+      "h": 160
+    },
+    {
+      "id": "lane-1794303742977-2",
+      "label": "Müştəri",
+      "y": 810,
+      "h": 220
+    }
+  ],
+  "nodes": [
+    {
+      "id": 1,
+      "type": "pill",
+      "style": "solid",
+      "x": 460,
+      "y": 60,
+      "laneId": "lane-1794303742977-0",
+      "w": 260,
+      "h": 100,
+      "text": "Cəmiyyət tərəfindən göstəriləcək xidmətlərə dair sifariş sənədinin proqramda hazırlanması",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 2,
+      "type": "diamond",
+      "style": "solid",
+      "x": 510,
+      "y": 220,
+      "laneId": "lane-1794303742977-0",
+      "w": 160,
+      "h": 150,
+      "text": "Ödənişin növü",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": "3.1",
+      "type": "rect",
+      "style": "solid",
+      "x": 110,
+      "y": 430,
+      "laneId": "lane-1794303742977-0",
+      "w": 260,
+      "h": 70,
+      "text": "Ödənişin müştəridən qəbul edilməsi",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": "3.2",
+      "type": "rect",
+      "style": "solid",
+      "x": 110,
+      "y": 940,
+      "laneId": "lane-1794303742977-2",
+      "w": 260,
+      "h": 70,
+      "text": "Ödənişin həyata keçirilməsi",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": "4.1",
+      "type": "rect",
+      "style": "solid",
+      "x": 810,
+      "y": 430,
+      "laneId": "lane-1794303742977-0",
+      "w": 260,
+      "h": 70,
+      "text": "Proqramda hesab-fakturanın tərtib edilməsi",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": "4.2",
+      "type": "rect",
+      "style": "solid",
+      "x": 810,
+      "y": 560,
+      "laneId": "lane-1794303742977-0",
+      "w": 260,
+      "h": 70,
+      "text": "Hesab-fakturanın müştəriyə təqdim edilməsi",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": "4.3",
+      "type": "rect",
+      "style": "solid",
+      "x": 810,
+      "y": 690,
+      "laneId": "lane-1794303742977-1",
+      "w": 260,
+      "h": 80,
+      "text": "Elektron qaimə-fakturanın tərtib edilməsi və müştəriyə təqim edilməsi (rezident müştərilər üçün)",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": "4.4",
+      "type": "rect",
+      "style": "solid",
+      "x": 810,
+      "y": 850,
+      "laneId": "lane-1794303742977-2",
+      "w": 260,
+      "h": 80,
+      "text": "Elektron qaimə-faktura və (və ya) hesab-faktura əsasında ödənişin həyata keçirilməsi",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": "4.5",
+      "type": "rect",
+      "style": "solid",
+      "x": 1160,
+      "y": 705,
+      "laneId": "lane-1794303742977-1",
+      "w": 260,
+      "h": 70,
+      "text": "Bank mədaxillərinin “1C” proqramında tanıdılması",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 5,
+      "type": "pill",
+      "style": "solid",
+      "x": 1510,
+      "y": 690,
+      "laneId": "lane-1794303742977-1",
+      "w": 260,
+      "h": 100,
+      "text": "Debitor hesabatın hazırlanması və müştəri ilə üzləşmə aktının imzalanma prosesinin təşkil edilməsi",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 3,
+      "type": "subprocess",
+      "style": "stroke",
+      "x": 110,
+      "y": 260,
+      "laneId": "lane-1794303742977-0",
+      "w": 260,
+      "h": 70,
+      "text": "Nağd ödəniş (o cümlədən kart vasitəsi ilə)",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 4,
+      "type": "subprocess",
+      "style": "stroke",
+      "x": 810,
+      "y": 260,
+      "laneId": "lane-1794303742977-0",
+      "w": 260,
+      "h": 70,
+      "text": "Bank köçürməsi yolu ilə ödəniş",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    }
+  ],
+  "edges": [
+    {
+      "from": "3.1",
+      "to": "3.2",
+      "s": "bottom",
+      "e": "top",
+      "dashed": false,
+      "via": [
+        {
+          "x": 240,
+          "y": 518
+        },
+        {
+          "x": 240,
+          "y": 877
+        }
+      ],
+      "viaFor": "110,430,260,70|110,895,260,70|bottom|top"
+    },
+    {
+      "from": "3.2",
+      "to": 5,
+      "s": "right",
+      "e": "bottom",
+      "dashed": false,
+      "via": [
+        {
+          "x": 388,
+          "y": 930
+        },
+        {
+          "x": 765,
+          "y": 930
+        },
+        {
+          "x": 765,
+          "y": 1014
+        },
+        {
+          "x": 1640,
+          "y": 1014
+        },
+        {
+          "x": 1640,
+          "y": 828
+        }
+      ],
+      "viaFor": "110,895,260,70|1510,710,260,100|right|bottom"
+    },
+    {
+      "from": "4.1",
+      "to": "4.2",
+      "s": "bottom",
+      "e": "top",
+      "dashed": false,
+      "via": [
+        {
+          "x": 940,
+          "y": 518
+        },
+        {
+          "x": 940,
+          "y": 542
+        }
+      ],
+      "viaFor": "810,430,260,70|810,560,260,70|bottom|top"
+    },
+    {
+      "from": "4.2",
+      "to": "4.3",
+      "s": "bottom",
+      "e": "top",
+      "dashed": false,
+      "via": [
+        {
+          "x": 940,
+          "y": 648
+        },
+        {
+          "x": 940,
+          "y": 692
+        }
+      ],
+      "viaFor": "810,560,260,70|810,710,260,100|bottom|top"
+    },
+    {
+      "from": "4.3",
+      "to": "4.4",
+      "s": "bottom",
+      "e": "top",
+      "dashed": false,
+      "via": [
+        {
+          "x": 940,
+          "y": 828
+        },
+        {
+          "x": 940,
+          "y": 872
+        }
+      ],
+      "viaFor": "810,710,260,100|810,890,260,80|bottom|top"
+    },
+    {
+      "from": "4.4",
+      "to": "4.5",
+      "s": "right",
+      "e": "bottom",
+      "dashed": false,
+      "via": [
+        {
+          "x": 1088,
+          "y": 930
+        },
+        {
+          "x": 1142,
+          "y": 930
+        },
+        {
+          "x": 1142,
+          "y": 760
+        }
+      ],
+      "viaFor": "810,890,260,80|1160,725,260,70|right|left"
+    },
+    {
+      "from": "4.5",
+      "to": 5,
+      "s": "right",
+      "e": "left",
+      "dashed": false,
+      "via": [
+        {
+          "x": 1438,
+          "y": 760
+        },
+        {
+          "x": 1492,
+          "y": 760
+        }
+      ],
+      "viaFor": "1160,725,260,70|1510,710,260,100|right|left"
+    },
+    {
+      "from": 1,
+      "to": 2,
+      "s": "bottom",
+      "e": "top"
+    },
+    {
+      "from": 2,
+      "to": 3,
+      "s": "left",
+      "e": "right"
+    },
+    {
+      "from": 3,
+      "to": "3.1",
+      "s": "bottom",
+      "e": "top"
+    },
+    {
+      "from": 2,
+      "to": 4,
+      "s": "right",
+      "e": "left"
+    },
+    {
+      "from": 4,
+      "to": "4.1",
+      "s": "bottom",
+      "e": "top"
+    }
+  ]
+}

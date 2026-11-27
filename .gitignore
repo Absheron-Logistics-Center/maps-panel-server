@@ -18,3 +18,6 @@ frontend/dist-prev/
 updates/
 frontend/versions/
 frontend/versions-next/
+
+# GitHub token for the "GitHub-a göndər" button (own server only)
+.mp-secrets/

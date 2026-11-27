@@ -4,6 +4,27 @@ Newest first. Each entry: the release notes shown in the panel (Azerbaijani), th
 technical line in English for whoever works on the code next. Every update zip contains the
 whole current code, so installing the newest zip is always enough.
 
+## 1.5.7 (2026-11-27)
+- GitHub bölməsində nümunə repo artıq sizin repodur: Absheron-Logistics-Center/maps-panel-server
+- 1.4.0-1.5.6-dakı hər şey də bu paketdədir
+
+Tech: placeholder in `GithubSection` (`UpdateCenter.jsx`) and the repo-format error in `githubPush.js`.
+
+## 1.5.6 (2026-11-26)
+- Developer üçün "GitHub-a göndər" düyməsi (Sistem yeniləməsi pəncərəsində): serverdəki hər şey, kod və data, GitHub reposuna bir commit kimi göndərilir; yalnız dəyişən fayllar gedir
+- İlk dəfə repo, branch və GitHub tokeni yazılır; token yalnız serverdə saxlanılır, GitHub-a və brauzerə getmir
+- Göndərmənin gedişi, son göndərmənin vaxtı və commit linki görünür
+- Yeniliklər pəncərəsi yalnız admin və developerə açılır; istifadəçi (baxış) və mətn redaktoru hesabları onu görmür
+- 1.4.0-1.5.5-dəki hər şey də bu paketdədir
+
+Tech: `backend/services/githubPush.js` (new): GitHub Git Data API (no git binary): compares local blob
+hashes with the branch tree, uploads changed files, one commit, fast-forward ref (retries once).
+Skips node_modules, .env*, .updates, updates, frontend/dist*, frontend/versions*, .mp-secrets, >50 MB.
+Never deletes files on GitHub. Token in `.mp-secrets/github.json` (gitignored, not packaged) or
+env GITHUB_TOKEN/GITHUB_REPO/GITHUB_BRANCH. Routes in `routes/system.js` (`/github`, `/github/config`,
+`/github/push`), UI `GithubSection` in `UpdateCenter.jsx`. Refuses on Vercel.
+`WhatsNew.jsx` `shouldShowWhatsNew` requires role 'admin'; every page `who: 'admin'`.
+
 ## 1.5.5 (2026-11-26)
 - Yeniləmədən sonra hər kəsə bir dəfə "Yeniliklər" pəncərəsi açılır: hər yeni funksiya bir səhifədə, ekranın şəkli və qısa izahı ilə; Növbəti / Geri, oxlar, Keç
 - Hər kəs yalnız özünə aid olanları görür: istifadəçi baxış funksiyalarını, admin redaktə funksiyalarını da

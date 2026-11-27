@@ -1,0 +1,1606 @@
+{
+  "id": 47,
+  "title": "ALM sifarişi üzərindən yüklərin XİAN Abşeron şirkəti tərəfindən daşıması (Geniş təsvir)",
+  "subtitle": "XİAN-İMS-PRD-002",
+  "width": 2200,
+  "height": 2040,
+  "lanes": [
+    {
+      "id": "lane-1790583984777",
+      "label": "ALM-BDD",
+      "y": 20,
+      "h": 160
+    },
+    {
+      "id": "lane-1790584000544",
+      "label": "Müştəri",
+      "y": 180,
+      "h": 160
+    },
+    {
+      "id": "lane-1790584016327",
+      "label": "XİAN ALM Operation & RFQ team",
+      "y": 340,
+      "h": 700
+    },
+    {
+      "id": "lane-1790584068097",
+      "label": "XİAN ALM Management",
+      "y": 1040,
+      "h": 160
+    },
+    {
+      "id": "lane-1790589890990",
+      "label": "XİAN ALM Finance team",
+      "y": 1200,
+      "h": 160
+    },
+    {
+      "id": "lane-1790589974742",
+      "label": "ALM Hüquq Dep.",
+      "y": 1360,
+      "h": 160
+    },
+    {
+      "id": "lane-1790589986997",
+      "label": "Vendor Konteyner şrikəti",
+      "y": 1520,
+      "h": 160
+    },
+    {
+      "id": "lane-1790589997797",
+      "label": "Vendor Daxili Daşıma xidməti",
+      "y": 1680,
+      "h": 160
+    },
+    {
+      "id": "lane-1790590008046",
+      "label": "Göndərən tərəf şirkət",
+      "y": 1840,
+      "h": 160
+    },
+    {
+      "id": "lane-1790590024222",
+      "label": "XİAN Port",
+      "y": 2000,
+      "h": 160
+    }
+  ],
+  "nodes": [
+    {
+      "id": 1,
+      "type": "pill",
+      "style": "solid",
+      "x": 80,
+      "y": 50,
+      "laneId": "lane-1790583984777",
+      "w": 270,
+      "h": 90,
+      "text": "Müştərifən sifariş sorğusunun alınması\nvə XİAN Abşerona ötürülməsi",
+      "info": {
+        "general": [
+          "Sergey, Sevinc, Samir "
+        ],
+        "generalColor": "#3a7894",
+        "generalTitle": "İşi birbaşa icra edən əməkdaş",
+        "sections": [
+          {
+            "id": "sec-1793699866033-1",
+            "icon": "FileText",
+            "title": " İşin icrasını əvəz edə biləcək şəxs",
+            "type": "text",
+            "items": [],
+            "color": ""
+          }
+        ],
+        "risksTitle": "İşin icrasına nəzarət edən şəxs",
+        "risks": []
+      }
+    },
+    {
+      "id": 2,
+      "type": "rect",
+      "style": "solid",
+      "x": 90,
+      "y": 345,
+      "laneId": "lane-1790584016327",
+      "w": 250,
+      "h": 80,
+      "text": "Sorğunun qəbul edilib detallarının\ndəqiqləşdirilməsi. ",
+      "info": {
+        "general": [
+          "Süleyman"
+        ],
+        "generalTitle": "İşi birbaşa icra edən əməkdaş",
+        "risksTitle": "İşin icrasına nəzarət edən şəxs",
+        "sections": [
+          {
+            "id": "sec-1793704161768-2",
+            "icon": "FileText",
+            "title": "İşin icrasını əvəz edə biləcək şəxs",
+            "type": "text",
+            "items": [
+              "Devin"
+            ],
+            "color": ""
+          }
+        ],
+        "risks": [
+          "Fuad "
+        ]
+      }
+    },
+    {
+      "id": 3,
+      "type": "rect",
+      "style": "solid",
+      "x": 90,
+      "y": 470,
+      "laneId": "lane-1790584016327",
+      "w": 250,
+      "h": 80,
+      "text": "Sorğunun email üzərindən qəbul edilməsi və proqramda Reference nömrəsinin verilməsi",
+      "info": {
+        "general": [
+          "Süleyman\n"
+        ],
+        "generalTitle": "İşi birbaşa icra edən əməkdaş",
+        "sections": [
+          {
+            "id": "sec-1793704407020-3",
+            "icon": "FileText",
+            "title": "İşin icrasını əvəz edə biləcək şəxs",
+            "type": "text",
+            "items": [
+              "Devin \n"
+            ],
+            "color": ""
+          }
+        ],
+        "risksTitle": "İşin icrasına nəzarət edən şəxs",
+        "risks": [
+          "Fuad "
+        ]
+      }
+    },
+    {
+      "id": 4,
+      "type": "rect",
+      "style": "solid",
+      "x": 90,
+      "y": 600,
+      "laneId": "lane-1790584016327",
+      "w": 250,
+      "h": 80,
+      "text": "Sifarişlə bağlı daxili WeChat qrupunun\nyaradılması",
+      "info": {
+        "general": [
+          "Süleyman\n"
+        ],
+        "generalTitle": "İşi birbaşa icra edən əməkdaş",
+        "sections": [
+          {
+            "id": "sec-1793704480973-4",
+            "icon": "FileText",
+            "title": "İşin icrasını əvəz edə biləcək şəxs",
+            "type": "text",
+            "items": [
+              "Devin"
+            ],
+            "color": ""
+          }
+        ],
+        "risksTitle": "İşin icrasına nəzarət edən şəxs",
+        "risks": [
+          "Fuad"
+        ]
+      }
+    },
+    {
+      "id": 5,
+      "type": "rect",
+      "style": "solid",
+      "x": 95,
+      "y": 710,
+      "laneId": "lane-1790584016327",
+      "w": 240,
+      "h": 70,
+      "text": "Subkontraktorlardan qiymətlə bağlı sorğuların toplanması",
+      "info": {
+        "general": [
+          "Devin"
+        ],
+        "generalTitle": "İşi birbaşa icra edən əməkdaş",
+        "risksTitle": "İşin icrasına nəzarət edən şəxs",
+        "sections": [
+          {
+            "id": "sec-1793704556706-5",
+            "icon": "FileText",
+            "title": "İşin icrasını əvəz edə biləcək şəxs",
+            "type": "text",
+            "items": [
+              "Lulu"
+            ],
+            "color": ""
+          }
+        ],
+        "risks": [
+          "Fuad"
+        ]
+      }
+    },
+    {
+      "id": "5.1",
+      "type": "subprocess",
+      "style": "dashed",
+      "x": 70,
+      "y": 880,
+      "laneId": "lane-1790584016327",
+      "w": 290,
+      "h": 140,
+      "text": "XİAN Absheron dəmir yolu xidməti /\nYükləmə boşaltma xidməti /\nKonteyner alış xidməti /\nDaxili daşıma xidməti /\nGömrük əməliyyatları xidməti /\nSifariş tələbinə uyğun digər xidmətlər\n",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 6,
+      "type": "rect",
+      "style": "solid",
+      "x": 470,
+      "y": 710,
+      "laneId": "lane-1790584016327",
+      "w": 240,
+      "h": 70,
+      "text": "Yığılmış qiymətlərə uyğun RFQ formasının hazırlanması",
+      "info": {
+        "general": [
+          "Devin"
+        ],
+        "generalTitle": "İşi birbaşa icra edən əməkdaş",
+        "sections": [
+          {
+            "id": "sec-1793705289269-6",
+            "icon": "FileText",
+            "title": "İşin icrasını əvəz edə biləcək şəxs",
+            "type": "text",
+            "items": [
+              "Lulu"
+            ],
+            "color": ""
+          }
+        ],
+        "risksTitle": "İşin icrasına nəzarət edən şəxs",
+        "risks": [
+          "Fuad"
+        ]
+      }
+    },
+    {
+      "id": 7,
+      "type": "rect",
+      "style": "solid",
+      "x": 470,
+      "y": 560,
+      "laneId": "lane-1790584016327",
+      "w": 240,
+      "h": 70,
+      "text": "RFQ ya yekun baxış və düzəlişlərin edilməsi",
+      "info": {
+        "general": [
+          "Süleyman, Devin\n"
+        ],
+        "sections": [
+          {
+            "id": "sec-1793705345940-7",
+            "icon": "FileText",
+            "title": "İşin icrasını əvəz edə biləcək şəxs",
+            "type": "text",
+            "items": [
+              "Lulu\n"
+            ],
+            "color": ""
+          }
+        ],
+        "generalTitle": "İşi birbaşa icra edən əməkdaş",
+        "risksTitle": "İşin icrasına nəzarət edən şəxs",
+        "risks": [
+          "Fuad"
+        ]
+      }
+    },
+    {
+      "id": 9,
+      "type": "rect",
+      "style": "solid",
+      "x": 470,
+      "y": 60,
+      "laneId": "lane-1790583984777",
+      "w": 240,
+      "h": 80,
+      "text": "RFQ əsasında Müştəriyə təklifin\ngöndərilməsi\n",
+      "info": {
+        "general": [
+          "ALM BDD Komandası"
+        ],
+        "sections": [
+          {
+            "id": "sec-1793705596410-9",
+            "icon": "FileText",
+            "title": "İşin icrasını əvəz edə biləcək şəxs",
+            "type": "text",
+            "items": [
+              ""
+            ],
+            "color": ""
+          }
+        ],
+        "generalTitle": "İşi birbaşa icra edən əməkdaş",
+        "risksTitle": "İşin icrasına nəzarət edən şəxs"
+      }
+    },
+    {
+      "id": 10,
+      "type": "rect",
+      "style": "solid",
+      "x": 770,
+      "y": 220,
+      "laneId": "lane-1790584000544",
+      "w": 350,
+      "h": 70,
+      "text": "Sifarişin təsdiq edilməsi",
+      "info": {
+        "general": [
+          "Müştəri"
+        ],
+        "generalTitle": "İşi birbaşa icra edən əməkdaş"
+      }
+    },
+    {
+      "id": 11,
+      "type": "rect",
+      "style": "solid",
+      "x": 780,
+      "y": 60,
+      "laneId": "lane-1790583984777",
+      "w": 330,
+      "h": 70,
+      "text": "Sifarişin təsdiqi ilə bağlı emailin XİAN Absherona göndərilməsi",
+      "info": {
+        "general": [
+          "Sergey, Sevinc, Samir"
+        ],
+        "generalTitle": "İşi birbaşa icra edən əməkdaş"
+      }
+    },
+    {
+      "id": 12,
+      "type": "rect",
+      "style": "solid",
+      "x": 1090,
+      "y": 350,
+      "laneId": "lane-1790584016327",
+      "w": 240,
+      "h": 80,
+      "text": "ALM-BDD-dən alıcı və göndərici ilə bağlı əlaqə məlumatlarının alınması",
+      "info": {
+        "general": [
+          "Süleyman"
+        ],
+        "sections": [
+          {
+            "id": "sec-1793706146032-10",
+            "icon": "FileText",
+            "title": "İşin icrasını əvəz edə biləcək şəxs",
+            "type": "text",
+            "items": [
+              "Devin"
+            ],
+            "color": ""
+          }
+        ],
+        "generalTitle": "İşi birbaşa icra edən əməkdaş",
+        "risksTitle": "İşin icrasına nəzarət edən şəxs",
+        "risks": [
+          "Fuad"
+        ]
+      }
+    },
+    {
+      "id": 13,
+      "type": "rect",
+      "style": "solid",
+      "x": 1090,
+      "y": 480,
+      "laneId": "lane-1790584016327",
+      "w": 240,
+      "h": 100,
+      "text": "Sifariş nömrəsi adı ilə XİAN Absheron və müştərinin olduğu WeChat qrupunun yaradılması",
+      "info": {
+        "general": [
+          "Süleyman"
+        ],
+        "sections": [
+          {
+            "id": "sec-1793707488345-11",
+            "icon": "FileText",
+            "title": "İşin icrasını əvəz edə biləcək şəxs",
+            "type": "text",
+            "items": [
+              "Devin"
+            ],
+            "color": ""
+          }
+        ],
+        "generalTitle": "İşi birbaşa icra edən əməkdaş",
+        "risksTitle": "İşin icrasına nəzarət edən şəxs",
+        "risks": [
+          "Fuad"
+        ]
+      }
+    },
+    {
+      "id": 14,
+      "type": "rect",
+      "style": "solid",
+      "x": 1085,
+      "y": 710,
+      "laneId": "lane-1790584016327",
+      "w": 250,
+      "h": 100,
+      "text": "Sifarişin dəqiqləşdirilməsi üçün müştəriyə və göndəriciyə sifariş dəqiqləşdirmə sorğusunun göndərilməsi",
+      "info": {
+        "general": [
+          "Müştəri tərəfi üçün ALM BDD, \ngöndərici tərəf üçün isə Devin"
+        ],
+        "generalTitle": "İşi birbaşa icra edən əməkdaş",
+        "risksTitle": "İşin icrasına nəzarət edən şəxs",
+        "sections": [
+          {
+            "id": "sec-1793707653342-12",
+            "icon": "FileText",
+            "title": "İşin icrasını əvəz edə biləcək şəxs",
+            "type": "text",
+            "items": [
+              "Wei \n"
+            ],
+            "color": ""
+          }
+        ],
+        "risks": [
+          "Fuad "
+        ]
+      }
+    },
+    {
+      "id": 15,
+      "type": "rect",
+      "style": "solid",
+      "x": 1440,
+      "y": 200,
+      "laneId": "lane-1790584000544",
+      "w": 280,
+      "h": 80,
+      "text": "Sorğunun detallı şəkildə cavablandırılması və XİAN Absherona geri qaytarılması",
+      "info": {
+        "general": [
+          "Müştəri nümayəndəsi"
+        ],
+        "generalTitle": "İşi birbaşa icra edən əməkdaş"
+      }
+    },
+    {
+      "id": "13.1",
+      "type": "subprocess",
+      "style": "dashed",
+      "x": 780,
+      "y": 610,
+      "laneId": "lane-1790584016327",
+      "w": 320,
+      "h": 70,
+      "text": "Burada əməliiyatlar daha öncə yaradılmış əməiyyat qrupu tərəfindən burada aparılır",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 8,
+      "type": "rect",
+      "style": "solid",
+      "x": 470,
+      "y": 450,
+      "laneId": "lane-1790584016327",
+      "w": 240,
+      "h": 70,
+      "text": "RFQ formasının ALM BDD-yə göndərilməsi",
+      "info": {
+        "general": [
+          "Süleyman"
+        ],
+        "risksTitle": "İşin icrasına nəzarət edən şəxs",
+        "generalTitle": "İşi birbaşa icra edən əməkdaş",
+        "sections": [
+          {
+            "id": "sec-1793705511299-8",
+            "icon": "FileText",
+            "title": "İşin icrasını əvəz edə biləcək şəxs",
+            "type": "text",
+            "items": [
+              "Devin"
+            ],
+            "color": ""
+          }
+        ],
+        "risks": [
+          "Fuad"
+        ]
+      }
+    },
+    {
+      "id": 16,
+      "type": "rect",
+      "style": "solid",
+      "x": 1750,
+      "y": 360,
+      "laneId": "lane-1790584016327",
+      "w": 330,
+      "h": 70,
+      "text": "Malın yüklənilməsi üçün Müştəri tərəfindən ödənişin olub-olmamasının yoxlanması",
+      "info": {
+        "general": [
+          "Devin \n"
+        ],
+        "generalTitle": "İşi birbaşa icra edən əməkdaş",
+        "risksTitle": "İşin icrasına nəzarət edən şəxs",
+        "sections": [
+          {
+            "id": "sec-1793707973318-13",
+            "icon": "FileText",
+            "title": "İşin icrasını əvəz edə biləcək şəxs",
+            "type": "text",
+            "items": [
+              "Wei/Lulu\n"
+            ],
+            "color": ""
+          }
+        ],
+        "risks": [
+          "Fuad "
+        ]
+      }
+    },
+    {
+      "id": 17,
+      "type": "rect",
+      "style": "solid",
+      "x": 1750,
+      "y": 1070,
+      "laneId": "lane-1790584068097",
+      "w": 330,
+      "h": 80,
+      "text": "Subpodratçılarla (konteyner alışı və daxili daşıma xidmətləri) müqavilə şərtlərinin razılaşdırılması",
+      "info": {
+        "general": [
+          "Wenrui\n"
+        ],
+        "generalTitle": "İşi birbaşa icra edən əməkdaş",
+        "sections": [
+          {
+            "id": "sec-1793708084942-14",
+            "icon": "FileText",
+            "title": "İşin icrasını əvəz edə biləcək şəxs",
+            "type": "text",
+            "items": [
+              "Wenrui\n"
+            ],
+            "color": ""
+          }
+        ],
+        "risksTitle": "İşin icrasına nəzarət edən şəxs",
+        "risks": [
+          "Fuad"
+        ]
+      }
+    },
+    {
+      "id": 18,
+      "type": "rect",
+      "style": "solid",
+      "x": 2180,
+      "y": 360,
+      "laneId": "lane-1790584016327",
+      "w": 330,
+      "h": 70,
+      "text": "Subpodratçılarla şablon müqavilə üzərindən müqavilə formasının hazırlanması.",
+      "info": {
+        "general": [
+          "Wenrui\n"
+        ],
+        "generalTitle": "İşi birbaşa icra edən əməkdaş",
+        "sections": [
+          {
+            "id": "sec-1793708225405-15",
+            "icon": "FileText",
+            "title": "İşin icrasını əvəz edə biləcək şəxs",
+            "type": "text",
+            "items": [
+              "Wenrui\n"
+            ],
+            "color": ""
+          }
+        ],
+        "risksTitle": "İşin icrasına nəzarət edən şəxs",
+        "risks": [
+          "Fuad"
+        ]
+      }
+    },
+    {
+      "id": 19,
+      "type": "rect",
+      "style": "solid",
+      "x": 2170,
+      "y": 1070,
+      "laneId": "lane-1790584068097",
+      "w": 350,
+      "h": 80,
+      "text": "Subpodratçılar üçün hazırlanmış müqavilə formasına müvafiq maliyyə yönümlü rəyin verilməsi",
+      "info": {
+        "general": [
+          "Wenrui/Fuad \n"
+        ],
+        "generalTitle": "İşi birbaşa icra edən əməkdaş",
+        "sections": [
+          {
+            "id": "sec-1793708506132-16",
+            "icon": "FileText",
+            "title": "İşin icrasını əvəz edə biləcək şəxs",
+            "type": "text",
+            "items": [
+              ""
+            ],
+            "color": ""
+          }
+        ],
+        "risksTitle": "İşin icrasına nəzarət edən şəxs",
+        "risks": [
+          "Fuad "
+        ]
+      }
+    },
+    {
+      "id": 20,
+      "type": "rect",
+      "style": "solid",
+      "x": 2640,
+      "y": 1400,
+      "laneId": "lane-1790589974742",
+      "w": 280,
+      "h": 70,
+      "text": "Müqaviləyə hüquqi rəyin verilməsi",
+      "info": {
+        "general": [
+          "Flora "
+        ],
+        "generalTitle": "İşi birbaşa icra edən əməkdaş"
+      }
+    },
+    {
+      "id": 21,
+      "type": "rect",
+      "style": "solid",
+      "x": 2640.4761904761904,
+      "y": 1070,
+      "laneId": "lane-1790584068097",
+      "w": 280,
+      "h": 70,
+      "text": "Müqavilənin XİAN ABSHERON adından təsdiqlənməsi",
+      "info": {
+        "general": [
+          "Fuad \n"
+        ],
+        "generalTitle": "İşi birbaşa icra edən əməkdaş",
+        "risksTitle": "İşin icrasına nəzarət edən şəxs",
+        "risks": [
+          "ALM Hüquq departamenti"
+        ]
+      }
+    },
+    {
+      "id": 22,
+      "type": "rect",
+      "style": "solid",
+      "x": 2640,
+      "y": 370,
+      "laneId": "lane-1790584016327",
+      "w": 280,
+      "h": 70,
+      "text": "Subpodratçı ilə Konteyner alışı ilə bağlı razılığın əldə edilməsi",
+      "info": {
+        "general": [
+          "Devin"
+        ],
+        "generalTitle": "İşi birbaşa icra edən əməkdaş",
+        "sections": [
+          {
+            "id": "sec-1793709166369-17",
+            "icon": "FileText",
+            "title": "İşin icrasını əvəz edə biləcək şəxs",
+            "type": "text",
+            "items": [
+              "Wenrui \n"
+            ],
+            "color": ""
+          }
+        ],
+        "risksTitle": "İşin icrasına nəzarət edən şəxs",
+        "risks": [
+          "Devin"
+        ]
+      }
+    },
+    {
+      "id": 23,
+      "type": "rect",
+      "style": "solid",
+      "x": 2990,
+      "y": 370,
+      "laneId": "lane-1790584016327",
+      "w": 330,
+      "h": 70,
+      "text": "Subpodratçı ilə Daxili daşıma xidmətinin alışı ilə bağlı razılığın əldə edilməsi",
+      "info": {
+        "general": [
+          "Devin \n"
+        ],
+        "generalTitle": "İşi birbaşa icra edən əməkdaş",
+        "sections": [
+          {
+            "id": "sec-1793709307014-18",
+            "icon": "FileText",
+            "title": "İşin icrasını əvəz edə biləcək şəxs",
+            "type": "text",
+            "items": [
+              "Wenrui \n"
+            ],
+            "color": ""
+          }
+        ],
+        "risksTitle": "İşin icrasına nəzarət edən şəxs",
+        "risks": [
+          "Devin"
+        ]
+      }
+    },
+    {
+      "id": 24,
+      "type": "rect",
+      "style": "solid",
+      "x": 2990,
+      "y": 560,
+      "laneId": "lane-1790584016327",
+      "w": 330,
+      "h": 80,
+      "text": "Daxili daşıma xidmətinin yönləndirilməsi, yükləmə prosesi ilə bağlı XİAN SƏTƏM tələblərinin sürücüyə ötürülməsi",
+      "info": {
+        "general": [
+          "Wei/Nick \n"
+        ],
+        "generalTitle": "İşi birbaşa icra edən əməkdaş",
+        "sections": [
+          {
+            "id": "sec-1793709538222-19",
+            "icon": "FileText",
+            "title": "İşin icrasını əvəz edə biləcək şəxs",
+            "type": "text",
+            "items": [
+              "Devin\n"
+            ],
+            "color": ""
+          }
+        ],
+        "risksTitle": "İşin icrasına nəzarət edən şəxs",
+        "risks": [
+          "Devin"
+        ]
+      }
+    },
+    {
+      "id": 25,
+      "type": "rect",
+      "style": "solid",
+      "x": 3380,
+      "y": 1720,
+      "laneId": "lane-1790589997797",
+      "w": 300,
+      "h": 80,
+      "text": "Daxili daşıma xidmətinin konteyneri təhvil alması üçün Konteyner satışı şirkətinə yaxınlaşması",
+      "info": {
+        "general": [
+          "Wei/Nick \n"
+        ],
+        "generalTitle": "İşi birbaşa icra edən əməkdaş",
+        "risksTitle": "İşin icrasına nəzarət edən şəxs",
+        "sections": [
+          {
+            "id": "sec-1793709630677-20",
+            "icon": "FileText",
+            "title": "İşin icrasını əvəz edə biləcək şəxs",
+            "type": "text",
+            "items": [
+              "Devin\n"
+            ],
+            "color": ""
+          }
+        ],
+        "risks": [
+          "Devin"
+        ]
+      }
+    },
+    {
+      "id": 26,
+      "type": "rect",
+      "style": "solid",
+      "x": 3730,
+      "y": 1720,
+      "laneId": "lane-1790589997797",
+      "w": 320,
+      "h": 80,
+      "text": "Sürücüsünün konteynerin vəziyyəti ilə bağlı Xian operation komandasına məlumatın verilməsi",
+      "info": {
+        "general": [
+          "Wei/Nick \n"
+        ],
+        "generalTitle": "İşi birbaşa icra edən əməkdaş",
+        "risksTitle": "İşin icrasına nəzarət edən şəxs",
+        "sections": [
+          {
+            "id": "sec-1793709817591-21",
+            "icon": "FileText",
+            "title": "İşin icrasını əvəz edə biləcək şəxs",
+            "type": "text",
+            "items": [
+              "Devin \n"
+            ],
+            "color": ""
+          }
+        ],
+        "risks": [
+          "Devin"
+        ]
+      }
+    },
+    {
+      "id": 27,
+      "type": "rect",
+      "style": "solid",
+      "x": 3730,
+      "y": 370,
+      "laneId": "lane-1790584016327",
+      "w": 320,
+      "h": 70,
+      "text": "Konteynerin götürülməsi ilə bağlı razılığın verilməsi",
+      "info": {
+        "general": [
+          "Wei/Nick \n"
+        ],
+        "generalTitle": "İşi birbaşa icra edən əməkdaş",
+        "sections": [
+          {
+            "id": "sec-1793709943254-22",
+            "icon": "FileText",
+            "title": "İşin icrasını əvəz edə biləcək şəxs",
+            "type": "text",
+            "items": [
+              "Devin \n"
+            ],
+            "color": ""
+          }
+        ],
+        "risksTitle": "İşin icrasına nəzarət edən şəxs",
+        "risks": [
+          "Devin"
+        ]
+      }
+    },
+    {
+      "id": 28,
+      "type": "rect",
+      "style": "solid",
+      "x": 4080,
+      "y": 1720,
+      "laneId": "lane-1790589997797",
+      "w": 360,
+      "h": 70,
+      "text": "Yükün götürüləcəyi yerə gedilməsi",
+      "info": {
+        "general": [
+          "Wei/Nick "
+        ],
+        "generalTitle": "İşi birbaşa icra edən əməkdaş",
+        "risksTitle": "İşin icrasına nəzarət edən şəxs",
+        "sections": [
+          {
+            "id": "sec-1793710035132-23",
+            "icon": "FileText",
+            "title": "İşin icrasını əvəz edə biləcək şəxs",
+            "type": "text",
+            "items": [
+              "Devin"
+            ],
+            "color": ""
+          }
+        ],
+        "generalColor": "#3a7894",
+        "risks": [
+          "Devin"
+        ]
+      }
+    },
+    {
+      "id": 29,
+      "type": "rect",
+      "style": "solid",
+      "x": 4085,
+      "y": 1880,
+      "laneId": "lane-1790590008046",
+      "w": 350,
+      "h": 70,
+      "text": "Yükün XİAN Port SƏTƏM tələblərinə uyğun konteynerə yüklənməsi",
+      "info": {
+        "general": [
+          "Wei/Nick \n"
+        ],
+        "generalTitle": "İşi birbaşa icra edən əməkdaş",
+        "sections": [
+          {
+            "id": "sec-1793710235641-24",
+            "icon": "FileText",
+            "title": "İşin icrasını əvəz edə biləcək şəxs",
+            "type": "text",
+            "items": [
+              "Devin \n"
+            ],
+            "color": ""
+          }
+        ],
+        "risksTitle": "İşin icrasına nəzarət edən şəxs",
+        "risks": [
+          "Devin"
+        ]
+      }
+    },
+    {
+      "id": 30,
+      "type": "rect",
+      "style": "solid",
+      "x": 4490,
+      "y": 1720,
+      "laneId": "lane-1790589997797",
+      "w": 270,
+      "h": 70,
+      "text": "Yüklənmiş konteynerin XİAN portuna çatdırılması",
+      "info": {
+        "general": [
+          "Wei/Nick \n"
+        ],
+        "generalTitle": "İşi birbaşa icra edən əməkdaş",
+        "sections": [
+          {
+            "id": "sec-1793710364788-25",
+            "icon": "FileText",
+            "title": "İşin icrasını əvəz edə biləcək şəxs",
+            "type": "text",
+            "items": [
+              "Devin \n"
+            ],
+            "color": ""
+          }
+        ],
+        "risksTitle": "İşin icrasına nəzarət edən şəxs",
+        "risks": [
+          "Devin"
+        ]
+      }
+    },
+    {
+      "id": 31,
+      "type": "rect",
+      "style": "solid",
+      "x": 4760,
+      "y": 2050,
+      "laneId": "lane-1790590024222",
+      "w": 260,
+      "h": 80,
+      "text": "Konteynerə SƏTƏM departamenti tərəfindən baxışın keçirilməsi",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 32,
+      "type": "rect",
+      "style": "solid",
+      "x": 4910,
+      "y": 370,
+      "laneId": "lane-1790584016327",
+      "w": 320,
+      "h": 70,
+      "text": "Sənədləşmə ilə bağlı işlərin icrası (Packing list+İnvoice)",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 33,
+      "type": "rect",
+      "style": "solid",
+      "x": 5280,
+      "y": 370,
+      "laneId": "lane-1790584016327",
+      "w": 330,
+      "h": 70,
+      "text": "SMQS sənədinin ilkin formasının hazırlanması",
+      "info": {
+        "general": [
+          "Fei/Lulu\n"
+        ],
+        "generalTitle": "İşi birbaşa icra edən əməkdaş",
+        "sections": [
+          {
+            "id": "sec-1793710683259-26",
+            "icon": "FileText",
+            "title": "İşin icrasını əvəz edə biləcək şəxs",
+            "type": "text",
+            "items": [
+              "Devin\n"
+            ],
+            "color": ""
+          }
+        ],
+        "risksTitle": "İşin icrasına nəzarət edən şəxs",
+        "risks": [
+          "Devin"
+        ]
+      }
+    },
+    {
+      "id": 34,
+      "type": "rect",
+      "style": "solid",
+      "x": 5310,
+      "y": 1880,
+      "laneId": "lane-1790590008046",
+      "w": 270,
+      "h": 70,
+      "text": "Description of declaration sənədinin doldurulması",
+      "info": {
+        "general": [
+          "Göndərən tərəf"
+        ],
+        "generalTitle": "İşi birbaşa icra edən əməkdaş",
+        "risksTitle": "İşin icrasına nəzarət edən şəxs",
+        "risks": [
+          "Fei/Lulu/Devin"
+        ]
+      }
+    },
+    {
+      "id": 35,
+      "type": "rect",
+      "style": "solid",
+      "x": 5310,
+      "y": 2060,
+      "laneId": "lane-1790590024222",
+      "w": 270,
+      "h": 70,
+      "text": "Online şəkildə bəyannamə yazılmasının icrası",
+      "info": {
+        "general": [
+          "Xian port\n"
+        ],
+        "generalTitle": "İşi birbaşa icra edən əməkdaş",
+        "risksTitle": "İşin icrasına nəzarət edən şəxs",
+        "sections": [],
+        "risks": [
+          "Fei/Lulu/Devin"
+        ]
+      }
+    },
+    {
+      "id": 36,
+      "type": "rect",
+      "style": "solid",
+      "x": 5690,
+      "y": 370,
+      "laneId": "lane-1790584016327",
+      "w": 270,
+      "h": 70,
+      "text": "ETD çıxış tarixinə uyğun yükün XİAN Limanından yola salınması",
+      "info": {
+        "general": [
+          "Xian port\n"
+        ],
+        "generalTitle": "İşi birbaşa icra edən əməkdaş",
+        "sections": [
+          {
+            "id": "sec-1793711752340-28",
+            "icon": "FileText",
+            "title": "İşin icrasını əvəz edə biləcək şəxs",
+            "type": "text",
+            "items": [
+              "Wenrui \n"
+            ],
+            "color": ""
+          }
+        ],
+        "risks": [
+          "Devin"
+        ],
+        "risksTitle": "İşin icrasına nəzarət edən şəxs"
+      }
+    },
+    {
+      "id": 37,
+      "type": "rect",
+      "style": "solid",
+      "x": 5700,
+      "y": 510,
+      "laneId": "lane-1790584016327",
+      "w": 250,
+      "h": 70,
+      "text": "Yekun xərclərin hesablanması və proqrama işlənməsi",
+      "info": {
+        "general": [
+          "Süleyman/Devin\n"
+        ],
+        "generalTitle": "İşi birbaşa icra edən əməkdaş",
+        "sections": [
+          {
+            "id": "sec-1793711865209-29",
+            "icon": "FileText",
+            "title": "İşin icrasını əvəz edə biləcək şəxs",
+            "type": "text",
+            "items": [
+              "Devin/Wenrui\n"
+            ],
+            "color": ""
+          }
+        ],
+        "risksTitle": "İşin icrasına nəzarət edən şəxs",
+        "risks": [
+          "Fuad/Elmin"
+        ]
+      }
+    },
+    {
+      "id": 38,
+      "type": "rect",
+      "style": "solid",
+      "x": 5700,
+      "y": 640,
+      "laneId": "lane-1790584016327",
+      "w": 250,
+      "h": 80,
+      "text": "Yekun hesablanmış xərclərlə birgə prosesin ALM BDD yə və 1C-yə ötürülməsi ",
+      "info": {
+        "general": [
+          "Süleyman/Devin => BDD Elmin => 1C\n"
+        ],
+        "generalTitle": "İşi birbaşa icra edən əməkdaş",
+        "sections": [
+          {
+            "id": "sec-1793711941863-30",
+            "icon": "FileText",
+            "title": "İşin icrasını əvəz edə biləcək şəxs",
+            "type": "text",
+            "items": [
+              "\"Devin=> BBD  \n1c əvəz edən yoxdur\"\n"
+            ],
+            "color": ""
+          }
+        ],
+        "risksTitle": "İşin icrasına nəzarət edən şəxs",
+        "risks": [
+          "Fuad "
+        ]
+      }
+    },
+    {
+      "id": 39,
+      "type": "rect",
+      "style": "solid",
+      "x": 5700,
+      "y": 790,
+      "laneId": "lane-1790584016327",
+      "w": 250,
+      "h": 100,
+      "text": "İşin yekunlaşması ilə bağlı XİAN Absheron Maliyyə şöbəsinə məlumatın göndərilməsi",
+      "info": {
+        "general": [
+          "Süleyman/Devin\n"
+        ],
+        "generalTitle": "İşi birbaşa icra edən əməkdaş",
+        "risksTitle": "İşin icrasına nəzarət edən şəxs",
+        "sections": [
+          {
+            "id": "sec-1793712019640-31",
+            "icon": "FileText",
+            "title": "İşin icrasını əvəz edə biləcək şəxs",
+            "type": "text",
+            "items": [
+              "Devin/Wenrui\n"
+            ],
+            "color": ""
+          }
+        ],
+        "risks": [
+          "Fuad/Elmin"
+        ]
+      }
+    },
+    {
+      "id": 40,
+      "type": "rect",
+      "style": "solid",
+      "x": 5710,
+      "y": 1240,
+      "laneId": "lane-1790589890990",
+      "w": 230,
+      "h": 70,
+      "text": "Yekun invoysun kəsilməsi",
+      "info": {
+        "general": [
+          "Lily/Elmin\n"
+        ],
+        "generalTitle": "İşi birbaşa icra edən əməkdaş",
+        "risksTitle": "İşin icrasına nəzarət edən şəxs",
+        "risks": [
+          "Fuad"
+        ]
+      }
+    },
+    {
+      "id": 41,
+      "type": "rect",
+      "style": "solid",
+      "x": 6000,
+      "y": 800,
+      "laneId": "lane-1790584016327",
+      "w": 280,
+      "h": 80,
+      "text": "Yol boyunca ALM-BDD-yə yükün izlənmə prosesi ilə bağlı mləumatın verilməsi",
+      "info": {
+        "general": [
+          "Devin"
+        ],
+        "sections": [
+          {
+            "id": "sec-1793712215485-32",
+            "icon": "FileText",
+            "title": "İşin icrasını əvəz edə biləcək şəxs",
+            "type": "text",
+            "items": [
+              "Lulu/Wei\n"
+            ],
+            "color": ""
+          }
+        ],
+        "risks": [
+          "Fuad"
+        ],
+        "risksTitle": "İşin icrasına nəzarət edən şəxs",
+        "generalTitle": "İşi birbaşa icra edən əməkdaş"
+      }
+    },
+    {
+      "id": 42,
+      "type": "rect",
+      "style": "solid",
+      "x": 6010,
+      "y": 60,
+      "laneId": "lane-1790583984777",
+      "w": 260,
+      "h": 70,
+      "text": "Yükün ALM BDD Tərəfindən təhvil alınması",
+      "info": {
+        "general": [
+          "ALM BDD"
+        ],
+        "generalTitle": "İşi birbaşa icra edən əməkdaş"
+      }
+    },
+    {
+      "id": 43,
+      "type": "pill",
+      "style": "solid",
+      "x": 6330,
+      "y": 60,
+      "laneId": "lane-1790583984777",
+      "w": 280,
+      "h": 70,
+      "text": "İnvoys əsasında ödənişin təmin edilməsi",
+      "info": {
+        "general": [
+          "ALM BDD"
+        ],
+        "generalTitle": "İşi birbaşa icra edən əməkdaş"
+      }
+    }
+  ],
+  "edges": [
+    {
+      "from": 1,
+      "to": 2,
+      "s": "bottom",
+      "e": "top"
+    },
+    {
+      "from": 2,
+      "to": 3,
+      "s": "bottom",
+      "e": "top"
+    },
+    {
+      "from": 3,
+      "to": 4,
+      "s": "bottom",
+      "e": "top"
+    },
+    {
+      "from": 5,
+      "to": "5.1",
+      "s": "bottom",
+      "e": "top"
+    },
+    {
+      "from": 4,
+      "to": 5,
+      "s": "bottom",
+      "e": "top"
+    },
+    {
+      "from": 5,
+      "to": 6,
+      "s": "right",
+      "e": "left"
+    },
+    {
+      "from": 6,
+      "to": 7,
+      "s": "top",
+      "e": "bottom"
+    },
+    {
+      "from": 9,
+      "to": 10,
+      "s": "right",
+      "e": "left"
+    },
+    {
+      "from": 10,
+      "to": 11,
+      "s": "top",
+      "e": "bottom"
+    },
+    {
+      "from": 11,
+      "to": 12,
+      "s": "right",
+      "e": "top"
+    },
+    {
+      "from": 12,
+      "to": 13,
+      "s": "bottom",
+      "e": "top"
+    },
+    {
+      "from": 13,
+      "to": 14,
+      "s": "bottom",
+      "e": "top"
+    },
+    {
+      "from": 13,
+      "to": "13.1",
+      "s": "left",
+      "e": "top"
+    },
+    {
+      "from": 7,
+      "to": 8,
+      "s": "top",
+      "e": "bottom"
+    },
+    {
+      "from": 8,
+      "to": 9,
+      "s": "top",
+      "e": "bottom"
+    },
+    {
+      "from": 14,
+      "to": 15,
+      "s": "right",
+      "e": "bottom"
+    },
+    {
+      "from": 15,
+      "to": 16,
+      "s": "right",
+      "e": "top"
+    },
+    {
+      "from": 16,
+      "to": 17,
+      "s": "bottom",
+      "e": "top"
+    },
+    {
+      "from": 17,
+      "to": 18,
+      "s": "right",
+      "e": "left"
+    },
+    {
+      "from": 18,
+      "to": 19,
+      "s": "bottom",
+      "e": "top"
+    },
+    {
+      "from": 19,
+      "to": 20,
+      "s": "bottom",
+      "e": "left"
+    },
+    {
+      "from": 20,
+      "to": 21,
+      "s": "top",
+      "e": "bottom"
+    },
+    {
+      "from": 21,
+      "to": 22,
+      "s": "top",
+      "e": "bottom"
+    },
+    {
+      "from": 22,
+      "to": 23,
+      "s": "right",
+      "e": "left"
+    },
+    {
+      "from": 23,
+      "to": 24,
+      "s": "bottom",
+      "e": "top"
+    },
+    {
+      "from": 24,
+      "to": 25,
+      "s": "right",
+      "e": "left"
+    },
+    {
+      "from": 25,
+      "to": 26,
+      "s": "right",
+      "e": "left"
+    },
+    {
+      "from": 26,
+      "to": 27,
+      "s": "top",
+      "e": "bottom"
+    },
+    {
+      "from": 28,
+      "to": 29,
+      "s": "bottom",
+      "e": "top"
+    },
+    {
+      "from": 29,
+      "to": 30,
+      "s": "right",
+      "e": "bottom"
+    },
+    {
+      "from": 30,
+      "to": 31,
+      "s": "right",
+      "e": "top"
+    },
+    {
+      "from": 27,
+      "to": 28,
+      "s": "right",
+      "e": "top"
+    },
+    {
+      "from": 31,
+      "to": 32,
+      "s": "right",
+      "e": "bottom"
+    },
+    {
+      "from": 32,
+      "to": 33,
+      "s": "right",
+      "e": "left"
+    },
+    {
+      "from": 33,
+      "to": 34,
+      "s": "bottom",
+      "e": "top"
+    },
+    {
+      "from": 34,
+      "to": 35,
+      "s": "bottom",
+      "e": "top"
+    },
+    {
+      "from": 35,
+      "to": 36,
+      "s": "right",
+      "e": "left"
+    },
+    {
+      "from": 36,
+      "to": 37,
+      "s": "bottom",
+      "e": "top"
+    },
+    {
+      "from": 37,
+      "to": 38,
+      "s": "bottom",
+      "e": "top"
+    },
+    {
+      "from": 38,
+      "to": 39,
+      "s": "bottom",
+      "e": "top"
+    },
+    {
+      "from": 39,
+      "to": 40,
+      "s": "bottom",
+      "e": "top"
+    },
+    {
+      "from": 40,
+      "to": 41,
+      "s": "right",
+      "e": "bottom"
+    },
+    {
+      "from": 41,
+      "to": 42,
+      "s": "top",
+      "e": "bottom"
+    },
+    {
+      "from": 42,
+      "to": 43,
+      "s": "right",
+      "e": "left"
+    }
+  ]
+}

@@ -1,0 +1,388 @@
+{
+  "items": [
+    {
+      "id": 67,
+      "title": "SƏTƏM İnsidentlərinin Araşdırılması və İdarə Edilməsi İş Axını",
+      "subtitle": "ALM-İMS-SƏTƏM-001",
+      "groupId": 10,
+      "groupName": "Keyfiyyətə nəzarət və SƏTƏM şöbəsi",
+      "archivedAt": "2026-10-27T10:32:59.350Z",
+      "deletedAt": "2026-10-27T10:33:07.411Z"
+    },
+    {
+      "id": 72,
+      "title": "Dəmir yolu ilə idxal olunan konteyner yüklərinin \"qapıdan-qapıya\" xidməti çərçivəsində birbaşa müştərinin təyin etdiyi ünvana çatdırılmasına dair iş axını",
+      "subtitle": "ALC-IMS-PRC-SWIN-1/2",
+      "groupId": 22,
+      "groupName": "Vahid pəncərə departamenti",
+      "archivedAt": "2026-11-03T06:53:41.889Z",
+      "deletedAt": "2026-11-03T06:53:49.718Z"
+    },
+    {
+      "id": 1,
+      "title": "hello",
+      "subtitle": "",
+      "groupId": null,
+      "groupName": "",
+      "archivedAt": "2026-10-27T07:05:44.669Z",
+      "note": "Datadan bərpa edildi",
+      "deletedAt": "2026-11-03T07:26:32.760Z"
+    },
+    {
+      "id": 52,
+      "title": "Hello World",
+      "subtitle": "",
+      "groupId": 1,
+      "groupName": "Anbar logistikası şöbəsi",
+      "archivedAt": "2026-10-27T07:49:17.314Z",
+      "deletedAt": "2026-11-03T07:26:41.170Z"
+    },
+    {
+      "id": 56,
+      "title": "test",
+      "subtitle": "",
+      "groupId": null,
+      "groupName": "Ümumi",
+      "archivedAt": "2026-10-27T07:26:04.827Z",
+      "note": "Tarixçədən bərpa edildi",
+      "oldId": 4,
+      "deletedAt": "2026-11-03T07:26:46.689Z"
+    },
+    {
+      "id": 59,
+      "title": "Starting",
+      "subtitle": "STRG-0207-26",
+      "groupId": null,
+      "groupName": "Testing how it works",
+      "archivedAt": "2026-10-27T07:26:04.827Z",
+      "note": "Tarixçədən bərpa edildi",
+      "oldId": 103,
+      "deletedAt": "2026-11-03T07:26:48.948Z"
+    },
+    {
+      "id": 62,
+      "title": "ALM",
+      "subtitle": "ALM",
+      "groupId": null,
+      "groupName": "Biznes departamenti",
+      "archivedAt": "2026-10-27T07:26:04.827Z",
+      "note": "Tarixçədən bərpa edildi",
+      "oldId": 110,
+      "deletedAt": "2026-11-03T07:26:51.466Z"
+    },
+    {
+      "id": 75,
+      "title": "Ekspedisiya xidmətlərin göstərilməsi çərçivəsində idxal və tranzit əməliyyatlarına dair daxil olmuş müştəri sorğularının emalı və icrasına dair iş axını (yeni)",
+      "subtitle": "AE-İMS-PRD-004",
+      "groupId": 24,
+      "groupName": "Abşeron Express MMC",
+      "archivedAt": "2026-11-03T08:41:20.910Z",
+      "deletedAt": "2026-11-03T08:41:33.515Z"
+    },
+    {
+      "id": 74,
+      "title": "Testing------------------------ Ekspedisiya xidmətlərin göstərilməsi çərçivəsində idxal və tranzit əməliyyatlarına ....",
+      "subtitle": "AE-İMS-PRD-004",
+      "groupId": 24,
+      "status": "Ləğv edilmiş",
+      "groupName": "Abşeron Express MMC",
+      "archivedAt": "2026-11-03T08:42:25.250Z",
+      "deletedAt": "2026-11-03T08:42:41.104Z"
+    },
+    {
+      "id": 73,
+      "title": "Dəmir yolu ilə idxal olunan konteyner yüklərinin \"qapıdan-qapıya\" xidməti çərçivəsində birbaşa müştərinin təyin etdiyi ünvana çatdırılmasına dair iş axını",
+      "subtitle": "ALC-IMS-PRC-SWIN-1/2",
+      "groupId": 22,
+      "groupName": "Vahid pəncərə departamenti",
+      "archivedAt": "2026-11-03T07:32:00.165Z",
+      "deletedAt": "2026-11-09T14:16:47.957Z"
+    },
+    {
+      "id": 72,
+      "title": "Dəmir yolu ilə idxal olunan konteyner yüklərinin \"qapıdan-qapıya\" xidməti çərçivəsində birbaşa müştərinin təyin etdiyi ünvana çatdırılmasına dair iş axını",
+      "subtitle": "ALC-IMS-PRC-SWIN-1/2",
+      "groupId": null,
+      "groupName": "",
+      "archivedAt": "2026-11-03T07:12:35.939Z",
+      "note": "Datadan bərpa edildi",
+      "deletedAt": "2026-11-09T14:16:54.249Z"
+    },
+    {
+      "id": 76,
+      "title": "Ekspedisiya xidmətlərin göstərilməsi çərçivəsində idxal və tranzit əməliyyatlarına dair daxil olmuş müştəri sorğularının emalı və icrasına dair iş axını",
+      "subtitle": "AE-İMS-PRD-004",
+      "groupId": 24,
+      "groupName": "Abşeron Express MMC",
+      "archivedAt": "2026-11-09T11:39:20.087Z",
+      "deletedAt": "2026-11-09T14:17:01.361Z"
+    },
+    {
+      "id": 39,
+      "title": "İdxal və tranzit expres",
+      "subtitle": "",
+      "groupId": 24,
+      "status": "Hazırlıq prosesindədir",
+      "groupName": "Abşeron Express MMC",
+      "archivedAt": "2026-11-09T14:16:19.980Z",
+      "deletedAt": "2026-11-09T14:17:03.413Z"
+    },
+    {
+      "id": 75,
+      "title": "Ekspedisiya xidmətlərin göstərilməsi çərçivəsində idxal və tranzit əməliyyatlarına dair daxil olmuş müştəri sorğularının emalı və icrasına dair iş axını (yeni)",
+      "subtitle": "AE-İMS-PRD-004",
+      "groupId": null,
+      "groupName": "",
+      "archivedAt": "2026-11-03T09:04:33.857Z",
+      "note": "Datadan bərpa edildi",
+      "deletedAt": "2026-11-09T14:17:15.434Z"
+    },
+    {
+      "id": 77,
+      "title": "Boş konteynerlərin dəmir yolu vasitəsilə Mərkəzdən çıxarılması üzrə həyata keçirilən proseslərin iş axını (yeni) (yeni)",
+      "subtitle": "ALM-IMS-PRD-SƏO-001",
+      "groupId": 13,
+      "groupName": "Maliyyə departamenti",
+      "archivedAt": "2026-11-09T11:38:09.167Z",
+      "deletedAt": "2026-11-09T14:17:18.137Z"
+    },
+    {
+      "id": 74,
+      "title": "Testing------------------------ Ekspedisiya xidmətlərin göstərilməsi çərçivəsində idxal və tranzit əməliyyatlarına ....",
+      "subtitle": "AE-İMS-PRD-004",
+      "groupId": null,
+      "groupName": "",
+      "archivedAt": "2026-11-03T09:04:33.615Z",
+      "note": "Datadan bərpa edildi",
+      "deletedAt": "2026-11-09T14:17:21.520Z"
+    },
+    {
+      "id": 71,
+      "title": "Boş konteynerlərin dəmir yolu vasitəsilə Mərkəzdən çıxarılması üzrə həyata keçirilən proseslərin iş axını",
+      "subtitle": "ALM-IMS-PRD-SƏO-001",
+      "groupId": 16,
+      "groupName": "Sahə əməliyyatları ofisi",
+      "archivedAt": "2026-11-09T11:38:28.385Z",
+      "deletedAt": "2026-11-09T14:17:25.214Z"
+    },
+    {
+      "id": 62,
+      "title": "ALM",
+      "subtitle": "ALM",
+      "groupId": null,
+      "groupName": "",
+      "archivedAt": "2026-11-03T08:34:35.385Z",
+      "note": "Datadan bərpa edildi",
+      "deletedAt": "2026-11-09T14:17:47.240Z"
+    },
+    {
+      "id": 59,
+      "title": "Starting",
+      "subtitle": "STRG-0207-26",
+      "groupId": null,
+      "groupName": "",
+      "archivedAt": "2026-11-03T08:34:35.318Z",
+      "note": "Datadan bərpa edildi",
+      "deletedAt": "2026-11-09T14:17:49.913Z"
+    },
+    {
+      "id": 56,
+      "title": "test",
+      "subtitle": "",
+      "groupId": null,
+      "groupName": "",
+      "archivedAt": "2026-11-03T08:34:35.252Z",
+      "note": "Datadan bərpa edildi",
+      "deletedAt": "2026-11-09T14:17:51.826Z"
+    },
+    {
+      "id": 52,
+      "title": "Hello World",
+      "subtitle": "",
+      "groupId": null,
+      "groupName": "",
+      "archivedAt": "2026-11-03T08:34:35.186Z",
+      "note": "Datadan bərpa edildi",
+      "deletedAt": "2026-11-09T14:17:54.042Z"
+    },
+    {
+      "id": 1,
+      "title": "hello",
+      "subtitle": "",
+      "groupId": null,
+      "groupName": "",
+      "archivedAt": "2026-11-03T08:34:35.120Z",
+      "note": "Datadan bərpa edildi",
+      "deletedAt": "2026-11-09T14:17:56.750Z"
+    },
+    {
+      "id": 70,
+      "title": "Boş konteynerlərin dəmir yolu vasitəsilə Mərkəzdən çıxarılması üzrə həyata keçirilən proseslərin iş axını",
+      "subtitle": "ALM-IMS-PRD-SƏO-001",
+      "groupId": 16,
+      "status": "Hazırlıq prosesindədir",
+      "groupName": "Sahə əməliyyatları ofisi",
+      "archivedAt": "2026-10-28T09:37:40.872Z",
+      "deletedAt": "2026-11-09T14:17:59.518Z"
+    },
+    {
+      "id": 67,
+      "title": "SƏTƏM İnsidentlərinin Araşdırılması və İdarə Edilməsi İş Axını",
+      "subtitle": "ALM-İMS-SƏTƏM-001",
+      "groupId": null,
+      "groupName": "",
+      "archivedAt": "2026-10-27T10:35:00.678Z",
+      "note": "Datadan bərpa edildi",
+      "deletedAt": "2026-11-09T14:18:16.177Z"
+    },
+    {
+      "id": 66,
+      "title": "İşə qəbul prosesi",
+      "subtitle": "ALM-HR-PRD-001",
+      "groupId": 9,
+      "groupName": "İnsan resursları və inzibati departament",
+      "archivedAt": "2026-10-27T10:27:47.743Z",
+      "deletedAt": "2026-11-09T14:18:18.051Z"
+    },
+    {
+      "id": 53,
+      "title": "Vaqonların Mərkəzə qəbulu prosesi",
+      "subtitle": "ALM-X1-C1",
+      "groupId": null,
+      "groupName": "Ümumi",
+      "archivedAt": "2026-10-27T07:26:04.827Z",
+      "note": "Tarixçədən bərpa edildi",
+      "oldId": 1,
+      "deletedAt": "2026-11-09T14:18:20.138Z"
+    },
+    {
+      "id": 54,
+      "title": "Dəmir yolu ilə daxil olan yüklərə dair sənədlərin çeşidlənməsi prosesi",
+      "subtitle": "ALM-X1-C1",
+      "groupId": null,
+      "groupName": "Ümumi",
+      "archivedAt": "2026-10-27T07:26:04.827Z",
+      "note": "Tarixçədən bərpa edildi",
+      "oldId": 2,
+      "deletedAt": "2026-11-09T14:18:22.406Z"
+    },
+    {
+      "id": 55,
+      "title": "Dəmir yolu ilə idxal olunan vaqon yüklərinin yük avtomobilinə boşaldılması və müştəriyə təhvil verilməsi iş axını",
+      "subtitle": "ALM-X1-C1",
+      "groupId": null,
+      "groupName": "Ümumi",
+      "archivedAt": "2026-10-27T07:26:04.827Z",
+      "note": "Tarixçədən bərpa edildi",
+      "oldId": 3,
+      "deletedAt": "2026-11-09T14:18:24.465Z"
+    },
+    {
+      "id": 57,
+      "title": "Customer Support Ticket Resolution",
+      "subtitle": "TEST-EN-SHORT-12",
+      "groupId": null,
+      "groupName": "Test Workflows (EN)",
+      "archivedAt": "2026-10-27T07:26:04.827Z",
+      "note": "Tarixçədən bərpa edildi",
+      "oldId": 101,
+      "deletedAt": "2026-11-09T14:18:26.756Z"
+    },
+    {
+      "id": 58,
+      "title": "E-commerce Order Fulfillment",
+      "subtitle": "TEST-EN-LONG-33",
+      "groupId": null,
+      "groupName": "Test Workflows (EN)",
+      "archivedAt": "2026-10-27T07:26:04.827Z",
+      "note": "Tarixçədən bərpa edildi",
+      "oldId": 102,
+      "deletedAt": "2026-11-09T14:18:28.722Z"
+    },
+    {
+      "id": 60,
+      "title": "HR İşə Qəbul və Adaptasiya Prosesi - Tam İş Axını",
+      "subtitle": "HR-DEPT-V1-030726",
+      "groupId": null,
+      "groupName": "HR - Human Resources",
+      "archivedAt": "2026-10-27T07:26:04.827Z",
+      "note": "Tarixçədən bərpa edildi",
+      "oldId": 105,
+      "deletedAt": "2026-11-09T14:18:30.515Z"
+    },
+    {
+      "id": 61,
+      "title": "Terminal proseslərinə daxil olmayacaq yük və minik avtomobillərinin Mərkəzin dayanacağından istifadəsi iş axışı",
+      "subtitle": "ALM-İMS-PRD-TP-001",
+      "groupId": null,
+      "groupName": "Tırpark və Minik avtomobillərinin dayanacağı şöbəsi",
+      "archivedAt": "2026-10-27T07:26:04.827Z",
+      "note": "Tarixçədən bərpa edildi",
+      "oldId": 108,
+      "deletedAt": "2026-11-09T14:18:32.608Z"
+    },
+    {
+      "id": 63,
+      "title": "Mal qəbulu əməliyyatlarının həyata keçirilməsi üzrə iş axını",
+      "subtitle": "ALM-İMS-PRD-001",
+      "groupId": null,
+      "groupName": "Anbar logistikası şöbəsi",
+      "status": "Təsdiqlənmiş",
+      "archivedAt": "2026-10-27T07:26:04.827Z",
+      "note": "Köhnə versiya (tarixçədən)",
+      "oldId": 110,
+      "deletedAt": "2026-11-09T14:18:43.482Z"
+    },
+    {
+      "id": 65,
+      "title": "Yüklərin saxlanc anbarına qəbulu üzrə iş axını",
+      "subtitle": "ALM-İMS-PRD-003",
+      "groupId": null,
+      "groupName": "Anbar logistikası şöbəsi",
+      "status": "Təsdiqlənmiş",
+      "archivedAt": "2026-10-27T07:26:04.827Z",
+      "note": "Köhnə versiya (tarixçədən)",
+      "oldId": 112,
+      "deletedAt": "2026-11-09T14:18:56.299Z"
+    },
+    {
+      "id": 64,
+      "title": "Mal çıxışı əməliyyatlarının həyata keçirilməsi üzrə iş axını",
+      "subtitle": "ALM-İMS-PRD-002",
+      "groupId": null,
+      "groupName": "Anbar logistikası şöbəsi",
+      "status": "Təsdiqlənmiş",
+      "archivedAt": "2026-10-27T07:26:04.827Z",
+      "note": "Köhnə versiya (tarixçədən)",
+      "oldId": 111,
+      "deletedAt": "2026-11-09T14:18:59.339Z"
+    },
+    {
+      "id": 82,
+      "title": "Müştəri şikayətlərinin idarə edilməsinə dair iş axını",
+      "subtitle": "",
+      "groupId": 20,
+      "groupName": "Təmir və texnikaya nəzarət şöbəsi",
+      "archivedAt": "2026-11-10T09:00:21.207Z",
+      "deletedAt": "2026-11-10T09:00:26.370Z"
+    },
+    {
+      "id": 104,
+      "title": "Bank və kassa əməliyyatlarının aparılması, uçotu və üzləşdirilməsi",
+      "subtitle": "MÜH-02",
+      "groupId": 13,
+      "groupName": "Maliyyə departamenti",
+      "archivedAt": "2026-11-12T08:42:35.766Z",
+      "deletedAt": "2026-11-12T08:56:59.968Z"
+    },
+    {
+      "id": 105,
+      "title": "Bank və kassa əməliyyatlarının aparılması, uçotu və üzləşdirilməsi (yeni) (yeni)",
+      "subtitle": "MÜH-02",
+      "groupId": 13,
+      "groupName": "Maliyyə departamenti",
+      "archivedAt": "2026-11-12T08:56:52.653Z",
+      "deletedAt": "2026-11-12T08:57:02.925Z"
+    }
+  ]
+}

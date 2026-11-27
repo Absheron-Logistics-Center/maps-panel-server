@@ -1,0 +1,499 @@
+{
+  "id": 115,
+  "title": "MALİYYƏ PROQNOZLAŞDIRILMASI VƏ PUL AXINININ TƏHLİLİ",
+  "subtitle": "ALM-İMS-BAD-003",
+  "width": 7700,
+  "height": 900,
+  "lanes": [
+    {
+      "id": "lane-1794573080685-0",
+      "label": "MD / Büdcə və hesabatlıq şöbəsi müdiri ",
+      "y": 20,
+      "h": 160
+    },
+    {
+      "id": "lane-1794573080685-1",
+      "label": "MD / Büdcə və hesabatlıq şöbəsi əməkdaşı",
+      "y": 180,
+      "h": 430
+    },
+    {
+      "id": "lane-1794573080685-2",
+      "label": "MD / Mühasibatlıq şöbəsi",
+      "y": 610,
+      "h": 180
+    },
+    {
+      "id": "lane-1794573080685-3",
+      "label": "Aidiyyəti  struktur bölmələr",
+      "y": 790,
+      "h": 165
+    }
+  ],
+  "nodes": [
+    {
+      "id": 1,
+      "type": "pill",
+      "style": "solid",
+      "x": 110,
+      "y": 40,
+      "laneId": "lane-1794573080685-0",
+      "w": 300,
+      "h": 100,
+      "text": "Pul axını proqnozunun hazırlanmasına başlanılması, proqnoz dövrünün, məlumatların kəsilmə tarixinin və məsul icraçının müəyyənləşdirilməsi.",
+      "info": {
+        "general": [
+          "İcraçı: Hesabatlılıq və təhlil şöbəsinin müdiri"
+        ]
+      }
+    },
+    {
+      "id": 2,
+      "type": "rect",
+      "style": "solid",
+      "x": 120,
+      "y": 210,
+      "laneId": "lane-1794573080685-1",
+      "w": 280,
+      "h": 100,
+      "text": "HT-01 üzrə təsdiqlənmiş büdcə göstəricilərinin, son proqnozun və müvafiq plan məlumatlarının 1C/Excel mənbələrindən əldə edilməsi.",
+      "info": {
+        "general": [
+          "İcraçı: Hesabatlılıq və təhlil şöbəsi"
+        ]
+      }
+    },
+    {
+      "id": 3,
+      "type": "rect",
+      "style": "solid",
+      "x": 120,
+      "y": 640,
+      "laneId": "lane-1794573080685-2",
+      "w": 280,
+      "h": 120,
+      "text": "Bank və kassa hesabları üzrə faktiki qalıqların son bank çıxarışları və uçot məlumatları əsasında dəqiqləşdirilməsi; istifadəsi məhdud vəsaitlərin ayrıca göstərilməsi.",
+      "info": {
+        "general": [
+          "İcraçı: Mühasibatlıq şöbəsi / Hesabatlılıq və təhlil şöbəsi"
+        ]
+      }
+    },
+    {
+      "id": 4,
+      "type": "rect",
+      "style": "solid",
+      "x": 490,
+      "y": 635,
+      "laneId": "lane-1794573080685-2",
+      "w": 290,
+      "h": 130,
+      "text": "Müştərilər üzrə açıq debitor qalıqlarının, müqavilə ödəniş müddətlərinin və gözlənilən borc daxilolmalarının təqdim edilməsi.",
+      "info": {
+        "general": [
+          "İcraçı: Mühasibatlıq şöbəsi"
+        ]
+      }
+    },
+    {
+      "id": 5,
+      "type": "rect",
+      "style": "stroke",
+      "x": 485,
+      "y": 835,
+      "laneId": "lane-1794573080685-3",
+      "w": 300,
+      "h": 100,
+      "text": "Gözlənilən yeni xidmətlər, müqavilələr, əvvəlcədən ödənişlər və digər gələcək pul daxilolmaları barədə proqnoz məlumatlarının təqdim edilməsi.",
+      "info": {
+        "general": [
+          "İcraçı: Aidiyyəti əməliyyat və kommersiya bölmələri"
+        ]
+      }
+    },
+    {
+      "id": 6,
+      "type": "rect",
+      "style": "solid",
+      "x": 820,
+      "y": 635,
+      "laneId": "lane-1794573080685-2",
+      "w": 280,
+      "h": 120,
+      "text": "Təchizatçılar və digər kreditorlar üzrə açıq borcların, təsdiqlənmiş ödəniş öhdəliklərinin və ödəniş tarixlərinin təqdim edilməsi.",
+      "info": {
+        "general": [
+          "İcraçı: Mühasibatlıq şöbəsi"
+        ]
+      }
+    },
+    {
+      "id": 7,
+      "type": "rect",
+      "style": "stroke",
+      "x": 1090,
+      "y": 815,
+      "laneId": "lane-1794573080685-3",
+      "w": 300,
+      "h": 100,
+      "text": "Planlaşdırılmış satınalmalar, investisiya xərcləri, icarə, kommunal və digər əməliyyat ödənişləri üzrə gözlənilən məbləğ və tarixlərin təqdim edilməsi.",
+      "info": {
+        "general": [
+          "İcraçı: Aidiyyəti struktur bölmələr / Satınalma"
+        ]
+      }
+    },
+    {
+      "id": 8,
+      "type": "rect",
+      "style": "solid",
+      "x": 1350,
+      "y": 645,
+      "laneId": "lane-1794573080685-2",
+      "w": 280,
+      "h": 120,
+      "text": "Əməkhaqqının avans və ikinci 15 günlük ödənişi, müvafiq tutulmalar, habelə təsdiq olunmuş mükafat və bonuslar üzrə gözlənilən pul çıxışlarının təqdim edilməsi.",
+      "info": {
+        "general": [
+          "İcraçı: Mühasibatlıq şöbəsi"
+        ]
+      }
+    },
+    {
+      "id": 9,
+      "type": "rect",
+      "style": "solid",
+      "x": 1700,
+      "y": 645,
+      "laneId": "lane-1794573080685-2",
+      "w": 290,
+      "h": 120,
+      "text": "Vergilər, sosial sığorta və digər məcburi ödənişlər üzrə qarşıdakı ödəmə məbləğlərinin və qanuni son tarixlərin təqdim edilməsi.",
+      "info": {
+        "general": [
+          "İcraçı: Mühasibatlıq şöbəsi"
+        ]
+      }
+    },
+    {
+      "id": 10,
+      "type": "rect",
+      "style": "solid",
+      "x": 2040,
+      "y": 640,
+      "laneId": "lane-1794573080685-2",
+      "w": 300,
+      "h": 130,
+      "text": "Mövcud kredit, borc, faiz, maliyyələşmə və digər qeyri-adi pul daxilolma və çıxışları üzrə məlumatların toplanması.",
+      "info": {
+        "general": [
+          "İcraçı: Maliyyə departamenti / Mühasibatlıq şöbəsi"
+        ]
+      }
+    },
+    {
+      "id": 11,
+      "type": "rect",
+      "style": "solid",
+      "x": 2400,
+      "y": 200,
+      "laneId": "lane-1794573080685-1",
+      "w": 280,
+      "h": 100,
+      "text": "Toplanmış məlumatların mənbə, qarşı tərəf, məbləğ, gözlənilən tarix və ödəniş statusu üzrə vahid proqnoz cədvəlində sistemləşdirilməsi.",
+      "info": {
+        "general": [
+          "İcraçı: Hesabatlılıq və təhlil şöbəsi"
+        ]
+      }
+    },
+    {
+      "id": 12,
+      "type": "rect",
+      "style": "solid",
+      "x": 2400,
+      "y": 340,
+      "laneId": "lane-1794573080685-1",
+      "w": 280,
+      "h": 100,
+      "text": "Məlumatların tamlığının və təkrar daxil edilməməsinin yoxlanılması, qeyri-müəyyən tarixlərin aidiyyəti bölmələrlə dəqiqləşdirilməsi.",
+      "info": {
+        "general": [
+          "İcraçı: Hesabatlılıq və təhlil şöbəsi"
+        ]
+      }
+    },
+    {
+      "id": 13,
+      "type": "rect",
+      "style": "solid",
+      "x": 2400,
+      "y": 490,
+      "laneId": "lane-1794573080685-1",
+      "w": 280,
+      "h": 100,
+      "text": "Müştəri yığımları və digər daxilolmaların real gözlənilən tarixlərə əsasən proqnoz dövrləri üzrə bölüşdürülməsi.",
+      "info": {
+        "general": [
+          "İcraçı: Hesabatlılıq və təhlil şöbəsi"
+        ]
+      }
+    },
+    {
+      "id": 14,
+      "type": "rect",
+      "style": "solid",
+      "x": 2770,
+      "y": 200,
+      "laneId": "lane-1794573080685-1",
+      "w": 320,
+      "h": 100,
+      "text": "Təchizatçı, əməkhaqqı, vergi, investisiya, kredit və digər ödənişlərin gözlənilən icra tarixlərinə əsasən proqnoz dövrləri üzrə bölüşdürülməsi.",
+      "info": {
+        "general": [
+          "İcraçı: Hesabatlılıq və təhlil şöbəsi"
+        ]
+      }
+    },
+    {
+      "id": 15,
+      "type": "rect",
+      "style": "solid",
+      "x": 2770,
+      "y": 350,
+      "laneId": "lane-1794573080685-1",
+      "w": 320,
+      "h": 100,
+      "text": "Hər proqnoz dövrü üzrə açılış qalığı + gözlənilən daxilolmalar − gözlənilən ödənişlər prinsipi ilə bağlanış pul qalığının hesablanması.",
+      "info": {
+        "general": [
+          "İcraçı: Hesabatlılıq və təhlil şöbəsi"
+        ]
+      }
+    },
+    {
+      "id": 16,
+      "type": "rect",
+      "style": "solid",
+      "x": 2770,
+      "y": 490,
+      "laneId": "lane-1794573080685-1",
+      "w": 320,
+      "h": 100,
+      "text": "Proqnoz üzrə minimum pul qalığının, mümkün likvidlik çatışmazlığının, artıq vəsaitin və ödənişlərin vaxtında icrası imkanlarının təhlili.",
+      "info": {
+        "general": [
+          "İcraçı: Hesabatlılıq və təhlil şöbəsi"
+        ]
+      }
+    },
+    {
+      "id": 17,
+      "type": "rect",
+      "style": "solid",
+      "x": 3180,
+      "y": 200,
+      "laneId": "lane-1794573080685-1",
+      "w": 320,
+      "h": 100,
+      "text": "Gecikən daxilolma, artan xərc və digər əsas qeyri-müəyyənliklər üzrə alternativ pul axını ssenarilərinin qiymətləndirilməsi.",
+      "info": {
+        "general": [
+          "İcraçı: Hesabatlılıq və təhlil şöbəsi"
+        ]
+      }
+    },
+    {
+      "id": 18,
+      "type": "rect",
+      "style": "solid",
+      "x": 3180,
+      "y": 350,
+      "laneId": "lane-1794573080685-1",
+      "w": 320,
+      "h": 120,
+      "text": "Aşkar edilmiş pul çatışmazlıqları və ya artıq vəsait üzrə yığımın sürətləndirilməsi, ödəniş təqviminin uyğunlaşdırılması və digər tədbir təkliflərinin hazırlanması.",
+      "info": {
+        "general": [
+          "İcraçı: Hesabatlılıq və təhlil şöbəsi"
+        ]
+      }
+    },
+    {
+      "id": 19,
+      "type": "rect",
+      "style": "solid",
+      "x": 3510,
+      "y": 40,
+      "laneId": "lane-1794573080685-0",
+      "w": 280,
+      "h": 100,
+      "text": "Pul axını proqnozunun, əsas fərziyyələrin, risklərin və tədbir təkliflərinin yoxlanılması və rəhbərliyə təqdimat üçün razılaşdırılması.",
+      "info": {
+        "general": [
+          "İcraçı: Hesabatlılıq və təhlil şöbəsinin müdiri / Maliyyə departamentinin rəhbəri"
+        ]
+      }
+    },
+    {
+      "id": 20,
+      "type": "pill",
+      "style": "solid",
+      "x": 3780,
+      "y": 210,
+      "laneId": "lane-1794573080685-1",
+      "w": 300,
+      "h": 120,
+      "text": "Razılaşdırılmış proqnozun rəhbərliyə təqdim edilməsi, versiyasının saxlanılması və faktiki daxilolma-ödənişlər əsasında növbəti yenilənmə üçün əsas məlumatların qeydiyyatı.",
+      "info": {
+        "general": [
+          "İcraçı: Hesabatlılıq və təhlil şöbəsi"
+        ]
+      }
+    }
+  ],
+  "edges": [
+    {
+      "from": 8,
+      "to": 9,
+      "s": "right",
+      "e": "left",
+      "dashed": false,
+      "via": [
+        {
+          "x": 3058,
+          "y": 546
+        },
+        {
+          "x": 3112,
+          "y": 546
+        }
+      ],
+      "viaFor": "2760,486,280,120|3130,496,280,100|right|left"
+    },
+    {
+      "from": 9,
+      "to": 10,
+      "s": "right",
+      "e": "left",
+      "dashed": false,
+      "via": [
+        {
+          "x": 3428,
+          "y": 546
+        },
+        {
+          "x": 3482,
+          "y": 546
+        }
+      ],
+      "viaFor": "3130,496,280,100|3500,496,280,100|right|left"
+    },
+    {
+      "from": 1,
+      "to": 2,
+      "s": "bottom",
+      "e": "top"
+    },
+    {
+      "from": 2,
+      "to": 3,
+      "s": "bottom",
+      "e": "top"
+    },
+    {
+      "from": 3,
+      "to": 4,
+      "s": "right",
+      "e": "left"
+    },
+    {
+      "from": 5,
+      "to": 6,
+      "s": "right",
+      "e": "bottom",
+      "dashed": true
+    },
+    {
+      "from": 6,
+      "to": 7,
+      "s": "right",
+      "e": "top",
+      "dashed": true
+    },
+    {
+      "from": 7,
+      "to": 8,
+      "s": "right",
+      "e": "bottom",
+      "dashed": true
+    },
+    {
+      "from": 4,
+      "to": 5,
+      "s": "bottom",
+      "e": "top",
+      "dashed": true
+    },
+    {
+      "from": 14,
+      "to": 15,
+      "s": "bottom",
+      "e": "top"
+    },
+    {
+      "from": 15,
+      "to": 16,
+      "s": "bottom",
+      "e": "top"
+    },
+    {
+      "from": 16,
+      "to": 17,
+      "s": "right",
+      "e": "left"
+    },
+    {
+      "from": 17,
+      "to": 18,
+      "s": "bottom",
+      "e": "top"
+    },
+    {
+      "from": 18,
+      "to": 19,
+      "s": "right",
+      "e": "bottom"
+    },
+    {
+      "from": 19,
+      "to": 20,
+      "s": "right",
+      "e": "top"
+    },
+    {
+      "from": 10,
+      "to": 11,
+      "s": "top",
+      "e": "left"
+    },
+    {
+      "from": 11,
+      "to": 12,
+      "s": "bottom",
+      "e": "top"
+    },
+    {
+      "from": 12,
+      "to": 13,
+      "s": "bottom",
+      "e": "top"
+    },
+    {
+      "from": 13,
+      "to": 14,
+      "s": "right",
+      "e": "left"
+    }
+  ]
+}

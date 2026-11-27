@@ -1,0 +1,142 @@
+{
+  "total": {
+    "requests": 199,
+    "tokensIn": 9107913,
+    "tokensOut": 1031071,
+    "errors": 5,
+    "failovers": 853
+  },
+  "days": {
+    "2026-11-03": {
+      "requests": 8,
+      "tokensIn": 166263,
+      "tokensOut": 46163,
+      "errors": 0,
+      "failovers": 34
+    },
+    "2026-11-09": {
+      "requests": 10,
+      "tokensIn": 114411,
+      "tokensOut": 50612,
+      "errors": 5,
+      "failovers": 37
+    },
+    "2026-11-10": {
+      "requests": 65,
+      "tokensIn": 2147731,
+      "tokensOut": 185322,
+      "errors": 0,
+      "failovers": 444
+    },
+    "2026-11-12": {
+      "requests": 27,
+      "tokensIn": 1294610,
+      "tokensOut": 75492,
+      "errors": 0,
+      "failovers": 87
+    },
+    "2026-11-13": {
+      "requests": 13,
+      "tokensIn": 502791,
+      "tokensOut": 45954,
+      "errors": 0,
+      "failovers": 17
+    },
+    "2026-11-14": {
+      "requests": 33,
+      "tokensIn": 2397573,
+      "tokensOut": 242279,
+      "errors": 0,
+      "failovers": 43
+    },
+    "2026-11-16": {
+      "requests": 12,
+      "tokensIn": 867599,
+      "tokensOut": 125184,
+      "errors": 0,
+      "failovers": 21
+    },
+    "2026-11-25": {
+      "requests": 8,
+      "tokensIn": 426039,
+      "tokensOut": 77890,
+      "errors": 0,
+      "failovers": 0
+    },
+    "2026-11-26": {
+      "requests": 23,
+      "tokensIn": 1190896,
+      "tokensOut": 182175,
+      "errors": 0,
+      "failovers": 170
+    }
+  },
+  "byModel": {
+    "gemini:gemini-3.5-flash": {
+      "requests": 89,
+      "tokensIn": 4369446,
+      "tokensOut": 490245,
+      "errors": 0,
+      "failovers": 0
+    },
+    "gemini:gemini-3.5-flash-lite": {
+      "requests": 21,
+      "tokensIn": 736983,
+      "tokensOut": 88744,
+      "errors": 0,
+      "failovers": 337
+    },
+    "gemini:gemini-3.6-flash": {
+      "requests": 15,
+      "tokensIn": 633902,
+      "tokensOut": 81725,
+      "errors": 0,
+      "failovers": 72
+    },
+    "gemini:gemini-3-flash-preview": {
+      "requests": 47,
+      "tokensIn": 2085062,
+      "tokensOut": 213881,
+      "errors": 0,
+      "failovers": 332
+    },
+    "gemini:gemini-4-hydrogen": {
+      "requests": 21,
+      "tokensIn": 1231752,
+      "tokensOut": 151378,
+      "errors": 0,
+      "failovers": 63
+    },
+    "gemini:gemini-3.1-flash-lite": {
+      "requests": 1,
+      "tokensIn": 50768,
+      "tokensOut": 5098,
+      "errors": 0,
+      "failovers": 20
+    }
+  },
+  "byUser": {
+    "admin_2": {
+      "requests": 97,
+      "tokensIn": 3055387,
+      "tokensOut": 320424,
+      "errors": 5,
+      "failovers": 529
+    },
+    "namig": {
+      "requests": 95,
+      "tokensIn": 5874229,
+      "tokensOut": 709315,
+      "errors": 0,
+      "failovers": 318
+    },
+    "kenan": {
+      "requests": 7,
+      "tokensIn": 178297,
+      "tokensOut": 1332,
+      "errors": 0,
+      "failovers": 6
+    }
+  },
+  "updatedAt": 1795687809574
+}

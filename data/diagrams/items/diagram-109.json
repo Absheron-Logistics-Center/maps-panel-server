@@ -1,0 +1,459 @@
+{
+  "id": 109,
+  "title": "Vergi və məcburi ödənişlərin hesablanması və hesabatlandırılması",
+  "subtitle": "ALM-IMS-FIN-010",
+  "width": 6440,
+  "height": 900,
+  "lanes": [
+    {
+      "id": "lane-1794494152368-0",
+      "label": "MD / Mühasibatlıq şöbəsi - Mühasib",
+      "y": 20,
+      "h": 560
+    },
+    {
+      "id": "lane-1794494152368-1",
+      "label": "Mühasibatlıq şöbəsinin müdiri - Baş mühasib",
+      "y": 580,
+      "h": 160
+    }
+  ],
+  "nodes": [
+    {
+      "id": 1,
+      "type": "pill",
+      "style": "solid",
+      "x": 110,
+      "y": 70,
+      "laneId": "lane-1794494152368-0",
+      "w": 260,
+      "h": 100,
+      "text": "Hesabat dövrü üzrə vergi və məcburi ödənişlərin hesablanması prosesinin başlanması",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 2,
+      "type": "rect",
+      "style": "solid",
+      "x": 120,
+      "y": 250,
+      "laneId": "lane-1794494152368-0",
+      "w": 240,
+      "h": 100,
+      "text": "Hesabat dövrünə aid gəlir, xərc, əməkhaqqı və digər mühasibat məlumatlarının uçot sistemindən əldə edilməsi",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 3,
+      "type": "rect",
+      "style": "solid",
+      "x": 120,
+      "y": 440,
+      "laneId": "lane-1794494152368-0",
+      "w": 240,
+      "h": 100,
+      "text": "Əldə edilmiş məlumatların ilkin sənədlər və mühasibat registrləri ilə uyğunluğunun yoxlanılması",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 4,
+      "type": "rect",
+      "style": "solid",
+      "x": 530,
+      "y": 70,
+      "laneId": "lane-1794494152368-0",
+      "w": 240,
+      "h": 100,
+      "text": "Mərkəzin müvafiq hesabat dövrü üzrə vergi və məcburi ödəniş öhdəliklərinin müəyyənləşdirilməsi",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 5,
+      "type": "rect",
+      "style": "solid",
+      "x": 530,
+      "y": 250,
+      "laneId": "lane-1794494152368-0",
+      "w": 240,
+      "h": 100,
+      "text": "Hər bir tətbiq olunan vergi və məcburi ödəniş üzrə hesablama bazasının formalaşdırılması",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 6,
+      "type": "rect",
+      "style": "solid",
+      "x": 530,
+      "y": 430,
+      "laneId": "lane-1794494152368-0",
+      "w": 240,
+      "h": 100,
+      "text": "Vergitutma bazasına təsir edən azadolma, güzəşt, çıxılma və digər qanuni düzəlişlərin nəzərə alınması",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 7,
+      "type": "rect",
+      "style": "solid",
+      "x": 900,
+      "y": 80,
+      "laneId": "lane-1794494152368-0",
+      "w": 240,
+      "h": 100,
+      "text": "Vergi və məcburi ödəniş məbləğlərinin qüvvədə olan qanunvericiliyə uyğun hesablanması",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 8,
+      "type": "rect",
+      "style": "solid",
+      "x": 900,
+      "y": 250,
+      "laneId": "lane-1794494152368-0",
+      "w": 240,
+      "h": 100,
+      "text": "Hesablanmış məbləğlərin mühasibat uçotu və əvvəlki dövr məlumatları ilə müqayisə edilərək yoxlanılması",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 9,
+      "type": "rect",
+      "style": "solid",
+      "x": 900,
+      "y": 420,
+      "laneId": "lane-1794494152368-0",
+      "w": 240,
+      "h": 120,
+      "text": "Aşkar edilmiş hesablama və məlumat uyğunsuzluqlarının araşdırılması və əsaslandırılmış düzəlişlərin aparılması",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 10,
+      "type": "rect",
+      "style": "solid",
+      "x": 1290,
+      "y": 70,
+      "laneId": "lane-1794494152368-0",
+      "w": 240,
+      "h": 100,
+      "text": "Vergi bəyannamələrinin və məcburi ödənişlər üzrə müvafiq hesabatların hazırlanması",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 11,
+      "type": "rect",
+      "style": "solid",
+      "x": 1620,
+      "y": 620,
+      "laneId": "lane-1794494152368-1",
+      "w": 280,
+      "h": 100,
+      "text": "Hazırlanmış bəyannamə və hesabatların yoxlanılması, zəruri düzəlişlərin təmin edilməsi və daxili qaydada təsdiqlənməsi",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 12,
+      "type": "rect",
+      "style": "solid",
+      "x": 1960,
+      "y": 70,
+      "laneId": "lane-1794494152368-0",
+      "w": 280,
+      "h": 100,
+      "text": "Bəyannamə və hesabatların müvafiq elektron portallar vasitəsilə qanunvericilikdə müəyyən edilmiş müddətlərdə təqdim edilməsi",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 13,
+      "type": "rect",
+      "style": "solid",
+      "x": 1980,
+      "y": 260,
+      "laneId": "lane-1794494152368-0",
+      "w": 240,
+      "h": 100,
+      "text": "Təqdim edilmiş hesabatların qəbul statusunun yoxlanılması və elektron təsdiqlərin əldə edilməsi",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 14,
+      "type": "rect",
+      "style": "solid",
+      "x": 1960,
+      "y": 460,
+      "laneId": "lane-1794494152368-0",
+      "w": 280,
+      "h": 100,
+      "text": "Hesablanmış öhdəliklər və qanunvericilikdə müəyyən edilmiş ödəniş müddətləri əsasında ödəniş məlumatlarının hazırlanması",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 15,
+      "type": "rect",
+      "style": "solid",
+      "x": 2380,
+      "y": 70,
+      "laneId": "lane-1794494152368-0",
+      "w": 240,
+      "h": 100,
+      "text": "Vergi və məcburi ödənişlərin bank əməliyyatları prosesi vasitəsilə icrasının təmin edilməsi",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 16,
+      "type": "rect",
+      "style": "solid",
+      "x": 2360,
+      "y": 260,
+      "laneId": "lane-1794494152368-0",
+      "w": 280,
+      "h": 100,
+      "text": "Ödəniş təsdiqlərinin və müvafiq şəxsi hesab məlumatlarının əldə edilməsi, ödənilmiş məbləğlərin uçotda əks etdirilməsinin yoxlanılması",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 17,
+      "type": "rect",
+      "style": "solid",
+      "x": 2360,
+      "y": 440,
+      "laneId": "lane-1794494152368-0",
+      "w": 280,
+      "h": 120,
+      "text": "Hesablanmış öhdəliklərin, təqdim edilmiş bəyannamələrin, faktiki ödənişlərin və şəxsi hesab qalıqlarının üzləşdirilməsi, fərqlərin araşdırılması",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 18,
+      "type": "pill",
+      "style": "solid",
+      "x": 2710,
+      "y": 70,
+      "laneId": "lane-1794494152368-0",
+      "w": 300,
+      "h": 100,
+      "text": "Vergi və məcburi ödənişlər üzrə sənədlərin arxivləşdirilməsi, açıq qalıqların qeyd edilməsi və hesabat dövrü üzrə prosesin yekunlaşdırılması",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    }
+  ],
+  "edges": [
+    {
+      "from": 10,
+      "to": 11,
+      "s": "right",
+      "e": "left",
+      "dashed": false,
+      "via": [
+        {
+          "x": 3358,
+          "y": 120
+        },
+        {
+          "x": 3412,
+          "y": 120
+        },
+        {
+          "x": 3412,
+          "y": 310
+        }
+      ],
+      "viaFor": "3100,70,240,100|3430,260,280,100|right|left"
+    },
+    {
+      "from": 11,
+      "to": 12,
+      "s": "right",
+      "e": "left",
+      "dashed": false,
+      "via": [
+        {
+          "x": 3728,
+          "y": 310
+        },
+        {
+          "x": 3782,
+          "y": 310
+        },
+        {
+          "x": 3782,
+          "y": 120
+        }
+      ],
+      "viaFor": "3430,260,280,100|3800,70,280,100|right|left"
+    },
+    {
+      "from": 17,
+      "to": 18,
+      "s": "right",
+      "e": "bottom",
+      "dashed": false,
+      "via": [
+        {
+          "x": 5868,
+          "y": 120
+        },
+        {
+          "x": 5922,
+          "y": 120
+        }
+      ],
+      "viaFor": "5570,60,280,120|5940,70,300,100|right|left"
+    },
+    {
+      "from": 1,
+      "to": 2,
+      "s": "bottom",
+      "e": "top"
+    },
+    {
+      "from": 2,
+      "to": 3,
+      "s": "bottom",
+      "e": "top"
+    },
+    {
+      "from": 7,
+      "to": 8,
+      "s": "bottom",
+      "e": "top"
+    },
+    {
+      "from": 8,
+      "to": 9,
+      "s": "bottom",
+      "e": "top"
+    },
+    {
+      "from": 9,
+      "to": 10,
+      "s": "right",
+      "e": "left"
+    },
+    {
+      "from": 12,
+      "to": 13,
+      "s": "bottom",
+      "e": "top"
+    },
+    {
+      "from": 13,
+      "to": 14,
+      "s": "bottom",
+      "e": "top"
+    },
+    {
+      "from": 15,
+      "to": 16,
+      "s": "bottom",
+      "e": "top"
+    },
+    {
+      "from": 14,
+      "to": 15,
+      "s": "right",
+      "e": "left"
+    },
+    {
+      "from": 16,
+      "to": 17,
+      "s": "bottom",
+      "e": "top"
+    },
+    {
+      "from": 3,
+      "to": 4,
+      "s": "right",
+      "e": "left"
+    },
+    {
+      "from": 4,
+      "to": 5,
+      "s": "bottom",
+      "e": "top"
+    },
+    {
+      "from": 5,
+      "to": 6,
+      "s": "bottom",
+      "e": "top"
+    },
+    {
+      "from": 6,
+      "to": 7,
+      "s": "right",
+      "e": "left"
+    }
+  ]
+}

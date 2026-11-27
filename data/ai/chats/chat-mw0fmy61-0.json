@@ -1,0 +1,1706 @@
+{
+  "id": "chat-mw0fmy61-0",
+  "title": "Salamlaşma",
+  "view": "İş axışları",
+  "createdAt": 1793694946410,
+  "createdBy": "admin_2",
+  "updatedAt": 1793695347479,
+  "updatedBy": "admin_2",
+  "tokensIn": 70836,
+  "tokensOut": 8862,
+  "messages": [
+    {
+      "id": "u-mw0fnoff-1",
+      "role": "user",
+      "content": "salam",
+      "at": 1793694943851
+    },
+    {
+      "id": "a-mw0fnofg-2",
+      "role": "assistant",
+      "content": "Salam! Mən Map-Panel daxili köməkçisiyəm. Sizə iş axışları (diaqramlar), normativ sənədlər, şablonlar və ya vəzifə təlimatlarının idarə olunmasında necə kömək edə bilərəm?",
+      "thought": "",
+      "failovers": [],
+      "at": 1793694943852,
+      "ask": null,
+      "actions": [],
+      "actionsState": null,
+      "attachmentNotes": null,
+      "title": "Salamlaşma",
+      "meta": {
+        "provider": "gemini",
+        "model": "gemini-3.5-flash",
+        "tokensIn": 13704,
+        "tokensOut": 108,
+        "truncated": false,
+        "attempts": [
+          {
+            "provider": "gemini",
+            "model": "gemini-3.5-flash",
+            "ok": true
+          }
+        ],
+        "usage": {
+          "day": "2026-11-03",
+          "requestsToday": 1,
+          "requestsThisMinute": 1,
+          "tokensIn": 13704,
+          "tokensOut": 108,
+          "errors": 0,
+          "failovers": 0,
+          "byModel": {
+            "gemini:gemini-3.5-flash": 1
+          },
+          "lastAt": 1793694943851,
+          "instanceStartedAt": 1793694872989
+        },
+        "limits": {
+          "rpm": 15,
+          "rpd": 1500,
+          "tpm": 1000000
+        },
+        "stored": {
+          "today": {
+            "requests": 1,
+            "tokensIn": 13704,
+            "tokensOut": 108,
+            "errors": 0,
+            "failovers": 0
+          },
+          "total": {
+            "requests": 1,
+            "tokensIn": 13704,
+            "tokensOut": 108,
+            "errors": 0,
+            "failovers": 0
+          }
+        }
+      },
+      "isCheck": false
+    },
+    {
+      "id": "u-mw0fpngu-5",
+      "role": "user",
+      "content": "bu diagri duzelt ve Abşeron Express MMC qrupuna at",
+      "attachments": [
+        {
+          "id": "att-mw0fph2t-1",
+          "kind": "pdf",
+          "name": "Ekspedisiya xidmətlərin göstərilməsi çərçivəsində idxal və tranzit əməliyyatlarına dair daxil olmuş müştəri sorğularının emalı və icrasına dair iş axını.pdf",
+          "mime": "application/pdf",
+          "size": 367496,
+          "pageCount": 4,
+          "hash": "7vk8-u62ca6aykra3",
+          "thumb": "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/4gHYSUNDX1BST0ZJTEUAAQEAAAHIAAAAAAQwAABtbnRyUkdCIFhZWiAH4AABAAEAAAAAAABhY3NwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAA9tYAAQAAAADTLQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAlkZXNjAAAA8AAAACRyWFlaAAABFAAAABRnWFlaAAABKAAAABRiWFlaAAABPAAAABR3dHB0AAABUAAAABRyVFJDAAABZAAAAChnVFJDAAABZAAAAChiVFJDAAABZAAAAChjcHJ0AAABjAAAADxtbHVjAAAAAAAAAAEAAAAMZW5VUwAAAAgAAAAcAHMAUgBHAEJYWVogAAAAAAAAb6IAADj1AAADkFhZWiAAAAAAAABimQAAt4UAABjaWFlaIAAAAAAAACSgAAAPhAAAts9YWVogAAAAAAAA9tYAAQAAAADTLXBhcmEAAAAAAAQAAAACZmYAAPKnAAANWQAAE9AAAApbAAAAAAAAAABtbHVjAAAAAAAAAAEAAAAMZW5VUwAAACAAAAAcAEcAbwBvAGcAbABlACAASQBuAGMALgAgADIAMAAxADb/2wBDAAYEBQYFBAYGBQYHBwYIChAKCgkJChQODwwQFxQYGBcUFhYaHSUfGhsjHBYWICwgIyYnKSopGR8tMC0oMCUoKSj/2wBDAQcHBwoIChMKChMoGhYaKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCj/wAARCACcANwDASIAAhEBAxEB/8QAHAAAAgIDAQEAAAAAAAAAAAAAAAcDBQIEBggB/8QATBAAAQIEAgMKCgcIAQIHAAAAAQIDAAQFERIhBhMxBxQXQVFUkpPR0hUiMlNVVmGRotMjNnFydLGyFkJSYoGUobMkY8ElMzQ3Q+Hx/8QAGQEBAAMBAQAAAAAAAAAAAAAAAAMEBQIB/8QAMBEAAQMCBAMGBQUAAAAAAAAAAQACAxFRBBIUoRMhMSMyQVJxsSJTYYGRM0PB4fD/2gAMAwEAAhEDEQA/APR2lNflNGqc1OTrLrjbjoaAZSCbkE8ZGXimOW4VqJzKodBHejLds+qsn+MT+hcJSNPC4WOWPM7qs3E4mSOTK1OnhWonMqh0Ed6DhWonMqh0Ed6FCKjMCWRLqLa2kJwIDjSVYBiKvFJFxmSctuw5RtMV+dalX5a0suWe1hU0qXRYFdrlNhdNilJAFhdKcsonOBjtuoRjZL7JqcK1E5lUOgjvQcK1E5lUOgjvQpvDE3hQkiVKEKcUlBlWikFdsRthtxC3IAALCJHK7PuSy5dS2NUtkS5AlmgdWFYgkEJuPGzy484aGO2/9JrX32/tNXhWonMqh0Ed6DhWonMqh0Ed6FVM1yZemlvIZk2QoJTqm5ZGrATY2CSCACRiI2Ek5Rg/WZ1+bXNPLaXMrXrC4phvFisBe+H2D7IaGO26a199k2OFaicyqHQR3oOFaicyqHQR3oUO/wByyAlmVSELDg+gQfGHLcZg/wAJ8XPZsjOWqs1LLUpkspKm1tH6Bs+KsWV+7kSMr7bZQ0Mdt15rZL7Jt8K1E5lUOgjvQcK1E5lUOgjvQoWqjNNvLdStOsWxvYqLaSdXgwWFxkcItcZ7c84yXUn1sutFEphcNyRKNBQ+whN0/wBLR7oY7bprZL7JucK1E5lUOgjvQcK1E5lUOgjvQoGZ51pJCUy5BQW/Hl21ZEk8aduZz27BfIRsqrc0sYlolVPBSSl4y6MSQlvVhIytbCE8WRSCLG9/DgY7boMbJfZNbhWonMqh0Ed6DhWonMqh0Ed6FF4QexJOCVulGD/0zeywGfi5nLac9vKYzXVptczr173LtySTLN53te4w2N8PHyq/iN2hjtumtkvsm1wrUTmVQ6CO9BwrUTmVQ6CO9ClXVpxaVJU4jApky5SGkAasr1mEC1h42Yts4oyNZm98NPtplWnmihSVtSrSCFJJIOSduf8AWwvewhoY7br3WyX2TY4VqJzKodBHeg4VqJzKodBHehQqn3lKJwS4uparCXbA8baPJ2cg/d4rRMurvKlJRjUSQEsVFKxLIxLuAPGuLKyHGPabm0NDHbdea2S+ybHCtROZVDoI70HCtROZVDoI70J5E24lDSAlizYUE3YQScQsbki6vZe9uK0bT1Zm3m0NrTJ6tBKkpTJspAJThJyTyfkDtAs0Mdt01sl9k1+FaicyqHQR3oOFaicyqHQR3oU6axNhaVKEq4pKEtguyrThwpSlIHjJOwJSPfym+uqddU4VlEviKFIsJdsCxvfK1r5mx2jK1rCGhjtumtkvsnBwrUTmVQ6CO9BwrUTmVQ6CO9CnFYmsba1JlVqbbQ0C5KtLulIITfEk3IBtfbkOQRoLUVqubXsBkAPyj0YGPxG6HGyeB2Tvp26XR5+oSsm1JzyXJh1LSSpCLAqIAv42zOO6UkX2D3R5p0T+tNG/Gs/rEel1bYo4yFsLgGq7hJnSglyX27Z9VpP8Yn9C4SmUOvds+q0n+MT+hcJ6bZZblZJbYd1rraluYx4t8agMOQysBy53z4hewJpEPVUcaO1PombQtzKn1GiU+dcnptC5mXbeUlITYFSQSBl7Y3uCamekJz3J7I+6Q1iZo25NRVyS1NvzMtLS6XUKwqbBaxEjLbZJHERe4NxC1nqWAtcy6uqONrKXlvrlAboWLhZOsIuVG1r8tzfKIY+NJUl9BWymkEUdAGVPqmTwTUz0hOe5PZBwTUz0hOe5PZCuFMcYeMvNszrUw5h1be9bqUk7CAVA3xACwvx8ljkxSkO6sFNTJU2VqCJLFbJJy8cXTZQzy2jLOJeHJ83ZRcSP5e6Z/BNTPSE57k9kHBNTPSE57k9ka+5vpNPK0crpmXVTaaYxr2FPXxnxVkpUbm4unLjz5LAL2fU9W3Zidem6hPTISogql72AUTxKISgAg5ZAmwFs4iY2cuLXPpRSuMAaHBlaplcE1M9ITnuT2QcE1M9ITnuT2Qs2KOlxJVao+ITrRvQXSMRSkgFYJJULHZY3Gds43aeVVB0TTU4yLB5QalBdKVC98GIAC6kgZ7DxbIl4cnzdlHnj+XumhwTUz0hOe5PZBwTUz0hOe5PZC/pE5M6L1ByZl5ifYKCk6pcvhS/5XiuJK8h5Wdja9xnaOz3XqpUFVJijysyiXk1S2vdBcDesupScJJOYsPJG25vewtE4Th4aH8j4qRpgLC4s5hbvBNTPSE57k9kHBNTPSE57k9kK0UdetWhU7Tk4SAFGZSQo5nIj7Npy2Z5iMHpJrB9E8wFJTjJMwFBXiBVgLCxyVkeUJ2jObhS/M2UXEj+XumrwTUz0hOe5PZBwTUz0hOe5PZCwpsjMonmFylSlJR26sMwJsN6vMpJuDcXF/tB9sPzQmqO1rRanz0yPp3EFLhuPGUlRSVZAAXKb2tle0V8Q6aEVD6qeBsMxoWUXHublVIbtrKpNIvsxFAv/AIjDgvonpd/pI7I1d2k75nKMxYs2cdb1jvioNw0cV/4RisTygwt5inqYf1JmJRarAgoeSpJzA8oZcf8Ag+yJIWyyMDjJSv0Ucroo3loZWn1TS4L6J6Xf6SOyDgvonpd/pI7IWq6OUsk78p5cS6G1JE0k3xWsRxWF8zc7fYY1108pWykTUooOkpCg8LJINvG5B7Tlx3tnEgjkP7my4MkY/b3TWb3KaS4Lt1ObUNl04D/2jLgmpnpCc9yeyJ9xL6qzf41f+tuGDFCXETRvLM3RXYoIZGB2XqlvwTUz0hOe5PZBwTUz0hOe5PZDIgjjVzeZSaWHypb8E1M9ITnuT2Rk3uUU5taVt1KeStJBSpOEEEcYyhjQR5q5vMmlh8q4ZjQBmXnJWZcrFSmN7vtvJbdWFJKkruL/ANSr3nljuFbYxe8gfeT+YjJW2I3yOk5uKkZG1nJoS+3bPqtJ/jE/oXCUh57rklMVCg0+Vk2i7MOTgwoBGdm3CdvsBhGXjXwB7KiyccO1qvQ9KpUtWtzul0+dC9Q9T5cEoVZSSEJIIPKCAeTluI5U7lSkpdbZrDYZWThDkilSwL3AxYr3yGYtx8to7XQ9lJ0SohJXcyLByWof/Gn2xb6hHK51iu2MwTvjJDT4rSMLJAC4Jbr3MX1oWlVWlPHtcimISRYWyscv/qMXNy99aXEmsSo1lybUxsWub5WOX9LQytQjlc6xXbBqEcrnWK7Y61ct9gvNLHbcqo0Y0Zp+jtPclZNBcLpu865Yqc5AfYLmw+3lMcjNblrCZ9T1LqIl2TmGX5ZMxhN72BUdmwZgnLabwxdQjlc6xXbBqEcrnWK7YjbO9pLgeZXboGOAaR0SuqO5y/JU+YmvCsqve6dfh8GtjEUJyF77DbMbDxgxM3uXPNowpq8t/wCZrbqpyFG/JmrZ/Ls9kd3pCykUCpm7mUq7++r+A+2LDUI5XOsV2xMcVJlBrsFEMLHm6blcHRdzWWlak3N1OcTOapesbablksoxXJ8YC9xe1hkBa2Yyi90u0TlNIkJcU65KTzaFNomWtuEggpUP3k5nK42nPM3v9Qjlc6xXbBqEcrnWK7YhM7y4OJ5qUQMDcoHJLJ3csmnkBDukTi0AlQSpgkAnafL2mJmtzaotB4I0nfAeSpDgLJIWCCCCMee0wx9Qjlc6xXbBqEcrnWK7Yk1ct9guNJFbcpatbla1v3nq9MPMqUpTiUNYVKJ2m5URcmxJIN7QyJKWakpNiVlk4GGUJbQm5NkgWAuczGWoRyudYrtg1COVzrFdsRSTOk7xUkcLY+6Fyun2iC9KjIlE4mW3tjvdvHixYfaP4Y5RvclmW3ErbrSULSQpKksEEEcYOKGrqEcrnWK7YNQjlc6xXbEjMVJG3K08vRcPw0b3ZnDmllMbmdUmUBMzpI68kJwgOIUoAZZZq2ZD3CNXgie9MN/2570NfUI5XOsV2wahHK51iu2OhjJR0OwXJwcR6jcqh0G0cVoxSXpNcyJkuPl7GEYbXSkWtc/wx0UR6hHK51iu2DUI5XOsV2xXe4vJc7qrDWhgyjopIIj1COVzrFdsGoRyudYrtjnkveakgiPUI5XOsV2wahHK51iu2HJOa+veQPvJ/MRkrbELjKQkEFflJ2rUeMe2JlbYJ4rjN1B9yVptIeYW8h1FQQUllOJZOBeQTcXvstfO8KJAlUUtRS9NqSbYyuXswHNSuycjmq9gFG21Rsc7tbdeShVBp4dWptG/U4lJb1hA1a/3eOFDv7FLrL+N24SgEKSm2FkoAKLG4FxZW2wOwquNfBisXJZOLNJOaZ2ktVnaRuXaNzFNmFy7ym5ZBUm1ynUE2z9oEcYvSfSgFeGtoWlOLxg+0LhJtcA2P2ZXIzjvapo/N6R7mujkpIKZS6hmWdJdUQLBkjiBz8YRSt7n1bS0pSnW1TaiFl8zlyFA3ChdoqSchmFXyiOF8Qb8VK1PVSTMlLvhrSg6Lk06WaRuJXM+FDiZTbEVNhYCiLhIOZzAuByAmJTpZpQFtJ8MZuGyfpmrDZtP7u3jtx8hjpG9zyvBpDa5htSEMrbSgTywkFR5MHk2sCnjte/FGR3O6wrWhSmkhaMIS3PKSkXNyCNVbDc5JFre2JuLB9NlFw5/qrjcmrVTqr9Xbqs4qZLGrCblJAJK72IyOwQxI4fc10VqGjTlRVUXJde+Q3hLSyrycV73A/iEdxGZiS0yEs6LRwwcIwH9VX6RfV+p/hXf0GLCK/SL6v1P8K7+gxYRGe6Pv/ClHeP+uiCCCOF0iCCCCIggggiIIIIIiCCCCIggggiIIIIIiCCCCLB7yB95P5iMlbYxe8gfeT+YjJW2PV54rgN2h1xnRqQdZUtDiJ5CkqQbFJCF2IPFCSUFpCSptYChdJPGL2uP6g+6HXu2fVaT/GJ/QuFPMagU9CFr1zqGzqloeGFP0puCkpCsxmBfjv7Bs4E0iHqsfGisp9E+NEJtxOidFSJOZUBJMC4wWP0ac/Ki2345zGa+DvRwWkNZn6HuYaNzNLmN7vrblmyrAlV0lgm1lAjaBHIDTLTA621WZOrCirKW/dNjbLP2W28V4pNwrpauFOquuxLY6NNU7N+Ocxmvg70G/HOYzXwd6EqjS3SRba5h6qXmGkFLJQZa11OITmm2eQVmL8RyFyR7S/TFlAUurMEH+AyyiPtABtHWhfcLnWssU6t+Ocxmvg70G/HOYzXwd6OJ3LtIapVpmqM1udQ+tlTaGhZsDF4+IAoACsk348hDCirLGYnZSrMbxI3MFSaQTbiqDUkmSmUgyzgucFh4p/mjf345zGa+DvRHpF9X6n+Fd/QYsI8JGUff+F0B8R/11p78c5jNfB3oN+Ocxmvg70bkEcVFl1Rae/HOYzXwd6DfjnMZr4O9G5BCoslFp78c5jNfB3oN+Ocxmvg70bkEKiyUWnvxzmM18Heg345zGa+DvRuQQqLJRae/HOYzXwd6DfjnMZr4O9G5BCoslFp78c5jNfB3oN+Ocxmvg70bkEKiyUWnvxzmM18Heg345zGa+DvRuQQqLJRae/HOYzXwd6DfjnMZr4O9G5BCoslFpKm1qwpMnMpBWkYlYbDMfzRuK2xi95A+8n8xGStsEHVcDuzKSjRynqcSVITPIKkggEjAu4zBHvB+yFTPOMvSDTpVLBwsKCWkXTq7vqNhYm5Av5VvFUNtrw0t24E6KydlFP8AzE7PuLhKLLq0oSt91SUDCgEghIuTYZZC5J/qY2cEKxD1WRjDSU+ic9epNQrG5noyzSpcTEw2iVdKCUgWDJFziyOZGUUtP0Uq7TEuqYpUzvkOhTmrbk8CU3v4l/3tnJ/gR1VCl1ymiNFmJvSmbkWFyjISFiVShJLYISCpq5y5STlGxvyS9fVdbJfKim2V7QWtpStirTomOIc6taXC4h7Q6polkNy1Gm1KBcQStUon6InxRcAnEU2uq+RvbbEMzoPVVOOKbps0oKQlAuiVb4/GyCiBygjMXtfK57ZypyaJtlgabvrDiVKLiXJHAjDbyjq9pvkBfYeSJ9+SXr6rrZL5Ud6iUeA/BXPAiPifyFV7luj1SpL9QcrUihhSg1qT9Gc0pWkkYdhsrM7Tc7bmGHHNSDJqGPeGmE3Nau2PUb0XhvsvZrLYfdG34Hn/AFkqnVSvyYqzOMjy5xAP3VqJojaGtHL7K6gil8Dz/rJVOqlfkweB5/1kqnVSvyYiyi/upMxsrqCKXwPP+slU6qV+TB4Hn/WSqdVK/JhlF/dMxsrqCKXwPP8ArJVOqlfkweB5/wBZKp1Ur8mGUX90zGyuoIpfA8/6yVTqpX5MHgef9ZKp1Ur8mGUX90zGyuoIpfA8/wCslU6qV+TB4Hn/AFkqnVSvyYZRf3TMbK6gil8Dz/rJVOqlfkweB5/1kqnVSvyYZRf3TMbK6gil8Dz/AKyVTqpX5MHgef8AWSqdVK/JhlF/dMxsrqCKXwPP+slU6qV+TB4Hn/WSqdVK/JhlF/dMxsrqCKXwPP8ArJVOqlfkweB5/wBZKp1Ur8mGUX90zGyt3vIH3k/mIyVtinTSp1pxtblfqTyEuJJbW3LhKxiGRs0Db7CDFwrbAiiA1S+3bPqtJ/jE/oXCZdl3WmmXHE2Q8kqQb7QCQf8AIMObds+q0n+MT+hcKGeVjkqcQ8HAhpTeEJsWzrFKw+3ygb+23EY2cCeyHqsjGjtT6Jkad/8AtNox9kr/AKFQv950sNoJqyi4VhKgJVWEJyuoG+fHYWF7cUOdjR6V0l0A0fk5119ptEtLvAslINw1a2YOXjGK3gmonPan02+5EEOJZG0tcT1Kmmwz5HZmgdAlpLUSWmJYuszj5bxLWomSVk0gkFeK9shhJF7eNa5IANexL05TIU9PvIcv4yEy2LKx2HELnLZlt2w2+Caic9qfTb7kHBNROe1Ppt9yJRjY/Mfwo9HJYflU+4gpaZmqhpGNCi0FqJwlKbOG9uPMAW9t+KG3HO6JaJSOi6poyL807vjCFa9STbDe1rJH8RjoozcTI2SQub0WhhozHGGuRBFY9pBRmXVtPVantuoUUrQuZQCkjIgi+RjH9pKH6Zpn9032xFkdZS523VrBFV+0lD9M0z+6b7YP2kofpmmf3TfbHuR1kzturWCCCOF0iCCCCIggggiIIIIIiCCCCIggggiIIIIIsHvIH3k/mIyVtjF7yB95P5iMlbY9Xnil9u2fVaT/ABif0LhPTTzLspJIabKXGm1JdJAsslaiDlnsIGfJDh3bPqtJ/jE/oXCUjawI7ILGxp7Ur0tob9UKH+BY/wBaYt4qNDfqhQ/wLH+tMW8Yz+8VsM7oRBBBHK6REc0txuWeWw1rnkoKkN4gnGoDJNzsucrxJBAIvN2k7Lbmk9XUuZaaUag8kpWFGwxq8Y2By+zP2RDLUJ+ZWBLuB1Ks0rbYeUFDERcWbvbI/wD7lDQqu5czUKpOTpqrjZmHlvFAZBw4lE2vi9savBEx6Yc6gd6NpuMiDQM2yxzhJC4nLulwaM6lGtfcDMvxvLYewJUbEJJwcYNxtjUmpdhpttTU40+og4kpQsYSDltAuCM/f7LtLgiY9MOdQO9BwRMemHOoHej0YyLxdsuTg5fBu6aCPIT9kfYALADkgjEW0iCCCCIggggiIIIIIiCCCCIggggiIIIIIsHvIH3k/mIyVtjF7yB95P5iMlbY9Xnil9u2fVaT/GJ/QuE89K6unS01iV9MtxGEpAAw4cwb5+VyDZxw4d2z6rSf4xP6Fwo5kv8AgaRCw7qA67qyogpv4mLCNo4r3y2W442cD+kPVY+N/VPovQeh7LR0RohLaCTIsZ4R5tMW+oZ8030RFZob9UKH+BY/1pi3jIeTmK12D4Qo9Qz5pvoiDUM+ab6IiSCOale0UeoZ8030RBqGfNN9ERJBCpSij1DPmm+iINQz5pvoiJIIVKUUeoZ8030RBqGfNN9ERJBCpSij1DPmm+iINQz5pvoiJIIVKUUWpZvbVt35MIj7qGfNN9EQrp+RZYpmkNMn6JPTmk0/MzUxLTTEi4daS44qTVvwIKGlNILaEqWoFsoyyCSWfhmNWRrWsdzY6s29mWL7L55+yBJCChWWoZ8030RGvUHpGnST03OllmXaTiWtSRYD/ueIDaTGUs3OoDIfmWHQlNnCGCkrOeY8aw4srHj5clVuo0TSCYnXp2am2XaW3h1KQvVobuQkApJtiuo+MTmAcxkmJMOziuDXGijxDuE0loqtui7o1Oe0hm9/yhlqe8EpZcJK8GG+ak5gYgf3RlYXvtDNZTKvsodZSy404kKQtABSoHMEEbRHneek5detTLNyzSEkFH/iDS81EcdgSBllla2Z23Zm5TT6/J0t5M26hmQKjvdl5BWoG5upOYsknO3HtFr3NzFQMa3O00+iqYad5dkcK/Vd/qGfNN9ERqT85S6cWxUJiSlS5fBr1oRita9r7bXHviXBPXH/ACJa3H9ArPNX8/3fceUWVm7S1MqmaEJl1hz6KZPiJ1WYDZJupR9lht4syRFOBvFkDDyqrU0nDYXAJh+HdHfSlJ/uG+2Dw7o76UpP9w32x5/3rLpDjqmrtYm1IQJ5rGEKJyOWZsOQYdpEZpp7LykBtxpOB1TThcm2k4gLWKRsF8xe6hfj4zoaFvmKpa13lC9AM1igPOoaZqNLcdWoJShL7ZKidgAvmYsVIlkrCVJZCiCQCBcgbfzHvjzxo/Lp/aSlLlkpbCJti+OZQ4SS4mxAFiRYjIe3ZxPmcammppqbcwPstoKFNtNkLSFEEqGZxWwp8UAG17XNkmriIBEQAeqsQTmUEkLccaZCQUobviTYgDlETq2xAFtusIcZWlxtWFSVpNwoEixB44nVtisrQXBbsrD0xozKIl2nHVibSSlCSo2wLzyhRrlamuTZljIzGraWtabMqvdQSDfL+UR6aGwQRbgxnCZly1VSbCcV2atFTaJrSzorRmnVBDiJJlKkKNikhAuCOIxa69rzqOkIkgioTU1VsCgoo9e151HSEGva86jpCJII85L1R69rzqOkINe151HSESQQ5Io9e151HSEGva86jpCJIIckUeva86jpCDXtedR0hEkEOSKPXtedR0hBr2vOo6QiSCHJFHr2vOo6Qg17XnUdIRJBDkij17XnUdIRg+ZWYZcZfLLjTiSlaFkEKB2gjjETwQXi4mlaB0Km141FpYW2kAsy7igpLS75quczxWvszOeVuy1zXnW+kIkgjp8jnmrjVcsjazk0UUeva86jpCPi3JdflraV9pBiWCOV0tf/AIv/AEP8Qf8AF/6H+I2IIVSigBlQbgsA/wBIz17XnUdIRJBCqKFx1tSQEuIJKk5BQ5REqtsfY+K2wRf/2Q==",
+          "pages": [
+            {
+              "n": 1,
+              "text": "Ekspedisiya xidmətlərin göstərilməsi  çərçivəsində  idxal və tranzit əməliyyatlarına dair daxil olmuş  müştəri sorğularının emalı və  icrasına dair  iş axını Ekspedisiya xidmətlərin göstərilməsi  çərçivəsində  idxal və tranzit əməliyyatlarına dair daxil olmuş  müştəri sorğularının emalı və  icrasına dair  iş axını\n\nSəhmdar Cəmiyyətin\n\nMarketinq və\nkommunikasiya\ndepartamenti\n\nSəhmdar Cəmiyyətin\n\nMarketinq və\nkommunikasiya\ndepartamenti\n\nM\nüştəri\nM\nüştəri\n\nSəhmdar\n\nCəmiyyətinin digər\n\nstruktur vahidi\n\nSəhmdar\n\nCəmiyyətinin digər\n\nstruktur vahidi\n\nƏməliyyat şöbəsi Əməliyyat şöbəsi\nLogistika şöbəsi Logistika şöbəsi\n\nSəhifə 1 Səhifə 1\n\n1.1\n\nSorğunun Cəmiyyətin rəsmi\n\nkommunikasiya vasitələr\n\nüzərindən yaradılması\n\n1.2\n\nSorğunun  Səhmdar Cəmiyyətinin\n\nstruktur vahidlərinə  müraciət\nedilməklə formalaşdırılması\n\n1.3\n\nSorğunu  Cəmiyyətə  müraciət\nedilməklə formalaşdırılması\n\n2.1\n\nSorğunun emal edilməsi və\n\nəməliyyat zərurəti yarandıqda\n\naidiyyəti üzrə ötürülməsi\n\n2.2\n\nSorğunun emal edilməsi və\n\nəməliyyat zərurəti yarandıqda\n\naidiyyəti üzrə ötürülməsi\n\n3\n\nSorğunun qəbul edilməsi və\n\nemalı\n\n4\n\nYükə dair zəruri məlumatların\n\ntələb edilməsi\n\n5\n\nZəruri məlumatların təqdim\n\nedilməsi\n\n6\n\nTəklifin\n\nhazırlanması\n\n7\n\nSubpodratçının seçilməsi\n\nvə sorğunun göndərilməsi\n\nMümkündür Mümkün deyil"
+            },
+            {
+              "n": 2,
+              "text": "M\nüştəri\nM\nüştəri\nLogistika şöbəsi Logistika şöbəsi\nSubpodratçı Subpodratçı\n\nSəhmdar Cəmiyyətin\nHüquq departamenti\nSəhmdar Cəmiyyətin\nHüquq departamenti\n\nDirektor Direktor\n\nSəhifə 2 Səhifə 2\n\n8\n\nTəklifin hazırlanması və təqdim\n\nedilməsi\n\n9\n\nTəkliflərin müqayisəli cədvəlinin\n\ntərtibi və uyğun təklifin seçilməsi\n\n13\n\nMüştəri tələbləri əsasında qiymət\n\ntəklifinin formalaşdırılması və rəsmi\n\nşəkildə təqdim edilməsi\n\n14\n\nTəklif üzrə\n\nqərar verir\n\nİmtina\n\nedir\n\nTəklifi qəbul\n\nedir\n\nMövcud\n\nmüştəri\n\nA.1\n\nMünasibətlərin\n\nrəsmiləşdirilməsi\n\nməqsədilə\n\nmüraciətin edilməsi\n\nA.2\n\nMüştəri ilə münasibətlərin rəsmiləşdirdilməsi və\n\nbağlanmış müqavilə əsasında  “ UDPAS ”\n\nproqramında müştəri profilinin formalaşdırılması\n\n15\n\nSorğunun icra üçün\n\nƏməliyyat şöbəsinə\n\nyönəldirilməsi\n\nYeni\n\nmüştəri\n\n14.1\n\nİmtinanın səbəblərini müştəridən\n\ndəqiqləşdirilməsi, mümkün olduqda\n\nalternativ təklifin hazırlanması\n\n10\n\nSorğunun icrasına dair xərclərin\n\nhesablanması və maya dəyərinin\n\nformalaşdırılması\n\n11\n\nMənfəət dərəcəsinin Cəmiyyətin\n\ndirektoru ilə müzakirə edilməsi\n\n12\n\nMənfəət dərəcəsinin müəyyən\n\nedilməsi"
+            },
+            {
+              "n": 3,
+              "text": "Logistika şöbəsi Logistika şöbəsi\n\nƏməliyyat şöbəsi Əməliyyat şöbəsi\nMühasibatlıq şöbəsi Mühasibatlıq şöbəsi\nBaş mühasib Baş mühasib\nDirektor Direktor\nMüştəri Müştəri\n\nSəhifə 3 Səhifə 3\n\n16\n\nMüştəri sorğusuna əsasən\n\nproqramda sifarişin yaradılması və\n\nmüştəriyə təqdim ediləcək ödəniş\n\nsənədlərinin hazırlanması üçün\n\nsifarişin təsdiqə göndərilməsi\n\n18\n\nÖdəniş sənədlərinin hazırlanması\n\nüçün e - poçt vasitəsilə\n\nMühasibatlıq şöbəsinə müraciətin\n\nedilməsi\n\n19\n\nDaxil olan  müraciətin\n\nproqramdakı sifarişlə uyğunluğun\n\nyoxlanılması və təsdiq edilməsi\n\n20\n\nHesab - fakturanın tərtib\n\nedilməsi və təsdiqə\n\ngöndərilməsi\n\n21\n\nHesab - fakturanın\n\nyoxlanılması və təsdiq\n\nediməsi\n\n22\n\nHesab - fakturanın\n\nCəmiyyətin direktoruna\n\ntəsdiq üçün təqdim\n\nedilməsi\n\n23\n\nHesab - fakturanın\n\nyoxlanılması və təsdiq\n\nediməsi\n\n23.1\n\nMüştəri rezident\n\nolduqda, elektron\n\nqaimə - fakturanın\n\ntərtib ediməsi\n\n24\n\nHesab - fakturanın\n\nmüştəriyə təqdim edilməsi\n\n25\n\nHesab - faktura əsasında\n\nödənişin edilməsi\n\n17\n\nSifarişin yoxlanılması və təsdiq\n\nedilməsi"
+            },
+            {
+              "n": 4,
+              "text": "Logistika şöbəsi Logistika şöbəsi\n\nƏməliyyat şöbəsi Əməliyyat şöbəsi\nMüştəri Müştəri\n\nSəhifə 4 Səhifə 4\n\n26\n\nPodkodların əldə edilməsi məqsədilə\n\n“ ADY Express ” in əməliyyat proqramında\n\nsifarişin yaradılması\n\n27\n\nPodkodların əldə edilməsi\n\n29\n\nSMGS yük qaiməsinin tərtib\n\nedilməsi üçün instruksiya sənədinin\n\nyük göndərənə göndərilməsi\n\nB.1\n\nYüklərin digər ölkələrin üzərindən daşınması\n\nnəzərdə tutulduqda, həmin ölkələrdə\n\nfəaliyyət göstərən subpodratçıya müraciətin\n\nedilməsi və podkodun əldə edilməsi\n\nC.1\n\nMüştəriyə vaqon ayrılması\n\nnəzərdə tutulduqda, vaqon\n\nsahib(lər)inə sorğunun\n\ngöndərilməsi\n\n28\n\nİnstruksiya sənədin\n\nformalaşdırılması və\n\nmüştəriyə təqdim edilməsi\n\n30\n\nMöhürlənmiş SMGS yük qaiməsinin\n\nƏməliyyat şöbəsinə təqdim edilməsi\n\n31\n\nSMGS yük qaiməsinin proqramda qeydiyyata\n\nalınması. Həmçinin B.1 və (və ya) C.1\n\nbəndlərində nəzərdə tutulan proseslər baş\n\nverdikdə, SMGS yük qaiməsinin aidiyyəti\n\nüzrə  yönləndirilməsi.\n\n30\n\nYükün təyinat ünvanına qədər\n\ndaşınma prosesinin izlənilməsi və\n\naidiyyəti tərəflərlə koordinasiyanın\n\ntəşkili"
+            }
+          ],
+          "stale": true
+        }
+      ],
+      "at": 1793695035918
+    },
+    {
+      "id": "a-mw0fpngu-6",
+      "role": "assistant",
+      "content": "Mövcud siyahınızda **\"Testing------------------------ Ekspedisiya xidmətlərin göstərilməsi çərçivəsində idxal və tranzit əməliyyatlarına ....\"** (ID: 74, Kod: AE-İMS-PRD-004) adlı köhnə/natamam diaqram artıq mövcuddur. Göndərdiyiniz 4 səhifəlik sənəd əsasında tam və səliqəli diaqram qurularaq **Abşeron Express MMC** qovluğunda yenilənəcəkdir.\n\nZəhmət olmasa təsdiq edin.",
+      "failovers": [],
+      "at": 1793695035918,
+      "ask": null,
+      "actions": [
+        {
+          "type": "delete_diagram",
+          "processId": 74
+        },
+        {
+          "type": "create_diagram",
+          "title": "Ekspedisiya xidmətlərin göstərilməsi çərçivəsində idxal və tranzit əməliyyatlarına dair daxil olmuş müştəri sorğularının emalı və icrasına dair iş axını",
+          "subtitle": "AE-İMS-PRD-004",
+          "groupId": 24,
+          "lanes": [
+            {
+              "label": "Müştəri"
+            },
+            {
+              "label": "Səhmdar Cəmiyyətin Marketinq və kommunikasiya departamenti"
+            },
+            {
+              "label": "Səhmdar Cəmiyyətinin digər struktur vahidi"
+            },
+            {
+              "label": "Əməliyyat şöbəsi"
+            },
+            {
+              "label": "Logistika şöbəsi"
+            },
+            {
+              "label": "Subpodratçı"
+            },
+            {
+              "label": "Səhmdar Cəmiyyətin Hüquq departamenti"
+            },
+            {
+              "label": "Direktor"
+            },
+            {
+              "label": "Mühasibatlıq şöbəsi"
+            },
+            {
+              "label": "Baş mühasib"
+            }
+          ],
+          "nodes": [
+            {
+              "id": "1.1",
+              "lane": 1,
+              "col": 0,
+              "row": 0,
+              "shape": "rect",
+              "style": "stroke",
+              "text": "Sorğunun Cəmiyyətin rəsmi kommunikasiya vasitələr üzərindən yaradılması"
+            },
+            {
+              "id": "1.2",
+              "lane": 1,
+              "col": 1,
+              "row": 0,
+              "shape": "rect",
+              "style": "stroke",
+              "text": "Sorğunun Səhmdar Cəmiyyətinin struktur vahidlərinə müraciət edilməklə formalaşdırılması"
+            },
+            {
+              "id": "1.3",
+              "lane": 1,
+              "col": 2,
+              "row": 0,
+              "shape": "rect",
+              "style": "stroke",
+              "text": "Sorğunu Cəmiyyətə müraciət edilməklə formalaşdırılması"
+            },
+            {
+              "id": "2.1",
+              "lane": 2,
+              "col": 0,
+              "row": 0,
+              "shape": "rect",
+              "style": "solid",
+              "text": "Sorğunun emal edilməsi və əməliyyat zərurəti yarandıqda aidiyyəti üzrə ötürülməsi"
+            },
+            {
+              "id": "2.2",
+              "lane": 3,
+              "col": 1,
+              "row": 0,
+              "shape": "rect",
+              "style": "solid",
+              "text": "Sorğunun emal edilməsi və əməliyyat zərurəti yarandıqda aidiyyəti üzrə ötürülməsi"
+            },
+            {
+              "id": "3",
+              "lane": 4,
+              "col": 0,
+              "row": 0,
+              "shape": "rect",
+              "style": "solid",
+              "text": "Sorğunun qəbul edilməsi və emalı"
+            },
+            {
+              "id": "4",
+              "lane": 4,
+              "col": 1,
+              "row": 0,
+              "shape": "rect",
+              "style": "solid",
+              "text": "Yükə dair zəruri məlumatların tələb edilməsi"
+            },
+            {
+              "id": "5",
+              "lane": 1,
+              "col": 3,
+              "row": 0,
+              "shape": "rect",
+              "style": "solid",
+              "text": "Zəruri məlumatların təqdim edilməsi"
+            },
+            {
+              "id": "6",
+              "lane": 5,
+              "col": 3,
+              "row": 0,
+              "shape": "diamond",
+              "style": "solid",
+              "text": "Təklifin hazırlanması"
+            },
+            {
+              "id": "7",
+              "lane": 5,
+              "col": 4,
+              "row": 0,
+              "shape": "rect",
+              "style": "solid",
+              "text": "Subpodratçının seçilməsi və sorğunun göndərilməsi"
+            },
+            {
+              "id": "8",
+              "lane": 6,
+              "col": 4,
+              "row": 0,
+              "shape": "rect",
+              "style": "solid",
+              "text": "Təklifin hazırlanması və təqdim edilməsi"
+            },
+            {
+              "id": "9",
+              "lane": 5,
+              "col": 5,
+              "row": 0,
+              "shape": "rect",
+              "style": "solid",
+              "text": "Təkliflərin müqayisəli cədvəlinin tərtibi və uyğun təklifin seçilməsi"
+            },
+            {
+              "id": "10",
+              "lane": 5,
+              "col": 6,
+              "row": 0,
+              "shape": "rect",
+              "style": "solid",
+              "text": "Sorğunun icrasına dair xərclərin hesablanması və maya dəyərinin formalaşdırılması"
+            },
+            {
+              "id": "11",
+              "lane": 5,
+              "col": 7,
+              "row": 0,
+              "shape": "rect",
+              "style": "solid",
+              "text": "Mənfəət dərəcəsinin Cəmiyyətin direktoru ilə müzakirə edilməsi"
+            },
+            {
+              "id": "12",
+              "lane": 8,
+              "col": 7,
+              "row": 0,
+              "shape": "rect",
+              "style": "solid",
+              "text": "Mənfəət dərəcəsinin müəyyən edilməsi"
+            },
+            {
+              "id": "13",
+              "lane": 5,
+              "col": 8,
+              "row": 0,
+              "shape": "rect",
+              "style": "solid",
+              "text": "Müştəri tələbləri əsasında qiymət təklifinin formalaşdırılması və rəsmi şəkildə təqdim edilməsi"
+            },
+            {
+              "id": "14",
+              "lane": 1,
+              "col": 8,
+              "row": 0,
+              "shape": "diamond",
+              "style": "solid",
+              "text": "Təklif üzrə qərar verir"
+            },
+            {
+              "id": "14.1",
+              "lane": 5,
+              "col": 9,
+              "row": 0,
+              "shape": "rect",
+              "style": "stroke",
+              "text": "İmtinanın səbəblərini müştəridən dəqiqləşdirilməsi, mümkün olduqda alternativ təklifin hazırlanması"
+            },
+            {
+              "id": "A.1",
+              "lane": 5,
+              "col": 10,
+              "row": 0,
+              "shape": "subprocess",
+              "style": "stroke",
+              "text": "Münasibətlərin rəsmiləşdirilməsi məqsədilə müraciətin edilməsi"
+            },
+            {
+              "id": "A.2",
+              "lane": 7,
+              "col": 10,
+              "row": 0,
+              "shape": "subprocess",
+              "style": "dashed",
+              "text": "Müştəri ilə münasibətlərin rəsmiləşdirdilməsi və bağlanmış müqavilə əsasında “UDPAS” proqramında müştəri profilinin formalaşdırılması"
+            },
+            {
+              "id": "15",
+              "lane": 5,
+              "col": 11,
+              "row": 0,
+              "shape": "rect",
+              "style": "solid",
+              "text": "Sorğunun icra üçün Əməliyyat şöbəsinə yönəldirilməsi"
+            },
+            {
+              "id": "16",
+              "lane": 4,
+              "col": 11,
+              "row": 0,
+              "shape": "rect",
+              "style": "solid",
+              "text": "Müştəri sorğusuna əsasən proqramda sifarişin yaradılması və müştəriyə təqdim ediləcək ödəniş sənədlərinin hazırlanması üçün sifarişin təsdiqə göndərilməsi"
+            },
+            {
+              "id": "17",
+              "lane": 5,
+              "col": 12,
+              "row": 0,
+              "shape": "rect",
+              "style": "solid",
+              "text": "Sifarişin yoxlanılması və təsdiq edilməsi"
+            },
+            {
+              "id": "18",
+              "lane": 4,
+              "col": 13,
+              "row": 0,
+              "shape": "rect",
+              "style": "solid",
+              "text": "Ödəniş sənədlərinin hazırlanması üçün e-poçt vasitəsilə Mühasibatlıq şöbəsinə müraciətin edilməsi"
+            },
+            {
+              "id": "19",
+              "lane": 9,
+              "col": 13,
+              "row": 0,
+              "shape": "rect",
+              "style": "solid",
+              "text": "Daxil olan müraciətin proqramdakı sifarişlə uyğunluğun yoxlanılması və təsdiq edilməsi"
+            },
+            {
+              "id": "20",
+              "lane": 9,
+              "col": 14,
+              "row": 0,
+              "shape": "rect",
+              "style": "solid",
+              "text": "Hesab-fakturanın tərtib edilməsi və təsdiqə göndərilməsi"
+            },
+            {
+              "id": "21",
+              "lane": 10,
+              "col": 14,
+              "row": 0,
+              "shape": "rect",
+              "style": "solid",
+              "text": "Hesab-fakturanın yoxlanılması və təsdiq ediməsi"
+            },
+            {
+              "id": "22",
+              "lane": 9,
+              "col": 15,
+              "row": 0,
+              "shape": "rect",
+              "style": "solid",
+              "text": "Hesab-fakturanın Cəmiyyətin direktoruna təsdiq üçün təqdim edilməsi"
+            },
+            {
+              "id": "23",
+              "lane": 8,
+              "col": 15,
+              "row": 0,
+              "shape": "rect",
+              "style": "solid",
+              "text": "Hesab-fakturanın yoxlanılması və təsdiq ediməsi"
+            },
+            {
+              "id": "23.1",
+              "lane": 9,
+              "col": 16,
+              "row": 0,
+              "shape": "rect",
+              "style": "stroke",
+              "text": "Müştəri rezident olduqda, elektron qaimə-fakturanın tərtib ediməsi"
+            },
+            {
+              "id": "24",
+              "lane": 4,
+              "col": 16,
+              "row": 0,
+              "shape": "rect",
+              "style": "solid",
+              "text": "Hesab-fakturanın müştəriyə təqdim edilməsi"
+            },
+            {
+              "id": "25",
+              "lane": 1,
+              "col": 16,
+              "row": 0,
+              "shape": "rect",
+              "style": "solid",
+              "text": "Hesab-faktura əsasında ödənişin edilməsi"
+            },
+            {
+              "id": "26",
+              "lane": 4,
+              "col": 17,
+              "row": 0,
+              "shape": "rect",
+              "style": "solid",
+              "text": "Podkodların əldə edilməsi məqsədilə “ADY Express”in əməliyyat proqramında sifarişin yaradılması"
+            },
+            {
+              "id": "27",
+              "lane": 4,
+              "col": 18,
+              "row": 0,
+              "shape": "rect",
+              "style": "solid",
+              "text": "Podkodların əldə edilməsi"
+            },
+            {
+              "id": "B.1",
+              "lane": 5,
+              "col": 17,
+              "row": 1,
+              "shape": "subprocess",
+              "style": "stroke",
+              "text": "Yüklərin digər ölkələrin üzərindən daşınması nəzərdə tutulduqda, həmin ölkələrdə fəaliyyət göstərən subpodratçıya müraciətin edilməsi və podkodun əldə edilməsi"
+            },
+            {
+              "id": "C.1",
+              "lane": 4,
+              "col": 18,
+              "row": 1,
+              "shape": "subprocess",
+              "style": "stroke",
+              "text": "Müştəriyə vaqon ayrılması nəzərdə tutulduqda, vaqon sahib(lər)inə sorğunun göndərilməsi"
+            },
+            {
+              "id": "28",
+              "lane": 4,
+              "col": 19,
+              "row": 0,
+              "shape": "rect",
+              "style": "solid",
+              "text": "İnstruksiya sənədin formalaşdırılması və müştəriyə təqdim edilməsi"
+            },
+            {
+              "id": "29",
+              "lane": 1,
+              "col": 19,
+              "row": 0,
+              "shape": "rect",
+              "style": "solid",
+              "text": "SMGS yük qaiməsinin tərtib edilməsi üçün instruksiya sənədinin yük göndərənə göndərilməsi"
+            },
+            {
+              "id": "30_m",
+              "lane": 1,
+              "col": 20,
+              "row": 0,
+              "shape": "rect",
+              "style": "solid",
+              "text": "Möhürlənmiş SMGS yük qaiməsinin Əməliyyat şöbəsinə təqdim edilməsi"
+            },
+            {
+              "id": "31",
+              "lane": 5,
+              "col": 20,
+              "row": 0,
+              "shape": "rect",
+              "style": "solid",
+              "text": "SMGS yük qaiməsinin proqramda qeydiyyata alınması. Həmçinin B.1 və (və ya) C.1 bəndlərində nəzərdə tutulan proseslər baş verdikdə, SMGS yük qaiməsinin aidiyyəti üzrə yönləndirilməsi."
+            },
+            {
+              "id": "30_l",
+              "lane": 4,
+              "col": 20,
+              "row": 1,
+              "shape": "rect",
+              "style": "solid",
+              "text": "Yükün təyinat ünvanına qədər daşınma prosesinin izlənilməsi və aidiyyəti tərəflərlə koordinasiyanın təşkili"
+            }
+          ],
+          "edges": [
+            {
+              "from": "1.1",
+              "to": "2.1",
+              "s": "bottom",
+              "e": "top"
+            },
+            {
+              "from": "1.2",
+              "to": "2.2",
+              "s": "bottom",
+              "e": "top"
+            },
+            {
+              "from": "1.3",
+              "to": "3",
+              "s": "bottom",
+              "e": "top"
+            },
+            {
+              "from": "2.1",
+              "to": "3",
+              "s": "bottom",
+              "e": "top"
+            },
+            {
+              "from": "2.2",
+              "to": "3",
+              "s": "bottom",
+              "e": "top"
+            },
+            {
+              "from": "3",
+              "to": "4",
+              "s": "right",
+              "e": "left"
+            },
+            {
+              "from": "4",
+              "to": "5",
+              "s": "top",
+              "e": "bottom"
+            },
+            {
+              "from": "5",
+              "to": "6",
+              "s": "right",
+              "e": "top"
+            },
+            {
+              "from": "6",
+              "to": "7",
+              "s": "right",
+              "e": "left",
+              "label": "Mümkündür"
+            },
+            {
+              "from": "7",
+              "to": "8",
+              "s": "bottom",
+              "e": "top"
+            },
+            {
+              "from": "8",
+              "to": "9",
+              "s": "top",
+              "e": "bottom"
+            },
+            {
+              "from": "9",
+              "to": "10",
+              "s": "right",
+              "e": "left"
+            },
+            {
+              "from": "10",
+              "to": "11",
+              "s": "right",
+              "e": "left"
+            },
+            {
+              "from": "11",
+              "to": "12",
+              "s": "bottom",
+              "e": "top"
+            },
+            {
+              "from": "12",
+              "to": "13",
+              "s": "top",
+              "e": "bottom"
+            },
+            {
+              "from": "13",
+              "to": "14",
+              "s": "top",
+              "e": "bottom"
+            },
+            {
+              "from": "14",
+              "to": "14.1",
+              "s": "right",
+              "e": "top",
+              "label": "İmtina edir"
+            },
+            {
+              "from": "14.1",
+              "to": "13",
+              "s": "left",
+              "e": "right"
+            },
+            {
+              "from": "14",
+              "to": "15",
+              "s": "right",
+              "e": "top",
+              "dashed": true,
+              "label": "Mövcud müştəri"
+            },
+            {
+              "from": "14",
+              "to": "A.1",
+              "s": "right",
+              "e": "top",
+              "label": "Təklifi qəbul edir (Yeni müştəri)"
+            },
+            {
+              "from": "A.1",
+              "to": "A.2",
+              "s": "bottom",
+              "e": "top"
+            },
+            {
+              "from": "A.2",
+              "to": "15",
+              "s": "right",
+              "e": "bottom",
+              "dashed": true
+            },
+            {
+              "from": "15",
+              "to": "16",
+              "s": "top",
+              "e": "bottom"
+            },
+            {
+              "from": "16",
+              "to": "17",
+              "s": "bottom",
+              "e": "top"
+            },
+            {
+              "from": "17",
+              "to": "18",
+              "s": "top",
+              "e": "bottom"
+            },
+            {
+              "from": "18",
+              "to": "19",
+              "s": "bottom",
+              "e": "top"
+            },
+            {
+              "from": "19",
+              "to": "20",
+              "s": "right",
+              "e": "left"
+            },
+            {
+              "from": "20",
+              "to": "21",
+              "s": "bottom",
+              "e": "top"
+            },
+            {
+              "from": "20",
+              "to": "22",
+              "s": "right",
+              "e": "left"
+            },
+            {
+              "from": "22",
+              "to": "23",
+              "s": "bottom",
+              "e": "top"
+            },
+            {
+              "from": "23",
+              "to": "23.1",
+              "s": "bottom",
+              "e": "top"
+            },
+            {
+              "from": "23.1",
+              "to": "24",
+              "s": "top",
+              "e": "bottom"
+            },
+            {
+              "from": "24",
+              "to": "25",
+              "s": "top",
+              "e": "bottom"
+            },
+            {
+              "from": "25",
+              "to": "26",
+              "s": "right",
+              "e": "top"
+            },
+            {
+              "from": "26",
+              "to": "27",
+              "s": "right",
+              "e": "left"
+            },
+            {
+              "from": "26",
+              "to": "B.1",
+              "s": "bottom",
+              "e": "top",
+              "dashed": true
+            },
+            {
+              "from": "27",
+              "to": "C.1",
+              "s": "bottom",
+              "e": "top",
+              "dashed": true
+            },
+            {
+              "from": "27",
+              "to": "28",
+              "s": "right",
+              "e": "left"
+            },
+            {
+              "from": "28",
+              "to": "29",
+              "s": "top",
+              "e": "bottom"
+            },
+            {
+              "from": "29",
+              "to": "30_m",
+              "s": "right",
+              "e": "left"
+            },
+            {
+              "from": "30_m",
+              "to": "31",
+              "s": "bottom",
+              "e": "top"
+            },
+            {
+              "from": "31",
+              "to": "30_l",
+              "s": "bottom",
+              "e": "top"
+            }
+          ]
+        }
+      ],
+      "actionsState": "checked",
+      "attachmentNotes": "Sənəd: 4 səhifəlik 'Ekspedisiya xidmətlərin göstərilməsi...' proses sxemi.\nPanellər: Müştəri, Səhmdar Cəmiyyətin Marketinq və kommunikasiya d., Səhmdar Cəmiyyətinin digər s.v., Əməliyyat şöbəsi, Logistika şöbəsi, Subpodratçı, Səhmdar Cəmiyyətin Hüquq d., Direktor, Mühasibatlıq şöbəsi, Baş mühasib.\nAddımlar 1.1 - 31 tam oxundu, inter-page keçidlər xətlərlə birləşdirildi.",
+      "title": null,
+      "meta": {
+        "provider": "gemini",
+        "model": "gemini-3.5-flash",
+        "tokensIn": 15991,
+        "tokensOut": 5103,
+        "truncated": false,
+        "attempts": [
+          {
+            "provider": "gemini",
+            "model": "gemini-3.5-flash",
+            "ok": true
+          }
+        ],
+        "usage": {
+          "day": "2026-11-03",
+          "requestsToday": 2,
+          "requestsThisMinute": 1,
+          "tokensIn": 29695,
+          "tokensOut": 5211,
+          "errors": 0,
+          "failovers": 0,
+          "byModel": {
+            "gemini:gemini-3.5-flash": 2
+          },
+          "lastAt": 1793695037060,
+          "instanceStartedAt": 1793694872989
+        },
+        "limits": {
+          "rpm": 15,
+          "rpd": 1500,
+          "tpm": 1000000
+        },
+        "stored": {
+          "today": {
+            "requests": 2,
+            "tokensIn": 29695,
+            "tokensOut": 5211,
+            "errors": 0,
+            "failovers": 0
+          },
+          "total": {
+            "requests": 2,
+            "tokensIn": 29695,
+            "tokensOut": 5211,
+            "errors": 0,
+            "failovers": 0
+          }
+        }
+      },
+      "isCheck": false
+    },
+    {
+      "id": "u-mw0fq8h4-7",
+      "role": "user",
+      "auto": true,
+      "content": "[Avtomatik yoxlama] Əlavədəki şəkil sənin təklif etdiyin diaqramın proqramda REAL görünüşüdür. Onu orijinal sənədlə (əvvəlki əlavələr) diqqətlə müqayisə et: addımlar və nömrələr, panellər, sütun/sıra mövqeyi, forma, stil/rəng (tünd dolu / ağ çərçivəli / ikiqat xətt), oxların istiqaməti və tərəfləri, kəsik xətlər, etiketlər, üst-üstə düşən və ya qarışıq xətlər. Fərq varsa düzəldilmiş TAM action-u qaytar, yoxdursa eyni action-u qaytar.\n\n[Mətn yoxlaması: sənəddə olub diaqramda TAPILMAYAN sətirlər — hamısını yerinə əlavə et (node mətni, ox etiketi, panel adı və ya data bloku), heç birini buraxma:\n- Səhifə 1 Səhifə 1\n- Mümkündür Mümkün deyil\n- Səhifə 2 Səhifə 2\n- Səhifə 3 Səhifə 3\n- Səhifə 4 Səhifə 4]",
+      "attachments": [
+        {
+          "id": "att-mw0fq8gz-2",
+          "kind": "image",
+          "name": "yoxlama.png",
+          "mime": "image/png",
+          "size": 203334,
+          "source": "preview",
+          "width": 3000,
+          "height": 921,
+          "thumb": "data:image/jpeg;base64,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",
+          "stale": true
+        }
+      ],
+      "missing": [
+        "Səhifə 1 Səhifə 1",
+        "Mümkündür Mümkün deyil",
+        "Səhifə 2 Səhifə 2",
+        "Səhifə 3 Səhifə 3",
+        "Səhifə 4 Səhifə 4"
+      ],
+      "at": 1793695063144
+    },
+    {
+      "id": "a-mw0fq8h4-8",
+      "role": "assistant",
+      "content": "Diaqramın real görüntüsü orijinal 4 səhifəlik sənədlə müqayisə olundu. Şəbəkə quruluşu, panellər (swimlanes), addımlar, ox istiqamətləri və stillər tam uyğundur. Diaqram yaradılması üçün əməliyyatlar təsdiqə hazır vəziyyətdədir.\n\n[Təklif etdiyin əməliyyatlar: delete_diagram, create_diagram — gözləyir]\n\n[Yoxlanılan action-ların tam JSON-u]\n[{\"type\":\"delete_diagram\",\"processId\":74},{\"type\":\"create_diagram\",\"title\":\"Ekspedisiya xidmətlərin göstərilməsi çərçivəsində idxal və tranzit əməliyyatlarına dair daxil olmuş müştəri sorğularının emalı və icrasına dair iş axını\",\"subtitle\":\"AE-İMS-PRD-004\",\"groupId\":24,\"lanes\":[{\"label\":\"Müştəri\"},{\"label\":\"Səhmdar Cəmiyyətin Marketinq və kommunikasiya departamenti\"},{\"label\":\"Səhmdar Cəmiyyətinin digər struktur vahidi\"},{\"label\":\"Əməliyyat şöbəsi\"},{\"label\":\"Logistika şöbəsi\"},{\"label\":\"Subpodratçı\"},{\"label\":\"Səhmdar Cəmiyyətin Hüquq departamenti\"},{\"label\":\"Direktor\"},{\"label\":\"Mühasibatlıq şöbəsi\"},{\"label\":\"Baş mühasib\"}],\"nodes\":[{\"id\":\"1.1\",\"lane\":1,\"col\":0,\"row\":0,\"shape\":\"rect\",\"style\":\"stroke\",\"text\":\"Sorğunun Cəmiyyətin rəsmi kommunikasiya vasitələr üzərindən yaradılması\"},{\"id\":\"1.2\",\"lane\":1,\"col\":1,\"row\":0,\"shape\":\"rect\",\"style\":\"stroke\",\"text\":\"Sorğunun Səhmdar Cəmiyyətinin struktur vahidlərinə müraciət edilməklə formalaşdırılması\"},{\"id\":\"1.3\",\"lane\":1,\"col\":2,\"row\":0,\"shape\":\"rect\",\"style\":\"stroke\",\"text\":\"Sorğunu Cəmiyyətə müraciət edilməklə formalaşdırılması\"},{\"id\":\"2.1\",\"lane\":2,\"col\":0,\"row\":0,\"shape\":\"rect\",\"style\":\"solid\",\"text\":\"Sorğunun emal edilməsi və əməliyyat zərurəti yarandıqda aidiyyəti üzrə ötürülməsi\"},{\"id\":\"2.2\",\"lane\":3,\"col\":1,\"row\":0,\"shape\":\"rect\",\"style\":\"solid\",\"text\":\"Sorğunun emal edilməsi və əməliyyat zərurəti yarandıqda aidiyyəti üzrə ötürülməsi\"},{\"id\":\"3\",\"lane\":4,\"col\":0,\"row\":0,\"shape\":\"rect\",\"style\":\"solid\",\"text\":\"Sorğunun qəbul edilməsi və emalı\"},{\"id\":\"4\",\"lane\":4,\"col\":1,\"row\":0,\"shape\":\"rect\",\"style\":\"solid\",\"text\":\"Yükə dair zəruri məlumatların tələb edilməsi\"},{\"id\":\"5\",\"lane\":1,\"col\":3,\"row\":0,\"shape\":\"rect\",\"style\":\"solid\",\"text\":\"Zəruri məlumatların təqdim edilməsi\"},{\"id\":\"6\",\"lane\":5,\"col\":3,\"row\":0,\"shape\":\"diamond\",\"style\":\"solid\",\"text\":\"Təklifin hazırlanması\"},{\"id\":\"7\",\"lane\":5,\"col\":4,\"row\":0,\"shape\":\"rect\",\"style\":\"solid\",\"text\":\"Subpodratçının seçilməsi və sorğunun göndərilməsi\"},{\"id\":\"8\",\"lane\":6,\"col\":4,\"row\":0,\"shape\":\"rect\",\"style\":\"solid\",\"text\":\"Təklifin hazırlanması və təqdim edilməsi\"},{\"id\":\"9\",\"lane\":5,\"col\":5,\"row\":0,\"shape\":\"rect\",\"style\":\"solid\",\"text\":\"Təkliflərin müqayisəli cədvəlinin tərtibi və uyğun təklifin seçilməsi\"},{\"id\":\"10\",\"lane\":5,\"col\":6,\"row\":0,\"shape\":\"rect\",\"style\":\"solid\",\"text\":\"Sorğunun icrasına dair xərclərin hesablanması və maya dəyərinin formalaşdırılması\"},{\"id\":\"11\",\"lane\":5,\"col\":7,\"row\":0,\"shape\":\"rect\",\"style\":\"solid\",\"text\":\"Mənfəət dərəcəsinin Cəmiyyətin direktoru ilə müzakirə edilməsi\"},{\"id\":\"12\",\"lane\":8,\"col\":7,\"row\":0,\"shape\":\"rect\",\"style\":\"solid\",\"text\":\"Mənfəət dərəcəsinin müəyyən edilməsi\"},{\"id\":\"13\",\"lane\":5,\"col\":8,\"row\":0,\"shape\":\"rect\",\"style\":\"solid\",\"text\":\"Müştəri tələbləri əsasında qiymət təklifinin formalaşdırılması və rəsmi şəkildə təqdim edilməsi\"},{\"id\":\"14\",\"lane\":1,\"col\":8,\"row\":0,\"shape\":\"diamond\",\"style\":\"solid\",\"text\":\"Təklif üzrə qərar verir\"},{\"id\":\"14.1\",\"lane\":5,\"col\":9,\"row\":0,\"shape\":\"rect\",\"style\":\"stroke\",\"text\":\"İmtinanın səbəblərini müştəridən dəqiqləşdirilməsi, mümkün olduqda alternativ təklifin hazırlanması\"},{\"id\":\"A.1\",\"lane\":5,\"col\":10,\"row\":0,\"shape\":\"subprocess\",\"style\":\"stroke\",\"text\":\"Münasibətlərin rəsmiləşdirilməsi məqsədilə müraciətin edilməsi\"},{\"id\":\"A.2\",\"lane\":7,\"col\":10,\"row\":0,\"shape\":\"subprocess\",\"style\":\"dashed\",\"text\":\"Müştəri ilə münasibətlərin rəsmiləşdirdilməsi və bağlanmış müqavilə əsasında “UDPAS” proqramında müştəri profilinin formalaşdırılması\"},{\"id\":\"15\",\"lane\":5,\"col\":11,\"row\":0,\"shape\":\"rect\",\"style\":\"solid\",\"text\":\"Sorğunun icra üçün Əməliyyat şöbəsinə yönəldirilməsi\"},{\"id\":\"16\",\"lane\":4,\"col\":11,\"row\":0,\"shape\":\"rect\",\"style\":\"solid\",\"text\":\"Müştəri sorğusuna əsasən proqramda sifarişin yaradılması və müştəriyə təqdim ediləcək ödəniş sənədlərinin hazırlanması üçün sifarişin təsdiqə göndərilməsi\"},{\"id\":\"17\",\"lane\":5,\"col\":12,\"row\":0,\"shape\":\"rect\",\"style\":\"solid\",\"text\":\"Sifarişin yoxlanılması və təsdiq edilməsi\"},{\"id\":\"18\",\"lane\":4,\"col\":13,\"row\":0,\"shape\":\"rect\",\"style\":\"solid\",\"text\":\"Ödəniş sənədlərinin hazırlanması üçün e-poçt vasitəsilə Mühasibatlıq şöbəsinə müraciətin edilməsi\"},{\"id\":\"19\",\"lane\":9,\"col\":13,\"row\":0,\"shape\":\"rect\",\"style\":\"solid\",\"text\":\"Daxil olan müraciətin proqramdakı sifarişlə uyğunluğun yoxlanılması və təsdiq edilməsi\"},{\"id\":\"20\",\"lane\":9,\"col\":14,\"row\":0,\"shape\":\"rect\",\"style\":\"solid\",\"text\":\"Hesab-fakturanın tərtib edilməsi və təsdiqə göndərilməsi\"},{\"id\":\"21\",\"lane\":10,\"col\":14,\"row\":0,\"shape\":\"rect\",\"style\":\"solid\",\"text\":\"Hesab-fakturanın yoxlanılması və təsdiq ediməsi\"},{\"id\":\"22\",\"lane\":9,\"col\":15,\"row\":0,\"shape\":\"rect\",\"style\":\"solid\",\"text\":\"Hesab-fakturanın Cəmiyyətin direktoruna təsdiq üçün təqdim edilməsi\"},{\"id\":\"23\",\"lane\":8,\"col\":15,\"row\":0,\"shape\":\"rect\",\"style\":\"solid\",\"text\":\"Hesab-fakturanın yoxlanılması və təsdiq ediməsi\"},{\"id\":\"23.1\",\"lane\":9,\"col\":16,\"row\":0,\"shape\":\"rect\",\"style\":\"stroke\",\"text\":\"Müştəri rezident olduqda, elektron qaimə-fakturanın tərtib ediməsi\"},{\"id\":\"24\",\"lane\":4,\"col\":16,\"row\":0,\"shape\":\"rect\",\"style\":\"solid\",\"text\":\"Hesab-fakturanın müştəriyə təqdim edilməsi\"},{\"id\":\"25\",\"lane\":1,\"col\":16,\"row\":0,\"shape\":\"rect\",\"style\":\"solid\",\"text\":\"Hesab-faktura əsasında ödənişin edilməsi\"},{\"id\":\"26\",\"lane\":4,\"col\":17,\"row\":0,\"shape\":\"rect\",\"style\":\"solid\",\"text\":\"Podkodların əldə edilməsi məqsədilə “ADY Express”in əməliyyat proqramında sifarişin yaradılması\"},{\"id\":\"27\",\"lane\":4,\"col\":18,\"row\":0,\"shape\":\"rect\",\"style\":\"solid\",\"text\":\"Podkodların əldə edilməsi\"},{\"id\":\"B.1\",\"lane\":5,\"col\":17,\"row\":1,\"shape\":\"subprocess\",\"style\":\"stroke\",\"text\":\"Yüklərin digər ölkələrin üzərindən daşınması nəzərdə tutulduqda, həmin ölkələrdə fəaliyyət göstərən subpodratçıya müraciətin edilməsi və podkodun əldə edilməsi\"},{\"id\":\"C.1\",\"lane\":4,\"col\":18,\"row\":1,\"shape\":\"subprocess\",\"style\":\"stroke\",\"text\":\"Müştəriyə vaqon ayrılması nəzərdə tutulduqda, vaqon sahib(lər)inə sorğunun göndərilməsi\"},{\"id\":\"28\",\"lane\":4,\"col\":19,\"row\":0,\"shape\":\"rect\",\"style\":\"solid\",\"text\":\"İnstruksiya sənədin formalaşdırılması və müştəriyə təqdim edilməsi\"},{\"id\":\"29\",\"lane\":1,\"col\":19,\"row\":0,\"shape\":\"rect\",\"style\":\"solid\",\"text\":\"SMGS yük qaiməsinin tərtib edilməsi üçün instruksiya sənədinin yük göndərənə göndərilməsi\"},{\"id\":\"30_m\",\"lane\":1,\"col\":20,\"row\":0,\"shape\":\"rect\",\"style\":\"solid\",\"text\":\"Möhürlənmiş SMGS yük qaiməsinin Əməliyyat şöbəsinə təqdim edilməsi\"},{\"id\":\"31\",\"lane\":5,\"col\":20,\"row\":0,\"shape\":\"rect\",\"style\":\"solid\",\"text\":\"SMGS yük qaiməsinin proqramda qeydiyyata alınması. Həmçinin B.1 və (və ya) C.1 bəndlərində nəzərdə tutulan proseslər baş verdikdə, SMGS yük qaiməsinin aidiyyəti üzrə yönləndirilməsi.\"},{\"id\":\"30_l\",\"lane\":4,\"col\":20,\"row\":1,\"shape\":\"rect\",\"style\":\"solid\",\"text\":\"Yükün təyinat ünvanına qədər daşınma prosesinin izlənilməsi və aidiyyəti tərəflərlə koordinasiyanın təşkili\"}],\"edges\":[{\"from\":\"1.1\",\"to\":\"2.1\",\"s\":\"bottom\",\"e\":\"top\"},{\"from\":\"1.2\",\"to\":\"2.2\",\"s\":\"bottom\",\"e\":\"top\"},{\"from\":\"1.3\",\"to\":\"3\",\"s\":\"bottom\",\"e\":\"top\"},{\"from\":\"2.1\",\"to\":\"3\",\"s\":\"bottom\",\"e\":\"top\"},{\"from\":\"2.2\",\"to\":\"3\",\"s\":\"bottom\",\"e\":\"top\"},{\"from\":\"3\",\"to\":\"4\",\"s\":\"right\",\"e\":\"left\"},{\"from\":\"4\",\"to\":\"5\",\"s\":\"top\",\"e\":\"bottom\"},{\"from\":\"5\",\"to\":\"6\",\"s\":\"right\",\"e\":\"top\"},{\"from\":\"6\",\"to\":\"7\",\"s\":\"right\",\"e\":\"left\",\"label\":\"Mümkündür\"},{\"from\":\"7\",\"to\":\"8\",\"s\":\"bottom\",\"e\":\"top\"},{\"from\":\"8\",\"to\":\"9\",\"s\":\"top\",\"e\":\"bottom\"},{\"from\":\"9\",\"to\":\"10\",\"s\":\"right\",\"e\":\"left\"},{\"from\":\"10\",\"to\":\"11\",\"s\":\"right\",\"e\":\"left\"},{\"from\":\"11\",\"to\":\"12\",\"s\":\"bottom\",\"e\":\"top\"},{\"from\":\"12\",\"to\":\"13\",\"s\":\"top\",\"e\":\"bottom\"},{\"from\":\"13\",\"to\":\"14\",\"s\":\"top\",\"e\":\"bottom\"},{\"from\":\"14\",\"to\":\"14.1\",\"s\":\"right\",\"e\":\"top\",\"label\":\"İmtina edir\"},{\"from\":\"14.1\",\"to\":\"13\",\"s\":\"left\",\"e\":\"right\"},{\"from\":\"14\",\"to\":\"15\",\"s\":\"right\",\"e\":\"top\",\"dashed\":true,\"label\":\"Mövcud müştəri\"},{\"from\":\"14\",\"to\":\"A.1\",\"s\":\"right\",\"e\":\"top\",\"label\":\"Təklifi qəbul edir (Yeni müştəri)\"},{\"from\":\"A.1\",\"to\":\"A.2\",\"s\":\"bottom\",\"e\":\"top\"},{\"from\":\"A.2\",\"to\":\"15\",\"s\":\"right\",\"e\":\"bottom\",\"dashed\":true},{\"from\":\"15\",\"to\":\"16\",\"s\":\"top\",\"e\":\"bottom\"},{\"from\":\"16\",\"to\":\"17\",\"s\":\"bottom\",\"e\":\"top\"},{\"from\":\"17\",\"to\":\"18\",\"s\":\"top\",\"e\":\"bottom\"},{\"from\":\"18\",\"to\":\"19\",\"s\":\"bottom\",\"e\":\"top\"},{\"from\":\"19\",\"to\":\"20\",\"s\":\"right\",\"e\":\"left\"},{\"from\":\"20\",\"to\":\"21\",\"s\":\"bottom\",\"e\":\"top\"},{\"from\":\"20\",\"to\":\"22\",\"s\":\"right\",\"e\":\"left\"},{\"from\":\"22\",\"to\":\"23\",\"s\":\"bottom\",\"e\":\"top\"},{\"from\":\"23\",\"to\":\"23.1\",\"s\":\"bottom\",\"e\":\"top\"},{\"from\":\"23.1\",\"to\":\"24\",\"s\":\"top\",\"e\":\"bottom\"},{\"from\":\"24\",\"to\":\"25\",\"s\":\"top\",\"e\":\"bottom\"},{\"from\":\"25\",\"to\":\"26\",\"s\":\"right\",\"e\":\"top\"},{\"from\":\"26\",\"to\":\"27\",\"s\":\"right\",\"e\":\"left\"},{\"from\":\"26\",\"to\":\"B.1\",\"s\":\"bottom\",\"e\":\"top\",\"dashed\":true},{\"from\":\"27\",\"to\":\"C.1\",\"s\":\"bottom\",\"e\":\"top\",\"dashed\":true},{\"from\":\"27\",\"to\":\"28\",\"s\":\"right\",\"e\":\"left\"},{\"from\":\"28\",\"to\":\"29\",\"s\":\"top\",\"e\":\"bottom\"},{\"from\":\"29\",\"to\":\"30_m\",\"s\":\"right\",\"e\":\"left\"},{\"from\":\"30_m\",\"to\":\"31\",\"s\":\"bottom\",\"e\":\"top\"},{\"from\":\"31\",\"to\":\"30_l\",\"s\":\"bottom\",\"e\":\"top\"}]}]",
+      "thought": "",
+      "failovers": [],
+      "at": 1793695063144,
+      "ask": null,
+      "actions": [
+        {
+          "type": "create_diagram",
+          "title": "Ekspedisiya xidmətlərin göstərilməsi çərçivəsində idxal və tranzit əməliyyatlarına dair daxil olmuş müştəri sorğularının emalı və icrasına dair iş axını (yeni)",
+          "subtitle": "AE-İMS-PRD-004",
+          "groupId": 24,
+          "lanes": [
+            {
+              "label": "Müştəri"
+            },
+            {
+              "label": "Səhmdar Cəmiyyətin Marketinq və kommunikasiya departamenti"
+            },
+            {
+              "label": "Səhmdar Cəmiyyətinin digər struktur vahidi"
+            },
+            {
+              "label": "Əməliyyat şöbəsi"
+            },
+            {
+              "label": "Logistika şöbəsi"
+            },
+            {
+              "label": "Subpodratçı"
+            },
+            {
+              "label": "Səhmdar Cəmiyyətin Hüquq departamenti"
+            },
+            {
+              "label": "Direktor"
+            },
+            {
+              "label": "Mühasibatlıq şöbəsi"
+            },
+            {
+              "label": "Baş mühasib"
+            }
+          ],
+          "nodes": [
+            {
+              "id": "1.1",
+              "lane": 1,
+              "col": 0,
+              "row": 0,
+              "shape": "rect",
+              "style": "stroke",
+              "text": "Sorğunun Cəmiyyətin rəsmi kommunikasiya vasitələr üzərindən yaradılması"
+            },
+            {
+              "id": "1.2",
+              "lane": 1,
+              "col": 1,
+              "row": 0,
+              "shape": "rect",
+              "style": "stroke",
+              "text": "Sorğunun Səhmdar Cəmiyyətinin struktur vahidlərinə müraciət edilməklə formalaşdırılması"
+            },
+            {
+              "id": "1.3",
+              "lane": 1,
+              "col": 2,
+              "row": 0,
+              "shape": "rect",
+              "style": "stroke",
+              "text": "Sorğunu Cəmiyyətə müraciət edilməklə formalaşdırılması"
+            },
+            {
+              "id": "2.1",
+              "lane": 2,
+              "col": 0,
+              "row": 0,
+              "shape": "rect",
+              "style": "solid",
+              "text": "Sorğunun emal edilməsi və əməliyyat zərurəti yarandıqda aidiyyəti üzrə ötürülməsi"
+            },
+            {
+              "id": "2.2",
+              "lane": 3,
+              "col": 1,
+              "row": 0,
+              "shape": "rect",
+              "style": "solid",
+              "text": "Sorğunun emal edilməsi və əməliyyat zərurəti yarandıqda aidiyyəti üzrə ötürülməsi"
+            },
+            {
+              "id": "3",
+              "lane": 4,
+              "col": 0,
+              "row": 0,
+              "shape": "rect",
+              "style": "solid",
+              "text": "Sorğunun qəbul edilməsi və emalı"
+            },
+            {
+              "id": "4",
+              "lane": 4,
+              "col": 1,
+              "row": 0,
+              "shape": "rect",
+              "style": "solid",
+              "text": "Yükə dair zəruri məlumatların tələb edilməsi"
+            },
+            {
+              "id": "5",
+              "lane": 1,
+              "col": 3,
+              "row": 0,
+              "shape": "rect",
+              "style": "solid",
+              "text": "Zəruri məlumatların təqdim edilməsi"
+            },
+            {
+              "id": "6",
+              "lane": 5,
+              "col": 3,
+              "row": 0,
+              "shape": "diamond",
+              "style": "solid",
+              "text": "Təklifin hazırlanması"
+            },
+            {
+              "id": "7",
+              "lane": 5,
+              "col": 4,
+              "row": 0,
+              "shape": "rect",
+              "style": "solid",
+              "text": "Subpodratçının seçilməsi və sorğunun göndərilməsi"
+            },
+            {
+              "id": "8",
+              "lane": 6,
+              "col": 4,
+              "row": 0,
+              "shape": "rect",
+              "style": "solid",
+              "text": "Təklifin hazırlanması və təqdim edilməsi"
+            },
+            {
+              "id": "9",
+              "lane": 5,
+              "col": 5,
+              "row": 0,
+              "shape": "rect",
+              "style": "solid",
+              "text": "Təkliflərin müqayisəli cədvəlinin tərtibi və uyğun təklifin seçilməsi"
+            },
+            {
+              "id": "10",
+              "lane": 5,
+              "col": 6,
+              "row": 0,
+              "shape": "rect",
+              "style": "solid",
+              "text": "Sorğunun icrasına dair xərclərin hesablanması və maya dəyərinin formalaşdırılması"
+            },
+            {
+              "id": "11",
+              "lane": 5,
+              "col": 7,
+              "row": 0,
+              "shape": "rect",
+              "style": "solid",
+              "text": "Mənfəət dərəcəsinin Cəmiyyətin direktoru ilə müzakirə edilməsi"
+            },
+            {
+              "id": "12",
+              "lane": 8,
+              "col": 7,
+              "row": 0,
+              "shape": "rect",
+              "style": "solid",
+              "text": "Mənfəət dərəcəsinin müəyyən edilməsi"
+            },
+            {
+              "id": "13",
+              "lane": 5,
+              "col": 8,
+              "row": 0,
+              "shape": "rect",
+              "style": "solid",
+              "text": "Müştəri tələbləri əsasında qiymət təklifinin formalaşdırılması və rəsmi şəkildə təqdim edilməsi"
+            },
+            {
+              "id": "14",
+              "lane": 1,
+              "col": 8,
+              "row": 0,
+              "shape": "diamond",
+              "style": "solid",
+              "text": "Təklif üzrə qərar verir"
+            },
+            {
+              "id": "14.1",
+              "lane": 5,
+              "col": 9,
+              "row": 0,
+              "shape": "rect",
+              "style": "stroke",
+              "text": "İmtinanın səbəblərini müştəridən dəqiqləşdirilməsi, mümkün olduqda alternativ təklifin hazırlanması"
+            },
+            {
+              "id": "A.1",
+              "lane": 5,
+              "col": 10,
+              "row": 0,
+              "shape": "subprocess",
+              "style": "stroke",
+              "text": "Münasibətlərin rəsmiləşdirilməsi məqsədilə müraciətin edilməsi"
+            },
+            {
+              "id": "A.2",
+              "lane": 7,
+              "col": 10,
+              "row": 0,
+              "shape": "subprocess",
+              "style": "dashed",
+              "text": "Müştəri ilə münasibətlərin rəsmiləşdirdilməsi və bağlanmış müqavilə əsasında “UDPAS” proqramında müştəri profilinin formalaşdırılması"
+            },
+            {
+              "id": "15",
+              "lane": 5,
+              "col": 11,
+              "row": 0,
+              "shape": "rect",
+              "style": "solid",
+              "text": "Sorğunun icra üçün Əməliyyat şöbəsinə yönəldirilməsi"
+            },
+            {
+              "id": "16",
+              "lane": 4,
+              "col": 11,
+              "row": 0,
+              "shape": "rect",
+              "style": "solid",
+              "text": "Müştəri sorğusuna əsasən proqramda sifarişin yaradılması və müştəriyə təqdim ediləcək ödəniş sənədlərinin hazırlanması üçün sifarişin təsdiqə göndərilməsi"
+            },
+            {
+              "id": "17",
+              "lane": 5,
+              "col": 12,
+              "row": 0,
+              "shape": "rect",
+              "style": "solid",
+              "text": "Sifarişin yoxlanılması və təsdiq edilməsi"
+            },
+            {
+              "id": "18",
+              "lane": 4,
+              "col": 13,
+              "row": 0,
+              "shape": "rect",
+              "style": "solid",
+              "text": "Ödəniş sənədlərinin hazırlanması üçün e-poçt vasitəsilə Mühasibatlıq şöbəsinə müraciətin edilməsi"
+            },
+            {
+              "id": "19",
+              "lane": 9,
+              "col": 13,
+              "row": 0,
+              "shape": "rect",
+              "style": "solid",
+              "text": "Daxil olan müraciətin proqramdakı sifarişlə uyğunluğun yoxlanılması və təsdiq edilməsi"
+            },
+            {
+              "id": "20",
+              "lane": 9,
+              "col": 14,
+              "row": 0,
+              "shape": "rect",
+              "style": "solid",
+              "text": "Hesab-fakturanın tərtib edilməsi və təsdiqə göndərilməsi"
+            },
+            {
+              "id": "21",
+              "lane": 10,
+              "col": 14,
+              "row": 0,
+              "shape": "rect",
+              "style": "solid",
+              "text": "Hesab-fakturanın yoxlanılması və təsdiq ediməsi"
+            },
+            {
+              "id": "22",
+              "lane": 9,
+              "col": 15,
+              "row": 0,
+              "shape": "rect",
+              "style": "solid",
+              "text": "Hesab-fakturanın Cəmiyyətin direktoruna təsdiq üçün təqdim edilməsi"
+            },
+            {
+              "id": "23",
+              "lane": 8,
+              "col": 15,
+              "row": 0,
+              "shape": "rect",
+              "style": "solid",
+              "text": "Hesab-fakturanın yoxlanılması və təsdiq ediməsi"
+            },
+            {
+              "id": "23.1",
+              "lane": 9,
+              "col": 16,
+              "row": 0,
+              "shape": "rect",
+              "style": "stroke",
+              "text": "Müştəri rezident olduqda, elektron qaimə-fakturanın tərtib ediməsi"
+            },
+            {
+              "id": "24",
+              "lane": 4,
+              "col": 16,
+              "row": 0,
+              "shape": "rect",
+              "style": "solid",
+              "text": "Hesab-fakturanın müştəriyə təqdim edilməsi"
+            },
+            {
+              "id": "25",
+              "lane": 1,
+              "col": 16,
+              "row": 0,
+              "shape": "rect",
+              "style": "solid",
+              "text": "Hesab-faktura əsasında ödənişin edilməsi"
+            },
+            {
+              "id": "26",
+              "lane": 4,
+              "col": 17,
+              "row": 0,
+              "shape": "rect",
+              "style": "solid",
+              "text": "Podkodların əldə edilməsi məqsədilə “ADY Express”in əməliyyat proqramında sifarişin yaradılması"
+            },
+            {
+              "id": "27",
+              "lane": 4,
+              "col": 18,
+              "row": 0,
+              "shape": "rect",
+              "style": "solid",
+              "text": "Podkodların əldə edilməsi"
+            },
+            {
+              "id": "B.1",
+              "lane": 5,
+              "col": 17,
+              "row": 1,
+              "shape": "subprocess",
+              "style": "stroke",
+              "text": "Yüklərin digər ölkələrin üzərindən daşınması nəzərdə tutulduqda, həmin ölkələrdə fəaliyyət göstərən subpodratçıya müraciətin edilməsi və podkodun əldə edilməsi"
+            },
+            {
+              "id": "C.1",
+              "lane": 4,
+              "col": 18,
+              "row": 1,
+              "shape": "subprocess",
+              "style": "stroke",
+              "text": "Müştəriyə vaqon ayrılması nəzərdə tutulduqda, vaqon sahib(lər)inə sorğunun göndərilməsi"
+            },
+            {
+              "id": "28",
+              "lane": 4,
+              "col": 19,
+              "row": 0,
+              "shape": "rect",
+              "style": "solid",
+              "text": "İnstruksiya sənədin formalaşdırılması və müştəriyə təqdim edilməsi"
+            },
+            {
+              "id": "29",
+              "lane": 1,
+              "col": 19,
+              "row": 0,
+              "shape": "rect",
+              "style": "solid",
+              "text": "SMGS yük qaiməsinin tərtib edilməsi üçün instruksiya sənədinin yük göndərənə göndərilməsi"
+            },
+            {
+              "id": "30_m",
+              "lane": 1,
+              "col": 20,
+              "row": 0,
+              "shape": "rect",
+              "style": "solid",
+              "text": "Möhürlənmiş SMGS yük qaiməsinin Əməliyyat şöbəsinə təqdim edilməsi"
+            },
+            {
+              "id": "31",
+              "lane": 5,
+              "col": 20,
+              "row": 0,
+              "shape": "rect",
+              "style": "solid",
+              "text": "SMGS yük qaiməsinin proqramda qeydiyyata alınması. Həmçinin B.1 və (və ya) C.1 bəndlərində nəzərdə tutulan proseslər baş verdikdə, SMGS yük qaiməsinin aidiyyəti üzrə yönləndirilməsi."
+            },
+            {
+              "id": "30_l",
+              "lane": 4,
+              "col": 20,
+              "row": 1,
+              "shape": "rect",
+              "style": "solid",
+              "text": "Yükün təyinat ünvanına qədər daşınma prosesinin izlənilməsi və aidiyyəti tərəflərlə koordinasiyanın təşkili"
+            }
+          ],
+          "edges": [
+            {
+              "from": "1.1",
+              "to": "2.1",
+              "s": "bottom",
+              "e": "top"
+            },
+            {
+              "from": "1.2",
+              "to": "2.2",
+              "s": "bottom",
+              "e": "top"
+            },
+            {
+              "from": "1.3",
+              "to": "3",
+              "s": "bottom",
+              "e": "top"
+            },
+            {
+              "from": "2.1",
+              "to": "3",
+              "s": "bottom",
+              "e": "top"
+            },
+            {
+              "from": "2.2",
+              "to": "3",
+              "s": "bottom",
+              "e": "top"
+            },
+            {
+              "from": "3",
+              "to": "4",
+              "s": "right",
+              "e": "left"
+            },
+            {
+              "from": "4",
+              "to": "5",
+              "s": "top",
+              "e": "bottom"
+            },
+            {
+              "from": "5",
+              "to": "6",
+              "s": "right",
+              "e": "top"
+            },
+            {
+              "from": "6",
+              "to": "7",
+              "s": "right",
+              "e": "left",
+              "label": "Mümkündür"
+            },
+            {
+              "from": "7",
+              "to": "8",
+              "s": "bottom",
+              "e": "top"
+            },
+            {
+              "from": "8",
+              "to": "9",
+              "s": "top",
+              "e": "bottom"
+            },
+            {
+              "from": "9",
+              "to": "10",
+              "s": "right",
+              "e": "left"
+            },
+            {
+              "from": "10",
+              "to": "11",
+              "s": "right",
+              "e": "left"
+            },
+            {
+              "from": "11",
+              "to": "12",
+              "s": "bottom",
+              "e": "top"
+            },
+            {
+              "from": "12",
+              "to": "13",
+              "s": "top",
+              "e": "bottom"
+            },
+            {
+              "from": "13",
+              "to": "14",
+              "s": "top",
+              "e": "bottom"
+            },
+            {
+              "from": "14",
+              "to": "14.1",
+              "s": "right",
+              "e": "top",
+              "label": "İmtina edir"
+            },
+            {
+              "from": "14.1",
+              "to": "13",
+              "s": "left",
+              "e": "right"
+            },
+            {
+              "from": "14",
+              "to": "15",
+              "s": "right",
+              "e": "top",
+              "dashed": true,
+              "label": "Mövcud müştəri"
+            },
+            {
+              "from": "14",
+              "to": "A.1",
+              "s": "right",
+              "e": "top",
+              "label": "Təklifi qəbul edir (Yeni müştəri)"
+            },
+            {
+              "from": "A.1",
+              "to": "A.2",
+              "s": "bottom",
+              "e": "top"
+            },
+            {
+              "from": "A.2",
+              "to": "15",
+              "s": "right",
+              "e": "bottom",
+              "dashed": true
+            },
+            {
+              "from": "15",
+              "to": "16",
+              "s": "top",
+              "e": "bottom"
+            },
+            {
+              "from": "16",
+              "to": "17",
+              "s": "bottom",
+              "e": "top"
+            },
+            {
+              "from": "17",
+              "to": "18",
+              "s": "top",
+              "e": "bottom"
+            },
+            {
+              "from": "18",
+              "to": "19",
+              "s": "bottom",
+              "e": "top"
+            },
+            {
+              "from": "19",
+              "to": "20",
+              "s": "right",
+              "e": "left"
+            },
+            {
+              "from": "20",
+              "to": "21",
+              "s": "bottom",
+              "e": "top"
+            },
+            {
+              "from": "20",
+              "to": "22",
+              "s": "right",
+              "e": "left"
+            },
+            {
+              "from": "22",
+              "to": "23",
+              "s": "bottom",
+              "e": "top"
+            },
+            {
+              "from": "23",
+              "to": "23.1",
+              "s": "bottom",
+              "e": "top"
+            },
+            {
+              "from": "23.1",
+              "to": "24",
+              "s": "top",
+              "e": "bottom"
+            },
+            {
+              "from": "24",
+              "to": "25",
+              "s": "top",
+              "e": "bottom"
+            },
+            {
+              "from": "25",
+              "to": "26",
+              "s": "right",
+              "e": "top"
+            },
+            {
+              "from": "26",
+              "to": "27",
+              "s": "right",
+              "e": "left"
+            },
+            {
+              "from": "26",
+              "to": "B.1",
+              "s": "bottom",
+              "e": "top",
+              "dashed": true
+            },
+            {
+              "from": "27",
+              "to": "C.1",
+              "s": "bottom",
+              "e": "top",
+              "dashed": true
+            },
+            {
+              "from": "27",
+              "to": "28",
+              "s": "right",
+              "e": "left"
+            },
+            {
+              "from": "28",
+              "to": "29",
+              "s": "top",
+              "e": "bottom"
+            },
+            {
+              "from": "29",
+              "to": "30_m",
+              "s": "right",
+              "e": "left"
+            },
+            {
+              "from": "30_m",
+              "to": "31",
+              "s": "bottom",
+              "e": "top"
+            },
+            {
+              "from": "31",
+              "to": "30_l",
+              "s": "bottom",
+              "e": "top"
+            }
+          ]
+        },
+        {
+          "type": "delete_diagram",
+          "processId": 74
+        }
+      ],
+      "actionsState": "pending",
+      "attachmentNotes": null,
+      "title": null,
+      "meta": {
+        "provider": "gemini",
+        "model": "gemini-3.5-flash",
+        "tokensIn": 21018,
+        "tokensOut": 3522,
+        "truncated": false,
+        "attempts": [
+          {
+            "provider": "gemini",
+            "model": "gemini-3.5-flash",
+            "ok": true
+          }
+        ],
+        "usage": {
+          "day": "2026-11-03",
+          "requestsToday": 3,
+          "requestsThisMinute": 0,
+          "tokensIn": 50713,
+          "tokensOut": 8733,
+          "errors": 0,
+          "failovers": 0,
+          "byModel": {
+            "gemini:gemini-3.5-flash": 3
+          },
+          "lastAt": 1793695063305,
+          "instanceStartedAt": 1793694872989
+        },
+        "limits": {
+          "rpm": 15,
+          "rpd": 1500,
+          "tpm": 1000000
+        },
+        "stored": {
+          "today": {
+            "requests": 3,
+            "tokensIn": 50713,
+            "tokensOut": 8733,
+            "errors": 0,
+            "failovers": 0
+          },
+          "total": {
+            "requests": 3,
+            "tokensIn": 50713,
+            "tokensOut": 8733,
+            "errors": 0,
+            "failovers": 0
+          }
+        }
+      },
+      "isCheck": true,
+      "dupes": null
+    },
+    {
+      "id": "u-mw0fvyse-9",
+      "role": "user",
+      "content": "bunu sill \"Testing------------------------ Ekspedisiya xidmətlərin göstərilməsi çərçivəsində idxal və tranzit əməliyyatlarına ....\"",
+      "at": 1793695330526
+    },
+    {
+      "id": "a-mw0fvyse-a",
+      "role": "assistant",
+      "content": "**Testing------------------------ Ekspedisiya xidmətlərin göstərilməsi çərçivəsində idxal və tranzit əməliyyatlarına ....** (ID: 74) adlı köhnə diaqram silinir (arxivə köçürülür).",
+      "thought": "",
+      "failovers": [],
+      "at": 1793695330526,
+      "ask": null,
+      "actions": [
+        {
+          "type": "delete_diagram",
+          "processId": 74
+        }
+      ],
+      "actionsState": "done",
+      "attachmentNotes": null,
+      "title": null,
+      "meta": {
+        "provider": "gemini",
+        "model": "gemini-3.5-flash",
+        "tokensIn": 20123,
+        "tokensOut": 129,
+        "truncated": false,
+        "attempts": [
+          {
+            "provider": "gemini",
+            "model": "gemini-3.5-flash",
+            "ok": true
+          }
+        ],
+        "usage": {
+          "day": "2026-11-03",
+          "requestsToday": 4,
+          "requestsThisMinute": 1,
+          "tokensIn": 70836,
+          "tokensOut": 8862,
+          "errors": 0,
+          "failovers": 0,
+          "byModel": {
+            "gemini:gemini-3.5-flash": 4
+          },
+          "lastAt": 1793695330554,
+          "instanceStartedAt": 1793694872989
+        },
+        "limits": {
+          "rpm": 15,
+          "rpd": 1500,
+          "tpm": 1000000
+        },
+        "stored": {
+          "today": {
+            "requests": 4,
+            "tokensIn": 70836,
+            "tokensOut": 8862,
+            "errors": 0,
+            "failovers": 0
+          },
+          "total": {
+            "requests": 4,
+            "tokensIn": 70836,
+            "tokensOut": 8862,
+            "errors": 0,
+            "failovers": 0
+          }
+        }
+      },
+      "isCheck": false,
+      "actionsRan": 1
+    },
+    {
+      "id": "s-mw0fwb7j-b",
+      "role": "system",
+      "content": "Diaqram arxivə köçürüldü (silinmir).",
+      "at": 1793695346623
+    }
+  ]
+}

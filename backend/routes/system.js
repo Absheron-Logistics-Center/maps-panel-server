@@ -12,6 +12,7 @@ import {
   startInstall, startRollback, isVercel, supervised, isRunning
 } from '../services/updater.js';
 import { forUser, switchUser, setAuto, listUi, enabled as uiEnabled } from '../services/uiVersions.js';
+import { githubInfo, saveGithubConfig, pushToGithub } from '../services/githubPush.js';
 
 const router = Router();
 const bootedAt = new Date().toISOString();
@@ -38,6 +39,25 @@ const wrap = fn => async (req, res, next) => {
   try { await fn(req, res); }
   catch (e) { if (e.status) return res.status(e.status).json({ error: e.message }); next(e); }
 };
+
+// GitHub: send this server's project (code + data/) to the repo as one commit.
+//   GET  /api/system/github          state: repo, branch, last push, progress (never the token)
+//   POST /api/system/github/config   developer: { token?, repo?, branch? }
+//   POST /api/system/github/push     developer: { message? } starts it; GET above shows progress
+router.get('/github', wrap(async (_req, res) => {
+  res.setHeader('Cache-Control', 'no-store');
+  res.json({ ...githubInfo(), where: isVercel ? 'vercel' : 'server' });
+}));
+router.post('/github/config', express.json({ limit: '20kb' }), wrap(async (req, res) => {
+  if (isVercel) return res.status(400).json({ error: 'Bu yalnız öz serverinizdə işləyir.' });
+  res.json(saveGithubConfig(req.body || {}));
+}));
+router.post('/github/push', express.json({ limit: '20kb' }), wrap(async (req, res) => {
+  if (isVercel) return res.status(400).json({ error: 'Bu yalnız öz serverinizdə işləyir (Vercel-də data faylları yoxdur).' });
+  const p = pushToGithub({ message: req.body?.message, who: req.user?.name || req.user?.username });
+  p.catch(() => { /* kept in lastError, shown by GET /github */ });
+  res.status(202).json({ started: true });
+}));
 
 router.get('/update', wrap(async (_req, res) => {
   const [pending, status, history] = await Promise.all([

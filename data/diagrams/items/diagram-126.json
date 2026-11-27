@@ -1,0 +1,493 @@
+{
+  "id": 126,
+  "title": "SATIŞ SONRASI XİDMƏT VƏ MÜŞTƏRİ MÜRACİƏTLƏRİNİN İDARƏ EDİLMƏSİ",
+  "subtitle": "ALM-İMS-BD-003",
+  "width": 6120,
+  "height": 900,
+  "lanes": [
+    {
+      "id": "lane-1794661111580-0",
+      "label": "Ölkədaxili logistika şöbəsi",
+      "y": 20,
+      "h": 390
+    },
+    {
+      "id": "lane-1794661111580-1",
+      "label": "Aidiyyəti struktur bölmə",
+      "y": 410,
+      "h": 160
+    }
+  ],
+  "nodes": [
+    {
+      "id": 1,
+      "type": "pill",
+      "style": "solid",
+      "x": 100,
+      "y": 60,
+      "laneId": "lane-1794661111580-0",
+      "w": 260,
+      "h": 70,
+      "text": "Xidmət göstərilmiş müştəri ilə əlaqə saxlanılır.",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 2,
+      "type": "rect",
+      "style": "solid",
+      "x": 110,
+      "y": 170,
+      "laneId": "lane-1794661111580-0",
+      "w": 240,
+      "h": 70,
+      "text": "Müştərinin xidmət barədə rəyi və müraciəti qəbul edilir.",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 3,
+      "type": "rect",
+      "style": "solid",
+      "x": 100,
+      "y": 280,
+      "laneId": "lane-1794661111580-0",
+      "w": 260,
+      "h": 70,
+      "text": "Müştərinin məlumatları və müraciətin mövzusu qeyd edilir.",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 4,
+      "type": "rect",
+      "style": "solid",
+      "x": 460,
+      "y": 50,
+      "laneId": "lane-1794661111580-0",
+      "w": 250,
+      "h": 80,
+      "text": "Müraciət sorğu, irad və ya şikayət kimi təsnif edilir.",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 5,
+      "type": "rect",
+      "style": "solid",
+      "x": 465,
+      "y": 160,
+      "laneId": "lane-1794661111580-0",
+      "w": 240,
+      "h": 80,
+      "text": "Müraciət qeydiyyata alınır.",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 6,
+      "type": "rect",
+      "style": "solid",
+      "x": 465,
+      "y": 280,
+      "laneId": "lane-1794661111580-0",
+      "w": 240,
+      "h": 70,
+      "text": "Müraciətin aid olduğu xidmət və əməliyyat dəqiqləşdirilir.",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 7,
+      "type": "diamond",
+      "style": "solid",
+      "x": 840,
+      "y": 20,
+      "laneId": "lane-1794661111580-0",
+      "w": 240,
+      "h": 200,
+      "text": "Araşdırmaya digər struktur bölmənin cəlbi lazımdırmı?",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": "8.1",
+      "type": "rect",
+      "style": "solid",
+      "x": 830,
+      "y": 280,
+      "laneId": "lane-1794661111580-0",
+      "w": 260,
+      "h": 80,
+      "text": "Araşdırmanı aparacaq aidiyyəti struktur bölmə müəyyən edilir.",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": "8.2",
+      "type": "rect",
+      "style": "solid",
+      "x": 1200,
+      "y": 280,
+      "laneId": "lane-1794661111580-0",
+      "w": 250,
+      "h": 80,
+      "text": "Müraciət araşdırılmaq üçün həmin bölməyə göndərilir.",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": "8.3",
+      "type": "rect",
+      "style": "solid",
+      "x": 1470,
+      "y": 450,
+      "laneId": "lane-1794661111580-1",
+      "w": 300,
+      "h": 80,
+      "text": "Müraciət araşdırılır və nəticə Ölkədaxili logistika şöbəsinə bildirilir.",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 9,
+      "type": "rect",
+      "style": "solid",
+      "x": 1480,
+      "y": 84,
+      "laneId": "lane-1794661111580-0",
+      "w": 280,
+      "h": 70,
+      "text": "Müştəriyə veriləcək cavab hazırlanır.",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 10,
+      "type": "rect",
+      "style": "solid",
+      "x": 1890,
+      "y": 84,
+      "laneId": "lane-1794661111580-0",
+      "w": 240,
+      "h": 70,
+      "text": "Müraciətin icra vəziyyəti qeydiyyatda yenilənir.",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 11,
+      "type": "rect",
+      "style": "solid",
+      "x": 1890,
+      "y": 200,
+      "laneId": "lane-1794661111580-0",
+      "w": 240,
+      "h": 70,
+      "text": "Müştərinin verilən cavabla bağlı rəyi alınır.",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 12,
+      "type": "rect",
+      "style": "solid",
+      "x": 1890,
+      "y": 310,
+      "laneId": "lane-1794661111580-0",
+      "w": 240,
+      "h": 80,
+      "text": "Müraciətin yekun nəticəsi qeydiyyatda saxlanılır.",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 13,
+      "type": "rect",
+      "style": "solid",
+      "x": 2290,
+      "y": 70,
+      "laneId": "lane-1794661111580-0",
+      "w": 240,
+      "h": 70,
+      "text": "Müştəri rəyləri, iradlar və şikayətlər ümumiləşdirilir.",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 14,
+      "type": "rect",
+      "style": "solid",
+      "x": 2290,
+      "y": 180,
+      "laneId": "lane-1794661111580-0",
+      "w": 240,
+      "h": 80,
+      "text": "Təkrarlanan problemlər müəyyən edilir və səbəbləri təhlil olunur.",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 15,
+      "type": "pill",
+      "style": "solid",
+      "x": 2280,
+      "y": 310,
+      "laneId": "lane-1794661111580-0",
+      "w": 260,
+      "h": 70,
+      "text": "Xidmət keyfiyyətini artırmaq üçün təkliflər hazırlanır.",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    }
+  ],
+  "edges": [
+    {
+      "from": 1,
+      "to": 2,
+      "s": "bottom",
+      "e": "top",
+      "dashed": false,
+      "via": [
+        {
+          "x": 388,
+          "y": 155
+        },
+        {
+          "x": 442,
+          "y": 155
+        }
+      ],
+      "viaFor": "110,120,260,70|460,120,240,70|right|left"
+    },
+    {
+      "from": 6,
+      "to": 7,
+      "s": "right",
+      "e": "left",
+      "dashed": false,
+      "via": [
+        {
+          "x": 2038,
+          "y": 155
+        },
+        {
+          "x": 2095,
+          "y": 155
+        }
+      ],
+      "viaFor": "1780,120,240,70|2110,60,160,190|right|left"
+    },
+    {
+      "from": 7,
+      "to": "8.1",
+      "s": "bottom",
+      "e": "top",
+      "dashed": false,
+      "via": [
+        {
+          "x": 2190,
+          "y": 264
+        },
+        {
+          "x": 2190,
+          "y": 350
+        },
+        {
+          "x": 2342,
+          "y": 350
+        }
+      ],
+      "viaFor": "2110,60,160,190|2360,310,240,80|bottom|left",
+      "label": "Bəli"
+    },
+    {
+      "from": 7,
+      "to": 9,
+      "s": "right",
+      "e": "left",
+      "dashed": false,
+      "via": [
+        {
+          "x": 2285,
+          "y": 155
+        },
+        {
+          "x": 3332,
+          "y": 155
+        }
+      ],
+      "viaFor": "2110,60,160,190|3350,120,240,70|right|left",
+      "label": "Xeyr"
+    },
+    {
+      "from": "8.1",
+      "to": "8.2",
+      "s": "right",
+      "e": "left",
+      "dashed": false,
+      "via": [
+        {
+          "x": 2618,
+          "y": 350
+        },
+        {
+          "x": 2672,
+          "y": 350
+        }
+      ],
+      "viaFor": "2360,310,240,80|2690,315,240,70|right|left"
+    },
+    {
+      "from": "8.3",
+      "to": 9,
+      "s": "top",
+      "e": "bottom",
+      "dashed": false,
+      "via": [
+        {
+          "x": 3278,
+          "y": 510
+        },
+        {
+          "x": 3470,
+          "y": 510
+        },
+        {
+          "x": 3470,
+          "y": 208
+        }
+      ],
+      "viaFor": "3020,470,240,80|3350,120,240,70|right|bottom"
+    },
+    {
+      "from": 9,
+      "to": 10,
+      "s": "right",
+      "e": "left",
+      "dashed": false,
+      "via": [
+        {
+          "x": 3608,
+          "y": 155
+        },
+        {
+          "x": 3662,
+          "y": 155
+        }
+      ],
+      "viaFor": "3350,120,240,70|3680,120,240,70|right|left"
+    },
+    {
+      "from": 10,
+      "to": 11,
+      "s": "bottom",
+      "e": "top"
+    },
+    {
+      "from": 11,
+      "to": 12,
+      "s": "bottom",
+      "e": "top"
+    },
+    {
+      "from": 13,
+      "to": 14,
+      "s": "bottom",
+      "e": "top"
+    },
+    {
+      "from": 14,
+      "to": 15,
+      "s": "bottom",
+      "e": "top"
+    },
+    {
+      "from": 12,
+      "to": 13,
+      "s": "right",
+      "e": "left"
+    },
+    {
+      "from": 3,
+      "to": 4,
+      "s": "right",
+      "e": "left"
+    },
+    {
+      "from": 4,
+      "to": 5,
+      "s": "bottom",
+      "e": "top"
+    },
+    {
+      "from": 5,
+      "to": 6,
+      "s": "bottom",
+      "e": "top"
+    },
+    {
+      "from": 2,
+      "to": 3,
+      "s": "bottom",
+      "e": "top"
+    },
+    {
+      "from": "8.2",
+      "to": "8.3",
+      "s": "bottom",
+      "e": "left"
+    }
+  ]
+}

@@ -1,0 +1,1117 @@
+{
+  "id": 100,
+  "title": "Dəmir yolu ilə idxal olunan vaqon yüklərinin saxlanc anbarına boşaldılması və müştəriyə təhvil verilməsi iş axını",
+  "subtitle": "ALM-IMS-PRD-TRMNL-011",
+  "width": 3390,
+  "height": 2166,
+  "lanes": [
+    {
+      "id": "lane-1794312882624-0",
+      "label": "ADY",
+      "y": 20,
+      "h": 160
+    },
+    {
+      "id": "lane-1794312882624-1",
+      "label": "Manevra və planlama ofisi",
+      "y": 180,
+      "h": 300
+    },
+    {
+      "id": "lane-1794312882624-2",
+      "label": "Vahid Pəncərə departamenti",
+      "y": 480,
+      "h": 280
+    },
+    {
+      "id": "lane-1794312882624-3",
+      "label": "Müştəri",
+      "y": 760,
+      "h": 160
+    },
+    {
+      "id": "lane-1794312882624-4",
+      "label": "SƏO / Yük əməliyyatları şöbəsi",
+      "y": 920,
+      "h": 160
+    },
+    {
+      "id": "lane-1794312882624-5",
+      "label": "Anbar logistika şöbəsi",
+      "y": 1080,
+      "h": 320
+    },
+    {
+      "id": "lane-1794312882624-6",
+      "label": "DGK",
+      "y": 1400,
+      "h": 160
+    },
+    {
+      "id": "lane-1794312882624-7",
+      "label": "SƏO / Kran və əl yükü şöbəsi",
+      "y": 1560,
+      "h": 160
+    },
+    {
+      "id": "lane-1794312882624-8",
+      "label": "Əməliyyatların konfiqurasiyası və transformasiyası departamenti",
+      "y": 1720,
+      "h": 160
+    }
+  ],
+  "nodes": [
+    {
+      "id": 1,
+      "type": "pill",
+      "style": "solid",
+      "x": 110,
+      "y": 30,
+      "laneId": "lane-1794312882624-0",
+      "w": 260,
+      "h": 100,
+      "text": "Qatarın Abşeron yük dəmiryolu stansiyasından Mərkəzin qəbul-göndərmə parkına gətirilməsi",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 2,
+      "type": "rect",
+      "style": "solid",
+      "x": 110,
+      "y": 230,
+      "laneId": "lane-1794312882624-1",
+      "w": 260,
+      "h": 80,
+      "text": "Yükə dair sənədlərin qəbulu və hərəkət tərkibinin tormoz başmaqları ilə bərkidilməsi",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 3,
+      "type": "rect",
+      "style": "solid",
+      "x": 460,
+      "y": 235,
+      "laneId": "lane-1794312882624-1",
+      "w": 260,
+      "h": 70,
+      "text": "Natura vərəqəsinin tərtib edilməsi",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 4,
+      "type": "rect",
+      "style": "solid",
+      "x": 810,
+      "y": 220,
+      "laneId": "lane-1794312882624-1",
+      "w": 260,
+      "h": 100,
+      "text": "Kommersiya baxışının təşkil edilməsi və zəruri hallarda uyğunsuzluqların qeydiyyatının aparılması",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 5,
+      "type": "rect",
+      "style": "solid",
+      "x": 110,
+      "y": 385,
+      "laneId": "lane-1794312882624-1",
+      "w": 260,
+      "h": 70,
+      "text": "Sənədlərin VPD-yə təhvil verilməsi",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": "5.1",
+      "type": "subprocess",
+      "style": "stroke",
+      "x": 460,
+      "y": 380,
+      "laneId": "lane-1794312882624-1",
+      "w": 270,
+      "h": 80,
+      "text": "\"UDPAS\" proqramında vaqonlara dair müvafiq məlumatların daxil edilməsi",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": "5.2",
+      "type": "subprocess",
+      "style": "stroke",
+      "x": 810,
+      "y": 380,
+      "laneId": "lane-1794312882624-1",
+      "w": 260,
+      "h": 80,
+      "text": "Vaqonların aidiyyəti üzrə Mərkəzin terminal yollarına yerləşdirilməsi",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": "5.3",
+      "type": "subprocess",
+      "style": "stroke",
+      "x": 1160,
+      "y": 385,
+      "laneId": "lane-1794312882624-1",
+      "w": 260,
+      "h": 70,
+      "text": "Hərəkət tərkibinin tormoz başmaqların quraşdırılması",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": "5.3.1",
+      "type": "subprocess",
+      "style": "stroke",
+      "x": 1500,
+      "y": 970,
+      "laneId": "lane-1794312882624-4",
+      "w": 280,
+      "h": 70,
+      "text": "Vaqona vizual baxışın keçirilməsi",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 6,
+      "type": "rect",
+      "style": "solid",
+      "x": 110,
+      "y": 525,
+      "laneId": "lane-1794312882624-2",
+      "w": 260,
+      "h": 70,
+      "text": "Yükə dair sənədlərin qəbulu və çeşidlənməsi",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 7,
+      "type": "rect",
+      "style": "solid",
+      "x": 460,
+      "y": 520,
+      "laneId": "lane-1794312882624-2",
+      "w": 260,
+      "h": 80,
+      "text": "Sənədlərin emalı və müvafiq məlumatların \"UDPAS\" proqramına əlavə edilməsi",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": "7.1",
+      "type": "subprocess",
+      "style": "stroke",
+      "x": 810,
+      "y": 520,
+      "laneId": "lane-1794312882624-2",
+      "w": 260,
+      "h": 80,
+      "text": "SMGS yük nəqliyyat qaiməsinin 1-ci və 2-ci nüsxələrinin möhürlənməsi",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": "7.2",
+      "type": "subprocess",
+      "style": "stroke",
+      "x": 1160,
+      "y": 520,
+      "laneId": "lane-1794312882624-2",
+      "w": 260,
+      "h": 80,
+      "text": "SMGS yük nəqliyyat qaiməsinin 2-ci və 3-cü nüsxələrinin ADY-yə təhvil verilməsi",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 8,
+      "type": "rect",
+      "style": "solid",
+      "x": 110,
+      "y": 660,
+      "laneId": "lane-1794312882624-2",
+      "w": 260,
+      "h": 80,
+      "text": "Müştəri ilə əlaqə yaradılması və yükün Mərkəzə çatması barədə məlumat verilməsi",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 9,
+      "type": "rect",
+      "style": "solid",
+      "x": 460,
+      "y": 660,
+      "laneId": "lane-1794312882624-2",
+      "w": 260,
+      "h": 80,
+      "text": "Yükə dair sənədləri gömrük rəsmiləşdirilməsi məqsədilə müştəriyə təqdim edilməsi",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 11,
+      "type": "rect",
+      "style": "solid",
+      "x": 810,
+      "y": 660,
+      "laneId": "lane-1794312882624-2",
+      "w": 260,
+      "h": 80,
+      "text": "Cəmiyyət tərəfindən göstəriləcək xidmətlərə dair sifariş sənədinin hazırlanması",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 13,
+      "type": "rect",
+      "style": "solid",
+      "x": 1160,
+      "y": 660,
+      "laneId": "lane-1794312882624-2",
+      "w": 260,
+      "h": 80,
+      "text": "Ödənişin qəbul edilməsi və müştərinin yükaşırma sahəsinə yönləndirilməsi",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 10,
+      "type": "rect",
+      "style": "solid",
+      "x": 460,
+      "y": 800,
+      "laneId": "lane-1794312882624-3",
+      "w": 260,
+      "h": 70,
+      "text": "Gömrük rəsmiləşdirilməsinin həyata keçirilməsi",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 12,
+      "type": "rect",
+      "style": "solid",
+      "x": 810,
+      "y": 800,
+      "laneId": "lane-1794312882624-3",
+      "w": 260,
+      "h": 70,
+      "text": "Ödənişin həyata keçirilməsi",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 14,
+      "type": "rect",
+      "style": "solid",
+      "x": 1160,
+      "y": 800,
+      "laneId": "lane-1794312882624-3",
+      "w": 260,
+      "h": 70,
+      "text": "Müvafiq yükaşırma sahəsinə yaxınlaşması",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 15,
+      "type": "rect",
+      "style": "solid",
+      "x": 1510,
+      "y": 1120,
+      "laneId": "lane-1794312882624-5",
+      "w": 280,
+      "h": 100,
+      "text": "Sənədlərin yoxlanılması və Cəmiyyət tərəfindən göstərilən xidmətlərə dair terminal rüsumların tam şəkildə ödənilməsinin nəzərdən keçirilməsi",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 16,
+      "type": "rect",
+      "style": "solid",
+      "x": 1510,
+      "y": 1280,
+      "laneId": "lane-1794312882624-5",
+      "w": 280,
+      "h": 100,
+      "text": "Vaqonun anbarın qarşısında olan dəmir yolu xəttinə gətirilməsi üçün Manevra və planlama ofisinə müraciətin edilməsi",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 17,
+      "type": "rect",
+      "style": "solid",
+      "x": 1880,
+      "y": 380,
+      "laneId": "lane-1794312882624-1",
+      "w": 280,
+      "h": 70,
+      "text": "Vaqonun müəyyən edilmiş dəmir yolu xəttinə manevr edilməsi",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 18,
+      "type": "rect",
+      "style": "solid",
+      "x": 1880,
+      "y": 1130,
+      "laneId": "lane-1794312882624-5",
+      "w": 280,
+      "h": 80,
+      "text": "DGK əməkdaşları ilə birgə vaqona baxışın keçirilməsi və yükün açılması",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": "18.1",
+      "type": "subprocess",
+      "style": "stroke",
+      "x": 1890,
+      "y": 1440,
+      "laneId": "lane-1794312882624-6",
+      "w": 260,
+      "h": 70,
+      "text": "Vaqona baxışın keçirilməsi və yükün açılması",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 19,
+      "type": "rect",
+      "style": "solid",
+      "x": 2280,
+      "y": 1130,
+      "laneId": "lane-1794312882624-5",
+      "w": 280,
+      "h": 80,
+      "text": "Yükün aşırılması üçün zəruri işçi qüvvəsi və texniki resursların cəlb edilməsi",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 20,
+      "type": "rect",
+      "style": "solid",
+      "x": 2630,
+      "y": 1610,
+      "laneId": "lane-1794312882624-7",
+      "w": 260,
+      "h": 80,
+      "text": "Yükaşırma əməliyyatının icra edilməsi (yükün anbarın müəyyən edilmiş ərazisinə boşaldılması)",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 21,
+      "type": "rect",
+      "style": "solid",
+      "x": 2630,
+      "y": 1440,
+      "laneId": "lane-1794312882624-6",
+      "w": 260,
+      "h": 70,
+      "text": "Boşaldılmış yüklərin nəzərdən keçirilməsi",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 22,
+      "type": "rect",
+      "style": "solid",
+      "x": 2630,
+      "y": 1140,
+      "laneId": "lane-1794312882624-5",
+      "w": 260,
+      "h": 80,
+      "text": "Boş vaqonun götürülməsi üçün Manevra və planlama ofisinə müraciətin edilməsi",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": "22.1",
+      "type": "subprocess",
+      "style": "stroke",
+      "x": 2630,
+      "y": 375,
+      "laneId": "lane-1794312882624-1",
+      "w": 260,
+      "h": 70,
+      "text": "Vaqonun təyinata uyğun olaraq daşınması",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": "22.2",
+      "type": "subprocess",
+      "style": "stroke",
+      "x": 2630,
+      "y": 250,
+      "laneId": "lane-1794312882624-1",
+      "w": 260,
+      "h": 70,
+      "text": "Vaqona vizual baxışın keçirilməsi",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 23,
+      "type": "rect",
+      "style": "solid",
+      "x": 3010,
+      "y": 1770,
+      "laneId": "lane-1794312882624-8",
+      "w": 260,
+      "h": 70,
+      "text": "Həyata keçirilmiş işlərə dair “sifariş” sənədinin yazılması",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 24,
+      "type": "rect",
+      "style": "solid",
+      "x": 3320,
+      "y": 1765,
+      "laneId": "lane-1794312882624-8",
+      "w": 260,
+      "h": 80,
+      "text": "Yüklərin anbara qəbuluna dair \"WMS\"-də qeydlərin aparılması (mal ehtiyatın yaranması)",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 25,
+      "type": "pill",
+      "style": "solid",
+      "x": 3620,
+      "y": 1760,
+      "laneId": "lane-1794312882624-8",
+      "w": 260,
+      "h": 90,
+      "text": "\"mal qəbulu\" və \"mal ehtiyatı\" sənədlərinin müştəriyə təqdim edilməsi",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    }
+  ],
+  "edges": [
+    {
+      "from": 1,
+      "to": 2,
+      "s": "bottom",
+      "e": "top",
+      "dashed": false,
+      "via": [
+        {
+          "x": 442,
+          "y": 110
+        },
+        {
+          "x": 388,
+          "y": 110
+        },
+        {
+          "x": 388,
+          "y": 232
+        },
+        {
+          "x": 240,
+          "y": 232
+        }
+      ],
+      "viaFor": "460,60,260,100|110,250,260,80|left|top"
+    },
+    {
+      "from": 2,
+      "to": 3,
+      "s": "right",
+      "e": "left",
+      "dashed": false,
+      "via": [
+        {
+          "x": 388,
+          "y": 290
+        },
+        {
+          "x": 442,
+          "y": 290
+        }
+      ],
+      "viaFor": "110,250,260,80|460,255,260,70|right|left"
+    },
+    {
+      "from": 3,
+      "to": 4,
+      "s": "right",
+      "e": "left",
+      "dashed": false,
+      "via": [
+        {
+          "x": 738,
+          "y": 290
+        },
+        {
+          "x": 792,
+          "y": 290
+        }
+      ],
+      "viaFor": "460,255,260,70|810,240,260,100|right|left"
+    },
+    {
+      "from": 5,
+      "to": "5.1",
+      "s": "right",
+      "e": "left",
+      "dashed": true,
+      "via": [
+        {
+          "x": 388,
+          "y": 440
+        },
+        {
+          "x": 442,
+          "y": 440
+        }
+      ],
+      "viaFor": "110,405,260,70|460,400,260,80|right|left"
+    },
+    {
+      "from": "5.1",
+      "to": "5.2",
+      "s": "right",
+      "e": "left",
+      "dashed": true,
+      "via": [
+        {
+          "x": 738,
+          "y": 440
+        },
+        {
+          "x": 792,
+          "y": 440
+        }
+      ],
+      "viaFor": "460,400,260,80|810,400,260,80|right|left"
+    },
+    {
+      "from": "5.2",
+      "to": "5.3",
+      "s": "right",
+      "e": "left",
+      "dashed": true,
+      "via": [
+        {
+          "x": 1088,
+          "y": 440
+        },
+        {
+          "x": 1142,
+          "y": 440
+        }
+      ],
+      "viaFor": "810,400,260,80|1160,405,260,70|right|left"
+    },
+    {
+      "from": "5.3",
+      "to": "5.3.1",
+      "s": "right",
+      "e": "top",
+      "dashed": true,
+      "via": [
+        {
+          "x": 1438,
+          "y": 440
+        },
+        {
+          "x": 1492,
+          "y": 440
+        },
+        {
+          "x": 1492,
+          "y": 1185
+        }
+      ],
+      "viaFor": "1160,405,260,70|1510,1150,280,70|right|left"
+    },
+    {
+      "from": 5,
+      "to": 6,
+      "s": "bottom",
+      "e": "top",
+      "dashed": false,
+      "via": [
+        {
+          "x": 240,
+          "y": 493
+        },
+        {
+          "x": 240,
+          "y": 677
+        }
+      ],
+      "viaFor": "110,405,260,70|110,695,260,70|bottom|top"
+    },
+    {
+      "from": 6,
+      "to": 7,
+      "s": "right",
+      "e": "left",
+      "dashed": false,
+      "via": [
+        {
+          "x": 388,
+          "y": 730
+        },
+        {
+          "x": 442,
+          "y": 730
+        }
+      ],
+      "viaFor": "110,695,260,70|460,690,260,80|right|left"
+    },
+    {
+      "from": 7,
+      "to": "7.1",
+      "s": "right",
+      "e": "left",
+      "dashed": true,
+      "via": [
+        {
+          "x": 738,
+          "y": 730
+        },
+        {
+          "x": 792,
+          "y": 730
+        }
+      ],
+      "viaFor": "460,690,260,80|810,690,260,80|right|left"
+    },
+    {
+      "from": "7.1",
+      "to": "7.2",
+      "s": "right",
+      "e": "left",
+      "dashed": true,
+      "via": [
+        {
+          "x": 1088,
+          "y": 730
+        },
+        {
+          "x": 1142,
+          "y": 730
+        }
+      ],
+      "viaFor": "810,690,260,80|1160,690,260,80|right|left"
+    },
+    {
+      "from": 8,
+      "to": 9,
+      "s": "right",
+      "e": "left",
+      "dashed": false,
+      "via": [
+        {
+          "x": 388,
+          "y": 870
+        },
+        {
+          "x": 442,
+          "y": 870
+        }
+      ],
+      "viaFor": "110,830,260,80|460,830,260,80|right|left"
+    },
+    {
+      "from": 9,
+      "to": 10,
+      "s": "bottom",
+      "e": "top",
+      "dashed": false,
+      "via": [
+        {
+          "x": 590,
+          "y": 928
+        },
+        {
+          "x": 590,
+          "y": 972
+        }
+      ],
+      "viaFor": "460,830,260,80|460,990,260,70|bottom|top"
+    },
+    {
+      "from": 10,
+      "to": 11,
+      "s": "right",
+      "e": "left",
+      "dashed": false,
+      "via": [
+        {
+          "x": 738,
+          "y": 1025
+        },
+        {
+          "x": 792,
+          "y": 1025
+        },
+        {
+          "x": 792,
+          "y": 870
+        }
+      ],
+      "viaFor": "460,990,260,70|810,830,260,80|right|left"
+    },
+    {
+      "from": 11,
+      "to": 12,
+      "s": "bottom",
+      "e": "top",
+      "dashed": false,
+      "via": [
+        {
+          "x": 940,
+          "y": 928
+        },
+        {
+          "x": 940,
+          "y": 972
+        }
+      ],
+      "viaFor": "810,830,260,80|810,990,260,70|bottom|top"
+    },
+    {
+      "from": 12,
+      "to": 13,
+      "s": "right",
+      "e": "left",
+      "dashed": false,
+      "via": [
+        {
+          "x": 1088,
+          "y": 1025
+        },
+        {
+          "x": 1142,
+          "y": 1025
+        },
+        {
+          "x": 1142,
+          "y": 870
+        }
+      ],
+      "viaFor": "810,990,260,70|1160,830,260,80|right|left"
+    },
+    {
+      "from": 13,
+      "to": 14,
+      "s": "bottom",
+      "e": "top",
+      "dashed": false,
+      "via": [
+        {
+          "x": 1290,
+          "y": 928
+        },
+        {
+          "x": 1290,
+          "y": 972
+        }
+      ],
+      "viaFor": "1160,830,260,80|1160,990,260,70|bottom|top"
+    },
+    {
+      "from": 14,
+      "to": 15,
+      "s": "bottom",
+      "e": "left",
+      "dashed": false,
+      "via": [
+        {
+          "x": 1290,
+          "y": 1078
+        },
+        {
+          "x": 1290,
+          "y": 1360
+        },
+        {
+          "x": 1492,
+          "y": 1360
+        }
+      ],
+      "viaFor": "1160,990,260,70|1510,1310,280,100|bottom|left"
+    },
+    {
+      "from": 15,
+      "to": 16,
+      "s": "bottom",
+      "e": "top",
+      "dashed": false,
+      "via": [
+        {
+          "x": 1650,
+          "y": 1428
+        },
+        {
+          "x": 1650,
+          "y": 1452
+        }
+      ],
+      "viaFor": "1510,1310,280,100|1510,1470,280,100|bottom|top"
+    },
+    {
+      "from": 21,
+      "to": 22,
+      "s": "top",
+      "e": "bottom",
+      "dashed": false,
+      "via": [
+        {
+          "x": 2360,
+          "y": 1632
+        },
+        {
+          "x": 2360,
+          "y": 1578
+        }
+      ],
+      "viaFor": "2230,1650,260,70|2230,1480,260,80|top|bottom"
+    },
+    {
+      "from": 22,
+      "to": "22.1",
+      "s": "top",
+      "e": "bottom",
+      "dashed": true,
+      "via": [
+        {
+          "x": 2360,
+          "y": 1462
+        },
+        {
+          "x": 2360,
+          "y": 343
+        }
+      ],
+      "viaFor": "2230,1480,260,80|2230,255,260,70|top|bottom"
+    },
+    {
+      "from": 23,
+      "to": 24,
+      "s": "right",
+      "e": "left",
+      "dashed": false,
+      "via": [
+        {
+          "x": 2508,
+          "y": 2015
+        },
+        {
+          "x": 2562,
+          "y": 2015
+        }
+      ],
+      "viaFor": "2230,1980,260,70|2580,1975,260,80|right|left"
+    },
+    {
+      "from": 24,
+      "to": 25,
+      "s": "right",
+      "e": "left",
+      "dashed": false,
+      "via": [
+        {
+          "x": 2858,
+          "y": 2015
+        },
+        {
+          "x": 2912,
+          "y": 2015
+        }
+      ],
+      "viaFor": "2580,1975,260,80|2930,1970,260,90|right|left"
+    },
+    {
+      "from": 4,
+      "to": 5,
+      "s": "bottom",
+      "e": "top"
+    },
+    {
+      "from": 7,
+      "to": 8,
+      "s": "bottom",
+      "e": "top"
+    },
+    {
+      "from": 16,
+      "to": 17,
+      "s": "right",
+      "e": "left"
+    },
+    {
+      "from": 17,
+      "to": 18,
+      "s": "bottom",
+      "e": "top"
+    },
+    {
+      "from": 18,
+      "to": "18.1",
+      "s": "bottom",
+      "e": "top"
+    },
+    {
+      "from": "22.1",
+      "to": "22.2",
+      "s": "top",
+      "e": "bottom",
+      "dashed": true
+    },
+    {
+      "from": 21,
+      "to": 23,
+      "s": "right",
+      "e": "left"
+    },
+    {
+      "from": "22.2",
+      "to": 23,
+      "s": "right",
+      "e": "top",
+      "dashed": true
+    },
+    {
+      "from": 18,
+      "to": 19,
+      "s": "right",
+      "e": "left"
+    },
+    {
+      "from": 19,
+      "to": 20,
+      "s": "bottom",
+      "e": "left"
+    },
+    {
+      "from": 20,
+      "to": 21,
+      "s": "top",
+      "e": "bottom"
+    }
+  ]
+}

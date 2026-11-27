@@ -1,0 +1,512 @@
+{
+  "id": 125,
+  "title": "YIĞIM VƏ KONSOLİDASİYA ƏMƏLİYYATLARININ TƏŞKİLİ",
+  "subtitle": "ALM-İMS-BD-002",
+  "width": 5540,
+  "height": 900,
+  "lanes": [
+    {
+      "id": "lane-1794660826411-0",
+      "label": "Ölkədaxili logistika şöbəsi",
+      "y": 20,
+      "h": 450
+    },
+    {
+      "id": "lane-1794660826411-1",
+      "label": "Maliyyə departamenti / Mühasibatlıq şöbəsi",
+      "y": 470,
+      "h": 160
+    }
+  ],
+  "nodes": [
+    {
+      "id": 1,
+      "type": "pill",
+      "style": "solid",
+      "x": 110,
+      "y": 135,
+      "laneId": "lane-1794660826411-0",
+      "w": 260,
+      "h": 90,
+      "text": "Mühasibatlıqdan müştərilər üzrə açıq fakturalar və borc qalıqları alınır.",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 2,
+      "type": "rect",
+      "style": "solid",
+      "x": 460,
+      "y": 140,
+      "laneId": "lane-1794660826411-0",
+      "w": 240,
+      "h": 80,
+      "text": "Müştərilər üzrə borc məbləğləri və açıq fakturalar yoxlanılır.",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 3,
+      "type": "rect",
+      "style": "solid",
+      "x": 460,
+      "y": 250,
+      "laneId": "lane-1794660826411-0",
+      "w": 240,
+      "h": 80,
+      "text": "Müqavilələrdə göstərilən ödəniş müddətləri dəqiqləşdirilir.",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 4,
+      "type": "rect",
+      "style": "solid",
+      "x": 460,
+      "y": 365,
+      "laneId": "lane-1794660826411-0",
+      "w": 240,
+      "h": 70,
+      "text": "Fakturaların son ödəniş tarixləri müəyyən edilir.",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 5,
+      "type": "rect",
+      "style": "solid",
+      "x": 720,
+      "y": 500,
+      "laneId": "lane-1794660826411-1",
+      "w": 240,
+      "h": 80,
+      "text": "Müştərilər üzrə daxil olmuş ödənişlər barədə məlumat təqdim edilir.",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 6,
+      "type": "rect",
+      "style": "solid",
+      "x": 720,
+      "y": 135,
+      "laneId": "lane-1794660826411-0",
+      "w": 240,
+      "h": 70,
+      "text": "Ödəniş tarixi keçən və bağlanmamış fakturalar ayrılır.",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 7,
+      "type": "diamond",
+      "style": "solid",
+      "x": 1070,
+      "y": 70,
+      "laneId": "lane-1794660826411-0",
+      "w": 200,
+      "h": 200,
+      "text": "Vaxtı keçmiş ödənilməmiş borcun olub-olmadığı yoxlanılır.",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": "8.1",
+      "type": "rect",
+      "style": "solid",
+      "x": 1050,
+      "y": 350,
+      "laneId": "lane-1794660826411-0",
+      "w": 240,
+      "h": 80,
+      "text": "Müştərinin borc məbləği və gecikmiş fakturaları xatırlatmada göstərilir.",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": "8.2",
+      "type": "rect",
+      "style": "solid",
+      "x": 1450,
+      "y": 220,
+      "laneId": "lane-1794660826411-0",
+      "w": 240,
+      "h": 80,
+      "text": "Ödəniş xatırlatması e-poçt və ya digər əlaqə vasitəsi ilə göndərilir.",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": "8.3",
+      "type": "rect",
+      "style": "solid",
+      "x": 1450,
+      "y": 340,
+      "laneId": "lane-1794660826411-0",
+      "w": 240,
+      "h": 70,
+      "text": "Müştərinin cavabı və bildirdiyi ödəniş məlumatı qeyd edilir.",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": "8.4",
+      "type": "rect",
+      "style": "solid",
+      "x": 1760,
+      "y": 340,
+      "laneId": "lane-1794660826411-0",
+      "w": 240,
+      "h": 70,
+      "text": "Borcun vəziyyəti Maliyyə departamenti ilə dəqiqləşdirilir.",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": "8.5",
+      "type": "rect",
+      "style": "solid",
+      "x": 1760,
+      "y": 510,
+      "laneId": "lane-1794660826411-1",
+      "w": 240,
+      "h": 70,
+      "text": "Son daxil olan ödənişlərin məbləği və tarixi təsdiqlənir.",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": "8.6",
+      "type": "rect",
+      "style": "solid",
+      "x": 2100,
+      "y": 230,
+      "laneId": "lane-1794660826411-0",
+      "w": 240,
+      "h": 70,
+      "text": "Təsdiqlənmiş ödənişlər nəzərə alınaraq borc qalığı yenilənir.",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 9,
+      "type": "diamond",
+      "style": "solid",
+      "x": 2400,
+      "y": 60,
+      "laneId": "lane-1794660826411-0",
+      "w": 270,
+      "h": 240,
+      "text": "Müştəridən faktura üzrə izah sorğusu daxil olub-olmadığı yoxlanılır.",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": "10.1",
+      "type": "rect",
+      "style": "solid",
+      "x": 2410,
+      "y": 360,
+      "laneId": "lane-1794660826411-0",
+      "w": 250,
+      "h": 90,
+      "text": "Sorğuya aid fakturada göstərilən xidmətlər yoxlanılır.",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": "10.2",
+      "type": "rect",
+      "style": "solid",
+      "x": 2820,
+      "y": 210,
+      "laneId": "lane-1794660826411-0",
+      "w": 240,
+      "h": 80,
+      "text": "Faktura məbləğlərinin hansı xidmət və əməliyyatlara aid olduğu dəqiqləşdirilir.",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": "10.3",
+      "type": "rect",
+      "style": "solid",
+      "x": 2820,
+      "y": 340,
+      "laneId": "lane-1794660826411-0",
+      "w": 240,
+      "h": 70,
+      "text": "Faktura məbləğləri müştəriyə sadə şəkildə izah edilir.",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 11,
+      "type": "pill",
+      "style": "solid",
+      "x": 3150,
+      "y": 145,
+      "laneId": "lane-1794660826411-0",
+      "w": 260,
+      "h": 70,
+      "text": "Son borc qalığı qeyd edilir və növbəti izləmə üçün saxlanılır.",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    }
+  ],
+  "edges": [
+    {
+      "from": 1,
+      "to": 2,
+      "s": "right",
+      "e": "left",
+      "dashed": false,
+      "via": [
+        {
+          "x": 388,
+          "y": 180
+        },
+        {
+          "x": 442,
+          "y": 180
+        }
+      ],
+      "viaFor": "110,135,260,90|460,140,240,80|right|left"
+    },
+    {
+      "from": 6,
+      "to": 7,
+      "s": "right",
+      "e": "left",
+      "dashed": false,
+      "via": [
+        {
+          "x": 2038,
+          "y": 180
+        },
+        {
+          "x": 2135,
+          "y": 180
+        }
+      ],
+      "viaFor": "1780,145,240,70|2150,75,160,210|right|left"
+    },
+    {
+      "from": 7,
+      "to": "8.1",
+      "s": "bottom",
+      "e": "top",
+      "dashed": false,
+      "via": [
+        {
+          "x": 2230,
+          "y": 299
+        },
+        {
+          "x": 2230,
+          "y": 342
+        }
+      ],
+      "viaFor": "2150,75,160,210|2110,360,240,80|bottom|top",
+      "label": "Bəli"
+    },
+    {
+      "from": "8.1",
+      "to": "8.2",
+      "s": "right",
+      "e": "left",
+      "dashed": false,
+      "via": [
+        {
+          "x": 2368,
+          "y": 400
+        },
+        {
+          "x": 2422,
+          "y": 400
+        }
+      ],
+      "viaFor": "2110,360,240,80|2440,360,240,80|right|left"
+    },
+    {
+      "from": "8.5",
+      "to": "8.6",
+      "s": "right",
+      "e": "bottom",
+      "dashed": false,
+      "via": [
+        {
+          "x": 3688,
+          "y": 560
+        },
+        {
+          "x": 3742,
+          "y": 560
+        },
+        {
+          "x": 3742,
+          "y": 400
+        }
+      ],
+      "viaFor": "3430,525,240,70|3760,365,240,70|right|left"
+    },
+    {
+      "from": "10.3",
+      "to": 11,
+      "s": "right",
+      "e": "bottom",
+      "dashed": false,
+      "via": [
+        {
+          "x": 5008,
+          "y": 400
+        },
+        {
+          "x": 5210,
+          "y": 400
+        },
+        {
+          "x": 5210,
+          "y": 233
+        }
+      ],
+      "viaFor": "4750,365,240,70|5080,145,260,70|right|bottom"
+    },
+    {
+      "from": 9,
+      "to": 11,
+      "s": "right",
+      "e": "left",
+      "dashed": false,
+      "label": "Xeyr"
+    },
+    {
+      "from": 2,
+      "to": 3,
+      "s": "bottom",
+      "e": "top"
+    },
+    {
+      "from": 3,
+      "to": 4,
+      "s": "bottom",
+      "e": "top"
+    },
+    {
+      "from": 4,
+      "to": 5,
+      "s": "bottom",
+      "e": "left"
+    },
+    {
+      "from": "8.4",
+      "to": "8.5",
+      "s": "bottom",
+      "e": "top"
+    },
+    {
+      "from": 5,
+      "to": 6,
+      "s": "top",
+      "e": "bottom"
+    },
+    {
+      "from": "8.2",
+      "to": "8.3",
+      "s": "bottom",
+      "e": "top"
+    },
+    {
+      "from": "8.3",
+      "to": "8.4",
+      "s": "right",
+      "e": "left"
+    },
+    {
+      "from": "10.2",
+      "to": "10.3",
+      "s": "bottom",
+      "e": "top"
+    },
+    {
+      "from": "10.1",
+      "to": "10.2",
+      "s": "right",
+      "e": "left"
+    },
+    {
+      "from": 9,
+      "to": "10.1",
+      "s": "bottom",
+      "e": "top",
+      "label": "Bəli"
+    },
+    {
+      "from": "8.6",
+      "to": 9,
+      "s": "top",
+      "e": "left"
+    },
+    {
+      "from": 7,
+      "to": 9,
+      "s": "top",
+      "e": "top",
+      "label": "Xeyr"
+    }
+  ]
+}

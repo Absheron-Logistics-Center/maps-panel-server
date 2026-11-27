@@ -1,0 +1,896 @@
+{
+  "id": 123,
+  "title": "Müqavilələrin idarə edilməsi prosesi",
+  "subtitle": "HD-01",
+  "width": 8520,
+  "height": 1120,
+  "lanes": [
+    {
+      "id": "lane-1794651134370-0",
+      "label": "Sifarişçi struktur vahid",
+      "y": 20,
+      "h": 160
+    },
+    {
+      "id": "lane-1794651134370-1",
+      "label": "Müqavilələr və korporativ işlər şöbəsi",
+      "y": 180,
+      "h": 410
+    },
+    {
+      "id": "lane-1794651134370-2",
+      "label": "Hüquqi təminat şöbəsi",
+      "y": 590,
+      "h": 160
+    },
+    {
+      "id": "lane-1794651134370-3",
+      "label": "Maliyyə departamenti",
+      "y": 750,
+      "h": 160
+    },
+    {
+      "id": "lane-1794651134370-4",
+      "label": "İdarə Heyətinin sədri",
+      "y": 910,
+      "h": 160
+    }
+  ],
+  "nodes": [
+    {
+      "id": 1,
+      "type": "pill",
+      "style": "solid",
+      "x": 110,
+      "y": 60,
+      "laneId": "lane-1794651134370-0",
+      "w": 260,
+      "h": 90,
+      "text": "Müqavilə və ya əlavə üzrə ehtiyacı müəyyən edir.",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 2,
+      "type": "rect",
+      "style": "solid",
+      "x": 460,
+      "y": 55,
+      "laneId": "lane-1794651134370-0",
+      "w": 240,
+      "h": 100,
+      "text": "Sorğunu və tələb olunan məlumatları təqdim edir.",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 3,
+      "type": "rect",
+      "style": "solid",
+      "x": 460,
+      "y": 200,
+      "laneId": "lane-1794651134370-1",
+      "w": 240,
+      "h": 120,
+      "text": "Sorğunu qeydiyyata alır və mövcud müqaviləni yoxlayır.",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 4,
+      "type": "rect",
+      "style": "solid",
+      "x": 460,
+      "y": 350,
+      "laneId": "lane-1794651134370-1",
+      "w": 240,
+      "h": 100,
+      "text": "Kontragent sənədlərini və rekvizitləri tamamlayır.",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 5,
+      "type": "diamond",
+      "style": "solid",
+      "x": 770,
+      "y": 295,
+      "laneId": "lane-1794651134370-1",
+      "w": 190,
+      "h": 210,
+      "text": "Dəyişdirilməmiş standart terminal müqaviləsidirmi?",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 6,
+      "type": "rect",
+      "style": "solid",
+      "x": 1050,
+      "y": 360,
+      "laneId": "lane-1794651134370-1",
+      "w": 240,
+      "h": 80,
+      "text": "Standart terminal müqaviləsini tərtib edir.",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 7,
+      "type": "rect",
+      "style": "solid",
+      "x": 1050,
+      "y": 490,
+      "laneId": "lane-1794651134370-1",
+      "w": 240,
+      "h": 80,
+      "text": "Digər müqavilə və ya əlavə layihəsini tərtib edir.",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 8,
+      "type": "rect",
+      "style": "solid",
+      "x": 1380,
+      "y": 350,
+      "laneId": "lane-1794651134370-1",
+      "w": 240,
+      "h": 100,
+      "text": "Müqavilə formasını və rekvizitləri yoxlayır.",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 9,
+      "type": "diamond",
+      "style": "solid",
+      "x": 1710,
+      "y": 250,
+      "laneId": "lane-1794651134370-1",
+      "w": 180,
+      "h": 150,
+      "text": "Kontragent forması və ya dəyişiklik təklifi varmı?",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 10,
+      "type": "rect",
+      "style": "solid",
+      "x": 1910,
+      "y": 630,
+      "laneId": "lane-1794651134370-2",
+      "w": 240,
+      "h": 80,
+      "text": "Layihəyə hüquqi baxış keçirir və rəy verir.",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 11,
+      "type": "rect",
+      "style": "solid",
+      "x": 1910,
+      "y": 60,
+      "laneId": "lane-1794651134370-0",
+      "w": 240,
+      "h": 80,
+      "text": "Kommersiya və icra şərtlərini razılaşdırır.",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 12,
+      "type": "diamond",
+      "style": "solid",
+      "x": 2170,
+      "y": 240,
+      "laneId": "lane-1794651134370-1",
+      "w": 180,
+      "h": 170,
+      "text": "Maliyyə şərtlərinə dəyişiklik varmı?",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 13,
+      "type": "rect",
+      "style": "solid",
+      "x": 2320,
+      "y": 790,
+      "laneId": "lane-1794651134370-3",
+      "w": 240,
+      "h": 70,
+      "text": "Dəyişən maliyyə şərtlərinə rəy verir.",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 14,
+      "type": "rect",
+      "style": "solid",
+      "x": 2520,
+      "y": 290,
+      "laneId": "lane-1794651134370-1",
+      "w": 240,
+      "h": 80,
+      "text": "Rəyləri birləşdirir və yekun mətni razılaşdırır.",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 15,
+      "type": "rect",
+      "style": "solid",
+      "x": 2870,
+      "y": 290,
+      "laneId": "lane-1794651134370-1",
+      "w": 240,
+      "h": 80,
+      "text": "Müqaviləni kontragentlə yekun razılaşdırır.",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 16,
+      "type": "diamond",
+      "style": "solid",
+      "x": 3210,
+      "y": 250,
+      "laneId": "lane-1794651134370-1",
+      "w": 160,
+      "h": 160,
+      "text": "Sənəd üçün viza tələb olunurmu?",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 17,
+      "type": "rect",
+      "style": "solid",
+      "x": 3420,
+      "y": 630,
+      "laneId": "lane-1794651134370-2",
+      "w": 240,
+      "h": 80,
+      "text": "Tələb olunan vizaları rəsmiləşdirir.",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 18,
+      "type": "rect",
+      "style": "solid",
+      "x": 3640,
+      "y": 285,
+      "laneId": "lane-1794651134370-1",
+      "w": 250,
+      "h": 90,
+      "text": "Müqaviləni səlahiyyətli şəxsə təqdim edir.",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 19,
+      "type": "rect",
+      "style": "solid",
+      "x": 3810,
+      "y": 950,
+      "laneId": "lane-1794651134370-4",
+      "w": 280,
+      "h": 100,
+      "text": "Müqaviləni Mərkəz adından imzalayır.",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 20,
+      "type": "rect",
+      "style": "solid",
+      "x": 4150,
+      "y": 240,
+      "laneId": "lane-1794651134370-1",
+      "w": 240,
+      "h": 80,
+      "text": "Müqaviləni kontragentə imza üçün göndərir.",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 21,
+      "type": "rect",
+      "style": "solid",
+      "x": 4150,
+      "y": 350,
+      "laneId": "lane-1794651134370-1",
+      "w": 240,
+      "h": 100,
+      "text": "İmzalanmış nüsxənin geri qaytarılmasını izləyir.",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 22,
+      "type": "rect",
+      "style": "solid",
+      "x": 4150,
+      "y": 480,
+      "laneId": "lane-1794651134370-1",
+      "w": 240,
+      "h": 80,
+      "text": "Müqaviləyə nömrə verir və reyestrdə qeyd edir.",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 23,
+      "type": "rect",
+      "style": "solid",
+      "x": 4460,
+      "y": 240,
+      "laneId": "lane-1794651134370-1",
+      "w": 240,
+      "h": 80,
+      "text": "İmzalanmış müqaviləni arxivə yerləşdirir.",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 24,
+      "type": "rect",
+      "style": "solid",
+      "x": 4460,
+      "y": 360,
+      "laneId": "lane-1794651134370-1",
+      "w": 240,
+      "h": 80,
+      "text": "Elektron nüsxəni aidiyyəti vahidlərlə paylaşır.",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 25,
+      "type": "rect",
+      "style": "solid",
+      "x": 4460,
+      "y": 480,
+      "laneId": "lane-1794651134370-1",
+      "w": 240,
+      "h": 80,
+      "text": "Müqavilənin qüvvədəolma müddətini izləyir.",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 26,
+      "type": "rect",
+      "style": "solid",
+      "x": 4710,
+      "y": 30,
+      "laneId": "lane-1794651134370-0",
+      "w": 240,
+      "h": 100,
+      "text": "Müddət bitdikdə uzadılma ehtiyacını dəqiqləşdirir.",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 27,
+      "type": "pill",
+      "style": "solid",
+      "x": 4900,
+      "y": 230,
+      "laneId": "lane-1794651134370-1",
+      "w": 260,
+      "h": 100,
+      "text": "Uzadılma və dəyişiklik olduqda yeni sorğu üzrə prosesi aparır.",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    }
+  ],
+  "edges": [
+    {
+      "from": 1,
+      "to": 2,
+      "s": "right",
+      "e": "left",
+      "dashed": false,
+      "via": [
+        {
+          "x": 388,
+          "y": 95
+        },
+        {
+          "x": 442,
+          "y": 95
+        }
+      ],
+      "viaFor": "110,60,260,70|460,60,240,70|right|left"
+    },
+    {
+      "from": 5,
+      "to": 6,
+      "s": "right",
+      "e": "left",
+      "dashed": false,
+      "via": [
+        {
+          "x": 1625,
+          "y": 325
+        },
+        {
+          "x": 1682,
+          "y": 325
+        }
+      ],
+      "viaFor": "1450,220,160,210|1700,290,240,70|right|left",
+      "label": "Bəli"
+    },
+    {
+      "from": 5,
+      "to": 7,
+      "s": "bottom",
+      "e": "left",
+      "dashed": false,
+      "via": [
+        {
+          "x": 1530,
+          "y": 444
+        },
+        {
+          "x": 1530,
+          "y": 525
+        },
+        {
+          "x": 1682,
+          "y": 525
+        }
+      ],
+      "viaFor": "1450,220,160,210|1700,490,240,70|bottom|left",
+      "label": "Xeyr"
+    },
+    {
+      "from": 6,
+      "to": 8,
+      "s": "right",
+      "e": "left",
+      "dashed": false,
+      "via": [
+        {
+          "x": 1958,
+          "y": 325
+        },
+        {
+          "x": 2012,
+          "y": 325
+        }
+      ],
+      "viaFor": "1700,290,240,70|2030,290,240,70|right|left"
+    },
+    {
+      "from": 7,
+      "to": 8,
+      "s": "right",
+      "e": "bottom",
+      "dashed": false,
+      "via": [
+        {
+          "x": 1958,
+          "y": 525
+        },
+        {
+          "x": 2150,
+          "y": 525
+        },
+        {
+          "x": 2150,
+          "y": 378
+        }
+      ],
+      "viaFor": "1700,490,240,70|2030,290,240,70|right|bottom"
+    },
+    {
+      "from": 9,
+      "to": 10,
+      "s": "bottom",
+      "e": "left",
+      "dashed": false,
+      "via": [
+        {
+          "x": 2440,
+          "y": 415
+        },
+        {
+          "x": 2440,
+          "y": 675
+        },
+        {
+          "x": 2592,
+          "y": 675
+        }
+      ],
+      "viaFor": "2360,250,160,150|2610,640,240,70|bottom|left",
+      "label": "Bəli"
+    },
+    {
+      "from": 9,
+      "to": 11,
+      "s": "top",
+      "e": "left",
+      "dashed": false,
+      "via": [
+        {
+          "x": 2440,
+          "y": 235
+        },
+        {
+          "x": 2440,
+          "y": 95
+        },
+        {
+          "x": 2922,
+          "y": 95
+        }
+      ],
+      "viaFor": "2360,250,160,150|2940,60,240,70|top|left",
+      "label": "Xeyr"
+    },
+    {
+      "from": 11,
+      "to": 12,
+      "s": "right",
+      "e": "top",
+      "dashed": false,
+      "via": [
+        {
+          "x": 3198,
+          "y": 95
+        },
+        {
+          "x": 3350,
+          "y": 95
+        },
+        {
+          "x": 3350,
+          "y": 235
+        }
+      ],
+      "viaFor": "2940,60,240,70|3270,250,160,150|right|top"
+    },
+    {
+      "from": 12,
+      "to": 13,
+      "s": "bottom",
+      "e": "left",
+      "dashed": false,
+      "via": [
+        {
+          "x": 3350,
+          "y": 415
+        },
+        {
+          "x": 3350,
+          "y": 835
+        },
+        {
+          "x": 3502,
+          "y": 835
+        }
+      ],
+      "viaFor": "3270,250,160,150|3520,800,240,70|bottom|left",
+      "label": "Bəli"
+    },
+    {
+      "from": 12,
+      "to": 14,
+      "s": "right",
+      "e": "left",
+      "dashed": false,
+      "via": [
+        {
+          "x": 3445,
+          "y": 325
+        },
+        {
+          "x": 3832,
+          "y": 325
+        }
+      ],
+      "viaFor": "3270,250,160,150|3850,290,240,70|right|left",
+      "label": "Xeyr"
+    },
+    {
+      "from": 13,
+      "to": 14,
+      "s": "right",
+      "e": "bottom",
+      "dashed": false,
+      "via": [
+        {
+          "x": 3778,
+          "y": 835
+        },
+        {
+          "x": 3970,
+          "y": 835
+        },
+        {
+          "x": 3970,
+          "y": 378
+        }
+      ],
+      "viaFor": "3520,800,240,70|3850,290,240,70|right|bottom"
+    },
+    {
+      "from": 15,
+      "to": 16,
+      "s": "right",
+      "e": "left",
+      "dashed": false,
+      "via": [
+        {
+          "x": 4438,
+          "y": 325
+        },
+        {
+          "x": 4495,
+          "y": 325
+        }
+      ],
+      "viaFor": "4180,290,240,70|4510,250,160,150|right|left"
+    },
+    {
+      "from": 16,
+      "to": 17,
+      "s": "bottom",
+      "e": "left",
+      "dashed": false,
+      "via": [
+        {
+          "x": 4590,
+          "y": 415
+        },
+        {
+          "x": 4590,
+          "y": 675
+        },
+        {
+          "x": 4742,
+          "y": 675
+        }
+      ],
+      "viaFor": "4510,250,160,150|4760,640,240,70|bottom|left",
+      "label": "Bəli"
+    },
+    {
+      "from": 16,
+      "to": 18,
+      "s": "right",
+      "e": "left",
+      "dashed": false,
+      "via": [
+        {
+          "x": 4685,
+          "y": 325
+        },
+        {
+          "x": 5072,
+          "y": 325
+        }
+      ],
+      "viaFor": "4510,250,160,150|5090,290,240,70|right|left",
+      "label": "Xeyr"
+    },
+    {
+      "from": 17,
+      "to": 18,
+      "s": "right",
+      "e": "bottom",
+      "dashed": false,
+      "via": [
+        {
+          "x": 5018,
+          "y": 675
+        },
+        {
+          "x": 5210,
+          "y": 675
+        },
+        {
+          "x": 5210,
+          "y": 378
+        }
+      ],
+      "viaFor": "4760,640,240,70|5090,290,240,70|right|bottom"
+    },
+    {
+      "from": 19,
+      "to": 20,
+      "s": "right",
+      "e": "left",
+      "dashed": false,
+      "via": [
+        {
+          "x": 5678,
+          "y": 995
+        },
+        {
+          "x": 5732,
+          "y": 995
+        },
+        {
+          "x": 5732,
+          "y": 325
+        }
+      ],
+      "viaFor": "5420,960,240,70|5750,290,240,70|right|left"
+    },
+    {
+      "from": 2,
+      "to": 3,
+      "s": "bottom",
+      "e": "top"
+    },
+    {
+      "from": 3,
+      "to": 4,
+      "s": "bottom",
+      "e": "top"
+    },
+    {
+      "from": 4,
+      "to": 5,
+      "s": "right",
+      "e": "left"
+    },
+    {
+      "from": 8,
+      "to": 9,
+      "s": "top",
+      "e": "left"
+    },
+    {
+      "from": 14,
+      "to": 15,
+      "s": "right",
+      "e": "left"
+    },
+    {
+      "from": 18,
+      "to": 19,
+      "s": "right",
+      "e": "top"
+    },
+    {
+      "from": 26,
+      "to": 27,
+      "s": "right",
+      "e": "top"
+    },
+    {
+      "from": 20,
+      "to": 21,
+      "s": "bottom",
+      "e": "top"
+    },
+    {
+      "from": 21,
+      "to": 22,
+      "s": "bottom",
+      "e": "top"
+    },
+    {
+      "from": 22,
+      "to": 23,
+      "s": "right",
+      "e": "left"
+    },
+    {
+      "from": 23,
+      "to": 24,
+      "s": "bottom",
+      "e": "top"
+    },
+    {
+      "from": 24,
+      "to": 25,
+      "s": "bottom",
+      "e": "top"
+    },
+    {
+      "from": 25,
+      "to": 26,
+      "s": "right",
+      "e": "bottom"
+    },
+    {
+      "from": 10,
+      "to": 11,
+      "s": "top",
+      "e": "bottom",
+      "dashed": true
+    }
+  ]
+}

@@ -1,0 +1,653 @@
+{
+  "id": 148,
+  "title": "ALM - İH protokollarının idarə olunması prosesi",
+  "subtitle": "HD-ALM-PROC-007",
+  "width": 5180,
+  "height": 1170,
+  "lanes": [
+    {
+      "id": "lane-1795687523043-0",
+      "label": "Aidiyyəti struktur vahid",
+      "y": 20,
+      "h": 230
+    },
+    {
+      "id": "lane-1795687523043-1",
+      "label": "HD MKİŞ",
+      "y": 250,
+      "h": 320
+    },
+    {
+      "id": "lane-1795687523043-2",
+      "label": "HD HTKŞ",
+      "y": 570,
+      "h": 230
+    },
+    {
+      "id": "lane-1795687523043-3",
+      "label": "İdarə Heyətinin sədri",
+      "y": 800,
+      "h": 160
+    },
+    {
+      "id": "lane-1795687523043-4",
+      "label": "İRİD",
+      "y": 960,
+      "h": 170
+    }
+  ],
+  "nodes": [
+    {
+      "id": 1,
+      "type": "pill",
+      "style": "stroke",
+      "x": 110,
+      "y": 85,
+      "laneId": "lane-1795687523043-0",
+      "w": 300,
+      "h": 100,
+      "text": "Məsələnin ALM İdarə Heyətinin baxışına təqdim edilməsi və İdarə Heyətinin üzvləri ilə şifahi və/və ya e-poçt vasitəsilə razılaşdırılması",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 2,
+      "type": "rect",
+      "style": "stroke",
+      "x": 500,
+      "y": 85,
+      "laneId": "lane-1795687523043-0",
+      "w": 300,
+      "h": 100,
+      "text": "Məsələ üzrə zəruri məlumatların və əgər varsa, qoşma sənədlərin HD MKİŞ və digər aidiyyəti struktur vahidlərə yönləndirilməsi",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": "3.0",
+      "type": "diamond",
+      "style": "stroke",
+      "x": 940,
+      "y": 60,
+      "laneId": "lane-1795687523043-0",
+      "w": 160,
+      "h": 150,
+      "text": "Protokol layihəsinin təsdiqlənməsi",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": "4.1",
+      "type": "rect",
+      "style": "stroke",
+      "x": 500,
+      "y": 455,
+      "laneId": "lane-1795687523043-1",
+      "w": 300,
+      "h": 70,
+      "text": "Protokol layihəsinə müvafiq düzəlişlərin edilməsi və HD MKİŞ-ə yönləndirilməsi",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 3,
+      "type": "rect",
+      "style": "stroke",
+      "x": 1240,
+      "y": 305,
+      "laneId": "lane-1795687523043-1",
+      "w": 260,
+      "h": 70,
+      "text": "Müvafiq İdarə Heyəti protokolunun hazırlanması",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 4,
+      "type": "rect",
+      "style": "stroke",
+      "x": 1590,
+      "y": 290,
+      "laneId": "lane-1795687523043-1",
+      "w": 260,
+      "h": 100,
+      "text": "Protokol layihəsinin təsdiq olunması üçün aidiyyəti struktur vahidlərlə e-poçt üzərindən paylaşılması",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 5,
+      "type": "rect",
+      "style": "stroke",
+      "x": 1940,
+      "y": 300,
+      "laneId": "lane-1795687523043-1",
+      "w": 260,
+      "h": 80,
+      "text": "Protokol layihəsinin təsdiq olunması üçün HD HTKŞ ilə e-poçt üzərindən paylaşılması",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 6,
+      "type": "diamond",
+      "style": "stroke",
+      "x": 2290,
+      "y": 610,
+      "laneId": "lane-1795687523043-2",
+      "w": 160,
+      "h": 150,
+      "text": "Protokol layihəsinin təsdiqlənməsi",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": "6.1",
+      "type": "rect",
+      "style": "stroke",
+      "x": 890,
+      "y": 450,
+      "laneId": "lane-1795687523043-1",
+      "w": 260,
+      "h": 80,
+      "text": "Protokol layihəsinə müvafiq düzəlişlərin edilməsi və HD MKİŞ-ə yönləndirilməsi",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 7,
+      "type": "rect",
+      "style": "stroke",
+      "x": 2540,
+      "y": 300,
+      "laneId": "lane-1795687523043-1",
+      "w": 260,
+      "h": 80,
+      "text": "Protokolun İdarə Heyətinin katibi və üzvləri tərəfindən imzalanmasının təşkili",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 8,
+      "type": "rect",
+      "style": "stroke",
+      "x": 2890,
+      "y": 290,
+      "laneId": "lane-1795687523043-1",
+      "w": 300,
+      "h": 100,
+      "text": "Protokolun və əgər varsa, qoşma sənədlərin İdarə Heyətinin sədrinin imzasına təqdim edilməsi üçün HD HTKŞ-yə təqdimi",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 9,
+      "type": "rect",
+      "style": "stroke",
+      "x": 3280,
+      "y": 650,
+      "laneId": "lane-1795687523043-2",
+      "w": 260,
+      "h": 70,
+      "text": "Protokolun İdarə Heyətinin sədrinin imzasına təqdim edilməsi",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 10,
+      "type": "rect",
+      "style": "stroke",
+      "x": 3630,
+      "y": 840,
+      "laneId": "lane-1795687523043-3",
+      "w": 260,
+      "h": 70,
+      "text": "Protokolun bir nüsxədə imzalanması",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 11,
+      "type": "rect",
+      "style": "stroke",
+      "x": 3980,
+      "y": 300,
+      "laneId": "lane-1795687523043-1",
+      "w": 260,
+      "h": 80,
+      "text": "Protokolun skan edilmiş və fiziki nüsxələrinin müvafiq elektron və fiziki qovluqlara yerləşdirilməsi",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 12,
+      "type": "rect",
+      "style": "stroke",
+      "x": 4330,
+      "y": 290,
+      "laneId": "lane-1795687523043-1",
+      "w": 300,
+      "h": 100,
+      "text": "Protokolun skan formada aidiyyəti struktur vahidlərlə məlumatlandırmanı həyata keçirməsi üçün e-poçt üzərindən İRİD-lə paylaşılması",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 13,
+      "type": "pill",
+      "style": "stroke",
+      "x": 4720,
+      "y": 1000,
+      "laneId": "lane-1795687523043-4",
+      "w": 260,
+      "h": 90,
+      "text": "Protokolun aidiyyəti struktur vahidlərlə məlumatlandırma xarakterli paylaşılması",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    }
+  ],
+  "edges": [
+    {
+      "from": 1,
+      "to": 2,
+      "s": "right",
+      "e": "left",
+      "dashed": false,
+      "via": [
+        {
+          "x": 428,
+          "y": 135
+        },
+        {
+          "x": 482,
+          "y": 135
+        }
+      ],
+      "viaFor": "110,85,300,100|500,85,300,100|right|left"
+    },
+    {
+      "from": 2,
+      "to": "3.0",
+      "s": "right",
+      "e": "left",
+      "dashed": false,
+      "via": [
+        {
+          "x": 818,
+          "y": 135
+        },
+        {
+          "x": 925,
+          "y": 135
+        }
+      ],
+      "viaFor": "500,85,300,100|940,60,160,150|right|left"
+    },
+    {
+      "from": "3.0",
+      "to": "4.1",
+      "s": "bottom",
+      "e": "right",
+      "dashed": false,
+      "via": [
+        {
+          "x": 1020,
+          "y": 225
+        },
+        {
+          "x": 1020,
+          "y": 420
+        },
+        {
+          "x": 818,
+          "y": 420
+        },
+        {
+          "x": 818,
+          "y": 490
+        }
+      ],
+      "viaFor": "940,60,160,150|500,455,300,70|bottom|right",
+      "label": "Xeyr"
+    },
+    {
+      "from": "4.1",
+      "to": 2,
+      "s": "top",
+      "e": "bottom",
+      "dashed": false,
+      "via": [
+        {
+          "x": 650,
+          "y": 437
+        },
+        {
+          "x": 650,
+          "y": 203
+        }
+      ],
+      "viaFor": "500,455,300,70|500,85,300,100|top|bottom"
+    },
+    {
+      "from": "3.0",
+      "to": 3,
+      "s": "right",
+      "e": "left",
+      "dashed": false,
+      "via": [
+        {
+          "x": 1115,
+          "y": 135
+        },
+        {
+          "x": 1222,
+          "y": 135
+        },
+        {
+          "x": 1222,
+          "y": 340
+        }
+      ],
+      "viaFor": "940,60,160,150|1240,305,260,70|right|left",
+      "label": "Bəli"
+    },
+    {
+      "from": 3,
+      "to": 4,
+      "s": "right",
+      "e": "left",
+      "dashed": false,
+      "via": [
+        {
+          "x": 1518,
+          "y": 340
+        },
+        {
+          "x": 1572,
+          "y": 340
+        }
+      ],
+      "viaFor": "1240,305,260,70|1590,290,260,100|right|left"
+    },
+    {
+      "from": 4,
+      "to": 5,
+      "s": "right",
+      "e": "left",
+      "dashed": false,
+      "via": [
+        {
+          "x": 1868,
+          "y": 340
+        },
+        {
+          "x": 1922,
+          "y": 340
+        }
+      ],
+      "viaFor": "1590,290,260,100|1940,300,260,80|right|left"
+    },
+    {
+      "from": 5,
+      "to": 6,
+      "s": "right",
+      "e": "top",
+      "dashed": false,
+      "via": [
+        {
+          "x": 2218,
+          "y": 340
+        },
+        {
+          "x": 2370,
+          "y": 340
+        },
+        {
+          "x": 2370,
+          "y": 595
+        }
+      ],
+      "viaFor": "1940,300,260,80|2290,610,160,150|right|top"
+    },
+    {
+      "from": 6,
+      "to": "6.1",
+      "s": "left",
+      "e": "bottom",
+      "dashed": false,
+      "via": [
+        {
+          "x": 2275,
+          "y": 685
+        },
+        {
+          "x": 1020,
+          "y": 685
+        },
+        {
+          "x": 1020,
+          "y": 548
+        }
+      ],
+      "viaFor": "2290,610,160,150|890,450,260,80|left|bottom",
+      "label": "Xeyr"
+    },
+    {
+      "from": "6.1",
+      "to": 5,
+      "s": "right",
+      "e": "bottom",
+      "dashed": false,
+      "via": [
+        {
+          "x": 1168,
+          "y": 490
+        },
+        {
+          "x": 2070,
+          "y": 490
+        },
+        {
+          "x": 2070,
+          "y": 398
+        }
+      ],
+      "viaFor": "890,450,260,80|1940,300,260,80|right|bottom"
+    },
+    {
+      "from": 6,
+      "to": 7,
+      "s": "right",
+      "e": "left",
+      "dashed": false,
+      "via": [
+        {
+          "x": 2465,
+          "y": 685
+        },
+        {
+          "x": 2522,
+          "y": 685
+        },
+        {
+          "x": 2522,
+          "y": 340
+        }
+      ],
+      "viaFor": "2290,610,160,150|2540,300,260,80|right|left",
+      "label": "Bəli"
+    },
+    {
+      "from": 7,
+      "to": 8,
+      "s": "right",
+      "e": "left",
+      "dashed": false,
+      "via": [
+        {
+          "x": 2818,
+          "y": 340
+        },
+        {
+          "x": 2872,
+          "y": 340
+        }
+      ],
+      "viaFor": "2540,300,260,80|2890,290,300,100|right|left"
+    },
+    {
+      "from": 8,
+      "to": 9,
+      "s": "right",
+      "e": "left",
+      "dashed": false,
+      "via": [
+        {
+          "x": 3208,
+          "y": 340
+        },
+        {
+          "x": 3262,
+          "y": 340
+        },
+        {
+          "x": 3262,
+          "y": 685
+        }
+      ],
+      "viaFor": "2890,290,300,100|3280,650,260,70|right|left"
+    },
+    {
+      "from": 9,
+      "to": 10,
+      "s": "right",
+      "e": "left",
+      "dashed": false,
+      "via": [
+        {
+          "x": 3558,
+          "y": 685
+        },
+        {
+          "x": 3612,
+          "y": 685
+        },
+        {
+          "x": 3612,
+          "y": 875
+        }
+      ],
+      "viaFor": "3280,650,260,70|3630,840,260,70|right|left"
+    },
+    {
+      "from": 10,
+      "to": 11,
+      "s": "right",
+      "e": "left",
+      "dashed": false,
+      "via": [
+        {
+          "x": 3908,
+          "y": 875
+        },
+        {
+          "x": 3962,
+          "y": 875
+        },
+        {
+          "x": 3962,
+          "y": 340
+        }
+      ],
+      "viaFor": "3630,840,260,70|3980,300,260,80|right|left"
+    },
+    {
+      "from": 11,
+      "to": 12,
+      "s": "right",
+      "e": "left",
+      "dashed": false,
+      "via": [
+        {
+          "x": 4258,
+          "y": 340
+        },
+        {
+          "x": 4312,
+          "y": 340
+        }
+      ],
+      "viaFor": "3980,300,260,80|4330,290,300,100|right|left"
+    },
+    {
+      "from": 12,
+      "to": 13,
+      "s": "right",
+      "e": "left",
+      "dashed": false,
+      "via": [
+        {
+          "x": 4648,
+          "y": 340
+        },
+        {
+          "x": 4702,
+          "y": 340
+        },
+        {
+          "x": 4702,
+          "y": 1045
+        }
+      ],
+      "viaFor": "4330,290,300,100|4720,1000,260,90|right|left"
+    }
+  ]
+}
