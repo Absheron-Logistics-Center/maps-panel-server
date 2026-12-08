@@ -1,0 +1,29 @@
+{
+  "date": "2026-11-28",
+  "username": "user1",
+  "minutes": 6,
+  "pages": {
+    "diagrams": 6
+  },
+  "sessions": [
+    {
+      "start": "2026-11-28T06:26:40.612Z",
+      "end": "2026-11-28T06:27:40.612Z"
+    },
+    {
+      "start": "2026-11-28T09:43:01.410Z",
+      "end": "2026-11-28T09:48:53.519Z"
+    }
+  ],
+  "events": [
+    {
+      "t": "2026-11-28T09:43:53.177Z",
+      "type": "login",
+      "ip": "85.132.108.234",
+      "device": "Edge, Windows"
+    }
+  ],
+  "lastMinute": 29930988,
+  "name": "user",
+  "role": "viewer"
+}

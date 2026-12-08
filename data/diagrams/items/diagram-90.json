@@ -51,12 +51,12 @@
       "id": "lane-1794306005700-7",
       "label": "Sahə əməliyyatları ofisi / Kran və əl yükü əməliyyatları şöbəsi",
       "y": 1760,
-      "h": 160
+      "h": 196
     },
     {
       "id": "lane-1794306005700-8",
       "label": "TIR parkı",
-      "y": 1920,
+      "y": 1956,
       "h": 160
     }
   ],
@@ -385,7 +385,7 @@
       "id": 15,
       "type": "rect",
       "style": "solid",
-      "x": 1170,
+      "x": 1140,
       "y": 1240,
       "laneId": "lane-1794306005700-5",
       "w": 280,
@@ -608,25 +608,26 @@
     {
       "id": 26,
       "type": "rect",
-      "style": "solid",
+      "style": "stroke",
       "x": 1880,
-      "y": 1260,
+      "y": 1270,
       "laneId": "lane-1794306005700-5",
       "w": 280,
-      "h": 120,
-      "text": "Mərkəzin TIR parkında olan əvvəlcədən qeydiyyatda olan müştərinin yük avtomobilinə “UDPAS” proqramı üzərindən çağırış verilməsi",
+      "h": 100,
+      "text": "Mərkəzin TIR parkında olan Daşıyıcı ekspeditora məxsus yük avtomobilinə “UDPAS” proqramı üzərindən çağırış verilməsi",
       "info": {
         "general": [
           ""
         ]
-      }
+      },
+      "color": "#dc2626"
     },
     {
       "id": 27,
       "type": "rect",
       "style": "solid",
       "x": 1880,
-      "y": 1960,
+      "y": 1996,
       "laneId": "lane-1794306005700-8",
       "w": 280,
       "h": 70,
@@ -674,7 +675,7 @@
       "type": "pill",
       "style": "solid",
       "x": 2620,
-      "y": 1960,
+      "y": 1996,
       "laneId": "lane-1794306005700-8",
       "w": 260,
       "h": 70,
@@ -1006,32 +1007,6 @@
       "viaFor": "1180,690,260,80|1180,850,260,70|bottom|top"
     },
     {
-      "from": 14,
-      "to": 15,
-      "s": "bottom",
-      "e": "top",
-      "dashed": false,
-      "via": [
-        {
-          "x": 1310,
-          "y": 938
-        },
-        {
-          "x": 1310,
-          "y": 965
-        },
-        {
-          "x": 408,
-          "y": 965
-        },
-        {
-          "x": 408,
-          "y": 1390
-        }
-      ],
-      "viaFor": "1180,850,260,70|110,1340,280,100|bottom|right"
-    },
-    {
       "from": 17,
       "to": 18,
       "s": "bottom",
@@ -1296,17 +1271,34 @@
       "e": "top"
     },
     {
-      "from": 16,
-      "to": 17,
-      "s": "top",
-      "e": "left"
+      "from": 14,
+      "to": 15,
+      "s": "right",
+      "e": "right"
     },
     {
       "from": 15,
       "to": 16,
-      "s": "left",
-      "e": "right",
-      "dashed": true
+      "s": "top",
+      "e": "top",
+      "via": [
+        {
+          "x": 1280,
+          "y": 940
+        },
+        {
+          "x": 275,
+          "y": 940
+        }
+      ],
+      "viaHand": true,
+      "dashed": false
+    },
+    {
+      "from": 16,
+      "to": 17,
+      "s": "right",
+      "e": "left"
     }
   ]
 }

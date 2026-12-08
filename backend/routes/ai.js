@@ -1,16 +1,18 @@
-import { Router } from 'express';
+import express, { Router } from 'express';
 import {
   askLLM, pickProvider, providerInfo, allProviders, getUsage, allModels, parseModelId, diagnose
 } from '../services/aiProvider.js';
 import { buildSystemPrompt, parseModelJson, lintActions } from '../services/aiSchema.js';
 import {
   recordUsage, readUsage, listChats, readChat, saveChat, hideChat,
-  saveChatFile, loadChatFile, validHash, validId, extFor
+  saveChatFile, loadChatFile, validHash, validId, extFor, saveOutput, loadOutput
 } from '../services/aiStore.js';
 import {
   promptKnowledge, findExamples, readDiagramCompact, addLesson, listLessons, removeLesson,
-  getKnowledge, learnAll, readLog
+  getKnowledge, learnAll, readLog, findSources, resolveWordTargets, sourcesForTargets
 } from '../services/aiLearn.js';
+import { fillWordSections } from '../services/aiWordWriter.js';
+import * as brain from '../services/aiBrain.js';
 
 const router = Router();
 const isVercel = !!(process.env.VERCEL || process.env.VERCEL_ENV || process.env.NOW_REGION);
@@ -83,6 +85,27 @@ router.get('/files/:hash', async (req, res, next) => {
     res.setHeader('Content-Type', mime);
     res.setHeader('Cache-Control', 'private, max-age=86400');
     res.end(buf);
+  } catch (e) { next(e); }
+});
+
+/* ---------------- Word files ALM-AI made: kept on the server, downloadable again ---------------- */
+const DOCX = 'application/vnd.openxmlformats-officedocument.wordprocessingml.document';
+router.post('/outputs', express.raw({ type: () => true, limit: '60mb' }), async (req, res, next) => {
+  try {
+    let name = 'Proses.docx';
+    try { name = decodeURIComponent(String(req.headers['x-file-name'] || name)); } catch { /* keep default */ }
+    const chatId = validId(req.headers['x-chat-id']) ? String(req.headers['x-chat-id']) : null;
+    res.json(await saveOutput(req.body, { name, user: req.user?.username, chatId }));
+  } catch (e) { if (e.status) return res.status(e.status).json({ error: e.message }); next(e); }
+});
+router.get('/outputs/:hash', async (req, res, next) => {
+  try {
+    const f = await loadOutput(req.params.hash);
+    if (!f) return res.status(404).json({ error: 'Fayl tapılmadı' });
+    res.setHeader('Content-Type', DOCX);
+    res.setHeader('Content-Disposition', `attachment; filename="document.docx"; filename*=UTF-8''${encodeURIComponent(f.name)}`);
+    res.setHeader('Cache-Control', 'private, max-age=86400');
+    res.end(f.buf);
   } catch (e) { next(e); }
 });
 
@@ -222,6 +245,7 @@ function cleanMessages(messages) {
  *       event: error    {error}
  */
 router.post('/chat', async (req, res, next) => {
+  const startedAt = Date.now();
   const { messages, context, model, thinking, stream, chatId } = req.body || {};
   if (!Array.isArray(messages) || messages.length === 0) {
     return res.status(400).json({ error: 'messages tələb olunur' });
@@ -240,9 +264,16 @@ router.post('/chat', async (req, res, next) => {
     res.setHeader('X-Accel-Buffering', 'no');
     res.flushHeaders?.();
   }
-  const send = (event, data) => {
+  // Home number of a diagram ("2.1"): the admin knows diagrams by it, not by the internal id
+  const ctxNo = new Map((context?.processes || []).filter(p => p?.no).map(p => [String(p.id), String(p.no)]));
+  const numberOf = id => ctxNo.get(String(id)) || brain.numberOf(id) || '';
+  const send0 = (event, data) => {
     if (!stream || res.writableEnded) return;
     res.write(`event: ${event}\ndata: ${JSON.stringify(data)}\n\n`);
+  };
+  const send = (event, data) => {
+    if (event === 'status' && data && data.id != null && data.id !== 'frame' && data.no == null) data = { ...data, no: numberOf(data.id) || null };
+    send0(event, data);
   };
   // Keep proxies (IIS/nginx) from closing an idle stream while the model thinks.
   const ping = stream ? setInterval(() => { if (!res.writableEnded) res.write(': ping\n\n'); }, 10000) : null;
@@ -280,11 +311,52 @@ router.post('/chat', async (req, res, next) => {
   ].filter(Boolean).join(' ');
   let knowledge = '', examples = [];
   try { knowledge = await promptKnowledge(); } catch (e) { console.warn('[ai] knowledge:', e.message); }
+  // own server: the folder map and the AI's own notes from ai-brain/
+  try { const b = brain.promptText(); if (b) knowledge = [knowledge, b].filter(Boolean).join('\n\n'); } catch { /* optional */ }
   // worked examples only when a diagram is being built / converted — not for small talk
   const building = (last.attachments || []).some(a => a.kind === 'pdf' || a.kind === 'image')
     || /(qur|yarat|köçür|çevir)(?!ma|mə)|bənzər diaqram|oxşar diaqram|nümunə götür|build|create|generate|convert/i.test(last.content || "");
   if (building) {
     try { examples = await findExamples(query, { limit: 2, exclude: context?.diagram?.id != null ? [context.diagram.id] : [] }); } catch { examples = []; }
+  }
+
+  // Word process document: the admin's shortcuts ("X prosesini düzəlt", "1.1 prosesini düzəlt",
+  // "1 qrupun prosesini düzəlt") and "... Word ..." requests. The related İş axınları go to the
+  // model as SMALL plain text to write from.
+  let sourcesText = '';
+  let wordTargets = [];
+  const wordFlows = new Map();
+  {
+    const msg = last.content || '';
+    const verb = /(düzəlt|duzelt|düzəld|duzeld|hazırla|hazirla|yarat|tərtib|word|wordu|vord|docx)/i.test(msg);
+    const wantsWord = /\b(word|wordu|docx|vord)\b/i.test(msg)
+      || /(sənəd|reqlament)\S*\s+(yarat|hazırla|tərtib)/i.test(msg)
+      || /(proses|porses|prses)\S*\s+(düzəlt|duzelt|düzəld|duzeld|hazırla|hazirla)/i.test(msg);
+    let targets = [];
+    try { targets = resolveWordTargets(msg, context); } catch (e) { console.warn('[ai] targets:', e.message); }
+    const bareTitle = targets.length === 1 && targets[0].kind === 'diagram' && msg.length <= targets[0].name.length + 14;
+    if ((targets.length && (verb || wantsWord)) || bareTitle) {
+      try {
+        const r = await sourcesForTargets(targets);
+        r.read.forEach(f => send('status', { type: 'read', id: f.id, title: f.title }));
+        sourcesText = r.text;
+        // put the Home number next to each id, so the model can name diagrams the way the admin does
+        for (const id of targets.flatMap(t => t.diagramIds)) {
+          const no = numberOf(id);
+          if (no) sourcesText = sourcesText.split(`#${id} "`).join(`#${id} [nömrə ${no}] "`);
+        }
+        const memo = brain.notesFor(targets.flatMap(t => t.diagramIds));
+        if (memo) sourcesText += `\n\n=== SƏNİN BU DİAQRAMLAR HAQQINDA ÖZ QEYDLƏRİN (ai-brain) ===\n${memo}`;
+        wordTargets = targets;
+        r.flows.forEach((f, id) => wordFlows.set(id, f));
+      } catch (e) { console.warn('[ai] word sources:', e.message); }
+    } else if (wantsWord) {
+      try {
+        const found = await findSources(msg, { limit: 3, include: [context?.diagram?.id] });
+        for (const f of found) { send('status', { type: 'read', id: f.id, title: f.title }); if (f.flow) wordFlows.set(String(f.id), f.flow); }
+        sourcesText = found.map(f => f.text).join('\n\n');
+      } catch (e) { console.warn('[ai] sources:', e.message); }
+    }
   }
 
   const ask = (system, msgs) => askLLM({
@@ -308,7 +380,7 @@ router.post('/chat', async (req, res, next) => {
     let lintProblems = [], lintRounds = 0;
 
     for (let round = 0; round < 4; round++) {
-      const system = buildSystemPrompt(context, { knowledge, examples, toolResults });
+      const system = buildSystemPrompt(context, { knowledge, examples, toolResults, sources: sourcesText });
       out = await ask(system, msgs);
       tokensIn += out.tokensIn || 0; tokensOut += out.tokensOut || 0;
       attempts.push(...(out.attempts || []));
@@ -316,6 +388,14 @@ router.post('/chat', async (req, res, next) => {
       try {
         parsed = parseModelJson(out.text);
       } catch {
+        // A folder's Word document was asked for: a broken plan answer does not matter, the server makes the
+        // document itself below (every part is written by its own calls). No retries, no error.
+        if (wordTargets.length) {
+          console.warn('[ai] word: plan answer unreadable' + (out.truncated ? ' (cut off)' : '') + ', the server makes the document');
+          parsed = { reply: '', ask: null, actions: [] };
+          send('reset', {});
+          break;
+        }
         // Not valid JSON → never show it; ask once more for the same answer as JSON.
         if (round >= 2) throw Object.assign(new Error('AI cavabı oxuna bilmədi (format xətası). Yenidən cəhd edin.'), { status: 502 });
         send('reset', {});
@@ -359,6 +439,126 @@ router.post('/chat', async (req, res, next) => {
     }
 
     parsed.actions = (parsed.actions || []).filter(a => a.type !== 'read_diagram');
+    if (stream) send('status', { type: 'phase', phase: 'plan-done' });
+
+    // Word documents: every diagram of the asked folder/group goes in (the model may
+    // drop some), then each İş axını is read in full and written on its own:
+    // 2 clauses × 5 sentences per İş axını + its rows of the steps table.
+    // The admin asked for a folder's Word document, but the plan answer came back cut off or without the
+    // document (a long answer with many diagrams can break): the server makes the document for each folder
+    // itself. Every part of it is written below by its own small calls, so nothing depends on that one answer.
+    if (wordTargets.length && !parsed.actions.some(a => a.type === 'create_word_doc')) {
+      const initials = n => String(n || '').split(/\s+/).filter(w => w.length > 2).map(w => w[0]).join('').toLocaleUpperCase('az').slice(0, 5) || 'PRC';
+      for (const t of wordTargets) {
+        const titles = t.diagramIds.map(id => (context?.processes || []).find(p => String(p.id) === String(id))?.title || wordFlows.get(String(id))?.title).filter(Boolean);
+        parsed.actions.push({
+          type: 'create_word_doc',
+          title: `${t.name || t.label} fəaliyyətinin təşkili prosesi`.toLocaleUpperCase('az'),
+          code: `ALC-IMS-PRC-${initials(t.name)}-1/1`,
+          processIds: t.diagramIds.slice(),
+          preparedBy: '', purpose: [], audience: '', responsibility: [],
+          scope: titles.map((x, i) => `${String(x).toLocaleLowerCase('az').replace(/\s*üzrə iş axını\s*$/, '').replace(/[.;]+$/, '')}${i === titles.length - 1 ? '.' : ';'}`),
+          definitions: [], abbreviations: [], inputs: [], outputs: [], records: [], monitoring: [], steps: [], sections: []
+        });
+      }
+      const cut = parsed.reply && !/[.!?)»"]\s*$/.test(parsed.reply.trim());
+      if (!parsed.reply || cut) parsed.reply = wordTargets.map(t => `${t.label}: ${t.diagramIds.length} iş axını bir Word sənədində hazırlanır.`).join('\n');
+      parsed.ask = null;
+      console.warn('[ai] word: plan answer had no document, made by the server for', wordTargets.map(t => t.label).join(', '));
+    }
+    const wordActs = parsed.actions.filter(a => a.type === 'create_word_doc');
+    if (wordActs.length) {
+      const known = new Set((context?.processes || []).map(p => String(p.id)));
+      wordFlows.forEach((_f, id) => known.add(String(id)));
+      // One folder/group = ONE document (the owner's rule). If the model split a target into several
+      // documents, merge them back: the first keeps its frame, the others add their rows.
+      const separateAsked = /(?<![\p{L}])(ayrı|ayrıca|ayrı-ayrı|hər biri|hərəsi)(?![\p{L}])/u.test(String(last.content || '').toLocaleLowerCase('az'));
+      if (wordTargets.length && !separateAsked) {
+        const owner = a => {
+          const ids = (Array.isArray(a.processIds) ? a.processIds : []).map(String);
+          let best = -1, hit = 0;
+          wordTargets.forEach((t, k) => { const h = t.diagramIds.filter(x => ids.includes(String(x))).length; if (h > hit) { hit = h; best = k; } });
+          return best >= 0 ? best : (wordTargets.length === 1 ? 0 : -1);
+        };
+        const byTarget = new Map();
+        for (const a of wordActs) { const k = owner(a); if (k < 0) continue; if (!byTarget.has(k)) byTarget.set(k, []); byTarget.get(k).push(a); }
+        const drop = new Set();
+        let merged = 0;
+        byTarget.forEach((acts, k) => {
+          if (acts.length < 2) return;
+          const [main, ...rest] = acts;
+          const uniq = (arr, key) => { const seen = new Set(); return arr.filter(x => { const v = key(x); if (!v || seen.has(v)) return false; seen.add(v); return true; }); };
+          const norm = v => String(v || '').toLocaleLowerCase('az').replace(/\s+/g, ' ').trim();
+          const all = f => acts.flatMap(x => (Array.isArray(x[f]) ? x[f] : []));
+          main.scope = uniq(all('scope'), norm);
+          main.responsibility = uniq(all('responsibility'), norm);
+          main.definitions = uniq(all('definitions'), d => norm(d?.term));
+          main.abbreviations = uniq(all('abbreviations'), d => norm(d?.abbr));
+          main.inputs = uniq(all('inputs'), r => norm(r?.input));
+          main.outputs = uniq(all('outputs'), r => norm(r?.output));
+          main.records = uniq(all('records'), r => norm(r?.info));
+          main.monitoring = uniq(all('monitoring'), r => norm(r?.area));
+          const name = String(wordTargets[k].name || '').trim();
+          if (name) main.title = `${name} fəaliyyətinin təşkili prosesi`.toLocaleUpperCase('az');
+          rest.forEach(x => drop.add(x));
+          merged += rest.length;
+        });
+        if (drop.size) {
+          parsed.actions = parsed.actions.filter(a => !drop.has(a));
+          wordActs.splice(0, wordActs.length, ...wordActs.filter(a => !drop.has(a)));
+          parsed.reply = `${parsed.reply || ''}\n\nQeyd: bir qrup bir sənəd olmalıdır, ona görə ${merged + byTarget.size} hissə TƏK Word sənədində birləşdirildi (qrupun bütün iş axınları ilə).`.trim();
+        }
+      }
+      const usedTargets = new Set();
+      wordActs.forEach((a, i) => {
+        const ids = (Array.isArray(a.processIds) ? a.processIds : []).map(String);
+        let best = -1, bestHit = 0;
+        wordTargets.forEach((t, k) => {
+          if (usedTargets.has(k)) return;
+          const hit = t.diagramIds.filter(x => ids.includes(String(x))).length;
+          if (hit > bestHit) { bestHit = hit; best = k; }
+        });
+        if (best < 0 && wordTargets.length === wordActs.length && !usedTargets.has(i)) best = i;
+        if (best < 0 && wordTargets.length === 1 && !usedTargets.size) best = 0;
+        if (best >= 0) { usedTargets.add(best); a.processIds = wordTargets[best].diagramIds.slice(); }
+        else a.processIds = (Array.isArray(a.processIds) ? a.processIds : []).filter(x => x != null && known.has(String(x)));
+      });
+      const anyFlows = wordActs.some(a => a.processIds.length);
+      if (anyFlows) {
+        if (stream) send('reset', {});
+        // each background-of-the-request call has its own time limit, so one slow model never holds the document
+        const askOne = (system, msgs, { timeoutMs } = {}) => askLLM({
+          system, messages: msgs, model, thinking: 'low',
+          signal: timeoutMs ? AbortSignal.any([ctl.signal, AbortSignal.timeout(timeoutMs)]) : ctl.signal,
+          ...(stream ? { onStatus: st => send('status', st) } : {})
+        });
+        const r = await fillWordSections(wordActs, {
+          flows: wordFlows,
+          ask: askOne,
+          // own server: sections the brain already wrote for this exact version are used as they are
+          cache: brain.brainEnabled() ? { get: brain.cachedSection, put: brain.storeSection, getFrame: brain.cachedFrame, putFrame: brain.storeFrame } : null,
+          // Vercel stops a function after 120 s: leave time to answer; the own server has minutes
+          deadline: startedAt + (isVercel ? 105000 : 9 * 60 * 1000),
+          onStatus: st => send('status', st),
+          onTokens: o => { tokensIn += o.tokensIn || 0; tokensOut += o.tokensOut || 0; attempts.push(...(o.attempts || [])); track(o, true); }
+        });
+        if (r.notes.length) console.warn('[ai] word sections:', r.notes.join(' | '));
+        const fb = wordActs.reduce((s, a) => s + (a._fallback || 0), 0);
+        wordActs.forEach(a => { delete a._fallback; });
+        if (fb) parsed.reply = `${parsed.reply || ''}\n\nQeyd: ${fb} iş axınının izahı AI cavab vermədiyi üçün diaqramın özündən sadə mətnlə yazıldı; yenidən istəsəniz AI ilə yazılar.`.trim();
+      }
+    }
+    // the reply names diagrams by their Home number, never "#124"
+    if (parsed.reply) {
+      parsed.reply = parsed.reply
+        // "1.1 Mal qəbulu ... (#10)" or "(1.1)" after a line that already starts with 1.1: drop the repeat
+        .split('\n').map(line => line.replace(/\s*\((?:#(\d+)|(\d+(?:\.\d+)+))\)/g, (m, id, no) => {
+          const n = no || numberOf(id);
+          return n && line.includes(`${n} `) ? '' : (n ? ` (${n})` : m);
+        })).join('\n')
+        .replace(/#(\d+)\b/g, (m, id) => numberOf(id) || m);
+    }
+    if (parsed.memo?.length) { try { await brain.addNotes(parsed.memo, { user, chatId }); } catch { /* own server only */ } }
     let lessonSaved = null;
     if (parsed.lesson) {
       try { lessonSaved = await addLesson(parsed.lesson, { user, chatId }); } catch { lessonSaved = null; }
@@ -374,6 +574,7 @@ router.post('/chat', async (req, res, next) => {
         usage: getUsage(),
         limits: providerInfo(out.provider)?.limits || null,
         read: [...readIds],
+        numbers: Object.fromEntries([...new Set([...readIds, ...wordFlows.keys()])].map(id => [id, numberOf(id)]).filter(([, n]) => n)),
         examples: examples.map(e => ({ id: e.id, title: e.title })),
         lessonSaved: lessonSaved ? lessonSaved.text : null,
         lint: lintProblems.length ? lintProblems.slice(0, 10) : null,
@@ -408,14 +609,16 @@ router.get('/learn', async (_req, res, next) => {
       diagrams: (k?.index || []).length,
       lessons,
       log,
-      background: !isVercel
+      background: !isVercel,
+      brain: await brain.status().catch(() => ({ enabled: false }))
     });
   } catch (e) { next(e); }
 });
 router.post('/learn', async (_req, res, next) => {
   try {
     const k = await learnAll({ reason: 'manual' });
-    res.json({ ok: true, learnedAt: k.learnedAt, stats: k.stats, rules: k.rules });
+    const b = await brain.rescan().catch(() => null);
+    res.json({ ok: true, learnedAt: k.learnedAt, stats: k.stats, rules: k.rules, brain: b });
   } catch (e) { next(e); }
 });
 router.post('/lessons', async (req, res, next) => {

@@ -67,10 +67,10 @@
       "id": 3,
       "type": "rect",
       "style": "solid",
-      "x": 440,
-      "y": 235,
+      "x": 450,
+      "y": 240,
       "laneId": "lane-1794301946146-1",
-      "w": 240,
+      "w": 250,
       "h": 70,
       "text": "Avans hesab-fakturanın BDD-yə təqdim edilməsi",
       "info": {

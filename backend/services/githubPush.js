@@ -24,7 +24,7 @@ const API = process.env.GITHUB_API_URL || 'https://api.github.com';   // overrid
 const MAX_BYTES = 50 * 1024 * 1024;
 
 const SKIP_DIRS = new Set([
-  'node_modules', '.git', '.updates', 'updates', '.mp-secrets', 'dist',
+  'node_modules', '.git', '.updates', 'updates', '.mp-secrets', 'ai-brain', 'dist',
   'frontend/dist', 'frontend/dist-next', 'frontend/dist-prev', 'frontend/versions', 'frontend/versions-next'
 ]);
 const SKIP_FILE = [

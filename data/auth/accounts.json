@@ -62,6 +62,43 @@
       "disabled": false,
       "createdAt": "2026-11-25T08:17:45.081Z",
       "createdBy": "developer"
+    },
+    {
+      "username": "user2",
+      "name": "user",
+      "role": "viewer",
+      "hash": "scrypt$72eRIh6lTgGo1rWRNDqjUQ==$ubAxlsSFwIdeZ8zHfZlnsIxJfawjkiRUW760ZClBhoo=",
+      "mustChange": false,
+      "disabled": false,
+      "createdAt": "2026-12-03T08:44:02.796Z",
+      "createdBy": "developer",
+      "access": [
+        "pdfs"
+      ]
+    },
+    {
+      "username": "user1.2",
+      "name": "user",
+      "role": "viewer",
+      "hash": "scrypt$hIkjV8yUhSW5/3h3P/DCDg==$QUm/pxI1vuXFWzAlsuI30JU0udtr8feM2NeIvAXgHy4=",
+      "mustChange": false,
+      "disabled": false,
+      "createdAt": "2026-12-03T08:45:00.435Z",
+      "createdBy": "developer",
+      "access": [
+        "diagrams",
+        "pdfs"
+      ]
+    },
+    {
+      "username": "huseyn.h",
+      "name": "Huseyn Hesenli",
+      "role": "admin",
+      "hash": "scrypt$t36A1d5N7CfTgDUi0YPuSA==$bO4a7+7zyHVr4PZKBTd9GM5sO4T0BoVPLex9WnsaAGU=",
+      "mustChange": false,
+      "disabled": false,
+      "createdAt": "2026-12-08T06:45:10.848Z",
+      "createdBy": "developer"
     }
   ],
   "builtins": {
@@ -79,5 +116,5 @@
       "disabled": true
     }
   },
-  "updatedAt": "2026-11-25T08:18:23.045Z"
+  "updatedAt": "2026-12-08T06:45:10.849Z"
 }

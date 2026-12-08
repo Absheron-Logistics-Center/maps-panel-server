@@ -3,7 +3,7 @@
   "title": "Dəmir yolu ilə idxal olunan konteyner yüklərinin \"qapıdan-qapıya\" xidməti çərçivəsində birbaşa müştərinin təyin etdiyi ünvana çatdırılmasına dair iş axını",
   "subtitle": "ALM-IMS-PRD-TRMNL-001",
   "width": 2710,
-  "height": 1820,
+  "height": 1850,
   "lanes": [
     {
       "id": "lane-1794305793886-0",
@@ -15,36 +15,42 @@
       "id": "lane-1794305793886-1",
       "label": "Manevra və planlama ofisi",
       "y": 180,
-      "h": 300
+      "h": 280
     },
     {
       "id": "lane-1794305793886-2",
       "label": "Vahid Pəncərə departamenti",
-      "y": 480,
-      "h": 280
+      "y": 460,
+      "h": 275
     },
     {
       "id": "lane-1794305793886-4",
       "label": "Sahə əməliyyatları ofisi",
-      "y": 760,
-      "h": 330
+      "y": 735,
+      "h": 430
     },
     {
       "id": "lane-1794305793886-3",
       "label": "Müştəri",
-      "y": 1090,
+      "y": 1165,
       "h": 160
+    },
+    {
+      "id": "lane-1795766037346",
+      "label": "Daşıyıcı ekspeditor (Alyans və ya ERA - RAMTRANS)",
+      "y": 1325,
+      "h": 175
     },
     {
       "id": "lane-1794305793886-5",
       "label": "Dövlət Gömrük Komitəsi",
-      "y": 1250,
+      "y": 1500,
       "h": 160
     },
     {
       "id": "lane-1794305793886-6",
       "label": "TIR parkı",
-      "y": 1410,
+      "y": 1660,
       "h": 160
     }
   ],
@@ -70,7 +76,7 @@
       "type": "rect",
       "style": "solid",
       "x": 110,
-      "y": 230,
+      "y": 210,
       "laneId": "lane-1794305793886-1",
       "w": 260,
       "h": 80,
@@ -86,7 +92,7 @@
       "type": "rect",
       "style": "solid",
       "x": 460,
-      "y": 235,
+      "y": 215,
       "laneId": "lane-1794305793886-1",
       "w": 260,
       "h": 70,
@@ -102,7 +108,7 @@
       "type": "rect",
       "style": "solid",
       "x": 810,
-      "y": 220,
+      "y": 200,
       "laneId": "lane-1794305793886-1",
       "w": 260,
       "h": 100,
@@ -118,7 +124,7 @@
       "type": "rect",
       "style": "solid",
       "x": 110,
-      "y": 385,
+      "y": 365,
       "laneId": "lane-1794305793886-1",
       "w": 260,
       "h": 70,
@@ -134,7 +140,7 @@
       "type": "subprocess",
       "style": "stroke",
       "x": 460,
-      "y": 380,
+      "y": 360,
       "laneId": "lane-1794305793886-1",
       "w": 260,
       "h": 80,
@@ -150,7 +156,7 @@
       "type": "subprocess",
       "style": "stroke",
       "x": 810,
-      "y": 380,
+      "y": 360,
       "laneId": "lane-1794305793886-1",
       "w": 260,
       "h": 80,
@@ -166,7 +172,7 @@
       "type": "subprocess",
       "style": "stroke",
       "x": 1160,
-      "y": 385,
+      "y": 365,
       "laneId": "lane-1794305793886-1",
       "w": 260,
       "h": 70,
@@ -181,11 +187,11 @@
       "id": "5.3.1",
       "type": "rect",
       "style": "stroke",
-      "x": 1350,
-      "y": 840,
+      "x": 2540,
+      "y": 780,
       "laneId": "lane-1794305793886-4",
-      "w": 260,
-      "h": 70,
+      "w": 280,
+      "h": 90,
       "text": "Konteynerə vizual baxışın keçirilməsi",
       "info": {
         "general": [
@@ -198,7 +204,7 @@
       "type": "rect",
       "style": "solid",
       "x": 110,
-      "y": 525,
+      "y": 465,
       "laneId": "lane-1794305793886-2",
       "w": 260,
       "h": 70,
@@ -214,7 +220,7 @@
       "type": "rect",
       "style": "solid",
       "x": 460,
-      "y": 520,
+      "y": 460,
       "laneId": "lane-1794305793886-2",
       "w": 260,
       "h": 80,
@@ -230,7 +236,7 @@
       "type": "subprocess",
       "style": "stroke",
       "x": 810,
-      "y": 525,
+      "y": 465,
       "laneId": "lane-1794305793886-2",
       "w": 260,
       "h": 70,
@@ -246,7 +252,7 @@
       "type": "subprocess",
       "style": "stroke",
       "x": 1160,
-      "y": 520,
+      "y": 460,
       "laneId": "lane-1794305793886-2",
       "w": 260,
       "h": 80,
@@ -262,7 +268,7 @@
       "type": "rect",
       "style": "solid",
       "x": 110,
-      "y": 660,
+      "y": 600,
       "laneId": "lane-1794305793886-2",
       "w": 260,
       "h": 80,
@@ -278,7 +284,7 @@
       "type": "rect",
       "style": "solid",
       "x": 460,
-      "y": 660,
+      "y": 600,
       "laneId": "lane-1794305793886-2",
       "w": 260,
       "h": 80,
@@ -294,7 +300,7 @@
       "type": "rect",
       "style": "solid",
       "x": 460,
-      "y": 1130,
+      "y": 1205,
       "laneId": "lane-1794305793886-3",
       "w": 260,
       "h": 70,
@@ -310,7 +316,7 @@
       "type": "rect",
       "style": "solid",
       "x": 810,
-      "y": 660,
+      "y": 600,
       "laneId": "lane-1794305793886-2",
       "w": 260,
       "h": 80,
@@ -326,7 +332,7 @@
       "type": "rect",
       "style": "solid",
       "x": 810,
-      "y": 1130,
+      "y": 1205,
       "laneId": "lane-1794305793886-3",
       "w": 260,
       "h": 70,
@@ -340,44 +346,46 @@
     {
       "id": 13,
       "type": "rect",
-      "style": "solid",
+      "style": "stroke",
       "x": 1160,
-      "y": 660,
+      "y": 600,
       "laneId": "lane-1794305793886-2",
       "w": 260,
       "h": 80,
-      "text": "Ödənişin qəbul edilməsi və müştərinin yükaşırma sahəsinə yönləndirilməsi",
+      "text": "Ödənişin qəbul edilməsi və Sifarişin uyğun şəkildə Daşıyıcı Ekspeditora yönləndirilməsi",
       "info": {
         "general": [
           ""
         ]
-      }
+      },
+      "color": "#dc2626"
     },
     {
-      "id": 14,
+      "id": "14.1.1",
       "type": "rect",
-      "style": "solid",
-      "x": 1150,
-      "y": 1130,
-      "laneId": "lane-1794305793886-3",
+      "style": "stroke",
+      "x": 1425,
+      "y": 1360,
+      "laneId": "lane-1795766037346",
       "w": 280,
-      "h": 70,
-      "text": "Müvafiq yükaşırma sahəsinə yaxınlaşması",
+      "h": 120,
+      "text": "Daşıyıcı ekpeditor tərəfindən ayrılan yük maşını barədə  whatsapp qrupu üzərindən Sahə əməliyyatları ofisinə məlumatın verilməsi ",
       "info": {
         "general": [
           ""
         ]
-      }
+      },
+      "color": "#dc2626"
     },
     {
       "id": 15,
       "type": "rect",
       "style": "solid",
-      "x": 1350,
-      "y": 950,
+      "x": 2145,
+      "y": 900,
       "laneId": "lane-1794305793886-4",
-      "w": 280,
-      "h": 100,
+      "w": 310,
+      "h": 140,
       "text": "Sənədlərin yoxlanılması və Cəmiyyət tərəfindən göstərilən xidmətlərə dair terminal rüsumların tam şəkildə ödənilməsinin nəzərdən keçirilməsi",
       "info": {
         "general": [
@@ -388,25 +396,26 @@
     {
       "id": 16,
       "type": "rect",
-      "style": "solid",
-      "x": 1710,
-      "y": 800,
+      "style": "stroke",
+      "x": 2540,
+      "y": 920,
       "laneId": "lane-1794305793886-4",
       "w": 280,
-      "h": 120,
-      "text": "Mərkəzin TIR parkında olan əvvəlcədən qeydiyyatda olan müştərinin yük avtomobilinə “UDPAS” proqramı üzərindən çağırış verilməsi",
+      "h": 100,
+      "text": "Mərkəzin TIR parkında olan və  sifariş üçün ayrılmış yük avtomobilinə Mobil proqram üzərindən çağırış verilməsi",
       "info": {
         "general": [
           ""
         ]
-      }
+      },
+      "color": "#dc2626"
     },
     {
-      "id": "16.1",
+      "id": 17,
       "type": "rect",
       "style": "stroke",
-      "x": 1710,
-      "y": 1470,
+      "x": 2540,
+      "y": 1689,
       "laneId": "lane-1794305793886-6",
       "w": 280,
       "h": 70,
@@ -415,14 +424,15 @@
         "general": [
           ""
         ]
-      }
+      },
+      "color": "#dc2626"
     },
     {
-      "id": 17,
+      "id": 18,
       "type": "rect",
       "style": "solid",
-      "x": 2050,
-      "y": 810,
+      "x": 3610,
+      "y": 925,
       "laneId": "lane-1794305793886-4",
       "w": 240,
       "h": 100,
@@ -434,47 +444,15 @@
       }
     },
     {
-      "id": 18,
-      "type": "rect",
-      "style": "solid",
-      "x": 2050,
-      "y": 985,
-      "laneId": "lane-1794305793886-4",
-      "w": 240,
-      "h": 70,
-      "text": "Yükaşırma əməliyyatının icra edilməsi",
-      "info": {
-        "general": [
-          ""
-        ]
-      }
-    },
-    {
       "id": 19,
       "type": "rect",
       "style": "solid",
-      "x": 2380,
-      "y": 970,
+      "x": 3930,
+      "y": 930,
       "laneId": "lane-1794305793886-4",
-      "w": 300,
-      "h": 100,
-      "text": "Yükaşırma əməliyyatı bitdikdən sonra “UDPAS” proqramı üzərindən yük avtomobilinin Mərkəzdən çıxışına dair buraxılışın verilməsi",
-      "info": {
-        "general": [
-          ""
-        ]
-      }
-    },
-    {
-      "id": "19.1",
-      "type": "subprocess",
-      "style": "stroke",
-      "x": 2380,
-      "y": 800,
-      "laneId": "lane-1794305793886-4",
-      "w": 300,
-      "h": 100,
-      "text": "Yükaşırma əməliyyatı başa çatdıqdan sonra “UDPAS” proqramı üzərindən yük avtomobilinin Mərkəzdən çıxışına dair buraxılışın verilməsi",
+      "w": 290,
+      "h": 90,
+      "text": "Yükaşırma əməliyyatının icra edilməsi",
       "info": {
         "general": [
           ""
@@ -485,9 +463,25 @@
       "id": 20,
       "type": "rect",
       "style": "solid",
-      "x": 2380,
-      "y": 1290,
-      "laneId": "lane-1794305793886-5",
+      "x": 4270,
+      "y": 925,
+      "laneId": "lane-1794305793886-4",
+      "w": 300,
+      "h": 100,
+      "text": "Yükaşırma əməliyyatı bitdikdən sonra Mobil proqram üzərindən yük avtomobilinin Mərkəzdən çıxışına dair buraxılışın verilməsi",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 21,
+      "type": "rect",
+      "style": "solid",
+      "x": 4270,
+      "y": 1370,
+      "laneId": "lane-1795766037346",
       "w": 300,
       "h": 80,
       "text": "Konteynerin nəzərdən keçirilməsi, konteynerin çıxışına dair buraxılışın verilməsi",
@@ -498,12 +492,12 @@
       }
     },
     {
-      "id": 21,
+      "id": 22,
       "type": "pill",
       "style": "solid",
-      "x": 2380,
-      "y": 1470,
-      "laneId": "lane-1794305793886-6",
+      "x": 4270,
+      "y": 1569,
+      "laneId": "lane-1794305793886-5",
       "w": 300,
       "h": 70,
       "text": "Yük avtomobilinin Mərkəzdən çıxışının təmin edilməsi",
@@ -512,6 +506,108 @@
           ""
         ]
       }
+    },
+    {
+      "id": 14,
+      "type": "diamond",
+      "style": "stroke",
+      "x": 1490,
+      "y": 565,
+      "laneId": "lane-1794305793886-2",
+      "w": 150,
+      "h": 150,
+      "text": "Əgər daşıyıcı ekpeditor bəllidirsə",
+      "info": {
+        "general": [
+          ""
+        ]
+      },
+      "color": "#dc2626"
+    },
+    {
+      "id": "14.2.1",
+      "type": "rect",
+      "style": "stroke",
+      "x": 1800,
+      "y": 590,
+      "laneId": "lane-1794305793886-2",
+      "w": 310,
+      "h": 100,
+      "text": "DDD vasitəsi ilə daşınacaq yüklər üçün yük avtomobilinin ayrılması VPD tərəfindən təmin edilir",
+      "info": {
+        "general": [
+          ""
+        ]
+      },
+      "color": "#dc2626"
+    },
+    {
+      "id": "14.2.2",
+      "type": "rect",
+      "style": "stroke",
+      "x": 2160,
+      "y": 590,
+      "laneId": "lane-1794305793886-2",
+      "w": 280,
+      "h": 100,
+      "text": "DDX-dən ayrılmış yük maşını barəsində whatsapp qrupu üzərindən Sahə Əməliyyatları ofisinin məlumatlandırılması.",
+      "info": {
+        "general": [
+          ""
+        ]
+      },
+      "color": "#dc2626"
+    },
+    {
+      "id": "16.1",
+      "type": "diamond",
+      "style": "stroke",
+      "x": 2900,
+      "y": 895,
+      "laneId": "lane-1794305793886-4",
+      "w": 150,
+      "h": 150,
+      "text": "Əgər yük",
+      "info": {
+        "general": [
+          ""
+        ]
+      },
+      "color": "#dc2626"
+    },
+    {
+      "id": "16.1.1",
+      "type": "document",
+      "style": "dashed",
+      "x": 3260,
+      "y": 930,
+      "laneId": "lane-1794305793886-4",
+      "w": 270,
+      "h": 90,
+      "text": "Çağırış Qamət (Konteyner əməliyyatları şöbəsi) tərəfindən verilir",
+      "info": {
+        "general": [
+          ""
+        ]
+      },
+      "color": "#dc2626"
+    },
+    {
+      "id": "17.2",
+      "type": "document",
+      "style": "dashed",
+      "x": 3260,
+      "y": 1055,
+      "laneId": "lane-1794305793886-4",
+      "w": 270,
+      "h": 90,
+      "text": "Çağırış Siruz və ya Rüstəm (Konteyner əməliyyatları şöbəsi) tərəfindən verilir",
+      "info": {
+        "general": [
+          ""
+        ]
+      },
+      "color": "#dc2626"
     }
   ],
   "edges": [
@@ -768,44 +864,8 @@
       "viaFor": "810,700,260,80|810,860,260,70|bottom|top"
     },
     {
-      "from": 11,
-      "to": 13,
-      "s": "right",
-      "e": "left",
-      "dashed": false,
-      "via": [
-        {
-          "x": 1088,
-          "y": 740
-        },
-        {
-          "x": 1142,
-          "y": 740
-        }
-      ],
-      "viaFor": "810,700,260,80|1160,700,260,80|right|left"
-    },
-    {
-      "from": 17,
-      "to": 18,
-      "s": "bottom",
-      "e": "top",
-      "dashed": false,
-      "via": [
-        {
-          "x": 2000,
-          "y": 1128
-        },
-        {
-          "x": 2000,
-          "y": 1187
-        }
-      ],
-      "viaFor": "1880,1030,240,80|1880,1205,240,70|bottom|top"
-    },
-    {
-      "from": 18,
-      "to": 19,
+      "from": 19,
+      "to": 20,
       "s": "right",
       "e": "left",
       "dashed": false,
@@ -822,26 +882,8 @@
       "viaFor": "1880,1205,240,70|2210,1190,300,100|right|left"
     },
     {
-      "from": 19,
-      "to": "19.1",
-      "s": "top",
-      "e": "bottom",
-      "dashed": true,
-      "via": [
-        {
-          "x": 2360,
-          "y": 1172
-        },
-        {
-          "x": 2360,
-          "y": 1138
-        }
-      ],
-      "viaFor": "2210,1190,300,100|2210,1020,300,100|top|bottom"
-    },
-    {
-      "from": 19,
-      "to": 20,
+      "from": 20,
+      "to": 21,
       "s": "bottom",
       "e": "top",
       "dashed": false,
@@ -858,8 +900,8 @@
       "viaFor": "2210,1190,300,100|2210,1380,300,80|bottom|top"
     },
     {
-      "from": 20,
-      "to": 21,
+      "from": 21,
+      "to": 22,
       "s": "bottom",
       "e": "top",
       "dashed": false,
@@ -876,13 +918,6 @@
       "viaFor": "2210,1380,300,80|2210,1670,300,70|bottom|top"
     },
     {
-      "from": "5.3",
-      "to": "5.3.1",
-      "s": "right",
-      "e": "top",
-      "dashed": true
-    },
-    {
       "from": 7,
       "to": 8,
       "s": "bottom",
@@ -895,22 +930,45 @@
       "e": "left"
     },
     {
+      "from": "14.1.1",
+      "to": 15,
+      "s": "right",
+      "e": "bottom",
+      "dashed": true
+    },
+    {
+      "from": 12,
+      "to": 13,
+      "s": "right",
+      "e": "left"
+    },
+    {
       "from": 13,
       "to": 14,
-      "s": "bottom",
-      "e": "top"
+      "s": "right",
+      "e": "left"
     },
     {
       "from": 14,
-      "to": 15,
+      "to": "14.2.1",
       "s": "right",
-      "e": "bottom"
+      "e": "left",
+      "label": "Bəli deyilsə",
+      "dashed": true
     },
     {
-      "from": 16,
-      "to": 17,
+      "from": "14.2.1",
+      "to": "14.2.2",
       "s": "right",
-      "e": "left"
+      "e": "left",
+      "dashed": true
+    },
+    {
+      "from": "5.3",
+      "to": "5.3.1",
+      "s": "right",
+      "e": "top",
+      "dashed": true
     },
     {
       "from": 15,
@@ -919,11 +977,57 @@
       "e": "left"
     },
     {
-      "from": 16,
-      "to": "16.1",
+      "from": 14,
+      "to": "14.1.1",
+      "s": "bottom",
+      "e": "top",
+      "label": "Bəllidirsə",
+      "dashed": true
+    },
+    {
+      "from": "14.2.2",
+      "to": 15,
       "s": "bottom",
       "e": "top",
       "dashed": true
+    },
+    {
+      "from": 16,
+      "to": "16.1",
+      "s": "right",
+      "e": "left"
+    },
+    {
+      "from": "16.1",
+      "to": "16.1.1",
+      "s": "right",
+      "e": "left",
+      "label": "Boş konteynerdirsə"
+    },
+    {
+      "from": "16.1",
+      "to": "17.2",
+      "s": "bottom",
+      "e": "left",
+      "label": "Dolu konteynerdirsə"
+    },
+    {
+      "from": 16,
+      "to": 17,
+      "s": "bottom",
+      "e": "top"
+    },
+    {
+      "from": 17,
+      "to": 18,
+      "s": "right",
+      "e": "bottom"
+    },
+    {
+      "from": 18,
+      "to": 19,
+      "s": "right",
+      "e": "left"
     }
   ]
 }

@@ -399,9 +399,11 @@ export default function App() {
     if (view === 'diagram') {
       return (
         <Diagram
+          key={processId}
           processId={processId}
           focusNodeId={focusNodeId}
           onBack={backToDiagrams}
+          onOpenProcess={id => openProcess(id)}
           onLogout={onLogout}
           user={user}
         />

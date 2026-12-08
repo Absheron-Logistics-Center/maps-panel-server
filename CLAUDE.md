@@ -91,7 +91,7 @@ mirrors to `data/` and keeps working from disk if Mongo is down.
 |---|---|
 | Home lists, folders, group ⋯ menu, hesabat export per folder / selection | `Home.jsx`, `groupHesabat.js`, `GroupExportDialog.jsx`, `MarqueeSelect.jsx` + `marquee.css` |
 | Hesabat tables | `SheetsPage.jsx`, `sheetsExcel.js`, `hesabat.css` |
-| Diagram page (top bar, autosave, undo, AI, presentation) | `Diagram.jsx` |
+| Diagram page (top bar, autosave, undo, AI, presentation) | `Diagram.jsx`, `SaveStatus.jsx` (save icon + popover) |
 | Diagram drawing (nodes, lanes, arrows, drag, resize, marquee, arrow line dragging, edge auto-scroll) | `DiagramCanvas.jsx` |
 | Right-click / selection menu for node, lane, arrow (draggable by its title) | `SelectionMenu.jsx` |
 | Side editor panel | `AdminPanel.jsx`, `EditorBar.jsx` |
@@ -103,8 +103,22 @@ mirrors to `data/` and keeps working from disk if Mongo is down.
 | "GitHub-a göndər" (developer, own server: code + data to the repo, token in `.mp-secrets/`) | `services/githubPush.js`, `routes/system.js`, `GithubSection` in `UpdateCenter.jsx` |
 | Animations | `lib/motion.js`, `feel/feel.js` |
 | UI text editor | `build/autoLabels.js`, `labels/AutoLabel.jsx`, `routes/labels.js` |
+| AI makes a Word proses sənədi (`create_word_doc` action): fills the company template with AI text + real İş axını pictures | `components/ai/aiWord.js`, `assets/word-template.docx`, `WORD_DOC` prompt in `backend/services/aiSchema.js`, `resolveWordTargets` / `sourcesForTargets` / `findSources` in `backend/services/aiLearn.js`, source lookup in `routes/ai.js`, `describeAction` in `aiActions.js`, run in `AiSidebar.jsx` `confirmActions` |
 
 ### Key mechanics worth knowing
+
+- **Word proses sənədi (AI, since 1.6.0)**: the admin's shortcuts (the AI must NOT ask "hansı prosesdən başlayım?"):
+  `<diaqram adı> prosesini düzəlt` (or just the diagram title) = one document for that diagram; `1.1 prosesini düzəlt` = one document
+  for folder 1.1 (all its diagrams become its İş axınları); `1 qrupun prosesini düzəlt (1.1 … 1.5)` = every sub-folder as its OWN document.
+  Flow: `routes/ai.js` calls `resolveWordTargets(message, context)` (folder numbers incl. ranges, diagram titles, "bu proses") and
+  `sourcesForTargets` puts a SMALL text of each diagram (panels, numbered steps, labelled arrows) into the prompt as "SƏNƏD n"; the model
+  answers with one `create_word_doc` action per document (spec in `WORD_DOC`). The browser (`aiWord.js`, JSZip, DOMParser) fills
+  `assets/word-template.docx`: the 11 headings, cover, approval table, TOC, numbering, tables, headers (title/code/date, NUMPAGES field) and the
+  landscape annex stay the template's own; only the text under the headings is replaced; each İş axını picture is drawn from the real diagram
+  (`buildDiagramSvg`). One document downloads as .docx, several as one .zip. TOC page numbers are estimates (Word refreshes them: `updateFields`).
+  Names/signatures are left blank on purpose; the code (`ALC-IMS-PRC-<UNIT>-1/1`) is only a suggestion. To change the look, change the template
+  docx (keep the paragraph order; `aiWord.js` addresses the template blocks by their position), then re-test with LibreOffice → PDF.
+  Not in the Yeniliklər tour (the owner did not want onboarding for this kind of thing).
 - **Arrows**: `pathPoints(from,to,sSide,eSide,via,sOff,eOff)` draws start, a 12 px stub, then each
   `via` point (across first, then up/down), then the end stub. `edge.via` + `edge.viaFor` (box
   positions when the bends were made) are honoured only while both boxes stay put
@@ -112,12 +126,17 @@ mirrors to `data/` and keeps working from disk if Mongo is down.
   saves `via`/`viaFor` through `onEdgeVia` in `Diagram.jsx`.
 - **Hand-shaped arrows** have `viaHand: true` and no `viaFor`: the bends stay when boxes move, and
   `carryHandBends` in Diagram.jsx moves them with their lane. Router-made bends use `viaFor` instead.
-- **Autosave**: `Diagram.jsx` saves about 1.2 s after the last change (`save({auto:true})`), Ctrl+S
-  saves at once. There is no save button and no save label (the owner asked for neither); only a
+- **Autosave**: `Diagram.jsx` saves instantly after each change since 1.5.13 (delay 0, `save({auto:true})`; the owner needs it live for people
+  viewing together; `save()` queues while one is in flight), Ctrl+S saves at once. Saving is automatic. For reassurance only, `SaveStatus.jsx` is an outlined Lucide `Save` icon
+  right before Undo/Redo (since 1.5.9): GREY by default, GREEN only while a change is waiting to be saved or being saved (a moment), grey again the moment it is saved; click opens
+  the popover only ("Saxlanıldı", time of the last save), it never changes the color and saves nothing. It is NOT in the "Yeniliklər" tour (the owner does not want it there; `PAGES` is empty). Just the icon: no box/background around it, no toast, no text label, no extra note in the popover. A
   red "Saxlanmadı, yenidən cəhd et" chip appears if a save fails. A local draft in localStorage still protects against a lost connection.
 - **Live sync of saved diagrams**: `PUT /api/processes/:id` calls `announceSaved` (presence.js);
   other open copies reload (header `X-MP-Cid` skips the sender). If they have unsaved changes a
   banner asks which version to keep.
+- **Adding a box from the side panel (click)**: `onAddShape` places it at `addSpot()`: the last place the
+  pointer rested on the canvas (pause or click, see `restRef`), else the middle of the visible area; never the
+  lane end. The box goes to the nearest FREE spot (`findFreeSpot` in `nodeLayout.js`), else straight below (lane grows). Dragging a shape onto the canvas still drops it at the drop point.
 - **Zoom**: one number for everything (`viewZoom` in `Diagram.jsx`; "Tam en" = `fitZoom`). The canvas
   uses CSS `zoom` and exposes `data-zoom`; never add a second transform scale.
 - **Lanes**: `laneRepack.js` is the only repack. A hand-set height is `lane.minH`.

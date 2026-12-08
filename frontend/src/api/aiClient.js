@@ -183,6 +183,19 @@ export const aiApi = {
   getChat: id => request('GET', `/api/ai/chats/${encodeURIComponent(id)}`),
   saveChat: (id, body) => request('PUT', `/api/ai/chats/${encodeURIComponent(id)}`, body),
   deleteChat: id => request('DELETE', `/api/ai/chats/${encodeURIComponent(id)}`),
+  // Word files ALM-AI made: kept on the server (data/ai/outputs/), downloadable again from any PC
+  saveOutput: async (blob, name, chatId) => {
+    const headers = authHeaders({ 'Content-Type': 'application/octet-stream', 'X-File-Name': encodeURIComponent(name || 'Proses.docx') });
+    if (chatId) headers['X-Chat-Id'] = chatId;
+    const res = await fetch(`${API_URL}/api/ai/outputs`, { method: 'POST', headers, body: blob });
+    if (!res.ok) throw new Error('Fayl serverdə saxlanmadı');
+    return res.json();
+  },
+  output: async hash => {
+    const res = await fetch(`${API_URL}/api/ai/outputs/${encodeURIComponent(hash)}`, { headers: authHeaders() });
+    if (!res.ok) throw new Error('Fayl tapılmadı');
+    return res.blob();
+  },
   // original file of an earlier chat attachment -> Blob
   file: async (hash, kind, mime) => {
     const res = await fetch(`${API_URL}/api/ai/files/${encodeURIComponent(hash)}?kind=${kind}&mime=${encodeURIComponent(mime || '')}`, {

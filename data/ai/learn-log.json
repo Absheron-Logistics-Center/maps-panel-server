@@ -1,5 +1,341 @@
 [
   {
+    "at": 1796712051834,
+    "type": "scan",
+    "message": "145 diaqram öyrənildi (72 nümunə), 13585 ms",
+    "reason": "server-start"
+  },
+  {
+    "at": 1796694383198,
+    "type": "scan",
+    "message": "145 diaqram öyrənildi (72 nümunə), 10096 ms",
+    "reason": "schedule"
+  },
+  {
+    "at": 1796672782856,
+    "type": "scan",
+    "message": "145 diaqram öyrənildi (72 nümunə), 10179 ms",
+    "reason": "schedule"
+  },
+  {
+    "at": 1796651184038,
+    "type": "scan",
+    "message": "145 diaqram öyrənildi (72 nümunə), 10711 ms",
+    "reason": "schedule"
+  },
+  {
+    "at": 1796629611494,
+    "type": "scan",
+    "message": "145 diaqram öyrənildi (72 nümunə), 9849 ms",
+    "reason": "server-start"
+  },
+  {
+    "at": 1796628570634,
+    "type": "scan",
+    "message": "145 diaqram öyrənildi (72 nümunə), 10403 ms",
+    "reason": "server-start"
+  },
+  {
+    "at": 1796627587943,
+    "type": "scan",
+    "message": "145 diaqram öyrənildi (72 nümunə), 10598 ms",
+    "reason": "server-start"
+  },
+  {
+    "at": 1796626923700,
+    "type": "scan",
+    "message": "145 diaqram öyrənildi (72 nümunə), 13396 ms",
+    "reason": "server-start"
+  },
+  {
+    "at": 1796626243855,
+    "type": "scan",
+    "message": "145 diaqram öyrənildi (72 nümunə), 10802 ms",
+    "reason": "manual"
+  },
+  {
+    "at": 1796610565340,
+    "type": "scan",
+    "message": "145 diaqram öyrənildi (72 nümunə), 9540 ms",
+    "reason": "schedule"
+  },
+  {
+    "at": 1796588964888,
+    "type": "scan",
+    "message": "145 diaqram öyrənildi (72 nümunə), 9540 ms",
+    "reason": "schedule"
+  },
+  {
+    "at": 1796567364573,
+    "type": "scan",
+    "message": "145 diaqram öyrənildi (72 nümunə), 9584 ms",
+    "reason": "schedule"
+  },
+  {
+    "at": 1796545765200,
+    "type": "scan",
+    "message": "145 diaqram öyrənildi (72 nümunə), 10319 ms",
+    "reason": "schedule"
+  },
+  {
+    "at": 1796524165046,
+    "type": "scan",
+    "message": "145 diaqram öyrənildi (72 nümunə), 10265 ms",
+    "reason": "schedule"
+  },
+  {
+    "at": 1796502565506,
+    "type": "scan",
+    "message": "145 diaqram öyrənildi (72 nümunə), 10530 ms",
+    "reason": "schedule"
+  },
+  {
+    "at": 1796480963561,
+    "type": "scan",
+    "message": "145 diaqram öyrənildi (72 nümunə), 10033 ms",
+    "reason": "schedule"
+  },
+  {
+    "at": 1796459363678,
+    "type": "scan",
+    "message": "145 diaqram öyrənildi (72 nümunə), 10321 ms",
+    "reason": "schedule"
+  },
+  {
+    "at": 1796437763010,
+    "type": "scan",
+    "message": "145 diaqram öyrənildi (72 nümunə), 9903 ms",
+    "reason": "schedule"
+  },
+  {
+    "at": 1796416162940,
+    "type": "scan",
+    "message": "145 diaqram öyrənildi (72 nümunə), 10201 ms",
+    "reason": "schedule"
+  },
+  {
+    "at": 1796394562826,
+    "type": "scan",
+    "message": "145 diaqram öyrənildi (72 nümunə), 10766 ms",
+    "reason": "schedule"
+  },
+  {
+    "at": 1796372962104,
+    "type": "scan",
+    "message": "145 diaqram öyrənildi (72 nümunə), 10334 ms",
+    "reason": "schedule"
+  },
+  {
+    "at": 1796351361259,
+    "type": "scan",
+    "message": "145 diaqram öyrənildi (72 nümunə), 9641 ms",
+    "reason": "schedule"
+  },
+  {
+    "at": 1796329760367,
+    "type": "scan",
+    "message": "145 diaqram öyrənildi (72 nümunə), 9665 ms",
+    "reason": "schedule"
+  },
+  {
+    "at": 1796308161698,
+    "type": "scan",
+    "message": "145 diaqram öyrənildi (72 nümunə), 10849 ms",
+    "reason": "schedule"
+  },
+  {
+    "at": 1796286590342,
+    "type": "scan",
+    "message": "145 diaqram öyrənildi (72 nümunə), 10433 ms",
+    "reason": "server-start"
+  },
+  {
+    "at": 1796284925590,
+    "type": "scan",
+    "message": "145 diaqram öyrənildi (72 nümunə), 47566 ms",
+    "reason": "server-start"
+  },
+  {
+    "at": 1796283985908,
+    "type": "scan",
+    "message": "145 diaqram öyrənildi (72 nümunə), 31399 ms",
+    "reason": "server-start"
+  },
+  {
+    "at": 1796273866995,
+    "type": "scan",
+    "message": "145 diaqram öyrənildi (72 nümunə), 12262 ms",
+    "reason": "schedule"
+  },
+  {
+    "at": 1796252263785,
+    "type": "scan",
+    "message": "145 diaqram öyrənildi (72 nümunə), 10044 ms",
+    "reason": "schedule"
+  },
+  {
+    "at": 1796230663800,
+    "type": "scan",
+    "message": "145 diaqram öyrənildi (72 nümunə), 10164 ms",
+    "reason": "schedule"
+  },
+  {
+    "at": 1796209065551,
+    "type": "scan",
+    "message": "145 diaqram öyrənildi (72 nümunə), 11841 ms",
+    "reason": "schedule"
+  },
+  {
+    "at": 1796187463888,
+    "type": "scan",
+    "message": "145 diaqram öyrənildi (72 nümunə), 10722 ms",
+    "reason": "schedule"
+  },
+  {
+    "at": 1796164963327,
+    "type": "scan",
+    "message": "145 diaqram öyrənildi (72 nümunə), 9517 ms",
+    "reason": "schedule"
+  },
+  {
+    "at": 1796143363774,
+    "type": "scan",
+    "message": "145 diaqram öyrənildi (72 nümunə), 10353 ms",
+    "reason": "schedule"
+  },
+  {
+    "at": 1796123834112,
+    "type": "lesson",
+    "message": "Yeni qayda öyrənildi: Tək bir Word sənədinə (create_word_doc) 3-dən çox diaqram daxil edildikdə sistem məhdudiyyətinə görə dövrə düşmə, sənədləri məntiqi qruplara bölməyi təklif et.",
+    "by": "developer"
+  },
+  {
+    "at": 1796123483889,
+    "type": "lesson",
+    "message": "Yeni qayda öyrənildi: Vahid proses sənədi yaradılarkən qovluqdakı bütün mövcud diaqramlar (processIds) istisnasız sənədə daxil edilməlidir.",
+    "by": "developer"
+  },
+  {
+    "at": 1796122141215,
+    "type": "lesson",
+    "message": "Yeni qayda öyrənildi: İstifadəçi 'X prosesini düzəlt' və ya 'N qrupun prosesini düzəlt' dedikdə, həmin proseslər üzrə rəsmi Word prosedurları hazırlanıb verilir.",
+    "by": "developer"
+  },
+  {
+    "at": 1796121796143,
+    "type": "scan",
+    "message": "145 diaqram öyrənildi (72 nümunə), 14364 ms",
+    "reason": "server-start"
+  },
+  {
+    "at": 1796107003496,
+    "type": "scan",
+    "message": "145 diaqram öyrənildi (72 nümunə), 12107 ms",
+    "reason": "schedule"
+  },
+  {
+    "at": 1796085400752,
+    "type": "scan",
+    "message": "145 diaqram öyrənildi (72 nümunə), 10247 ms",
+    "reason": "schedule"
+  },
+  {
+    "at": 1796063800449,
+    "type": "scan",
+    "message": "145 diaqram öyrənildi (72 nümunə), 10025 ms",
+    "reason": "schedule"
+  },
+  {
+    "at": 1796042203016,
+    "type": "scan",
+    "message": "145 diaqram öyrənildi (72 nümunə), 11865 ms",
+    "reason": "schedule"
+  },
+  {
+    "at": 1796029092513,
+    "type": "scan",
+    "message": "145 diaqram öyrənildi (72 nümunə), 10534 ms",
+    "reason": "manual"
+  },
+  {
+    "at": 1796028917563,
+    "type": "lesson",
+    "message": "Yeni qayda öyrənildi: İstifadəçi 'X prosesini düzəlt' və ya '1 qrupun prosesini düzəlt (1.1..1.5)' dedikdə, həmin proses(lər) üzrə rəsmi normativ sənədi/proseduru tam strukturu ilə (bölmələr, cədvəllər və təsvirlərlə) hazırlayıb vermək lazımdır.",
+    "by": "kenan"
+  },
+  {
+    "at": 1796020605598,
+    "type": "scan",
+    "message": "145 diaqram öyrənildi (72 nümunə), 15558 ms",
+    "reason": "schedule"
+  },
+  {
+    "at": 1795999000974,
+    "type": "scan",
+    "message": "145 diaqram öyrənildi (72 nümunə), 10796 ms",
+    "reason": "schedule"
+  },
+  {
+    "at": 1795977398624,
+    "type": "scan",
+    "message": "145 diaqram öyrənildi (72 nümunə), 10175 ms",
+    "reason": "schedule"
+  },
+  {
+    "at": 1795955798740,
+    "type": "scan",
+    "message": "145 diaqram öyrənildi (72 nümunə), 10162 ms",
+    "reason": "schedule"
+  },
+  {
+    "at": 1795934197321,
+    "type": "scan",
+    "message": "145 diaqram öyrənildi (72 nümunə), 9569 ms",
+    "reason": "schedule"
+  },
+  {
+    "at": 1795912596765,
+    "type": "scan",
+    "message": "145 diaqram öyrənildi (72 nümunə), 9524 ms",
+    "reason": "schedule"
+  },
+  {
+    "at": 1795890996348,
+    "type": "scan",
+    "message": "145 diaqram öyrənildi (72 nümunə), 9411 ms",
+    "reason": "schedule"
+  },
+  {
+    "at": 1795869396382,
+    "type": "scan",
+    "message": "145 diaqram öyrənildi (72 nümunə), 9840 ms",
+    "reason": "schedule"
+  },
+  {
+    "at": 1795846937471,
+    "type": "scan",
+    "message": "145 diaqram öyrənildi (72 nümunə), 46068 ms",
+    "reason": "schedule"
+  },
+  {
+    "at": 1795825295123,
+    "type": "scan",
+    "message": "145 diaqram öyrənildi (72 nümunə), 9457 ms",
+    "reason": "schedule"
+  },
+  {
+    "at": 1795803695142,
+    "type": "scan",
+    "message": "145 diaqram öyrənildi (72 nümunə), 9923 ms",
+    "reason": "schedule"
+  },
+  {
+    "at": 1795782095399,
+    "type": "scan",
+    "message": "145 diaqram öyrənildi (72 nümunə), 10390 ms",
+    "reason": "schedule"
+  },
+  {
     "at": 1795760531233,
     "type": "scan",
     "message": "145 diaqram öyrənildi (72 nümunə), 16902 ms",

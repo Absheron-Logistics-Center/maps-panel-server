@@ -1,0 +1,684 @@
+{
+  "id": "chat-mxcy8vv3-0",
+  "title": "Anbar Logistikası Proses Sənədi",
+  "view": "İş axışları",
+  "createdAt": 1796629087163,
+  "createdBy": "developer",
+  "updatedAt": 1796629581282,
+  "updatedBy": "developer",
+  "tokensIn": 108523,
+  "tokensOut": 7361,
+  "messages": [
+    {
+      "id": "u-mxcya6um-1",
+      "role": "user",
+      "content": "Anbar logistikası şöbəsi prosesini yarat",
+      "at": 1796628603694
+    },
+    {
+      "id": "a-mxcya6um-2",
+      "role": "assistant",
+      "content": "Anbar logistikası şöbəsi (Qovluq 1) üzrə normativ sənədin hazırlanmasına başlanıldı. Bu sənəd şöbəyə aid olan 5 əsas iş axınını (Mal qəbulu, Mal çıxışı, Saxlanc anbarına qəbul, Saxlancdan çıxış və Dağıtım) əhatə edəcəkdir.\n\nSənədə aşağıdakı diaqramlar daxil edilir:\n- 1.1 Mal qəbulu əməliyyatlarının həyata keçirilməsi üzrə iş axını (1.1)\n- 1.2 Mal çıxışı əməliyyatlarının həyata keçirilməsi üzrə iş axını (1.2)\n- 1.3 Yüklərin saxlanc anbarına qəbulu üzrə iş axını (1.3)\n- 1.4 Saxlanc anbarından yüklərin çıxarılması və müştəriyə təhvil verilməsi üzrə iş axını (1.4)\n- 1.5 Mal çıxışı (dağıtım) əməliyyatlarının həyata keçirilməsi üzrə iş axını (1.5)\n\nFayl hazırlandıqdan sonra avtomatik olaraq sizə təqdim ediləcəkdir.",
+      "thought": "",
+      "failovers": [],
+      "at": 1796628603694,
+      "status": "İş axını izahı: 1.5 Mal çıxışı (dağıtım) əməliyyatlarının həyata keçirilməsi üzrə iş axını",
+      "reads": [
+        {
+          "id": 10,
+          "no": "1.1",
+          "title": "Mal qəbulu əməliyyatlarının həyata keçirilməsi üzrə iş axını"
+        },
+        {
+          "id": 2,
+          "no": "1.2",
+          "title": "Mal çıxışı əməliyyatlarının həyata keçirilməsi üzrə iş axını"
+        },
+        {
+          "id": 3,
+          "no": "1.3",
+          "title": "Yüklərin saxlanc anbarına qəbulu üzrə iş axını"
+        },
+        {
+          "id": 4,
+          "no": "1.4",
+          "title": "Saxlanc anbarından yüklərin çıxarılması və müştəriyə təhvil verilməsi üzrə iş axını"
+        },
+        {
+          "id": 5,
+          "no": "1.5",
+          "title": "Mal çıxışı (dağıtım) əməliyyatlarının həyata keçirilməsi üzrə iş axını"
+        }
+      ],
+      "progress": {
+        "phase": "write",
+        "planDone": true,
+        "frame": "done",
+        "items": [
+          {
+            "id": 10,
+            "no": "1.1",
+            "title": "Mal qəbulu əməliyyatlarının həyata keçirilməsi üzrə iş axını",
+            "state": "done",
+            "ready": true,
+            "fallback": false
+          },
+          {
+            "id": 2,
+            "no": "1.2",
+            "title": "Mal çıxışı əməliyyatlarının həyata keçirilməsi üzrə iş axını",
+            "state": "done",
+            "ready": true,
+            "fallback": false
+          },
+          {
+            "id": 3,
+            "no": "1.3",
+            "title": "Yüklərin saxlanc anbarına qəbulu üzrə iş axını",
+            "state": "done",
+            "ready": true,
+            "fallback": false
+          },
+          {
+            "id": 4,
+            "no": "1.4",
+            "title": "Saxlanc anbarından yüklərin çıxarılması və müştəriyə təhvil verilməsi üzrə iş axını",
+            "state": "done",
+            "ready": true,
+            "fallback": false
+          },
+          {
+            "id": 5,
+            "no": "1.5",
+            "title": "Mal çıxışı (dağıtım) əməliyyatlarının həyata keçirilməsi üzrə iş axını",
+            "state": "done",
+            "ready": true,
+            "fallback": false
+          }
+        ],
+        "total": 5
+      },
+      "ask": null,
+      "actions": [
+        {
+          "type": "create_word_doc",
+          "title": "ANBAR LOGİSTİKASI ŞÖBƏSİNİN ANBAR ƏMƏLİYYATLARININ TƏŞKİLİ PROSESİ",
+          "code": "ALC-IMS-PRC-WLD-1/1",
+          "processIds": [
+            10,
+            2,
+            3,
+            4,
+            5
+          ],
+          "preparedBy": "Anbar logistikası şöbəsinin müdiri:",
+          "purpose": [
+            "Bu Proses “Abşeron Logistika” MMC-də (bundan sonra – “Cəmiyyət”) anbar əməliyyatlarının planlaşdırılması, icrası, izlənilməsi və uçotunun tənzimlənməsi məqsədilə hazırlanmışdır. Sənəd Cəmiyyətin nizamnaməsinə, daxili normativ sənədlərinə, inteqrasiya edilmiş idarəetmə sisteminin standartlarına və logistika sahəsindəki qabaqcıl təcrübəyə əsaslanır. Bu normativ çərçivə saxlanc anbarına yüklərin qəbulu, yerləşdirilməsi, mühafizəsi və anbardan buraxılması üzrə vahid fəaliyyət qaydalarını müəyyən edir. Proses əməliyyatların icrasında iştirak edən bütün struktur vahidlərin və məsul əməkdaşların qarşılıqlı əlaqəsini tam tənzimləyir. Təşkilati tələblərin düzgün tətbiqi anbar fəaliyyətinin effektivliyinin artırılmasına və xidmət keyfiyyətinin yüksəldilməsinə xidmət edir.\nProses çərçivəsində mal qəbulu, çeşidləmə, paketləmə, saxlanc, mal çıxışı və dağıtım üzrə bütün iş axınları əhatə olunur. Əməliyyatların icrası zamanı UDPAS, WMS və TMS proqram sistemləri arasında avtomatik məlumat inteqrasiyası təmin edilir. İcra olunan hər bir mərhələdə sistemlər vasitəsilə dəqiq nəzarət mexanizmləri tətbiq edilir və kənarlaşmaların qarşısı alınır. İş axınlarının ardıcıl yerinə yetirilməsi nəticəsində stok məlumatlarının dürüstlüyü və sənədləşmənin təhlükəsizliyi təmin edilir. Qoyulmuş tələblərin yerinə yetirilməsi müştərilərə göstərilən 3PL və dağıtım xidmətlərinin vaxtında və itkisiz yekunlaşdırılması ilə nəticələnir.",
+            "Bu Proses daxilində malların fiziki qəbulundan başlamış müştəriyə təhvil verilənədək bütün logistik zəncir addımları dəqiqliklə müəyyən edilmişdir. Sənəd sifarişlərin daxil edilməsi, NBM vasitəsilə nəqliyyatın idarə olunması və yükaşırma işlərinin əlaqələndirilməsini tənzimləyir. Müştərilərlə əlaqələrin qurulması, əməkdaşlığın rəsmiləşdirilməsi və billing üzrə hesablaşmaların aparılması prosesin ayrılmaz tərkib hissəsidir. Bütün iştirakçıların vəzifə öhdəlikləri və icra səlahiyyətləri prosesin tələblərinə uyğun olaraq sərhədlənir. Proses risklərin minimuma endirilməsini və anbar resurslarından səmərəli istifadə olunmasını normativ olaraq təmin edir.\nİş axınları arasında qurulmuş operativ əlaqələr anbar əməliyyatlarının kəsintisiz və dəqiq icrasına imkan yaradır. Daxili nəzarət prosedurları anbardarların və yük operatorlarının fəaliyyətini tam əhatə edərək xətaları istisna edir. Əl terminalları (TSD) vasitəsilə skan etmə əməliyyatları real vaxt rejimində stoka uyğunlaşdırmanı həyata keçirir. Mal çıxışı və dağıtım mərhələsində sürücü və ekspeditorların iştirakı ilə təhvil-təslim aktları müvafiq qaydada rəsmiləşdirilir. Bütün bu tədbirlər Cəmiyyətin anbar logistikası sahəsindəki fəaliyyətinin tam şəffaf və ölçülə bilən olunmasını təmin edir."
+          ],
+          "audience": "Bu Proses Cəmiyyətin Anbar logistikası şöbəsi, Əməliyyatların konfiqurasiyası və daşımalar şöbəsi, Biznesin inkişafı departamenti, Biznesin inkişafı şöbəsi, Satışa dəstək və əməliyyat şöbəsi, eləcə də TIR Park və MAD şöbəsinin əməkdaşlarına şamil edilir. Göstərilən struktur vahidlərin rəhbərləri və icraçı mütəxəssisləri bu Prosesdə nəzərdə tutulmuş iş axınlarının tələblərinə tam riayət etməlidirlər. Əməkdaşlar müştəri müraciətlərinin qəbulu, sifarişlərin işlənməsi, yüklərin anbara yerləşdirilməsi və təhvili mərhələlərində öz rollarına uyğun icraçılıq nümayiş etdirirlər. Anbar operatorları, anbardarlar, dispetcherlər və billing mütəxəssisləri funksional tapşırıqları prosesə uyğun şəkildə həyata keçirirlər. Məsul şəxslər əməliyyatlar zamanı istifadə olunan daxili sistemlərin qaydalarına və təhlükəsizlik tələblərinə dürüstlüklə əməl edirlər.\nProses iştirakçıları əməliyyatların icrası zamanı UDPAS, WMS və TMS proqram təminatlarından aktiv şəkildə istifadə edirlər. Biznes departamenti və Satışa dəstək və əməliyyat şöbəsinin əməkdaşları ilkin məlumatları UDPAS sisteminə daxil edərək sifarişləri formalaşdırırlar. Anbar logistikası şöbəsinin heyəti WMS sistemi və Əl terminalları (TSD) vasitəsilə malların qəbulu, çeşidlənməsi və yığılmasını icra edir. Dağıtım üzrə dispetcherlər və nəqliyyat mütəxəssisləri TMS sistemi üzərindən maşınların planlanmasını və çatdırılma prosesinin real vaxt üzrə izlənməsini aparırlar. Billing sahəsi üzrə məsul əməkdaşlar sistemlərdə xidmət haqlarını hesablayır və müştərilərlə aylıq üzləşmələrin yürütülməsini təmin edirlər.",
+          "scope": [
+            "xidmət sifarişlərinin qəbulu və sistemə daxil edilməsi;",
+            "malların anbara fiziki qəbulu və xanalara yerləşdirilməsi;",
+            "saxlanc anbarında stokun idarə edilməsi və monitorinqi;",
+            "sifarişlərin yığılması, çeşidlənməsi və yüklənməsi;",
+            "dağıtım (distribution) əməliyyatlarının və çatdırılmanın təşkili."
+          ],
+          "responsibility": [
+            "Bu Prosesin işlənib hazırlanmasına, mütəmadi olaraq yenilənməsinə və tələblərinin düzgün icra edilməsinə görə məsuliyyəti Anbar logistikası şöbəsi (ALŞ) daşıyır. Şöbə məhsulların anbara fiziki qəbulunu, çeşidlənməsini, paletləşdirilməsini və əl terminalı (TSD) vasitəsilə sistem üzrə qəbul olunaraq xanalara yerləşdirilməsini təmin edir. Mal çıxışı əməliyyatları zamanı TSD-də olan sifarişlərin yığılması, yük operatorları tərəfindən paletləşdirilərək toplama məntəqəsinə yerləşdirilməsi ALŞ tərəfindən həyata keçirilir. Anbardar yığılmış sifarişləri qaimə vasitəsilə yoxlayır və müştəri sifarişi ilə uzlaşdırılmasını təmin edir. Dağıtım əməliyyatlarında təhkim olunan maşına ekspeditorun iştirakı ilə sifarişlərin ünvan ardıcıllığı ilə yüklənməsi və təhvil-təslim sənədlərinin ekspeditora verilməsi şöbənin məsuliyyətindədir.\nSaxlanc anbarından yüklərin çıxarılması zamanı yüklərin xüsusi ayrılmış əraziyə yığılması və yük avtomobilinə yüklənməsi ALŞ tərəfindən icra olunur. Şöbə yüklərin Mərkəzə gəldikdə yükaşırılmasını və anbara çatdırılmasını təşkil edir. İşlərin görülməsinə dair yük avtomobilinin sürücüsü ilə təhvil-təslim aktının imzalanması ALŞ tərəfindən təmin edilir. Şöbə UDPAS və WMS sistemlərindən daxil olan sifarişlərin vaxtında və dəqiq icrasına nəzarət edir. Anbar əməliyyatlarının təhlükəsiz və səmərəli şəkildə aparılmasına görə ALŞ birbaşa məsuliyyət daşıyır.",
+            "3PL xidmətindən istifadə edilməsi üçün daxil olan müraciətlərin qəbulu, emalı və müştəri ilə əməkdaşlıq münasibətlərinin rəsmiləşdirilməsinə görə BD və BDD məsuliyyət daşıyır. Bu struktur vahidlər rəsmiləşdirmədən sonra zəruri məlumatları ƏKTD-yə ötürürlər. ƏKTD müştəri sorğularını qəbul və emal edir, müştəri ilə əlaqə quraraq yükə dair zəruri sənədləri sorğulayır. Təqdim edilmiş məlumatlara əsasən gələn yüklərlə bağlı UDPAS-a məlumatların əlavə edilməsi və mal qəbulu sənədinin hazırlanması ƏKTD tərəfindən həyata keçirilir. Şöbə Cəmiyyət tərəfindən həyata keçiriləcək işlərə dair sifarişin yazılmasını və WMS-də mal ehtiyatının yaranması üzrə qeydlərin aparılmasını təmin edir.\nƏKTD yüklərin aşırılması üçün ALŞ-yə müraciət edir və zərurət olduqda SƏO-dan əlavə resurs sifariş edir. Sifarişə əsasən yüklərin çeşidlənməsi və müvafiq məlumatların ALŞ-yə ötürülməsi şöbənin funksiyalarına daxildir. Yükü götürəcək yük avtomobilinə dair məlumatların NBM-ə ötürülməsi ƏKTD tərəfindən icra olunur. Mal qəbulu, mal ehtiyatı və işlərin görülməsinə dair təhvil-təslim aktı sənədlərinin müştəriyə təqdim edilməsinə görə ƏKTD məsuliyyət daşıyır. Müştəri sifarişlərinin sistemlərə düzgün daxil edilməsinə və sənəd dövriyyəsinin vaxtında aparılmasına bu struktur vahidlər nəzarət edirlər.",
+            "Billing struktur vahidi məhsullar anbara boşaldıqdan sonra ümumi xidmətin hesablanıb sistemə yazılmasına və günlük saxlancın formalaşmasına görə məsuliyyət daşıyır. Mal çıxışı və daşınma xidmətlərinin hesablanaraq sistemə yazılması, stok sıfırlandığı halda öncədən invoicelanmanın aparılması və qaimə kəsilməsi Billing tərəfindən təmin edilir. Müştərilərlə aylıq üzləşmələrin aparılmasına görə Billing birbaşa məsuliyyət daşıyır. Dağıtım struktur vahidi TMS sistemində dispetcherin istiqamətə görə maşın planlanması aparmasını və nəqliyyat vasitəsinin təyinini həyata keçirir. Çatdırılma prosesinin real vaxt üzrə izlənməsi, sifarişin ekspeditor tərəfindən müştəriyə təhvili və imzalanmış təhvil-təslim sənədlərinin dispetcherə təqdimi Dağıtım tərəfindən icra olunur.\nSƏO zərurət olduqda ƏKTD-nin sifarişi əsasında əlavə resurs təmin edir və yükaşırma prosesini icra edir. Saxlanc anbarından yüklərin çıxarılması zamanı yüklərin xüsusi ayrılmış əraziyə yığılması SƏO tərəfindən həyata keçirilir. TIR Park və MAD şöbəsi yük avtomobillərinin Mərkəzə daxil olmasının və Mərkəzdən çıxışının təmin edilməsinə görə məsuliyyət daşıyır. Bütün struktur vahidlər öz səlahiyyətləri çərçivəsində UDPAS, WMS və TMS sistemləri arasındakı məlumat mübadiləsinin düzgünlüyünə nəzarət edirlər. Struktur vahidlər prosesin fasiləsiz və tələblərə uyğun icrası üçün qarşılıqlı əlaqədə fəaliyyət göstərirlər."
+          ],
+          "definitions": [
+            {
+              "term": "WMS",
+              "text": "Warehouse Management System - Anbar idarəetmə sistemi"
+            },
+            {
+              "term": "TSD",
+              "text": "Terminal Screen Device - Əl terminalı"
+            },
+            {
+              "term": "Packing list",
+              "text": "Yükün tərkibini, miqdarını və digər parametrlərini göstərən sənəd"
+            }
+          ],
+          "abbreviations": [
+            {
+              "abbr": "UDPAS",
+              "text": "Universal Digital Platform for Automation and Services"
+            },
+            {
+              "abbr": "ƏKTD",
+              "text": "Əməliyyatların konfiqurasiyası və transformasiyası departamenti"
+            },
+            {
+              "abbr": "SƏO",
+              "text": "Sahə əməliyyatları ofisi"
+            },
+            {
+              "abbr": "ALŞ",
+              "text": "Anbar logistikası şöbəsi"
+            }
+          ],
+          "inputs": [
+            {
+              "input": "Mal qəbulu sifarişi (Packing list)",
+              "client": "Müştəri",
+              "criteria": "Sənədin tamlığı"
+            },
+            {
+              "input": "Mal çıxışı sorğusu",
+              "client": "Müştəri / Sifarişçi",
+              "criteria": "Stokda malın mövcudluğu"
+            }
+          ],
+          "outputs": [
+            {
+              "output": "Təhvil-təslim aktı",
+              "user": "Müştəri / Sürücü",
+              "criteria": "İmza və möhürlə təsdiq"
+            },
+            {
+              "output": "Yenilənmiş stok məlumatı",
+              "user": "WMS / Müştəri",
+              "criteria": "Sistemdəki dəqiqlik"
+            }
+          ],
+          "steps": [
+            {
+              "step": "Sifarişin daxil edilməsi və NBM girişi",
+              "executor": "UDPAS",
+              "informed": "Billing",
+              "clause": 1,
+              "document": "packing list",
+              "section": 1
+            },
+            {
+              "step": "Sifarişin WMS-ə inteqrasiyası və TSD-yə ötürülməsi",
+              "executor": "WMS",
+              "informed": "ANBAR",
+              "clause": 1,
+              "document": "",
+              "section": 1
+            },
+            {
+              "step": "Məhsulların fiziki qəbulu və yerləşdirilməsi",
+              "executor": "ANBAR",
+              "informed": "WMS",
+              "clause": 2,
+              "document": "",
+              "section": 1
+            },
+            {
+              "step": "Stok sənədlərinin göndərilməsi və üzləşmə",
+              "executor": "WMS",
+              "informed": "Billing",
+              "clause": 2,
+              "document": "",
+              "section": 1
+            },
+            {
+              "step": "Mal çıxışı sifarişinin daxil edilməsi və hesablanması",
+              "executor": "UDPAS",
+              "informed": "Billing",
+              "clause": 1,
+              "document": "Sifariş",
+              "section": 2
+            },
+            {
+              "step": "Sifarişin WMS-ə inteqrasiyası və əl terminalına ötürülməsi",
+              "executor": "WMS",
+              "informed": "ANBAR",
+              "clause": 1,
+              "document": "",
+              "section": 2
+            },
+            {
+              "step": "Anbarda sifarişin yığılması, yoxlanılması və yüklənməsi",
+              "executor": "ANBAR",
+              "informed": "WMS",
+              "clause": 2,
+              "document": "Qaimə, Təhvil-Təslim aktı",
+              "section": 2
+            },
+            {
+              "step": "Sənədlərin müştəriyə göndərilməsi və aylıq üzləşmə",
+              "executor": "Billing",
+              "informed": "",
+              "clause": 2,
+              "document": "Scan edilmiş sənədlər",
+              "section": 2
+            },
+            {
+              "step": "3PL xidmət müraciətinin qəbulu və rəsmiləşdirilməsi",
+              "executor": "BD / BDD",
+              "informed": "ƏKTD",
+              "clause": 1,
+              "document": "",
+              "section": 3
+            },
+            {
+              "step": "Yük məlumatlarının UDPAS və WMS sistemlərinə daxil edilməsi",
+              "executor": "ƏKTD",
+              "informed": "ALŞ",
+              "clause": 1,
+              "document": "packing list, mal qəbulu sənədi",
+              "section": 3
+            },
+            {
+              "step": "Yüklərin yükaşırılması və anbara fiziki qəbulu",
+              "executor": "ALŞ",
+              "informed": "ƏKTD",
+              "clause": 2,
+              "document": "",
+              "section": 3
+            },
+            {
+              "step": "WMS-də mal ehtiyatının yaradılması və sənədlərin müştəriyə təqdim olunması",
+              "executor": "ƏKTD",
+              "informed": "Müştəri",
+              "clause": 2,
+              "document": "sifariş, mal qəbulu sənədi, mal ehtiyatı sənədi",
+              "section": 3
+            },
+            {
+              "step": "Sifarişin qəbulu və UDPAS sisteminə işlənməsi",
+              "executor": "ƏKTD",
+              "informed": "ALŞ",
+              "clause": 1,
+              "document": "",
+              "section": 4
+            },
+            {
+              "step": "Yüklərin ayrılmış əraziyə yığılması və uzlaşdırılması",
+              "executor": "ALŞ",
+              "informed": "Müştəri",
+              "clause": 1,
+              "document": "",
+              "section": 4
+            },
+            {
+              "step": "Yük avtomobilinin qəbulu və yükləmənin aparılması",
+              "executor": "ALŞ",
+              "informed": "TIR Park və MAD şöbəsi",
+              "clause": 2,
+              "document": "",
+              "section": 4
+            },
+            {
+              "step": "Təhvil-təslim aktının imzalanması və müştəriyə təqdimi",
+              "executor": "ƏKTD",
+              "informed": "TIR Park və MAD şöbəsi",
+              "clause": 2,
+              "document": "təhvil-təslim aktı",
+              "section": 4
+            },
+            {
+              "step": "Sifarişin qəbulu və maşın planlanması",
+              "executor": "UDPAS",
+              "informed": "Billing",
+              "clause": 1,
+              "document": "Sifariş",
+              "section": 5
+            },
+            {
+              "step": "Sifarişin inteqrasiyası və TSD-yə ötürülməsi",
+              "executor": "WMS",
+              "informed": "ANBAR",
+              "clause": 1,
+              "document": "",
+              "section": 5
+            },
+            {
+              "step": "Sifarişin yığılması və maşına yüklənməsi",
+              "executor": "ANBAR",
+              "informed": "Dağıtım",
+              "clause": 2,
+              "document": "Qaimə, Təhvil-təslim sənədləri",
+              "section": 5
+            },
+            {
+              "step": "Çatdırılmanın izlənməsi, təhvil və üzləşmə",
+              "executor": "Dağıtım",
+              "informed": "Billing",
+              "clause": 2,
+              "document": "Təhvil-təslim sənədləri",
+              "section": 5
+            }
+          ],
+          "sections": [
+            {
+              "processId": 10,
+              "title": "Mal qəbulu əməliyyatlarının həyata keçirilməsi",
+              "clauses": [
+                "Mal qəbulu prosesi müştəridən gözlənilən mal qəbulu sifarişinin və yük siyahısının (packing list) UDPAS sisteminə daxil olması ilə başlayır. Daxil olmuş sifariş əsasında UDPAS sistemindən parallel olaraq Billing sisteminə məlumat ötürülür. Sistemdə yeni mal növü mövcud olduqda operator tərəfindən UDPAS-da yeni mal növü yaradılır. Operator müvafiq sifariş məlumatlarını UDPAS sisteminə daxil edərək sifarişi gözləmə rejimində saxlayır. Yükü gətirən nəqliyyat vasitəsinin mərkəzin ərazisinə girişi nəzarət-buraxılış məntəqəsi vasitəsilə təmin edilir.\nNəqliyyat vasitəsi əraziyə daxil olduqdan sonra mal qəbulu ilə bağlı sifariş UDPAS-dan WMS sisteminə inteqrasiya olunur. WMS sistemi daxil olan sifarişi emal edərək gözlənilən mal qəbulu məlumatlarını tapşırıq şəklində əl terminalına ötürür. Əl terminalına daxil olan tapşırığa əsasən iş növbəti mərhələdə ANBAR bölməsinə keçirilir. ANBAR heyəti nəqliyyat vasitəsindəki məhsulların anbara fiziki qəbulunu həyata keçirir. Qəbul edilmiş məhsullar anbar daxilində çeşidlənir və palletləşdirilmə prosesindən keçirilir.",
+                "Çeşidlənmiş məhsullar anbar əməkdaşları tərəfindən əl terminalı vasitəsilə sistem üzrə tək-tək qəbul edilir və müvafiq saxlanc xanalarına yerləşdirilir. Xanalar üzrə yerləşdirilmə tamamlandıqdan sonra məlumatlar ANBAR bölməsindən yenidən WMS sisteminə ötürülür. WMS sistemində qəbul prosesi tam yekunlaşdırıldıqdan sonra sənədlər və yenilənmiş stok məlumatları avtomatik olaraq müştəriyə göndərilir. Paralel iş axınında məhsullar anbara boşaldıqdan sonra Billing sistemində ümumi xidmət haqqı hesablanaraq yazılır. Hesablanmış xidmət haqlarına əsasən Billing sistemində günlük saxlanc göstəriciləri avtomatik formalaşdırılır.\nFormalaşan saxlanc göstəriciləri əsasında ayın sonunda müştərilərlə aylıq üzləşmə əməliyyatları aparılır. Məlumatların dürüstlüyü Billing və WMS sistemləri arasında çarpaz yoxlamalarla təmin olunur. Yükün daxil olmasından sənədləşmənin tamamlanmasına qədər bütün addımlar sistemlərarası inteqrasiya ilə izlənilir. Qəbul prosesində yaranan kənaraçıxmalar anbar operatoru tərəfindən dərhal sistemdə qeydə alınır. Müştəriyə təhvil verilən stok məlumatları və tamamlanan üzləşmə aktları ilə mal qəbulu prosesi tam yekunlaşır."
+              ]
+            },
+            {
+              "processId": 2,
+              "title": "Mal çıxışı əməliyyatlarının həyata keçirilməsi",
+              "clauses": [
+                "Mal çıxışı əməliyyatları müştəridən gözlənilən mal çıxışı sifarişinin qəbul edilməsi ilə UDPAS sistemində başlayır. Operator daxil olan sifariş məlumatlarını dəqiq şəkildə UDPAS sisteminə daxil edir. Sifariş sistemə daxil edildikdən sonra iş növbəti mərhələ üçün Billing sisteminə ötürülür. Billing sistemində mal çıxışı sifarişi ilə birgə ümumi xidmət məbləği hesablanaraq sistemə yazılır. Stok sıfırlandığı hallarda öncədən invoicelanma aparılır və mühasibatlıq səviyyəsində qaimə kəsilir.\nDigər hallarda isə xidmətlər üzrə qaimələr ayda bir dəfə kəsilərək rəsmiləşdirilir. Billing prosesindən sonra nəqliyyat vasitəsinin əraziyə girişinin təmin edilməsi üçün iş UDPAS sisteminə qaytarılır. UDPAS tərəfindən yükü götürən nəqliyyat vasitəsinin əraziyə giriş rejiminin icrası təmin olunur. Nəqliyyat vasitəsi əraziyə daxil olduqdan sonra mal çıxışı sifarişi UDPAS sistemindən WMS sisteminə inteqrasiya edilir. WMS sistemi daxil olan sifarişi mövcud stoka uyğunlaşdırır və məlumatları əl terminalına ötürür.",
+                "Əl terminalına ötürülmüş sifariş əsasında malın yığılması prosesi anbar bölməsi tərəfindən icra edilir. Yük operatorları tərəfindən yığılmış sifarişlər paletləşdirilərək toplama məntəqəsinə yerləşdirilir. Məntəqəyə yığılan sifarişlər anbardar tərəfindən təqdim edilən qaimə vasitəsilə tam yoxlanılır. Yoxlamadan uğurla keçən sifarişlər Təhvil-Təslim aktı tərtib edilərək nəqliyyat vasitəsinə yüklənir. Yükləmə tamamlandıqdan sonra müvafiq sənədlər anbar tərəfindən WMS sisteminə ötürülür.\nWMS sistemində scan edilmiş sifariş sənədləri operativ şəkildə müştəriyə göndərilir. Sənədlər göndərildikdən sonra yekun maliyyə əməliyyatlarının aparılması üçün iş Billing sisteminə keçirilir. Billing bölməsi tərəfindən müştərilər üzrə aylıq üzləşmə prosedurları həyata keçirilir. Aylıq üzləşmələrin aparılması ilə mal çıxışı üzrə bütün əməliyyat dövrü uğurla yekunlaşır. Yekunlaşmış əməliyyatlar üzrə bütün məlumatlar və hesabatlar sistemdə arxivləşdirilərək saxlanılır."
+              ]
+            },
+            {
+              "processId": 3,
+              "title": "Yüklərin saxlanc anbarına qəbulu əməliyyatlarının həyata keçirilməsi",
+              "clauses": [
+                "Müştəri tərəfindən 3PL xidmətindən istifadə edilməsi məqsədilə Biznesin İnkişafı (BD) və ya Biznesin İnkişafı Depozitarisi (BDD) strukturlarına müvafiq müraciət daxil edilir. Sorğunun daxil olmasından sonra BD və ya BDD müştəri ilə əməkdaşlıq münasibətlərini rəsmiləşdirir, sorğunu emal edir və zəruri məlumatları Əməliyyat Mərkəzi və Müştəri Xidmətləri Departamentinə (ƏKTD) yönəldir. ƏKTD daxil olan müraciəti qəbul edərək emal edir, müştəri ilə operativ əlaqə yaradır və yükə dair tələb olunan zəruri sənədləri sorğulayır. Yükün logistika mərkəzinə çatmasına üç gün qalmış müştəri tərəfindən yükaid packing list və digər müvafiq məlumatlar ƏKTD-yə təqdim edilir. ƏKTD məsul əməkdaşı daxil olmuş məlumatlar əsasında gələn yüklərə dair göstəriciləri dərhal UDPAS sisteminə daxil edir.\nUDPAS sistemində məlumatlar əks olunduqdan sonra ƏKTD tərəfindən mal qəbulu sənədi formallaşdırılır və bu sənəd WMS sistemi ilə avtomatik inteqrasiya olunur. Sənədləşmə işləri tamamlandıqdan sonra ƏKTD yüklərin aşırılması əməliyyatlarının təşkili üçün Anbar Logistikası Şöbəsinə (ALŞ) rəsmi müraciət ünvanlayır. Müraciət zamanı iş həcminə uyğun olaraq zərurət yarandıqda ƏKTD tərəfindən Sahə Əməliyyatları Ocağından (SƏO) əlavə resurslar sifariş olunur. Tələb olunduğu halda SƏO əməkdaşları prosesə cəlb edilərək yükaşırma prosesinin icrasını müvafiq qaydada təmin edirlər. Eyni zamanda ƏKTD tərəfindən prosesin icrası üçün iş axını ALŞ-yə yönəldilir.",
+                "Yük logistika mərkəzinə daxil olduqda ALŞ əməkdaşları tərəfindən yükaşırma işləri həyata keçirilir və yüklər anbar ərazisinə çatdırılır. Yüklərin fiziki olaraq anbara çatdırılmasından sonra ALŞ tərəfindən yüklərin anbara fiziki qəbulu əməliyyatı tam yerinə yetirilir. Fiziki qəbul tamamlandıqdan sonra məlumatlar ALŞ-dən ƏKTD-yə ötürülür və ƏKTD tərəfindən Cəmiyyət tərəfindən həyata keçiriləcək işlərə dair rəsmi sifariş yazılır. ƏKTD əməkdaşı yüklərin anbara qəbuluna dair məlumatları WMS sisteminə daxil edərək sistemdə mal ehtiyatının yaradılmasını təmin edir. Daxil edilmiş məlumatlar əsasında WMS sistemində ehtiyatlar yenilənir və qeydiyyat prosesi yekunlaşdırılır.\nProsesin son mərhələsində ƏKTD tərəfindən mal qəbulu və mal ehtiyatı sənədləri formalaşdırılaraq müştəriyə təqdim edilir. Sənədlər müştəriyə təhvil verildikdən sonra yüklərin saxlanc anbarına qəbulu üzrə əməliyyat prosesi tamamlanmış hesab olunur. Bütün daxil edilən məlumatlar və tərtib olunmuş sənədlər növbəti dövrələr üzrə hesabatlılığın təmin olunması üçün sistemdə saxlanılır. Əgər müştəri tərəfindən əlavə müraciət olunarsa, lazımi düzəlişlər ƏKTD tərəfindən sistem üzərindən icra edilir. Yekunda anbara daxil olan mallar üzrə ehtiyatlar WMS-də tam dəqiqliklə əks olunur."
+              ]
+            },
+            {
+              "processId": 4,
+              "title": "Saxlanc anbarından yüklərin çıxarılması və müştəriyə təhvil verilməsi",
+              "clauses": [
+                "Saxlanc anbarından yüklərin çıxarılması prosesi müştəri tərəfindən müvafiq xidmətin sifariş edilməsi ilə başlanır. Daxil olan sifariş sorğusunun qəbulu və emalı Əməliyyat müştəri xidmətləri departamenti (ƏKTD) tərəfindən həyata keçirilir. ƏKTD daxil olan sorğu əsasında UDPAS sisteminə zəruri məlumatları daxil edir və yükü götürəcək yük avtomobilinə dair məlumatları NBM-ə ötürür. Eyni zamanda ƏKTD üzrə məlumatlar WMS sistemi ilə avtomatik inteqrasiya olunaraq sistemdə yenilənir. Daha sonra ƏKTD daxil olmuş sifarişə əsasən yüklərin çeşidlənməsini aparır və müvafiq məlumatları Anbar logistikası şöbəsinə (ALŞ) ötürür.\nZərurət yarandıqda ƏKTD tərəfindən Sair əməliyyatlar ocağından (SƏO) əlavə resursların sifariş edilməsi təmin olunur. Sifariş olunan əlavə resurslar əsasında SƏO yüklərin xüsusi ayrılmış əraziyə yığılması prosesini icra edir. Eyni zamanda ALŞ tərəfindən də yüklərin xüsusi ayrılmış əraziyə yığılması əməliyyatları həyata keçirilir. SƏO-da yığılan yüklər növbəti mərhələdə yoxlanılması üçün ALŞ-yə təhvil verilir. ALŞ yığılmış yüklərin dəqiqliyini müştəri sifarişi ilə çarpaz şəkildə uzlaşdıraraq təsdiqləyir.",
+                "Yüklərin uzlaşdırılması yekunlaşdıqdan sonra ALŞ məlumatı müştəriyə ötürür və müştəri yüklərin daşınması üçün yük avtomobilini təmin edir. Yük avtomobili gəldikdə TIR Park və MAD şöbəsi nəqliyyat vasitəsinin Mərkəz ərazisinə daxil olmasını təmin edir. Əraziyə daxil olan yük avtomobilinə yüklərin yüklənməsi əməliyyatı ALŞ tərəfindən icra olunur. Yükləmə prosesi tamamlandıqdan sonra ALŞ işlərin görülməsinə dair yük avtomobilinin sürücüsü ilə təhvil-təslim aktını imzalayır. İmzalnmış təhvil-təslim aktı ALŞ tərəfindən növbəti icra üçün ƏKTD-yə təqdim edilir.\nƏKTD işlərin görülməsinə dair hazırlanmış təhvil-təslim aktını rəsmi şəkildə müştəriyə təqdim edir. Sənədləşmə işləri tamamlandıqdan sonra ƏKTD tərəfindən TIR Park və MAD şöbəsinə məlumat ötürülür. TIR Park və MAD şöbəsi yük avtomobilinin Mərkəz ərazisindən təhlükəsiz çıxışını təmin edir. Bu addımla saxlanc anbarından yüklərin çıxarılması və təhvil verilməsi prosesi yekunlaşır. Yekunlaşmış əməliyyat üzrə bütün məlumatlar sistemdə arxivləşdirilərək saxlanılır."
+              ]
+            },
+            {
+              "processId": 5,
+              "title": "Mal çıxışı (dağıtım) əməliyyatlarının həyata keçirilməsi",
+              "clauses": [
+                "Mal çıxışı əməliyyatı müştəridən gözlənilən mal çıxışı sifarişinin UDPAS panelində qəbul edilməsi ilə başlayır. Sifariş məlumatları operator tərəfindən sistemə daxil edilərək təyinat ünvanı qeyd olunmaqla gözləmə rejimində saxlanılır və TMS sistemindən nəqliyyat vasitəsinin nömrəsi alınır. Daxil edilmiş məlumatlar əsasında mal çıxışı xidməti paralel olaraq Billing panelində sistemə yazılır. Əgər anbardakı stok sıfırlanarsa, öncədən invoicelanma aparılır və mühasibatlıq səviyyəsində qaimə kəsilir. Daha sonra iş məlumatları Dağıtım panelinə ötürülərək dispetcher tərəfindən TMS sistemində istiqamətə görə maşın planlanması həyata keçirilir.\nPlanlamaya uyğun olaraq müvafiq nəqliyyat vasitəsi təyin edilir və proses növbəti addıma keçir. Daşınma xidmətinin dəyəri Billing panelində hesablanaraq sistemə daxil edilir. Hesablamalardan sonra mal çıxışı ilə bağlı sifariş məlumatları UDPAS, TMS və WMS sistemləri arasında inteqrasiya olunur. WMS panelində mal çıxışı stoka uyğunlaşdırılır və Əl terminalına (TSD) istiqamət və maşın ardıcıllığı ilə ötürülür. Sifariş tapşırığı TSD vasitəsilə ANBAR panelinə ötürülərək fiziki icra mərhələsinə keçirilir.",
+                "ANBAR panelində məsul şəxslər TSD-də olan sifarişə əsasən malların yığılmasını həyata keçirirlər. Yük operatorları tərəfindən yığılmış sifarişlər paletləşdirilir və toplama məntəqəsinə yerləşdirilir. Yığılmış sifarişlərin dəqiqliyi anbardar tərəfindən qaimə vasitəsilə hərtərəfli yoxlanılır. Yoxlamadan keçən mallar təhkim olunan nəqliyyat vasitəsinə ekspeditorun iştirakı ilə ünvan ardıcıllığına uyğun şəkildə yüklənir. Yükləmə tamamlandıqdan sonra təyinat ünvanlarına görə təhvil-təslim sənədləri ekspeditora verilir və iş Dağıtım panelinə ötürülür.\nDağıtım panelində dispetcher tərəfindən çatdırılma prosesi real vaxt rejimində (tracking) izlənilir. Ekspeditor sifarişi təyinat ünvanında müştəriyə təhvil verir və müvafiq təhvil-təslim sənədlərini imzalatdırır. İmzalanmış sənədlər ekspeditor tərəfindən dispetcherə təqdim olunur və məlumatlar WMS panelinə ötürülür. WMS panelində scan edilmiş sifariş və təhvil-təslim sənədləri yoxlanılaraq əsas müştəriyə göndərilir. Yekunda sənədlər Billing panelinə ötürülür və müştərilər üzrə üzləşmələrin aparılması ilə iş axını tamamlanır."
+              ]
+            }
+          ],
+          "monitoring": [
+            {
+              "area": "Mal qəbulu sürəti",
+              "criterion": "Sifarişin daxil edilməsindən qəbulun bitməsinə qədər olan vaxt",
+              "measurer": "Anbar müdiri",
+              "frequency": "Günlük",
+              "method": "WMS hesabatı",
+              "record": "İcra hesabatı",
+              "monFrequency": "Aylıq",
+              "monMethod": "Analiz",
+              "monOwner": "BDD",
+              "monRecord": "KPI hesabatı"
+            }
+          ],
+          "records": [
+            {
+              "info": "Təhvil-təslim aktı",
+              "registration": "Sistemdə və kağızda",
+              "owner": "Anbardar",
+              "place": "Anbar arxivi",
+              "period": "3 il"
+            },
+            {
+              "info": "Qaimə",
+              "registration": "1C / UDPAS",
+              "owner": "Mühasibatlıq",
+              "place": "Maliyyə arxivi",
+              "period": "5 il"
+            }
+          ]
+        }
+      ],
+      "actionsState": "done",
+      "attachmentNotes": null,
+      "title": "Anbar Logistikası Proses Sənədi",
+      "meta": {
+        "provider": "gemini",
+        "model": "gemini-3-flash-preview",
+        "tokensIn": 108523,
+        "tokensOut": 7361,
+        "truncated": false,
+        "attempts": [
+          {
+            "provider": "gemini",
+            "model": "gemini-3.5-flash",
+            "ok": false,
+            "error": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/g",
+            "status": 429
+          },
+          {
+            "provider": "gemini",
+            "model": "gemini-4-argon",
+            "ok": false,
+            "error": "This model models/gemini-4-argon is no longer available to new users. Please update your code to use models/gemini-4-carbon for the latest features and improvements. We recommend you to use the Interactions API (https://aistudio.google.com/docs/get-started).",
+            "status": 404
+          },
+          {
+            "provider": "gemini",
+            "model": "gemini-4-carbon",
+            "ok": false,
+            "error": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/g",
+            "status": 429
+          },
+          {
+            "provider": "gemini",
+            "model": "gemini-4-hydrogen",
+            "ok": false,
+            "error": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/g",
+            "status": 429
+          },
+          {
+            "provider": "gemini",
+            "model": "gemini-4-neon",
+            "ok": false,
+            "error": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/g",
+            "status": 429
+          },
+          {
+            "provider": "gemini",
+            "model": "gemini-3.8-flash",
+            "ok": true
+          },
+          {
+            "provider": "gemini",
+            "model": "gemini-3.5-flash",
+            "ok": false,
+            "error": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/g",
+            "status": 429
+          },
+          {
+            "provider": "gemini",
+            "model": "gemini-4-argon",
+            "ok": false,
+            "error": "This model models/gemini-4-argon is no longer available to new users. Please update your code to use models/gemini-4-carbon for the latest features and improvements. We recommend you to use the Interactions API (https://aistudio.google.com/docs/get-started).",
+            "status": 404
+          },
+          {
+            "provider": "gemini",
+            "model": "gemini-4-carbon",
+            "ok": false,
+            "error": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/g",
+            "status": 429
+          },
+          {
+            "provider": "gemini",
+            "model": "gemini-4-hydrogen",
+            "ok": false,
+            "error": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/g",
+            "status": 429
+          },
+          {
+            "provider": "gemini",
+            "model": "gemini-4-neon",
+            "ok": false,
+            "error": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/g",
+            "status": 429
+          },
+          {
+            "provider": "gemini",
+            "model": "gemini-3.8-flash",
+            "ok": false,
+            "error": "gemini-3.8-flash: cavab gecikdi (timeout)",
+            "status": null
+          },
+          {
+            "provider": "gemini",
+            "model": "gemini-3.7-flash",
+            "ok": false,
+            "error": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/g",
+            "status": 429
+          },
+          {
+            "provider": "gemini",
+            "model": "gemini-3.6-flash",
+            "ok": false,
+            "error": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/g",
+            "status": 429
+          },
+          {
+            "provider": "gemini",
+            "model": "gemini-3.5-transcribe",
+            "ok": false,
+            "error": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/g",
+            "status": 429
+          },
+          {
+            "provider": "gemini",
+            "model": "gemini-3-flash-preview",
+            "ok": true
+          },
+          {
+            "provider": "gemini",
+            "model": "gemini-3.5-flash",
+            "ok": false,
+            "error": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/g",
+            "status": 429
+          },
+          {
+            "provider": "gemini",
+            "model": "gemini-4-argon",
+            "ok": false,
+            "error": "This model models/gemini-4-argon is no longer available to new users. Please update your code to use models/gemini-4-carbon for the latest features and improvements. We recommend you to use the Interactions API (https://aistudio.google.com/docs/get-started).",
+            "status": 404
+          },
+          {
+            "provider": "gemini",
+            "model": "gemini-4-carbon",
+            "ok": false,
+            "error": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/g",
+            "status": 429
+          },
+          {
+            "provider": "gemini",
+            "model": "gemini-4-hydrogen",
+            "ok": false,
+            "error": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/g",
+            "status": 429
+          },
+          {
+            "provider": "gemini",
+            "model": "gemini-4-neon",
+            "ok": false,
+            "error": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/g",
+            "status": 429
+          },
+          {
+            "provider": "gemini",
+            "model": "gemini-3.8-flash",
+            "ok": false,
+            "error": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/g",
+            "status": 429
+          },
+          {
+            "provider": "gemini",
+            "model": "gemini-3.7-flash",
+            "ok": false,
+            "error": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/g",
+            "status": 429
+          },
+          {
+            "provider": "gemini",
+            "model": "gemini-3.6-flash",
+            "ok": true
+          },
+          {
+            "provider": "gemini",
+            "model": "gemini-3.5-flash",
+            "ok": false,
+            "error": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/g",
+            "status": 429
+          },
+          {
+            "provider": "gemini",
+            "model": "gemini-4-argon",
+            "ok": false,
+            "error": "This model models/gemini-4-argon is no longer available to new users. Please update your code to use models/gemini-4-carbon for the latest features and improvements. We recommend you to use the Interactions API (https://aistudio.google.com/docs/get-started).",
+            "status": 404
+          },
+          {
+            "provider": "gemini",
+            "model": "gemini-4-carbon",
+            "ok": false,
+            "error": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/g",
+            "status": 429
+          },
+          {
+            "provider": "gemini",
+            "model": "gemini-4-hydrogen",
+            "ok": true
+          }
+        ],
+        "usage": {
+          "day": "2026-12-07",
+          "requestsToday": 137,
+          "requestsThisMinute": 0,
+          "tokensIn": 197127,
+          "tokensOut": 30273,
+          "errors": 121,
+          "failovers": 120,
+          "byModel": {
+            "gemini:gemini-3.5-flash": 17,
+            "gemini:gemini-4-argon": 16,
+            "gemini:gemini-4-carbon": 16,
+            "gemini:gemini-4-hydrogen": 16,
+            "gemini:gemini-4-neon": 14,
+            "gemini:gemini-3.8-flash": 14,
+            "gemini:gemini-3.7-flash": 12,
+            "gemini:gemini-3.6-flash": 12,
+            "gemini:gemini-3.5-transcribe": 10,
+            "gemini:gemini-3-flash-preview": 10
+          },
+          "lastAt": 1796629074823,
+          "instanceStartedAt": 1796628528497
+        },
+        "limits": {
+          "rpm": 15,
+          "rpd": 1500,
+          "tpm": 1000000
+        },
+        "read": [],
+        "numbers": {
+          "2": "1.2",
+          "3": "1.3",
+          "4": "1.4",
+          "5": "1.5",
+          "10": "1.1"
+        },
+        "examples": [
+          {
+            "id": 32,
+            "title": "Daxili anbar idarəetməsi prosesi"
+          },
+          {
+            "id": 63,
+            "title": "Mal qəbulu əməliyyatlarının həyata keçirilməsi üzrə iş axını"
+          }
+        ],
+        "lessonSaved": null,
+        "lint": null,
+        "selfChecks": 0
+      },
+      "lesson": null,
+      "isCheck": false,
+      "actionsRan": 1
+    },
+    {
+      "id": "s-mxcykmgm-3",
+      "role": "system",
+      "content": "Word sənədi hazırdır və yükləndi: ANBAR LOGİSTİKASI ŞÖBƏSİNİN ANBAR ƏMƏLİYYATLARININ TƏŞKİLİ PROSESİ.docx (5 iş axını şəkli ilə)",
+      "at": 1796629090486
+    }
+  ]
+}

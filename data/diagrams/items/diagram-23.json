@@ -247,7 +247,18 @@
       "to": 1,
       "s": "top",
       "e": "bottom",
-      "arrow": "start"
+      "arrow": "start",
+      "via": [
+        {
+          "x": 210,
+          "y": 328
+        },
+        {
+          "x": 510,
+          "y": 328
+        }
+      ],
+      "viaHand": true
     },
     {
       "from": "1.1",

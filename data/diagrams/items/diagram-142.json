@@ -9,36 +9,36 @@
       "id": "lane-1795683427800-0",
       "label": "Sifarişçi struktur vahidi",
       "y": 20,
-      "h": 170
+      "h": 160
     },
     {
       "id": "lane-1795683427800-1",
       "label": "HD İDŞ",
-      "y": 190,
-      "h": 230
+      "y": 180,
+      "h": 450
     },
     {
       "id": "lane-1795683427800-2",
       "label": "HD HTKŞ",
-      "y": 420,
-      "h": 180
+      "y": 630,
+      "h": 160
     },
     {
       "id": "lane-1795683427800-3",
       "label": "Maliyyə Departamenti",
-      "y": 600,
+      "y": 790,
       "h": 160
     },
     {
       "id": "lane-1795683427800-4",
       "label": "İHS",
-      "y": 760,
+      "y": 950,
       "h": 160
     },
     {
       "id": "lane-1795683427800-5",
       "label": "İRİD Arxiv və Kargüzarlıq Ş.",
-      "y": 920,
+      "y": 1110,
       "h": 160
     }
   ],
@@ -46,7 +46,7 @@
     {
       "id": 1,
       "type": "pill",
-      "style": "stroke",
+      "style": "solid",
       "x": 110,
       "y": 60,
       "laneId": "lane-1795683427800-0",
@@ -62,7 +62,7 @@
     {
       "id": 2,
       "type": "rect",
-      "style": "stroke",
+      "style": "solid",
       "x": 460,
       "y": 70,
       "laneId": "lane-1795683427800-0",
@@ -78,9 +78,9 @@
     {
       "id": 3,
       "type": "rect",
-      "style": "stroke",
+      "style": "solid",
       "x": 460,
-      "y": 265,
+      "y": 255,
       "laneId": "lane-1795683427800-1",
       "w": 260,
       "h": 80,
@@ -94,9 +94,9 @@
     {
       "id": 4,
       "type": "rect",
-      "style": "stroke",
-      "x": 810,
-      "y": 270,
+      "style": "solid",
+      "x": 460,
+      "y": 390,
       "laneId": "lane-1795683427800-1",
       "w": 260,
       "h": 70,
@@ -110,9 +110,9 @@
     {
       "id": 5,
       "type": "rect",
-      "style": "stroke",
-      "x": 1160,
-      "y": 265,
+      "style": "solid",
+      "x": 460,
+      "y": 530,
       "laneId": "lane-1795683427800-1",
       "w": 260,
       "h": 80,
@@ -126,9 +126,9 @@
     {
       "id": 6,
       "type": "rect",
-      "style": "stroke",
-      "x": 1510,
-      "y": 265,
+      "style": "solid",
+      "x": 810,
+      "y": 245,
       "laneId": "lane-1795683427800-1",
       "w": 260,
       "h": 80,
@@ -142,9 +142,9 @@
     {
       "id": 7,
       "type": "rect",
-      "style": "stroke",
-      "x": 1860,
-      "y": 255,
+      "style": "solid",
+      "x": 790,
+      "y": 385,
       "laneId": "lane-1795683427800-1",
       "w": 300,
       "h": 100,
@@ -158,9 +158,9 @@
     {
       "id": 8,
       "type": "rect",
-      "style": "stroke",
-      "x": 1860,
-      "y": 470,
+      "style": "solid",
+      "x": 790,
+      "y": 690,
       "laneId": "lane-1795683427800-2",
       "w": 300,
       "h": 80,
@@ -174,9 +174,9 @@
     {
       "id": 9,
       "type": "rect",
-      "style": "stroke",
-      "x": 2250,
-      "y": 270,
+      "style": "solid",
+      "x": 1170,
+      "y": 260,
       "laneId": "lane-1795683427800-1",
       "w": 260,
       "h": 70,
@@ -188,11 +188,11 @@
       }
     },
     {
-      "id": "9.0",
+      "id": " 10",
       "type": "diamond",
-      "style": "stroke",
-      "x": 2650,
-      "y": 230,
+      "style": "solid",
+      "x": 1570,
+      "y": 220,
       "laneId": "lane-1795683427800-1",
       "w": 160,
       "h": 150,
@@ -204,11 +204,11 @@
       }
     },
     {
-      "id": "9.1",
+      "id": "10.1",
       "type": "rect",
-      "style": "stroke",
-      "x": 2600,
-      "y": 460,
+      "style": "solid",
+      "x": 1520,
+      "y": 670,
       "laneId": "lane-1795683427800-2",
       "w": 260,
       "h": 100,
@@ -220,10 +220,10 @@
       }
     },
     {
-      "id": 10,
+      "id": " 11",
       "type": "rect",
-      "style": "stroke",
-      "x": 2950,
+      "style": "solid",
+      "x": 1870,
       "y": 265,
       "laneId": "lane-1795683427800-1",
       "w": 260,
@@ -236,11 +236,11 @@
       }
     },
     {
-      "id": 11,
+      "id": " 12",
       "type": "rect",
-      "style": "stroke",
-      "x": 2950,
-      "y": 475,
+      "style": "solid",
+      "x": 1870,
+      "y": 685,
       "laneId": "lane-1795683427800-2",
       "w": 260,
       "h": 70,
@@ -252,10 +252,10 @@
       }
     },
     {
-      "id": 12,
+      "id": " 13",
       "type": "rect",
-      "style": "stroke",
-      "x": 3300,
+      "style": "solid",
+      "x": 2580,
       "y": 65,
       "laneId": "lane-1795683427800-0",
       "w": 260,
@@ -268,11 +268,11 @@
       }
     },
     {
-      "id": 13,
+      "id": " 14",
       "type": "rect",
-      "style": "stroke",
-      "x": 3650,
-      "y": 640,
+      "style": "solid",
+      "x": 2890,
+      "y": 830,
       "laneId": "lane-1795683427800-3",
       "w": 260,
       "h": 70,
@@ -284,11 +284,11 @@
       }
     },
     {
-      "id": 14,
+      "id": " 15",
       "type": "rect",
-      "style": "stroke",
-      "x": 4000,
-      "y": 265,
+      "style": "solid",
+      "x": 3240,
+      "y": 255,
       "laneId": "lane-1795683427800-1",
       "w": 260,
       "h": 80,
@@ -300,11 +300,11 @@
       }
     },
     {
-      "id": 15,
+      "id": " 16",
       "type": "rect",
-      "style": "stroke",
-      "x": 4000,
-      "y": 475,
+      "style": "solid",
+      "x": 3240,
+      "y": 685,
       "laneId": "lane-1795683427800-2",
       "w": 260,
       "h": 70,
@@ -316,11 +316,11 @@
       }
     },
     {
-      "id": 16,
+      "id": " 17",
       "type": "rect",
-      "style": "stroke",
-      "x": 4000,
-      "y": 800,
+      "style": "solid",
+      "x": 3240,
+      "y": 990,
       "laneId": "lane-1795683427800-4",
       "w": 260,
       "h": 70,
@@ -332,11 +332,11 @@
       }
     },
     {
-      "id": 17,
+      "id": " 18",
       "type": "rect",
-      "style": "stroke",
-      "x": 4350,
-      "y": 270,
+      "style": "solid",
+      "x": 3590,
+      "y": 260,
       "laneId": "lane-1795683427800-1",
       "w": 260,
       "h": 70,
@@ -348,11 +348,11 @@
       }
     },
     {
-      "id": 18,
+      "id": " 19",
       "type": "rect",
-      "style": "stroke",
-      "x": 4350,
-      "y": 965,
+      "style": "solid",
+      "x": 3590,
+      "y": 1155,
       "laneId": "lane-1795683427800-5",
       "w": 260,
       "h": 70,
@@ -364,11 +364,11 @@
       }
     },
     {
-      "id": 19,
+      "id": " 20",
       "type": "rect",
-      "style": "stroke",
-      "x": 4700,
-      "y": 265,
+      "style": "solid",
+      "x": 3930,
+      "y": 255,
       "laneId": "lane-1795683427800-1",
       "w": 260,
       "h": 80,
@@ -380,11 +380,11 @@
       }
     },
     {
-      "id": 20,
+      "id": " 21",
       "type": "rect",
-      "style": "stroke",
-      "x": 4700,
-      "y": 960,
+      "style": "solid",
+      "x": 3930,
+      "y": 1150,
       "laneId": "lane-1795683427800-5",
       "w": 260,
       "h": 80,
@@ -396,11 +396,11 @@
       }
     },
     {
-      "id": 21,
+      "id": " 22",
       "type": "rect",
-      "style": "stroke",
-      "x": 5050,
-      "y": 265,
+      "style": "solid",
+      "x": 4270,
+      "y": 255,
       "laneId": "lane-1795683427800-1",
       "w": 260,
       "h": 80,
@@ -412,11 +412,11 @@
       }
     },
     {
-      "id": 22,
+      "id": 23,
       "type": "pill",
-      "style": "stroke",
-      "x": 5400,
-      "y": 260,
+      "style": "solid",
+      "x": 4620,
+      "y": 255,
       "laneId": "lane-1795683427800-1",
       "w": 260,
       "h": 90,
@@ -466,42 +466,6 @@
       "viaFor": "460,70,260,70|460,265,260,80|bottom|top"
     },
     {
-      "from": 3,
-      "to": 4,
-      "s": "right",
-      "e": "left",
-      "dashed": false,
-      "via": [
-        {
-          "x": 738,
-          "y": 305
-        },
-        {
-          "x": 792,
-          "y": 305
-        }
-      ],
-      "viaFor": "460,265,260,80|810,270,260,70|right|left"
-    },
-    {
-      "from": 4,
-      "to": 5,
-      "s": "right",
-      "e": "left",
-      "dashed": false,
-      "via": [
-        {
-          "x": 1088,
-          "y": 305
-        },
-        {
-          "x": 1142,
-          "y": 305
-        }
-      ],
-      "viaFor": "810,270,260,70|1160,265,260,80|right|left"
-    },
-    {
       "from": 5,
       "to": 6,
       "s": "right",
@@ -518,24 +482,6 @@
         }
       ],
       "viaFor": "1160,265,260,80|1510,265,260,80|right|left"
-    },
-    {
-      "from": 6,
-      "to": 7,
-      "s": "right",
-      "e": "left",
-      "dashed": false,
-      "via": [
-        {
-          "x": 1788,
-          "y": 305
-        },
-        {
-          "x": 1842,
-          "y": 305
-        }
-      ],
-      "viaFor": "1510,265,260,80|1860,255,300,100|right|left"
     },
     {
       "from": 7,
@@ -579,7 +525,7 @@
     },
     {
       "from": 9,
-      "to": "9.0",
+      "to": " 10",
       "s": "right",
       "e": "left",
       "dashed": false,
@@ -596,8 +542,8 @@
       "viaFor": "2250,270,260,70|2650,230,160,150|right|left"
     },
     {
-      "from": "9.0",
-      "to": 10,
+      "from": " 10",
+      "to": " 11",
       "s": "right",
       "e": "left",
       "dashed": false,
@@ -619,8 +565,8 @@
       "label": "Bəli"
     },
     {
-      "from": "9.0",
-      "to": "9.1",
+      "from": " 10",
+      "to": "10.1",
       "s": "bottom",
       "e": "top",
       "dashed": false,
@@ -638,8 +584,8 @@
       "label": "Xeyr"
     },
     {
-      "from": "9.1",
-      "to": 10,
+      "from": "10.1",
+      "to": " 11",
       "s": "right",
       "e": "left",
       "dashed": false,
@@ -660,8 +606,8 @@
       "viaFor": "2600,460,260,100|2950,265,260,80|right|left"
     },
     {
-      "from": 10,
-      "to": 11,
+      "from": " 11",
+      "to": " 12",
       "s": "bottom",
       "e": "top",
       "dashed": false,
@@ -678,8 +624,8 @@
       "viaFor": "2950,265,260,80|2950,475,260,70|bottom|top"
     },
     {
-      "from": 11,
-      "to": 12,
+      "from": " 12",
+      "to": " 13",
       "s": "right",
       "e": "left",
       "dashed": false,
@@ -700,8 +646,8 @@
       "viaFor": "2950,475,260,70|3300,65,260,80|right|left"
     },
     {
-      "from": 12,
-      "to": 13,
+      "from": " 13",
+      "to": " 14",
       "s": "right",
       "e": "left",
       "dashed": false,
@@ -722,8 +668,8 @@
       "viaFor": "3300,65,260,80|3650,640,260,70|right|left"
     },
     {
-      "from": 13,
-      "to": 14,
+      "from": " 14",
+      "to": " 15",
       "s": "right",
       "e": "left",
       "dashed": false,
@@ -744,8 +690,8 @@
       "viaFor": "3650,640,260,70|4000,265,260,80|right|left"
     },
     {
-      "from": 14,
-      "to": 15,
+      "from": " 15",
+      "to": " 16",
       "s": "bottom",
       "e": "top",
       "dashed": false,
@@ -762,8 +708,8 @@
       "viaFor": "4000,265,260,80|4000,475,260,70|bottom|top"
     },
     {
-      "from": 15,
-      "to": 16,
+      "from": " 16",
+      "to": " 17",
       "s": "bottom",
       "e": "top",
       "dashed": false,
@@ -780,8 +726,8 @@
       "viaFor": "4000,475,260,70|4000,800,260,70|bottom|top"
     },
     {
-      "from": 16,
-      "to": 17,
+      "from": " 17",
+      "to": " 18",
       "s": "right",
       "e": "left",
       "dashed": false,
@@ -802,8 +748,8 @@
       "viaFor": "4000,800,260,70|4350,270,260,70|right|left"
     },
     {
-      "from": 17,
-      "to": 18,
+      "from": " 18",
+      "to": " 19",
       "s": "bottom",
       "e": "top",
       "dashed": false,
@@ -820,8 +766,8 @@
       "viaFor": "4350,270,260,70|4350,965,260,70|bottom|top"
     },
     {
-      "from": 18,
-      "to": 19,
+      "from": " 19",
+      "to": " 20",
       "s": "right",
       "e": "left",
       "dashed": false,
@@ -842,8 +788,8 @@
       "viaFor": "4350,965,260,70|4700,265,260,80|right|left"
     },
     {
-      "from": 19,
-      "to": 20,
+      "from": " 20",
+      "to": " 21",
       "s": "bottom",
       "e": "top",
       "dashed": false,
@@ -860,8 +806,8 @@
       "viaFor": "4700,265,260,80|4700,960,260,80|bottom|top"
     },
     {
-      "from": 20,
-      "to": 21,
+      "from": " 21",
+      "to": " 22",
       "s": "right",
       "e": "left",
       "dashed": false,
@@ -882,8 +828,8 @@
       "viaFor": "4700,960,260,80|5050,265,260,80|right|left"
     },
     {
-      "from": 21,
-      "to": 22,
+      "from": " 22",
+      "to": 23,
       "s": "right",
       "e": "left",
       "dashed": false,
@@ -898,6 +844,24 @@
         }
       ],
       "viaFor": "5050,265,260,80|5400,260,260,90|right|left"
+    },
+    {
+      "from": 3,
+      "to": 4,
+      "s": "bottom",
+      "e": "top"
+    },
+    {
+      "from": 4,
+      "to": 5,
+      "s": "bottom",
+      "e": "top"
+    },
+    {
+      "from": 6,
+      "to": 7,
+      "s": "bottom",
+      "e": "top"
     }
   ]
 }

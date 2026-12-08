@@ -5,7 +5,7 @@ const router = express.Router();
 
 const USERS = [
   {
-    // Admin accounts — for each one, the password is just the
+    // Admin accounts — for each one, the password is just th
     // username itself (e.g. "admin_2" logs in with "admin_2" / "admin_2").
     // To add another admin later, copy this pattern with a new username.
     username: 'admin_2',

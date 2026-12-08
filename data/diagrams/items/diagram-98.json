@@ -428,10 +428,10 @@
       "type": "subprocess",
       "style": "stroke",
       "x": 460,
-      "y": 1460,
+      "y": 1455,
       "laneId": "lane-1794312549441-5",
       "w": 240,
-      "h": 70,
+      "h": 80,
       "text": "Kommersiya baxışının təşkili və natura vərəqəsinin tərtib edilməsi",
       "info": {
         "general": [
@@ -443,8 +443,8 @@
       "id": "2.4",
       "type": "subprocess",
       "style": "stroke",
-      "x": 795,
-      "y": 1460,
+      "x": 800,
+      "y": 1455,
       "laneId": "lane-1794312549441-5",
       "w": 280,
       "h": 70,

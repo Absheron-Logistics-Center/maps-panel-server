@@ -832,7 +832,12 @@ export default function Home({ onOpen, onLogout, onBack, onOpenSheets, focusProc
       view: 'list',
       role,
       groups: tree,
-      processes: processes.map(p => ({ id: p.id, title: p.title, subtitle: p.subtitle, groupId: p.groupId, groupNo: noOf.get(Number(p.groupId)) || null })),
+      processes: processes.map(p => {
+        const gno = noOf.get(Number(p.groupId)) || null;
+        const idx = gno ? itemsOfGroup(p.groupId).indexOf(p) : -1;
+        // "no" = the number the admin sees on the row (2.1, 2.2 ...): talk about diagrams by it, never by id
+        return { id: p.id, no: idx >= 0 ? `${gno}.${idx + 1}` : null, title: p.title, subtitle: p.subtitle, groupId: p.groupId, groupNo: gno };
+      }),
       archived: archived.map(p => ({ id: p.id, title: p.title, subtitle: p.subtitle, groupName: p.groupName || '' })),
       selection,
       openFolders: tree.filter(g => expanded[g.id]).map(g => g.id),

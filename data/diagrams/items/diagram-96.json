@@ -15,18 +15,18 @@
       "id": "lane-1794309747134-1",
       "label": "SƏO Konteyner əməliyyatları şöbəsi",
       "y": 180,
-      "h": 160
+      "h": 170
     },
     {
       "id": "lane-1794309747134-2",
       "label": "VPD",
-      "y": 340,
+      "y": 350,
       "h": 160
     },
     {
       "id": "lane-1794309747134-3",
       "label": "TIR park və MAD şöbəsi",
-      "y": 500,
+      "y": 510,
       "h": 160
     }
   ],
@@ -82,34 +82,36 @@
     {
       "id": 3,
       "type": "rect",
-      "style": "solid",
+      "style": "stroke",
       "x": 810,
-      "y": 220,
+      "y": 210,
       "laneId": "lane-1794309747134-1",
       "w": 260,
-      "h": 100,
-      "text": "Konteynerin daşınması üçün nəzərdə tutulan TIR-a və konteynerə dair məlumatların “udpas”a əlavə edilməsi",
+      "h": 120,
+      "text": "Konteynerin daşınması TIR PARK-ın təyin etdiyi yük maşınına və konteynerə dair məlumatların “udpas”a əlavə edilməsi",
       "info": {
         "general": [
           ""
         ]
-      }
+      },
+      "color": "#dc2626"
     },
     {
       "id": 4,
       "type": "rect",
-      "style": "solid",
-      "x": 1160,
-      "y": 220,
+      "style": "stroke",
+      "x": 1130,
+      "y": 210,
       "laneId": "lane-1794309747134-1",
-      "w": 260,
-      "h": 100,
-      "text": "TIR parkında əvvəlcədən qeydiyyatda olan müştərinin nəqliyyat vasitəsinə çağırış verilməsi",
+      "w": 280,
+      "h": 120,
+      "text": "Tırparkın təyin olunmuş (daşıyıcı ekspeditor Alyans və ya Era - Ramtransa məxsus) nəqliyyat vasitəsinə çağırış verir",
       "info": {
         "general": [
           ""
         ]
-      }
+      },
+      "color": "#dc2626"
     },
     {
       "id": 6,
@@ -148,7 +150,7 @@
       "type": "subprocess",
       "style": "stroke",
       "x": 410,
-      "y": 390,
+      "y": 400,
       "laneId": "lane-1794309747134-2",
       "w": 260,
       "h": 70,
@@ -163,10 +165,10 @@
       "id": 5,
       "type": "rect",
       "style": "solid",
-      "x": 1170,
-      "y": 540,
+      "x": 1140,
+      "y": 550,
       "laneId": "lane-1794309747134-3",
-      "w": 240,
+      "w": 260,
       "h": 70,
       "text": "Yük avtomobilinin Mərkəzə girişinin təmin edilməsi",
       "info": {
@@ -180,7 +182,7 @@
       "type": "pill",
       "style": "solid",
       "x": 1520,
-      "y": 540,
+      "y": 550,
       "laneId": "lane-1794309747134-3",
       "w": 260,
       "h": 70,

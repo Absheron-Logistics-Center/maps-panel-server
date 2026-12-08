@@ -23,7 +23,7 @@ import {
   RotateCcw, History, SquarePen, Maximize2, Minimize2, FileText, FileSpreadsheet,
   X, Gauge, Trash2, AlertCircle, Loader2, ChevronRight, Pencil, Search, RefreshCw,
   Eye, ListTree, Zap, ImagePlus, Cpu, ScanEye, GraduationCap, BookOpen, Plus, Stethoscope,
-  PanelRight, AppWindow
+  PanelRight, AppWindow, ArrowDownToLine
 } from 'lucide-react';
 import { aiApi, peekReply } from '../../api/aiClient.js';
 import AiActionPopup from './AiActionPopup.jsx';
@@ -631,7 +631,33 @@ export default function AiSidebar({ open, onClose, context, runActions, suggesti
         chatId,
         onStatus: s => {
           if (s.type === 'failover') patch(asstId, m => ({ failovers: [...(m.failovers || []), s] }));
-          if (s.type === 'read') patch(asstId, m => ({ status: `Diaqram oxunur: #${s.id}${s.title ? ` ${s.title}` : ''}`, reads: [...(m.reads || []), { id: s.id, title: s.title }] }));
+          // everything the progress card shows (AiProgress): which diagrams were read, which parts are written
+          if (s.type === 'read') patch(asstId, m => ({
+            status: `Diaqram oxunur: ${s.no ? `${s.no} ` : ''}${s.title || ''}`.trim(),
+            reads: (m.reads || []).some(r => String(r.id) === String(s.id)) ? m.reads : [...(m.reads || []), { id: s.id, no: s.no || null, title: s.title }],
+            progress: { ...(m.progress || {}), phase: 'read' }
+          }));
+          if (s.type === 'phase' && s.phase === 'plan-done') patch(asstId, m => ({ progress: { ...(m.progress || {}), planDone: true } }));
+          if (s.type === 'write') patch(asstId, m => {
+            const pr = { ...(m.progress || {}), phase: 'write', planDone: true };
+            if (s.id === 'frame') pr.frame = s.ready ? 'done' : 'writing';
+            else if (s.id === 'abbr') pr.abbr = 'writing';
+            else {
+              const items = [...(pr.items || [])];
+              const k = items.findIndex(x => String(x.id) === String(s.id));
+              const it = { id: s.id, no: s.no || null, title: s.title || '', state: s.ready ? 'done' : 'writing', ready: !!s.ready };
+              if (k >= 0) items[k] = { ...items[k], ...it }; else items.push(it);
+              pr.items = items; pr.total = s.total || items.length;
+            }
+            return { progress: pr, status: s.id === 'frame' ? '1-4-cü maddələr və cədvəllər yazılır' : s.id === 'abbr' ? 'Qısaltmalar yoxlanılır' : `İş axını izahı: ${s.no || ''} ${s.title || ''}`.trim() };
+          });
+          if (s.type === 'written') patch(asstId, m => {
+            const pr = { ...(m.progress || {}) };
+            if (s.id === 'frame') pr.frame = 'done';
+            else if (s.id === 'abbr') pr.abbr = 'done';
+            else pr.items = (pr.items || []).map(x => (String(x.id) === String(s.id) ? { ...x, state: 'done', fallback: !s.ok } : x));
+            return { progress: pr };
+          });
           if (s.type === 'retry') patch(asstId, { status: s.reason === 'lint' ? 'Özünü yoxlayır: səhv yer/id tapıldı, düzəldilir…' : 'Cavab düzgün formatda yenidən yazılır…' });
         }
       });
@@ -789,7 +815,9 @@ export default function AiSidebar({ open, onClose, context, runActions, suggesti
     let here = null;
     try { here = context(); } catch { /* ignore */ }
     const from = pending?.ctx;
-    if (from?.view && here && (from.view !== here.view
+    // Word documents are built in the browser from the template, they do not touch the screen
+    const onlyWord = actions.length > 0 && actions.every(a => a.type === 'create_word_doc');
+    if (!onlyWord && from?.view && here && (from.view !== here.view
       || (from.view === 'diagram' && String(from.diagram?.id) !== String(here.diagram?.id))
       || (from.view === 'hesabat' && from.kind !== here.kind))) {
       setPending(null);
@@ -802,7 +830,27 @@ export default function AiSidebar({ open, onClose, context, runActions, suggesti
     setPending(null);
     setBusy(true);
     try {
-      const results = await runActions(actions);
+      const madeFiles = [];
+      const wordActs = actions.filter(a => a.type === 'create_word_doc');
+      const restActs = actions.filter(a => a.type !== 'create_word_doc');
+      let results = restActs.length ? await runActions(restActs) : [];
+      results = Array.isArray(results) ? results : [results];
+      if (wordActs.length) {
+        const { runWordActions } = await import('./aiWord.js');
+        results = [...results, ...(await runWordActions(wordActs, {
+          onStatus: t => setToast(t),
+          // keep each made document on the server: the chat shows it as a card that downloads again on any PC
+          onFile: async r => {
+            setToast('Fayl serverdə saxlanılır…');
+            try {
+              const saved = await aiApi.saveOutput(r.blob, r.fileName, chatId);
+              madeFiles.push({ hash: saved.hash, name: saved.name || r.fileName, size: saved.size || r.blob.size, flows: r.flows || 0 });
+            } catch {
+              madeFiles.push({ hash: null, name: r.fileName, size: r.blob.size, flows: r.flows || 0, notSaved: true });
+            }
+          }
+        }))];
+      }
       const lines = (Array.isArray(results) ? results : [results]).filter(Boolean);
       if (msgId) patch(msgId, { actionsState: 'done', actionsRan: actions.length });
       // remember which files built which diagram, so sending one again is noticed
@@ -815,7 +863,7 @@ export default function AiSidebar({ open, onClose, context, runActions, suggesti
         if (!title) { try { title = context()?.diagram?.title; } catch { /* ignore */ } }
         (src?.attachments || []).forEach(a => recordSourceUse(a, title || 'diaqram'));
       }
-      setMessages(m => [...m, { id: uid('s'), role: 'system', content: lines.length ? lines.join('\n') : 'Əməliyyat tamamlandı.', at: Date.now() }]);
+      setMessages(m => [...m, { id: uid('s'), role: 'system', content: lines.length ? lines.join('\n') : 'Əməliyyat tamamlandı.', at: Date.now(), ...(madeFiles.length ? { files: madeFiles } : {}) }]);
     } catch (e) {
       setMessages(m => [...m, { id: uid('s'), role: 'system', error: true, content: 'Xəta: ' + (e.message || e), at: Date.now() }]);
     } finally {
@@ -1000,7 +1048,14 @@ export default function AiSidebar({ open, onClose, context, runActions, suggesti
                   return (
                     <div key={m.id} className={`aip-sys ${m.error ? 'err' : ''}`}>
                       <span className="aip-sys-icon">{m.error ? <AlertCircle size={13} /> : <Check size={13} />}</span>
-                      <div className="aip-sys-text">{m.content}</div>
+                      <div className="aip-sys-text">
+                        {m.content}
+                        {m.files?.length > 0 && (
+                          <div className="aip-files">
+                            {m.files.map((f, k) => <MadeFile key={f.hash || k} f={f} onToast={setToast} />)}
+                          </div>
+                        )}
+                      </div>
                     </div>
                   );
                 }
@@ -1254,6 +1309,99 @@ function UserMessage({ m, canEdit, onEdit, onPreview, onCopy }) {
   );
 }
 
+/* A Word file ALM-AI made: kept on the server, so it downloads again from any PC, any time. */
+function MadeFile({ f, onToast }) {
+  const [busy, setBusy] = useState(false);
+  const size = f.size ? (f.size > 1048576 ? `${(f.size / 1048576).toFixed(1)} MB` : `${Math.max(1, Math.round(f.size / 1024))} KB`) : '';
+  async function download() {
+    if (!f.hash || busy) return;
+    setBusy(true);
+    try {
+      const blob = await aiApi.output(f.hash);
+      const { downloadBlob } = await import('./aiWord.js');
+      downloadBlob(blob, f.name);
+    } catch (e) { onToast?.(e.message || 'Fayl yüklənmədi'); }
+    finally { setBusy(false); }
+  }
+  return (
+    <button className={`aip-file ${f.hash ? '' : 'off'}`} onClick={download} disabled={!f.hash || busy}
+      title={f.hash ? 'Yenidən yüklə' : 'Bu fayl serverdə saxlanmadı'}>
+      <span className="ic"><FileText size={18} /></span>
+      <span className="txt">
+        <b>{f.name}</b>
+        <em>{[size, f.flows ? `${f.flows} iş axını` : null, f.hash ? 'serverdə saxlanılıb' : 'serverdə saxlanmadı'].filter(Boolean).join(' · ')}</em>
+      </span>
+      <span className="dl">{busy ? <Loader2 size={15} className="aip-spin" /> : <ArrowDownToLine size={15} />}</span>
+    </button>
+  );
+}
+
+/* Progress card while ALM-AI works (and a short summary after): steps with ticks, a bar, and every
+   İş axını with its Home number and state. The model's own thinking stays one click away ("Ətraflı"). */
+function AiProgress({ m, streaming, elapsed, thoughtOpen, setThoughtOpen }) {
+  const pr = m.progress || {};
+  const reads = m.reads || [];
+  const items = pr.items || [];
+  const total = pr.total || items.length;
+  const done = items.filter(x => x.state === 'done').length;
+  const wordJob = items.length > 0 || pr.frame;
+  const label = x => `${x.no ? `${x.no} ` : ''}${x.title || ''}`.trim() || 'İş axını';
+  const steps = [];
+  steps.push({ key: 'read', title: reads.length ? `Diaqramlar oxundu (${reads.length})` : 'Diaqramlar oxunur', state: reads.length ? (pr.phase === 'read' && !pr.planDone && streaming ? 'active' : 'done') : (streaming ? 'active' : 'done'), show: reads.length > 0 || wordJob });
+  steps.push({ key: 'plan', title: 'Sənədin planı (başlıq, cədvəllər)', state: pr.planDone || !streaming ? 'done' : (reads.length ? 'active' : 'wait'), show: wordJob || reads.length > 0 });
+  if (wordJob || (streaming && pr.planDone)) {
+    steps.push({ key: 'frame', title: '1-4-cü maddələr və cədvəllər (giriş, çıxış, qeydlər, monitorinq)', state: pr.frame === 'done' || (!streaming && pr.frame) ? 'done' : pr.frame ? 'active' : 'wait', show: true });
+    steps.push({ key: 'flows', title: `5-ci maddə: iş axınlarının izahı${total ? ` (${done}/${total})` : ''}`, state: total && done >= total ? 'done' : items.length ? 'active' : 'wait', show: true });
+    if (pr.abbr) steps.push({ key: 'abbr', title: 'Qısaltmaların yoxlanması (4.2)', state: pr.abbr === 'done' || !streaming ? 'done' : 'active', show: true });
+  }
+  const shown = steps.filter(x => x.show);
+  // rough share of the work: reading 10 %, plan 30 %, then the written parts
+  const parts = total + (pr.frame ? 1 : 0);
+  const partsDone = done + (pr.frame === 'done' ? 1 : 0);
+  const pct = !streaming ? 100 : Math.round(Math.min(98, (reads.length ? 10 : 3) + (pr.planDone ? 30 : 0) + (parts ? (partsDone / parts) * 58 : 0)));
+  const head = !streaming ? 'Hazırdır'
+    : shown.find(x => x.state === 'active')?.title || (m.content ? 'Cavab yazılır' : 'Düşünür');
+  return (
+    <div className={`aip-prog ${streaming ? 'live' : 'done'}`}>
+      <div className="aip-prog-head">
+        {streaming ? <Loader2 size={14} className="aip-spin" /> : <Check size={14} />}
+        <span className="aip-prog-title">{head}</span>
+        {streaming && <span className="aip-elapsed">{elapsed}s</span>}
+      </div>
+      <div className="aip-prog-bar"><i style={{ width: `${pct}%` }} /></div>
+      {shown.length > 0 && (
+        <ol className="aip-prog-steps">
+          {shown.map(st => (
+            <li key={st.key} className={st.state}>
+              <span className="dot">{st.state === 'done' ? <Check size={11} /> : st.state === 'active' ? <Loader2 size={11} className="aip-spin" /> : null}</span>
+              <span>{st.title}</span>
+            </li>
+          ))}
+        </ol>
+      )}
+      {(items.length > 0 || reads.length > 0) && (
+        <div className="aip-prog-chips">
+          {(items.length ? items : reads.map(r => ({ ...r, no: r.no || m.meta?.numbers?.[r.id], state: 'read' }))).map(x => (
+            <span key={x.id} className={`aip-chip ${x.state}${x.fallback ? ' warn' : ''}`} title={`${label(x)}${x.ready ? ' · əvvəlcədən hazır idi' : ''}${x.fallback ? ' · diaqramdan sadə mətnlə yazıldı' : ''}`}>
+              {x.state === 'done' ? <Check size={11} /> : x.state === 'writing' ? <Loader2 size={11} className="aip-spin" /> : <BookOpen size={11} />}
+              {x.no && <b>{x.no}</b>}
+              <span className="t">{x.title}</span>
+            </span>
+          ))}
+        </div>
+      )}
+      {m.thought && (
+        <div className="aip-prog-more">
+          <button className="aip-link" onClick={() => setThoughtOpen(v => !v)}>
+            <Brain size={12} /> Ətraflı <ChevronDown size={12} style={{ transform: thoughtOpen ? 'rotate(180deg)' : 'none' }} />
+          </button>
+          {thoughtOpen && <div className="aip-thought-body"><AiMarkdown text={m.thought} /></div>}
+        </div>
+      )}
+    </div>
+  );
+}
+
 function AssistantMessage({ m, isLast, busy, elapsed, hadAttachments, onCopy, onRegenerate, onAnswer, onReview, onDupe, context }) {
   const [thoughtOpen, setThoughtOpen] = useState(false);
   const [notesOpen, setNotesOpen] = useState(false);
@@ -1272,7 +1420,9 @@ function AssistantMessage({ m, isLast, busy, elapsed, hadAttachments, onCopy, on
     <div className={`aip-asst ${m.error ? 'has-error' : ''}`}>
       <div className="aip-asst-avatar"><Sparkles size={13} /></div>
       <div className="aip-asst-body">
-        {(m.thought || waiting) && (
+        {(m.progress || m.reads?.length) && (streaming || m.progress?.items?.length) ? (
+          <AiProgress m={m} streaming={streaming} elapsed={elapsed} thoughtOpen={thoughtOpen} setThoughtOpen={setThoughtOpen} />
+        ) : (m.thought || waiting) && (
           <div className={`aip-thought ${thoughtOpen ? 'open' : ''}`}>
             <button className="aip-thought-head" onClick={() => m.thought && setThoughtOpen(v => !v)}>
               {streaming ? <Loader2 size={13} className="aip-spin" /> : <Brain size={13} />}
@@ -1296,12 +1446,12 @@ function AssistantMessage({ m, isLast, busy, elapsed, hadAttachments, onCopy, on
 
         {m.stopped && <div className="aip-note">Dayandırıldı.</div>}
 
-        {(m.reads?.length > 0 || m.meta?.examples?.length > 0) && !streaming && (
+        {((m.reads?.length > 0 && !m.progress?.items?.length) || m.meta?.examples?.length > 0) && !streaming && (
           <div className="aip-refs">
             <BookOpen size={12} />
             <span>
-              {m.reads?.length > 0 && <>Oxudu: {m.reads.map(r => `#${r.id}${r.title ? ` ${r.title}` : ''}`).join(', ')}. </>}
-              {m.meta?.examples?.length > 0 && <>Nümunə götürdü: {m.meta.examples.map(e => `#${e.id} ${e.title}`).join(', ')}.</>}
+              {m.reads?.length > 0 && !m.progress?.items?.length && <>Oxudu: {m.reads.map(r => `${r.no || m.meta?.numbers?.[r.id] || ''} ${r.title || ''}`.trim()).join(', ')}. </>}
+              {m.meta?.examples?.length > 0 && <>Nümunə götürdü: {m.meta.examples.map(e => e.title).join(', ')}.</>}
             </span>
           </div>
         )}
@@ -1676,6 +1826,22 @@ function LearnPanel({ onToast }) {
             {data.learnedAt ? ` · ${timeAgo(data.learnedAt)}` : ''}
             {data.background ? ' · arxa fonda 24/7 işləyir' : ' · tələb olunanda öyrənir'}
           </div>
+          {data.brain?.enabled && (
+            <div className="aip-learn-brain">
+              <div className="aip-learn-h">AI-nin öz qovluğu (24/7)</div>
+              <div className="aip-learn-sub">
+                {`${data.brain.diagrams} diaqram oxunub · ${data.brain.ready} iş axını izahı hazır`}
+                {data.brain.framesTotal ? ` · ${data.brain.framesReady}/${data.brain.framesTotal} qovluğun 1-3-cü maddələri hazır` : ''}
+                {data.brain.queue ? ` · növbədə ${data.brain.queue}` : ''}
+                {` · ${data.brain.notes} qeyd · ${data.brain.folders} qovluq · ${(data.brain.bytes / 1048576).toFixed(1)} MB`}
+              </div>
+              <div className="aip-learn-sub">
+                {data.brain.working ? `İndi yazır: ${data.brain.working}` : data.brain.last ? `Son: ${data.brain.last.message} · ${timeAgo(data.brain.last.at)}` : ''}
+                {data.brain.pausedUntil ? ' · AI limiti, qısa fasilə' : ''}
+                {!data.brain.prewrite ? ' · öncədən yazma bağlıdır' : ''}
+              </div>
+            </div>
+          )}
           {data.rules?.length > 0 && (
             <ul className="aip-learn-rules">{data.rules.map((r, i) => <li key={i}>{r}</li>)}</ul>
           )}

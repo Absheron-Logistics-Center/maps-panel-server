@@ -1,8 +1,78 @@
+## 1.6.5 (2026-12-03)
+
+- Corrected update package manifest version so the updater detects this release as newer than 1.6.2.
+- Workflow explanation validation and automatic diagram reading changes are included in this release.
+
+## 1.6.2 (2026-12-03)
+- Word proses sənədində hər bölmənin mətn keyfiyyəti artıq yoxlanılır: dəqiq 2 ayrı abzas və hər abzasda dəqiq 5 tam cümlə tələb olunur.
+- Bir cümləlik, natamam və ya siyahı formasında olan bölmələr öz-özünə qəbul edilmir; AI-yə konkret xəta bildirilərək tam məzmunu yenidən yaratmaq tapşırılır.
+- İki abzasın məzmunu diaqramdakı real başlanğıc şərtləri, addımlar, icraçılar, yoxlamalar, qərar budaqları və nəticələrdən qurulmalıdır. Mənbədə olmayan faktlar əlavə edilə bilməz.
+
+Tech: `aiSchema.js` now validates every `create_word_doc` action regardless of active UI view and returns section-specific retry errors for paragraph count, sentence count, paragraph length, and clause type. `WORD_DOC` prompt/schema now consistently requires exactly two string paragraphs per section.
+
 # Map-Panel: dəyişikliklər jurnalı (changelog)
 
 Newest first. Each entry: the release notes shown in the panel (Azerbaijani), then a short
 technical line in English for whoever works on the code next. Every update zip contains the
 whole current code, so installing the newest zip is always enough.
+
+## 1.6.0 (2026-12-01)
+- AI indi şirkətin Word şablonu ilə proses sənədi (.docx) hazırlayır: loqo, titul səhifəsi, təsdiq cədvəli, mündəricat, nömrələnmiş maddələr, cədvəllər, başlıq (ad, kod, tarix, səhifə sayı) və iş axını səhifələri şablondakı kimi qalır; mətn İş axınlarının real məlumatından (panellər, addımlar, qərarlar) yazılır, iş axını şəkilləri isə real diaqramlardan çəkilir
+- Qısa yollar (AI-ya təkrar izah etmək lazım deyil): "<diaqramın adı> prosesini düzəlt", "1.1 prosesini düzəlt" (qovluğun bütün diaqramları o sənədin iş axınları olur), "1 qrupun prosesini düzəlt" (1.1, 1.2 ... hər alt qovluq AYRI sənəd). Bir sənəd .docx, bir neçəsi tək .zip kimi yüklənir
+- Mündəricatın səhifə nömrələri təxmini yazılır, Word açanda yeniləməyi təklif edir (Bəli de)
+
+Tech: `components/ai/aiWord.js` (new), `assets/word-template.docx` (the owner's template), `create_word_doc` action + `WORD_DOC` prompt, `resolveWordTargets` / `sourcesForTargets` / `findSources` (`aiLearn.js`),
+`routes/ai.js` fetches the sources for shortcut/Word messages, `describeAction`, `AiSidebar.confirmActions` runs Word actions in the browser (dynamic import).
+
+## 1.5.13 (2026-11-28)
+- Avtomatik saxlama indi ani gedir (əvvəl son dəyişiklikdən 1,2 saniyə sonra idi). Eyni diaqrama birlikdə baxanlar dəyişikliyi gecikmədən, canlı görür
+
+Tech: `Diagram.jsx` autosave effect delay 1200 ms -> 0 ms (5000 ms after an error is unchanged). `save()` already queues: edits made while a save
+is in flight bump `saveTick` and the latest snapshot is sent right after, so instant saving cannot race or flood. The receiving side
+(`mp-saved` event) has no delay.
+
+## 1.5.12 (2026-11-28)
+- Saxlama işarəsi indi susmaya görə boz durur (heç nə etməyəndə və üzərinə basanda da boz qalır). Yalnız dəyişiklik edəndə yaşıl olur və saxlanan kimi dərhal yenidən boz olur. Basmaq heç nə saxlamır, yalnız kiçik pəncərəni açır
+
+Tech: `SaveStatus.jsx`: `active = saving || dirty` drives green, otherwise grey (grey again the moment the save lands); the 1.5.11 click flash is removed.
+
+## 1.5.11 (2026-11-28)
+- Saxlama işarəsinə basanda bir anlıq boz olur, sonra yenidən yaşıl olur (həmişə yaşıl donub qalmış kimi görünmür). Yenə heç nə saxlamır, saxlama avtomatikdir
+- "Yeniliklər" pəncərəsindən saxlama işarəsi səhifəsi çıxarıldı (onboarding istəmirsiniz)
+
+Tech: `SaveStatus.jsx`: click sets a 1.1 s `flash` that shows the grey/"Saxlanılır..." look, then back to green; still no real save.
+`WhatsNew.jsx`: `PAGES = []` (the window never opens without pages), picture `savestatus.jpg` deleted.
+
+## 1.5.10 (2026-11-28)
+- Saxlama işarəsinin ətrafında artıq kvadrat qutu yoxdur, yalnız işarənin özü görünür (boz, saxlanılan kimi yaşıl)
+- Açılan kiçik pəncərədən "Dəyişikliklər avtomatik saxlanılır, heç nə etmək lazım deyil" yazısı çıxarıldı: yalnız "Saxlanıldı" və son saxlanma vaxtı qalır
+
+- Saxlama işarəsinə basmaq heç nəyi saxlamır, yalnız kiçik pəncərəni açır (saxlama tam avtomatikdir, işarə yalnız göstəricidir)
+
+Tech: `.save-btn` has no background, border or radius now; `.save-pop-note` and its label removed from `SaveStatus.jsx`. The 1.5.9 click-to-save call (`onSave`) is removed: the icon is an indicator only.
+
+## 1.5.9 (2026-11-28)
+- Saxlama işarəsi indi Lucide "Save" (disket) işarəsidir, konturludur və Geri al düyməsinin əvvəlindədir. Saxlama özü avtomatikdir, işarə yalnız arxayınlıq üçündür: dəyişiklik edəndə boz, saxlanılan kimi yaşıl olur. Üzərinə basanda kiçik pəncərə açılır: "Saxlanıldı", son saxlanma vaxtı və "Dəyişikliklər avtomatik saxlanılır" qeydi
+- Proseslər panelindən əlavə olunan qutu heç vaxt başqa qutunun üstünə düşmür: siçanın yanında ən yaxın boş yerə qoyulur, yer yoxdursa həmin yerin altına (panel hündürlüyü böyüyür)
+
+Tech: `SaveStatus.jsx` rebuilt: Lucide `Save` outline button (`.save-btn`, `.save-wrap`, `.save-pop`), rendered right before the
+undo/redo group in `Diagram.jsx`; grey while `saving || dirty`, green when saved; click toggles a popover (closes on outside
+click / Esc) and, if a change is waiting, calls `save()` right away. Replaces the 1.5.8 circle. `nodeLayout.js`: new
+`findFreeSpot()` (nearest free spot in the lane with the CLEAR gap, else straight down so the lane grows); `createNode(..., nearFree)`
+uses it for click-to-add only (`onAddShape`). `resolveNodePlacement` alone could stack boxes on one spot in a tight lane
+(push up, clamp to lane top, repeat). `WhatsNew.jsx`: page text + picture replaced, `TOUR_ID` = 'v1.7'.
+
+## 1.5.8 (2026-11-28)
+- Proseslər panelindən forma seçəndə qutu artıq diaqramın sonuna düşmür: siçanınızın dayandığı yerə, yoxdursa ekranda gördüyünüz hissənin ortasına əlavə olunur (zoom edib baxdığınız yerə)
+- Redaktədə yuxarıda kiçik dairə: dəyişiklik edəndə boz, saxlanılan kimi yaşıl olur və içində işarə görünür (üzərinə gətirsəniz "Saxlanıldı · 10 san əvvəl" yazılır)
+- 1.4.0-1.5.7-dəki hər şey də bu paketdədir
+
+Tech: `Diagram.jsx`: `onAddShape` now uses `addSpot()` (last pointer REST position on the canvas, tracked in
+`restRef` by a pause or click only, dropped on mouseleave so the trip to the side panel does not count; falls back
+to the middle of the visible scroller) and calls `createNode(shape, style, laneId, x, y)` like a drop does.
+`SaveStatus.jsx` (new) + `.save-dot` styles: a circle with a checkmark only, no text, grey while saving/unsaved,
+green when saved, hover title with relative time (refreshed every 5 s; the owner wants no toast and no text label), fed by `saving`, `dirty`, `saveError`, new `savedAt`
+state. `WhatsNew.jsx`: one new page, `TOUR_ID` = 'v1.6', picture `assets/whatsnew/savestatus.jpg`.
 
 ## 1.5.7 (2026-11-27)
 - GitHub bölməsində nümunə repo artıq sizin repodur: Absheron-Logistics-Center/maps-panel-server

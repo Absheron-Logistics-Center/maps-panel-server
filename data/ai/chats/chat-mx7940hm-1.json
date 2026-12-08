@@ -1,0 +1,854 @@
+{
+  "id": "chat-mx7940hm-1",
+  "title": "İnsan Resursları Proseslərinin Hazırlanması",
+  "view": "İş axışları",
+  "createdAt": 1796284132406,
+  "createdBy": "kenan",
+  "updatedAt": 1796285566891,
+  "updatedBy": "developer",
+  "tokensIn": 136158,
+  "tokensOut": 5408,
+  "messages": [
+    {
+      "id": "u-mx794jc2-2",
+      "role": "user",
+      "content": "menen İnsan resursları və inzibati departament prosesioni duzeld ve word file ver",
+      "at": 1796284018658
+    },
+    {
+      "id": "a-mx794jc2-3",
+      "role": "assistant",
+      "content": "### İnsan resursları və inzibati departament üzrə proses sənədinin hazırlanması\n\nİnsan resursları və inzibati departament qovluğuna (8 nömrəli qovluq) daxil olan bütün mövcud iş axınları əsasında vahid rəsmi prosedur sənədi hazırlanır. Sənədə aşağıdakı proseslər daxil edilir:\n\n1.  **İşə qəbul və adaptasiya prosesi** (#130)\n2.  **Mərkəzdə daxili təlimlərin təşkili və idarə edilməsi** (#131)\n3.  **Mərkəzdə xarici təlimlərin təşkili və idarə edilməsi** (#132)\n4.  **Mərkəzdə istehsalat təcrübəsi prosesinin idarə edilməsi** (#133)\n5.  **Mərkəzdə ödənişli təcrübə prosesinin idarə edilməsi** (#134)\n6.  **Mərkəzdə səfər və ekskursiyaların təşkili prosesinin idarə edilməsi** (#135)\n\nSənəd rəsmi struktura uyğun olaraq məqsəd, məsuliyyət, əməliyyat addımları və monitorinq bölmələrini əhatə edəcək.",
+      "thought": "**Analyzing the Request**\n\nI'm currently dissecting the user's request. They've asked for a streamlined process document in Word format for the \"Human Resources and Administrative Department.\" The context provides information about a specific folder (`id: 9`, `no: \"8\"`, `diagrams: 6`) that seems relevant. My focus is now on how to best translate this into a structured, helpful document.\n\n\n**Identifying Key Processes**\n\nI've identified several key HR and administrative processes, specifically focusing on those related to training, internships, and excursions. The IDs and naming conventions (`ALM-IMS-PRD-IRID-00x`) are noted for each. I'm now sorting the processes to see if grouping them would be useful, considering the diagram limit per Word document.\n\n\n",
+      "failovers": [],
+      "at": 1796284018658,
+      "status": "Diaqram oxunur: #43 Normativ sənədlərin hazırlanması, qəbul olunması, onlara əlavə və dəyişikliklərin edilməsinə dair iş axını",
+      "reads": [
+        {
+          "id": 43,
+          "title": "Normativ sənədlərin hazırlanması, qəbul olunması, onlara əlavə və dəyişikliklərin edilməsinə dair iş axını"
+        }
+      ],
+      "ask": null,
+      "actions": [
+        {
+          "type": "create_word_doc",
+          "title": "İNSAN RESURSLARI VƏ İNZİBATİ DEPARTAMENTİN FƏALİYYƏTİNƏ DAİR PROSEDUR",
+          "code": "ALC-IMS-PRC-IRID-001",
+          "processIds": [
+            130,
+            131,
+            132,
+            133,
+            134,
+            135
+          ],
+          "preparedBy": "İnsan resursları və inzibati departamentin müdiri:",
+          "purpose": [
+            "Bu prosedur Abşeron Logistika Mərkəzində işə qəbul, adaptasiya, təlimlərin təşkili və təcrübə proqramlarının idarə edilməsi qaydalarını müəyyən edir.",
+            "Məqsəd insan resurslarının effektiv idarə olunmasını və personalın peşəkar inkişafını təmin etməkdir."
+          ],
+          "audience": "Mərkəzin bütün struktur vahidləri və əməkdaşları.",
+          "scope": [
+            "Vakansiyaların elan edilməsi və namizədlərin seçimi;",
+            "Yeni işçilərin adaptasiyası;",
+            "Daxili və xarici təlim ehtiyaclarının qarşılanması;",
+            "Təcrübə proqramlarının (istehsalat və ödənişli) təşkili;",
+            "Mərkəz ərazisində ekskursiyaların idarə edilməsi."
+          ],
+          "responsibility": [
+            "İnsan resursları və inzibati departament - prosesin icrası və koordinasiyası;",
+            "Struktur vahid rəhbərləri - tələblərin müəyyən edilməsi və daxili təlimlərin keçirilməsi;",
+            "Maliyyə departamenti - ödənişlərin və büdcənin təsdiqi."
+          ],
+          "definitions": [
+            {
+              "term": "Adaptasiya",
+              "text": "Yeni işə qəbul edilmiş əməkdaşın iş mühitinə və vəzifə öhdəliklərinə uyğunlaşma prosesi."
+            },
+            {
+              "term": "İstehsalat təcrübəsi",
+              "text": "Tələbələrin nəzəri biliklərini praktikada tətbiq etməsi üçün təşkil edilən qısamüddətli proqram."
+            }
+          ],
+          "abbreviations": [
+            {
+              "abbr": "İRİD",
+              "text": "İnsan resursları və inzibati departament"
+            },
+            {
+              "abbr": "İH",
+              "text": "İdarə Heyəti"
+            }
+          ],
+          "inputs": [
+            {
+              "input": "Kadr tələbatı sifarişi",
+              "client": "Struktur vahid rəhbəri",
+              "criteria": "Təsdiq edilmiş ştat cədvəlinə uyğunluq"
+            },
+            {
+              "input": "Təlim müraciəti",
+              "client": "Əməkdaş/Rəhbər",
+              "criteria": "İllik təlim planı və ya zərurət əsasında"
+            }
+          ],
+          "outputs": [
+            {
+              "output": "İşə qəbul edilmiş əməkdaş",
+              "user": "Müvafiq struktur vahid",
+              "criteria": "Sınaq müddətinin uğurla tamamlanması"
+            },
+            {
+              "output": "Təlim hesabatı",
+              "user": "İRİD",
+              "criteria": "Qiymətləndirmə nəticələri ilə"
+            }
+          ],
+          "steps": [
+            {
+              "step": "Vakansiya üzrə tələblərin müəyyən edilməsi",
+              "executor": "Struktur vahid rəhbəri",
+              "informed": "İRİD müdiri",
+              "section": 1,
+              "document": "Vakansiya sifariş forması"
+            },
+            {
+              "step": "Namizədlərin seçimi və müsahibələrin keçirilməsi",
+              "executor": "İRİD mütəxəssisi",
+              "informed": "Departament rəhbəri",
+              "section": 1,
+              "document": "Müsahibə protokolu"
+            },
+            {
+              "step": "Təlim ehtiyaclarının analizi",
+              "executor": "İRİD",
+              "informed": "Bütün strukturlar",
+              "section": 2,
+              "document": "Təlim planı"
+            }
+          ],
+          "sections": [
+            {
+              "title": "İşə qəbul və adaptasiya",
+              "clauses": [
+                "İşə qəbul prosesi daxili və ya xarici elan əsasında həyata keçirilir.",
+                "Yeni əməkdaş üçün 3 aylıq sınaq müddəti və adaptasiya planı tərtib edilir.",
+                {
+                  "text": "Müsahibə mərhələləri aşağıdakılardır:",
+                  "items": [
+                    "İlkin skrininq (CV analizi);",
+                    "İxtisas testi və ya tapşırıq;",
+                    "Panel müsahibə (İR və Peşəkar rəhbər)."
+                  ]
+                }
+              ]
+            },
+            {
+              "title": "Təlimlərin idarə edilməsi",
+              "clauses": [
+                "Daxili təlimlər mərkəzin daxili resursları və ya daxili təlimçilər tərəfindən keçirilir.",
+                "Xarici təlimlər üçün xidmət təminatçısı seçilir və xərclər büdcəyə uyğun olaraq tənzimlənir."
+              ]
+            }
+          ],
+          "monitoring": [
+            {
+              "area": "İşə qəbul müddəti",
+              "criterion": "Vakansiyanın bağlanma sürəti",
+              "measurer": "İR rəhbəri",
+              "frequency": "Rüblük",
+              "method": "Statistik analiz",
+              "record": "KPI hesabatı",
+              "monFrequency": "İllik",
+              "monMethod": "Monitorinq",
+              "monOwner": "Keyfiyyət şöbəsi",
+              "monRecord": "Monitorinq aktı"
+            }
+          ],
+          "records": [
+            {
+              "info": "Şəxsi işlər",
+              "registration": "Kağız/Elektron",
+              "owner": "İRİD",
+              "place": "Arxiv/Server",
+              "period": "Daimi"
+            }
+          ]
+        }
+      ],
+      "actionsState": "done",
+      "attachmentNotes": null,
+      "title": "İnsan Resursları Proseslərinin Hazırlanması",
+      "meta": {
+        "provider": "gemini",
+        "model": "gemini-3-flash-preview",
+        "tokensIn": 33052,
+        "tokensOut": 2111,
+        "truncated": false,
+        "attempts": [
+          {
+            "provider": "gemini",
+            "model": "gemini-3.5-flash",
+            "ok": false,
+            "error": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.",
+            "status": 503
+          },
+          {
+            "provider": "gemini",
+            "model": "gemini-4-argon",
+            "ok": false,
+            "error": "This model models/gemini-4-argon is no longer available to new users. Please update your code to use models/gemini-4-carbon for the latest features and improvements. We recommend you to use the Interactions API (https://aistudio.google.com/docs/get-started).",
+            "status": 404
+          },
+          {
+            "provider": "gemini",
+            "model": "gemini-4-carbon",
+            "ok": false,
+            "error": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/g",
+            "status": 429
+          },
+          {
+            "provider": "gemini",
+            "model": "gemini-4-hydrogen",
+            "ok": false,
+            "error": "AI boş cavab qaytardı (naməlum).",
+            "status": 502
+          },
+          {
+            "provider": "gemini",
+            "model": "gemini-4-neon",
+            "ok": false,
+            "error": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/g",
+            "status": 429
+          },
+          {
+            "provider": "gemini",
+            "model": "gemini-3.8-flash",
+            "ok": false,
+            "error": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.",
+            "status": 503
+          },
+          {
+            "provider": "gemini",
+            "model": "gemini-3.7-flash",
+            "ok": false,
+            "error": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.",
+            "status": 503
+          },
+          {
+            "provider": "gemini",
+            "model": "gemini-3.6-flash",
+            "ok": false,
+            "error": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.",
+            "status": 503
+          },
+          {
+            "provider": "gemini",
+            "model": "gemini-3.5-transcribe",
+            "ok": false,
+            "error": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/g",
+            "status": 429
+          },
+          {
+            "provider": "gemini",
+            "model": "gemini-3-flash-preview",
+            "ok": true
+          }
+        ],
+        "usage": {
+          "day": "2026-12-03",
+          "requestsToday": 10,
+          "requestsThisMinute": 6,
+          "tokensIn": 33052,
+          "tokensOut": 2111,
+          "errors": 9,
+          "failovers": 9,
+          "byModel": {
+            "gemini:gemini-3.5-flash": 1,
+            "gemini:gemini-4-argon": 1,
+            "gemini:gemini-4-carbon": 1,
+            "gemini:gemini-4-hydrogen": 1,
+            "gemini:gemini-4-neon": 1,
+            "gemini:gemini-3.8-flash": 1,
+            "gemini:gemini-3.7-flash": 1,
+            "gemini:gemini-3.6-flash": 1,
+            "gemini:gemini-3.5-transcribe": 1,
+            "gemini:gemini-3-flash-preview": 1
+          },
+          "lastAt": 1796284112616,
+          "instanceStartedAt": 1796283921596
+        },
+        "limits": {
+          "rpm": 15,
+          "rpd": 1500,
+          "tpm": 1000000
+        },
+        "read": [],
+        "examples": [],
+        "lessonSaved": null,
+        "lint": null,
+        "selfChecks": 0
+      },
+      "lesson": null,
+      "isCheck": false,
+      "actionsRan": 1
+    },
+    {
+      "id": "s-mx7978b1-4",
+      "role": "system",
+      "content": "Word sənədi hazırdır və yükləndi: İNSAN RESURSLARI VƏ İNZİBATİ DEPARTAMENTİN FƏALİYYƏTİNƏ DAİR PROSEDUR.docx (6 iş axını şəkli ilə)",
+      "at": 1796284144333
+    },
+    {
+      "id": "u-mx79ngs1-2",
+      "role": "user",
+      "content": "menen İnsan resursları və inzibati departament prosesioni duzeld ve word file ver",
+      "at": 1796284901809
+    },
+    {
+      "id": "a-mx79ngs2-3",
+      "role": "assistant",
+      "content": "İnsan resursları və inzibati departament üzrə (Qovluq №8) vahid proses sənədi artıq hazırlanıb və bir az əvvəl sizə təqdim edilib. Həmin sənəd departamentə aid bütün 6 iş axınını (#130, #131, #132, #133, #134, #135) əhatə edir.\n\nƏgər sənəddə hər hansı bir dəyişiklik etmək, müəyyən bir prosesi çıxarmaq və ya xüsusi bir bölməni genişləndirmək istəyirsinizsə, zəhmət olmasa bildirin.",
+      "thought": "",
+      "failovers": [],
+      "at": 1796284901810,
+      "status": "Diaqram oxunur: #129 Helpdesk proseslərinin icrası",
+      "reads": [
+        {
+          "id": 129,
+          "title": "Helpdesk proseslərinin icrası"
+        }
+      ],
+      "ask": null,
+      "actions": [],
+      "actionsState": null,
+      "attachmentNotes": null,
+      "title": null,
+      "meta": {
+        "provider": "gemini",
+        "model": "gemini-3-flash-preview",
+        "tokensIn": 34338,
+        "tokensOut": 211,
+        "truncated": false,
+        "attempts": [
+          {
+            "provider": "gemini",
+            "model": "gemini-3.5-flash",
+            "ok": false,
+            "error": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.",
+            "status": 503
+          },
+          {
+            "provider": "gemini",
+            "model": "gemini-4-argon",
+            "ok": false,
+            "error": "This model models/gemini-4-argon is no longer available to new users. Please update your code to use models/gemini-4-carbon for the latest features and improvements. We recommend you to use the Interactions API (https://aistudio.google.com/docs/get-started).",
+            "status": 404
+          },
+          {
+            "provider": "gemini",
+            "model": "gemini-4-carbon",
+            "ok": false,
+            "error": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/g",
+            "status": 429
+          },
+          {
+            "provider": "gemini",
+            "model": "gemini-4-hydrogen",
+            "ok": false,
+            "error": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.",
+            "status": 503
+          },
+          {
+            "provider": "gemini",
+            "model": "gemini-4-neon",
+            "ok": false,
+            "error": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/g",
+            "status": 429
+          },
+          {
+            "provider": "gemini",
+            "model": "gemini-3.8-flash",
+            "ok": false,
+            "error": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.",
+            "status": 503
+          },
+          {
+            "provider": "gemini",
+            "model": "gemini-3.7-flash",
+            "ok": false,
+            "error": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.",
+            "status": 503
+          },
+          {
+            "provider": "gemini",
+            "model": "gemini-3.6-flash",
+            "ok": false,
+            "error": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.",
+            "status": 503
+          },
+          {
+            "provider": "gemini",
+            "model": "gemini-3.5-transcribe",
+            "ok": false,
+            "error": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/g",
+            "status": 429
+          },
+          {
+            "provider": "gemini",
+            "model": "gemini-3-flash-preview",
+            "ok": true
+          }
+        ],
+        "usage": {
+          "day": "2026-12-03",
+          "requestsToday": 10,
+          "requestsThisMinute": 9,
+          "tokensIn": 34338,
+          "tokensOut": 211,
+          "errors": 9,
+          "failovers": 9,
+          "byModel": {
+            "gemini:gemini-3.5-flash": 1,
+            "gemini:gemini-4-argon": 1,
+            "gemini:gemini-4-carbon": 1,
+            "gemini:gemini-4-hydrogen": 1,
+            "gemini:gemini-4-neon": 1,
+            "gemini:gemini-3.8-flash": 1,
+            "gemini:gemini-3.7-flash": 1,
+            "gemini:gemini-3.6-flash": 1,
+            "gemini:gemini-3.5-transcribe": 1,
+            "gemini:gemini-3-flash-preview": 1
+          },
+          "lastAt": 1796285066720,
+          "instanceStartedAt": 1796284844079
+        },
+        "limits": {
+          "rpm": 15,
+          "rpd": 1500,
+          "tpm": 1000000
+        },
+        "read": [],
+        "examples": [],
+        "lessonSaved": null,
+        "lint": null,
+        "selfChecks": 0
+      },
+      "lesson": null,
+      "isCheck": false
+    },
+    {
+      "id": "u-mx79rmyo-4",
+      "role": "user",
+      "content": "mene menen İnsan resursları və inzibati departament prosesioni duzeld ve word file ver",
+      "at": 1796285096448
+    },
+    {
+      "id": "a-mx79rmyo-5",
+      "role": "assistant",
+      "content": "İnsan resursları və inzibati departament üzrə vahid proses sənədi (prosedur) artıq hazırlanıb yüklənmişdir. Sənəd departamentin qovluğunda yer alan bütün 6 iş axınını (#130, #131, #132, #133, #134, #135) əhatə edir. \n\nƏgər sənədin məzmununda xüsusi bir düzəliş etmək və ya müəyyən bir bəndi yeniləmək lazımdırsa, zəhmət olmasa bildirin. Eyni sənədi yenidən formalaşdırmağa ehtiyac varmı?",
+      "thought": "**Checking the Request**\n\nOkay, I'm now verifying the request's parameters. I've identified that \"İnsan resursları və inzibati departament\" corresponds to Group 8, confirming its inclusion in the task. I will continue to process the user's specific request for a Word file format.\n\n\n",
+      "failovers": [],
+      "at": 1796285096448,
+      "status": "Diaqram oxunur: #43 Normativ sənədlərin hazırlanması, qəbul olunması, onlara əlavə və dəyişikliklərin edilməsinə dair iş axını",
+      "reads": [
+        {
+          "id": 43,
+          "title": "Normativ sənədlərin hazırlanması, qəbul olunması, onlara əlavə və dəyişikliklərin edilməsinə dair iş axını"
+        }
+      ],
+      "ask": {
+        "text": "Bu departament üzrə sənəd artıq hazırdır. Yenidən eyni sənədi yaratmaq istəyirsiniz, yoxsa məzmununda konkret bir dəyişiklik edək?",
+        "options": [
+          "Yenidən yarat",
+          "Məzmunu dəyiş",
+          "Ehtiyac yoxdur"
+        ],
+        "multi": false
+      },
+      "actions": [],
+      "actionsState": null,
+      "attachmentNotes": null,
+      "title": null,
+      "meta": {
+        "provider": "gemini",
+        "model": "gemini-3-flash-preview",
+        "tokensIn": 34671,
+        "tokensOut": 316,
+        "truncated": false,
+        "attempts": [
+          {
+            "provider": "gemini",
+            "model": "gemini-3.5-flash",
+            "ok": false,
+            "error": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.",
+            "status": 503
+          },
+          {
+            "provider": "gemini",
+            "model": "gemini-4-argon",
+            "ok": false,
+            "error": "This model models/gemini-4-argon is no longer available to new users. Please update your code to use models/gemini-4-carbon for the latest features and improvements. We recommend you to use the Interactions API (https://aistudio.google.com/docs/get-started).",
+            "status": 404
+          },
+          {
+            "provider": "gemini",
+            "model": "gemini-4-carbon",
+            "ok": false,
+            "error": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/g",
+            "status": 429
+          },
+          {
+            "provider": "gemini",
+            "model": "gemini-4-hydrogen",
+            "ok": false,
+            "error": "gemini-4-hydrogen: cavab gecikdi (timeout)",
+            "status": null
+          },
+          {
+            "provider": "gemini",
+            "model": "gemini-4-neon",
+            "ok": false,
+            "error": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/g",
+            "status": 429
+          },
+          {
+            "provider": "gemini",
+            "model": "gemini-3.8-flash",
+            "ok": false,
+            "error": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.",
+            "status": 503
+          },
+          {
+            "provider": "gemini",
+            "model": "gemini-3.7-flash",
+            "ok": false,
+            "error": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.",
+            "status": 503
+          },
+          {
+            "provider": "gemini",
+            "model": "gemini-3.6-flash",
+            "ok": false,
+            "error": "gemini-3.6-flash: cavab gecikdi (timeout)",
+            "status": null
+          },
+          {
+            "provider": "gemini",
+            "model": "gemini-3.5-transcribe",
+            "ok": false,
+            "error": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/g",
+            "status": 429
+          },
+          {
+            "provider": "gemini",
+            "model": "gemini-3-flash-preview",
+            "ok": true
+          }
+        ],
+        "usage": {
+          "day": "2026-12-03",
+          "requestsToday": 20,
+          "requestsThisMinute": 2,
+          "tokensIn": 69009,
+          "tokensOut": 527,
+          "errors": 18,
+          "failovers": 18,
+          "byModel": {
+            "gemini:gemini-3.5-flash": 2,
+            "gemini:gemini-4-argon": 2,
+            "gemini:gemini-4-carbon": 2,
+            "gemini:gemini-4-hydrogen": 2,
+            "gemini:gemini-4-neon": 2,
+            "gemini:gemini-3.8-flash": 2,
+            "gemini:gemini-3.7-flash": 2,
+            "gemini:gemini-3.6-flash": 2,
+            "gemini:gemini-3.5-transcribe": 2,
+            "gemini:gemini-3-flash-preview": 2
+          },
+          "lastAt": 1796285505925,
+          "instanceStartedAt": 1796284844079
+        },
+        "limits": {
+          "rpm": 15,
+          "rpd": 1500,
+          "tpm": 1000000
+        },
+        "read": [],
+        "examples": [],
+        "lessonSaved": null,
+        "lint": null,
+        "selfChecks": 0
+      },
+      "lesson": null,
+      "isCheck": false
+    },
+    {
+      "id": "u-mx7a0yuf-6",
+      "role": "user",
+      "content": "Yenidən yarat",
+      "at": 1796285531751
+    },
+    {
+      "id": "a-mx7a0yuf-7",
+      "role": "assistant",
+      "content": "İnsan resursları və inzibati departament üzrə vahid proses sənədi (prosedur) yenidən formalaşdırılır. Bu sənəd departamentin qovluğunda (Qovluq №8) yer alan 6 əsas iş axınını (#130, #131, #132, #133, #134, #135) özündə birləşdirir və rəsmi normativ sənəd strukturuna uyğun olaraq hazırlanır.",
+      "thought": "",
+      "failovers": [],
+      "at": 1796285531751,
+      "ask": null,
+      "actions": [
+        {
+          "type": "create_word_doc",
+          "title": "İNSAN RESURSLARI VƏ İNZİBATİ DEPARTAMENTİN FƏALİYYƏTİNİN TƏŞKİLİ PROSESİ",
+          "code": "ALC-IMS-PRC-IRID-1/1",
+          "processIds": [
+            130,
+            131,
+            132,
+            133,
+            134,
+            135
+          ],
+          "preparedBy": "İnsan resursları və inzibati departamentin müdiri:",
+          "purpose": [
+            "Bu Proses Abşeron Logistika Mərkəzində insan resurslarının effektiv idarə edilməsi, kadr potensialının artırılması və işçi məmnuniyyətinin təmin edilməsi məqsədilə hazırlanmışdır.",
+            "Sənəd işə qəbul, adaptasiya, təlimlərin təşkili və təcrübə proqramlarının idarə olunması üzrə vahid metodologiyanı və standartları müəyyən edir."
+          ],
+          "audience": "Bu Proses Cəmiyyətin İnsan resursları və inzibati departamentinin əməkdaşlarına, habelə proseslərdə iştirak edən digər struktur vahidlərinə şamil edilir.",
+          "scope": [
+            "işə qəbul və adaptasiya proseslərini;",
+            "daxili və xarici təlimlərin planlaşdırılması və icrasını;",
+            "istehsalat və ödənişli təcrübə proqramlarının təşkilini;",
+            "səfər və ekskursiyaların idarə edilməsini."
+          ],
+          "responsibility": [
+            "Prosesin icrasına və kadr siyasətinin düzgün tətbiqinə görə İnsan resursları və inzibati departament birbaşa məsuliyyət daşıyır.",
+            "Struktur vahidlərin rəhbərləri öz sahələri üzrə təlim ehtiyaclarının müəyyən edilməsi və təcrübəçilərin koordinasiyası üçün cavabdehdirlər."
+          ],
+          "definitions": [
+            {
+              "term": "Adaptasiya",
+              "text": "yeni işə qəbul olunmuş əməkdaşın Cəmiyyətin mühitinə və iş şəraitinə uyğunlaşdırılması prosesi"
+            },
+            {
+              "term": "Təlim",
+              "text": "əməkdaşların peşəkar bilik və bacarıqlarının inkişaf etdirilməsi məqsədilə keçirilən tədbir"
+            }
+          ],
+          "abbreviations": [
+            {
+              "abbr": "İRİD",
+              "text": "İnsan resursları və inzibati departament"
+            },
+            {
+              "abbr": "ALM",
+              "text": "Abşeron Logistika Mərkəzi"
+            }
+          ],
+          "inputs": [
+            {
+              "input": "İşçi qüvvəsinə olan tələbat",
+              "client": "Struktur vahidlər",
+              "criteria": "Vakansiya müraciət forması"
+            },
+            {
+              "input": "Təlim ehtiyacları",
+              "client": "Departament müdirləri",
+              "criteria": "Qiymətləndirmə nəticələri"
+            }
+          ],
+          "outputs": [
+            {
+              "output": "Yeni əməkdaş",
+              "user": "Cəmiyyət",
+              "criteria": "İşə qəbul sənədləri"
+            },
+            {
+              "output": "İnkişaf etmiş kadr potensialı",
+              "user": "Cəmiyyət",
+              "criteria": "Təlim hesabatları"
+            }
+          ],
+          "steps": [
+            {
+              "step": "İşə qəbul prosesi",
+              "executor": "İRİD",
+              "informed": "Baş Direktor",
+              "section": 1,
+              "document": "Əmək müqaviləsi"
+            },
+            {
+              "step": "Təlimlərin təşkili",
+              "executor": "İRİD",
+              "informed": "Maliyyə departamenti",
+              "section": 2,
+              "document": "Təlim jurnalı"
+            },
+            {
+              "step": "Təcrübə proqramları",
+              "executor": "İRİD",
+              "informed": "Sahə rəhbərləri",
+              "section": 3,
+              "document": "Təcrübə hesabatı"
+            }
+          ],
+          "sections": [
+            {
+              "title": "İşə qəbul və adaptasiya prosesinin idarə edilməsi",
+              "clauses": [
+                "İşə qəbul prosesi struktur vahidlərdən daxil olan vakansiya sorğuları və təsdiq edilmiş ştat cədvəli əsasında başladılır. Prosesin əsas məqsədi Cəmiyyətin strateji hədəflərinə uyğun olan peşəkar kadrların seçilməsini və onların komandaya inteqrasiyasını təmin etməkdir. İnsan resursları mütəxəssisi tərəfindən namizədlərin ilkin sənədləri yoxlanılır və müvafiq test mərhələləri təşkil edilir. Seçilmiş namizədlərlə müsahibələr keçirilir və ən uyğun namizəd rəhbərliyə təsdiq üçün təqdim olunur. Bu mərhələdə İRİD bütün prosesin qanunvericiliyə uyğunluğunu və obyektivliyini qorumağa məsuliyyət daşıyır.",
+                "İşə qəbul sənədləşməsi tamamlandıqdan sonra yeni əməkdaş üçün adaptasiya proqramı hazırlanır və icra edilir. Adaptasiya dövründə əməkdaş daxili intizam qaydaları, Cəmiyyətin strukturu və öz vəzifə təlimatları ilə yaxından tanış edilir. Birbaşa rəhbər tərəfindən təyin olunan mentor əməkdaşın ilk iş günlərində ona texniki və sosial dəstək göstərir. Sınaq müddəti ərzində əməkdaşın performansı mütəmadi monitorinq edilir və yekun hesabat hazırlanır. Prosesin sonunda əməkdaşın sınaq müddətini uğurla başa vurması barədə qərar rəhbərlik tərəfindən rəsmiləşdirilir."
+              ]
+            },
+            {
+              "title": "Daxili və xarici təlimlərin təşkili",
+              "clauses": [
+                "Təlimlərin təşkili prosesi illik təlim planı və ya struktur vahidlərdən gələn təcili sorğular əsasında həyata keçirilir. Bu prosesin əsas vəzifəsi əməkdaşların peşəkar vərdişlərini təkmilləşdirmək və Cəmiyyətin ümumi məhsuldarlığını artırmaqdır. Daxili təlimlər zamanı Cəmiyyətin təcrübəli mütəxəssisləri bilik ötürülməsi üçün təlimçi qismində cəlb olunurlar. Xarici təlimlər üçün isə müvafiq bazar araşdırması aparılır və peşəkar təlim mərkəzləri ilə əməkdaşlıq edilir. İRİD təlim üçün lazımi maddi-texniki bazanın və resursların təmin olunmasına nəzarət edir.",
+                "Keçirilən təlimlərin effektivliyi müxtəlif qiymətləndirmə metodları və anket sorğuları vasitəsilə ölçülür və təhlil edilir. Təlimdən sonra əməkdaşların əldə etdiyi biliklərin iş prosesində tətbiqi birbaşa rəhbərlər tərəfindən izlənilir. Xarici təlimlər üzrə ödənişlərin icrası üçün müvafiq sənəd paketi Maliyyə departamentinə vaxtında təqdim olunur. Təlim iştirakçılarına dair məlumatlar daxili məlumat bazasında yenilənir və onların karyera inkişafında nəzərə alınır. Prosesin yekununda rüblük təlim hesabatları hazırlanaraq departament rəhbərliyinə təhlil üçün təqdim edilir."
+              ]
+            },
+            {
+              "title": "Təcrübə proqramları və ekskursiyaların idarə edilməsi",
+              "clauses": [
+                "İstehsalat və ödənişli təcrübə proqramları ali təhsil müəssisələri ilə bağlanmış müqavilələr və ya daxili ehtiyaclar əsasında qurulur. Bu proqramların məqsədi gənc mütəxəssislərə praktiki biliklər vermək və gələcək potensial kadr bazasını formalaşdırmaqdır. Təcrübəçilər üçün fərdi iş planları hazırlanır və onlara sahə üzrə məsul kuratorlar təyin edilir. Ödənişli təcrübə proqramı zamanı təcrübəçilərin davamiyyəti və tapşırıqları icra səviyyəsi mütəmadi qeydə alınır. İRİD təcrübəçilərin Cəmiyyətin təhlükəsizlik və daxili qaydalarına əməl etməsini təmin edir.",
+                "Mərkəz ərazisində təşkil olunan səfər və ekskursiyalar öncədən müəyyən edilmiş marşrut və təhlükəsizlik qaydaları əsasında həyata keçirilir. Ekskursiya zamanı qonaqlara terminalın iş prinsipləri, texniki imkanları və göstərilən xidmətlər barədə ətraflı məlumat verilir. Təcrübə proqramını uğurla bitirən iştirakçılara müvafiq sertifikatlar və ya tövsiyə məktubları təqdim olunur. Ən yüksək nəticə göstərən təcrübəçilərin gələcəkdə vakant yerlər üçün prioritet namizəd kimi nəzərə alınması təmin edilir. Prosesin sonunda bütün fəaliyyətlər sənədləşdirilir və arxivləşdirilmək üçün aidiyyəti üzrə təhvil verilir."
+              ]
+            }
+          ],
+          "monitoring": [
+            {
+              "area": "İşə qəbul",
+              "criterion": "Vakansiyanın bağlanma müddəti 30 gün",
+              "measurer": "İRİD müdiri",
+              "frequency": "Hər vakansiya üzrə"
+            }
+          ]
+        }
+      ],
+      "actionsState": "done",
+      "attachmentNotes": null,
+      "title": null,
+      "meta": {
+        "provider": "gemini",
+        "model": "gemini-3-flash-preview",
+        "tokensIn": 34097,
+        "tokensOut": 2770,
+        "truncated": false,
+        "attempts": [
+          {
+            "provider": "gemini",
+            "model": "gemini-3.5-flash",
+            "ok": false,
+            "error": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.",
+            "status": 503
+          },
+          {
+            "provider": "gemini",
+            "model": "gemini-4-argon",
+            "ok": false,
+            "error": "This model models/gemini-4-argon is no longer available to new users. Please update your code to use models/gemini-4-carbon for the latest features and improvements. We recommend you to use the Interactions API (https://aistudio.google.com/docs/get-started).",
+            "status": 404
+          },
+          {
+            "provider": "gemini",
+            "model": "gemini-4-carbon",
+            "ok": false,
+            "error": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/g",
+            "status": 429
+          },
+          {
+            "provider": "gemini",
+            "model": "gemini-4-hydrogen",
+            "ok": false,
+            "error": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.",
+            "status": 503
+          },
+          {
+            "provider": "gemini",
+            "model": "gemini-4-neon",
+            "ok": false,
+            "error": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/g",
+            "status": 429
+          },
+          {
+            "provider": "gemini",
+            "model": "gemini-3.8-flash",
+            "ok": false,
+            "error": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.",
+            "status": 503
+          },
+          {
+            "provider": "gemini",
+            "model": "gemini-3.7-flash",
+            "ok": false,
+            "error": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.",
+            "status": 503
+          },
+          {
+            "provider": "gemini",
+            "model": "gemini-3.6-flash",
+            "ok": false,
+            "error": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.",
+            "status": 503
+          },
+          {
+            "provider": "gemini",
+            "model": "gemini-3.5-transcribe",
+            "ok": false,
+            "error": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/g",
+            "status": 429
+          },
+          {
+            "provider": "gemini",
+            "model": "gemini-3-flash-preview",
+            "ok": true
+          }
+        ],
+        "usage": {
+          "day": "2026-12-03",
+          "requestsToday": 30,
+          "requestsThisMinute": 10,
+          "tokensIn": 103106,
+          "tokensOut": 3297,
+          "errors": 27,
+          "failovers": 27,
+          "byModel": {
+            "gemini:gemini-3.5-flash": 3,
+            "gemini:gemini-4-argon": 3,
+            "gemini:gemini-4-carbon": 3,
+            "gemini:gemini-4-hydrogen": 3,
+            "gemini:gemini-4-neon": 3,
+            "gemini:gemini-3.8-flash": 3,
+            "gemini:gemini-3.7-flash": 3,
+            "gemini:gemini-3.6-flash": 3,
+            "gemini:gemini-3.5-transcribe": 3,
+            "gemini:gemini-3-flash-preview": 3
+          },
+          "lastAt": 1796285539560,
+          "instanceStartedAt": 1796284844079
+        },
+        "limits": {
+          "rpm": 15,
+          "rpd": 1500,
+          "tpm": 1000000
+        },
+        "read": [],
+        "examples": [],
+        "lessonSaved": null,
+        "lint": null,
+        "selfChecks": 0
+      },
+      "lesson": null,
+      "isCheck": false,
+      "actionsRan": 1
+    },
+    {
+      "id": "s-mx7a1pgk-8",
+      "role": "system",
+      "content": "Word sənədi hazırdır və yükləndi: İNSAN RESURSLARI VƏ İNZİBATİ DEPARTAMENTİN FƏALİYYƏTİNİN TƏŞKİLİ PROSESİ.docx (6 iş axını şəkli ilə)",
+      "at": 1796285566244
+    }
+  ]
+}

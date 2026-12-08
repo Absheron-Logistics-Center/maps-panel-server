@@ -6,6 +6,7 @@ import {
   Play, Pause, SkipBack, SkipForward, RotateCcw, MonitorPlay, Clock
 } from './icons.jsx';
 import { LogoFull } from './Logo.jsx';
+import DiagramSwitcher from './DiagramSwitcher.jsx';
 import { useLabels } from '../labels/LabelsContext.jsx';
 import { api, setToken, logActivityLogout } from '../api/client.js';
 import DiagramCanvas, { edgePoints, polylinesCross, effectiveVia } from './DiagramCanvas.jsx';
@@ -16,11 +17,12 @@ import SelectionMenu from './SelectionMenu.jsx';
 import { deriveAccentVars, deriveLaneVars, deriveEdgeVars, asColorString, normalizeTheme } from './colorUtils.js';
 import { autoNodeHeight } from './nodeMeasure.js';
 import { nodeDefaults } from './nodeStyle.js';
-import { resolveNodePlacement } from './nodeLayout.js';
+import { resolveNodePlacement, findFreeSpot } from './nodeLayout.js';
 import AiButton from './ai/AiButton.jsx';
 import { AiBinding, useAi } from './ai/AiHost.jsx';
 import { StatusControl } from './Status.jsx';
 import SaveReminder from './SaveReminder.jsx';
+import SaveStatus from './SaveStatus.jsx';
 import NameModal from './NameModal.jsx';
 import { repackLanes } from './laneRepack.js';
 import { buildFromSpec, findLane, nextNodeId as nextFreeNodeId, portsFor, safeShape, safeStyle } from './ai/aiBuild.js';
@@ -97,7 +99,7 @@ function carryHandBends(prev, next) {
 // Lanes are stacked and sized by the one shared repack (it also keeps a lane
 // height set by hand and room for a long lane title).
 
-export default function Diagram({ processId, focusNodeId, onBack, onLogout }) {
+export default function Diagram({ processId, focusNodeId, onBack, onLogout, onOpenProcess }) {
   const role = localStorage.getItem('role');
   const isViewer = role === 'viewer';
   const isAdmin = role === 'admin' || role === 'editor_2';
@@ -112,6 +114,7 @@ export default function Diagram({ processId, focusNodeId, onBack, onLogout }) {
   const [dirty, setDirty] = useState(false);
   const [saving, setSaving] = useState(false);
   const [savedFlash, setSavedFlash] = useState(false);
+  const [savedAt, setSavedAt] = useState(0);        // time of the last successful save (SaveStatus)
 
   // View: fit-to-width (no horizontal scroll) vs classic (native size)
   const [fitWidth, setFitWidth] = useState(false);
@@ -459,7 +462,7 @@ export default function Diagram({ processId, focusNodeId, onBack, onLogout }) {
     setDirty(true);
   }
 
-  // Saving is automatic: a moment after the last change the diagram is sent to
+  // Saving is automatic: right after each change the diagram is sent to
   // the server (and everyone else's open copy updates). Ctrl+S / the AI's
   // "save" still save at once.
   const savingRef = useRef(false);
@@ -485,6 +488,7 @@ export default function Diagram({ processId, focusNodeId, onBack, onLogout }) {
       }
       setSavedFlash(true);
       setTimeout(() => setSavedFlash(false), 2000);
+      setSavedAt(Date.now());
     } catch (e) {
       setSaveError(e.message || 'xəta');
       if (!opts.auto) alert('Yadda saxlanılmadı: ' + e.message);
@@ -496,7 +500,7 @@ export default function Diagram({ processId, focusNodeId, onBack, onLogout }) {
   const localEditRef = useRef(false);               // changed here in this visit (not just a restored draft)
   useEffect(() => {
     if (isViewer || !dirty || !process || !localEditRef.current || savedElsewhere) return undefined;
-    const t = setTimeout(() => save({ auto: true }), saveError ? 5000 : 1200);
+    const t = setTimeout(() => save({ auto: true }), saveError ? 5000 : 0);   // instant: others see it live (save() queues if one is in flight)
     return () => clearTimeout(t);
     // eslint-disable-next-line
   }, [process, dirty, saveTick, savedElsewhere, saveError]);
@@ -900,7 +904,7 @@ export default function Diagram({ processId, focusNodeId, onBack, onLogout }) {
    * overlaps an existing node — it lands beside them with a clean gap (rule 1/3).
    * preferX/preferY are in canvas coordinates; omit to default near the lane's start.
    */
-  function createNode(shape, style, laneId, preferX, preferY) {
+  function createNode(shape, style, laneId, preferX, preferY, nearFree) {
     const p0 = processRef.current;
     const lane0 = p0.lanes.find(l => l.id === laneId) || p0.lanes[0];
     if (!lane0) return;
@@ -913,11 +917,16 @@ export default function Diagram({ processId, focusNodeId, onBack, onLogout }) {
       const w = defaults.w, h = defaults.h;
       const startX = preferX != null ? preferX - w / 2 : 80;
       const startY = preferY != null ? preferY - h / 2 : lane.y + 20;
-      const { x, y } = resolveNodePlacement(
+      let { x, y } = resolveNodePlacement(
         { x: startX, y: startY, w, h },
         laneNodes,
         { laneTop: lane.y }
       );
+      if (nearFree) {
+        // click-to-add: the closest free spot in the lane, so it never lands on another box
+        const free = findFreeSpot({ x: startX, y: startY, w, h }, laneNodes, { laneTop: lane.y, laneBottom: lane.y + lane.h });
+        if (free) ({ x, y } = free);
+      }
       const node = {
         id, type: shape, style: style || 'solid', x, y, laneId: lane.id, w, h,
         text: `Yeni ${LABEL_BY_SHAPE[shape] || 'addım'}`,
@@ -1041,11 +1050,67 @@ export default function Diagram({ processId, focusNodeId, onBack, onLogout }) {
     return best.id;
   }
 
-  /** Sidebar CLICK: add the shape to whichever lane is in the viewport now. */
+  /* Where the pointer last rested on the canvas (canvas coordinates). Only a pause or a
+     click counts, so the quick trip to the side panel does not move the spot to the edge. */
+  const restRef = useRef(null);
+  useEffect(() => {
+    const sc = containerRef.current;
+    if (!sc) return undefined;
+    let timer = 0, pending = null;
+    const commit = (cx, cy) => {
+      const canvasEl = sc.querySelector('.diagram-canvas');
+      if (!canvasEl) return;
+      const r = canvasEl.getBoundingClientRect();
+      const z = zoomRef.current || 1;
+      restRef.current = { x: (cx - r.left) / z, y: (cy - r.top) / z };
+    };
+    const onMove = (e) => {
+      pending = { x: e.clientX, y: e.clientY };
+      clearTimeout(timer);
+      timer = setTimeout(() => { if (pending) commit(pending.x, pending.y); }, 160);
+    };
+    const onDown = (e) => { clearTimeout(timer); pending = null; commit(e.clientX, e.clientY); };
+    const onLeave = () => { clearTimeout(timer); pending = null; };
+    sc.addEventListener('mousemove', onMove, { passive: true });
+    sc.addEventListener('mousedown', onDown, { passive: true });
+    sc.addEventListener('mouseleave', onLeave, { passive: true });
+    return () => {
+      clearTimeout(timer);
+      sc.removeEventListener('mousemove', onMove);
+      sc.removeEventListener('mousedown', onDown);
+      sc.removeEventListener('mouseleave', onLeave);
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [containerRef.current, loading]);
+
+  /** Spot (canvas coordinates) for a box added from the side panel: where the pointer
+   *  last rested, if that is still on screen, else the middle of what is on screen. */
+  function addSpot() {
+    const sc = containerRef.current;
+    const canvasEl = sc?.querySelector('.diagram-canvas');
+    if (!sc || !canvasEl) return null;
+    const s = sc.getBoundingClientRect();
+    const c = canvasEl.getBoundingClientRect();
+    const z = zoomRef.current || 1;
+    const rest = restRef.current;
+    if (rest) {
+      const sx = c.left + rest.x * z, sy = c.top + rest.y * z;
+      if (sx > s.left + 24 && sx < s.right - 24 && sy > s.top + 24 && sy < s.bottom - 24) return rest;
+    }
+    return { x: (s.left + s.width / 2 - c.left) / z, y: (s.top + s.height / 2 - c.top) / z };
+  }
+
+  /** Sidebar CLICK: add the shape where you were looking (pointer spot, else the middle of the view). */
   const onAddShape = useCallback((shape, style) => {
-    if (!processRef.current?.lanes.length) { alert('Əvvəlcə bir panel əlavə edin.'); return; }
-    const laneId = viewportLaneId();
-    createNode(shape, style, laneId);
+    const p = processRef.current;
+    if (!p?.lanes.length) { alert('Əvvəlcə bir panel əlavə edin.'); return; }
+    const spot = addSpot();
+    if (!spot) { createNode(shape, style, viewportLaneId()); return; }
+    let lane = p.lanes[p.lanes.length - 1];
+    for (const l of p.lanes) {
+      if (spot.y < l.y + l.h) { lane = l; break; }
+    }
+    createNode(shape, style, lane.id, spot.x, spot.y, true);
     /* eslint-disable-next-line */
   }, []);
 
@@ -1478,6 +1543,16 @@ export default function Diagram({ processId, focusNodeId, onBack, onLogout }) {
             <ChevronLeft size={16} />
             <span className="label">{process?.title || '...'}</span>
           </button>
+          {onOpenProcess && (
+            <DiagramSwitcher
+              processId={processId}
+              onOpen={async id => {
+                // finish a pending save first (saving is instant, this only waits for one in flight)
+                if (!isViewer && dirty) { try { await save({ auto: true }); } catch { /* the draft stays in this browser */ } }
+                onOpenProcess(id);
+              }}
+            />
+          )}
         </div>
 
         <LogoFull />
@@ -1508,6 +1583,10 @@ export default function Diagram({ processId, focusNodeId, onBack, onLogout }) {
               <PanelRightOpen size={16} />
               <span>{t('topbar.panel', 'Panel')}</span>
             </button>
+          )}
+
+          {!isViewer && editMode && (
+            <SaveStatus saving={saving} dirty={dirty} error={saveError} savedAt={savedAt} />
           )}
 
           {!isViewer && editMode && (

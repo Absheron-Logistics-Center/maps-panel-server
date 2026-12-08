@@ -17,6 +17,7 @@
 // start, then every few hours, and again whenever diagrams changed). On
 // Vercel there is no background process — it learns on demand instead.
 
+import crypto from 'crypto';
 import { getFile, putFile, listJson } from './store.js';
 import { dataDir, homePath, homeArchivePath, diagramPath } from './paths.js';
 
@@ -253,6 +254,306 @@ export async function findExamples(queryText, { limit = 2, exclude = [] } = {}) 
     .sort((a, b) => b.score - a.score)
     .slice(0, limit)
     .map(x => ({ id: x.d.id, title: x.d.title, spec: ex[String(x.d.id)] }));
+}
+
+/**
+ * Source material for a Word process document: the diagrams that best match the
+ * request ("Anbar logistikası şöbəsi ... prosesi"), as SMALL plain text (lanes, numbered
+ * steps, labelled arrows). Matching is by word STEMS (first 5 letters) because Azerbaijani
+ * endings differ ("logistika" / "logistikası"). Diagram ids in `include` are always taken.
+ */
+const STEM_STOP = new Set(['word', 'docx', 'vord', 'prose', 'sənəd', 'yarat', 'hazır', 'tərti', 'fayl', 'şöbə', 'depar', 'bölmə', 'nümun', 'əsasə', 'üzrə', 'haqqı', 'ilə', 'üçün']);
+const stemsOf = t => [...new Set(String(t || '').toLocaleLowerCase('az').replace(/[^\p{L}\p{N}\s]/gu, ' ').split(/\s+/)
+  .filter(w => w.length >= 4).map(w => w.slice(0, 5)).filter(w => !STEM_STOP.has(w)))];
+
+export async function findSources(queryText, { limit = 3, include = [] } = {}) {
+  const k = await getKnowledge();
+  if (!k?.index?.length) return [];
+  const q = stemsOf(queryText);
+  const forced = new Set(include.filter(x => x != null).map(String));
+  const scored = k.index
+    .filter(d => !d.archived)
+    .map(d => {
+      const title = new Set(stemsOf(d.title));
+      const lanes = new Set(stemsOf((d.lanes || []).join(' ')));
+      const kw = new Set((d.keywords || []).map(w => w.slice(0, 5)));
+      let score = 0;
+      for (const w of q) score += (title.has(w) ? 3 : 0) + (lanes.has(w) ? 2 : 0) + (kw.has(w) ? 1 : 0);
+      if (forced.has(String(d.id))) score += 100;
+      return { d, score };
+    })
+    .filter(x => x.score >= 3)
+    .sort((a, b) => b.score - a.score)
+    .slice(0, limit);
+  const out = [];
+  for (const { d } of scored) {
+    const f = await readFlow(d.id, { cap: 12000 });
+    if (!f) continue;
+    out.push({ id: d.id, title: d.title, nodes: d.nodes, text: f.text, flow: f });
+  }
+  return out;
+}
+
+/* ------------------------------------------------------------------ */
+/* reading a diagram the way a person reads it (for Word documents)    */
+/* ------------------------------------------------------------------ */
+const SHAPE_AZ = {
+  pill: 'başlanğıc/son', rect: 'addım', diamond: 'qərar', parallelogram: 'məlumat giriş/çıxışı',
+  subprocess: 'alt proses', manualinput: 'əl ilə daxiletmə', document: 'sənəd', preparation: 'hazırlıq',
+  delay: 'gözləmə', trapezoid: 'mərhələ', triangledown: 'keçid nişanı', roundright: 'gecikmə'
+};
+const oneLine = t => String(t || '').replace(/\s*\n\s*/g, ' ').replace(/\s+/g, ' ').trim();
+const idKey = v => String(v).split('.').map(x => (Number.isFinite(Number(x)) ? Number(x) : 1e6));
+const byIdNum = (a, b) => {
+  const x = idKey(a), y = idKey(b);
+  for (let i = 0; i < Math.max(x.length, y.length); i++) {
+    const d = (x[i] ?? -1) - (y[i] ?? -1);
+    if (d) return d;
+  }
+  return String(a).localeCompare(String(b));
+};
+
+/**
+ * Fingerprint of what a diagram SAYS (title, panels, box texts/shapes/info, arrows). Box
+ * positions are left out: moving a box does not change the meaning, so nothing is re-written.
+ */
+export function diagramHash(d) {
+  const lanes = (Array.isArray(d?.lanes) ? d.lanes : []).map(l => [l.id, oneLine(l.label)]);
+  const nodes = (Array.isArray(d?.nodes) ? d.nodes : []).map(n => [String(n.id), n.type, n.style, n.laneId, oneLine(n.text), n.info || null]);
+  const edges = (Array.isArray(d?.edges) ? d.edges : []).map(e => [String(e.from), String(e.to), !!e.dashed, oneLine(e.label)]);
+  return crypto.createHash('sha1').update(JSON.stringify([oneLine(d?.title), lanes, nodes, edges])).digest('hex').slice(0, 16);
+}
+
+/**
+ * The whole diagram as plain text in FLOW order: every step with its panel (executor),
+ * every arrow (where the work goes next, which panel takes it over, Bəli/Xeyr branches,
+ * arrows that go back, dashed links) and what the admins wrote inside the box
+ * (Ümumi məlumat, own sections, risks). This is what the Word text is written from.
+ * Returns { id, title, text, steps, lanes }.
+ */
+export function flowOf(id, d, { cap = 16000 } = {}) {
+  const lanes = Array.isArray(d?.lanes) ? d.lanes : [];
+  const laneName = new Map(lanes.map(l => [l.id, oneLine(l.label) || 'Panel']));
+  const nodes = (Array.isArray(d?.nodes) ? d.nodes : []).filter(n => n && n.id != null);
+  const byId = new Map(nodes.map(n => [String(n.id), n]));
+  const edges = (Array.isArray(d?.edges) ? d.edges : [])
+    .filter(e => e && byId.has(String(e.from)) && byId.has(String(e.to)) && String(e.from) !== String(e.to));
+  const outs = new Map(), ins = new Map();
+  for (const e of edges) {
+    const f = String(e.from), t = String(e.to);
+    if (!outs.has(f)) outs.set(f, []);
+    if (!ins.has(t)) ins.set(t, []);
+    outs.get(f).push(e); ins.get(t).push(e);
+  }
+  const lane = n => laneName.get(n?.laneId) || '?';
+  const text = n => oneLine(n?.text);
+  const num = n => (/\d/.test(String(n.id)) ? String(n.id).trim() : '(nömrəsiz)');
+  const ref = n => `${num(n)} [${lane(n)}]${text(n) ? ` "${text(n).slice(0, 90)}"` : ''}`;
+
+  // flow order: from the starting boxes along the arrows (solid arrows first), then the rest
+  const ids = nodes.map(n => String(n.id)).sort(byIdNum);
+  const noIn = ids.filter(i => !(ins.get(i) || []).length);
+  const starts = [...noIn.filter(i => byId.get(i).type === 'pill'), ...noIn.filter(i => byId.get(i).type !== 'pill')];
+  const order = [], pos = new Map();
+  // depth first: the main (solid) line to its end, then the side branches (dashed arrows, other answers)
+  const onPath = new Set(), back = new Set();
+  const visit = (i, depth = 0) => {
+    if (pos.has(i) || depth > 400) return;
+    pos.set(i, order.length); order.push(i); onPath.add(i);
+    (outs.get(i) || []).slice()
+      .sort((a, b) => (a.dashed ? 1 : 0) - (b.dashed ? 1 : 0) || byIdNum(String(a.to), String(b.to)))
+      .forEach(e => {
+        const t = String(e.to);
+        if (onPath.has(t)) back.add(e);   // a real loop: the arrow goes back to an earlier step of the same path
+        else visit(t, depth + 1);
+      });
+    onPath.delete(i);
+  };
+  (starts.length ? starts : ids.slice(0, 1)).forEach(i => visit(i));
+  ids.forEach(i => { if (!pos.has(i)) visit(i); });
+
+  const ends = order.filter(i => !(outs.get(i) || []).length);
+  const lines = [
+    `#${id} "${oneLine(d?.title)}"${d?.subtitle ? ` (${oneLine(d.subtitle)})` : ''}`,
+    `Panellər (icraçılar, yuxarıdan aşağı): ${lanes.map(l => oneLine(l.label)).join(' | ') || '-'}`,
+    `Başlanğıc: ${order.filter(i => starts.includes(i)).map(i => ref(byId.get(i))).join('; ') || '-'}`,
+    `Son: ${ends.map(i => ref(byId.get(i))).join('; ') || '-'}`,
+    `Addımlar axın ardıcıllığı ilə (${order.length} addım, ${edges.length} ox):`
+  ];
+  const handoffs = [];
+  const loops = [];
+  for (const i of order) {
+    const n = byId.get(i);
+    const kind = SHAPE_AZ[n.type] || 'addım';
+    const st = n.style === 'dashed' ? ', kəsik çərçivə' : '';
+    lines.push(` ${num(n)}. [${lane(n)}] (${kind}${st}) ${text(n) || '(mətnsiz)'}`);
+    const info = n.info || {};
+    const general = (Array.isArray(info.general) ? info.general : []).map(oneLine).filter(Boolean);
+    if (general.length) lines.push(`    Ətraflı: ${general.join(' ')}`.slice(0, 900));
+    for (const s of Array.isArray(info.sections) ? info.sections : []) {
+      const items = (Array.isArray(s?.items) ? s.items : []).map(oneLine).filter(Boolean);
+      if (items.length) lines.push(`    ${oneLine(s.title) || 'Qeyd'}: ${items.join('; ')}`.slice(0, 700));
+    }
+    const risks = (Array.isArray(info.risks) ? info.risks : []).map(oneLine).filter(Boolean);
+    if (risks.length) lines.push(`    Risklər: ${risks.join('; ')}`.slice(0, 600));
+    const out = (outs.get(i) || []).slice().sort((a, b) => byIdNum(String(a.to), String(b.to)));
+    if (!out.length) { lines.push('    → (axın burada bitir)'); continue; }
+    for (const e of out) {
+      const t = byId.get(String(e.to));
+      const notes = [];
+      if (e.label) notes.push(`"${oneLine(e.label)}" budağı`);
+      if (e.dashed) notes.push('kəsik ox: paralel/əlavə əlaqə');
+      if (lane(t) !== lane(n)) {
+        notes.push(`${lane(n)} → ${lane(t)} ötürülür`);
+        handoffs.push(`${lane(n)} → ${lane(t)} (${num(n)}→${num(t)})`);
+      }
+      if (back.has(e)) {
+        notes.push('geri qayıdır, təkrar icra');
+        loops.push(`${num(n)}→${num(t)}${e.label ? ` "${oneLine(e.label)}"` : ''}`);
+      }
+      lines.push(`    → ${ref(t)}${notes.length ? ` (${notes.join('; ')})` : ''}`);
+    }
+    if (n.type === 'diamond' && out.length > 1 && !out.some(e => e.label)) lines.push('    (qərar budaqlarının etiketi yoxdur: hər budağı ayrıca izah et)');
+  }
+  if (handoffs.length) lines.push(`Panellər arası ötürmələr: ${[...new Set(handoffs)].join(', ')}`);
+  if (loops.length) lines.push(`Geri qayıdan oxlar (təkrar dövrə): ${loops.join(', ')}`);
+  let txt = lines.join('\n');
+  if (txt.length > cap) txt = txt.slice(0, cap) + '\n…(qısaldıldı)';
+  const items = order.map(i => { const n = byId.get(i); return { no: num(n), lane: lane(n), text: text(n), kind: n.type || 'rect' }; });
+  const summary = `"${oneLine(d?.title)}": ${order.length} addım; panellər: ${lanes.map(l => oneLine(l.label)).join(', ') || '-'}; ` +
+    `başlayır: ${order.filter(i => starts.includes(i)).map(i => text(byId.get(i))).filter(Boolean).join(' / ') || '-'}; ` +
+    `bitir: ${ends.map(i => text(byId.get(i))).filter(Boolean).join(' / ') || '-'}`;
+  return { id, hash: diagramHash(d), title: oneLine(d?.title), text: txt, steps: order.length, lanes: lanes.map(l => oneLine(l.label)), items, summary };
+}
+
+/** One diagram read for a Word document (null if it is not there). */
+export async function readFlow(id, opts) {
+  const d = await readJson(diagramPath(id), null);
+  return d ? flowOf(id, d, opts) : null;
+}
+
+/**
+ * The admin's shortcuts for Word process documents (list screen context):
+ *   "<diagram title> prosesini düzəlt"      → that diagram
+ *   "1.1 prosesini düzəlt"                  → folder 1.1: ALL its diagrams (sub-folders too) in ONE document
+ *   "1 qrupun prosesini düzəlt (1.1 … 1.5)" → group 1 as ONE document with every diagram of 1.1 … 1.5
+ *   "... ayrı-ayrı" / "hər biri ayrı"        → every folder as its OWN document
+ * Returns the documents to write: [{ kind, label, name, no, diagramIds }].
+ */
+const normTxt = t => String(t || '').toLocaleLowerCase('az').replace(/[“”"«»]/g, ' ').replace(/[^\p{L}\p{N}.\s]/gu, ' ').replace(/\s+/g, ' ').trim();
+const noCmp = (a, b) => byIdNum(String(a.no || ''), String(b.no || ''));
+
+export function resolveWordTargets(text, context) {
+  const groups = context?.groups || [];
+  const procs = context?.processes || [];
+  const t = normTxt(text);
+  const separate = /(?<![\p{L}])(ayrı|ayrıca|ayrı ayrı|hər biri|hər birini|hər birinə|hərəsi|hər alt qovluq|hər qovluq)(?![\p{L}])/u.test(t);
+  const kidsOf = g => groups.filter(c => c.parentId != null && String(c.parentId) === String(g.id)).sort(noCmp);
+  const tree = g => [g, ...kidsOf(g).flatMap(tree)];
+  const idsIn = g => procs.filter(p => String(p.groupId) === String(g.id)).map(p => p.id);
+  const idsDeep = g => tree(g).flatMap(idsIn);
+  const docs = [];
+  const seen = new Set();
+  const folderDoc = (g, ids) => ({ kind: 'folder', label: `${g.no} ${g.name}`.trim(), name: g.name, no: g.no, diagramIds: ids });
+  const addFolder = g => {
+    if (separate) {
+      for (const f of tree(g)) {
+        const ids = idsIn(f);
+        if (!ids.length || seen.has('g' + f.id)) continue;
+        seen.add('g' + f.id);
+        docs.push(folderDoc(f, ids));
+      }
+      return;
+    }
+    if (seen.has('g' + g.id)) return;
+    tree(g).forEach(f => seen.add('g' + f.id));
+    docs.push(folderDoc(g, idsDeep(g)));
+  };
+
+  // folder numbers; "1.1 to 1.5" / "1.1-1.5" are ranges
+  const nums = [];
+  const ranged = new Set();
+  const range = /(?<![\d.])(\d+(?:\.\d+)*)\s*(?:to|-|–|…|\.\.\.|ilə|dən|-dən|qədər)\s*(\d+(?:\.\d+)*)(?![\d])/g;
+  const rawT = String(text || '').toLocaleLowerCase('az').replace(/\s+/g, ' ');
+  for (const m of rawT.matchAll(range)) {
+    const a = m[1].split('.'), b = m[2].split('.');
+    if (a.length === b.length && a.slice(0, -1).join('.') === b.slice(0, -1).join('.')) {
+      const pre = a.slice(0, -1).join('.');
+      for (let i = Number(a.at(-1)); i <= Number(b.at(-1)) && i < 200; i++) { const n = pre ? `${pre}.${i}` : String(i); nums.push(n); ranged.add(n); }
+    }
+  }
+  for (const m of t.matchAll(/(?<![\d.])(\d+(?:\.\d+)*)(?![\d])/g)) if (!nums.includes(m[1])) nums.push(m[1]);
+  let found = nums.map(n => groups.find(x => String(x.no) === n)).filter(Boolean);
+  // a folder whose parent folder is also named is already inside the parent's document
+  const inside = (g, other) => { let p = g; for (let k = 0; k < 20 && p; k++) { p = groups.find(x => String(x.id) === String(p.parentId)); if (p && String(p.id) === String(other.id)) return true; } return false; };
+  found = found.filter(g => !found.some(o => o !== g && inside(g, o)));
+  // "1.1-1.5" without the parent: one document for the range (named after their parent folder)
+  const fromRange = found.filter(g => ranged.has(String(g.no)));
+  if (!separate && fromRange.length > 1 && fromRange.every(g => String(g.parentId ?? '') === String(fromRange[0].parentId ?? ''))) {
+    const parent = groups.find(g => String(g.id) === String(fromRange[0].parentId));
+    const ids = fromRange.flatMap(idsDeep);
+    fromRange.forEach(g => tree(g).forEach(f => seen.add('g' + f.id)));
+    docs.push(parent
+      ? { kind: 'folder', label: `${parent.no} ${parent.name}`.trim(), name: parent.name, no: parent.no, diagramIds: ids }
+      : { kind: 'folder', label: fromRange.map(g => g.no).join(', '), name: fromRange.map(g => g.name).join(', '), no: '', diagramIds: ids });
+    found = found.filter(g => !fromRange.includes(g));
+  }
+  found.forEach(addFolder);
+
+  // folders said by NAME ("Biznes departamenti prosesini düzəlt"): every word of the folder name is in the
+  // message (compared by the first 5 letters, so "departamentinin" still matches "departamenti")
+  {
+    const msgStems = new Set(t.split(' ').filter(w => w.length >= 3).map(w => w.slice(0, 5)));
+    const named = groups.filter(g => {
+      if (seen.has('g' + g.id)) return false;
+      const words = normTxt(g.name).split(' ').filter(w => w.length >= 3 && w !== 'və');
+      return words.some(w => w.length >= 4) && words.every(w => msgStems.has(w.slice(0, 5)));
+    });
+    // the most specific name wins when one name is inside another; a folder inside a named folder is already covered
+    const best = named.filter(g => !named.some(o => o !== g && normTxt(o.name).length > normTxt(g.name).length && normTxt(o.name).includes(normTxt(g.name))));
+    best.filter(g => !best.some(o => o !== g && inside(g, o))).forEach(addFolder);
+  }
+
+  // diagram titles said as they are
+  const covered = new Set(docs.flatMap(d => d.diagramIds.map(String)));
+  const filler = /\b(prosesini|prosesi|düzəlt|duzelt|hazırla|yarat|word|wordu|sənədi|ver)\b/g;
+  const core = t.replace(filler, ' ').replace(/\s+/g, ' ').trim();
+  for (const p of procs) {
+    if (covered.has(String(p.id))) continue;
+    const nt = normTxt(p.title);
+    if (nt.length >= 12 && (t.includes(nt) || (core.length >= 15 && nt.includes(core)))) {
+      docs.push({ kind: 'diagram', label: p.title, name: p.title, no: '', diagramIds: [p.id] });
+    }
+  }
+  // "bu prosesi düzəlt" inside an open diagram
+  if (!docs.length && context?.view === 'diagram' && context?.diagram?.id != null && /\bbu\s+proses/.test(t)) {
+    docs.push({ kind: 'diagram', label: context.diagram.title || 'bu diaqram', name: context.diagram.title || '', no: '', diagramIds: [context.diagram.id] });
+  }
+  return docs.filter(d => d.diagramIds.length || d.kind === 'diagram');
+}
+
+/**
+ * Source text for the documents: EVERY diagram of each document, read fully (flowOf).
+ * Also returns the flows by id, so the per-diagram writer does not read them again.
+ */
+export async function sourcesForTargets(docs, { totalCap = 160000 } = {}) {
+  const total = docs.reduce((s, d) => s + d.diagramIds.length, 0) || 1;
+  const per = Math.max(3500, Math.min(16000, Math.floor(totalCap / total)));
+  const parts = []; const read = []; const flows = new Map();
+  for (let i = 0; i < docs.length; i++) {
+    const d = docs[i];
+    const head = `SƏNƏD ${i + 1}: ${d.kind === 'folder' ? `qovluq ${d.no} "${d.name}"` : `diaqram "${d.name}"`} — processIds: [${d.diagramIds.join(', ')}] (${d.diagramIds.length} iş axını, HAMISI bu sənədə daxildir)`;
+    const body = [];
+    for (const id of d.diagramIds) {
+      const f = await readFlow(id, { cap: per });
+      if (!f) continue;
+      read.push({ id, title: f.title });
+      flows.set(String(id), f);
+      body.push(f.text);
+    }
+    parts.push(head + '\n' + (body.join('\n\n') || '(bu qovluqda diaqram yoxdur)'));
+  }
+  return { text: parts.join('\n\n'), read, flows };
 }
 
 /** Full content of one diagram, compact (for the read_diagram tool). */

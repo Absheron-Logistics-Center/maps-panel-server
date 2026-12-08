@@ -25,6 +25,7 @@ import { markBootDone } from './services/updater.js';
 import { diagnose as diagnoseMongo, status as storeStatus, startBackgroundSync } from './services/store.js';
 import { ensureLayout } from './services/migrate.js';
 import { startBackgroundLearning } from './services/aiLearn.js';
+import { startBrain } from './services/aiBrain.js';
 
 const app = express();
 const PORT = process.env.PORT || 4000;
@@ -215,6 +216,8 @@ if (!isVercel) {
   if (process.send) process.on('disconnect', () => process.exit(0));
   // ALM-AI studies the team's diagrams in the background, 24/7 (own server only)
   try { startBackgroundLearning(); } catch (e) { console.warn('[ai-learn] not started:', e.message); }
+  // ALM-AI's own folder (ai-brain/): learns every diagram change at once, writes Word sections ahead of time
+  startBrain().catch(e => console.warn('[ai-brain] not started:', e.message));
   const httpServer = app.listen(PORT, '0.0.0.0', () => {
     console.log(`Backend running on port ${PORT}${BASE_PATH ? ` (base path ${BASE_PATH})` : ''}${process.send ? ' [worker]' : ''}`);
     markBootDone().catch(e => console.warn('[update] boot status:', e.message));

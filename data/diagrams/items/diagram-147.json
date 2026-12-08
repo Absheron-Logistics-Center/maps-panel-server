@@ -9,18 +9,18 @@
       "id": "lane-1795687187015-0",
       "label": "Sifarişçi struktur vahidi",
       "y": 20,
-      "h": 180
+      "h": 160
     },
     {
       "id": "lane-1795687187015-1",
       "label": "HD HTKŞ",
-      "y": 200,
-      "h": 180
+      "y": 180,
+      "h": 430
     },
     {
       "id": "lane-1795687187015-2",
       "label": "MD",
-      "y": 380,
+      "y": 610,
       "h": 160
     }
   ],
@@ -28,7 +28,7 @@
     {
       "id": 1,
       "type": "pill",
-      "style": "stroke",
+      "style": "solid",
       "x": 110,
       "y": 75,
       "laneId": "lane-1795687187015-0",
@@ -44,9 +44,9 @@
     {
       "id": 2,
       "type": "rect",
-      "style": "stroke",
+      "style": "solid",
       "x": 110,
-      "y": 240,
+      "y": 220,
       "laneId": "lane-1795687187015-1",
       "w": 300,
       "h": 100,
@@ -60,7 +60,7 @@
     {
       "id": 3,
       "type": "rect",
-      "style": "stroke",
+      "style": "solid",
       "x": 500,
       "y": 70,
       "laneId": "lane-1795687187015-0",
@@ -76,9 +76,9 @@
     {
       "id": 4,
       "type": "rect",
-      "style": "stroke",
+      "style": "solid",
       "x": 500,
-      "y": 240,
+      "y": 220,
       "laneId": "lane-1795687187015-1",
       "w": 300,
       "h": 100,
@@ -92,7 +92,7 @@
     {
       "id": 5,
       "type": "rect",
-      "style": "stroke",
+      "style": "solid",
       "x": 890,
       "y": 60,
       "laneId": "lane-1795687187015-0",
@@ -108,9 +108,9 @@
     {
       "id": 6,
       "type": "rect",
-      "style": "stroke",
+      "style": "solid",
       "x": 890,
-      "y": 250,
+      "y": 230,
       "laneId": "lane-1795687187015-1",
       "w": 260,
       "h": 80,
@@ -124,9 +124,9 @@
     {
       "id": 7,
       "type": "rect",
-      "style": "stroke",
+      "style": "solid",
       "x": 890,
-      "y": 420,
+      "y": 650,
       "laneId": "lane-1795687187015-2",
       "w": 260,
       "h": 70,
@@ -140,9 +140,9 @@
     {
       "id": 8,
       "type": "rect",
-      "style": "stroke",
+      "style": "solid",
       "x": 1240,
-      "y": 250,
+      "y": 230,
       "laneId": "lane-1795687187015-1",
       "w": 300,
       "h": 80,
@@ -156,9 +156,9 @@
     {
       "id": 9,
       "type": "rect",
-      "style": "stroke",
-      "x": 1630,
-      "y": 255,
+      "style": "solid",
+      "x": 1260,
+      "y": 360,
       "laneId": "lane-1795687187015-1",
       "w": 260,
       "h": 70,
@@ -172,9 +172,9 @@
     {
       "id": 10,
       "type": "rect",
-      "style": "stroke",
-      "x": 1980,
-      "y": 240,
+      "style": "solid",
+      "x": 1240,
+      "y": 490,
       "laneId": "lane-1795687187015-1",
       "w": 300,
       "h": 100,
@@ -188,9 +188,9 @@
     {
       "id": 11,
       "type": "pill",
-      "style": "stroke",
-      "x": 2370,
-      "y": 245,
+      "style": "solid",
+      "x": 1610,
+      "y": 225,
       "laneId": "lane-1795687187015-1",
       "w": 260,
       "h": 90,
@@ -342,42 +342,6 @@
       "viaFor": "890,420,260,70|1240,250,300,80|right|left"
     },
     {
-      "from": 8,
-      "to": 9,
-      "s": "right",
-      "e": "left",
-      "dashed": false,
-      "via": [
-        {
-          "x": 1558,
-          "y": 290
-        },
-        {
-          "x": 1612,
-          "y": 290
-        }
-      ],
-      "viaFor": "1240,250,300,80|1630,255,260,70|right|left"
-    },
-    {
-      "from": 9,
-      "to": 10,
-      "s": "right",
-      "e": "left",
-      "dashed": false,
-      "via": [
-        {
-          "x": 1908,
-          "y": 290
-        },
-        {
-          "x": 1962,
-          "y": 290
-        }
-      ],
-      "viaFor": "1630,255,260,70|1980,240,300,100|right|left"
-    },
-    {
       "from": 10,
       "to": 11,
       "s": "right",
@@ -394,6 +358,18 @@
         }
       ],
       "viaFor": "1980,240,300,100|2370,245,260,90|right|left"
+    },
+    {
+      "from": 8,
+      "to": 9,
+      "s": "bottom",
+      "e": "top"
+    },
+    {
+      "from": 9,
+      "to": 10,
+      "s": "bottom",
+      "e": "top"
     }
   ]
 }

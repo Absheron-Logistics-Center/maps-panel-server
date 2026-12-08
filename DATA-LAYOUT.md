@@ -50,6 +50,8 @@ Same storage as everything else (Mongo + `data/`), so every PC sees the same cha
 | `data/ai/chats/chat-<id>.json` | One chat with all its messages (no file contents inside) |
 | `data/ai/usage.json` | Requests and tokens: total, per day (last ~120 days), per model, per user |
 | `data/ai/files/<hash>.pdf/.png/.jpg` | Original PDFs/images sent in chats — an old chat reloads its files from here |
+| `data/ai/outputs/<hash>.docx` | Word documents ALM-AI made (since 1.6.11): the chat's file card downloads them again |
+| `data/ai/outputs.json` | List of those files: name, size, who, when, which chat |
 
 Deleting a chat in the panel only hides it (`deleted: true` in `chats.json`); the chat file stays.
 
@@ -63,3 +65,17 @@ Deleting a chat in the panel only hides it (`deleted: true` in `chats.json`); th
 
 On the own server it re-learns 30 s after start, every 6 hours, and whenever the diagram list changes
 (checked every 15 min). On Vercel it learns on first use and when "İndi öyrən" is pressed.
+
+
+## ai-brain/ (own server only, since 1.6.7)
+ALM-AI's own folder next to `data/` (not in Mongo, not in update zips, not pushed to GitHub). It may grow freely.
+
+| File | What it is |
+|---|---|
+| `ai-brain/folders.json`, `folders.md` | Folder tree of İş axışları with Home numbers (1, 1.1 ...) and the diagrams in each |
+| `ai-brain/diagrams/diagram-<id>.json` | Full reading of the diagram, its fingerprint, the Word section written ahead of time, AI notes |
+| `ai-brain/diagrams/diagram-<id>.md` | The same, readable for people |
+| `ai-brain/notes/notes.json`, `notes.md` | Notes the AI keeps from chats |
+| `ai-brain/state.json`, `log.txt` | Counters (AI calls today, pause after a quota error) and the log |
+
+Safe to delete: the AI reads and writes it all again.

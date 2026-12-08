@@ -1,0 +1,205 @@
+{
+  "id": "chat-mwymg46c-1",
+  "title": "Salamlaşma",
+  "view": "İş axışları",
+  "createdAt": 1795762280106,
+  "createdBy": "developer",
+  "updatedAt": 1796710564770,
+  "updatedBy": "developer",
+  "tokensIn": 90260,
+  "tokensOut": 458,
+  "messages": [
+    {
+      "id": "u-mwymhs11-2",
+      "role": "user",
+      "content": "salam",
+      "at": 1795762275877
+    },
+    {
+      "id": "a-mwymhs12-3",
+      "role": "assistant",
+      "content": "Salam! Nə köməklik edə bilərəm? İş axınları, qovluqlar və ya normativ sənədlərlə bağlı hər hansı bir əməliyyat icra etmək istəyirsinizsə, bildirin.",
+      "thought": "",
+      "failovers": [],
+      "at": 1795762275878,
+      "ask": null,
+      "actions": [],
+      "actionsState": null,
+      "attachmentNotes": null,
+      "title": "Salamlaşma",
+      "meta": {
+        "provider": "gemini",
+        "model": "gemini-3.5-flash",
+        "tokensIn": 30004,
+        "tokensOut": 108,
+        "truncated": false,
+        "attempts": [
+          {
+            "provider": "gemini",
+            "model": "gemini-3.5-flash",
+            "ok": true
+          }
+        ],
+        "usage": {
+          "day": "2026-11-27",
+          "requestsToday": 1,
+          "requestsThisMinute": 1,
+          "tokensIn": 30004,
+          "tokensOut": 108,
+          "errors": 0,
+          "failovers": 0,
+          "byModel": {
+            "gemini:gemini-3.5-flash": 1
+          },
+          "lastAt": 1795762276790,
+          "instanceStartedAt": 1795762151245
+        },
+        "limits": {
+          "rpm": 15,
+          "rpd": 1500,
+          "tpm": 1000000
+        },
+        "read": [],
+        "examples": [],
+        "lessonSaved": null,
+        "lint": null,
+        "selfChecks": 0
+      },
+      "lesson": null,
+      "isCheck": false
+    },
+    {
+      "id": "u-mwymi2ml-4",
+      "role": "user",
+      "content": "bugun ayin necedir",
+      "at": 1795762289613
+    },
+    {
+      "id": "a-mwymi2ml-5",
+      "role": "assistant",
+      "content": "Mən daxili sistem köməkçisiyəm və real vaxt/təqvim məlumatlarına (bu günün tarixinə) birbaşa çıxışım yoxdur. Tarixi cihazınızın təqvimindən baxa bilərsiniz. \n\nSistemdə hər hansı iş axını, qovluq və ya sənəd əməliyyatında kömək edə bilərəm?",
+      "thought": "",
+      "failovers": [],
+      "at": 1795762289613,
+      "ask": null,
+      "actions": [],
+      "actionsState": null,
+      "attachmentNotes": null,
+      "title": null,
+      "meta": {
+        "provider": "gemini",
+        "model": "gemini-3.5-flash",
+        "tokensIn": 30074,
+        "tokensOut": 97,
+        "truncated": false,
+        "attempts": [
+          {
+            "provider": "gemini",
+            "model": "gemini-3.5-flash",
+            "ok": true
+          }
+        ],
+        "usage": {
+          "day": "2026-11-27",
+          "requestsToday": 2,
+          "requestsThisMinute": 2,
+          "tokensIn": 60078,
+          "tokensOut": 205,
+          "errors": 0,
+          "failovers": 0,
+          "byModel": {
+            "gemini:gemini-3.5-flash": 2
+          },
+          "lastAt": 1795762290591,
+          "instanceStartedAt": 1795762151245
+        },
+        "limits": {
+          "rpm": 15,
+          "rpd": 1500,
+          "tpm": 1000000
+        },
+        "read": [],
+        "examples": [],
+        "lessonSaved": null,
+        "lint": null,
+        "selfChecks": 0
+      },
+      "lesson": null,
+      "isCheck": false
+    },
+    {
+      "id": "u-mwymiuvw-6",
+      "role": "user",
+      "content": "snene nece orgede bilerem",
+      "at": 1795762326236
+    },
+    {
+      "id": "a-mwymiuvx-7",
+      "role": "assistant",
+      "content": "Mənə yeni qaydalar və ya təlimatlar öyrətmək üçün sadəcə danışıq zamanı məni **düzəldə** və ya **hər hansı bir davranışı necə etməli olduğumu** deyə bilərsiniz.\n\nMəsələn, siz aşağıdakı kimi təlimatlar verdikdə:\n- *\"Səhifələrarası keçid Beşbucaqlısını node kimi yaratma.\"*\n- *\"Diaqramda nömrəni mətnin əvvəlinə yazma, id sahəsinə yaz.\"*\n- *\"Bu paneli həmişə 'ADY' adlandır.\"*\n- *\"Qovluq yaradarkən adı böyük hərflərlə yaz.\"*\n\nMən bu qaydanı yadda saxlayıram (**lesson** olaraq bazaya yazılır) və sonrakı bütün söhbətlərimizdə həmin qaydaya uyğun addım atıram.\n\nHər hansı bir xüsusi qayda və ya üstünlük verdiyiniz format varsa, indi də yaza bilərsiniz!",
+      "thought": "",
+      "failovers": [],
+      "at": 1795762326237,
+      "ask": null,
+      "actions": [],
+      "actionsState": null,
+      "attachmentNotes": null,
+      "title": null,
+      "meta": {
+        "provider": "gemini",
+        "model": "gemini-3.5-flash",
+        "tokensIn": 30182,
+        "tokensOut": 253,
+        "truncated": false,
+        "attempts": [
+          {
+            "provider": "gemini",
+            "model": "gemini-3.5-flash",
+            "ok": true
+          }
+        ],
+        "usage": {
+          "day": "2026-11-27",
+          "requestsToday": 3,
+          "requestsThisMinute": 1,
+          "tokensIn": 90260,
+          "tokensOut": 458,
+          "errors": 0,
+          "failovers": 0,
+          "byModel": {
+            "gemini:gemini-3.5-flash": 3
+          },
+          "lastAt": 1795762327155,
+          "instanceStartedAt": 1795762151245
+        },
+        "limits": {
+          "rpm": 15,
+          "rpd": 1500,
+          "tpm": 1000000
+        },
+        "read": [],
+        "examples": [],
+        "lessonSaved": null,
+        "lint": null,
+        "selfChecks": 0
+      },
+      "lesson": null,
+      "isCheck": false
+    },
+    {
+      "id": "u-mwymjn9o-8",
+      "role": "user",
+      "content": "seni bugun ayin necedi onu orget mek istiyre bilsen",
+      "at": 1795762363020
+    },
+    {
+      "id": "a-mwymm0wj-a",
+      "role": "assistant",
+      "content": "",
+      "thought": "",
+      "failovers": [],
+      "at": 1795762474003,
+      "stopped": true
+    }
+  ]
+}

@@ -249,7 +249,7 @@
       "id": "13.1",
       "type": "subprocess",
       "style": "dashed",
-      "x": 1680,
+      "x": 1730,
       "y": 670,
       "laneId": "lane-1784966007231",
       "w": 300,
@@ -369,7 +369,18 @@
       "from": 13,
       "to": 14,
       "s": "bottom",
-      "e": "bottom"
+      "e": "bottom",
+      "via": [
+        {
+          "x": 1505,
+          "y": 950
+        },
+        {
+          "x": 1880,
+          "y": 950
+        }
+      ],
+      "viaHand": true
     },
     {
       "from": 1,

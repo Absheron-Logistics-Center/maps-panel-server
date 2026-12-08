@@ -3,7 +3,7 @@
   "title": "Dəmir yolu ilə idxal olunan konteyner yüklərinin yük avtomobilinə boşaldılması və müştəriyə təhvil verilməsinə dair iş axını",
   "subtitle": "ALM-IMS-PRD-TRMNL-004",
   "width": 2200,
-  "height": 2060,
+  "height": 2160,
   "lanes": [
     {
       "id": "lane-1794307601599-0",
@@ -15,36 +15,42 @@
       "id": "lane-1794307601599-1",
       "label": "Manevra və planlama ofisi",
       "y": 180,
-      "h": 270
+      "h": 250
     },
     {
       "id": "lane-1794307601599-2",
       "label": "Vahid Pəncərə departamenti",
-      "y": 450,
-      "h": 280
+      "y": 430,
+      "h": 260
     },
     {
       "id": "lane-1794307601599-3",
       "label": "Müştəri",
-      "y": 730,
+      "y": 690,
+      "h": 160
+    },
+    {
+      "id": "lane-1795767410943",
+      "label": "Daşıyıcı ekspeditor (Alyans və ya ERA-RAMTRANS)",
+      "y": 850,
       "h": 160
     },
     {
       "id": "lane-1794307601599-4",
       "label": "Sahə əməliyyatları ofisi",
-      "y": 890,
-      "h": 670
+      "y": 1010,
+      "h": 600
     },
     {
       "id": "lane-1794307601599-5",
       "label": "DGK",
-      "y": 1560,
+      "y": 1610,
       "h": 160
     },
     {
       "id": "lane-1794307601599-6",
       "label": "TIR parkı",
-      "y": 1720,
+      "y": 1770,
       "h": 160
     }
   ],
@@ -70,7 +76,7 @@
       "type": "rect",
       "style": "solid",
       "x": 110,
-      "y": 220,
+      "y": 200,
       "laneId": "lane-1794307601599-1",
       "w": 280,
       "h": 80,
@@ -86,7 +92,7 @@
       "type": "rect",
       "style": "solid",
       "x": 480,
-      "y": 225,
+      "y": 205,
       "laneId": "lane-1794307601599-1",
       "w": 280,
       "h": 70,
@@ -102,7 +108,7 @@
       "type": "rect",
       "style": "solid",
       "x": 850,
-      "y": 210,
+      "y": 190,
       "laneId": "lane-1794307601599-1",
       "w": 280,
       "h": 100,
@@ -118,7 +124,7 @@
       "type": "rect",
       "style": "solid",
       "x": 110,
-      "y": 360,
+      "y": 340,
       "laneId": "lane-1794307601599-1",
       "w": 280,
       "h": 70,
@@ -134,7 +140,7 @@
       "type": "rect",
       "style": "stroke",
       "x": 480,
-      "y": 360,
+      "y": 340,
       "laneId": "lane-1794307601599-1",
       "w": 280,
       "h": 70,
@@ -150,7 +156,7 @@
       "type": "rect",
       "style": "stroke",
       "x": 850,
-      "y": 360,
+      "y": 340,
       "laneId": "lane-1794307601599-1",
       "w": 280,
       "h": 70,
@@ -166,7 +172,7 @@
       "type": "rect",
       "style": "stroke",
       "x": 1220,
-      "y": 360,
+      "y": 340,
       "laneId": "lane-1794307601599-1",
       "w": 260,
       "h": 70,
@@ -182,7 +188,7 @@
       "type": "rect",
       "style": "solid",
       "x": 110,
-      "y": 495,
+      "y": 455,
       "laneId": "lane-1794307601599-2",
       "w": 280,
       "h": 70,
@@ -198,7 +204,7 @@
       "type": "rect",
       "style": "solid",
       "x": 480,
-      "y": 490,
+      "y": 450,
       "laneId": "lane-1794307601599-2",
       "w": 280,
       "h": 80,
@@ -214,7 +220,7 @@
       "type": "subprocess",
       "style": "stroke",
       "x": 850,
-      "y": 495,
+      "y": 455,
       "laneId": "lane-1794307601599-2",
       "w": 280,
       "h": 70,
@@ -230,7 +236,7 @@
       "type": "subprocess",
       "style": "stroke",
       "x": 1220,
-      "y": 490,
+      "y": 450,
       "laneId": "lane-1794307601599-2",
       "w": 260,
       "h": 80,
@@ -246,7 +252,7 @@
       "type": "rect",
       "style": "solid",
       "x": 110,
-      "y": 630,
+      "y": 590,
       "laneId": "lane-1794307601599-2",
       "w": 280,
       "h": 80,
@@ -262,7 +268,7 @@
       "type": "rect",
       "style": "solid",
       "x": 480,
-      "y": 630,
+      "y": 590,
       "laneId": "lane-1794307601599-2",
       "w": 280,
       "h": 80,
@@ -278,7 +284,7 @@
       "type": "rect",
       "style": "solid",
       "x": 850,
-      "y": 630,
+      "y": 590,
       "laneId": "lane-1794307601599-2",
       "w": 280,
       "h": 80,
@@ -292,25 +298,26 @@
     {
       "id": 13,
       "type": "rect",
-      "style": "solid",
+      "style": "stroke",
       "x": 1220,
-      "y": 630,
+      "y": 590,
       "laneId": "lane-1794307601599-2",
       "w": 260,
       "h": 80,
-      "text": "Ödənişin qəbul edilməsi və müştərinin yükaşırma sahəsinə yönləndirilməsi",
+      "text": "Ödənişin qəbul edilməsi və Sifarişin aidiyyəti Daşıyıcı ekspeditora yönləndirilməsi",
       "info": {
         "general": [
           ""
         ]
-      }
+      },
+      "color": "#dc2626"
     },
     {
       "id": 10,
       "type": "rect",
       "style": "solid",
       "x": 480,
-      "y": 770,
+      "y": 710,
       "laneId": "lane-1794307601599-3",
       "w": 280,
       "h": 70,
@@ -326,7 +333,7 @@
       "type": "rect",
       "style": "solid",
       "x": 850,
-      "y": 770,
+      "y": 710,
       "laneId": "lane-1794307601599-3",
       "w": 280,
       "h": 70,
@@ -340,25 +347,26 @@
     {
       "id": 14,
       "type": "rect",
-      "style": "solid",
+      "style": "stroke",
       "x": 1220,
-      "y": 770,
-      "laneId": "lane-1794307601599-3",
+      "y": 880,
+      "laneId": "lane-1795767410943",
       "w": 260,
-      "h": 70,
-      "text": "Müvafiq yükaşırma sahəsinə yaxınlaşması",
+      "h": 80,
+      "text": "Sifarişə uyğun ayrılmış yük maşını barəsində Sahə əməliyyatları ofisinin məlumatlandırılması",
       "info": {
         "general": [
           ""
         ]
-      }
+      },
+      "color": "#dc2626"
     },
     {
       "id": "5.3.1",
       "type": "rect",
       "style": "stroke",
       "x": 1450,
-      "y": 930,
+      "y": 1040,
       "laneId": "lane-1794307601599-4",
       "w": 260,
       "h": 70,
@@ -374,7 +382,7 @@
       "type": "rect",
       "style": "solid",
       "x": 110,
-      "y": 990,
+      "y": 1070,
       "laneId": "lane-1794307601599-4",
       "w": 280,
       "h": 120,
@@ -390,7 +398,7 @@
       "type": "rect",
       "style": "solid",
       "x": 110,
-      "y": 1180,
+      "y": 1260,
       "laneId": "lane-1794307601599-4",
       "w": 280,
       "h": 100,
@@ -406,7 +414,7 @@
       "type": "rect",
       "style": "solid",
       "x": 110,
-      "y": 1335,
+      "y": 1415,
       "laneId": "lane-1794307601599-4",
       "w": 280,
       "h": 80,
@@ -422,7 +430,7 @@
       "type": "subprocess",
       "style": "stroke",
       "x": 110,
-      "y": 1600,
+      "y": 1650,
       "laneId": "lane-1794307601599-5",
       "w": 280,
       "h": 70,
@@ -438,7 +446,7 @@
       "type": "rect",
       "style": "solid",
       "x": 490,
-      "y": 1070,
+      "y": 1120,
       "laneId": "lane-1794307601599-4",
       "w": 280,
       "h": 80,
@@ -452,25 +460,26 @@
     {
       "id": 19,
       "type": "rect",
-      "style": "solid",
+      "style": "stroke",
       "x": 500,
-      "y": 1220,
+      "y": 1300,
       "laneId": "lane-1794307601599-4",
       "w": 260,
       "h": 100,
-      "text": "Mərkəzin TIR parkında olan əvvəlcədən qeydiyyatda olan müştərinin yük avtomobilinə “UDPAS” proqramı üzərindən çağırış verilməsi",
+      "text": "Mərkəzin TIR parkından Daşıycı ekspeditora məxsus və sifariş üçün ayrılmış yük maşının proqram üzərindən çağrılması",
       "info": {
         "general": [
           ""
         ]
-      }
+      },
+      "color": "#dc2626"
     },
     {
       "id": "19.1",
       "type": "subprocess",
       "style": "stroke",
       "x": 510,
-      "y": 1760,
+      "y": 1810,
       "laneId": "lane-1794307601599-6",
       "w": 280,
       "h": 70,
@@ -486,7 +495,7 @@
       "type": "rect",
       "style": "solid",
       "x": 500,
-      "y": 1400,
+      "y": 1480,
       "laneId": "lane-1794307601599-4",
       "w": 260,
       "h": 100,
@@ -502,7 +511,7 @@
       "type": "rect",
       "style": "solid",
       "x": 850,
-      "y": 1060,
+      "y": 1110,
       "laneId": "lane-1794307601599-4",
       "w": 280,
       "h": 120,
@@ -518,7 +527,7 @@
       "type": "rect",
       "style": "stroke",
       "x": 850,
-      "y": 1230,
+      "y": 1280,
       "laneId": "lane-1794307601599-4",
       "w": 280,
       "h": 70,
@@ -534,7 +543,7 @@
       "type": "rect",
       "style": "stroke",
       "x": 850,
-      "y": 1340,
+      "y": 1390,
       "laneId": "lane-1794307601599-4",
       "w": 280,
       "h": 100,
@@ -550,7 +559,7 @@
       "type": "rect",
       "style": "stroke",
       "x": 850,
-      "y": 1470,
+      "y": 1520,
       "laneId": "lane-1794307601599-4",
       "w": 280,
       "h": 70,
@@ -565,8 +574,8 @@
       "id": 22,
       "type": "pill",
       "style": "solid",
-      "x": 1220,
-      "y": 1760,
+      "x": 1210,
+      "y": 1810,
       "laneId": "lane-1794307601599-6",
       "w": 260,
       "h": 70,
@@ -930,32 +939,6 @@
       "viaFor": "110,1455,280,70|110,1740,280,70|bottom|top"
     },
     {
-      "from": 17,
-      "to": 18,
-      "s": "right",
-      "e": "left",
-      "dashed": false,
-      "via": [
-        {
-          "x": 408,
-          "y": 1490
-        },
-        {
-          "x": 408,
-          "y": 1218
-        },
-        {
-          "x": 462,
-          "y": 1218
-        },
-        {
-          "x": 462,
-          "y": 1160
-        }
-      ],
-      "viaFor": "110,1455,280,70|480,1120,280,80|right|left"
-    },
-    {
       "from": 18,
       "to": 19,
       "s": "bottom",
@@ -981,23 +964,15 @@
       "dashed": true,
       "via": [
         {
-          "x": 462,
-          "y": 1330
+          "x": 469,
+          "y": 1400
         },
         {
-          "x": 435,
-          "y": 1330
-        },
-        {
-          "x": 435,
-          "y": 1935
-        },
-        {
-          "x": 462,
-          "y": 1935
+          "x": 469,
+          "y": 1845
         }
       ],
-      "viaFor": "480,1270,280,120|480,1900,280,70|left|left"
+      "viaHand": true
     },
     {
       "from": 19,
@@ -1025,19 +1000,15 @@
       "dashed": false,
       "via": [
         {
-          "x": 778,
-          "y": 1490
+          "x": 820,
+          "y": 1530
         },
         {
-          "x": 832,
-          "y": 1490
-        },
-        {
-          "x": 832,
-          "y": 1160
+          "x": 820,
+          "y": 1170
         }
       ],
-      "viaFor": "480,1450,280,80|850,1110,280,100|right|left"
+      "viaHand": true
     },
     {
       "from": 21,
@@ -1131,13 +1102,30 @@
       "from": 14,
       "to": 15,
       "s": "bottom",
-      "e": "top"
+      "e": "top",
+      "via": [
+        {
+          "x": 1350,
+          "y": 1024
+        },
+        {
+          "x": 250,
+          "y": 1024
+        }
+      ],
+      "viaHand": true
     },
     {
       "from": "5.3",
       "to": "5.3.1",
       "s": "right",
       "e": "top"
+    },
+    {
+      "from": 17,
+      "to": 18,
+      "s": "right",
+      "e": "left"
     }
   ]
 }

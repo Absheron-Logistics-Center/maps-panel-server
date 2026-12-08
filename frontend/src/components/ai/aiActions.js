@@ -37,7 +37,7 @@ export function withRefs(ctx, actions) {
 function procName(ctx, id) {
   const all = [...(ctx?.processes || []), ...(ctx?.archived || [])];
   const p = all.find(x => Number(x.id) === Number(id));
-  return p ? `"${p.title}"` : `#${id}`;
+  return p ? `${p.no ? `${p.no} ` : ''}"${p.title}"` : 'diaqram tapılmadı';
 }
 function rowName(ctx, id) {
   const all = [...(ctx?.rows || []), ...(ctx?.archivedRows || [])];
@@ -185,6 +185,15 @@ export function describeAction(a, ctx) {
       return { title: 'Excel-ə çıxart', detail: 'Görünən sətirlər Excel faylına yazılacaq.', icon: 'save' };
     case 'open_archive':
       return { title: 'Arxivi aç', detail: 'Hesabat arxivi göstəriləcək.', icon: 'open' };
+    case 'create_word_doc': {
+      const ids = (a.processIds || []).filter(x => x != null && x !== '');
+      const flows = ids.map(id => procName(ctx, id)).join('; ');
+      return {
+        title: 'Word proses sənədi hazırla',
+        detail: `${a.title || 'Proses'}${a.code ? `\nKod: ${a.code}` : ''}${ids.length ? `\nİş axınları (${ids.length}): ${flows}` : '\nİş axını şəkli olmadan'}\nŞirkət şablonu ilə .docx faylı yüklənəcək.`,
+        icon: 'save'
+      };
+    }
     case 'open_diagram':
       return { title: 'Diaqramı aç', detail: procName(ctx, a.processId), icon: 'open' };
     case 'filter':

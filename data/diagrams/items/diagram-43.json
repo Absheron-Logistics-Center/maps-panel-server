@@ -15,24 +15,24 @@
       "id": "lane-1789631191797",
       "label": "Məsul struktur vahid",
       "y": 180,
-      "h": 370
+      "h": 340
     },
     {
       "id": "lane-1789631206301",
       "label": "Hüquq  departamenti",
-      "y": 550,
-      "h": 205
+      "y": 520,
+      "h": 195
     },
     {
       "id": "lane-1789631218869",
       "label": "İnsan resursları və  inzibati departament",
-      "y": 755,
+      "y": 715,
       "h": 200
     },
     {
       "id": "lane-1789631315133",
       "label": "Analitik təhlil və  operativ nəzarət  şöbəsi",
-      "y": 955,
+      "y": 915,
       "h": 190
     }
   ],
@@ -41,7 +41,7 @@
       "id": 1,
       "type": "pill",
       "style": "solid",
-      "x": 70,
+      "x": 100,
       "y": 35,
       "laneId": "lane-1789631177781",
       "w": 260,
@@ -57,7 +57,7 @@
       "id": 2,
       "type": "rect",
       "style": "solid",
-      "x": 410,
+      "x": 440,
       "y": 25,
       "laneId": "lane-1789631177781",
       "w": 200,
@@ -73,7 +73,7 @@
       "id": 3,
       "type": "rect",
       "style": "solid",
-      "x": 80,
+      "x": 110,
       "y": 200,
       "laneId": "lane-1789631191797",
       "w": 200,
@@ -89,7 +89,7 @@
       "id": 4,
       "type": "rect",
       "style": "solid",
-      "x": 80,
+      "x": 110,
       "y": 330,
       "laneId": "lane-1789631191797",
       "w": 200,
@@ -105,8 +105,8 @@
       "id": "5.1",
       "type": "rect",
       "style": "solid",
-      "x": 80,
-      "y": 600,
+      "x": 110,
+      "y": 570,
       "laneId": "lane-1789631206301",
       "w": 200,
       "h": 100,
@@ -121,8 +121,8 @@
       "id": "5.2",
       "type": "rect",
       "style": "solid",
-      "x": 80,
-      "y": 815,
+      "x": 110,
+      "y": 775,
       "laneId": "lane-1789631218869",
       "w": 200,
       "h": 100,
@@ -137,8 +137,8 @@
       "id": "5.3",
       "type": "rect",
       "style": "solid",
-      "x": 80,
-      "y": 1005,
+      "x": 110,
+      "y": 965,
       "laneId": "lane-1789631315133",
       "w": 200,
       "h": 100,
@@ -153,8 +153,8 @@
       "id": 5,
       "type": "subprocess",
       "style": "stroke",
-      "x": 680,
-      "y": 200,
+      "x": 920,
+      "y": 190,
       "laneId": "lane-1789631191797",
       "w": 210,
       "h": 140,
@@ -169,8 +169,8 @@
       "id": 6,
       "type": "rect",
       "style": "solid",
-      "x": 685,
-      "y": 390,
+      "x": 1120,
+      "y": 360,
       "laneId": "lane-1789631191797",
       "w": 200,
       "h": 140,
@@ -185,8 +185,8 @@
       "id": 9,
       "type": "pill",
       "style": "solid",
-      "x": 1200,
-      "y": 210,
+      "x": 1570,
+      "y": 200,
       "laneId": "lane-1789631191797",
       "w": 200,
       "h": 90,
@@ -201,8 +201,8 @@
       "id": 7,
       "type": "rect",
       "style": "solid",
-      "x": 685,
-      "y": 615,
+      "x": 1120,
+      "y": 575,
       "laneId": "lane-1789631206301",
       "w": 200,
       "h": 120,
@@ -217,8 +217,8 @@
       "id": 8,
       "type": "rect",
       "style": "solid",
-      "x": 990,
-      "y": 615,
+      "x": 1420,
+      "y": 575,
       "laneId": "lane-1789631206301",
       "w": 200,
       "h": 120,
@@ -233,8 +233,8 @@
       "id": "5.1.1",
       "type": "subprocess",
       "style": "stroke",
-      "x": 350,
-      "y": 580,
+      "x": 380,
+      "y": 550,
       "laneId": "lane-1789631206301",
       "w": 210,
       "h": 140,
@@ -249,8 +249,8 @@
       "id": "5.2.1",
       "type": "subprocess",
       "style": "stroke",
-      "x": 350,
-      "y": 795,
+      "x": 380,
+      "y": 755,
       "laneId": "lane-1789631218869",
       "w": 210,
       "h": 140,
@@ -265,8 +265,8 @@
       "id": "5.3.1",
       "type": "subprocess",
       "style": "stroke",
-      "x": 355,
-      "y": 985,
+      "x": 385,
+      "y": 945,
       "laneId": "lane-1789631315133",
       "w": 200,
       "h": 140,
@@ -318,7 +318,7 @@
     {
       "from": 5,
       "to": 6,
-      "s": "bottom",
+      "s": "right",
       "e": "top"
     },
     {
@@ -337,7 +337,18 @@
       "from": 8,
       "to": 9,
       "s": "right",
-      "e": "bottom"
+      "e": "bottom",
+      "via": [
+        {
+          "x": 1670,
+          "y": 635
+        },
+        {
+          "x": 1670,
+          "y": 336
+        }
+      ],
+      "viaHand": true
     },
     {
       "from": "5.3",
@@ -364,22 +375,55 @@
       "from": "5.3.1",
       "to": 5,
       "s": "right",
-      "e": "left",
-      "dashed": true
+      "e": "bottom",
+      "dashed": true,
+      "via": [
+        {
+          "x": 863,
+          "y": 1019
+        },
+        {
+          "x": 863,
+          "y": 376
+        }
+      ],
+      "viaHand": true
     },
     {
       "from": "5.2.1",
       "to": 5,
       "s": "right",
       "e": "left",
-      "dashed": true
+      "dashed": true,
+      "via": [
+        {
+          "x": 818,
+          "y": 825
+        },
+        {
+          "x": 818,
+          "y": 260
+        }
+      ],
+      "viaHand": true
     },
     {
       "from": "5.1.1",
       "to": 5,
       "s": "right",
-      "e": "left",
-      "dashed": true
+      "e": "top",
+      "dashed": true,
+      "via": [
+        {
+          "x": 769,
+          "y": 620
+        },
+        {
+          "x": 769,
+          "y": 153
+        }
+      ],
+      "viaHand": true
     }
   ]
 }

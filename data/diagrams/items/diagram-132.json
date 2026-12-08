@@ -169,7 +169,7 @@
       "id": 9,
       "type": "rect",
       "style": "solid",
-      "x": 1460,
+      "x": 1380,
       "y": 780,
       "laneId": "lane-1794840091141-2",
       "w": 240,
@@ -201,8 +201,8 @@
       "id": 11,
       "type": "pill",
       "style": "solid",
-      "x": 1790,
-      "y": 585,
+      "x": 1840,
+      "y": 650,
       "laneId": "lane-1794840091141-1",
       "w": 260,
       "h": 70,
@@ -716,7 +716,18 @@
       "to": 10,
       "s": "right",
       "e": "bottom",
-      "dashed": false
+      "dashed": false,
+      "via": [
+        {
+          "x": 1747,
+          "y": 815
+        },
+        {
+          "x": 1747,
+          "y": 525
+        }
+      ],
+      "viaHand": true
     },
     {
       "from": 10,
@@ -724,7 +735,22 @@
       "s": "bottom",
       "e": "top",
       "dashed": false,
-      "label": "Xeyr"
+      "label": "Xeyr",
+      "via": [
+        {
+          "x": 1970,
+          "y": 491
+        },
+        {
+          "x": 1970,
+          "y": 548
+        },
+        {
+          "x": 1970,
+          "y": 548
+        }
+      ],
+      "viaHand": true
     },
     {
       "from": 10,

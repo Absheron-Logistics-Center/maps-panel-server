@@ -1,0 +1,273 @@
+{
+  "id": "chat-mx7a3pz9-9",
+  "title": "Biznes departamentinin proses sənədi",
+  "view": "İş axışları",
+  "createdAt": 1796285786356,
+  "createdBy": "developer",
+  "updatedAt": 1796286555203,
+  "updatedBy": "developer",
+  "tokensIn": 35535,
+  "tokensOut": 1907,
+  "messages": [
+    {
+      "id": "u-mx7a44pd-a",
+      "role": "user",
+      "content": "Biznes departamenti nin proseseini yarat mene word file ver",
+      "at": 1796285679313
+    },
+    {
+      "id": "a-mx7a44pd-b",
+      "role": "assistant",
+      "content": "Biznes departamenti qovluğunda yerləşən bütün iş axınları əsasında vahid rəsmi proses sənədi (prosedur) hazırlandı. Sənədə şöbənin xidmət satışı, yığım əməliyyatları, satış sonrası xidmət, müştəri portfelinin monitorinqi və münasibətlərin idarə edilməsi üzrə bütün diaqramlar daxil edilmişdir.",
+      "thought": "",
+      "failovers": [],
+      "at": 1796285679313,
+      "status": "Diaqram oxunur: #127 MÜŞTƏRİ PORTFELİNİN VƏ SATIŞ NƏTİCƏLƏRİNİN MONİTORİNQİ",
+      "reads": [
+        {
+          "id": 117,
+          "title": "MALİYYƏ VƏ BİZNES TƏHLİLLƏRİNİN APARILMASI"
+        },
+        {
+          "id": 127,
+          "title": "MÜŞTƏRİ PORTFELİNİN VƏ SATIŞ NƏTİCƏLƏRİNİN MONİTORİNQİ"
+        }
+      ],
+      "ask": null,
+      "actions": [
+        {
+          "type": "create_word_doc",
+          "title": "BİZNES DEPARTAMENTİNİN SATIŞ VƏ MÜŞTƏRİ MÜNASİBƏTLƏRİNİN İDARƏ EDİLMƏSİ PROSESİ",
+          "code": "ALC-IMS-PRC-BD-1/1",
+          "processIds": [
+            124,
+            125,
+            126,
+            127,
+            128
+          ],
+          "preparedBy": "Biznes departamentinin direktoru:",
+          "purpose": [
+            "Bu prosesin məqsədi Cəmiyyətdə xidmət satışının təşkili, müştəri portfelinin genişləndirilməsi və mövcud müştərilərlə münasibətlərin effektiv idarə edilməsi mexanizmlərini müəyyən etməkdir.",
+            "Sənəd həmçinin satış nəticələrinin monitorinqi, kənarlaşmaların təhlili və müştəri müraciətlərinin vahid qaydada emalı proseslərini tənzimləyir."
+          ],
+          "audience": "Bu Proses Biznes departamentinin və satış fəaliyyətinə cəlb olunmuş digər struktur vahidlərinin bütün əməkdaşlarına şamil edilir.",
+          "scope": [
+            "xidmət satışı və müqavilə bağlama prosesi;",
+            "yığım və konsolidasiya əməliyyatlarının idarə edilməsi;",
+            "satış sonrası xidmət və şikayətlərin emalı;",
+            "müştəri portfelinin və satış KPI-larının monitorinqi."
+          ],
+          "responsibility": [
+            "Prosesin icrasına və satış hədəflərinə nail olunmasına görə ümumi məsuliyyəti Biznes departamentinin direktoru daşıyır.",
+            "Müştəri məlumatlarının vaxtında bazaya daxil edilməsi və hesabatlılığın təmin edilməsinə görə müvafiq şöbə müdirləri məsuliyyət daşıyırlar."
+          ],
+          "definitions": [
+            {
+              "term": "müştəri portfeli",
+              "text": "Cəmiyyətin xidmətlərindən istifadə edən bütün aktiv və potensial müştərilərin məcmusu"
+            },
+            {
+              "term": "konsolidasiya",
+              "text": "fərqli müştərilərə aid kiçik həcmli yüklərin vahid nəqliyyat vasitəsində birləşdirilməsi"
+            }
+          ],
+          "abbreviations": [
+            {
+              "abbr": "BD",
+              "text": "Biznes departamenti"
+            },
+            {
+              "abbr": "KPI",
+              "text": "Əsas fəaliyyət göstəriciləri"
+            }
+          ],
+          "inputs": [
+            {
+              "input": "Müştəri sorğusu",
+              "client": "Müştəri",
+              "criteria": "Tam məlumatlı müraciət"
+            }
+          ],
+          "outputs": [
+            {
+              "output": "Bağlanmış müqavilə / Satış hesabatı",
+              "user": "Rəhbərlik",
+              "criteria": "Təsdiqlənmiş sənəd"
+            }
+          ],
+          "steps": [
+            {
+              "step": "Müştəri məlumatlarının bazaya daxil edilməsi",
+              "executor": "Ölkədaxili logistika şöbəsi",
+              "informed": "BD direktoru",
+              "section": 1,
+              "document": "Müştəri bazası"
+            },
+            {
+              "step": "Satış hədəfləri ilə müqayisə və təhlil",
+              "executor": "Ölkədaxili logistika şöbəsi",
+              "informed": "Maliyyə departamenti",
+              "section": 1,
+              "document": "Satış hesabatı"
+            }
+          ],
+          "sections": [
+            {
+              "title": "Müştəri Portfelinin Monitorinqi və Satış Təhlili",
+              "clauses": [
+                "Müştəri portfelinin monitorinqi prosesi həm mövcud, həm də potensial müştərilərə dair məlumatların vahid bazada toplanması ilə başlanır. Ölkədaxili logistika şöbəsi müştəri əlaqə məlumatlarının aktuallığını mütəmadi yoxlayır və göndərilmiş kommersiya təkliflərini qeydiyyata alır. Bu mərhələdə əsas məqsəd satış imkanlarını itirməmək üçün bütün ilkin müraciətlərin izlənilməsini təmin etməkdir. Bağlanmış müqavilələr və göstərilən real xidmətlər üzrə satış məlumatları bazada mərkəzləşdirilmiş qaydada uçota alınır. Prosesin bu hissəsi bütün gələcək analitik hesabatlar üçün fundamental məlumat mənbəyi rolunu oynayır.",
+                "Toplanmış məlumatlar əsasında satış göstəriciləri həm müştərilər, həm də xidmət istiqamətləri üzrə qruplaşdırılaraq təhlil edilir. Hesabat dövrü üzrə faktiki satış həcmləri müəyyən edilmiş plan hədəfləri ilə müqayisə edilərək kənarlaşmalar aşkar olunur. Əgər satış nəticələrində hədəfdən kənarlaşma varsa, bu kənarlaşmaların səbəbləri dərindən araşdırılır və müvafiq təkliflər hazırlanır. Hazırlanmış dövri satış hesabatları Biznes departamentinin direktoru tərəfindən rəhbərliyə təqdim edilərək gələcək strategiya üçün zəmin yaradır. Yekun nəticələr KPI-ların hesablanması məqsədilə aidiyyəti struktur bölmələrinə rəsmi şəkildə ötürülür."
+              ]
+            }
+          ],
+          "monitoring": [
+            {
+              "area": "Satış nəticələri",
+              "criterion": "Hədəfdən kənarlaşma 10%-dən çox olmamalıdır",
+              "measurer": "BD direktoru",
+              "frequency": "Aylıq",
+              "method": "Plan-fakt müqayisəsi",
+              "record": "Monitorinq hesabatı",
+              "monFrequency": "Rüblük",
+              "monMethod": "Məlumatların çarpaz yoxlanılması",
+              "monOwner": "ATONŞ",
+              "monRecord": "Yoxlama aktı"
+            }
+          ],
+          "records": [
+            {
+              "info": "Satış hesabatları",
+              "registration": "Elektron / CRM",
+              "owner": "Ölkədaxili logistika şöbəsi",
+              "place": "Şöbə serveri",
+              "period": "5 il"
+            }
+          ]
+        }
+      ],
+      "actionsState": "done",
+      "attachmentNotes": null,
+      "title": "Biznes departamentinin proses sənədi",
+      "meta": {
+        "provider": "gemini",
+        "model": "gemini-3-flash-preview",
+        "tokensIn": 35535,
+        "tokensOut": 1907,
+        "truncated": false,
+        "attempts": [
+          {
+            "provider": "gemini",
+            "model": "gemini-3.5-flash",
+            "ok": false,
+            "error": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.",
+            "status": 503
+          },
+          {
+            "provider": "gemini",
+            "model": "gemini-4-argon",
+            "ok": false,
+            "error": "This model models/gemini-4-argon is no longer available to new users. Please update your code to use models/gemini-4-carbon for the latest features and improvements. We recommend you to use the Interactions API (https://aistudio.google.com/docs/get-started).",
+            "status": 404
+          },
+          {
+            "provider": "gemini",
+            "model": "gemini-4-carbon",
+            "ok": false,
+            "error": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/g",
+            "status": 429
+          },
+          {
+            "provider": "gemini",
+            "model": "gemini-4-hydrogen",
+            "ok": false,
+            "error": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.",
+            "status": 503
+          },
+          {
+            "provider": "gemini",
+            "model": "gemini-4-neon",
+            "ok": false,
+            "error": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/g",
+            "status": 429
+          },
+          {
+            "provider": "gemini",
+            "model": "gemini-3.8-flash",
+            "ok": false,
+            "error": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.",
+            "status": 503
+          },
+          {
+            "provider": "gemini",
+            "model": "gemini-3.7-flash",
+            "ok": false,
+            "error": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.",
+            "status": 503
+          },
+          {
+            "provider": "gemini",
+            "model": "gemini-3.6-flash",
+            "ok": false,
+            "error": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.",
+            "status": 503
+          },
+          {
+            "provider": "gemini",
+            "model": "gemini-3.5-transcribe",
+            "ok": false,
+            "error": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/g",
+            "status": 429
+          },
+          {
+            "provider": "gemini",
+            "model": "gemini-3-flash-preview",
+            "ok": true
+          }
+        ],
+        "usage": {
+          "day": "2026-12-03",
+          "requestsToday": 40,
+          "requestsThisMinute": 3,
+          "tokensIn": 138641,
+          "tokensOut": 5204,
+          "errors": 36,
+          "failovers": 36,
+          "byModel": {
+            "gemini:gemini-3.5-flash": 4,
+            "gemini:gemini-4-argon": 4,
+            "gemini:gemini-4-carbon": 4,
+            "gemini:gemini-4-hydrogen": 4,
+            "gemini:gemini-4-neon": 4,
+            "gemini:gemini-3.8-flash": 4,
+            "gemini:gemini-3.7-flash": 4,
+            "gemini:gemini-3.6-flash": 4,
+            "gemini:gemini-3.5-transcribe": 4,
+            "gemini:gemini-3-flash-preview": 4
+          },
+          "lastAt": 1796285775620,
+          "instanceStartedAt": 1796284844079
+        },
+        "limits": {
+          "rpm": 15,
+          "rpd": 1500,
+          "tpm": 1000000
+        },
+        "read": [],
+        "examples": [],
+        "lessonSaved": null,
+        "lint": null,
+        "selfChecks": 0
+      },
+      "lesson": null,
+      "isCheck": false,
+      "actionsRan": 1
+    },
+    {
+      "id": "s-mx7a6hh1-c",
+      "role": "system",
+      "content": "Word sənədi hazırdır və yükləndi: BİZNES DEPARTAMENTİNİN SATIŞ VƏ MÜŞTƏRİ MÜNASİBƏTLƏRİNİN İDARƏ EDİLMƏSİ PROSESİ.docx (5 iş axını şəkli ilə)",
+      "at": 1796285789173
+    }
+  ]
+}

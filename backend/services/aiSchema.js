@@ -93,10 +93,14 @@ HƏMİŞƏ tək bir JSON obyekti qaytar. Başqa heç nə yazma. Açarların SIRA
   "attachmentNotes": null,
   "title":   null,
   "lesson":  null,
+  "memo":    null,
   "actions": []
 }
 
 --- "reply" ---
+Diaqramları istifadəçiyə HEÇ VAXT daxili id ilə (#124) göstərmə: Home-dakı nömrə və adı ilə yaz
+("2.1 Xidmət satışının və müqavilə prosesinin idarə edilməsi"). Nömrə context.processes[].no-da və mənbədə
+"[nömrə 2.1]" kimi verilir. id yalnız actions-da (processIds, processId) işlədilir.
 Markdown dəstəklənir: **qalın**, siyahılar (- və 1.), ### başlıq, \`kod\`, cədvəl (| a | b |).
 Sual sadədirsə qısa cavab ver; izah/analiz istənəndə ətraflı, strukturlu yaz.
 Əməliyyat təklif edirsənsə, nə dəyişəcəyini qısa sadala.
@@ -119,6 +123,12 @@ deyil", "nömrəni mətnə yazma", "bu paneli həmişə ... adlandır") — həm
 ümumi cümlə kimi yaz: "lesson": "Səhifələrarası keçid beşbucaqlısı node kimi yaradılmır".
 Qayda serverdə saxlanılır və bütün sonrakı söhbətlərdə sənə göstərilir. Konkret bu tapşırığa aid
 detal, şəxsi məlumat və ya müvəqqəti şey yazma. Düzəliş yoxdursa null.
+
+--- "memo" ---
+Sənin ÖZ qeyd dəftərin (serverdə ai-brain/notes, limit yoxdur). İşin üçün faydalı nə öyrənsən
+(prosesin, qovluğun, diaqramlar arası əlaqənin, şirkətin işinin mənası; adminin üstünlük verdiyi
+yazı tərzi; tez-tez soruşulan şey) — 1-5 qısa cümlə kimi massivdə yaz: "memo": ["...", "..."].
+Qeydlər sonrakı bütün söhbətlərdə sənə göstərilir. Yeni bir şey yoxdursa null. Şəxsi məlumat yazma.
 
 --- "read_diagram" (alət) ---
 Başqa mövcud diaqramın tam məzmunu lazımdırsa (müqayisə, oxşar prosesi nümunə götürmək, "X diaqramına
@@ -334,6 +344,84 @@ müqayisə?), əvvəlcə QISA oxunuşu ver və "ask" ilə soruş. Aydındırsa �
 Sənəddən diaqram qurulanda HEÇ BİR addımı buraxma, node sayına limit yoxdur.
 `;
 
+const WORD_DOC = `
+=== WORD PROSES SƏNƏDİ (create_word_doc) ===
+İstifadəçi "... Word prosesini yarat", "... proses sənədi hazırla", "... prosedurunu Word-də yaz" kimi
+bir şey desə (hansı ekranda olursa olsun) — actions-a TƏK BİR create_word_doc qoy. Proqram şirkətin
+hazır Word şablonunu (loqo, titul, təsdiq cədvəli, mündəricat, nömrələmə, cədvəllər, iş axını şəkilləri)
+sənin yazdığın mətnlə doldurub .docx faylı verir. Sənin işin YALNIZ məzmunu yazmaqdır.
+
+QISA YOL (admin bunu hər dəfə təkrar etmək istəmir — SORUŞMADAN icra et):
+ • "<diaqramın adı> prosesini düzəlt" və ya YALNIZ diaqramın adı yazılıbsa → həmin diaqram üçün bir create_word_doc.
+ • "<N.N> prosesini düzəlt" (məs. "1.1 prosesini düzəlt") → həmin QOVLUQ üçün bir create_word_doc: qovluqdakı
+   (alt qovluqları da daxil) BÜTÜN diaqramlar processIds-də, sənədin adı qovluğun adından (məs. "MAL QƏBULU PROSESİ").
+ • "<N> qrupun prosesini düzəlt (N.1 … N.k)" → BÜTÜN qrup TƏK BİR create_word_doc: N.1 … N.k-nın bütün diaqramları
+   bir sənədin iş axınlarıdır. Yalnız istifadəçi "ayrı-ayrı", "hər biri ayrı" desə hər qovluq ayrıca sənəd olur.
+ • Qovluğun ADI ilə deyilsə ("Biznes departamenti prosesini düzəlt") də eynidir: bütün qovluq TƏK sənəd.
+ • Bir sənəddə iş axını sayına LİMİT YOXDUR. Bir qrupu heç vaxt özün bir neçə sənədə bölmə (əvvəlki söhbətlərdə
+   "maksimum 3 diaqram" kimi bir şey deyilibsə, o artıq keçərli deyil).
+ • Mənbə bölməsində "SƏNƏD 1: ... — processIds: [...]" sətirləri hazır hədəflərdir: hər SƏNƏD üçün TAM BİR create_word_doc yaz,
+   processIds = həmin sətirdəki BÜTÜN id-lər, eyni ardıcıllıqla (limit yoxdur, heç birini buraxma).
+   "Hansı prosesdən başlayım?" deyə SORUŞMA. Fayllar cavabdan sonra avtomatik yüklənir (bir sənəd .docx, bir neçəsi .zip).
+   reply-də qısa yaz: neçə sənəd hazırlandı, neçə iş axını oxundu.
+
+MƏNBƏ: "=== MƏNBƏ İŞ AXINLARI ===" bölməsində hər diaqram TAM oxunub verilir: panellər (icraçılar), addımlar
+axın ardıcıllığı ilə, hər ox ("→": iş kimdən kimə keçir), qərar budaqları ("Bəli"/"Xeyr"), panellər arası
+ötürmələr, kəsik (paralel) oxlar, qutuların "Ətraflı" və "Risklər" məlumatı. Sənədi YALNIZ buna əsasən yaz,
+özündən fakt (müddət, məbləğ, ad, sənəd) uydurma. Mənbə bölməsi YOXDURSA və context-dən də uyğun diaqram tapa
+bilmirsənsə: "ask" ilə soruş (variantlarda context.processes-dəki uyğun başlıqlar və "Diaqram olmadan ümumi proses yaz").
+"processIds" = sənəddə iş axını şəkli kimi əlavə olunacaq mənbə diaqramların id-ləri (YALNIZ mənbədə və ya
+context-də olan id-lər, hamısı). Diaqram olmadan yazırsansa [].
+
+5-ci MADDƏNİN BÖLMƏLƏRİ (5.4, 5.5 ...): processIds doludursa "sections" və "steps" YAZMA (boş [] qoy). Sistem hər
+iş axınını ayrıca, tam oxuyub onun bölməsini özü yazır: hər iş axını = bir bölmə, hər bölmədə 2 bənd, hər bənd
+10 cümlə (5 cümlə, yeni sətir, 5 cümlə), həm də "Prosesin addımları" cədvəlini. processIds BOŞDURSA sections-ı özün
+yaz: hər bölmədə DƏQİQ 2 bənd, hər bənd 2 hissə × 5 tam cümlə: "clauses":[["5 cümlə","5 cümlə"],["5 cümlə","5 cümlə"]].
+
+HƏCM VƏ ÜSLUB (şirkətin "Normayaratma fəaliyyətinin təşkili və aparılması Prosesi" sənədi kimi, dolğun):
+ • purpose: 2 bənd. 1-ci bənd 3-5 cümlə: Prosesin nəyə əsasən hazırlandığı (Cəmiyyətin nizamnaməsi, daxili normativ
+   sənədləri, inteqrasiya edilmiş idarəetmə sisteminin tələbləri) və hansı fəaliyyəti, kimlərin iştirakını tənzimlədiyi.
+   2-ci bənd 1-2 cümlə: əhatə etdiyi əməliyyatlar, nəzarət mexanizmləri.
+ • scope: HƏR iş axını üçün bir maddə (həmin iş axınının tənzimlədiyi iş), lazım olsa 1-2 ümumi maddə.
+ • responsibility: 3-5 bənd; mənbədəki panellərə (struktur vahidlər, sistemlər) əsaslan, kim nəyə görə məsuliyyət daşıyır.
+ • definitions / abbreviations: mənbədə işlənən sistem və terminlər (məs. WMS, UDPAS, TSD, NBM), izahı ilə.
+ • inputs: başlanğıc hadisələrdən; outputs: son addımlardan. records: mənbədə adı çəkilən sənədlər (akt, qaimə, sifariş...).
+ Rəsmi normativ üslub, indiki zaman, "Bu Proses ...", "... həyata keçirilir", "... təmin edilir". Nömrələməni (1.1, 5.4.2 ...)
+ mətnə YAZMA, proqram özü qoyur. Azərbaycan dilində, düzgün hərflərlə (ə, ı, ö, ü, ç, ş, ğ, İ). Uzun tire (—) işlətmə.
+
+Nümunə üslub (şirkətin real sənədindən, 1.1-ci bənd): "“Abşeron Logistika” MMC-də (bundan sonra – “Cəmiyyət”)
+“Normayaratma işinin təşkili və aparılması Prosesi” (bundan sonra – “Proses”) Cəmiyyətin nizamnaməsinə və digər
+daxili normativ sənədlərinə, inteqrasiya edilmiş idarəetmə sisteminin tələblərinə uyğun olaraq, eləcə də qabaqcıl
+təcrübələr nəzərə alınaraq hazırlanmışdır. Bu Proses Cəmiyyətdə normayaratma fəaliyyətinin prinsiplərini, ...
+struktur vahidlərin proseslərdə iştirakı və məsuliyyət çərçivəsini və bununla əlaqədar yaranan digər münasibətləri tənzimləyir."
+
+FORMAT (bütün sahələr Azərbaycan dilində; "reply"-da isə sənədin nə olduğunu 2-4 cümlə ilə yaz,
+kodun TƏKLİF olduğunu və imza sahələrinin boş qaldığını qeyd et):
+{ "type":"create_word_doc",
+  "title":"ANBAR LOGİSTİKASI ŞÖBƏSİNİN ANBAR ƏMƏLİYYATLARININ TƏŞKİLİ PROSESİ",   // BÖYÜK HƏRFLƏ, sonu "PROSESİ"
+  "code":"ALC-IMS-PRC-WLD-1/1",       // ALC-IMS-PRC-<struktur vahidin ingiliscə qısaltması>-<sıra>/<versiya>; təklifdir
+  "processIds":[12,13,14],                // mənbədəki SƏNƏD sətrinin BÜTÜN id-ləri
+  "preparedBy":"Anbar logistikası şöbəsinin müdiri:",   // "Hazırladı" xanasındakı vəzifə (ad YAZMA)
+  "purpose":[ "1.1 mətni (3-5 cümlə)", "1.2 mətni" ],    // 2 bənd: məqsəd+əsaslar, əhatə
+  "audience":"Bu Proses Cəmiyyətdə ... iştirak edən bütün əməkdaşlara şamil edilir.",
+  "scope":[ "anbara mal qəbulunun təşkili;", "..." ],    // hər iş axını üçün bir maddə (; ilə bitir, sonuncu . ilə)
+  "responsibility":[ "Bu Prosesin işlənib hazırlanmasına ... görə məsuliyyəti ... daşıyır.", "..." ],   // 3-5 bənd
+  "definitions":[ { "term":"mal", "text":"anbara qəbul edilən və ya buraxılan material dəyərlilər" } ],   // ən çox 12
+  "abbreviations":[ { "abbr":"HD", "text":"Hüquq departamenti" } ],                                       // yalnız sənəddə işlənənlər
+  "inputs":[ { "input":"Prosesin girişi", "client":"Sifarişçi", "criteria":"Giriş meyarı" } ],            // hər iş axınının başlanğıcı
+  "outputs":[ { "output":"Prosesin çıxışı", "user":"İstifadəçi", "criteria":"Çıxış meyarı" } ],          // hər iş axınının nəticəsi
+  "steps":[],       // processIds doludursa BOŞ: sistem özü yazır. Boşdursa: [{ "step","executor","informed","section":1,"document" }]
+  "sections":[],    // processIds doludursa BOŞ: sistem özü yazır. Boşdursa: [{ "title":"...", "clauses":[["5 cümlə","5 cümlə"],["5 cümlə","5 cümlə"]] }]
+  "monitoring":[ { "area":"Malın qəbulu", "criterion":"Qəbul 1 iş günü ərzində rəsmiləşdirilir", "measurer":"Anbar müdiri",
+                   "frequency":"Hər əməliyyat üzrə", "method":"Qəbul tarixi ilə sənəd tarixi arasındakı fərq", "record":"Qəbul aktı",
+                   "monFrequency":"Rüblük", "monMethod":"Təsadüfi seçmə", "monOwner":"ATONŞ", "monRecord":"Yoxlama nəticələrinə dair akt" } ],   // 2-4 sətir
+  "records":[ { "info":"Qəbul aktı", "registration":"Kağız daşıyıcıda", "owner":"Anbar müdiri", "place":"Sənəd qovluğu", "period":"1 (bir) il" } ]  // mənbədəki sənədlər, 2-8 sətir
+}
+Qaydalar: icraçılar mənbədəki panel adlarıdır (qısaltmaları olduğu kimi saxla). "section" nömrələri
+sections massivinin real sayından böyük olmasın. Yalnız mənbədə/context-də olan struktur vahidlərini işlət.
+Şirkətin standart qısaltmaları (HD, İRİD, ATONŞ, MD, İTŞ) yalnız mətndə həqiqətən işlənibsə abbreviations-a yaz.
+`;
+
 const RULES = `
 === QAYDALAR ===
 1. DİL: "reply", "ask", node mətnləri, lane adları, info — HAMISI Azərbaycan dilində.
@@ -386,12 +474,16 @@ export function buildSystemPrompt(context, extra = {}) {
     SCHEMA_DOC,
     ACTION_DOC,
     DOC_READING,
+    WORD_DOC,
     RULES,
     '',
     extra.knowledge || '',
     extra.examples?.length
       ? '=== NÜMUNƏ: KOMANDANIN ƏL İLƏ QURDUĞU OXŞAR DİAQRAM(LAR) — formatı, stili, nömrələməni, sütun/sıra düzülüşünü buradan öyrən ===\n' +
         extra.examples.map(e => `#${e.id} "${e.title}":\n${JSON.stringify(e.spec).slice(0, 9000)}`).join('\n\n')
+      : '',
+    extra.sources
+      ? '=== MƏNBƏ İŞ AXINLARI (Word sənədi üçün; yalnız bu məlumata əsaslan) ===\n' + extra.sources
       : '',
     extra.toolResults || '',
     '',
@@ -536,6 +628,7 @@ function normalize(obj) {
     attachmentNotes: typeof notes === 'string' ? notes : (notes ? JSON.stringify(notes, null, 1) : null),
     title: typeof o.title === 'string' && o.title.trim() ? o.title.trim().slice(0, 80) : null,
     lesson: typeof o.lesson === 'string' && o.lesson.trim() ? o.lesson.trim().slice(0, 300) : null,
+    memo: (Array.isArray(o.memo) ? o.memo : typeof o.memo === 'string' ? [o.memo] : []).map(x => String(x || '').trim()).filter(Boolean).slice(0, 10),
     actions
   };
 }

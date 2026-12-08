@@ -11,6 +11,7 @@
 // Nothing is hard-deleted: deleting a chat only hides it in chats.json
 // (deleted: true); its file stays.
 
+import crypto from 'crypto';
 import { getFile, putFile, getBinary, putBinary } from './store.js';
 
 const dataPath = () => (process.env.DATA_PATH || 'data').replace(/^\/|\/$/g, '');
@@ -232,4 +233,36 @@ export async function loadChatFile(hash, kind, mime) {
   } catch {
     return null;
   }
+}
+
+
+/* ------------------------------------------------------------------ */
+/* files ALM-AI made (Word documents): kept on the server so the chat  */
+/* can offer them again, on any PC                                     */
+/*   data/ai/outputs/<hash>.docx   the file                            */
+/*   data/ai/outputs.json          list: name, size, who, when, chat   */
+/* ------------------------------------------------------------------ */
+const outputsIndex = () => `${base()}/outputs.json`;
+const outputPath = hash => `${base()}/outputs/${hash}.docx`;
+
+export async function saveOutput(buf, { name, user, chatId } = {}) {
+  if (!Buffer.isBuffer(buf) || !buf.length) throw Object.assign(new Error('Fayl boşdur'), { status: 400 });
+  const hash = 'w-' + crypto.createHash('sha256').update(buf).digest('hex').slice(0, 40);
+  const clean = String(name || 'Proses.docx').replace(/[\\/:*?"<>|]+/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 160) || 'Proses.docx';
+  await putBinary(outputPath(hash), buf);
+  await serial('outputs', async () => {
+    const list = await readJson(outputsIndex(), []);
+    const arr = Array.isArray(list) ? list : [];
+    if (!arr.some(x => x.hash === hash)) arr.unshift({ hash, name: clean, size: buf.length, by: user || null, chatId: chatId || null, at: Date.now() });
+    await putFile(outputsIndex(), arr.slice(0, 5000));
+  });
+  return { hash, name: clean, size: buf.length };
+}
+
+export async function loadOutput(hash) {
+  if (!validHash(hash)) return null;
+  const list = await readJson(outputsIndex(), []);
+  const meta = (Array.isArray(list) ? list : []).find(x => x.hash === hash) || null;
+  const buf = await getBinary(outputPath(hash)).catch(() => null);
+  return buf ? { buf: Buffer.from(buf), name: meta?.name || `${hash}.docx` } : null;
 }

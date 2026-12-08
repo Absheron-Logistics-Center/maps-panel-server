@@ -21,3 +21,6 @@ frontend/versions-next/
 
 # GitHub token for the "GitHub-a göndər" button (own server only)
 .mp-secrets/
+
+# ALM-AI's own folder: its memory on this server (can be large, never packaged or pushed)
+ai-brain/

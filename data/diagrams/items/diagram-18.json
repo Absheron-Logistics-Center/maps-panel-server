@@ -15,7 +15,8 @@
       "id": "lane-1785232590817",
       "label": "Abşeron Logistika Mərkəzi",
       "y": 180,
-      "h": 850
+      "h": 870,
+      "minH": 870
     }
   ],
   "nodes": [
@@ -312,7 +313,7 @@
       "type": "pill",
       "style": "stroke",
       "x": 140,
-      "y": 940,
+      "y": 920,
       "laneId": "lane-1785232590817",
       "w": 70,
       "h": 70,

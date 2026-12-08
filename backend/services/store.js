@@ -190,7 +190,52 @@ async function getFileRaw(p) {
   }
 }
 
+/* ------------------------------ change listeners ------------------------------ */
+// ALM-AI's brain (services/aiBrain.js) listens here so a saved diagram or folder
+// change is learned the moment it is written on this server.
+const writeListeners = new Set();
+export function onWrite(fn) { writeListeners.add(fn); return () => writeListeners.delete(fn); }
+function notifyWrite(p, kind = 'put') {
+  for (const fn of writeListeners) { try { fn(p, kind); } catch { /* a listener never breaks a save */ } }
+}
+
+/**
+ * JSON paths under a prefix changed after `since` (Date): Mongo updatedAt, else the file time on
+ * this server's disk. Lets the brain notice edits made elsewhere (Vercel, another PC) without
+ * reading every file.
+ */
+export async function listChangedSince(prefix, since) {
+  const out = new Set();
+  if (hasMongo()) {
+    try {
+      const esc = prefix.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+      const docs = await (await col()).find(
+        { _id: { $regex: '^' + esc }, updatedAt: { $gt: since } },
+        { projection: { _id: 1 } }
+      ).toArray();
+      docs.forEach((d) => out.add(String(d._id)));
+      return [...out];
+    } catch (e) { markDown(e); }
+  }
+  if (!isVercel) {
+    try {
+      const base = localFull(prefix.replace(/\/$/, ''));
+      for (const f of await fs.readdir(base)) {
+        if (!f.endsWith('.json')) continue;
+        const st = await fs.stat(path.join(base, f)).catch(() => null);
+        if (st && st.mtime > since) out.add(`${prefix.replace(/\/$/, '')}/${f}`);
+      }
+    } catch { /* folder missing */ }
+  }
+  return [...out];
+}
+
 async function putFileRaw(p, obj) {
+  const r = await putFileRaw0(p, obj);
+  notifyWrite(p, 'put');
+  return r;
+}
+async function putFileRaw0(p, obj) {
   if (!hasMongo()) {
     if (isVercel) throw notConfigured();
     await localPut(p, obj);

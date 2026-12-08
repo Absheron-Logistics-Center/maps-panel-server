@@ -8,17 +8,9 @@
 import { useEffect, useMemo, useState, useCallback } from 'react';
 import { createPortal } from 'react-dom';
 import { X, ChevronLeft, ChevronRight, Sparkles } from 'lucide-react';
+import switcherImg from '../assets/whatsnew/switcher.jpg';
 
-import imgPresence from '../assets/whatsnew/presence.jpg';
-import imgLive from '../assets/whatsnew/livewatch.jpg';
-import imgHesabat from '../assets/whatsnew/hesabat.jpg';
-import imgAutosave from '../assets/whatsnew/autosave.jpg';
-import imgArrows from '../assets/whatsnew/arrows.jpg';
-import imgRight from '../assets/whatsnew/rightclick.jpg';
-import imgLanes from '../assets/whatsnew/lanes.jpg';
-import imgAi from '../assets/whatsnew/ai.jpg';
-
-const TOUR_ID = 'v1.5';
+const TOUR_ID = 'v1.8';
 const KEY = u => `mp-whatsnew:${u || 'anon'}`;
 
 // who: 'all' | 'admin' (admins and the developer) | a function(role) => bool
@@ -26,44 +18,11 @@ const KEY = u => `mp-whatsnew:${u || 'anon'}`;
 // accounts never see it (the pictures show the admin screen they do not have).
 const PAGES = [
   {
-    id: 'presence', who: 'admin', img: imgPresence,
-    title: 'Kim haradadır, canlı görün',
-    text: 'Başqalarının siçanı sizin ekranınızda da görünür. Kimsə diaqram açanda siyahıda həmin diaqram (bağlı qovluqdadırsa, qovluq) onun rəngində işıqlanır və "diaqramı açıb" yazılır. Açdıqları menyu və pəncərələr də sizdə görünür.'
-  },
-  {
-    id: 'live', who: 'admin', img: imgLive,
-    title: 'Canlı baxış',
-    text: 'Kiminsə adına (siçanın altında və ya "diaqramı açıb" yazısına) basın: onun ekranı canlı açılır, nə etdiyini addım-addım görürsünüz. Yalnız baxmaq olur, heç nə klikləmək olmur. Həmin adamın küncündə "Ekranınız canlı göstərilir" yazısı çıxır.'
-  },
-  {
-    id: 'hesabat', who: 'admin', img: imgHesabat,
-    title: 'Yalnız bir qovluğun hesabatı',
-    text: 'Qovluğun ⋯ menyusundan yalnız həmin qovluğun hesabatını Excel və ya Word olaraq yükləyin. Bir neçə qovluq və diaqram seçəndə aşağıdakı paneldə "Hesabat (Excel)" düyməsi hamısını bir faylda verir.'
-  },
-  {
-    id: 'autosave', who: 'admin', img: imgAutosave,
-    title: 'Hər şey özü yadda saxlanılır',
-    text: '"Yadda saxla" düyməsi artıq yoxdur: dəyişiklik bir an sonra özü saxlanılır. Diaqramı açıq saxlayan digər adamların ekranı da dərhal yenilənir və kimin saxladığı yazılır.'
-  },
-  {
-    id: 'arrows', who: 'admin', img: imgArrows,
-    title: 'Oxları istədiyiniz kimi çəkin',
-    text: 'Redaktədə oxa basın: hər düz xəttinin ortasında tutacaq çıxır, onu çəkib xətti yerindən tərpədin (məsələn aşağı çəkib yer açın). Başqa hissə ilə düz xəttə gələndə yerinə oturur. Bu forma qutunu tərpədəndə də qalır. Qutunun kənarındakı nöqtədən tutsanız mövcud oxun ucu köçür, Shift ilə yeni ox çəkilir.'
-  },
-  {
-    id: 'rightclick', who: 'admin', img: imgRight,
-    title: 'Sağ klik: yeni qutu',
-    text: 'Redaktədə diaqramın boş yerinə sağ klikləyin: sərhədi (Tam, Xətt, Kəsik) və formanı seçin, qutu düz klik etdiyiniz yerə əlavə olunur.'
-  },
-  {
-    id: 'lanes', who: 'admin', img: imgLanes,
-    title: 'Panelləri birbaşa dəyişin',
-    text: 'Redaktədə panelin adına iki dəfə basın: adını dəyişmək üçün pəncərə açılır. Panel adının alt kənarından tutub çəkin: panelin hündürlüyü dəyişir (içindəki qutulardan kiçik olmur).'
-  },
-  {
-    id: 'ai', who: 'admin', img: imgAi,
-    title: 'ALM-AI ayrı pəncərədə',
-    text: 'ALM-AI panelinin başlığındakı pəncərə düyməsi onu ayrı pəncərə edir: başlığından tutub aparın, kənarlarından ölçüsünü dəyişin. Ekranın soluna və ya yuxarısına çəksəniz tam ekran olur, sağına çəksəniz yenidən yana bərkiyir.'
+    id: 'switcher',
+    img: switcherImg,
+    who: 'admin',
+    title: 'Qovluğun iş axışları arasında keçid',
+    text: 'Diaqramın adının yanındakı oxa basın: həmin qovluğun bütün iş axışları nömrələri ilə açılır. Birinə basıb dərhal keçin, geri qayıdıb yenidən seçmək lazım deyil.'
   }
 ];
 

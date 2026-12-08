@@ -830,21 +830,21 @@
       "title": "ALM - Müddəti bitən müqavilələrin müddətinin uzadılması prosesi (Müştəri_Satınalma)",
       "subtitle": "HD-ALM-PROC-002",
       "groupId": 7,
-      "status": "Hazırlıq prosesindədir"
+      "status": "Müzakirədədir"
     },
     {
       "id": 141,
       "title": "ALM - Müqavilə forması Kontragent tərəfindən göndərildikdə müqavilələrin rəsmiləşdirilməsi prosesi (Satınalmalar və digərləri)",
       "subtitle": "HD-ALM-PROC-003",
       "groupId": 7,
-      "status": "Hazırlıq prosesindədir"
+      "status": "Müzakirədədir"
     },
     {
       "id": 142,
       "title": "ALM - Müqavilə forması Kontragentə ALM tərəfindən göndərildikdə müqavilələrin rəsmiləşdirilməsi prosesi (MKİŞ tərəfindən tərtib edilən)",
       "subtitle": "HD-ALM-PROC-004",
       "groupId": 7,
-      "status": "Hazırlıq prosesindədir"
+      "status": "Müzakirədədir"
     },
     {
       "id": 143,
@@ -858,63 +858,63 @@
       "title": "Müqavilələrin şablon formalarının hazırlanması prosesi",
       "subtitle": "HD-ALM-PROC-006",
       "groupId": 7,
-      "status": "Hazırlıq prosesindədir"
+      "status": "Müzakirədədir"
     },
     {
       "id": 148,
       "title": "ALM - İH protokollarının idarə olunması prosesi",
       "subtitle": "HD-ALM-PROC-007",
       "groupId": 7,
-      "status": "Hazırlıq prosesindədir"
+      "status": "Müzakirədədir"
     },
     {
       "id": 149,
       "title": "ALM - MŞ iclaslarının idarə olunması prosesi",
       "subtitle": "HD-ALM-PROC-008",
       "groupId": 7,
-      "status": "Hazırlıq prosesindədir"
+      "status": "Müzakirədədir"
     },
     {
       "id": 144,
       "title": "MB - Müddəti bitən müqavilələrin müddətinin uzadılması prosesi",
       "subtitle": "HD-MB-PROC-001",
       "groupId": 7,
-      "status": "Hazırlıq prosesindədir"
+      "status": "Müzakirədədir"
     },
     {
       "id": 145,
       "title": "MB - Müqavilələrinin rəsmiləşdirilməsi prosesi (MKİŞ tərəfindən tərtib edilən)",
       "subtitle": "HD-MB-PROC-002",
       "groupId": 7,
-      "status": "Hazırlıq prosesindədir"
+      "status": "Müzakirədədir"
     },
     {
       "id": 138,
       "title": "AE - Müqavilələrin rəsmiləşdirilməsi prosesi (Satınalma)",
       "subtitle": "HD-AE-PROC-003",
       "groupId": 7,
-      "status": "Hazırlıq prosesindədir"
+      "status": "Müzakirədədir"
     },
     {
       "id": 137,
       "title": "AE - Müqavilələrin rəsmiləşdirilməsi prosesi (Müştəri)",
       "subtitle": "HD-AE-PROC-002",
       "groupId": 7,
-      "status": "Hazırlıq prosesindədir"
+      "status": "Müzakirədədir"
     },
     {
       "id": 136,
       "title": "AE - Müddəti bitən müqavilələrin müddətinin uzadılması prosesi (Müştəri_Satınalma)",
       "subtitle": "HD-AE-PROC-001",
       "groupId": 7,
-      "status": "Hazırlıq prosesindədir"
+      "status": "Müzakirədədir"
     },
     {
       "id": 146,
       "title": "XAL - Müqavilələrinin rəsmiləşdirilməsi prosesi",
       "subtitle": "HD-XİAN-PROC-002",
       "groupId": 7,
-      "status": "Hazırlıq prosesindədir"
+      "status": "Müzakirədədir"
     }
   ]
 }

@@ -9,24 +9,24 @@
       "id": "lane-1795684395672-0",
       "label": "HD MKİŞ",
       "y": 20,
-      "h": 370
+      "h": 350
     },
     {
       "id": "lane-1795684395672-1",
       "label": "MB BROKER MMC",
-      "y": 390,
-      "h": 230
+      "y": 370,
+      "h": 210
     },
     {
       "id": "lane-1795684395672-2",
       "label": "Direktor",
-      "y": 620,
+      "y": 580,
       "h": 160
     },
     {
       "id": "lane-1795684395672-3",
       "label": "İRİD Arxiv və Kargüzarlıq Ş.",
-      "y": 780,
+      "y": 740,
       "h": 160
     }
   ],
@@ -50,7 +50,7 @@
     {
       "id": 2,
       "type": "rect",
-      "style": "stroke",
+      "style": "solid",
       "x": 460,
       "y": 95,
       "laneId": "lane-1795684395672-0",
@@ -66,9 +66,9 @@
     {
       "id": 3,
       "type": "rect",
-      "style": "stroke",
+      "style": "solid",
       "x": 460,
-      "y": 465,
+      "y": 445,
       "laneId": "lane-1795684395672-1",
       "w": 260,
       "h": 80,
@@ -80,11 +80,11 @@
       }
     },
     {
-      "id": "3.0",
+      "id": "4.0",
       "type": "diamond",
       "style": "solid",
       "x": 860,
-      "y": 430,
+      "y": 410,
       "laneId": "lane-1795684395672-1",
       "w": 160,
       "h": 150,
@@ -96,9 +96,9 @@
       }
     },
     {
-      "id": "3.1",
+      "id": "4.1",
       "type": "rect",
-      "style": "stroke",
+      "style": "solid",
       "x": 810,
       "y": 95,
       "laneId": "lane-1795684395672-0",
@@ -112,9 +112,9 @@
       }
     },
     {
-      "id": 4,
+      "id": "4.2",
       "type": "rect",
-      "style": "stroke",
+      "style": "solid",
       "x": 1160,
       "y": 95,
       "laneId": "lane-1795684395672-0",
@@ -130,9 +130,9 @@
     {
       "id": 5,
       "type": "rect",
-      "style": "stroke",
-      "x": 1510,
-      "y": 95,
+      "style": "solid",
+      "x": 1160,
+      "y": 260,
       "laneId": "lane-1795684395672-0",
       "w": 260,
       "h": 80,
@@ -146,8 +146,8 @@
     {
       "id": 6,
       "type": "rect",
-      "style": "stroke",
-      "x": 1860,
+      "style": "solid",
+      "x": 1510,
       "y": 95,
       "laneId": "lane-1795684395672-0",
       "w": 260,
@@ -160,10 +160,10 @@
       }
     },
     {
-      "id": "6.0",
+      "id": "7.0",
       "type": "diamond",
       "style": "solid",
-      "x": 2210,
+      "x": 1860,
       "y": 60,
       "laneId": "lane-1795684395672-0",
       "w": 160,
@@ -176,10 +176,10 @@
       }
     },
     {
-      "id": "6.1",
+      "id": "7.1",
       "type": "subprocess",
-      "style": "stroke",
-      "x": 2460,
+      "style": "solid",
+      "x": 2110,
       "y": 270,
       "laneId": "lane-1795684395672-0",
       "w": 260,
@@ -192,10 +192,10 @@
       }
     },
     {
-      "id": 7,
+      "id": "7.2",
       "type": "rect",
-      "style": "stroke",
-      "x": 2460,
+      "style": "solid",
+      "x": 2110,
       "y": 95,
       "laneId": "lane-1795684395672-0",
       "w": 260,
@@ -210,8 +210,8 @@
     {
       "id": 8,
       "type": "rect",
-      "style": "stroke",
-      "x": 2810,
+      "style": "solid",
+      "x": 2460,
       "y": 95,
       "laneId": "lane-1795684395672-0",
       "w": 260,
@@ -226,9 +226,9 @@
     {
       "id": 9,
       "type": "rect",
-      "style": "stroke",
-      "x": 2810,
-      "y": 660,
+      "style": "solid",
+      "x": 2460,
+      "y": 620,
       "laneId": "lane-1795684395672-2",
       "w": 260,
       "h": 70,
@@ -242,8 +242,8 @@
     {
       "id": 10,
       "type": "rect",
-      "style": "stroke",
-      "x": 3160,
+      "style": "solid",
+      "x": 2790,
       "y": 100,
       "laneId": "lane-1795684395672-0",
       "w": 260,
@@ -258,9 +258,9 @@
     {
       "id": 11,
       "type": "rect",
-      "style": "stroke",
-      "x": 3510,
-      "y": 825,
+      "style": "solid",
+      "x": 3100,
+      "y": 785,
       "laneId": "lane-1795684395672-3",
       "w": 260,
       "h": 70,
@@ -274,8 +274,8 @@
     {
       "id": 12,
       "type": "rect",
-      "style": "stroke",
-      "x": 3860,
+      "style": "solid",
+      "x": 3410,
       "y": 95,
       "laneId": "lane-1795684395672-0",
       "w": 260,
@@ -290,9 +290,9 @@
     {
       "id": 13,
       "type": "rect",
-      "style": "stroke",
-      "x": 4210,
-      "y": 820,
+      "style": "solid",
+      "x": 3720,
+      "y": 780,
       "laneId": "lane-1795684395672-3",
       "w": 260,
       "h": 80,
@@ -306,8 +306,8 @@
     {
       "id": 14,
       "type": "rect",
-      "style": "stroke",
-      "x": 4560,
+      "style": "solid",
+      "x": 4040,
       "y": 75,
       "laneId": "lane-1795684395672-0",
       "w": 300,
@@ -323,7 +323,7 @@
       "id": 15,
       "type": "pill",
       "style": "solid",
-      "x": 4950,
+      "x": 4500,
       "y": 90,
       "laneId": "lane-1795684395672-0",
       "w": 260,
@@ -375,7 +375,7 @@
     },
     {
       "from": 3,
-      "to": "3.0",
+      "to": "4.0",
       "s": "right",
       "e": "left",
       "dashed": false,
@@ -392,8 +392,8 @@
       "viaFor": "460,465,260,80|860,430,160,150|right|left"
     },
     {
-      "from": "3.0",
-      "to": "3.1",
+      "from": "4.0",
+      "to": "4.1",
       "s": "top",
       "e": "bottom",
       "dashed": false,
@@ -411,8 +411,8 @@
       "label": "Xeyr"
     },
     {
-      "from": "3.0",
-      "to": 4,
+      "from": "4.0",
+      "to": "4.2",
       "s": "right",
       "e": "left",
       "dashed": false,
@@ -434,44 +434,8 @@
       "label": "Bəli"
     },
     {
-      "from": 4,
-      "to": 5,
-      "s": "right",
-      "e": "left",
-      "dashed": false,
-      "via": [
-        {
-          "x": 1438,
-          "y": 135
-        },
-        {
-          "x": 1492,
-          "y": 135
-        }
-      ],
-      "viaFor": "1160,95,260,80|1510,95,260,80|right|left"
-    },
-    {
-      "from": 5,
-      "to": 6,
-      "s": "right",
-      "e": "left",
-      "dashed": false,
-      "via": [
-        {
-          "x": 1788,
-          "y": 135
-        },
-        {
-          "x": 1842,
-          "y": 135
-        }
-      ],
-      "viaFor": "1510,95,260,80|1860,95,260,80|right|left"
-    },
-    {
       "from": 6,
-      "to": "6.0",
+      "to": "7.0",
       "s": "right",
       "e": "left",
       "dashed": false,
@@ -488,8 +452,8 @@
       "viaFor": "1860,95,260,80|2210,60,160,150|right|left"
     },
     {
-      "from": "6.0",
-      "to": "6.1",
+      "from": "7.0",
+      "to": "7.1",
       "s": "bottom",
       "e": "left",
       "dashed": false,
@@ -511,8 +475,8 @@
       "label": "Xeyr"
     },
     {
-      "from": "6.0",
-      "to": 7,
+      "from": "7.0",
+      "to": "7.2",
       "s": "right",
       "e": "left",
       "dashed": false,
@@ -530,7 +494,7 @@
       "label": "Bəli"
     },
     {
-      "from": 7,
+      "from": "7.2",
       "to": 8,
       "s": "right",
       "e": "left",
@@ -692,6 +656,18 @@
         }
       ],
       "viaFor": "4560,75,300,120|4950,90,260,90|right|left"
+    },
+    {
+      "from": "4.2",
+      "to": 5,
+      "s": "bottom",
+      "e": "top"
+    },
+    {
+      "from": 5,
+      "to": 6,
+      "s": "right",
+      "e": "left"
     }
   ]
 }
