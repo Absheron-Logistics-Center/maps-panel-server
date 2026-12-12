@@ -94,6 +94,8 @@
 .act-ico.login { background: rgba(22, 163, 74, .1); color: #15803d; }
 .act-ico.logout { background: rgba(220, 38, 38, .08); color: #b91c1c; }
 .act-ico.session { background: var(--primary-soft); color: var(--primary-dark); }
+.act-ico.open { background: rgba(14, 116, 144, .1); color: #0e7490; }
+.act-ico.close { background: rgba(100, 116, 139, .12); color: #475569; }
 .act-log-main { flex: 1; min-width: 0; display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 6px; }
 .act-log-main b { font-weight: 700; }
 .act-log-main b::before { content: ''; display: inline-block; width: 8px; height: 8px; margin-right: 6px; border-radius: 50%; background: var(--c); vertical-align: 1px; }

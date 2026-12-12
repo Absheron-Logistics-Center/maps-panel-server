@@ -1,0 +1,91 @@
+{
+  "id": "chat-mxhibvbq-1",
+  "title": "what text says",
+  "view": "İş axışları",
+  "createdAt": 1796860947419,
+  "createdBy": "developer",
+  "updatedAt": 1796860947419,
+  "updatedBy": "developer",
+  "tokensIn": 40905,
+  "tokensOut": 154,
+  "messages": [
+    {
+      "id": "u-mxhic0tx-3",
+      "role": "user",
+      "content": "what text says",
+      "attachments": [
+        {
+          "id": "att-mxhibw4m-1",
+          "kind": "image",
+          "name": "image.png",
+          "mime": "image/png",
+          "size": 39141,
+          "source": "paste",
+          "width": 883,
+          "height": 67,
+          "hash": "u77-z8npgrb0vekl",
+          "thumb": "data:image/jpeg;base64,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",
+          "stale": true
+        }
+      ],
+      "at": 1796904146229
+    },
+    {
+      "id": "a-mxhic0ty-4",
+      "role": "assistant",
+      "content": "Şəkildəki mətn: **Guest House - By Hand - 2021-07-10.skp** (yanında: *Edited 3 minutes ago*).",
+      "thought": "",
+      "failovers": [],
+      "at": 1796904146230,
+      "progress": {
+        "planDone": true
+      },
+      "ask": null,
+      "actions": [],
+      "actionsState": null,
+      "attachmentNotes": "Şəkildə fayl adı yazılmış kəsik zolaq görünür:\n- Fayl adı: \"Guest House - By Hand - 2021-07-10.skp\"\n- Əlavə məlumat: \"Edited 3 minutes ago\"",
+      "title": null,
+      "meta": {
+        "provider": "gemini",
+        "model": "gemini-3.5-flash",
+        "tokensIn": 40905,
+        "tokensOut": 154,
+        "truncated": false,
+        "attempts": [
+          {
+            "provider": "gemini",
+            "model": "gemini-3.5-flash",
+            "ok": true
+          }
+        ],
+        "usage": {
+          "day": "2026-12-10",
+          "requestsToday": 1,
+          "requestsThisMinute": 1,
+          "tokensIn": 40905,
+          "tokensOut": 154,
+          "errors": 0,
+          "failovers": 0,
+          "byModel": {
+            "gemini:gemini-3.5-flash": 1
+          },
+          "lastAt": 1796860943302,
+          "instanceStartedAt": 1796735041572
+        },
+        "limits": {
+          "rpm": 15,
+          "rpd": 1500,
+          "tpm": 1000000
+        },
+        "read": [],
+        "numbers": {},
+        "examples": [],
+        "lessonSaved": null,
+        "lint": null,
+        "selfChecks": 0
+      },
+      "lesson": null,
+      "isCheck": false
+    }
+  ]
+}

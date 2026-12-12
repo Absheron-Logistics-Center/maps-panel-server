@@ -4,7 +4,7 @@
 // Only the developer sees the button; the server refuses everyone else.
 import { useEffect, useMemo, useState } from 'react';
 import { createPortal } from 'react-dom';
-import { Activity, X, ArrowLeft, LogIn, LogOut, RefreshCw, Loader2, Clock } from 'lucide-react';
+import { Activity, X, ArrowLeft, LogIn, LogOut, RefreshCw, Loader2, Clock, MonitorUp, MonitorOff } from 'lucide-react';
 import { api } from '../api/client.js';
 import './activity.css';
 
@@ -106,8 +106,10 @@ function ActivityCenter({ onClose }) {
 
   const people = useMemo(() => (data?.people || []).map(p => {
     const minutes = p.days.reduce((a, d) => a + (d.minutes || 0), 0);
-    const events = p.days.flatMap(d => d.events || []);
-    const logins = events.filter(e => e.type === 'login').length;
+    const events = p.days.flatMap(dayEntries);
+    // how many times the person came to the panel: opened it (or logged in when nothing else is known)
+    const opens = events.filter(e => e.type === 'open').length;
+    const logins = opens || events.filter(e => e.type === 'login').length;
     const sessions = p.days.flatMap(d => d.sessions || []);
     const lastSeen = [...sessions.map(s => s.end), ...events.map(e => e.t)].sort().pop() || null;
     return { ...p, minutes, logins, lastSeen, color: colorFor(p.username) };
@@ -158,7 +160,7 @@ function Overview({ people, from, to, days, onPick }) {
   const total = people.reduce((a, p) => a + p.minutes, 0);
   const logins = people.reduce((a, p) => a + p.logins, 0);
   const max = Math.max(1, ...people.map(p => p.minutes));
-  const log = useMemo(() => people.flatMap(p => p.days.flatMap(d => (d.events || []).map(e => ({ ...e, p })))).sort((a, b) => b.t.localeCompare(a.t)).slice(0, 120), [people]);
+  const log = useMemo(() => people.flatMap(p => p.days.flatMap(d => dayEntries(d).map(e => ({ ...e, p })))).sort((a, b) => b.t.localeCompare(a.t)).slice(0, 150), [people]);
 
   return (
     <>
@@ -218,7 +220,7 @@ function PersonView({ p, from, to, days }) {
   const maxSec = Math.max(1, ...secs.map(s => s[1]));
   const sel = p.days.find(d => d.date === day);
   const items = [
-    ...(sel?.events || []),
+    ...(sel ? dayEntries(sel) : []),
     ...(sel?.sessions || []).map(s => ({ t: s.start, type: 'session', end: s.end }))
   ].sort((a, b) => b.t.localeCompare(a.t));
 
@@ -329,6 +331,24 @@ function DayLines({ people, date, single }) {
   );
 }
 
+/**
+ * The lines of one person's day: Daxil ol / Çıxış (buttons), panelə girdi / paneldən çıxdı (the own server
+ * records opening the first tab and closing the last one). A day without those (older days, Vercel) gets them
+ * from its work periods: start = came in, end = left (only once the period is over, 6 min with no use).
+ */
+const GAP_MS = 6 * 60000;
+export function dayEntries(d) {
+  const ev = Array.isArray(d?.events) ? d.events : [];
+  if (ev.some(e => e.type === 'open' || e.type === 'close')) return ev;
+  const derived = [];
+  for (const s of Array.isArray(d?.sessions) ? d.sessions : []) {
+    if (s.start) derived.push({ t: s.start, type: 'open', derived: true });
+    if (s.end && Date.now() - Date.parse(s.end) > GAP_MS) derived.push({ t: s.end, type: 'close', derived: true });
+  }
+  return [...ev, ...derived];
+}
+const LABEL = { login: 'daxil oldu', logout: 'çıxış etdi', open: 'panelə girdi', close: 'paneldən çıxdı' };
+
 function LogList({ items, withName }) {
   if (!items.length) return <div className="act-none">Qeyd yoxdur.</div>;
   return (
@@ -336,11 +356,12 @@ function LogList({ items, withName }) {
       {items.map((e, i) => (
         <li key={i}>
           <span className={`act-ico ${e.type}`}>
-            {e.type === 'login' ? <LogIn size={14} /> : e.type === 'logout' ? <LogOut size={14} /> : <Clock size={14} />}
+            {e.type === 'login' ? <LogIn size={14} /> : e.type === 'logout' ? <LogOut size={14} />
+              : e.type === 'open' ? <MonitorUp size={14} /> : e.type === 'close' ? <MonitorOff size={14} /> : <Clock size={14} />}
           </span>
           <span className="act-log-main">
             {withName && <b style={{ '--c': e.color }}>{e.name}</b>}
-            {e.type === 'login' ? 'daxil oldu' : e.type === 'logout' ? 'çıxış etdi' : `paneldə işlədi: ${hm(e.t)}–${hm(e.end)} (${fmtDur(minutesOf({ start: e.t, end: e.end }))})`}
+            {LABEL[e.type] || `paneldə işlədi: ${hm(e.t)}–${hm(e.end)} (${fmtDur(minutesOf({ start: e.t, end: e.end }))})`}
             {(e.device || e.ip) && <small>{[e.device, e.ip].filter(Boolean).join(', ')}</small>}
           </span>
           <time>{withName ? `${dayLabel(localDay(e.t))} ` : ''}{hm(e.t)}</time>

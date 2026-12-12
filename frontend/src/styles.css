@@ -3586,16 +3586,23 @@ button.pdf-nofile-upload:hover {
 /* someone scrolled out of your view: only their name stays, at the edge */
 .pr-cursor.edge .pr-arrow { opacity: 0; }
 .pr-cursor.edge .pr-name { opacity: .85; }
-.pr-arrow { position: absolute; left: -2px; top: -2px; overflow: visible; filter: drop-shadow(0 1px 1.5px rgba(0, 0, 0, .35)); }
-.pr-arrow path { fill: var(--pc); stroke: #fff; stroke-width: 1.6; stroke-linejoin: round; }
+.pr-arrow {
+  /* identical to the live view pointer (.lw-stage .replayer-mouse): same shape, size, white edge and shadow */
+  position: absolute; left: -2px; top: -2px; display: block; width: 22px; height: 24px;
+  filter: drop-shadow(0 0 .7px #fff) drop-shadow(0 0 .7px #fff) drop-shadow(0 1px 2px rgba(0, 0, 0, .35));
+}
+.pr-arrow::before {
+  content: ''; position: absolute; left: 0; top: 0; width: 22px; height: 24px; background: var(--pc);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 22'%3E%3Cpath d='M2.4 1.8 L2.4 18.6 L7.8 13.6 L16.2 13.2 Z' stroke='black' stroke-width='2.4' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat 0 0 / contain;
+          mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 22'%3E%3Cpath d='M2.4 1.8 L2.4 18.6 L7.8 13.6 L16.2 13.2 Z' stroke='black' stroke-width='2.4' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat 0 0 / contain;
+}
 .pr-name {
-  position: absolute; left: 14px; top: 18px; white-space: nowrap;
-  padding: 5px 11px 5px 10px; border-radius: 5px 15px 15px 15px;
+  /* the same look as the live view's pointer: a round pill in the person's color */
+  position: absolute; left: 16px; top: 18px; white-space: nowrap;
+  padding: 3px 9px; border-radius: 999px;
   background: var(--pc); color: var(--pf);
-  border: 1.5px solid rgba(0, 0, 0, .14);
-  font-size: 12.5px; font-weight: 600; line-height: 1.2; letter-spacing: .005em;
-  box-shadow: 0 3px 12px rgba(0, 0, 0, .14);
-  box-shadow: 0 3px 14px color-mix(in srgb, var(--pc) 45%, transparent);
+  font-size: 12px; font-weight: 600; line-height: 1.25; letter-spacing: .005em;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, .18);
 }
 /* round initials (accounts list) */
 .pr-av {
@@ -4031,3 +4038,51 @@ body.lane-resizing, body.lane-resizing * { cursor: ns-resize !important; user-se
 .dsw-empty { padding: 14px 10px; text-align: center; font-size: 12.5px; color: var(--text-muted); }
 .dsw-search input, .dsw-search input:focus { border: 0 !important; box-shadow: none !important; padding: 0 !important; height: auto; min-height: 0; background: transparent !important; }
 .dsw-search:focus-within { border-color: var(--primary); }
+
+/* live view: the notice names who watches (PresenceLayer) */
+.pr-watched b { font-weight: 600; color: var(--text-secondary); padding-left: 8px; border-left: 1px solid var(--border-soft); }
+/* someone asks to watch my screen: İcazə ver / Rədd et */
+.pr-asks { position: fixed; top: 76px; left: 50%; transform: translateX(-50%); z-index: 2147483000; display: flex; flex-direction: column; gap: 8px; pointer-events: auto; }
+.pr-ask {
+  display: flex; align-items: center; gap: 12px; min-width: 380px; max-width: calc(100vw - 32px);
+  padding: 12px 12px 12px 14px; border-radius: 14px; background: var(--surface, #fff);
+  border: 1px solid var(--border); box-shadow: 0 16px 40px rgba(20, 40, 70, .20), 0 2px 8px rgba(20, 40, 70, .08);
+  animation: prAskIn .18s var(--ease, ease);
+}
+@keyframes prAskIn { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
+.pr-ask-av { width: 34px; height: 34px; flex: none; border-radius: 50%; display: grid; place-items: center; background: var(--pc); color: #fff; font-weight: 700; font-size: 14px; }
+.pr-ask-txt { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 1px; font-size: 13px; color: var(--text-secondary); }
+.pr-ask-txt b { color: var(--text-primary); font-size: 13.5px; }
+.pr-ask button { border-radius: 9px; padding: 8px 12px; font-size: 13px; font-weight: 600; cursor: pointer; border: 1px solid var(--border); background: var(--surface, #fff); color: var(--text-primary); }
+.pr-ask button:hover { background: var(--bg-soft); }
+.pr-ask .pr-ask-yes { background: var(--primary); border-color: var(--primary); color: #fff; }
+.pr-ask .pr-ask-yes:hover { background: var(--primary-hover, var(--primary)); }
+
+/* live view: their pointer drawn like the panel's own cursors (their color + name), not rrweb's black arrow and purple blob */
+.lw-stage .replayer-mouse {
+  width: 22px; height: 24px; background: none !important; border: 0;
+  transform: scale(var(--lw-inv, 1)); transform-origin: 0 0;
+  transition: left .04s linear, top .04s linear;
+  filter: drop-shadow(0 0 .7px #fff) drop-shadow(0 0 .7px #fff) drop-shadow(0 1px 2px rgba(0, 0, 0, .35));
+}
+.lw-stage .replayer-mouse::before {
+  content: ''; position: absolute; left: 0; top: 0; width: 22px; height: 24px; background: var(--pc);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 22'%3E%3Cpath d='M2.4 1.8 L2.4 18.6 L7.8 13.6 L16.2 13.2 Z' stroke='black' stroke-width='2.4' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat 0 0 / contain;
+          mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 22'%3E%3Cpath d='M2.4 1.8 L2.4 18.6 L7.8 13.6 L16.2 13.2 Z' stroke='black' stroke-width='2.4' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat 0 0 / contain;
+}
+.lw-stage .replayer-mouse::after { display: none !important; }   /* no name in the live view: only that person is there */
+/* a click: a short ring in their color */
+.lw-stage .replayer-mouse.active::after { animation: none; }
+.lw-stage .replayer-mouse.active::before { animation: lwClick .35s ease-out 1; }
+@keyframes lwClick { 0% { filter: drop-shadow(0 0 0 var(--pc)); } 50% { filter: drop-shadow(0 0 6px var(--pc)); } 100% { filter: drop-shadow(0 0 0 transparent); } }
+.lw-stage .replayer-mouse-tail { display: none; }
+/* live view is watch-only: the replayed page never takes clicks or keyboard focus (Esc always closes) */
+.lw-stage iframe { pointer-events: none !important; }
+/* the watched person can end it */
+.pr-watched { pointer-events: auto; }
+.pr-watched-stop {
+  margin-left: 4px; padding: 4px 10px; border-radius: 999px; border: 1px solid rgba(220, 38, 38, .35);
+  background: rgba(220, 38, 38, .08); color: #b91c1c; font-size: 12px; font-weight: 600; cursor: pointer;
+}
+.pr-watched-stop:hover { background: rgba(220, 38, 38, .15); }
+.pr-watched { z-index: 1400; }

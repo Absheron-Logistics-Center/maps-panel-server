@@ -36,6 +36,11 @@
       "parentId": null
     },
     {
+      "id": 24,
+      "name": "İnfrastruktur şöbəsi",
+      "parentId": null
+    },
+    {
       "id": 8,
       "name": "Keyfiyyətə nəzarət və SƏTƏM şöbəsi",
       "parentId": null
@@ -108,11 +113,6 @@
     {
       "id": 22,
       "name": "XİAN Absheron",
-      "parentId": null
-    },
-    {
-      "id": 23,
-      "name": "İnfrastruktur şöbəsi",
       "parentId": null
     }
   ],

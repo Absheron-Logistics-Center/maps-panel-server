@@ -1,0 +1,37 @@
+{
+  "date": "2026-12-12",
+  "username": "kenan",
+  "minutes": 1,
+  "pages": {
+    "diagram": 1
+  },
+  "sessions": [
+    {
+      "start": "2026-12-11T22:07:58.564Z",
+      "end": "2026-12-11T22:08:58.564Z"
+    }
+  ],
+  "events": [
+    {
+      "t": "2026-12-11T22:08:50.033Z",
+      "type": "login",
+      "ip": "172.25.51.230",
+      "device": "Chrome, Windows"
+    },
+    {
+      "t": "2026-12-11T22:08:50.669Z",
+      "type": "open",
+      "ip": "172.25.51.230",
+      "device": "Chrome, Windows"
+    },
+    {
+      "t": "2026-12-11T22:30:41.298Z",
+      "type": "logout",
+      "ip": "172.25.51.230",
+      "device": "Chrome, Windows"
+    }
+  ],
+  "lastMinute": 29950448,
+  "name": "Kenan Musali",
+  "role": "admin"
+}

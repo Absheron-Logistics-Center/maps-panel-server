@@ -5878,12 +5878,6 @@
         "e": "right"
       },
       {
-        "from": "5",
-        "to": "6",
-        "s": "right",
-        "e": "left"
-      },
-      {
         "from": "8.2",
         "to": "9.1",
         "s": "right",
@@ -5923,6 +5917,12 @@
         "from": "3",
         "to": "4",
         "s": "right",
+        "e": "left"
+      },
+      {
+        "from": "5",
+        "to": "6",
+        "s": "top",
         "e": "left"
       }
     ]
@@ -10694,7 +10694,7 @@
       {
         "id": "9",
         "lane": 2,
-        "col": 4,
+        "col": 5,
         "row": 0,
         "shape": "pill",
         "style": "solid",

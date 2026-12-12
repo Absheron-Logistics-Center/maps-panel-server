@@ -1,0 +1,43 @@
+{
+  "date": "2026-12-09",
+  "username": "editor",
+  "minutes": 1,
+  "pages": {
+    "diagrams": 1
+  },
+  "sessions": [
+    {
+      "start": "2026-12-09T06:28:57.322Z",
+      "end": "2026-12-09T06:29:57.322Z"
+    }
+  ],
+  "events": [
+    {
+      "t": "2026-12-09T06:29:48.798Z",
+      "type": "login",
+      "ip": "172.25.51.230",
+      "device": "Chrome, Windows"
+    },
+    {
+      "t": "2026-12-09T06:29:49.429Z",
+      "type": "open",
+      "ip": "172.25.51.230",
+      "device": "Chrome, Windows"
+    },
+    {
+      "t": "2026-12-09T06:30:42.836Z",
+      "type": "logout",
+      "ip": "172.25.51.230",
+      "device": "Chrome, Windows"
+    },
+    {
+      "t": "2026-12-09T06:32:12.856Z",
+      "type": "close",
+      "ip": "172.25.51.230",
+      "device": "Chrome, Windows"
+    }
+  ],
+  "lastMinute": 29946629,
+  "name": "Editor",
+  "role": "editor_2"
+}

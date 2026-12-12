@@ -4,6 +4,8 @@
 //                                       the panel (tab in front, moved or typed in the
 //                                       last 5 minutes). One minute of screen time.
 //   POST /api/activity/logout           "Çıxış" pressed
+//   (own server) routes/presence.js writes "open" when a person opens the panel (first tab)
+//   and "close" when their last tab has been closed for 90 s
 //   GET  /api/activity?days=7           developer: everything in the last N days
 //
 // Logins are written by routes/auth.js (logActivity). One small JSON per person per

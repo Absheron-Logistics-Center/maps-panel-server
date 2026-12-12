@@ -16,13 +16,23 @@
 //          count > 0, records their page with rrweb and sends it:
 //   POST /api/presence/rr    { cid, events }        → watchers get  event: rr { from, events }
 //        when the watched person leaves:  event: rr-end { from }
+// Permission (since 1.6.14):
+//   the developer watches anyone at once and silently: no question, no notice;
+//   anyone else must be let in: the watched person gets  event: watch-ask { reqId, name, color }
+//   and answers POST /api/presence/watch/answer { cid, reqId, ok }; the watcher gets
+//   event: watch-answer { target, ok, reason }  (reason: rejected | timeout | gone | stopped).
+//   POST /api/presence/watch/stop { cid }: the watched person ends it (everyone named on their notice).
+//   The notice on the watched screen names everyone who watches, except the developer.
 import { Router } from 'express';
 import jwt from 'jsonwebtoken';
 import { isDisabled } from '../services/accounts.js';
+import { logActivity } from './activity.js';
 
 const router = Router();
 const clients = new Map(); // cid -> { res, username, name, color, page, title, last }
 const watching = new Map(); // watched cid -> Set of watcher cids
+const asking = new Map();   // reqId -> { watcher, target, timer }   waiting for the watched person's yes/no
+const ASK_MS = 60 * 1000;
 
 const COLORS = ['#F7CF5B', '#6B7A99', '#7DD3FC', '#F7900A', '#4CAF6A', '#E0218A', '#1A73E8', '#8B5CF6', '#14B8A6', '#EF4444'];
 function colorFor(username) {
@@ -32,6 +42,35 @@ function colorFor(username) {
 }
 
 const validCid = c => /^[a-z0-9-]{6,40}$/i.test(String(c || ''));
+
+// Fəaliyyət: "panelə girdi" when a person opens the panel (their first open tab) and "paneldən çıxdı"
+// when their last tab closes. A reload or a page change reconnects within seconds: wait 90 s before
+// calling it leaving. Never for the developer (logActivity skips them).
+const tabsOf = new Map();   // username -> { n, user, info, timer }
+const LEAVE_MS = Number(process.env.MP_LEAVE_MS) || 90 * 1000;
+function reqInfo(req) {
+  return { headers: { 'user-agent': req.headers['user-agent'], 'x-forwarded-for': req.headers['x-forwarded-for'] }, socket: { remoteAddress: req.socket?.remoteAddress } };
+}
+function tabOpened(user, req) {
+  const k = user.username;
+  const t = tabsOf.get(k);
+  if (t) { t.n += 1; if (t.timer) { clearTimeout(t.timer); t.timer = null; } return; }   // already here, or came back after a reload
+  tabsOf.set(k, { n: 1, user, info: reqInfo(req), timer: null });
+  logActivity(user, 'open', reqInfo(req));
+}
+function tabClosed(user) {
+  const t = tabsOf.get(user.username);
+  if (!t) return;
+  t.n = Math.max(0, t.n - 1);
+  if (t.n > 0 || t.timer) return;
+  t.timer = setTimeout(() => {
+    const cur = tabsOf.get(user.username);
+    if (!cur || cur.n > 0) return;
+    tabsOf.delete(user.username);
+    logActivity(cur.user, 'close', cur.info);
+  }, LEAVE_MS);
+  t.timer.unref?.();
+}
 
 function write(res, event, data) {
   if (res.writableEnded) return;
@@ -60,6 +99,7 @@ function tellWatched(target, full = false) {
   if (!t) return;
   const set = watching.get(target) || new Set();
   const ws = [...set].map(w => clients.get(w)).filter(Boolean);
+  // count = everyone (the page must be recorded); names = those the person is told about (never the developer)
   write(t.res, 'watch', { count: ws.length, names: [...new Set(ws.filter(w => !w.dev).map(w => w.name))], full });
 }
 function stopWatching(watcherCid) {
@@ -104,6 +144,8 @@ export async function presenceStream(req, res) {
   res.setHeader('Connection', 'keep-alive');
   res.setHeader('X-Accel-Buffering', 'no');
   res.flushHeaders?.();
+  // live view and cursors must arrive at once: no waiting to fill packets
+  try { req.socket?.setNoDelay?.(true); } catch { /* ignore */ }
   res.write('retry: 2000\n\n');
 
   const old = clients.get(cid);
@@ -114,6 +156,7 @@ export async function presenceStream(req, res) {
     page: String(req.query.page || ''), title: String(req.query.title || '').slice(0, 120), since: Date.now(), last: Date.now()
   };
   clients.set(cid, c);
+  if (!old) tabOpened({ username: user.username, name: user.name, role: user.role, dev: !!user.dev }, req);
   write(res, 'hello', { cid, color: c.color, roster: roster(c) });
   broadcastRoster();
 
@@ -122,7 +165,16 @@ export async function presenceStream(req, res) {
     clearInterval(ping);
     if (clients.get(cid)?.res === res) {
       clients.delete(cid);
+      tabClosed({ username: c.username });
       stopWatching(cid);
+      // questions this person was asked or was asking end too
+      for (const [id, a] of asking) {
+        if (a.target === cid || a.watcher === cid) {
+          clearTimeout(a.timer); asking.delete(id);
+          if (a.target === cid) { const w = clients.get(a.watcher); if (w) write(w.res, 'watch-answer', { target: cid, ok: false, reason: 'gone' }); }
+          else { const t = clients.get(a.target); if (t) write(t.res, 'watch-ask-cancel', { reqId: id }); }
+        }
+      }
       const ws = watching.get(cid);
       if (ws) {
         for (const w of ws) { const wc = clients.get(w); if (wc) write(wc.res, 'rr-end', { from: cid }); }
@@ -195,15 +247,74 @@ router.post('/watch', (req, res) => {
   if (!on) {
     const set = watching.get(String(target || ''));
     if (set?.delete(cid)) { if (!set.size) watching.delete(target); tellWatched(target); }
+    // still waiting for a yes/no: take the question back
+    for (const [id, q] of asking) {
+      if (q.watcher === cid && q.target === String(target || '')) {
+        clearTimeout(q.timer); asking.delete(id);
+        const t = clients.get(q.target); if (t) write(t.res, 'watch-ask-cancel', { reqId: id });
+      }
+    }
     return res.status(204).end();
   }
   const t = clients.get(String(target || ''));
   if (!t) return res.status(404).json({ error: 'Bu adam artıq paneldə deyil' });
   if (me.role === 'viewer' || !canSee(me, t) || t.username === me.username) return res.status(403).json({ error: 'Bu ekrana baxmağa icazə yoxdur' });
-  if (!watching.has(target)) watching.set(target, new Set());
-  watching.get(target).add(cid);
-  tellWatched(target, true);
-  res.json({ ok: true, name: t.name, color: t.color, page: t.page });
+  // the developer: at once, silently
+  if (me.dev) {
+    if (!watching.has(target)) watching.set(target, new Set());
+    watching.get(target).add(cid);
+    tellWatched(target, true);
+    return res.json({ ok: true, name: t.name, color: t.color, page: t.page });
+  }
+  // everyone else: the watched person decides
+  for (const [id, q] of asking) if (q.watcher === cid && q.target === target) { clearTimeout(q.timer); asking.delete(id); }
+  const reqId = Math.random().toString(36).slice(2, 12);
+  const timer = setTimeout(() => {
+    if (!asking.delete(reqId)) return;
+    const w = clients.get(cid); if (w) write(w.res, 'watch-answer', { target, ok: false, reason: 'timeout' });
+    const tt = clients.get(target); if (tt) write(tt.res, 'watch-ask-cancel', { reqId });
+  }, ASK_MS);
+  timer.unref?.();
+  asking.set(reqId, { watcher: cid, target, timer });
+  write(t.res, 'watch-ask', { reqId, name: me.name, color: me.color });
+  res.json({ ok: true, pending: true, name: t.name, color: t.color, page: t.page });
+});
+
+// the watched person stops everyone they let in ("Dayandır" on their notice); the developer is not affected
+router.post('/watch/stop', (req, res) => {
+  const { cid } = req.body || {};
+  const me = clients.get(String(cid || ''));
+  if (!me || me.username !== req.user.username) return res.status(404).end();
+  const set = watching.get(String(cid));
+  if (set) {
+    for (const w of [...set]) {
+      const wc = clients.get(w);
+      if (wc?.dev) continue;
+      set.delete(w);
+      if (wc) write(wc.res, 'watch-answer', { target: String(cid), ok: false, reason: 'stopped' });
+    }
+    if (!set.size) watching.delete(String(cid));
+    tellWatched(String(cid));
+  }
+  res.status(204).end();
+});
+
+// the watched person's yes / no
+router.post('/watch/answer', (req, res) => {
+  const { cid, reqId, ok } = req.body || {};
+  const me = clients.get(String(cid || ''));
+  const q = asking.get(String(reqId || ''));
+  if (!me || me.username !== req.user.username || !q || q.target !== String(cid)) return res.status(404).json({ error: 'Sorğu artıq yoxdur' });
+  clearTimeout(q.timer); asking.delete(String(reqId));
+  const w = clients.get(q.watcher);
+  if (!w) return res.status(204).end();
+  if (ok) {
+    if (!watching.has(q.target)) watching.set(q.target, new Set());
+    watching.get(q.target).add(q.watcher);
+    tellWatched(q.target, true);
+  }
+  write(w.res, 'watch-answer', { target: q.target, ok: !!ok, reason: ok ? null : 'rejected' });
+  res.status(204).end();
 });
 
 router.post('/rr', (req, res) => {

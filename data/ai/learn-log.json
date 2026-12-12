@@ -1,5 +1,107 @@
 [
   {
+    "at": 1797011351055,
+    "type": "scan",
+    "message": "146 diaqram öyrənildi (72 nümunə), 9765 ms",
+    "reason": "diagrams-changed"
+  },
+  {
+    "at": 1796996050846,
+    "type": "scan",
+    "message": "145 diaqram öyrənildi (72 nümunə), 9667 ms",
+    "reason": "schedule"
+  },
+  {
+    "at": 1796974450938,
+    "type": "scan",
+    "message": "145 diaqram öyrənildi (72 nümunə), 9770 ms",
+    "reason": "schedule"
+  },
+  {
+    "at": 1796952853813,
+    "type": "scan",
+    "message": "145 diaqram öyrənildi (72 nümunə), 12707 ms",
+    "reason": "schedule"
+  },
+  {
+    "at": 1796931258824,
+    "type": "scan",
+    "message": "145 diaqram öyrənildi (72 nümunə), 16523 ms",
+    "reason": "schedule"
+  },
+  {
+    "at": 1796909649938,
+    "type": "scan",
+    "message": "145 diaqram öyrənildi (72 nümunə), 9643 ms",
+    "reason": "schedule"
+  },
+  {
+    "at": 1796888049863,
+    "type": "scan",
+    "message": "145 diaqram öyrənildi (72 nümunə), 9697 ms",
+    "reason": "schedule"
+  },
+  {
+    "at": 1796865561685,
+    "type": "scan",
+    "message": "145 diaqram öyrənildi (72 nümunə), 20380 ms",
+    "reason": "schedule"
+  },
+  {
+    "at": 1796843950899,
+    "type": "scan",
+    "message": "145 diaqram öyrənildi (72 nümunə), 10639 ms",
+    "reason": "schedule"
+  },
+  {
+    "at": 1796822350918,
+    "type": "scan",
+    "message": "145 diaqram öyrənildi (72 nümunə), 10638 ms",
+    "reason": "schedule"
+  },
+  {
+    "at": 1796800750304,
+    "type": "scan",
+    "message": "145 diaqram öyrənildi (72 nümunə), 10173 ms",
+    "reason": "schedule"
+  },
+  {
+    "at": 1796778252604,
+    "type": "scan",
+    "message": "145 diaqram öyrənildi (72 nümunə), 9363 ms",
+    "reason": "schedule"
+  },
+  {
+    "at": 1796756653263,
+    "type": "scan",
+    "message": "145 diaqram öyrənildi (72 nümunə), 9490 ms",
+    "reason": "schedule"
+  },
+  {
+    "at": 1796735083094,
+    "type": "scan",
+    "message": "145 diaqram öyrənildi (72 nümunə), 10737 ms",
+    "reason": "server-start"
+  },
+  {
+    "at": 1796734233959,
+    "type": "scan",
+    "message": "145 diaqram öyrənildi (72 nümunə), 10372 ms",
+    "reason": "server-start"
+  },
+  {
+    "at": 1796733619388,
+    "type": "scan",
+    "message": "145 diaqram öyrənildi (72 nümunə), 10492 ms",
+    "reason": "schedule"
+  },
+  {
+    "at": 1796714437251,
+    "type": "scan",
+    "message": "145 diaqram öyrənildi (72 nümunə), 11438 ms",
+    "reason": "manual"
+  },
+  {
     "at": 1796712051834,
     "type": "scan",
     "message": "145 diaqram öyrənildi (72 nümunə), 13585 ms",

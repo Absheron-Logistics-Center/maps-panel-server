@@ -101,7 +101,7 @@
       }
     },
     {
-      "id": " 3",
+      "id": " 4",
       "type": "diamond",
       "style": "solid",
       "x": 860,
@@ -117,7 +117,7 @@
       }
     },
     {
-      "id": "3.1",
+      "id": "4.1",
       "type": "rect",
       "style": "solid",
       "x": 810,
@@ -136,7 +136,7 @@
       }
     },
     {
-      "id": 4,
+      "id": "  5",
       "type": "rect",
       "style": "solid",
       "x": 1160,
@@ -152,7 +152,7 @@
       }
     },
     {
-      "id": 5,
+      "id": "  6",
       "type": "rect",
       "style": "solid",
       "x": 1160,
@@ -168,7 +168,7 @@
       }
     },
     {
-      "id": 6,
+      "id": "  7",
       "type": "rect",
       "style": "solid",
       "x": 1160,
@@ -187,7 +187,7 @@
       }
     },
     {
-      "id": " 7",
+      "id": "   8",
       "type": "diamond",
       "style": "solid",
       "x": 1480,
@@ -203,7 +203,7 @@
       }
     },
     {
-      "id": " 7.1",
+      "id": "  8.1",
       "type": "subprocess",
       "style": "solid",
       "x": 1730,
@@ -219,7 +219,7 @@
       }
     },
     {
-      "id": " 8",
+      "id": "  9",
       "type": "rect",
       "style": "solid",
       "x": 2120,
@@ -238,7 +238,7 @@
       }
     },
     {
-      "id": " 9",
+      "id": "  10",
       "type": "rect",
       "style": "solid",
       "x": 2450,
@@ -254,7 +254,7 @@
       }
     },
     {
-      "id": " 10",
+      "id": "  11",
       "type": "rect",
       "style": "solid",
       "x": 2780,
@@ -270,7 +270,7 @@
       }
     },
     {
-      "id": " 11",
+      "id": "   12",
       "type": "rect",
       "style": "solid",
       "x": 3110,
@@ -286,7 +286,7 @@
       }
     },
     {
-      "id": " 12",
+      "id": "    13",
       "type": "rect",
       "style": "solid",
       "x": 3460,
@@ -302,7 +302,7 @@
       }
     },
     {
-      "id": " 13",
+      "id": "  14",
       "type": "rect",
       "style": "solid",
       "x": 3460,
@@ -318,7 +318,7 @@
       }
     },
     {
-      "id": " 14",
+      "id": "    15",
       "type": "rect",
       "style": "solid",
       "x": 3460,
@@ -334,7 +334,7 @@
       }
     },
     {
-      "id": " 15",
+      "id": "   16",
       "type": "rect",
       "style": "solid",
       "x": 3810,
@@ -350,7 +350,7 @@
       }
     },
     {
-      "id": " 16",
+      "id": "       17",
       "type": "rect",
       "style": "solid",
       "x": 4130,
@@ -369,7 +369,7 @@
       }
     },
     {
-      "id": " 17",
+      "id": "    18",
       "type": "rect",
       "style": "solid",
       "x": 4450,
@@ -388,7 +388,7 @@
       }
     },
     {
-      "id": " 18",
+      "id": "       19",
       "type": "rect",
       "style": "solid",
       "x": 4770,
@@ -404,7 +404,7 @@
       }
     },
     {
-      "id": " 19",
+      "id": "   20",
       "type": "rect",
       "style": "solid",
       "x": 5110,
@@ -420,7 +420,7 @@
       }
     },
     {
-      "id": " 20",
+      "id": "    21",
       "type": "pill",
       "style": "solid",
       "x": 5520,
@@ -475,7 +475,7 @@
     },
     {
       "from": 3,
-      "to": " 3",
+      "to": " 4",
       "s": "right",
       "e": "left",
       "dashed": false,
@@ -492,8 +492,8 @@
       "viaFor": "460,325,260,80|860,290,160,150|right|left"
     },
     {
-      "from": " 3",
-      "to": "3.1",
+      "from": " 4",
+      "to": "4.1",
       "s": "top",
       "e": "bottom",
       "dashed": false,
@@ -511,8 +511,8 @@
       "label": "Xeyr"
     },
     {
-      "from": " 3",
-      "to": 4,
+      "from": " 4",
+      "to": "  5",
       "s": "right",
       "e": "left",
       "dashed": false,
@@ -534,8 +534,8 @@
       "label": "Bəli"
     },
     {
-      "from": 6,
-      "to": " 7",
+      "from": "  7",
+      "to": "   8",
       "s": "right",
       "e": "left",
       "dashed": false,
@@ -552,8 +552,8 @@
       "viaFor": "1860,95,260,80|2210,60,160,150|right|left"
     },
     {
-      "from": " 7",
-      "to": " 7.1",
+      "from": "   8",
+      "to": "  8.1",
       "s": "right",
       "e": "left",
       "dashed": false,
@@ -571,8 +571,8 @@
       "label": "Xeyr"
     },
     {
-      "from": " 7",
-      "to": " 8",
+      "from": "   8",
+      "to": "  9",
       "s": "top",
       "e": "left",
       "dashed": false,
@@ -598,8 +598,8 @@
       "label": "Bəli"
     },
     {
-      "from": " 8",
-      "to": " 9",
+      "from": "  9",
+      "to": "  10",
       "s": "right",
       "e": "left",
       "dashed": false,
@@ -620,8 +620,8 @@
       "viaFor": "2850,100,260,70|3200,525,260,70|right|left"
     },
     {
-      "from": " 9",
-      "to": " 10",
+      "from": "  10",
+      "to": "  11",
       "s": "right",
       "e": "left",
       "dashed": false,
@@ -642,8 +642,8 @@
       "viaFor": "3200,525,260,70|3550,325,260,80|right|left"
     },
     {
-      "from": " 10",
-      "to": " 11",
+      "from": "  11",
+      "to": "   12",
       "s": "right",
       "e": "left",
       "dashed": false,
@@ -664,8 +664,8 @@
       "viaFor": "3550,325,260,80|3900,680,260,70|right|left"
     },
     {
-      "from": " 11",
-      "to": " 12",
+      "from": "   12",
+      "to": "    13",
       "s": "right",
       "e": "left",
       "dashed": false,
@@ -686,8 +686,8 @@
       "viaFor": "3900,680,260,70|4250,85,260,100|right|left"
     },
     {
-      "from": " 12",
-      "to": " 13",
+      "from": "    13",
+      "to": "  14",
       "s": "bottom",
       "e": "top",
       "dashed": false,
@@ -704,8 +704,8 @@
       "viaFor": "4250,85,260,100|4250,520,260,80|bottom|top"
     },
     {
-      "from": " 13",
-      "to": " 14",
+      "from": "  14",
+      "to": "    15",
       "s": "bottom",
       "e": "top",
       "dashed": false,
@@ -722,8 +722,8 @@
       "viaFor": "4250,520,260,80|4250,840,260,70|bottom|top"
     },
     {
-      "from": " 14",
-      "to": " 15",
+      "from": "    15",
+      "to": "   16",
       "s": "right",
       "e": "left",
       "dashed": false,
@@ -744,8 +744,8 @@
       "viaFor": "4250,840,260,70|4600,100,260,70|right|left"
     },
     {
-      "from": " 15",
-      "to": " 16",
+      "from": "   16",
+      "to": "       17",
       "s": "right",
       "e": "left",
       "dashed": false,
@@ -766,8 +766,8 @@
       "viaFor": "4600,100,260,70|4950,1005,260,70|right|left"
     },
     {
-      "from": " 16",
-      "to": " 17",
+      "from": "       17",
+      "to": "    18",
       "s": "right",
       "e": "left",
       "dashed": false,
@@ -788,8 +788,8 @@
       "viaFor": "4950,1005,260,70|5300,95,260,80|right|left"
     },
     {
-      "from": " 17",
-      "to": " 18",
+      "from": "    18",
+      "to": "       19",
       "s": "right",
       "e": "left",
       "dashed": false,
@@ -810,8 +810,8 @@
       "viaFor": "5300,95,260,80|5650,1000,260,80|right|left"
     },
     {
-      "from": " 18",
-      "to": " 19",
+      "from": "       19",
+      "to": "   20",
       "s": "right",
       "e": "left",
       "dashed": false,
@@ -832,8 +832,8 @@
       "viaFor": "5650,1000,260,80|6000,75,300,120|right|left"
     },
     {
-      "from": " 19",
-      "to": " 20",
+      "from": "   20",
+      "to": "    21",
       "s": "right",
       "e": "left",
       "dashed": false,
@@ -850,14 +850,14 @@
       "viaFor": "6000,75,300,120|6390,90,260,90|right|left"
     },
     {
-      "from": 4,
-      "to": 5,
+      "from": "  5",
+      "to": "  6",
       "s": "bottom",
       "e": "top"
     },
     {
-      "from": 5,
-      "to": 6,
+      "from": "  6",
+      "to": "  7",
       "s": "bottom",
       "e": "top"
     }

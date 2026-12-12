@@ -11,6 +11,7 @@
 import { nodeView, SVG_SHAPES } from './nodeStyle.js';
 import { edgeGeometry, endpointOffsets, effectiveVia, stalePaths } from './DiagramCanvas.jsx';
 import { asColorString, contrastTextColor } from './colorUtils.js';
+import { buildPrintPages } from './printDiagramSvg.js';
 
 /* ---- palette (mirrors the :root tokens in styles.css) ---- */
 const PRIMARY = '#3a7894';
@@ -21,6 +22,8 @@ const TEXT_PRIMARY = '#243f4f';
 const LANE_BG = '#f0f4f8';
 const LANE_TEXT = '#1a2a3a';
 const RAIL_W = 56;
+// the editor's font, for the Çap et windows (same link as index.html)
+const FONT_LINK = '<link rel="preconnect" href="https://fonts.googleapis.com" /><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />';
 
 function esc(s) {
   return String(s == null ? '' : s)
@@ -265,44 +268,72 @@ export function buildDiagramSvg(process, { padding = 24 } = {}) {
   return { svg, width: W, height: H };
 }
 
-/* ============================ PDF (print window) ============================ */
-/**
- * Open a print window with the diagram laid out on a page, letting the user
- * "Save as PDF". orientation: 'landscape' | 'portrait'.
- */
-export function exportDiagramToPdf(process, { orientation = 'landscape' } = {}) {
-  const { svg } = buildDiagramSvg(process, { padding: 24 });
-  const title = safeName(process.title);
-  const win = window.open('', '_blank');
-  if (!win) {
-    alert('PDF pəncərəsi açıla bilmədi — brauzerin pop-up bloklamasını yoxlayın.');
-    return;
-  }
-  const subtitle = process.subtitle ? ` — ${esc(process.subtitle)}` : '';
-  win.document.write(
-    `<!doctype html><html lang="az"><head><meta charset="utf-8"><title>${esc(process.title || 'Diaqram')}</title>` +
+/* ============================ PDF (print page) ============================ */
+// Çap et opens a page with NO preview, no title, no icons: only two large pill buttons in the middle,
+// "Tam ölçüdə çap et" (the whole diagram on one sheet) and "Səhifələrə bölərək çap et" (cut into
+// A4 pages, lane titles only on the first). A click opens the print dialog with that version.
+function printPageHtml({ title, full, split, orientation }) {
+  return `<!doctype html><html lang="az"><head><meta charset="utf-8"><title>${esc(title)}</title>` + FONT_LINK +
     `<style>` +
     `@page { size: A4 ${orientation}; margin: 12mm; }` +
+    `@page ls { size: A4 landscape; margin: 12mm; } @page pt { size: A4 portrait; margin: 12mm; }` +
     `* { box-sizing: border-box; }` +
-    `body { margin: 0; font-family: 'Segoe UI', system-ui, sans-serif; color: #243f4f; }` +
+    `body { margin: 0; font-family: Inter, 'Segoe UI', system-ui, sans-serif; color: #243f4f; background: #fff; }` +
+    `.pg { page-break-after: always; break-after: page; }` +
+    `.pg:last-child { page-break-after: auto; break-after: auto; }` +
+    `.pg.ls { page: ls; } .pg.pt { page: pt; }` +
     `.hd { display:flex; align-items:baseline; gap:8px; margin:0 0 10px; }` +
     `.hd h1 { font-size: 16px; margin:0; }` +
     `.hd .sub { font-size: 12px; color:#5b7280; }` +
-    `.wrap { width:100%; }` +
+    `.hd .pno { margin-left:auto; font-size: 12px; color:#5b7280; white-space:nowrap; }` +
     `.wrap svg { width:100%; height:auto; display:block; }` +
-    `@media print { .noprint { display:none !important; } }` +
-    `.bar { position:fixed; top:10px; right:10px; display:flex; gap:8px; }` +
-    `.bar button { font:600 13px 'Segoe UI',sans-serif; padding:8px 14px; border-radius:8px; border:1px solid #cbd5e1; background:#fff; cursor:pointer; }` +
-    `.bar button.p { background:#3a7894; color:#fff; border-color:#3a7894; }` +
-    `</style></head><body>` +
-    `<div class="bar noprint"><button class="p" onclick="window.print()">PDF kimi yadda saxla / Çap et</button>` +
-    `<button onclick="window.close()">Bağla</button></div>` +
-    `<div class="hd"><h1>${esc(process.title || 'Diaqram')}</h1><span class="sub">${subtitle}</span></div>` +
-    `<div class="wrap">${svg}</div>` +
-    `<script>window.onload=function(){setTimeout(function(){try{window.focus();}catch(e){}},150);};<\/script>` +
-    `</body></html>`
-  );
-  win.document.close();
+    `.pg.ls .wrap svg { max-height: 165mm; } .pg.pt .wrap svg { max-height: 250mm; }` +
+    `body.m-full .v-split, body.m-split .v-full { display: none; }` +
+    // on screen: no preview, only the two buttons; the diagram is there for printing only
+    `@media screen { .views { display: none; } }` +
+    `@media print { .noprint { display: none !important; } }` +
+    `.pick { position: fixed; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px; padding: 24px; }` +
+    `.pick .row { display: flex; gap: 22px; flex-wrap: wrap; justify-content: center; }` +
+    `.pick button { font: 600 22px Inter, 'Segoe UI', sans-serif; color: #fff; background: #3a7894; border: 0; ` +
+    `padding: 26px 52px; border-radius: 999px; cursor: pointer; ` +
+    `box-shadow: 0 6px 20px rgba(28,75,100,.22); transition: background .15s, transform .15s; }` +
+    `.pick button:hover { background: #326a83; transform: translateY(-1px); }` +
+    `</style></head><body class="m-full">` +
+    `<div class="pick noprint"><div class="row">` +
+    `<button type="button" data-m="full">Tam ölçüdə çap et</button>` +
+    `<button type="button" data-m="split">Səhifələrə bölərək çap et</button>` +
+    `</div></div>` +
+    `<div class="views"><div class="v-full">${full}</div><div class="v-split">${split}</div></div>` +
+    // a click picks the version and opens the print dialog right away
+    `<script>document.querySelectorAll('.pick button').forEach(function(b){b.onclick=function(){` +
+    `document.body.className='m-'+b.getAttribute('data-m');setTimeout(function(){window.print();},30);};});<\/script>` +
+    `</body></html>`;
+}
+
+// One diagram's sections, whole (split: false) or cut into pages (split: true).
+function diagramSections(process, { orientation, split }) {
+  const { pages, orientation: o } = buildPrintPages(process, { padding: 24, orientation, split });
+  const sub = process.subtitle ? `<span class="sub">· ${esc(process.subtitle)}</span>` : '';
+  return pages.map((svg, k) =>
+    `<section class="pg ${o === 'portrait' ? 'pt' : 'ls'}"><div class="hd"><h1>${esc(process.title || 'Diaqram')}</h1>${sub}` +
+    (pages.length > 1 ? `<span class="pno">Səhifə ${k + 1} / ${pages.length}</span>` : '') +
+    `</div><div class="wrap">${svg}</div></section>`).join('');
+}
+
+function openPrintPage(html, win) {
+  const w = win || window.open('', '_blank');
+  if (!w) { alert('PDF pəncərəsi açıla bilmədi. Brauzerin pop-up bloklamasını yoxlayın.'); return; }
+  w.document.open(); w.document.write(html); w.document.close();
+  try { w.focus(); } catch { /* ignore */ }
+}
+
+/** Çap et for one diagram: the print page with Bütöv / Səhifələrə böl. orientation: 'landscape' | 'portrait'. */
+export function exportDiagramToPdf(process, { orientation = 'landscape' } = {}) {
+  openPrintPage(printPageHtml({
+    title: process.title || 'Diaqram', orientation,
+    full: diagramSections(process, { orientation, split: false }),
+    split: diagramSections(process, { orientation, split: true })
+  }));
 }
 /* ============================ several diagrams ============================ */
 /** One JSON file holding several diagrams (e.g. a whole folder). */
@@ -327,42 +358,11 @@ export function exportDiagramsToJson(processes, { name = 'diaqramlar', group = '
   download(new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' }), `${safeName(name)}.json`);
 }
 
-/** One print window, one diagram per page -> "Save as PDF". */
-export function exportDiagramsToPdf(processes, { orientation = 'landscape', name = 'Diaqramlar', win: openedWin = null } = {}) {
-  const win = openedWin || window.open('', '_blank');
-  if (!win) {
-    alert('PDF pəncərəsi açıla bilmədi — brauzerin pop-up bloklamasını yoxlayın.');
-    return;
-  }
-  const pages = processes.map((p) => {
-    const { svg } = buildDiagramSvg(p, { padding: 24 });
-    const sub = p.subtitle ? `<span class="sub">${esc(p.subtitle)}</span>` : '';
-    return `<section class="pg"><div class="hd"><h1>${esc(p.title || 'Diaqram')}</h1>${sub}</div><div class="wrap">${svg}</div></section>`;
-  }).join('');
-  win.document.write(
-    `<!doctype html><html lang="az"><head><meta charset="utf-8"><title>${esc(name)}</title>` +
-    `<style>` +
-    `@page { size: A4 ${orientation}; margin: 12mm; }` +
-    `* { box-sizing: border-box; }` +
-    `body { margin: 0; font-family: 'Segoe UI', system-ui, sans-serif; color: #243f4f; }` +
-    `.pg { page-break-after: always; break-after: page; padding: 8px 0; }` +
-    `.pg:last-child { page-break-after: auto; break-after: auto; }` +
-    `.hd { display:flex; align-items:baseline; gap:8px; margin:0 0 10px; }` +
-    `.hd h1 { font-size: 16px; margin:0; }` +
-    `.hd .sub { font-size: 12px; color:#5b7280; }` +
-    `.wrap svg { width:100%; height:auto; max-height: ${orientation === 'portrait' ? '250mm' : '165mm'}; display:block; }` +
-    `@media print { .noprint { display:none !important; } }` +
-    `@media screen { .pg { border-bottom: 2px dashed #cbd5e1; margin: 0 16px 24px; } }` +
-    `.bar { position:sticky; top:0; display:flex; gap:8px; justify-content:flex-end; padding:10px 16px; background:#fff; z-index:2; }` +
-    `.bar span { margin-right:auto; font: 600 13px 'Segoe UI',sans-serif; color:#5b7280; align-self:center; }` +
-    `.bar button { font:600 13px 'Segoe UI',sans-serif; padding:8px 14px; border-radius:8px; border:1px solid #cbd5e1; background:#fff; cursor:pointer; }` +
-    `.bar button.p { background:#3a7894; color:#fff; border-color:#3a7894; }` +
-    `</style></head><body>` +
-    `<div class="bar noprint"><span>${esc(name)} · ${processes.length} diaqram</span><button class="p" onclick="window.print()">PDF kimi yadda saxla / Çap et</button>` +
-    `<button onclick="window.close()">Bağla</button></div>` +
-    pages +
-    `</body></html>`
-  );
-  win.document.close();
-  try { win.focus(); } catch { /* ignore */ }
+/** Several diagrams on one print page (one after another), with the same Bütöv / Səhifələrə böl pill. */
+export function exportDiagramsToPdf(processes, { orientation = 'landscape', name = 'Diaqramlar', win = null } = {}) {
+  openPrintPage(printPageHtml({
+    title: name, orientation,
+    full: processes.map(p => diagramSections(p, { orientation, split: false })).join(''),
+    split: processes.map(p => diagramSections(p, { orientation, split: true })).join('')
+  }), win);
 }

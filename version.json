@@ -1,12 +1,11 @@
 {
-  "version": "1.6.13",
-  "date": "2026-12-08",
+  "version": "1.7.7",
+  "date": "2026-12-12",
   "title": null,
   "notes": [
-    "Diaqramın adının yanında yeni ox düyməsi: həmin qovluğun bütün iş axışları nömrələri ilə açılır, birinə basıb dərhal keçin",
-    "Açıq olan diaqram işarələnir, çox iş axışı varsa axtarış da var",
-    "1.6.6-1.6.12-dəki hər şey də bu paketdədir: AI sənədləri, 5 + 5 cümlə, tam qısaltmalar, AI qovluğu, gediş kartı, fayl kartı"
+    "Çap səhifəsi: ancaq iki böyük düymə, ad və işarə yoxdur",
+    "1.6.6-1.7.6-dakı hər şey də bu paketdədir"
   ],
-  "installedAt": "2026-12-08T06:39:38.535Z",
+  "installedAt": "2026-12-11T22:30:54.288Z",
   "installedBy": "Developer"
 }
