@@ -1,11 +1,11 @@
 {
-  "version": "1.7.7",
+  "version": "1.7.8",
   "date": "2026-12-12",
   "title": null,
   "notes": [
-    "Çap səhifəsi: ancaq iki böyük düymə, ad və işarə yoxdur",
-    "1.6.6-1.7.6-dakı hər şey də bu paketdədir"
+    "Çap 1.7.4-dəki kimi: paneldə Bütöv / Səhifələrə böl, çap pəncərəsi dərhal açılır",
+    "1.6.6-1.7.7-dəki hər şey də bu paketdədir"
   ],
-  "installedAt": "2026-12-11T22:30:54.288Z",
+  "installedAt": "2026-12-11T23:45:54.134Z",
   "installedBy": "Developer"
 }

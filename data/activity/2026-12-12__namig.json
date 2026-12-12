@@ -1,10 +1,10 @@
 {
   "date": "2026-12-12",
   "username": "namig",
-  "minutes": 70,
+  "minutes": 81,
   "pages": {
-    "diagrams": 53,
-    "diagram": 17
+    "diagrams": 54,
+    "diagram": 27
   },
   "sessions": [
     {
@@ -54,6 +54,10 @@
     {
       "start": "2026-12-11T22:07:42.398Z",
       "end": "2026-12-11T22:08:42.398Z"
+    },
+    {
+      "start": "2026-12-11T23:33:51.767Z",
+      "end": "2026-12-11T23:47:02.466Z"
     }
   ],
   "events": [
@@ -68,9 +72,15 @@
       "type": "close",
       "ip": "172.25.50.121",
       "device": "Chrome, Windows"
+    },
+    {
+      "t": "2026-12-11T23:34:43.956Z",
+      "type": "open",
+      "ip": "172.25.49.65",
+      "device": "Chrome, Windows"
     }
   ],
-  "lastMinute": 29950448,
+  "lastMinute": 29950547,
   "name": "Namig Naghiyev",
   "role": "admin"
 }
