@@ -11,8 +11,9 @@ import {
   readVersion, makePlan, savePending, readPending, discardPending, readStatus, readHistory,
   startInstall, startRollback, isVercel, supervised, isRunning
 } from '../services/updater.js';
-import { forUser, switchUser, setAuto, listUi, enabled as uiEnabled } from '../services/uiVersions.js';
+import { forUser, switchUser, setAuto, listUi, setDraft, clearStaleDrafts, enabled as uiEnabled } from '../services/uiVersions.js';
 import { githubInfo, saveGithubConfig, pushToGithub } from '../services/githubPush.js';
+import { getFile, putFile } from '../services/store.js';
 
 const router = Router();
 const bootedAt = new Date().toISOString();
@@ -75,7 +76,7 @@ router.get('/update', wrap(async (_req, res) => {
     pid: process.pid,
     pending, status, history,
     running: isRunning(),
-    interfaces: uiEnabled() ? listUi().map(v => ({ version: v.version, date: v.date, legacy: !!v.legacy })) : []
+    interfaces: uiEnabled() ? listUi().map(v => ({ version: v.version, date: v.date, legacy: !!v.legacy, draft: !!v.draft })) : []
   });
 }));
 
@@ -113,6 +114,62 @@ router.get('/update/status', wrap(async (_req, res) => {
 router.post('/update/rollback', wrap(async (req, res) => {
   res.json(await startRollback(req.user?.username));
 }));
+
+/* Self-check results, one per interface version (the developer's browser runs the checks after a
+ * new version is opened and sends the summary here; see frontend/src/selfcheck/).
+ *   GET  /selfcheck            { results: { <version>: { total, ok, warn, fail, ms, at, problems[] } } }
+ *   POST /selfcheck  {...}     keep this version's result (the newest 15 versions are kept) */
+const SELFCHECK = () => `${(process.env.DATA_PATH || 'data').replace(/^\/|\/$/g, '')}/system/selfcheck.json`;
+router.get('/selfcheck', wrap(async (_req, res) => {
+  res.setHeader('Cache-Control', 'no-store');
+  const doc = (await getFile(SELFCHECK()).catch(() => null))?.content;
+  res.json({ results: doc?.results || {} });
+}));
+router.post('/selfcheck', express.json({ limit: '2mb' }), wrap(async (req, res) => {
+  if (!req.user?.dev) return res.status(403).json({ error: 'Yalnız developer' });
+  const b = req.body || {};
+  const v = String(b.version || '').slice(0, 40);
+  if (!v) return res.status(400).json({ error: 'Versiya yoxdur.' });
+  const num = x => Math.max(0, Math.round(Number(x) || 0));
+  const entry = {
+    version: v, at: new Date().toISOString(), ms: num(b.ms), total: num(b.total), ok: num(b.ok), warn: num(b.warn), fail: num(b.fail), groups: num(b.groups),
+    by: req.user.username,
+    problems: (Array.isArray(b.problems) ? b.problems : []).slice(0, 400).map(p => ({
+      group: String(p.group || '').slice(0, 200), name: String(p.name || '').slice(0, 200),
+      status: p.status === 'warn' ? 'warn' : 'fail', detail: String(p.detail || '').slice(0, 400)
+    }))
+  };
+  const doc = (await getFile(SELFCHECK()).catch(() => null))?.content || {};
+  const results = { ...(doc.results || {}), [v]: entry };
+  const keep = Object.values(results).sort((a, c) => String(c.at).localeCompare(String(a.at))).slice(0, 15);
+  await putFile(SELFCHECK(), { results: Object.fromEntries(keep.map(r => [r.version, r])), updatedAt: new Date().toISOString() });
+  res.json({ ok: true });
+}));
+
+/* Test versions: a newly installed interface is only the developer's until he decides.
+ *   POST /update/publish { version }  everyone moves to it (their 10 s countdown)
+ *   POST /update/cancel  { version }  it is undone: the files of the version before come back
+ *                                     (server files included) and the test interface is removed */
+router.post('/update/publish', express.json({ limit: '10kb' }), wrap(async (req, res) => {
+  const v = String(req.body?.version || '');
+  const hit = listUi().find(x => x.version === v);
+  if (!hit) return res.status(404).json({ error: 'Bu versiya serverdə yoxdur.' });
+  if (!hit.draft) { clearStaleDrafts(); return res.json({ ok: true, already: true }); }
+  setDraft(v, false);
+  clearStaleDrafts();   // older test versions are out of date now
+  res.json({ ok: true });
+}));
+router.post('/update/cancel', express.json({ limit: '10kb' }), wrap(async (req, res) => {
+  const v = String(req.body?.version || '');
+  const hit = listUi().find(x => x.version === v);
+  if (!hit?.draft) return res.status(400).json({ error: 'Bu versiya test rejimində deyil.' });
+  const last = (await readHistory()).find(h => !h.rolledBack && h.backup);
+  if (!last || last.version !== v) return res.status(400).json({ error: 'Ancaq ən son quraşdırılan test versiyası ləğv edilə bilər.' });
+  res.json(await startRollback(req.user?.username));
+}));
+
+// leftovers from before 1.8.7: an old test version under a released one
+try { if (uiEnabled()) clearStaleDrafts(); } catch { /* not fatal */ }
 
 export default router;
 

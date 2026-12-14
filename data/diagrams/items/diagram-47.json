@@ -21,48 +21,48 @@
       "id": "lane-1790584016327",
       "label": "XİAN ALM Operation & RFQ team",
       "y": 340,
-      "h": 700
+      "h": 730
     },
     {
       "id": "lane-1790584068097",
       "label": "XİAN ALM Management",
-      "y": 1040,
+      "y": 1070,
       "h": 160
     },
     {
       "id": "lane-1790589890990",
       "label": "XİAN ALM Finance team",
-      "y": 1200,
+      "y": 1230,
       "h": 160
     },
     {
       "id": "lane-1790589974742",
       "label": "ALM Hüquq Dep.",
-      "y": 1360,
+      "y": 1390,
       "h": 160
     },
     {
       "id": "lane-1790589986997",
       "label": "Vendor Konteyner şrikəti",
-      "y": 1520,
+      "y": 1550,
       "h": 160
     },
     {
       "id": "lane-1790589997797",
       "label": "Vendor Daxili Daşıma xidməti",
-      "y": 1680,
+      "y": 1710,
       "h": 160
     },
     {
       "id": "lane-1790590008046",
       "label": "Göndərən tərəf şirkət",
-      "y": 1840,
+      "y": 1870,
       "h": 160
     },
     {
       "id": "lane-1790590024222",
       "label": "XİAN Port",
-      "y": 2000,
+      "y": 2030,
       "h": 160
     }
   ],
@@ -126,7 +126,7 @@
           }
         ],
         "risks": [
-          "Fuad "
+          "Fuad  Əhmədov"
         ]
       }
     },
@@ -138,7 +138,7 @@
       "y": 470,
       "laneId": "lane-1790584016327",
       "w": 250,
-      "h": 80,
+      "h": 100,
       "text": "Sorğunun email üzərindən qəbul edilməsi və proqramda Reference nömrəsinin verilməsi",
       "info": {
         "general": [
@@ -159,7 +159,7 @@
         ],
         "risksTitle": "İşin icrasına nəzarət edən şəxs",
         "risks": [
-          "Fuad "
+          "Fuad  Əhmədov"
         ]
       }
     },
@@ -192,7 +192,7 @@
         ],
         "risksTitle": "İşin icrasına nəzarət edən şəxs",
         "risks": [
-          "Fuad"
+          "Fuad  Əhmədov"
         ]
       }
     },
@@ -225,7 +225,7 @@
           }
         ],
         "risks": [
-          "Fuad"
+          "Fuad  Əhmədov"
         ]
       }
     },
@@ -237,7 +237,7 @@
       "y": 880,
       "laneId": "lane-1790584016327",
       "w": 290,
-      "h": 140,
+      "h": 170,
       "text": "XİAN Absheron dəmir yolu xidməti /\nYükləmə boşaltma xidməti /\nKonteyner alış xidməti /\nDaxili daşıma xidməti /\nGömrük əməliyyatları xidməti /\nSifariş tələbinə uyğun digər xidmətlər\n",
       "info": {
         "general": [
@@ -274,7 +274,7 @@
         ],
         "risksTitle": "İşin icrasına nəzarət edən şəxs",
         "risks": [
-          "Fuad"
+          "Fuad  Əhmədov"
         ]
       }
     },
@@ -307,7 +307,7 @@
         "generalTitle": "İşi birbaşa icra edən əməkdaş",
         "risksTitle": "İşin icrasına nəzarət edən şəxs",
         "risks": [
-          "Fuad"
+          "Fuad  Əhmədov"
         ]
       }
     },
@@ -366,7 +366,7 @@
       "y": 60,
       "laneId": "lane-1790583984777",
       "w": 330,
-      "h": 70,
+      "h": 80,
       "text": "Sifarişin təsdiqi ilə bağlı emailin XİAN Absherona göndərilməsi",
       "info": {
         "general": [
@@ -404,7 +404,7 @@
         "generalTitle": "İşi birbaşa icra edən əməkdaş",
         "risksTitle": "İşin icrasına nəzarət edən şəxs",
         "risks": [
-          "Fuad"
+          "Fuad  Əhmədov"
         ]
       }
     },
@@ -437,7 +437,7 @@
         "generalTitle": "İşi birbaşa icra edən əməkdaş",
         "risksTitle": "İşin icrasına nəzarət edən şəxs",
         "risks": [
-          "Fuad"
+          "Fuad  Əhmədov"
         ]
       }
     },
@@ -470,7 +470,7 @@
           }
         ],
         "risks": [
-          "Fuad "
+          "Fuad  Əhmədov"
         ]
       }
     },
@@ -499,7 +499,7 @@
       "y": 610,
       "laneId": "lane-1790584016327",
       "w": 320,
-      "h": 70,
+      "h": 80,
       "text": "Burada əməliiyatlar daha öncə yaradılmış əməiyyat qrupu tərəfindən burada aparılır",
       "info": {
         "general": [
@@ -536,7 +536,7 @@
           }
         ],
         "risks": [
-          "Fuad"
+          "Fuad  Əhmədov"
         ]
       }
     },
@@ -548,7 +548,7 @@
       "y": 360,
       "laneId": "lane-1790584016327",
       "w": 330,
-      "h": 70,
+      "h": 80,
       "text": "Malın yüklənilməsi üçün Müştəri tərəfindən ödənişin olub-olmamasının yoxlanması",
       "info": {
         "general": [
@@ -569,7 +569,7 @@
           }
         ],
         "risks": [
-          "Fuad "
+          "Fuad  Əhmədov"
         ]
       }
     },
@@ -578,10 +578,10 @@
       "type": "rect",
       "style": "solid",
       "x": 1750,
-      "y": 1070,
+      "y": 1100,
       "laneId": "lane-1790584068097",
       "w": 330,
-      "h": 80,
+      "h": 100,
       "text": "Subpodratçılarla (konteyner alışı və daxili daşıma xidmətləri) müqavilə şərtlərinin razılaşdırılması",
       "info": {
         "general": [
@@ -602,7 +602,7 @@
         ],
         "risksTitle": "İşin icrasına nəzarət edən şəxs",
         "risks": [
-          "Fuad"
+          "Fuad  Əhmədov"
         ]
       }
     },
@@ -614,7 +614,7 @@
       "y": 360,
       "laneId": "lane-1790584016327",
       "w": 330,
-      "h": 70,
+      "h": 80,
       "text": "Subpodratçılarla şablon müqavilə üzərindən müqavilə formasının hazırlanması.",
       "info": {
         "general": [
@@ -635,7 +635,7 @@
         ],
         "risksTitle": "İşin icrasına nəzarət edən şəxs",
         "risks": [
-          "Fuad"
+          "Fuad  Əhmədov"
         ]
       }
     },
@@ -644,14 +644,14 @@
       "type": "rect",
       "style": "solid",
       "x": 2170,
-      "y": 1070,
+      "y": 1100,
       "laneId": "lane-1790584068097",
       "w": 350,
-      "h": 80,
+      "h": 100,
       "text": "Subpodratçılar üçün hazırlanmış müqavilə formasına müvafiq maliyyə yönümlü rəyin verilməsi",
       "info": {
         "general": [
-          "Wenrui/Fuad \n"
+          "Wenrui / Fuad  Əhmədov"
         ],
         "generalTitle": "İşi birbaşa icra edən əməkdaş",
         "sections": [
@@ -668,7 +668,7 @@
         ],
         "risksTitle": "İşin icrasına nəzarət edən şəxs",
         "risks": [
-          "Fuad "
+          "Fuad  Əhmədov"
         ]
       }
     },
@@ -677,7 +677,7 @@
       "type": "rect",
       "style": "solid",
       "x": 2640,
-      "y": 1400,
+      "y": 1430,
       "laneId": "lane-1790589974742",
       "w": 280,
       "h": 70,
@@ -694,14 +694,14 @@
       "type": "rect",
       "style": "solid",
       "x": 2640.4761904761904,
-      "y": 1070,
+      "y": 1100,
       "laneId": "lane-1790584068097",
       "w": 280,
       "h": 70,
       "text": "Müqavilənin XİAN ABSHERON adından təsdiqlənməsi",
       "info": {
         "general": [
-          "Fuad \n"
+          "Fuad  Əhmədov"
         ],
         "generalTitle": "İşi birbaşa icra edən əməkdaş",
         "risksTitle": "İşin icrasına nəzarət edən şəxs",
@@ -751,7 +751,7 @@
       "y": 370,
       "laneId": "lane-1790584016327",
       "w": 330,
-      "h": 70,
+      "h": 80,
       "text": "Subpodratçı ilə Daxili daşıma xidmətinin alışı ilə bağlı razılığın əldə edilməsi",
       "info": {
         "general": [
@@ -784,7 +784,7 @@
       "y": 560,
       "laneId": "lane-1790584016327",
       "w": 330,
-      "h": 80,
+      "h": 120,
       "text": "Daxili daşıma xidmətinin yönləndirilməsi, yükləmə prosesi ilə bağlı XİAN SƏTƏM tələblərinin sürücüyə ötürülməsi",
       "info": {
         "general": [
@@ -814,10 +814,10 @@
       "type": "rect",
       "style": "solid",
       "x": 3380,
-      "y": 1720,
+      "y": 1750,
       "laneId": "lane-1790589997797",
       "w": 300,
-      "h": 80,
+      "h": 100,
       "text": "Daxili daşıma xidmətinin konteyneri təhvil alması üçün Konteyner satışı şirkətinə yaxınlaşması",
       "info": {
         "general": [
@@ -847,10 +847,10 @@
       "type": "rect",
       "style": "solid",
       "x": 3730,
-      "y": 1720,
+      "y": 1750,
       "laneId": "lane-1790589997797",
       "w": 320,
-      "h": 80,
+      "h": 100,
       "text": "Sürücüsünün konteynerin vəziyyəti ilə bağlı Xian operation komandasına məlumatın verilməsi",
       "info": {
         "general": [
@@ -913,7 +913,7 @@
       "type": "rect",
       "style": "solid",
       "x": 4080,
-      "y": 1720,
+      "y": 1750,
       "laneId": "lane-1790589997797",
       "w": 360,
       "h": 70,
@@ -947,10 +947,10 @@
       "type": "rect",
       "style": "solid",
       "x": 4085,
-      "y": 1880,
+      "y": 1910,
       "laneId": "lane-1790590008046",
       "w": 350,
-      "h": 70,
+      "h": 80,
       "text": "Yükün XİAN Port SƏTƏM tələblərinə uyğun konteynerə yüklənməsi",
       "info": {
         "general": [
@@ -980,7 +980,7 @@
       "type": "rect",
       "style": "solid",
       "x": 4490,
-      "y": 1720,
+      "y": 1750,
       "laneId": "lane-1790589997797",
       "w": 270,
       "h": 70,
@@ -1013,7 +1013,7 @@
       "type": "rect",
       "style": "solid",
       "x": 4760,
-      "y": 2050,
+      "y": 2080,
       "laneId": "lane-1790590024222",
       "w": 260,
       "h": 80,
@@ -1078,7 +1078,7 @@
       "type": "rect",
       "style": "solid",
       "x": 5310,
-      "y": 1880,
+      "y": 1910,
       "laneId": "lane-1790590008046",
       "w": 270,
       "h": 70,
@@ -1099,7 +1099,7 @@
       "type": "rect",
       "style": "solid",
       "x": 5310,
-      "y": 2060,
+      "y": 2090,
       "laneId": "lane-1790590024222",
       "w": 270,
       "h": 70,
@@ -1124,7 +1124,7 @@
       "y": 370,
       "laneId": "lane-1790584016327",
       "w": 270,
-      "h": 70,
+      "h": 80,
       "text": "ETD çıxış tarixinə uyğun yükün XİAN Limanından yola salınması",
       "info": {
         "general": [
@@ -1178,7 +1178,7 @@
         ],
         "risksTitle": "İşin icrasına nəzarət edən şəxs",
         "risks": [
-          "Fuad/Elmin"
+          "Fuad  Əhmədov / Elmin"
         ]
       }
     },
@@ -1211,7 +1211,7 @@
         ],
         "risksTitle": "İşin icrasına nəzarət edən şəxs",
         "risks": [
-          "Fuad "
+          "Fuad  Əhmədov"
         ]
       }
     },
@@ -1244,7 +1244,7 @@
           }
         ],
         "risks": [
-          "Fuad/Elmin"
+          "Fuad  Əhmədov / Elmin"
         ]
       }
     },
@@ -1253,7 +1253,7 @@
       "type": "rect",
       "style": "solid",
       "x": 5710,
-      "y": 1240,
+      "y": 1270,
       "laneId": "lane-1790589890990",
       "w": 230,
       "h": 70,
@@ -1265,7 +1265,7 @@
         "generalTitle": "İşi birbaşa icra edən əməkdaş",
         "risksTitle": "İşin icrasına nəzarət edən şəxs",
         "risks": [
-          "Fuad"
+          "Fuad  Əhmədov"
         ]
       }
     },
@@ -1296,7 +1296,7 @@
           }
         ],
         "risks": [
-          "Fuad"
+          "Fuad  Əhmədov"
         ],
         "risksTitle": "İşin icrasına nəzarət edən şəxs",
         "generalTitle": "İşi birbaşa icra edən əməkdaş"
@@ -1555,23 +1555,6 @@
       "e": "top"
     },
     {
-      "from": 35,
-      "to": 36,
-      "s": "right",
-      "e": "left",
-      "via": [
-        {
-          "x": 5644,
-          "y": 2095
-        },
-        {
-          "x": 5644,
-          "y": 405
-        }
-      ],
-      "viaHand": true
-    },
-    {
       "from": 36,
       "to": 37,
       "s": "bottom",
@@ -1612,6 +1595,31 @@
       "to": 43,
       "s": "right",
       "e": "left"
+    },
+    {
+      "from": 35,
+      "to": 36,
+      "s": "right",
+      "e": "left",
+      "via": [
+        {
+          "x": 5626,
+          "y": 2125
+        },
+        {
+          "x": 5626,
+          "y": 456
+        },
+        {
+          "x": 5626,
+          "y": 456
+        },
+        {
+          "x": 5626,
+          "y": 410
+        }
+      ],
+      "viaHand": true
     }
   ]
 }

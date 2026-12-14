@@ -10,7 +10,7 @@ import { createPortal } from 'react-dom';
 import {
   X, UploadCloud, Check, Loader2, AlertTriangle, RotateCcw, ChevronDown, FileCode2,
   MonitorCog, Server, PackageCheck, CircleDot, History, RefreshCw, Sparkles, Bell, Send,
-  GitCommitHorizontal, ExternalLink
+  GitCommitHorizontal, ExternalLink, FlaskConical, ListChecks
 } from 'lucide-react';
 import { systemApi } from '../api/systemClient.js';
 
@@ -94,6 +94,17 @@ async function switchTo(version) {
 /* ------------------------------------------------------------------ */
 const STATE_DONE = s => s === 'done';
 
+function verNewer(a, b) {
+  const pa = String(a).split(/[.-]/), pb = String(b).split(/[.-]/);
+  for (let i = 0; i < Math.max(pa.length, pb.length); i++) {
+    const x = pa[i] ?? '0', y = pb[i] ?? '0';
+    const nx = Number(x), ny = Number(y);
+    if (!Number.isNaN(nx) && !Number.isNaN(ny)) { if (nx !== ny) return nx > ny; }
+    else if (x !== y) return x > y;
+  }
+  return false;
+}
+
 export default function UpdateCenter({ initial, onClose }) {
   const [info, setInfo] = useState(initial);
   const [status, setStatus] = useState(initial?.status || null);
@@ -103,6 +114,7 @@ export default function UpdateCenter({ initial, onClose }) {
   const [showFiles, setShowFiles] = useState(false);
   const [showLog, setShowLog] = useState(false);
   const [confirmRollback, setConfirmRollback] = useState(false);
+  const [confirmTest, setConfirmTest] = useState(null);   // 'cancel' while asking
   const fileRef = useRef(null);
   const bootRef = useRef(initial?.bootedAt || null);
 
@@ -189,6 +201,35 @@ export default function UpdateCenter({ initial, onClose }) {
     } catch (e) { setError(e.message); }
   }
 
+  // self-check results per version (frontend/src/selfcheck)
+  const [checks, setChecks] = useState({});
+  useEffect(() => {
+    const load = () => systemApi.selfChecks().then(r => setChecks(r?.results || {})).catch(() => {});
+    load();
+    window.addEventListener('mp-selfcheck-done', load);
+    return () => window.removeEventListener('mp-selfcheck-done', load);
+  }, []);
+
+  // a test version: installed, but only the developer has it until "Yayımla"
+  // (only a test version NEWER than the newest released one: an older one is out of date)
+  const publicUi = (info?.interfaces || []).find(v => !v.draft);
+  const testUi = (info?.interfaces || []).find(v => v.draft && (!publicUi || verNewer(v.version, publicUi.version)));
+  async function publishTest() {
+    if (!testUi) return;
+    setError('');
+    try { await systemApi.publish(testUi.version); setConfirmTest(null); await reload(); } catch (e) { setError(e.message); }
+  }
+  async function cancelTest() {
+    if (!testUi) return;
+    setError('');
+    try {
+      bootRef.current = (await systemApi.version().catch(() => null))?.bootedAt || bootRef.current;
+      const st = await systemApi.cancelTest(testUi.version);
+      setConfirmTest(null);
+      setStatus(st); setWatching(true);
+    } catch (e) { setError(e.message); }
+  }
+
   const cur = info?.current || { version: '?' };
   const pending = info?.pending;
   const lastInstalled = (info?.history || []).find(h => !h.rolledBack);
@@ -240,6 +281,46 @@ export default function UpdateCenter({ initial, onClose }) {
         {!info.supervised && (
           <p className="upd-note"><AlertTriangle size={14} /> Server köhnə qaydada işləyir. Bu versiyanı quraşdırdıqdan sonra xidməti bir dəfə əl ilə yenidən başladın; ondan sonra yeniləmələr dayanmadan quraşdırılacaq.</p>
         )}
+        {testUi && (
+          <div className="upd-section upd-test">
+            <h4 className="upd-h"><FlaskConical size={14} /> Test rejimində: {testUi.version}</h4>
+            <p className="upd-muted">
+              Bu versiyanın ekranı hələlik ancaq sizdədir. Digər istifadəçilər {publicUi ? `${publicUi.version} versiyasında` : 'əvvəlki versiyada'} qalır.
+              Yoxladıqdan sonra <b>Yayımla</b> basın, hamı keçsin. Bəyənməsəniz <b>Ləğv et</b>: əvvəlki versiya qaytarılır.
+              Server tərəfindəki dəyişikliklər (AI, yadda saxlama və s.) quraşdırılan kimi hamıda işləyir.
+            </p>
+            {(() => {
+              const c = checks[testUi.version];
+              if (!c) return <div className="upd-sc none"><ListChecks size={14} /> Hələ yoxlanmayıb: yeni ekranı açanda özü yoxlanacaq.</div>;
+              const cls = c.fail ? 'bad' : c.warn ? 'meh' : 'good';
+              return (
+                <div className={`upd-sc ${cls}`}>
+                  <ListChecks size={14} />
+                  {c.fail ? `Yoxlama: ${c.fail} xəta, ${c.ok} işləyir` : `Yoxlama: ${c.total} yoxlamanın hamısı işləyir${c.warn ? ` (${c.warn} qeyd)` : ''}`}
+                  <button type="button" onClick={() => window.dispatchEvent(new CustomEvent('mp-selfcheck-open', { detail: { version: testUi.version } }))}>Ətraflı</button>
+                </div>
+              );
+            })()}
+            {confirmTest === 'cancel' ? (
+              <div className="upd-confirm">
+                <span>{testUi.version} ləğv edilsin və {lastInstalled?.from || 'əvvəlki'} versiyası qaytarılsın? Data (diaqramlar, hesabat) dəyişmir.</span>
+                <div>
+                  <button type="button" className="upd-btn ghost" onClick={() => setConfirmTest(null)}>Xeyr</button>
+                  <button type="button" className="upd-btn primary danger" onClick={cancelTest}>Bəli, ləğv et</button>
+                </div>
+              </div>
+            ) : (
+              <div className="upd-test-actions">
+                <button type="button" className="upd-btn ghost danger" onClick={() => setConfirmTest('cancel')}>
+                  <RotateCcw size={14} /> Ləğv et
+                </button>
+                <button type="button" className="upd-btn primary" onClick={publishTest}>
+                  <Send size={14} /> Yayımla
+                </button>
+              </div>
+            )}
+          </div>
+        )}
         <GithubSection />
         {(info.history || []).length > 0 && (
           <div className="upd-section">
@@ -253,7 +334,7 @@ export default function UpdateCenter({ initial, onClose }) {
                 </li>
               ))}
             </ul>
-            {lastInstalled && !confirmRollback && (
+            {lastInstalled && !confirmRollback && !testUi && (
               <button type="button" className="upd-btn ghost danger" onClick={() => setConfirmRollback(true)}>
                 <RotateCcw size={14} /> {lastInstalled.from} versiyasına qayıt
               </button>
@@ -519,7 +600,7 @@ function Progress({ status, showLog, setShowLog }) {
       {ok && status.manualRestart && (
         <p className="upd-note"><AlertTriangle size={14} /> Fayllar quraşdırıldı. Server kodu dəyişdiyi üçün xidməti bir dəfə yenidən başladın: net stop MapsPanel, sonra net start MapsPanel.</p>
       )}
-      {ok && !status.manualRestart && !status.rollback && <p className="upd-muted">Hazırdır. Digər istifadəçilərdə zəng çıxacaq və hər kəs istədiyi vaxt keçəcək. Öz ekranınız üçün aşağıdakı düyməni basın.</p>}
+      {ok && !status.manualRestart && !status.rollback && <p className="upd-muted">Hazırdır. Yeni ekran <b>test rejimindədir</b>: hələlik ancaq sizdədir, digər istifadəçilər əvvəlki versiyada qalır. Öz ekranınız üçün aşağıdakı düyməni basın, yoxlayın, sonra bu pəncərədə <b>Yayımla</b> və ya <b>Ləğv et</b> seçin.</p>}
       {ok && status.rollback && <p className="upd-muted">Hazırdır. Geri alınan versiyada olanlar avtomatik olaraq qalan ən yeni versiyaya keçir.</p>}
       {failed && (
         <div className="upd-error"><AlertTriangle size={15} /><span>{status.error}{status.rolledBack ? ' Əvvəlki fayllar geri qaytarıldı, panel köhnə versiya ilə işləyir.' : ''}</span></div>
@@ -623,11 +704,7 @@ export function HubAccount() {
     await notice.refresh();
     setTimeout(() => setChecking(false), 400);
   }
-  async function toggleAuto() {
-    setErr('');
-    try { await systemApi.setMyAuto(!n.auto); await notice.refresh(); }
-    catch (e) { setErr(e.message); }
-  }
+
 
   const dev = isDev();
   const chip = (
@@ -670,15 +747,8 @@ export function HubAccount() {
                 <span className="upd-hero-sub">{enabled ? 'Yeni versiya çıxanda burada görünəcək.' : 'Bu serverdə versiya yeniləmələri yoxdur.'}</span>
               </>
             )}
-            {enabled && (
-              <button type="button" className="upd-auto" role="switch" aria-checked={!!n.auto} onClick={toggleAuto}>
-                <span className="upd-auto-text">
-                  <b>Avtomatik yenilə</b>
-                  <span>Yeni versiya çıxanda 10 saniyəlik geri sayımdan sonra özü keçir</span>
-                </span>
-                <span className={`notif-switch ${n.auto ? 'on' : ''}`}><i /></span>
-              </button>
-            )}
+            {/* no "Avtomatik yenilə" switch: everyone else updates by itself anyway, and the developer
+                moves with "Yenilə" here or "Mənim ekranımı yenilə" after an install */}
             {err && <p className="upd-muted small" style={{ color: 'var(--danger)' }}>{err}</p>}
             <div className="upd-bell-actions">
               {enabled && (
@@ -701,7 +771,7 @@ export function HubAccount() {
 
 /**
  * Anywhere in the app, when a new version appears:
- *   admins and users (always): a 10 second countdown, then the page updates by itself.
+ *   admins and users (always): a 60 second countdown, then the page updates by itself.
  *     No version numbers. "Sonra" lets them finish their work: the site is then
  *     already updated the next time it is opened (syncMyInterface).
  *   developer: only with "Avtomatik yenilə" on; "Ləğv et" skips that version for
@@ -724,7 +794,7 @@ export function AutoUpdater() {
 
   useEffect(() => {
     if (!active) { setLeft(null); return; }
-    setLeft(10);
+    setLeft(60);   // 60 s before the page reloads itself (owner's wish; was 10)
     const t = setInterval(() => setLeft(s => (s == null ? s : s - 1)), 1000);
     return () => clearInterval(t);
   }, [active, target]);

@@ -1,0 +1,81 @@
+// MentionBox.jsx: the comment text box. Typing "@" opens the list of people (login names);
+// "@k" narrows it to names starting with k. ↑ ↓ to move, Enter / Tab to pick, Esc to close the list.
+import { useEffect, useRef, useState } from 'react';
+
+const TOKEN = /(^|\s)@([\w.-]*)$/;
+
+/** the @logins in a text that belong to real people (each once) */
+export function mentionsOf(text, people) {
+  const out = [];
+  for (const m of String(text || '').matchAll(/@([\w.-]{2,32})/g)) {
+    const t = m[1].toLowerCase().replace(/[._-]+$/, '');
+    const p = people.find(x => x.username.toLowerCase() === t);
+    if (p && !out.includes(p)) out.push(p);
+  }
+  return out;
+}
+
+export default function MentionBox({ value, onChange, onSubmit, onEscape, people, placeholder, rows = 2, autoFocus, className }) {
+  const ref = useRef(null);
+  const [q, setQ] = useState(null);      // the "@..." being typed, or null
+  const [hi, setHi] = useState(0);
+
+  const list = q == null ? [] : people.filter(p => {
+    const s = q.toLowerCase();
+    return !s || p.username.toLowerCase().startsWith(s) || String(p.name || '').toLowerCase().split(/\s+/).some(w => w.startsWith(s));
+  }).slice(0, 8);
+  useEffect(() => { setHi(0); }, [q]);
+
+  const look = (el) => {
+    const m = TOKEN.exec(el.value.slice(0, el.selectionStart));
+    setQ(m ? m[2] : null);
+  };
+  const pick = (p) => {
+    const el = ref.current;
+    const at = el.selectionStart;
+    const before = el.value.slice(0, at).replace(TOKEN, (all, sp) => `${sp}@${p.username} `);
+    const next = before + el.value.slice(at);
+    onChange(next);
+    setQ(null);
+    requestAnimationFrame(() => { el.focus(); el.setSelectionRange(before.length, before.length); });
+  };
+
+  return (
+    <div className={`cm-mbox ${className || ''}`}>
+      <textarea
+        ref={ref}
+        autoFocus={autoFocus} rows={rows} maxLength={2000} placeholder={placeholder}
+        value={value}
+        onChange={e => { onChange(e.target.value); look(e.target); }}
+        onClick={e => look(e.target)}
+        onBlur={() => setTimeout(() => setQ(null), 150)}
+        onKeyDown={e => {
+          e.stopPropagation();
+          if (list.length) {
+            if (e.key === 'ArrowDown') { e.preventDefault(); setHi(i => (i + 1) % list.length); return; }
+            if (e.key === 'ArrowUp') { e.preventDefault(); setHi(i => (i - 1 + list.length) % list.length); return; }
+            if (e.key === 'Enter' || e.key === 'Tab') { e.preventDefault(); pick(list[hi]); return; }
+            if (e.key === 'Escape') { e.preventDefault(); setQ(null); return; }
+          }
+          if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); onSubmit(); }
+          if (e.key === 'Escape') onEscape();
+        }}
+        onKeyUp={e => { if (['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(e.key)) look(e.target); }}
+      />
+      {q != null && (
+        <div className="cm-mlist" role="listbox" aria-label="Kimə">
+          {list.length ? list.map((p, i) => (
+            <button
+              key={p.username} type="button" role="option" aria-selected={i === hi}
+              className={i === hi ? 'on' : ''}
+              onMouseDown={e => { e.preventDefault(); pick(p); }}
+              onMouseEnter={() => setHi(i)}
+            >
+              <b>@{p.username}</b><span>{p.name}</span>
+            </button>
+          )) : <div className="cm-mnone">Belə ad yoxdur</div>}
+        </div>
+      )}
+    </div>
+  );
+}

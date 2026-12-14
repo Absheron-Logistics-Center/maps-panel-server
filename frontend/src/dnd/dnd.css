@@ -1,0 +1,21 @@
+/* the row in hand: solid, lifted, follows the pointer (dragLift.js) */
+.dnd-hand {
+  position: fixed !important; z-index: 2147483000; pointer-events: none !important;
+  opacity: 1 !important; box-sizing: border-box;
+  background: var(--surface, #fff);
+  box-shadow: 0 22px 48px rgba(20, 40, 70, .22), 0 6px 14px rgba(20, 40, 70, .12) !important;
+  outline: 1px solid color-mix(in srgb, var(--accent, #3a7894) 35%, transparent);
+  transition: none !important; animation: none !important;
+  will-change: transform; transform-origin: 0 0;
+}
+body.dnd-active, body.dnd-active * { cursor: grabbing !important; }
+/* where it came from: an empty dashed gap of the same size */
+.dnd-lifted { position: relative; }
+.dnd-lifted > * { visibility: hidden; }
+.dnd-lifted::after {
+  content: ''; position: absolute; inset: 0; pointer-events: none;
+  border: 2px dashed color-mix(in srgb, var(--accent, #3a7894) 55%, transparent);
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--accent, #3a7894) 6%, transparent);
+}
+.dnd-lifted { background: transparent !important; box-shadow: none !important; border-color: transparent !important; }

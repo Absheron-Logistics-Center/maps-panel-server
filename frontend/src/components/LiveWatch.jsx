@@ -6,7 +6,7 @@
 // watches at once and silently. Transport: backend/routes/presence.js (/watch, /rr).
 import { useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
-import { X, Loader2, MonitorPlay } from 'lucide-react';
+import { X, Loader2, MonitorPlay, UserX } from 'lucide-react';
 import { getToken } from '../api/client.js';
 import 'rrweb/dist/style.css';
 
@@ -27,6 +27,11 @@ export default function LiveWatch({ target, myCid, onClose }) {
   const stage = useRef(null);
   const [state, setState] = useState('connecting');   // connecting | asking | live | gone | error
   const [error, setError] = useState('');
+  // when it ended (the person left, stopped it or said no): shown on the card
+  const [endedAt, setEndedAt] = useState('');
+  useEffect(() => {
+    if (state === 'gone' || state === 'error') setEndedAt(new Date().toLocaleTimeString('az-AZ', { hour: '2-digit', minute: '2-digit' }));
+  }, [state]);
   const [size, setSize] = useState(null);             // their screen size
 
   useEffect(() => {
@@ -151,11 +156,20 @@ export default function LiveWatch({ target, myCid, onClose }) {
           <button type="button" className="upd-x" onClick={onClose} aria-label="Bağla"><X size={17} /></button>
         </div>
         <div className="lw-host" ref={host}>
-          {state !== 'live' && (
+          {(state === 'gone' || state === 'error') && (
+            // the person left (or it ended): a clear card over their last picture, with the time
+            <div className="lw-end" role="alert">
+              <div className="lw-end-card">
+                <span className="lw-end-icon" style={{ '--pc': target.color || '#3b6f8c' }}><UserX size={22} /></span>
+                <b>{state === 'gone' ? `${target.name} paneldən çıxdı` : error}</b>
+                <span>{endedAt ? `Saat ${endedAt}` : ''}{state === 'gone' ? ' · arxada son görüntü qalır' : ''}</span>
+                <button type="button" className="lw-end-btn" onClick={onClose}>Bağla</button>
+              </div>
+            </div>
+          )}
+          {state !== 'live' && state !== 'gone' && state !== 'error' && (
             <div className="lw-wait">
-              {state === 'error' ? <span>{error}</span>
-                : state === 'gone' ? <span>{target.name} paneldən çıxdı.</span>
-                  : state === 'asking' ? <><Loader2 size={18} className="spin" /><span>{target.name} icazə verməlidir: ekranında sorğu göründü…</span></>
+              {state === 'asking' ? <><Loader2 size={18} className="spin" /><span>{target.name} icazə verməlidir: ekranında sorğu göründü…</span></>
                     : <><Loader2 size={18} className="spin" /><span>{target.name} ekranı açılır…</span></>}
             </div>
           )}

@@ -89,7 +89,9 @@ function roster(viewer) {
   return [...clients.entries()]
     .filter(([, c]) => !viewer || canSee(viewer, c))
     .map(([cid, c]) => ({
-      cid, username: c.username, name: c.name, color: c.color, page: c.page, title: c.title, since: c.since
+      cid, username: c.username, name: c.name, color: c.color, page: c.page, title: c.title, since: c.since,
+      // really there: their tab is in front and their mouse is on the page (a phone: they touched it lately)
+      here: !!c.here, mob: !!c.mob
     }));
 }
 // tell the watched person who is watching (the developer is never named, only counted);
@@ -117,6 +119,11 @@ export function announceSaved(info) {
     if (id === info.cid) continue;
     write(c.res, 'saved', { id: info.id, by: info.by, name: info.name });
   }
+}
+
+// something everyone may need to reload (pinned comments of a page): one small event to all
+export function broadcastAll(event, data) {
+  for (const c of clients.values()) write(c.res, event, data);
 }
 
 let rosterTimer = null;
@@ -201,6 +208,10 @@ router.post('/', (req, res) => {
   const c = clients.get(String(b.cid || ''));
   if (!c || c.username !== req.user.username) return res.status(204).end();
   c.last = Date.now();
+  // present = tab in front AND (mouse on the page, or a touch screen that is being used)
+  const mob = b.mob === true;
+  const here = b.tab !== false && (b.v !== false || mob);
+  if (here !== !!c.here || mob !== !!c.mob) { c.here = here; c.mob = mob; broadcastRoster(); }
   const page = typeof b.page === 'string' ? b.page.slice(0, 200) : c.page;
   const title = typeof b.title === 'string' ? b.title.slice(0, 120) : c.title;
   if (page !== c.page || title !== c.title) {
@@ -214,6 +225,7 @@ router.post('/', (req, res) => {
     // d = diagram units on the diagram canvas (the same spot at any zoom)
     m: b.m === 'f' || b.m === 'd' ? b.m : 'p',
     v: b.v !== false,
+    tab: b.tab !== false, mob: b.mob === true,
     // the element under the pointer (see PresenceLayer.jsx), so it lands on the same thing on every screen
     a: typeof b.a === 'string' && b.a.length <= 80 ? b.a : null,
     // L/R: pixels from the element's left/right edge; P: pixels from its top-left (a nearby element); F: fractions
@@ -237,8 +249,38 @@ setInterval(() => {
     if (now - c.last > 10 * 60 * 1000 && c.res.writableEnded) clients.delete(cid);
   }
 }, 60000).unref();
+// a phone that sent nothing for a minute (screen off, put away) is no longer "here"
+setInterval(() => {
+  const now = Date.now();
+  let changed = false;
+  for (const c of clients.values()) if (c.here && c.mob && now - c.last > 60000) { c.here = false; changed = true; }
+  if (changed) broadcastRoster();
+}, 15000).unref();
 
 export default router;
+
+/* Messages from a cursor: hover someone's name, "Mesaj yaz", and the text shows next to your
+ * cursor on their screen until they close it; they can answer ("Cavab yaz").
+ *   POST /msg { cid, to, text, replyTo? }  →  event 'msg' { id, from, name, color, text, replyTo, at } to `to`
+ * Anyone may write to a person whose cursor they can see; anyone who got a message may answer it. */
+const messages = new Map();   // id -> { from, to, at } (the newest 500, to allow answers)
+router.post('/msg', (req, res) => {
+  const { cid, to, text, replyTo } = req.body || {};
+  const me = clients.get(String(cid || ''));
+  if (!me || me.username !== req.user.username) return res.status(409).json({ error: 'Canlı bağlantı yoxdur, səhifəni yeniləyin' });
+  const t = clients.get(String(to || ''));
+  if (!t) return res.status(404).json({ error: 'Bu adam artıq paneldə deyil' });
+  const body = String(text || '').replace(/\r/g, '').trim().slice(0, 500);
+  if (!body) return res.status(400).json({ error: 'Mesaj boşdur' });
+  const orig = replyTo ? messages.get(String(replyTo)) : null;
+  const isReply = !!(orig && orig.to === String(cid) && orig.from === String(to));
+  if (!isReply && (!canSee(me, t) || t.username === me.username)) return res.status(403).json({ error: 'Bu adama yazmaq olmur' });
+  const id = `m${Date.now().toString(36)}${Math.random().toString(36).slice(2, 7)}`;
+  messages.set(id, { from: String(cid), to: String(to), at: Date.now() });
+  if (messages.size > 500) messages.delete(messages.keys().next().value);
+  write(t.res, 'msg', { id, from: String(cid), name: me.name, color: me.color, text: body, replyTo: isReply ? String(replyTo) : null, at: new Date().toISOString() });
+  res.json({ ok: true, id });
+});
 
 router.post('/watch', (req, res) => {
   const { cid, target, on } = req.body || {};

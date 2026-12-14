@@ -1317,10 +1317,17 @@ border-radius: var(--r-lg) var(--r-lg) 25px 25px;
 .diagram-row .num, .pdf-item .num { min-width: 44px; }
 
 /* drop-target highlight */
-.group-card.drag-over {
-  border-color: var(--primary);
-  box-shadow: 0 0 0 2px var(--primary), var(--sh-md);
+/* reordering: a line in the gap where the dragged row will land (not a frame around the
+   target, which reads as "put it inside"; that green frame is kept for drag-nest only) */
+.group-card.drag-over, .process-item.drag-over { position: relative; }
+.group-card.drag-over::before, .process-item.drag-over::before {
+  content: ''; position: absolute; left: 6px; right: 6px; height: 3px; border-radius: 3px;
+  background: var(--primary); pointer-events: none; z-index: 5;
 }
+.group-card.drag-over.drop-before::before { top: -8px; }
+.group-card.drag-over.drop-after::before { bottom: -8px; }
+.process-item.drag-over.drop-before::before { top: -6px; }
+.process-item.drag-over.drop-after::before { bottom: -6px; }
 .group-card.drag-nest {
   border-color: #16a34a;
   box-shadow: 0 0 0 2px #16a34a, var(--sh-md);
@@ -1357,11 +1364,7 @@ border-radius: var(--r-lg) var(--r-lg) 25px 25px;
 }
 .cancel-all-btn:hover { color: #b91c1c; border-color: #b91c1c; }
 .cancel-all-btn:disabled { opacity: 0.6; cursor: default; }
-.process-item.drag-over {
-  border-color: var(--primary);
-  box-shadow: 0 0 0 2px var(--primary);
-  transform: translateY(-1px);
-}
+
 
 /* segmented border-style toggle (Tam / Stroke / Kəsik) */
 .seg-toggle {
@@ -4086,3 +4089,115 @@ body.lane-resizing, body.lane-resizing * { cursor: ns-resize !important; user-se
 }
 .pr-watched-stop:hover { background: rgba(220, 38, 38, .15); }
 .pr-watched { z-index: 1400; }
+/* update window: the test version card */
+.upd-test { border: 1px solid #f1d9a6; background: #fffaf0; border-radius: 12px; padding: 12px 14px; }
+.upd-test .upd-h { color: #9a6a12; }
+.upd-test-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 10px; }
+/* view mode: the empty canvas can be dragged with the left button; the hand shows only while dragging */
+body.canvas-panning, body.canvas-panning * { cursor: grabbing !important; user-select: none !important; }
+/* people on this page whose pointer cannot be shown: name tags at the top of the work area */
+.pr-here { position: fixed; top: 70px; left: 50%; transform: translateX(-50%); display: flex; gap: 6px; z-index: 60; pointer-events: none; }
+.pr-here .pr-here-tag { position: static; transform: none; opacity: .92; }
+.pr-here .pr-here-tag.can-watch { pointer-events: auto; cursor: pointer; }
+/* live view: the person left / it ended — a clear card over their dimmed last picture */
+.lw-end { position: absolute; inset: 0; z-index: 3; display: grid; place-items: center; background: rgba(240, 244, 247, .72); backdrop-filter: blur(2px); }
+.lw-end-card { display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 22px 28px; background: #fff; border-radius: 16px; box-shadow: 0 16px 40px rgba(28, 75, 100, .18); text-align: center; max-width: 380px; }
+.lw-end-card b { font-size: 16px; color: var(--text-primary); }
+.lw-end-card span { font-size: 12.5px; color: var(--text-muted); }
+.lw-end-icon { width: 46px; height: 46px; border-radius: 999px; display: grid; place-items: center; color: #fff; background: var(--pc); margin-bottom: 2px; }
+.lw-end-btn { margin-top: 6px; font: 600 13px Inter, sans-serif; padding: 8px 18px; border-radius: 999px; border: 0; background: var(--primary); color: #fff; cursor: pointer; }
+.lw-end-btn:hover { background: var(--primary-hover); }
+/* a page that crashed */
+.page-crashed { min-height: 60vh; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; padding: 24px; text-align: center; }
+.page-crashed b { font-size: 17px; color: var(--text-primary); }
+.page-crashed span { font-size: 13.5px; color: var(--text-muted); max-width: 420px; }
+.page-crashed button { margin-top: 6px; font: 600 13.5px Inter, sans-serif; padding: 9px 18px; border-radius: 999px; border: 0; background: var(--primary); color: #fff; cursor: pointer; }
+
+/* cursor messages (PresenceLayer): hover a name → "Mesaj yaz"; the text shows next to the sender's pointer */
+.pr-tag.can-talk, .pr-name.can-talk { pointer-events: auto; cursor: pointer; }
+.pr-peer {
+  position: fixed; z-index: 2147483001; pointer-events: auto;
+  background: var(--surface, #fff); border: 1px solid var(--border); border-radius: 12px;
+  box-shadow: 0 14px 34px rgba(20, 40, 70, .18), 0 2px 6px rgba(20, 40, 70, .08);
+  animation: prAskIn .14s var(--ease, ease);
+}
+.pr-peer.menu { padding: 4px; display: flex; flex-direction: column; min-width: 160px; }
+.pr-peer-item {
+  display: flex; align-items: center; gap: 8px; padding: 8px 10px; border: 0; border-radius: 8px;
+  background: transparent; color: var(--text-primary); font-size: 13px; font-weight: 550; cursor: pointer; text-align: left;
+}
+.pr-peer-item:hover { background: var(--bg-soft); }
+.pr-peer-item svg { color: var(--pc); }
+.pr-peer.write { width: 300px; padding: 10px; }
+.pr-peer-to { display: flex; align-items: center; gap: 7px; margin-bottom: 8px; font-size: 13px; }
+.pr-peer-to b { color: var(--text-primary); font-weight: 650; }
+.pr-peer-to small { color: var(--text-muted, var(--text-secondary)); font-size: 11.5px; }
+.pr-peer-to .pr-msg-x { margin-left: auto; }
+.pr-peer textarea, .pr-msg-reply textarea {
+  width: 100%; box-sizing: border-box; resize: none; border: 1px solid var(--border); border-radius: 9px;
+  padding: 7px 9px; font: inherit; font-size: 13px; line-height: 1.4; color: var(--text-primary); background: var(--surface, #fff);
+}
+.pr-peer textarea:focus, .pr-msg-reply textarea:focus { outline: none; border-color: var(--pc); box-shadow: 0 0 0 3px color-mix(in srgb, var(--pc) 22%, transparent); }
+.pr-peer-hint { font-size: 11px; color: var(--text-muted, var(--text-secondary)); margin-right: auto; }
+.pr-peer.sent { padding: 9px 14px; font-size: 13px; font-weight: 600; color: var(--pc); }
+
+.pr-msgs { position: fixed; z-index: 2147482990; display: flex; flex-direction: column; gap: 8px; pointer-events: auto; width: 316px; }
+.pr-msgs-at { transition: left 90ms linear, top 90ms linear; }
+.pr-msgs-stack { right: 18px; bottom: 18px; max-height: calc(100vh - 120px); overflow-y: auto; }
+.pr-msg {
+  background: var(--surface, #fff); border: 1px solid var(--border); border-left: 4px solid var(--pc); border-radius: 12px;
+  padding: 9px 10px 8px 11px; box-shadow: 0 14px 34px rgba(20, 40, 70, .18), 0 2px 6px rgba(20, 40, 70, .08);
+  animation: prAskIn .18s var(--ease, ease);
+}
+.pr-msg-head { display: flex; align-items: center; gap: 7px; font-size: 12.5px; }
+.pr-msg-head b { color: var(--text-primary); font-weight: 650; }
+.pr-msg-head small { color: var(--text-muted, var(--text-secondary)); font-size: 11.5px; }
+.pr-msg-head time { margin-left: auto; color: var(--text-muted, var(--text-secondary)); font-size: 11px; }
+.pr-msg-av { width: 22px; height: 22px; flex: none; border-radius: 50%; display: grid; place-items: center; background: var(--pc); color: var(--pf, #fff); font-size: 11px; font-weight: 700; }
+.pr-msg-x { display: grid; place-items: center; width: 22px; height: 22px; border: 0; border-radius: 6px; background: transparent; color: var(--text-secondary); cursor: pointer; }
+.pr-msg-x:hover { background: var(--bg-soft); color: var(--text-primary); }
+.pr-msg-quote { display: flex; gap: 5px; align-items: flex-start; margin: 6px 0 0; padding: 4px 7px; border-radius: 7px; background: var(--bg-soft); color: var(--text-secondary); font-size: 12px; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+.pr-msg-quote svg { flex: none; margin-top: 2px; }
+.pr-msg-text { margin: 6px 0 2px; font-size: 13.5px; line-height: 1.45; color: var(--text-primary); white-space: pre-wrap; word-break: break-word; }
+.pr-msg-actions { display: flex; align-items: center; justify-content: flex-end; gap: 6px; margin-top: 6px; }
+.pr-msg-ghost { border: 1px solid var(--border); background: transparent; border-radius: 999px; padding: 4px 11px; font-size: 12px; font-weight: 600; color: var(--text-primary); cursor: pointer; }
+.pr-msg-ghost:hover { background: var(--bg-soft); }
+.pr-msg-send { display: inline-flex; align-items: center; gap: 5px; border: 0; border-radius: 999px; padding: 5px 12px; font-size: 12px; font-weight: 650; background: var(--pc); color: var(--pf, #fff); cursor: pointer; }
+.pr-msg-send:disabled { opacity: .45; cursor: default; }
+.pr-msg-done { margin-right: auto; font-size: 11.5px; color: #1f7a45; font-weight: 600; }
+.pr-msg-err { margin-top: 5px; font-size: 12px; color: #b42318; }
+.pr-msg-reply { margin-top: 6px; }
+@media print { .pr-msgs, .pr-peer { display: none !important; } }
+/* "Şərh yaz" at the top of the diagram's right-click menu (pinned comments) */
+.canvas-add-menu .cam-comment {
+  display: flex; align-items: center; gap: 8px; width: 100%; margin: 0 0 8px; padding: 8px 10px;
+  border: 1px solid var(--border); border-radius: 10px; background: transparent;
+  color: var(--text-primary); font-size: 13px; font-weight: 600; cursor: pointer; text-align: left;
+}
+.canvas-add-menu .cam-comment:hover { background: var(--bg-soft); }
+
+/* folder rows (İş axışları, Normativ, Şablonlar, Vəzifə Təlimatları), 1.8.3 look:
+   a 30px number square with 5px corners, every square button the same 30px and
+   on one line, 10px between them, 16px from the card's right edge */
+.group-head { padding-right: 16px; gap: 10px; }
+.group-head .folder-no {
+  width: 30px; min-width: 30px; height: 30px; padding: 0; box-sizing: border-box;
+  border-radius: 5px; font-size: 15px; font-weight: 800; line-height: 1;
+}
+.group-head .group-count {
+  min-width: 30px; height: 30px; padding: 0 9px; box-sizing: border-box;
+  border-radius: 999px; font-size: 15px; font-weight: 700; line-height: 1;
+}
+.group-head .group-actions { gap: 10px; margin-left: 0; align-items: center; }
+.group-head .group-act-btn { width: 30px; height: 30px; padding: 0; flex: none; box-sizing: border-box; }
+.group-head .group-act-btn.on { border-color: var(--primary); color: var(--primary); background: var(--surface-soft); }
+.group-head .gm-wrap { align-items: center; }
+.gm-menu.gm-add { min-width: 236px; }
+/* diagram / document rows: the number (1.1) has the folder number's size and corners: 30 px high, 5 px */
+.process-item .num { height: 30px; border-radius: 5px; font-size: 15px; box-sizing: border-box; }
+/* the folder count circle stays visible when its row is open or hovered (the row turns the same soft blue) */
+.group-head .group-count { background: color-mix(in srgb, var(--primary) 14%, transparent); }
+/* folder row buttons: same 5 px corner as the folder number (both 30 px, so the same G2 shape) */
+.group-head .group-act-btn { border-radius: 5px; }
+/* folder count: one width for every folder (5, 14, 133 ...), 45 × 30 pill */
+.group-head .group-count { width: 45px; min-width: 45px; padding: 0; }

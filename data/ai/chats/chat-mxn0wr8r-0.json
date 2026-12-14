@@ -1,0 +1,3092 @@
+{
+  "id": "chat-mxn0wr8r-0",
+  "title": "İşə qəbulun rəsmiləşdirilməsi",
+  "view": "İş axışları",
+  "createdAt": 1797194611183,
+  "createdBy": "namig",
+  "updatedAt": 1797209991842,
+  "updatedBy": "namig",
+  "tokensIn": 169903,
+  "tokensOut": 41680,
+  "messages": [
+    {
+      "id": "u-mxn0y0nm-2",
+      "role": "user",
+      "content": "Bu i. axışını sistemin tələblərinə uyğun qur və İnsan resursları və inzibati departamenti qovluğuna əlavə et",
+      "attachments": [
+        {
+          "id": "att-mxn0x01n-0",
+          "kind": "text",
+          "name": "IRID_Ise_Qebulun_Resmilesdirilmesi_Is_Axisi.xlsx",
+          "mime": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+          "size": 27026,
+          "hash": "kuq-1xfmcem7x8214",
+          "thumb": null,
+          "text": "### Vərəq: İş axışı\nİRİD | İŞƏ QƏBULUN RƏSMİLƏŞDİRİLMƏSİ — İŞ AXIŞI,,,,,,\nİlkin mütəxəssis qeydləri (1–38) əsasında 66 qısa addım  •  3 qərar nöqtəsi  •  qırmızı mətn/sətir = əlavə edilmiş və ya dəqiqləşdirilmiş addım,,,,,,\n\"Başlanğıc: İşə qəbulçu məlumatları göndərir   |   Yekun: rəsmiləşdirmə reyestrə alınır   |   Alt proseslər: ƏMAS, 1C, şəxsi iş, kart yönləndirmələri\",,,,,,\nQərarlar: №3 — ştat   •   №13 — sənədlər   •   №29 — elektron imza. “Xeyr” qolları ayrıca sonlanır və əsas yola qayıdan ox yoxdur.,,,,,,\nAddım №,İcraçı,İcra ediləcək əməliyyat,Əvvəlki addım,Sonrakı addım,Xəttin forması,Fiqurun adı\n1,İşə qəbul üzrə mütəxəssis,\"Yeni işçinin struktur, vəzifə, maaş və CV məlumatlarını e-poçtla göndərir.\",—,2,Bütöv,Başlanğıc\n2,Rəsmiləşdirmə üzrə mütəxəssis,Təsdiqlənmiş işə qəbul ehtiyacını və maaş razılaşmasını yoxlayır.,1,3,Bütöv,Proses\n3,Rəsmiləşdirmə üzrə mütəxəssis,ƏMAS-da müvafiq vəzifə üzrə ştatın mövcudluğunu yoxlayır.,2,Bəli → 6; Xeyr → 4,Bütöv,Şərt\n4,Rəsmiləşdirmə üzrə mütəxəssis,ƏMAS-da «Struktur əməliyyatları» bölməsindən yeni ştat yaradır.,3 (Xeyr),5,Bütöv,Proses\n5,Rəsmiləşdirmə üzrə mütəxəssis,\"Ştatın təsnifatını, vəzifəsini, maaşını, əmrini və sayını qeyd edir.\",4,6,Bütöv,Proses\n6,Rəsmiləşdirmə üzrə mütəxəssis,İşə qəbul məlumatlarını və təqdim edilmiş ilkin sənədləri yoxlayır.,3 (Bəli); 5,7,Bütöv,Proses\n7,İşçi,Tələb olunan sənədlərlə rəsmiləşdirmə bölməsinə yaxınlaşır.,6,8,Bütöv,Proses\n8,Rəsmiləşdirmə üzrə mütəxəssis,\"Şəxsiyyət, təhsil və vəzifəyə uyğun digər sənədləri qəbul edir.\",7,9,Bütöv,Proses\n9,Rəsmiləşdirmə üzrə mütəxəssis,Təqdim edilən və çatışmayan sənədləri yoxlama vərəqində qeyd edir.,8,10,Bütöv,Proses\n10,İşçi,Yoxlama vərəqinə ad-soyadını yazır və imzalayır.,9,11,Bütöv,Proses\n11,Rəsmiləşdirmə üzrə mütəxəssis,Sənədlərin tarixlərini və məlumatların uyğunluğunu yoxlayır.,10,12,Bütöv,Proses\n12,Rəsmiləşdirmə üzrə mütəxəssis,Sadə uyğunsuzluğu düzəldir; mürəkkəb və təkrar halları İRİD direktoru ilə dəqiqləşdirir.,11,13,Bütöv,Proses\n13,Rəsmiləşdirmə üzrə mütəxəssis,Sənədlər tam və uyğundur?,12,Bəli → 16; Xeyr → 14,Bütöv,Şərt\n14,Rəsmiləşdirmə üzrə mütəxəssis,Çatışmayan sənədləri və tamamlanma müddətini işçiyə bildirir.,13 (Xeyr),15,Bütöv,Proses\n15,Rəsmiləşdirmə üzrə mütəxəssis,Sənədlər tamamlanana qədər rəsmiləşdirməni saxlayır.,14,Son: sənədlər gözlənilir,Bütöv,Son\n16,Rəsmiləşdirmə üzrə mütəxəssis,ƏMAS-da işçi üzrə əmək müqaviləsi layihəsini yaradır.,13 (Bəli),17,Bütöv,Proses\n17,Rəsmiləşdirmə üzrə mütəxəssis,\"Ştat kodunu, FİN-i və şəxsiyyət vəsiqəsi məlumatlarını daxil edir.\",16,18,Bütöv,Proses\n18,Rəsmiləşdirmə üzrə mütəxəssis,\"Əsas/əlavə iş yerini, təhsilini və faktiki iş ünvanını qeyd edir.\",17,19,Bütöv,Proses\n19,Rəsmiləşdirmə üzrə mütəxəssis,Müqavilənin müddətini və hüquqi əsasını vəzifəyə uyğun yoxlayır.,18,20,Bütöv,Proses\n20,Rəsmiləşdirmə üzrə mütəxəssis,\"Müqavilə növünü, sınaq müddətini və işə başlama/bitmə tarixlərini daxil edir.\",19,21,Bütöv,Proses\n21,Rəsmiləşdirmə üzrə mütəxəssis,Əmək funksiyalarını müqaviləyə bəndlər üzrə əlavə edir.,20,22,Bütöv,Proses\n22,Rəsmiləşdirmə üzrə mütəxəssis,\"Vəzifə maaşını, əmək şəraitini və ödəniş dövrünü qeyd edir.\",21,23,Bütöv,Proses\n23,Rəsmiləşdirmə üzrə mütəxəssis,\"İş qrafikini, iş və nahar saatlarını daxil edir.\",22,24,Bütöv,Proses\n24,Rəsmiləşdirmə üzrə mütəxəssis,\"İstirahət günlərini, nəqliyyat təminatını və iş vaxtı rejimini qeyd edir.\",23,25,Bütöv,Proses\n25,Rəsmiləşdirmə üzrə mütəxəssis,\"Məzuniyyət günlərini, staj əlavələrini və uyğun güzəştləri daxil edir.\",24,26,Bütöv,Proses\n26,Rəsmiləşdirmə üzrə mütəxəssis,Bank filialını və işəgötürən imzaçısını seçib sənədi qeydiyyata alır.,25,27,Bütöv,Proses\n27,Rəsmiləşdirmə üzrə mütəxəssis,\"Müqavilədəki ştat, maaş, tarix və digər məlumatları yoxlayır.\",26,28,Bütöv,Proses\n28,Rəsmiləşdirmə üzrə mütəxəssis,Müqaviləni işçinin SİMA imzasına göndərir.,27,29,Bütöv,Proses\n29,Rəsmiləşdirmə üzrə mütəxəssis,İşçi müqaviləni elektron imza ilə təsdiqləyib?,28,Bəli → 31; Xeyr → 30,Bütöv,Şərt\n30,Rəsmiləşdirmə üzrə mütəxəssis,\"İmza alınmayıbsa, səbəbi dəqiqləşdirir və prosesi gözləməyə alır.\",29 (Xeyr),Son: imza gözlənilir,Bütöv,Son\n31,İşəgötürənin səlahiyyətli imzaçısı,İşçinin imzaladığı müqaviləni ASAN İmza ilə təsdiqləyir.,29 (Bəli),32,Bütöv,Proses\n32,Rəsmiləşdirmə üzrə mütəxəssis,Müqavilənin ƏMAS-da qüvvəyə mindiyini yoxlayır.,31,33,Bütöv,Proses\n33,Rəsmiləşdirmə üzrə mütəxəssis,ƏMAS-ın qüvvədə olan müqavilələr reyestrindən sənədi çap edir.,32,34,Bütöv,Proses\n34,İşçi,Çap olunmuş müqaviləni imzalayır.,33,35,Bütöv,Proses\n35,Rəsmiləşdirmə üzrə mütəxəssis,\"İşə qəbul ərizəsi, məxfilik, TMM və vəzifə təlimatını imzaladır.\",34,36,Bütöv,Proses\n36,Rəsmiləşdirmə üzrə mütəxəssis,Giriş təlimatının faktiki keçirildiyini məsul bölmə ilə dəqiqləşdirir.,35,37,Bütöv,Proses\n37,Rəsmiləşdirmə üzrə mütəxəssis,Əmək müqaviləsi və giriş təlimatı jurnallarında imzaları alır.,36,38,Bütöv,Proses\n38,Rəsmiləşdirmə üzrə mütəxəssis,İşçiyə giriş-çıxış və əməkhaqqı kartlarının alınması qaydasını izah edir.,37,39,Bütöv,Proses\n39,Rəsmiləşdirmə üzrə mütəxəssis,Əməkhaqqı kartı üçün məlumatları məsul əməkdaşa e-poçtla göndərir.,38,40,Bütöv,Proses\n40,Rəsmiləşdirmə üzrə mütəxəssis,Giriş-çıxış kartı üçün məlumatları məsul əməkdaşa e-poçtla göndərir.,39,41,Bütöv,Proses\n41,Rəsmiləşdirmə üzrə mütəxəssis,İşçini aidiyyəti şöbəyə yönləndirir və işə qəbulçu ilə əlaqələndirir.,40,42,Bütöv,Proses\n42,Rəsmiləşdirmə üzrə mütəxəssis,HR qovluğunda işə qəbul əmri layihəsini hazırlayır.,41,43,Bütöv,Proses\n43,Rəsmiləşdirmə üzrə mütəxəssis,Əmək müqaviləsinin üz qabığını hazırlayır.,42,44,Bütöv,Proses\n44,Rəsmiləşdirmə üzrə mütəxəssis,1C Rabotnik sistemində «IDSCAN3 M» inteqrasiyasını açır.,43,45,Bütöv,Proses\n45,Rəsmiləşdirmə üzrə mütəxəssis,Təşkilatı seçir və MyGov-a ASAN İmza ilə daxil olur.,44,46,Bütöv,Proses\n46,Rəsmiləşdirmə üzrə mütəxəssis,\"FİN üzrə axtarır; yeni işçiyə «Yarat», təkrar qəbulda «Yenilə» seçir.\",45,47,Bütöv,Proses\n47,Rəsmiləşdirmə üzrə mütəxəssis,1C-yə ötürülən şəxsiyyət məlumatlarını yoxlayır.,46,48,Bütöv,Proses\n48,Rəsmiləşdirmə üzrə mütəxəssis,1C «Прием» bölməsində müqavilə və işə başlama məlumatlarını daxil edir.,47,49,Bütöv,Proses\n49,Rəsmiləşdirmə üzrə mütəxəssis,\"1C-də struktur, vəzifə, qrafik, ştat payı və maaşı qeyd edir.\",48,50,Bütöv,Proses\n50,Rəsmiləşdirmə üzrə mütəxəssis,Əmr mətnini tamamlayır və 1C qeydini saxlayır.,49,51,Bütöv,Proses\n51,Rəsmiləşdirmə üzrə mütəxəssis,\"Şəxsi məlumatları, sosial sığorta nömrəsini və stajı daxil edir.\",50,52,Bütöv,Proses\n52,Rəsmiləşdirmə üzrə mütəxəssis,\"Təhsil, hərbi, sağlamlıq və güzəşt məlumatlarını daxil edir.\",51,53,Bütöv,Proses\n53,Rəsmiləşdirmə üzrə mütəxəssis,\"Ailə, ünvan, telefon və sürücülük məlumatlarını daxil edir.\",52,54,Bütöv,Proses\n54,Rəsmiləşdirmə üzrə mütəxəssis,Vəsiqənin bitmə tarixini və əvvəlki iş yeri məlumatını qeyd edir.,53,55,Bütöv,Proses\n55,Rəsmiləşdirmə üzrə mütəxəssis,1C məlumatlarını yoxlayır və tabeli yeniləyir.,54,56,Bütöv,Proses\n56,Rəsmiləşdirmə üzrə mütəxəssis,\"Əmək kitabçası varsa, jurnalda qeydiyyata alır və sıra nömrəsi verir.\",55,57,Bütöv,Proses\n57,Rəsmiləşdirmə üzrə mütəxəssis,Müqaviləni və daxili sənədləri rəhbərin imzasına təqdim edir.,56,58,Bütöv,Proses\n58,Rəsmiləşdirmə üzrə mütəxəssis,Şəxsi işi müəyyən edilmiş sənəd ardıcıllığı ilə komplektləşdirir.,57,59,Bütöv,Proses\n59,Rəsmiləşdirmə üzrə mütəxəssis,Şəxsi işin titul vərəqini hazırlayıb ön hissəyə yerləşdirir.,58,60,Bütöv,Proses\n60,Rəsmiləşdirmə üzrə mütəxəssis,İmzadakı sənədlər qayıdanadək şəxsi işi «Hazırlıqda» qovluğunda saxlayır.,59,61,Bütöv,Proses\n61,Rəsmiləşdirmə üzrə mütəxəssis,İmzalanmış sənədləri qəbul edib skan edir və serverə yerləşdirir.,60,62,Bütöv,Proses\n62,Rəsmiləşdirmə üzrə mütəxəssis,İşə qəbul əmri və ərizəsini əmrlər qovluğuna əlavə edir.,61,63,Bütöv,Proses\n63,Rəsmiləşdirmə üzrə mütəxəssis,Digər sənədləri şəxsi işə əlavə edib uyğun struktur qovluğuna keçirir.,62,64,Bütöv,Proses\n64,Rəsmiləşdirmə üzrə mütəxəssis,Yekun işə qəbul məlumatlarını reyestrə daxil edir.,63,65,Bütöv,Proses\n65,Rəsmiləşdirmə üzrə mütəxəssis,Rəsmiləşdirmənin tamamlandığını işə qəbulçuya bildirir.,64,66,Bütöv,Proses\n66,Rəsmiləşdirmə üzrə mütəxəssis,Şəxsi işə giriş hüquqlarını və saxlanma yerini yoxlayır.,65,Son,Bütöv,Son\n\n### Vərəq: Şərtlər və qeydlər\n\"PROSES QEYDLƏRİ, ŞƏRTLƏR VƏ TƏKLİF EDİLƏN DÜZƏLİŞLƏR\",,,,\nQırmızı qeydlər ilkin 38 bəndə əlavə olunan nəzarət tədbirləri və ya təsdiqlənməli düzəlişlərdir.,,,,\nNöv,Addım №,Mövzu,Tətbiq qaydası / qeyd,Status\nÜmumi,—,Proses sahibi,İnsan resursları və inzibati departament (İRİD).,İlkin\nÜmumi,—,İcraçı,Əmək münasibətlərinin rəsmiləşdirilməsi üzrə mütəxəssis; tələb olunan digər rollar ayrıca göstərilib.,İlkin\nŞərt,3,Ştat mövcuddur?,\"Bəli → 6-cı addım. Xeyr → 4–5-ci addımlarda yeni ştat yaradılır, sonra 6-cı addıma keçilir.\",Keçid\nŞərt,13,Sənədlər tamdır?,Bəli → 16-cı addım. Xeyr → 14–15-ci addımlar; hazırkı müraciətin rəsmiləşdirilməsi saxlanılır.,Keçid\nŞərt,29,İşçi müqaviləni təsdiqləyib?,Bəli → 31-ci addım. Xeyr → 30-cu addım; imza alınana qədər proses saxlanılır.,Keçid\nİstisna,12,Uyğunsuz sənədlər,Sadə fərqləri mütəxəssis dəqiqləşdirir. Mürəkkəb və təkrarlanan hallar İRİD direktoru ilə razılaşdırılır.,İlkin\nMənbə,8–11,Sənəd siyahısı,\"Şəxsiyyət vəsiqəsi, təhsil, CV, uyğun hallarda sağlamlıq, məhkumluq, narkoloji, hərbi, sürücülük, güzəşt və sertifikatlar.\",İlkin\nƏlavə,2,Ehtiyac və maaş təsdiqi,İşə qəbulçu göndərişinə əlavə olaraq təsdiqlənmiş ehtiyacın və maaş razılaşmasının mövcudluğunu yoxlamaq tövsiyə edilir.,Təsdiq lazımdır\nƏlavə,19,Müqavilənin müddəti,Mənbədə bütün müqavilələr «müddətli / 47(f)» göstərilib. Hüquqi əsas hər iş üzrə ayrıca yoxlanmalıdır.,Təsdiq lazımdır\nƏlavə,30,Elektron imza alınmadıqda,Səbəb qeyd olunmalı; düzəliş və ya yenidən imzalama ayrı müraciət kimi davam etdirilməlidir.,Təsdiq lazımdır\nDəqiqləşdirmə,31,İşəgötürən imzası,\"Sənəd mütəxəssis adından deyil, səlahiyyəti təsdiqlənmiş işəgötürən imzaçısı tərəfindən imzalanmalıdır.\",Təsdiq lazımdır\nƏlavə,32,ƏMAS statusuna nəzarət,Elektron müqavilənin ƏMAS-da qüvvəyə minməsi ayrıca yoxlanmalıdır; təkcə göndərmək kifayət etmir.,Təsdiq lazımdır\nƏlavə,36,Giriş təlimatı,Jurnalda imzadan əvvəl giriş təlimatının faktiki keçirilməsi aidiyyəti bölmə ilə təsdiqlənməlidir.,Təsdiq lazımdır\nƏlavə,65,Reyestr,Yekun işə qəbul əmri əsasında reyestr tamamlanır; ikili qeydiyyatın qarşısı alınır.,İlkin\nƏlavə,65–66,Məlumatlandırma,Rəsmiləşdirmə yekunlaşdıqda işə qəbulçuya xəbər verilməsi təklif olunur.,Təsdiq lazımdır\nƏlavə,66,Sənədlərin məxfiliyi,Şəxsi iş və elektron nüsxələr üçün yalnız səlahiyyətli əməkdaşların girişinin təmin edilməsi yoxlanmalıdır.,Təsdiq lazımdır\nRollar,39,Əməkhaqqı kartı,İlkin mənbədə məlumatların göndərildiyi şəxs: Cavid Yaqublu.,İlkin\nRollar,40,Giriş-çıxış kartı,İlkin mənbədə məlumatların göndərildiyi şəxs: Ülkər Məmmədli.,İlkin\nRollar,41,İşə qəbulçu əlaqəsi,\"İlkin mənbədə işə qəbulçu kimi Solmaz xanım, razılaşdırma üzrə rəhbər kimi İradə Mikayılova göstərilir.\",İlkin\nDəqiqləşdirmə,42–43,Qovluq ili,Mənbədə «HR əmrləri 2026» və «2026 əmək müqavilələri» qovluqları göstərilib. İşin icra ilinə uyğun qovluq seçilməlidir.,Təsdiq lazımdır\nDəqiqləşdirmə,8,Vəzifə üzrə tələb olunan sənəd,Sağlamlıq və arayışların yalnız konkret vəzifəyə və tətbiq edilən qaydaya əsasən istənilməsi yoxlanmalıdır.,Təsdiq lazımdır\nİstinad,19,Əmək Məcəlləsi,https://e-qanun.az/framework/46943,Hüquqi mənbə\nİstinad,29–32,Elektron müqavilə,https://www.taxes.gov.az/az/post/3570,Rəsmi mənbə\nİstinad,28–31,SİMA / ƏMAS,https://www.sosial.gov.az/az/media/xeberler/emas-da-emek-muqavilelerinin-onlayn-imzalanmasinin-sima-imza-ile-de-heyata-kecirilmesi-imkani-yaradilib,Rəsmi mənbə\n\n### Vərəq: Daxiletmə sahələri\n\"ƏMAS, 1C VƏ SƏNƏDLƏR ÜZRƏ DAXİLETMƏ SAHƏLƏRİ\",,,,\n\"Əsas iş axışını uzun etməmək üçün mənbədəki pəncərələr, sahələr, sənəd adları və sistem yolları burada saxlanılıb.\",,,,\nSistem / mərhələ,Pəncərə / bölmə,Qeyd edilən məlumatlar və ya əməliyyat,Mənbə №,İcra qeydi\nŞtat,ƏMAS / Struktur əməliyyatları,Təşkilat: «Abşeron Logistika» MMC; Struktur əməliyyatları → Təşkilatın strukturu → Ştat əlavə et,\"2, 4\",Ştat mövcuddursa yenisi açılmır.\nŞtat,Yeni ştatın sahələri,Məşğulluq təsnifatı; vəzifə adı; vəzifə maaşı; ştat məlumatları; struktur əmrinin nömrəsi və tarixi; ştatda olması; ştat sayı,4,\nSənədlər,Ümumi,Şəxsiyyət vəsiqəsi; təhsil sənədi; CV,\"3, 5–7\",Sənədin etibarlılığı və tarixləri yoxlanılır.\nSənədlər,Vəzifə / hal üzrə,Sağlamlıq; məhkumluq; narkoloji arayış; hərbi sənəd; sürücülük vəsiqəsi; sertifikat; güzəşt sənədi,\"7, 8–9\",Tələb olunması vəzifə və tətbiq edilən qaydaya əsasən yoxlanılsın.\nSənədlər,Yoxlama vərəqi,Gətirilən / çatışmayan sənəd qeyd edilir; işçi ad-soyadını və imzasını yazır.,6,\nSənədlər,Fərqlər və çatışmazlıqlar,Sadə uyğunsuzluq düzəldilir; mürəkkəb və təkrar hallarda İRİD direktoru ilə dəqiqləşdirilir; tamamlama vaxtı verilir.,8–10,\nƏMAS müqavilə,Müqavilə yarat,Əmək müqaviləsi yarat → Ştat kodu → FİN → şəxsiyyət vəsiqəsinin seriyası/nömrəsi,11,Köhnə və yeni vəsiqə formatı ƏMAS-ın tələb etdiyi kimi doldurulur.\nƏMAS müqavilə,I pəncərə,Əsas və ya əlavə iş yeri; təhsil səviyyəsi; faktiki iş ünvanı,12,\nƏMAS müqavilə,II pəncərə,Müqavilə növü; müddətli müqavilə üçün hüquqi əsas; sınaq müddəti; işə başlama tarixi; müqavilənin bitmə tarixi; əmək funksiyası (bəndlər),13,Mənbədə «müddətli / 47(f)» göstərilib; hər iş üzrə hüquqi əsas ayrıca yoxlanmalıdır.\nƏMAS müqavilə,III pəncərə / əməkhaqqı,Əməyin ödənilməsi; vəzifə/tarif maaşı; əmək şəraiti; ödəniş dövrü,14,Mənbədə ödəniş: ayda iki dəfə — 15/30.\nƏMAS müqavilə,III pəncərə / rejim,Nəqliyyat təminatı; iş vaxtının növü; iş rejimi; işin başlanma/bitmə vaxtı; nahar vaxtı; natamam iş günü; istirahət günlərinin sayı; rejim barədə qeyd,14,\"Mənbə nümunəsi: tam iş vaxtı, 6 günlük, 09:00–17:00, nahar 13:00–14:00, 1 istirahət günü.\"\nƏMAS müqavilə,III pəncərə / məzuniyyət,Vəzifə və imtiyaz; əsas məzuniyyət (21/30/42/46 gün); staja görə əlavə gün (2/4/6); uşaqlı qadınlara əlavə məzuniyyət,14,\"Rəqəmlər mövcud qeyddəki seçim nümunələridir, işçiyə görə dəqiqləşdirilir.\"\nƏMAS müqavilə,IV pəncərə,Bank filialı; işəgötürən şəxs (İdarə Heyətinin sədri); sənədin qeydiyyatı,15,\"Mənbədə bank: Kapital Bank, Nəsimi filialı; AZ35AIIB40060019440419382111.\"\nƏMAS təsdiq,İmza ardıcıllığı,ƏMAS məlumatları yoxlanır → işçiyə göndərilir → SİMA ilə işçi imzalayır → səlahiyyətli işəgötürən ASAN İmza ilə imzalayır,16,Müqavilənin qüvvəyə minməsi ayrıca yoxlanmalıdır.\nƏMAS reyestr,Çap,Əmək müqaviləsi → Əmək müqaviləsi reyestri → Qüvvədə olan əmək müqavilələri → işçini aç → Sənəd → Çap,17,\nDaxili sənədlər,İmza,TMM; məxfilik sənədi; işə qəbul ərizəsi; vəzifə təlimatı; digər daxili sənədlər,18,\nDaxili sənədlər,Jurnallar,Əmək müqaviləsi jurnalı; giriş təlimatı jurnalı,19,Giriş təlimatının keçirilməsi imzadan əvvəl dəqiqləşdirilməlidir.\nKartlar,Məlumatlandırma,İşçiyə giriş-çıxış və əməkhaqqı kartının alınması qaydası bildirilir; işə qəbulçu ilə əlaqələndirilir.,20,\nKartlar,Əməkhaqqı kartı,Gərəkli işçi məlumatları e-poçtla Cavid Yaqubluya göndərilir.,21,\nKartlar,Giriş-çıxış kartı,Gərəkli işçi məlumatları e-poçtla Ülkər Məmmədliyə göndərilir.,22,\nSənədləşmə,İşə qəbul əmri,Human resources → Əmək münasibətlərinin rəsmiləşdirilməsi → Abşeron logistika → HR əmrləri 2026 → İşə qəbul,23,Mövcud əmr nümunəsi kopyalanıb yeni işçi məlumatları yazılır; illik qovluq yoxlanılır.\nSənədləşmə,Müqavilə üz qabığı,Əmək münasibətlərinin rəsmiləşdirilməsi → Abşeron logistika → Əmək müqavilələri → 2026 əmək müqavilələri,24,Mövcud üz qabığı nümunəsi kopyalanıb yeni məlumatlar daxil edilir.\n1C inteqrasiya,Rabotnik IDSCAN3 M,Təşkilat seç → MyGov / ASAN İmza / PIN1 təsdiqi → FİN üzrə axtarış → Yarat / Yenilə → Прием,25,\"Təkrar qəbulda «Yenilə», yeni işçidə «Yarat» seçilir.\"\n1C inteqrasiya,Avtomatik məlumatlar,Şəxsiyyət vəsiqəsi üzrə ilkin məlumatlar 1C-yə avtomatik ötürülür.,26,Daxil edilən məlumatlar yoxlanılır.\n1C / Прием,Prikaz / müqavilə,İşə başlama tarixi; müqavilənin tarixi və nömrəsi; müqavilə müddəti; sınaq müddəti,27,\n1C / Прием,Prikaz / iş yeri,\"Struktur; vəzifə; iş qrafiki (6 günlük B, 5 günlük A); ştat payı (1 və ya 0,5); valyuta AZN; əməkhaqqı\",27,Qrafik və ştat payı konkret işçiyə uyğun seçilir.\n1C / Прием,Содержание приказа,«İşə qəbul olma haqqında»; «Order Pryom»; yeniləmə işarəsi; Save,27,\n1C / şəxsi məlumatlar,Pəncərə 1,Badge / sosial sığorta nömrəsi,28–30,\n1C / şəxsi məlumatlar,Pəncərə 2,Qan qrupu; əmək kitabçası məlumatları (varsa); sağlamlıq arayışı; güzəşt sənədi (varsa),28–30,\n1C / şəxsi məlumatlar,Pəncərə 3,Şəxsiyyət vəsiqəsinin məlumatları; vəsiqənin bitmə tarixi,30,Məlumatların əsas hissəsi avtomatik köçürülür.\n1C / şəxsi məlumatlar,Pəncərə 4,Əvvəlki iş yeri və əmək stajı,29–30,\n1C / şəxsi məlumatlar,Pəncərə 6,Ailə üzvlərinin məlumatları,29–30,\n1C / şəxsi məlumatlar,Pəncərə 7,Hərbi məlumatlar (uyğun hallarda); sürücülük vəsiqəsi (varsa); təhsil məlumatları,29–30,\n1C / şəxsi məlumatlar,Pəncərə 11,Faktiki yaşayış ünvanı; qeydiyyat ünvanı; şəxsi və ailə üzvlərinin telefonları,29–30,\n1C / tabel,Yenilənmə,Bütün məlumatlar yoxlanıldıqdan sonra işçinin tabel məlumatları yenilənir.,31,\nŞəxsi iş,Əmək kitabçası,\"Əmək kitabçası varsa, jurnal qeydiyyatı aparılır və sıra nömrəsi kitabçaya yazılır.\",32,\nŞəxsi iş,Rəhbər imzası,Müqavilə və daxili sənədlər ardıcıllıqla imzaya təqdim edilir.,33,\nŞəxsi iş,Komplektləşdirmə,Sənəd ardıcıllığı qorunur; titul vərəqi şəxsi işin önünə qoyulur.,34,\nŞəxsi iş,Gözləmə,Sənədlər imzadan qayıdanadək «Hazırlıqda» qovluğunda saxlanılır.,35,\nŞəxsi iş,Skan və arxiv,\"Sənədlər skan edilərək serverə yerləşdirilir; əmr və ərizə əmrlər qovluğuna, digər sənədlər şəxsi işin struktur qovluğuna əlavə edilir.\",36–37,\nReyestr,Yekun,İşə qəbul əmrinə əsasən yekun reyestr qeydi aparılır.,38,\n\n### Vərəq: Mənbə uyğunluğu\nİLKİN 38 BƏNDİN YENİ İŞ AXIŞINA UYĞUNLUĞU,,,,\nHər bir ilkin bənd üçün yeni iş axışındakı addım nömrələri göstərilir. Detallı texniki sahələr ayrıca vərəqdə verilib.,,,,\nMənbə №,İlkin siyahıdakı məzmun,Yeni addımlar №,Yoxlama,Qeyd\n1,\"İşə qəbulçudan struktur, vəzifə, maaş və CV məlumatlarının qəbulu\",1,Əhatə olunub,\n2,Mövcud ştatın yoxlanılması və ehtiyac olarsa açılması,3,Əhatə olunub,\n3,\"İlkin sənədlərin, tarixlərin və məlumatların yoxlanılması\",\"6, 11\",Əhatə olunub,\n4,ƏMAS-da ştat açılması və əsas ştat rekvizitləri,\"4, 5\",Əhatə olunub,Detallar «Daxiletmə sahələri» vərəqindədir.\n5,İşçinin sənədlərlə rəsmiləşdirməyə gəlməsi,7,Əhatə olunub,\n6,Sənəd yoxlama vərəqi və işçinin imzası,\"9, 10\",Əhatə olunub,\n7,Tələb olunan sənədlərin siyahısı,8,Əhatə olunub,Detallar «Daxiletmə sahələri» vərəqindədir.\n8,Standartdan kənar sənəd hallarının həlli və rəhbərlə razılaşdırma,12,Əhatə olunub,\n9,Çatışmayan sənədlərin tamamlanması və təkrar uyğunsuzluq,\"12, 13, 14, 15\",Əhatə olunub,\n10,Sənədlər tam olduqda ƏMAS rəsmiləşdirməsinə başlanması,\"13, 16\",Əhatə olunub,\n11,\"ƏMAS müqaviləsi: ştat kodu, FİN və vəsiqə məlumatları\",\"16, 17\",Əhatə olunub,Detallar «Daxiletmə sahələri» vərəqindədir.\n12,\"ƏMAS müqaviləsi: iş yeri, təhsil və faktiki ünvan\",18,Əhatə olunub,Detallar «Daxiletmə sahələri» vərəqindədir.\n13,\"ƏMAS müqaviləsi: müddət, əsas, sınaq, tarixlər və əmək funksiyası\",\"20, 21\",Əhatə olunub,Detallar «Daxiletmə sahələri» vərəqindədir.\n14,\"ƏMAS müqaviləsi: maaş, iş rejimi, istirahət və məzuniyyət məlumatları\",\"22, 23, 24, 25\",Əhatə olunub,Detallar «Daxiletmə sahələri» vərəqindədir.\n15,\"ƏMAS müqaviləsi: bank filialı, imzaçı və qeydiyyat\",26,Əhatə olunub,Detallar «Daxiletmə sahələri» vərəqindədir.\n16,ƏMAS müqaviləsinin yoxlanması və iki tərəfli elektron imza,\"27, 28, 29, 31\",Əhatə olunub,\n17,ƏMAS reyestrindən müqavilənin çapı və işçinin imzası,\"33, 34\",Əhatə olunub,\n18,Daxili sənədlərin işçiyə imzaladılması,35,Əhatə olunub,\n19,Əmək müqaviləsi və giriş təlimatı jurnallarının imzalanması,37,Əhatə olunub,\n20,Kartların alınma qaydası və işçinin yönləndirilməsi,\"38, 41\",Əhatə olunub,\n21,Əməkhaqqı kartı üçün məlumatların göndərilməsi,39,Əhatə olunub,\n22,Giriş-çıxış kartı üçün məlumatların göndərilməsi,40,Əhatə olunub,\n23,HR işə qəbul əmrinin hazırlanması,42,Əhatə olunub,Detallar «Daxiletmə sahələri» vərəqindədir.\n24,Əmək müqaviləsinin üz qabığının hazırlanması,43,Əhatə olunub,",
+          "stale": true
+        }
+      ],
+      "at": 1797237736402
+    },
+    {
+      "id": "a-mxn0y0nn-3",
+      "role": "assistant",
+      "content": "Təqdim etdiyiniz Excel sənədi («IRID_Ise_Qebulun_Resmilesdirilmesi_Is_Axisi.xlsx») əsasında **İşə qəbulun rəsmiləşdirilməsi üzrə iş axını** diaqramı tam dəqiqliklə quruldu.\n\n### İş axınının xülasəsi:\n- **Ümumi addım sayı:** 66 addım\n- **İcraçı panelləri (Lanes):**\n  1. İşə qəbul üzrə mütəxəssis\n  2. Rəsmiləşdirmə üzrə mütəxəssis (Əmək münasibətlərinin rəsmiləşdirilməsi üzrə mütəxəssis)\n  3. İşçi\n  4. İşəgötürənin səlahiyyətli imzaçısı\n- **Qərar nöqtələri (Conditionals):**\n  - **№3:** ƏMAS-da ştatın mövcudluğu (Xeyr → 4–5-ci addımlarla yeni ştat yaradılır, Bəli → 6-cı addıma keçilir)\n  - **№13:** Sənədlərin tamlığı (Xeyr → 14–15-ci addımlarla proses saxlanılır, Bəli → 16-cı addıma keçilir)\n  - **№29:** SİMA elektron imza təsdiqi (Xeyr → 30-cu addımla imza gözlənilir, Bəli → 31-ci addıma keçilir)\n- **Təyinat qovluğu:** **8. İnsan resursları və inzibati departament** (groupId: 9)\n\nYeni diaqramı yaratmaq üçün aşağıdakı əməliyyatı təsdiqləyə bilərsiniz.",
+      "thought": "**Analyzing the Excel file**\n\nI am currently examining your uploaded Excel file to extract the workflow logic, mapping out the necessary steps, decision points, and roles required to accurately structure the process flowchart within the Map-Panel system according to your specifications.\n\n**Verifying existing workflow records**\n\nI am now cross-referencing your folder's active and archived processes to check for duplicate entries like recruitment formalization, ensuring I correctly position the new workflow within the Human Resources and Administrative Department directory without redundancy.\n\n**Establishing the recruitment workflow**\n\nI am now structuring the specific formalization process for onboarding, distinguishing it from prior archived recruitment files to ensure a precise, non-redundant creation with appropriate lanes, nodes, and edges under the correct administrative group.\n\n**Mapping sixty-six workflow steps**\n\nI am carefully evaluating all sixty-six extracted steps, mapping out the specific roles across four distinct operational lanes, and validating every node and edge sequence to guarantee precise execution within the flowchart system.\n\n**Formatting the JSON structure**\n\nI am now organizing the validated steps into the precise JSON format required for diagram creation, mapping out the four specific operational lanes and carefully defining the node identifiers, decision branching paths, and sequential flow connections for the entire recruitment process.\n\n**Finalizing final flowchart nodes**\n\nI am wrapping up the JSON generation by detailing the final decision branches for document verification and electronic signature validation, ensuring every terminal pill and endpoint node accurately reflects the concluding states of the recruitment process.\n\n**Refining layout grid coordinates**\n\nI am mapping out the exact column and row coordinates for all sixty-six steps, meticulously positioning nodes and determining clean edge flows across the operational lanes while verifying shape types and start-to-end pill markers.\n\n**Positioning specific recruitment steps**\n\nI am translating the precise positional logic for columns three through eight, organizing the conditional branch for vacant staffing into EMAS, and aligning subsequent document verification and employee arrival stages across the designated lanes and coordinate grids.\n\n**Configuring subsequent verification steps**\n\nI am translating columns nine through fourteen, mapping out document checklist validation, handling discrepancies, and structuring the conditional branching for complete versus missing documents across the designated lanes.\n\n**Drafting employment contract details**\n\nI am now translating columns fifteen through twenty-one, mapping out the creation of the employment contract draft in EMAS, entering identification data, setting job conditions, defining contract terms and trial periods, and integrating specific job functions into the workflow.\n\n**Specifying work schedule parameters**\n\nI am now translating columns twenty-two through twenty-nine, incorporating work schedules, break hours, rest days, vacation terms, banking details, and initiating the digital signature routing via SİMA to advance the employment contract toward finalization.\n\n**Processing signature and validation steps**\n\nI am translating columns thirty through thirty-four, detailing the employee signature verification branching, the employer ASAN signature validation, checking the contract activation status in EMAS, printing the registered document, and obtaining the final signature from the authorized signatory in lane three.\n\n**Organizing employee onboarding documentation**\n\nI am currently detailing columns thirty-five through forty, orchestrating the signing of orientation documents, verifying safety instructions, securing logbook signatures, explaining access card protocols, and transmitting the necessary employee data via email to coordinate payroll card issuance and department introduction.\n\n**Translating final onboarding steps**\n\nI am now processing columns forty-one through forty-eight, outlining the drafting of the hiring order, preparing the contract cover, integrating the IDSCAN3 M system via 1C Rabotnik, utilizing ASAN signature for MyGov access, and verifying personal data synchronization for the new employee record.\n\n**Processing personnel records configuration**\n\nI am now translating columns forty-nine through fifty-eight, detailing structural and salary entries in 1C, recording personal and demographic data, updating timesheets, logging labor books, routing contracts for managerial signatures, and methodically assembling the final personnel file.\n\n**Archiving final personnel records**\n\nI am now translating columns fifty-nine through sixty-five, detailing the archiving of pending files in preparation folders, scanning signed documents for the server, filing orders and applications, organizing personal records into structural directories, updating the main registry, and notifying the recruiter that the formalization process is fully completed.\n\n**Completing final edge validations**\n\nI am now performing a comprehensive review of all sixty-six mapped connections, carefully verifying every source and target relationship across the decision branches and operational lanes to ensure complete structural integrity for the entire recruitment flowchart before finalizing output generation.\n\n**Performing final structural audit**\n\nI am now conducting a rigorous end-to-end audit of all sixty-six mapped nodes, verifying the attachment notes parameters and ensuring the target group ID and complete flowchart architecture are flawlessly prepared for delivery.\n\n**Synthesizing final JSON response**\n\nI am now assembling the complete, validated JSON payload, ensuring all sixty-six mapped steps, structural parameters, and metadata attributes are properly formatted for delivery to the Map-Panel system.\n\n**Formatting final output payload**\n\nI am now organizing the final sequence of nodes and edges into the definitive JSON payload structure, ensuring all Azerbaijani texts, lane assignments, grid coordinates, and relational parameters are accurately packaged for immediate rendering in the Map-Panel system.\n\n**Integrating additional workflow parameters**\n\nI am now processing the newly provided steps regarding document dates, discrepancy handling with the HR director, contract draft creation in EMAS, FİN and ID data entry, contract terms, trial periods, job functions, salaries, and work schedule details, seamlessly incorporating them into the ongoing JSON mapping.\n\n**Synthesizing intermediate contract milestones**\n\nI am integrating steps twenty-four through thirty-seven into the active JSON structure, mapping out rest days, transport provisions, leave terms, bank selections, SİMA and ASAN signature routing, EMAS activation checks, and the signing of initial orientation documents and instructional logs.\n\n**Mapping onboarding and personnel entries**\n\nI am now processing steps thirty-eight through fifty, detailing the explanation of access and payroll card procedures, coordinating card issuance via email, introducing the employee to the relevant department, drafting the hiring order and contract cover in the HR folder, integrating IDSCAN3 M within 1C Rabotnik, utilizing ASAN signature for MyGov access, verifying personal data synchronization, and entering structural, position, and salary details into the 1C system.\n\n",
+      "failovers": [],
+      "at": 1797237736403,
+      "progress": {
+        "planDone": true
+      },
+      "ask": null,
+      "actions": [
+        {
+          "type": "create_diagram",
+          "title": "İşə qəbulun rəsmiləşdirilməsi üzrə iş axını",
+          "subtitle": "ALM-IMS-PRD-IRID-007",
+          "groupId": 9,
+          "lanes": [
+            {
+              "label": "İşə qəbul üzrə mütəxəssis"
+            },
+            {
+              "label": "Rəsmiləşdirmə üzrə mütəxəssis"
+            },
+            {
+              "label": "İşçi"
+            },
+            {
+              "label": "İşəgötürənin səlahiyyətli imzaçısı"
+            }
+          ],
+          "nodes": [
+            {
+              "id": "1",
+              "lane": 1,
+              "col": 0,
+              "row": 0,
+              "shape": "pill",
+              "style": "solid",
+              "text": "Yeni işçinin struktur, vəzifə, maaş və CV məlumatlarını e-poçtla göndərir."
+            },
+            {
+              "id": "2",
+              "lane": 2,
+              "col": 1,
+              "row": 0,
+              "shape": "rect",
+              "style": "solid",
+              "text": "Təsdiqlənmiş işə qəbul ehtiyacını və maaş razılaşmasını yoxlayır."
+            },
+            {
+              "id": "3",
+              "lane": 2,
+              "col": 2,
+              "row": 0,
+              "shape": "diamond",
+              "style": "solid",
+              "text": "ƏMAS-da müvafiq vəzifə üzrə ştatın mövcudluğunu yoxlayır."
+            },
+            {
+              "id": "4",
+              "lane": 2,
+              "col": 3,
+              "row": 1,
+              "shape": "rect",
+              "style": "solid",
+              "text": "ƏMAS-da «Struktur əməliyyatları» bölməsindən yeni ştat yaradır."
+            },
+            {
+              "id": "5",
+              "lane": 2,
+              "col": 4,
+              "row": 1,
+              "shape": "rect",
+              "style": "solid",
+              "text": "Ştatın təsnifatını, vəzifəsini, maaşını, əmrini və sayını qeyd edir."
+            },
+            {
+              "id": "6",
+              "lane": 2,
+              "col": 5,
+              "row": 0,
+              "shape": "rect",
+              "style": "solid",
+              "text": "İşə qəbul məlumatlarını və təqdim edilmiş ilkin sənədləri yoxlayır."
+            },
+            {
+              "id": "7",
+              "lane": 3,
+              "col": 6,
+              "row": 0,
+              "shape": "rect",
+              "style": "solid",
+              "text": "Tələb olunan sənədlərlə rəsmiləşdirmə bölməsinə yaxınlaşır."
+            },
+            {
+              "id": "8",
+              "lane": 2,
+              "col": 7,
+              "row": 0,
+              "shape": "rect",
+              "style": "solid",
+              "text": "Şəxsiyyət, təhsil və vəzifəyə uyğun digər sənədləri qəbul edir."
+            },
+            {
+              "id": "9",
+              "lane": 2,
+              "col": 8,
+              "row": 0,
+              "shape": "rect",
+              "style": "solid",
+              "text": "Təqdim edilən və çatışmayan sənədləri yoxlama vərəqində qeyd edir."
+            },
+            {
+              "id": "10",
+              "lane": 3,
+              "col": 9,
+              "row": 0,
+              "shape": "rect",
+              "style": "solid",
+              "text": "Yoxlama vərəqinə ad-soyadını yazır və imzalayır."
+            },
+            {
+              "id": "11",
+              "lane": 2,
+              "col": 10,
+              "row": 0,
+              "shape": "rect",
+              "style": "solid",
+              "text": "Sənədlərin tarixlərini və məlumatların uyğunluğunu yoxlayır."
+            },
+            {
+              "id": "12",
+              "lane": 2,
+              "col": 11,
+              "row": 0,
+              "shape": "rect",
+              "style": "solid",
+              "text": "Sadə uyğunsuzluğu düzəldir; mürəkkəb və təkrar halları İRİD direktoru ilə dəqiqləşdirir."
+            },
+            {
+              "id": "13",
+              "lane": 2,
+              "col": 12,
+              "row": 0,
+              "shape": "diamond",
+              "style": "solid",
+              "text": "Sənədlər tam və uyğundur?"
+            },
+            {
+              "id": "14",
+              "lane": 2,
+              "col": 13,
+              "row": 1,
+              "shape": "rect",
+              "style": "solid",
+              "text": "Çatışmayan sənədləri və tamamlanma müddətini işçiyə bildirir."
+            },
+            {
+              "id": "15",
+              "lane": 2,
+              "col": 14,
+              "row": 1,
+              "shape": "pill",
+              "style": "solid",
+              "text": "Sənədlər tamamlanana qədər rəsmiləşdirməni saxlayır."
+            },
+            {
+              "id": "16",
+              "lane": 2,
+              "col": 15,
+              "row": 0,
+              "shape": "rect",
+              "style": "solid",
+              "text": "ƏMAS-da işçi üzrə əmək müqaviləsi layihəsini yaradır."
+            },
+            {
+              "id": "17",
+              "lane": 2,
+              "col": 16,
+              "row": 0,
+              "shape": "rect",
+              "style": "solid",
+              "text": "Ştat kodunu, FİN-i və şəxsiyyət vəsiqəsi məlumatlarını daxil edir."
+            },
+            {
+              "id": "18",
+              "lane": 2,
+              "col": 17,
+              "row": 0,
+              "shape": "rect",
+              "style": "solid",
+              "text": "Əsas/əlavə iş yerini, təhsilini və faktiki iş ünvanını qeyd edir."
+            },
+            {
+              "id": "19",
+              "lane": 2,
+              "col": 18,
+              "row": 0,
+              "shape": "rect",
+              "style": "solid",
+              "text": "Müqavilənin müddətini və hüquqi əsasını vəzifəyə uyğun yoxlayır."
+            },
+            {
+              "id": "20",
+              "lane": 2,
+              "col": 19,
+              "row": 0,
+              "shape": "rect",
+              "style": "solid",
+              "text": "Müqavilə növünü, sınaq müddətini və işə başlama/bitmə tarixlərini daxil edir."
+            },
+            {
+              "id": "21",
+              "lane": 2,
+              "col": 20,
+              "row": 0,
+              "shape": "rect",
+              "style": "solid",
+              "text": "Əmək funksiyalarını müqaviləyə bəndlər üzrə əlavə edir."
+            },
+            {
+              "id": "22",
+              "lane": 2,
+              "col": 21,
+              "row": 0,
+              "shape": "rect",
+              "style": "solid",
+              "text": "Vəzifə maaşını, əmək şəraitini və ödəniş dövrünü qeyd edir."
+            },
+            {
+              "id": "23",
+              "lane": 2,
+              "col": 22,
+              "row": 0,
+              "shape": "rect",
+              "style": "solid",
+              "text": "İş qrafikini, iş və nahar saatlarını daxil edir."
+            },
+            {
+              "id": "24",
+              "lane": 2,
+              "col": 23,
+              "row": 0,
+              "shape": "rect",
+              "style": "solid",
+              "text": "İstirahət günlərini, nəqliyyat təminatını və iş vaxtı rejimini qeyd edir."
+            },
+            {
+              "id": "25",
+              "lane": 2,
+              "col": 24,
+              "row": 0,
+              "shape": "rect",
+              "style": "solid",
+              "text": "Məzuniyyət günlərini, staj əlavələrini və uyğun güzəştləri daxil edir."
+            },
+            {
+              "id": "26",
+              "lane": 2,
+              "col": 25,
+              "row": 0,
+              "shape": "rect",
+              "style": "solid",
+              "text": "Bank filialını və işəgötürən imzaçısını seçib sənədi qeydiyyata alır."
+            },
+            {
+              "id": "27",
+              "lane": 2,
+              "col": 26,
+              "row": 0,
+              "shape": "rect",
+              "style": "solid",
+              "text": "Müqavilədəki ştat, maaş, tarix və digər məlumatları yoxlayır."
+            },
+            {
+              "id": "28",
+              "lane": 2,
+              "col": 27,
+              "row": 0,
+              "shape": "rect",
+              "style": "solid",
+              "text": "Müqaviləni işçinin SİMA imzasına göndərir."
+            },
+            {
+              "id": "29",
+              "lane": 2,
+              "col": 28,
+              "row": 0,
+              "shape": "diamond",
+              "style": "solid",
+              "text": "İşçi müqaviləni elektron imza ilə təsdiqləyib?"
+            },
+            {
+              "id": "30",
+              "lane": 2,
+              "col": 29,
+              "row": 1,
+              "shape": "pill",
+              "style": "solid",
+              "text": "İmza alınmayıbsa, səbəbi dəqiqləşdirir və prosesi gözləməyə alır."
+            },
+            {
+              "id": "31",
+              "lane": 4,
+              "col": 30,
+              "row": 0,
+              "shape": "rect",
+              "style": "solid",
+              "text": "İşçinin imzaladığı müqaviləni ASAN İmza ilə təsdiqləyir."
+            },
+            {
+              "id": "32",
+              "lane": 2,
+              "col": 31,
+              "row": 0,
+              "shape": "rect",
+              "style": "solid",
+              "text": "Müqavilənin ƏMAS-da qüvvəyə mindiyini yoxlayır."
+            },
+            {
+              "id": "33",
+              "lane": 2,
+              "col": 32,
+              "row": 0,
+              "shape": "rect",
+              "style": "solid",
+              "text": "ƏMAS-ın qüvvədə olan müqavilələr reyestrindən sənədi çap edir."
+            },
+            {
+              "id": "34",
+              "lane": 3,
+              "col": 33,
+              "row": 0,
+              "shape": "rect",
+              "style": "solid",
+              "text": "Çap olunmuş müqaviləni imzalayır."
+            },
+            {
+              "id": "35",
+              "lane": 2,
+              "col": 34,
+              "row": 0,
+              "shape": "rect",
+              "style": "solid",
+              "text": "İşə qəbul ərizəsi, məxfilik, TMM və vəzifə təlimatını imzaladır."
+            },
+            {
+              "id": "36",
+              "lane": 2,
+              "col": 35,
+              "row": 0,
+              "shape": "rect",
+              "style": "solid",
+              "text": "Giriş təlimatının faktiki keçirildiyini məsul bölmə ilə dəqiqləşdirir."
+            },
+            {
+              "id": "37",
+              "lane": 2,
+              "col": 36,
+              "row": 0,
+              "shape": "rect",
+              "style": "solid",
+              "text": "Əmək müqaviləsi və giriş təlimatı jurnallarında imzaları alır."
+            },
+            {
+              "id": "38",
+              "lane": 2,
+              "col": 37,
+              "row": 0,
+              "shape": "rect",
+              "style": "solid",
+              "text": "İşçiyə giriş-çıxış və əməkhaqqı kartlarının alınması qaydasını izah edir."
+            },
+            {
+              "id": "39",
+              "lane": 2,
+              "col": 38,
+              "row": 0,
+              "shape": "rect",
+              "style": "solid",
+              "text": "Əməkhaqqı kartı üçün məlumatları məsul əməkdaşa e-poçtla göndərir."
+            },
+            {
+              "id": "40",
+              "lane": 2,
+              "col": 39,
+              "row": 0,
+              "shape": "rect",
+              "style": "solid",
+              "text": "Giriş-çıxış kartı üçün məlumatları məsul əməkdaşa e-poçtla göndərir."
+            },
+            {
+              "id": "41",
+              "lane": 2,
+              "col": 40,
+              "row": 0,
+              "shape": "rect",
+              "style": "solid",
+              "text": "İşçini aidiyyəti şöbəyə yönləndirir və işə qəbulçu ilə əlaqələndirir."
+            },
+            {
+              "id": "42",
+              "lane": 2,
+              "col": 41,
+              "row": 0,
+              "shape": "rect",
+              "style": "solid",
+              "text": "HR qovluğunda işə qəbul əmri layihəsini hazırlayır."
+            },
+            {
+              "id": "43",
+              "lane": 2,
+              "col": 42,
+              "row": 0,
+              "shape": "rect",
+              "style": "solid",
+              "text": "Əmək müqaviləsinin üz qabığını hazırlayır."
+            },
+            {
+              "id": "44",
+              "lane": 2,
+              "col": 43,
+              "row": 0,
+              "shape": "rect",
+              "style": "solid",
+              "text": "1C Rabotnik sistemində «IDSCAN3 M» inteqrasiyasını açır."
+            },
+            {
+              "id": "45",
+              "lane": 2,
+              "col": 44,
+              "row": 0,
+              "shape": "rect",
+              "style": "solid",
+              "text": "Təşkilatı seçir və MyGov-a ASAN İmza ilə daxil olur."
+            },
+            {
+              "id": "46",
+              "lane": 2,
+              "col": 45,
+              "row": 0,
+              "shape": "rect",
+              "style": "solid",
+              "text": "FİN üzrə axtarır; yeni işçiyə «Yarat», təkrar qəbulda «Yenilə» seçir."
+            },
+            {
+              "id": "47",
+              "lane": 2,
+              "col": 46,
+              "row": 0,
+              "shape": "rect",
+              "style": "solid",
+              "text": "1C-yə ötürülən şəxsiyyət məlumatlarını yoxlayır."
+            },
+            {
+              "id": "48",
+              "lane": 2,
+              "col": 47,
+              "row": 0,
+              "shape": "rect",
+              "style": "solid",
+              "text": "1C «Прием» bölməsində müqavilə və işə başlama məlumatlarını daxil edir."
+            },
+            {
+              "id": "49",
+              "lane": 2,
+              "col": 48,
+              "row": 0,
+              "shape": "rect",
+              "style": "solid",
+              "text": "1C-də struktur, vəzifə, qrafik, ştat payı və maaşı qeyd edir."
+            },
+            {
+              "id": "50",
+              "lane": 2,
+              "col": 49,
+              "row": 0,
+              "shape": "rect",
+              "style": "solid",
+              "text": "Əmr mətnini tamamlayır və 1C qeydini saxlayır."
+            },
+            {
+              "id": "51",
+              "lane": 2,
+              "col": 50,
+              "row": 0,
+              "shape": "rect",
+              "style": "solid",
+              "text": "Şəxsi məlumatları, sosial sığorta nömrəsini və stajı daxil edir."
+            },
+            {
+              "id": "52",
+              "lane": 2,
+              "col": 51,
+              "row": 0,
+              "shape": "rect",
+              "style": "solid",
+              "text": "Təhsil, hərbi, sağlamlıq və güzəşt məlumatlarını daxil edir."
+            },
+            {
+              "id": "53",
+              "lane": 2,
+              "col": 52,
+              "row": 0,
+              "shape": "rect",
+              "style": "solid",
+              "text": "Ailə, ünvan, telefon və sürücülük məlumatlarını daxil edir."
+            },
+            {
+              "id": "54",
+              "lane": 2,
+              "col": 53,
+              "row": 0,
+              "shape": "rect",
+              "style": "solid",
+              "text": "Vəsiqənin bitmə tarixini və əvvəlki iş yeri məlumatını qeyd edir."
+            },
+            {
+              "id": "55",
+              "lane": 2,
+              "col": 54,
+              "row": 0,
+              "shape": "rect",
+              "style": "solid",
+              "text": "1C məlumatlarını yoxlayır və tabeli yeniləyir."
+            },
+            {
+              "id": "56",
+              "lane": 2,
+              "col": 55,
+              "row": 0,
+              "shape": "rect",
+              "style": "solid",
+              "text": "Əmək kitabçası varsa, jurnalda qeydiyyata alır və sıra nömrəsi verir."
+            },
+            {
+              "id": "57",
+              "lane": 2,
+              "col": 56,
+              "row": 0,
+              "shape": "rect",
+              "style": "solid",
+              "text": "Müqaviləni və daxili sənədləri rəhbərin imzasına təqdim edir."
+            },
+            {
+              "id": "58",
+              "lane": 2,
+              "col": 57,
+              "row": 0,
+              "shape": "rect",
+              "style": "solid",
+              "text": "Şəxsi işi müəyyən edilmiş sənəd ardıcıllığı ilə komplektləşdirir."
+            },
+            {
+              "id": "59",
+              "lane": 2,
+              "col": 58,
+              "row": 0,
+              "shape": "rect",
+              "style": "solid",
+              "text": "Şəxsi işin titul vərəqini hazırlayıb ön hissəyə yerləşdirir."
+            },
+            {
+              "id": "60",
+              "lane": 2,
+              "col": 59,
+              "row": 0,
+              "shape": "rect",
+              "style": "solid",
+              "text": "İmzadakı sənədlər qayıdanadək şəxsi işi «Hazırlıqda» qovluğunda saxlayır."
+            },
+            {
+              "id": "61",
+              "lane": 2,
+              "col": 60,
+              "row": 0,
+              "shape": "rect",
+              "style": "solid",
+              "text": "İmzalanmış sənədləri qəbul edib skan edir və serverə yerləşdirir."
+            },
+            {
+              "id": "62",
+              "lane": 2,
+              "col": 61,
+              "row": 0,
+              "shape": "rect",
+              "style": "solid",
+              "text": "İşə qəbul əmri və ərizəsini əmrlər qovluğuna əlavə edir."
+            },
+            {
+              "id": "63",
+              "lane": 2,
+              "col": 62,
+              "row": 0,
+              "shape": "rect",
+              "style": "solid",
+              "text": "Digər sənədləri şəxsi işə əlavə edib uyğun struktur qovluğuna keçirir."
+            },
+            {
+              "id": "64",
+              "lane": 2,
+              "col": 63,
+              "row": 0,
+              "shape": "rect",
+              "style": "solid",
+              "text": "Yekun işə qəbul məlumatlarını reyestrə daxil edir."
+            },
+            {
+              "id": "65",
+              "lane": 2,
+              "col": 64,
+              "row": 0,
+              "shape": "rect",
+              "style": "solid",
+              "text": "Rəsmiləşdirmənin tamamlandığını işə qəbulçuya bildirir."
+            },
+            {
+              "id": "66",
+              "lane": 2,
+              "col": 65,
+              "row": 0,
+              "shape": "pill",
+              "style": "solid",
+              "text": "Şəxsi işə giriş hüquqlarını və saxlanma yerini yoxlayır."
+            }
+          ],
+          "edges": [
+            {
+              "from": "1",
+              "to": "2",
+              "s": "right",
+              "e": "left",
+              "dashed": false
+            },
+            {
+              "from": "2",
+              "to": "3",
+              "s": "right",
+              "e": "left",
+              "dashed": false
+            },
+            {
+              "from": "3",
+              "to": "4",
+              "s": "bottom",
+              "e": "left",
+              "dashed": false,
+              "label": "Xeyr"
+            },
+            {
+              "from": "3",
+              "to": "6",
+              "s": "right",
+              "e": "left",
+              "dashed": false,
+              "label": "Bəli"
+            },
+            {
+              "from": "4",
+              "to": "5",
+              "s": "right",
+              "e": "left",
+              "dashed": false
+            },
+            {
+              "from": "5",
+              "to": "6",
+              "s": "right",
+              "e": "bottom",
+              "dashed": false
+            },
+            {
+              "from": "6",
+              "to": "7",
+              "s": "right",
+              "e": "left",
+              "dashed": false
+            },
+            {
+              "from": "7",
+              "to": "8",
+              "s": "right",
+              "e": "left",
+              "dashed": false
+            },
+            {
+              "from": "8",
+              "to": "9",
+              "s": "right",
+              "e": "left",
+              "dashed": false
+            },
+            {
+              "from": "9",
+              "to": "10",
+              "s": "right",
+              "e": "left",
+              "dashed": false
+            },
+            {
+              "from": "10",
+              "to": "11",
+              "s": "right",
+              "e": "left",
+              "dashed": false
+            },
+            {
+              "from": "11",
+              "to": "12",
+              "s": "right",
+              "e": "left",
+              "dashed": false
+            },
+            {
+              "from": "12",
+              "to": "13",
+              "s": "right",
+              "e": "left",
+              "dashed": false
+            },
+            {
+              "from": "13",
+              "to": "14",
+              "s": "bottom",
+              "e": "left",
+              "dashed": false,
+              "label": "Xeyr"
+            },
+            {
+              "from": "13",
+              "to": "16",
+              "s": "right",
+              "e": "left",
+              "dashed": false,
+              "label": "Bəli"
+            },
+            {
+              "from": "14",
+              "to": "15",
+              "s": "right",
+              "e": "left",
+              "dashed": false
+            },
+            {
+              "from": "16",
+              "to": "17",
+              "s": "right",
+              "e": "left",
+              "dashed": false
+            },
+            {
+              "from": "17",
+              "to": "18",
+              "s": "right",
+              "e": "left",
+              "dashed": false
+            },
+            {
+              "from": "18",
+              "to": "19",
+              "s": "right",
+              "e": "left",
+              "dashed": false
+            },
+            {
+              "from": "19",
+              "to": "20",
+              "s": "right",
+              "e": "left",
+              "dashed": false
+            },
+            {
+              "from": "20",
+              "to": "21",
+              "s": "right",
+              "e": "left",
+              "dashed": false
+            },
+            {
+              "from": "21",
+              "to": "22",
+              "s": "right",
+              "e": "left",
+              "dashed": false
+            },
+            {
+              "from": "22",
+              "to": "23",
+              "s": "right",
+              "e": "left",
+              "dashed": false
+            },
+            {
+              "from": "23",
+              "to": "24",
+              "s": "right",
+              "e": "left",
+              "dashed": false
+            },
+            {
+              "from": "24",
+              "to": "25",
+              "s": "right",
+              "e": "left",
+              "dashed": false
+            },
+            {
+              "from": "25",
+              "to": "26",
+              "s": "right",
+              "e": "left",
+              "dashed": false
+            },
+            {
+              "from": "26",
+              "to": "27",
+              "s": "right",
+              "e": "left",
+              "dashed": false
+            },
+            {
+              "from": "27",
+              "to": "28",
+              "s": "right",
+              "e": "left",
+              "dashed": false
+            },
+            {
+              "from": "28",
+              "to": "29",
+              "s": "right",
+              "e": "left",
+              "dashed": false
+            },
+            {
+              "from": "29",
+              "to": "30",
+              "s": "bottom",
+              "e": "left",
+              "dashed": false,
+              "label": "Xeyr"
+            },
+            {
+              "from": "29",
+              "to": "31",
+              "s": "right",
+              "e": "left",
+              "dashed": false,
+              "label": "Bəli"
+            },
+            {
+              "from": "31",
+              "to": "32",
+              "s": "right",
+              "e": "left",
+              "dashed": false
+            },
+            {
+              "from": "32",
+              "to": "33",
+              "s": "right",
+              "e": "left",
+              "dashed": false
+            },
+            {
+              "from": "33",
+              "to": "34",
+              "s": "right",
+              "e": "left",
+              "dashed": false
+            },
+            {
+              "from": "34",
+              "to": "35",
+              "s": "right",
+              "e": "left",
+              "dashed": false
+            },
+            {
+              "from": "35",
+              "to": "36",
+              "s": "right",
+              "e": "left",
+              "dashed": false
+            },
+            {
+              "from": "36",
+              "to": "37",
+              "s": "right",
+              "e": "left",
+              "dashed": false
+            },
+            {
+              "from": "37",
+              "to": "38",
+              "s": "right",
+              "e": "left",
+              "dashed": false
+            },
+            {
+              "from": "38",
+              "to": "39",
+              "s": "right",
+              "e": "left",
+              "dashed": false
+            },
+            {
+              "from": "39",
+              "to": "40",
+              "s": "right",
+              "e": "left",
+              "dashed": false
+            },
+            {
+              "from": "40",
+              "to": "41",
+              "s": "right",
+              "e": "left",
+              "dashed": false
+            },
+            {
+              "from": "41",
+              "to": "42",
+              "s": "right",
+              "e": "left",
+              "dashed": false
+            },
+            {
+              "from": "42",
+              "to": "43",
+              "s": "right",
+              "e": "left",
+              "dashed": false
+            },
+            {
+              "from": "43",
+              "to": "44",
+              "s": "right",
+              "e": "left",
+              "dashed": false
+            },
+            {
+              "from": "44",
+              "to": "45",
+              "s": "right",
+              "e": "left",
+              "dashed": false
+            },
+            {
+              "from": "45",
+              "to": "46",
+              "s": "right",
+              "e": "left",
+              "dashed": false
+            },
+            {
+              "from": "46",
+              "to": "47",
+              "s": "right",
+              "e": "left",
+              "dashed": false
+            },
+            {
+              "from": "47",
+              "to": "48",
+              "s": "right",
+              "e": "left",
+              "dashed": false
+            },
+            {
+              "from": "48",
+              "to": "49",
+              "s": "right",
+              "e": "left",
+              "dashed": false
+            },
+            {
+              "from": "49",
+              "to": "50",
+              "s": "right",
+              "e": "left",
+              "dashed": false
+            },
+            {
+              "from": "50",
+              "to": "51",
+              "s": "right",
+              "e": "left",
+              "dashed": false
+            },
+            {
+              "from": "51",
+              "to": "52",
+              "s": "right",
+              "e": "left",
+              "dashed": false
+            },
+            {
+              "from": "52",
+              "to": "53",
+              "s": "right",
+              "e": "left",
+              "dashed": false
+            },
+            {
+              "from": "53",
+              "to": "54",
+              "s": "right",
+              "e": "left",
+              "dashed": false
+            },
+            {
+              "from": "54",
+              "to": "55",
+              "s": "right",
+              "e": "left",
+              "dashed": false
+            },
+            {
+              "from": "55",
+              "to": "56",
+              "s": "right",
+              "e": "left",
+              "dashed": false
+            },
+            {
+              "from": "56",
+              "to": "57",
+              "s": "right",
+              "e": "left",
+              "dashed": false
+            },
+            {
+              "from": "57",
+              "to": "58",
+              "s": "right",
+              "e": "left",
+              "dashed": false
+            },
+            {
+              "from": "58",
+              "to": "59",
+              "s": "right",
+              "e": "left",
+              "dashed": false
+            },
+            {
+              "from": "59",
+              "to": "60",
+              "s": "right",
+              "e": "left",
+              "dashed": false
+            },
+            {
+              "from": "60",
+              "to": "61",
+              "s": "right",
+              "e": "left",
+              "dashed": false
+            },
+            {
+              "from": "61",
+              "to": "62",
+              "s": "right",
+              "e": "left",
+              "dashed": false
+            },
+            {
+              "from": "62",
+              "to": "63",
+              "s": "right",
+              "e": "left",
+              "dashed": false
+            },
+            {
+              "from": "63",
+              "to": "64",
+              "s": "right",
+              "e": "left",
+              "dashed": false
+            },
+            {
+              "from": "64",
+              "to": "65",
+              "s": "right",
+              "e": "left",
+              "dashed": false
+            },
+            {
+              "from": "65",
+              "to": "66",
+              "s": "right",
+              "e": "left",
+              "dashed": false
+            }
+          ]
+        }
+      ],
+      "actionsState": "done",
+      "attachmentNotes": "Sənəd: IRID_Ise_Qebulun_Resmilesdirilmesi_Is_Axisi.xlsx\nVərəqlər: İş axışı, Şərtlər və qeydlər, Daxiletmə sahələri, Mənbə uyğunluğu, İş axışı sxemi.\n\nPanellər (İcraçılar):\n1. İşə qəbul üzrə mütəxəssis (Addım 1)\n2. Rəsmiləşdirmə üzrə mütəxəssis (Addımlar 2-6, 8-9, 11-30, 32-33, 35-66)\n3. İşçi (Addımlar 7, 10, 34)\n4. İşəgötürənin səlahiyyətli imzaçısı (Addım 31)\n\nProses mərhələləri:\n- 01–06: İşə qəbul məlumatlarının qəbulu və ƏMAS ştatının yoxlanması / yaradılması\n- 07–15: İşçinin fiziki yaxınlaşması, sənəd qəbulu, yoxlama vərəqi və uyğunluq nəzarəti (tam olmadıqda saxlanma)\n- 16–27: ƏMAS sistemində Əmək müqaviləsi layihəsinin 4 pəncərə üzrə doldurulması və yoxlanması\n- 28–32: SİMA üzərindən elektron imzalama və İşəgötürən tərəfindən ASAN İmza təsdiqi, ƏMAS qüvvəyə minməsi\n- 33–41: Çap olunmuş müqavilə, daxili sənədlər (TMM, məxfilik, ərizə), jurnallar və kart yönləndirmələri (Cavid Yaqublu, Ülkər Məmmədli)\n- 42–43: HR əmri və müqavilə üz qabığının hazırlanması\n- 44–55: 1C Rabotnik (IDSCAN3 M) inteqrasiyası, MyGov/ASAN İmza girişi, Прием bölməsi, şəxsi məlumatların daxil edilməsi və tabelin yenilənməsi\n- 56–66: Əmək kitabçası jurnalı, rəhbər imzası, şəxsi işin komplektləşdirilməsi, Hazırlıqda qovluğunda gözləmə, skan olunub serverə və strukturlara yerləşdirilməsi, reyestr və yekun bildiriş.",
+      "title": "İşə qəbulun rəsmiləşdirilməsi",
+      "meta": {
+        "provider": "gemini",
+        "model": "gemini-3.5-flash",
+        "tokensIn": 54555,
+        "tokensOut": 18351,
+        "truncated": false,
+        "attempts": [
+          {
+            "provider": "gemini",
+            "model": "gemini-3.5-flash",
+            "ok": true
+          }
+        ],
+        "usage": {
+          "day": "2026-12-13",
+          "requestsToday": 1,
+          "requestsThisMinute": 0,
+          "tokensIn": 54555,
+          "tokensOut": 18351,
+          "errors": 0,
+          "failovers": 0,
+          "byModel": {
+            "gemini:gemini-3.5-flash": 1
+          },
+          "lastAt": 1797194532391,
+          "instanceStartedAt": 1797192845080
+        },
+        "limits": {
+          "rpm": 15,
+          "rpd": 1500,
+          "tpm": 1000000
+        },
+        "read": [],
+        "numbers": {},
+        "examples": [
+          {
+            "id": 42,
+            "title": "Beynəlxalq daşıma çərçivəsində müştəri sorğularının emalı və tranzit əməliyyatlarının həyata keçirilməsi üzrə iş axın"
+          }
+        ],
+        "lessonSaved": null,
+        "lint": null,
+        "selfChecks": 0
+      },
+      "lesson": null,
+      "isCheck": false,
+      "actionsRan": 1
+    },
+    {
+      "id": "s-mxn4p4gz-4",
+      "role": "system",
+      "content": "Diaqram yaradıldı: \"İşə qəbulun rəsmiləşdirilməsi üzrə iş axını\", 66 node, 66 əlaqə",
+      "at": 1797244039907
+    },
+    {
+      "id": "u-mxn4qrj7-6",
+      "role": "user",
+      "content": "Bu i. axışını sistemin tələblərinə uyğun qur və İnsan resursları və inzibati departamenti qovluğuna əlavə et",
+      "attachments": [
+        {
+          "id": "att-mxn4qocx-1",
+          "kind": "text",
+          "name": "IRID_Xitam_Prosesinin_Resmilesdirilmesi_Is_Axisi.xlsx",
+          "mime": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+          "size": 17516,
+          "hash": "dik-16ra2jc1vx5ua8",
+          "thumb": null,
+          "text": "### Vərəq: İş axışı\nİRİD | ƏMƏK MÜQAVİLƏSİNƏ XİTAMIN RƏSMİLƏŞDİRİLMƏSİ — İŞ AXIŞI,,,,,,\nİlkin mütəxəssis siyahısı: 20 bənd → 50 sadə addım  •  2 qərar nöqtəsi  •  8 qırmızı təklif / düzəliş,,,,,,\n\"Başlanğıc: işçinin müraciəti  |  Yekun: təsdiqlənmiş xitam, sənədlərin təhvil verilməsi və arxivləşdirilməsi\",,,,,,\nQərarlar: 5 — xitam üçün əsas uyğundurmu?  •  30 — ƏMAS təsdiqi tamamlanıbmı?  |  Xeyr qolları ayrıca sonlanır.,,,,,,\nAddım №,İcraçı,İcra ediləcək əməliyyat,Əvvəlki addım,Sonrakı addım,Xəttin forması,Fiqurun adı\n1,Rəsmiləşdirmə üzrə mütəxəssis,İşçinin xitam müraciətini qəbul edir.,—,2,Bütöv,Başlanğıc\n2,Rəsmiləşdirmə üzrə mütəxəssis,Birbaşa rəhbərin işdən ayrılma barədə məlumatlılığını dəqiqləşdirir.,1,3,Bütöv,Proses\n3,Rəsmiləşdirmə üzrə mütəxəssis,1C-də işçinin məzuniyyət və xəstəlik statusunu yoxlayır.,2,4,Bütöv,Proses\n4,Rəsmiləşdirmə üzrə mütəxəssis,\"Xitam əsasını, tələb olunan bildirişi və planlaşdırılan tarixi yoxlayır.\",3,5,Bütöv,Proses\n5,Rəsmiləşdirmə üzrə mütəxəssis,Xitamın rəsmiləşdirilməsi üçün əsas və sənədlər uyğundurmu?,4,Bəli → 7; Xeyr → 6,Bütöv,Şərt\n6,Rəsmiləşdirmə üzrə mütəxəssis,Uyğunsuzluğu qeyd edir və dəqiqləşdirmə üçün prosesi saxlayır.,5,Son (düzəliş gözlənilir),Bütöv,Proses\n7,Rəsmiləşdirmə üzrə mütəxəssis,İşdən ayrılma səbəbini və nəzərdə tutulan son iş gününü dəqiqləşdirir.,5 (Bəli),8,Bütöv,Proses\n8,Rəsmiləşdirmə üzrə mütəxəssis,Xitam ərizəsini və ya digər əsaslandırıcı sənədi qəbul edir.,7,9,Bütöv,Proses\n9,Rəsmiləşdirmə üzrə mütəxəssis,İşçinin şəxsi işini və varsa əmək kitabçasını əldə edir.,8,10,Bütöv,Proses\n10,Rəsmiləşdirmə üzrə mütəxəssis,İşçiyə verilmiş kart və digər əmlakın siyahısını dəqiqləşdirir.,9,11,Bütöv,Proses\n11,Rəsmiləşdirmə üzrə mütəxəssis,Giriş-çıxış kartını işçidən təhvil alır.,10,12,Bütöv,Proses\n12,Rəsmiləşdirmə üzrə mütəxəssis,İşçinin istifadəsində olan digər şirkət əmlakını təhvil alır.,11,13,Bütöv,Proses\n13,Rəsmiləşdirmə üzrə mütəxəssis,Təhvil-təslim aktını tərtib edir və imzaladır.,12,14,Bütöv,Proses\n14,Rəsmiləşdirmə üzrə mütəxəssis,Xitam reyestrindəki əmr nümunəsini açır.,13,15,Bütöv,Proses\n15,Rəsmiləşdirmə üzrə mütəxəssis,\"Yeni xitam əmrinin nömrəsini, tarixini və işçi məlumatlarını yazır.\",14,16,Bütöv,Proses\n16,Rəsmiləşdirmə üzrə mütəxəssis,Əmrdəki xitam maddəsinin müraciət və təsdiqlərlə uyğunluğunu yoxlayır.,15,17,Bütöv,Proses\n17,Rəsmiləşdirmə üzrə mütəxəssis,1C-də işçinin «İstoriya» bölməsini açır.,16,18,Bütöv,Proses\n18,Rəsmiləşdirmə üzrə mütəxəssis,1C-də «Sozdat → Uvolnenie» əməliyyatını seçir.,17,19,Bütöv,Proses\n19,Rəsmiləşdirmə üzrə mütəxəssis,1C-də ərizə və xitam tarixlərini qeyd edir; vəzifəni yoxlayır.,18,20,Bütöv,Proses\n20,Rəsmiləşdirmə üzrə mütəxəssis,İstifadə edilməmiş məzuniyyət günlərini 1C-də yoxlayır.,19,21,Bütöv,Proses\n21,Rəsmiləşdirmə üzrə mütəxəssis,1C-də «İşdən azad olma haqqında» əmr mətnini seçir.,20,22,Bütöv,Proses\n22,Rəsmiləşdirmə üzrə mütəxəssis,1C-də yekun hesablaşmanı hesabladır və məbləği yoxlayır.,21,23,Bütöv,Proses\n23,Rəsmiləşdirmə üzrə mütəxəssis,1C-də xitam məlumatlarını yadda saxlayır.,22,24,Bütöv,Proses\n24,Rəsmiləşdirmə üzrə mütəxəssis,1C-də işçinin badge sahəsini mövcud qaydada «Xitam» kimi qeyd edir.,23,25,Bütöv,Proses\n25,Rəsmiləşdirmə üzrə mütəxəssis,1C-də davamiyyət cədvəlini (tabeli) yeniləyir.,24,26,Bütöv,Proses\n26,Rəsmiləşdirmə üzrə mütəxəssis,ƏMAS-da qüvvədə olan əmək müqavilələri reyestrini açır.,25,27,Bütöv,Proses\n27,Rəsmiləşdirmə üzrə mütəxəssis,İşçini seçib «Xitam əmri yarat» əməliyyatını açır.,26,28,Bütöv,Proses\n28,Rəsmiləşdirmə üzrə mütəxəssis,\"Xitam əsasını, əmr və tarix məlumatlarını sistemə daxil edir.\",27,29,Bütöv,Proses\n29,Rəsmiləşdirmə üzrə mütəxəssis,Əmri ƏMAS-da qeydiyyata alır və elektron imza ilə təsdiqləyir.,28,30,Bütöv,Proses\n30,Rəsmiləşdirmə üzrə mütəxəssis,ƏMAS-da xitamın təsdiqi və statusu tamamlanıbmı?,29,Bəli → 32; Xeyr → 31,Bütöv,Şərt\n31,Rəsmiləşdirmə üzrə mütəxəssis,Təsdiq alınmayıbsa səbəbi qeydə alır və prosesi saxlayır.,30,Son (təsdiq gözlənilir),Bütöv,Proses\n32,Rəsmiləşdirmə üzrə mütəxəssis,Təsdiqlənmiş xitam əmrini ƏMAS-dan PDF kimi saxlayır.,30 (Bəli),33,Bütöv,Proses\n33,Rəsmiləşdirmə üzrə mütəxəssis,ƏMAS xitam əmrini e-poçtla Maliyyə departamentinə göndərir.,32,34,Bütöv,Proses\n34,Mühasibatlıq şöbəsi,Son haqq-hesabı və istifadə edilməmiş məzuniyyət ödənişini rəsmiləşdirir.,33,35,Bütöv,Proses\n35,Rəsmiləşdirmə üzrə mütəxəssis,Xitam əmrini və sistem çıxarışını çap edir.,34,36,Bütöv,Proses\n36,Rəsmiləşdirmə üzrə mütəxəssis,Ərizəni və 1C xitam məlumatlarının çapını sənəd dəstinə əlavə edir.,35,37,Bütöv,Proses\n37,İRİD rəhbərliyi / səlahiyyətli rəhbər,Kağız sənəd dəstini imzalayır.,36,38,Bütöv,Proses\n38,Rəsmiləşdirmə üzrə mütəxəssis,\"Əmək kitabçası varsa xitam qeydini yazır, təsdiqləyir və möhürləyir.\",37,39,Bütöv,Proses\n39,Rəsmiləşdirmə üzrə mütəxəssis,Əmək kitabçasının təhvil vərəqində işçinin imzasını alır.,38,40,Bütöv,Proses\n40,Rəsmiləşdirmə üzrə mütəxəssis,Əmək kitabçası jurnalında təhvil tarixini və imzanı qeyd edir.,39,41,Bütöv,Proses\n41,Rəsmiləşdirmə üzrə mütəxəssis,Əmək kitabçasını işçiyə təhvil verir.,40,42,Bütöv,Proses\n42,Rəsmiləşdirmə üzrə mütəxəssis,Xitam çıxarışını və təhvil sənədini şəxsi işə əlavə edir.,41,43,Bütöv,Proses\n43,Giriş-çıxış kartları üzrə məsul əməkdaş,Giriş-çıxış kartını və təhvil-təslim aktını qəbul edir.,42,44,Bütöv,Proses\n44,İRİD rəhbərliyi,Digər təhvil verilmiş vasitələr üzrə məlumatı qəbul edir.,43,45,Bütöv,Proses\n45,Təhlükəsizlik şöbəsi / İT şöbəsi,Xitam tarixinə uyğun fiziki və sistem girişlərini bağlayır.,44,46,Bütöv,Proses\n46,Rəsmiləşdirmə üzrə mütəxəssis,Şəxsi işi xitam qovluğuna yerləşdirir.,45,47,Bütöv,Proses\n47,Rəsmiləşdirmə üzrə mütəxəssis,İşçinin xitam məlumatlarını xitam reyestrinə daxil edir.,46,48,Bütöv,Proses\n48,Rəsmiləşdirmə üzrə mütəxəssis,İmzalanmış sənədləri skan edib serverə yerləşdirir.,47,49,Bütöv,Proses\n49,Rəsmiləşdirmə üzrə mütəxəssis,Skan edilmiş xitam əmrini xitam əmrləri qovluğuna əlavə edir.,48,50,Bütöv,Proses\n50,Rəsmiləşdirmə üzrə mütəxəssis,\"ƏMAS, 1C, reyestr və şəxsi iş üzrə yekun uyğunluğu yoxlayır.\",49,Son,Bütöv,Son\n\n### Vərəq: Şərtlər və qeydlər\n\"XİTAM PROSESİ — ŞƏRTLƏR, ROLLAR VƏ TƏSDİQLƏNMƏLİ DÜZƏLİŞLƏR\",,,,\nQırmızı sətirlər ilkin 20 bənddə göstərilməyən və ya dəqiqləşdirilməsi tövsiyə edilən nəzarət tədbirləridir.,,,,\nNöv,Addım №,Mövzu,Qayda / dəqiqləşdirmə,Status\nProses,—,Sahib,İnsan resursları və inzibati departament (İRİD).,İlkin\nProses,—,Əsas icraçı,Əmək münasibətlərinin rəsmiləşdirilməsi üzrə mütəxəssis.,İlkin\nŞərt,5,Xitamın hüquqi əsası,Bəli → 7. Xeyr → 6 (saxlanılır). Məzuniyyət/xəstəlik hər xitam növünə eyni qaydada maneə sayılmır.,Keçid\nŞərt,30,ƏMAS elektron təsdiqi,Bəli → 32. Xeyr → 31 (təsdiq alınana qədər saxlanılır).,Keçid\nİstisna,\"9, 38–41\",Əmək kitabçası,Yalnız əmək kitabçası mövcuddursa qeydlər və təhvil əməliyyatları aparılır; yoxdursa növbəti addıma keçilir.,Mənbə\nİstisna,\"10–13, 44\",Əşya və inventar,İşçiyə verilmiş əmlak yoxdursa aktın müvafiq bölməsi «yoxdur» kimi qeyd oluna bilər.,Mənbə\nQeyd,24,Badge sahəsi,Mütəxəssis badge sahəsinə «Xitam» yazır. Faktiki kart ID-nin silinməsi sistemlə razılaşdırılmalıdır.,Yoxlanılsın\nQeyd,22,Yekun hesablaşma tarixi,Mənbədə ayın son tarixi seçilir. Bunun xitam tarixi və hesablaşma qaydası ilə uyğunluğu yoxlanmalıdır.,Yoxlanılsın\nQeyd,33–34,Maliyyə ilə əlaqə,ƏMAS əmri Maliyyəyə göndərilir; ödənişin icrası və vaxtı ayrıca təsdiqlənir.,Yoxlanılsın\nTƏKLİF,4,Xitamın əsası,\"Müraciət növü, xəbərdarlıq müddəti və seçilmiş xitam tarixi sənədlə tutuşdurulsun.\",Təsdiq tələb edir\nTƏKLİF,6,Uyğunsuzluğun rəsmiləşdirilməsi,Hüquqi və ya sənəd uyğunsuzluğu üzrə səbəb yazılı qeyd olunsun; xitam imzalanmasın.,Təsdiq tələb edir\nTƏKLİF,16,Əsasın əmrlə uyğunluğu,\"Əmrdə göstərilən maddə, ərizə və digər əsaslandırıcı sənədlə təkrar yoxlanılsın.\",Təsdiq tələb edir\nTƏKLİF,30–31,Elektron təsdiq,ƏMAS əmrin qüvvəyə minmə statusu ayrıca yoxlanılsın.,Təsdiq tələb edir\nTƏKLİF,34,Son haqq-hesab,\"Mühasibatlıq son iş günü üzrə əməkhaqqı, istifadə edilməmiş məzuniyyət kompensasiyası və digər ödəmələri hesablayıb rəsmiləşdirsin.\",Təsdiq tələb edir\nTƏKLİF,45,Girişlərin bağlanması,Turniket və korporativ sistem girişlərinin xitam tarixinə uyğun bağlanması təsdiqlənsin.,Təsdiq tələb edir\nTƏKLİF,50,Yekun nəzarət,\"ƏMAS, 1C, xitam reyestri və şəxsi işdə tarix, əsas və sənəd uyğunluğu yoxlanılsın.\",Təsdiq tələb edir\nHüquqi mənbə,—,Əmək Məcəlləsi,https://e-qanun.az/framework/46943,İstinad\nHüquqi mənbə,—,DOST — əmək münasibətləri,https://www.dost.gov.az/services/labor-relations/?kt=11,İstinad\nQeyd,\"10–13, 45\",Təhvil-təslim,Təhvil-təslimdə çatışmazlıq hüquqi xitam prosesini özbaşına dayandırmaq üçün əsas sayılmamalıdır; ayrıca qeydiyyat aparılsın.,Yoxlanılsın\nTƏKLİF,\"29, 37\",İmza ardıcıllığı,ƏMAS-da elektron imza ilə kağız əmr paketinin imzalanması arasındakı səlahiyyət və ardıcıllıq İRİD rəhbərliyi ilə təsdiqlənsin.,Təsdiq tələb edir\n\n### Vərəq: Texniki icra məlumatları\nƏMAS VƏ 1C — TEXNİKİ İCRA MƏLUMATLARI,,,,\nMütəxəssisin 12–13-cü ilkin bəndlərindəki alt əməliyyatlar itirilmədən əsas axışdan ayrılıb.,,,,\nSistem,Bölmə / ekran,İcra ediləcək əməliyyat və sahələr,İlkin bənd,Yeni addım\nÜmumi,İlkin yoxlama,İşçinin işdən ayrılma müraciəti; birbaşa rəhbərin məlumatlılığı; 1C-də məzuniyyət/xəstəlik statusu.,1–4,1–8\nŞəxsi iş,Sənədlər,Şəxsi işin və mövcud olduqda əmək kitabçasının gətirilməsi.,5,9\nTəhvil-təslim,Akt,Giriş-çıxış kartı; verilmiş digər əşyalar; təhvil-təslim aktının tərtibi.,6,10–13\nƏmr,Xitam reyestri,\"Mövcud xitam əmri nümunəsinin götürülməsi; yeni əmrin nömrə, tarix, əsas və işçi məlumatları.\",8,14–16\n1C,İşçinin kartı → İstoriya,İstoriya → Sozdat → Uvolnenie; yeni xitam sənədinin yaradılması.,12,17–18\n1C,Prikaz,Doljnost (struktur/vəzifə avtomatik); ərizə tarixi; xitam tarixi.,12,19\n1C,İstifadə edilməmiş məzuniyyət,«Неиспользованный отпуск»; «Отпуск распределение»; məzuniyyət günləri və bölgüsü.,12,20\n1C,Soderjaniye prikaza,«İşdən azad olma haqqında» → «Order Uvolnenie»; məzuniyyət bölgüsünün yoxlanması.,12,21\n1C,Rasçot,Mənbəyə görə cari ayın son tarixi; «Rasçot» hesablaması; məbləğin yoxlanması; Save.,12,22–23\n1C,Badge / Tabel,Badge nömrəsi sahəsinə «Xitam» qeydinin yazılması; tabelin yenilənməsi.,12,24–25\nƏMAS,Əmək müqaviləsi reyestri,Qüvvədə olan əmək müqavilələri → işçi → sağ menyu → «Xitam əmri yarat».,13,26–27\nƏMAS,Xitam əmri sahələri,\"Xitamın əsası (məs., 68.2.a); əmr nömrəsi və tarixi; xitam tarixi; məzuniyyət qalığı; imzalayan şəxs.\",13,28\nƏMAS,Qeydiyyat / E-imza,«Sənədin qeydiyyatı» → «İmzala» → PIN 2 ilə təsdiq.,13,29–30\nƏMAS,Çıxarış / PDF,ƏMAS xitam əmrini PDF saxlamaq; çıxarış və əmri çap etmək.,14–15,\"32, 35\"\nMaliyyə,Elektron poçt,ƏMAS PDF əmrini Maliyyə departamentinə göndərmək.,14,33\nİmza paketi,Kağız sənədlər,Xitam əmri; ərizə; 1C xitam məlumatlarının çapı; rəhbər imzası.,16,36–37\nƏmək kitabçası,Qeyd / təhvil,Xitam maddəsi üzrə qeyd; imza və möhür; təhvil vərəqi; jurnal; işçiyə təqdimetmə.,9–11,38–41\nŞəxsi iş,Əlavə edilənlər,Çıxarış; əmək kitabçası təhvil sənədi; sənədlərin xitam qovluğunda saxlanması.,\"15, 17\",\"42, 46\"\nKart / əşyalar,Aidiyyəti şəxslər,Kart və akt giriş-çıxış kartlarına məsul əməkdaşa (mənbədə Ülkər xanım); əlavə vasitələr rəhbərliyə.,19,43–44\nReyestr / server,Arxiv,Xitam reyestri; imzalanmış sənədlərin skanı; server; xitam əmrləri qovluğu.,\"18, 20\",47–49\n\n### Vərəq: Mənbə uyğunluğu\nİLKİN 20 BƏNDİN YENİ İŞ AXIŞINA UYĞUNLUĞU,,,,\nHeç bir ilkin bənd buraxılmayıb. ƏMAS/1C ekranlarının detalları «Texniki icra məlumatları» vərəqində saxlanılıb.,,,,\nİlkin №,İlkin bəndin məzmunu,Yeni addım №,Əhatə vəziyyəti,Qeyd\n1,İşçinin İRİD-ə xitam müraciəti,1,Əhatə olunub,\n2,Birbaşa rəhbərin xəbərdar olub-olmaması,2,Əhatə olunub,\n3,1C-də məzuniyyət və xəstəlik statusu,3,Əhatə olunub,\n4,Səbəbin öyrənilməsi və xitam ərizəsinin qəbulu,\"5, 7–8\",Əhatə olunub,\n5,Şəxsi iş və əmək kitabçası,9,Əhatə olunub,\n6,Kart və şirkət əşyalarının təhvil alınması; akt,10–13,Əhatə olunub,\n7,Ərizə və ya digər əsasla ƏMAS/1C xitamı,\"8, 17–30\",Əhatə olunub,Mövcud iş axışında ardıcıllıq dəqiqləşdirilib.\n8,Xitam reyestrində əmr nümunəsinin götürülməsi,14–15,Əhatə olunub,\n9,Əmək kitabçasına qeyd; imza; möhür,38,Əhatə olunub,Mövcud iş axışında ardıcıllıq dəqiqləşdirilib.\n10,Əmək kitabçası təhvil vərəqi üzrə imza,39,Əhatə olunub,Mövcud iş axışında ardıcıllıq dəqiqləşdirilib.\n11,Əmək kitabçası jurnalı və işçiyə təhvil,40–41,Əhatə olunub,Mövcud iş axışında ardıcıllıq dəqiqləşdirilib.\n12,1C / İstoriya / Uvolnenie / Rasçot / badge / tabel,17–25,Əhatə olunub,ƏMAS/1C ekranları ayrıca vərəqdədir.\n13,ƏMAS / xitam əmri / tarixlər / məzuniyyət / imza,26–29,Əhatə olunub,ƏMAS/1C ekranları ayrıca vərəqdədir.\n14,ƏMAS xitam əmri PDF və Maliyyəyə e-poçt,32–33,Əhatə olunub,\n15,Xitam əmri və çıxarışın çapı; şəxsi iş,\"35, 42\",Əhatə olunub,\n16,\"Əmr, ərizə və 1C çıxarışının rəhbər imzası\",36–37,Əhatə olunub,Mövcud iş axışında ardıcıllıq dəqiqləşdirilib.\n17,Şəxsi işin xitam qovluğuna yerləşdirilməsi,46,Əhatə olunub,\n18,Xitam reyestrinin yenilənməsi,47,Əhatə olunub,\n19,Giriş kartı və aktın Ülkər xanıma təqdim edilməsi,43–44,Əhatə olunub,\n20,İmzalı sənədlərin skanı; server və əmr qovluğu,48–49,Əhatə olunub,\n\n### Vərəq: İş axışı sxemi\nƏMƏK MÜQAVİLƏSİNƏ XİTAM — SADƏ SXEM XÜLASƏSİ,,,,\nƏsas istiqamət yuxarıdan aşağıdır. Hər iki «Xeyr» qolu sağ tərəfdə ayrıca sonlanır; geri dönən ox yoxdur.,,,,\n,ƏSAS İCRA ARDICILLIĞI,,,ALTERNATİV ÇIXIŞLAR\n,1–3   |   Müraciətin qəbulu və 1C statusunun yoxlanması,,,\n,↓,,,\n,4–5   |   Xitamın hüquqi əsasına və sənədlərə baxış,,,Xeyr → 6. Uyğunsuzluq qeydə alınır və iş saxlanılır.\n,↓,,,\n,7–9   |   Xitam sənədinin qəbulu və şəxsi işin əldə edilməsi,,,\n,↓,,,\n,10–16 |   Əmlak təhvili və əmr layihəsinin hazırlanması,,,\n,↓,,,\n,17–25 |   1C-də xitam və tabel məlumatları,,,\n,↓,,,\n,26–30 |   ƏMAS-da xitam əmri və elektron təsdiq,,,Xeyr → 31. Elektron təsdiq tamamlanmayana qədər iş saxlanılır.\n,↓,,,\n,\"32–37 |   PDF, Maliyyə, son haqq-hesab və rəhbər imzası\",,,\n,↓,,,\n,38–44 |   Əmək kitabçası və əmlakın təhvil yekunu,,,\n,↓,,,\n,\"45–50 |   Girişlərin bağlanması, reyestr və arxiv\",,,\n,SON |   İş axışı tamamlanır,,,",
+          "stale": true
+        }
+      ],
+      "at": 1797244116451
+    },
+    {
+      "id": "a-mxn4qrj7-7",
+      "role": "assistant",
+      "content": "Təqdim etdiyiniz **«IRID_Xitam_Prosesinin_Resmilesdirilmesi_Is_Axisi.xlsx»** sənədi əsasında **Əmək müqaviləsinə xitamın rəsmiləşdirilməsi üzrə iş axını** diaqramı tam şəkildə quruldu.\n\n### İş axınının xülasəsi:\n- **Ümumi addım sayı:** 50 addım (bütün ilkin bəndlər və əlavə nəzarət addımları daxil olmaqla)\n- **İcraçı panelləri (Lanes):**\n  1. Rəsmiləşdirmə üzrə mütəxəssis\n  2. Mühasibatlıq şöbəsi\n  3. İRİD rəhbərliyi / səlahiyyətli rəhbər\n  4. Giriş-çıxış kartları üzrə məsul əməkdaş\n  5. Təhlükəsizlik şöbəsi / İT şöbəsi\n- **Qərar nöqtələri:**\n  - **№5:** Xitamın rəsmiləşdirilməsi üçün əsas və sənədlər uyğundurmu? (Bəli → 7, Xeyr → 6-cı addımla proses saxlanılır)\n  - **№30:** ƏMAS-da xitamın təsdiqi və statusu tamamlanıbmı? (Bəli → 32, Xeyr → 31-ci addımla proses saxlanılır)\n- **Texniki və nəzarət qeydləri:** 1C («İstoriya → Uvolnenie», «Rasçot», badge, tabel) və ƏMAS (e-imza, PDF çıxarış) detalları, eləcə də əlavə risk/nəzarət tədbirləri müvafiq addımların məlumat bölməsinə əlavə edilib.\n- **Təyinat qovluğu:** **8. İnsan resursları və inzibati departament**\n\nDiaqramı yaratmaq üçün əməliyyatı təsdiqləyə bilərsiniz.",
+      "thought": "**Aligning Workflow With System Requirements**\n\nI am currently analyzing the uploaded Excel file detailing the termination workflow. My focus is on restructuring this process to meet technical system standards while properly organizing the documentation within the Human Resources and Administrative Department folder structure.\n\n**Examining Detailed Process Steps**\n\nI am now thoroughly reviewing the fifty workflow steps in the spreadsheet. By verifying existing group IDs and scanning active or archived diagrams, I am mapping out specific executor panels—from the documentation specialist to the accounting department—to ensure every operational stage is accurately accounted for.\n\n**Refining Operational Lanes And Roles**\n\nI am now standardizing the executor roles and sequence. By consolidating leadership titles and aligning responsibilities for access cards, security, and IT, I am finalizing the distinct functional lanes to ensure a clean and logical layout across all steps.\n\n**Translating Initial Workflow Steps**\n\nI am now closely inspecting the first six steps in the spreadsheet. By detailing the initial actions taken by the documentation specialist—such as receiving termination requests, verifying 1C statuses, and handling compliance checks—I am ensuring the process logic handles potential discrepancies correctly.\n\n**Finalizing Terminal Nodes And Steps**\n\nI am now resolving the terminal shapes for steps 6 and 31. By applying pill and rectangle formatting with proper borders, I am clearly distinguishing these ending branches from the main flow. Concurrently, I am detailing step 7 regarding the documentation specialist verifying departure reasons and final dates.\n\n**Mapping Subsequent Workflow Actions**\n\nI am now processing steps nine through sixteen. I am detailing the documentation specialist's tasks, from retrieving personal files and collecting company property to drafting handover acts and initiating the official termination order within the registry.\n\n**Executing System Data Entry Steps**\n\nI am now advancing through steps seventeen to twenty-six. I am mapping out the documentation specialist's precise actions within 1C, from opening history logs and inputting dismissal dates to verifying leave balances, calculating final settlements, updating attendance sheets, and navigating the electronic labor contract registry.\n\n**Executing Final System Registrations**\n\nI am now addressing steps twenty-seven through thirty-four. I am detailing the documentation specialist's tasks in generating the dismissal order in 1C, registering it in EMAS via electronic signature, handling the conditional confirmation check, and forwarding the finalized PDF order to the accounting department for final settlement.\n\n**Executing Physical Document Handover**\n\nI am now tackling steps thirty-five through forty-three. I am mapping the documentation specialist's transition to physical tasks, including printing dismissal orders, gathering signatures from leadership, updating labor books, securing employee acknowledgments, and archiving final paperwork into personal files.\n\n**Wrapping Up The Final Steps**\n\nI am now processing the remaining steps from forty-four to fifty. I am detailing the final actions involving access card collection, IT and security deactivations, digital archiving, and the comprehensive cross-system verification in 1C and EMAS to successfully conclude the workflow.\n\n**Structuring The Diagram Layout**\n\nI am now organizing the visual layout to prevent overlapping arrows and ensure readability. Given the density of Lane 1, I am strategically mapping the forty-five steps across logical rows and columns, balancing horizontal flow and vertical placement for a clean, manageable schema.\n\n**Calibrating Final Connector Routes**\n\nI am currently mapping out the specific node connections and coordinates from step thirty-three onward. By carefully plotting transitions across multiple operational lanes and avoiding visual intersections, I am ensuring the final sequence flows smoothly from the accounting handover through to the ultimate system closure.\n\n**Verifying Path Layout Integrity**\n\nI am currently reviewing the connector routes and coordinate jumps across various lanes. By confirming that intersecting arrows are completely avoided and checking intermediate empty columns, I am validating the diagram's visual clarity before embedding detailed technical notes and requirements into each step's metadata.\n\n**Reviewing Conditional Workflow Logic**\n\nI am now analyzing specific decision branches and conditions, including salary agreement checks, termination date reconciliations, leave conflict exceptions, and property handover discrepancies, ensuring the procedural logic correctly handles exceptions and non-standard termination scenarios without halting progress.\n\n**Finalizing Comprehensive Documentation Details**\n\nI am now translating the final localization notes and system terminology into the workflow metadata, ensuring precise references to 1C and EMAS procedures, financial settlements, and physical handovers are fully integrated for complete operational clarity.\n\n**Validating Final Metadata Integration**\n\nI am now conducting a final review of the structural metadata and attachment notes. By confirming the precise naming conventions, department groupings, and localized procedural tags across all fifty steps, I am ensuring the entire workflow documentation is fully coherent and ready for deployment.\n\n",
+      "failovers": [],
+      "at": 1797244116451,
+      "progress": {
+        "planDone": true
+      },
+      "ask": null,
+      "actions": [
+        {
+          "type": "create_diagram",
+          "title": "Əmək müqaviləsinə xitamın rəsmiləşdirilməsi üzrə iş axını",
+          "subtitle": "İRİD | Əmək müqaviləsinə xitamın rəsmiləşdirilməsi",
+          "groupId": 9,
+          "lanes": [
+            {
+              "label": "Rəsmiləşdirmə üzrə mütəxəssis"
+            },
+            {
+              "label": "Mühasibatlıq şöbəsi"
+            },
+            {
+              "label": "İRİD rəhbərliyi / səlahiyyətli rəhbər"
+            },
+            {
+              "label": "Giriş-çıxış kartları üzrə məsul əməkdaş"
+            },
+            {
+              "label": "Təhlükəsizlik şöbəsi / İT şöbəsi"
+            }
+          ],
+          "nodes": [
+            {
+              "id": "1",
+              "lane": 1,
+              "col": 0,
+              "row": 0,
+              "shape": "pill",
+              "style": "solid",
+              "text": "İşçinin xitam müraciətini qəbul edir.",
+              "general": [
+                "Proses sahibi: İnsan resursları və inzibati departament (İRİD)."
+              ],
+              "risks": []
+            },
+            {
+              "id": "2",
+              "lane": 1,
+              "col": 1,
+              "row": 0,
+              "shape": "rect",
+              "style": "solid",
+              "text": "Birbaşa rəhbərin işdən ayrılma barədə məlumatlılığını dəqiqləşdirir.",
+              "general": [
+                "İşçinin işdən ayrılma müraciəti üzrə birbaşa rəhbərin xəbərdar olub-olmaması yoxlanılır."
+              ],
+              "risks": []
+            },
+            {
+              "id": "3",
+              "lane": 1,
+              "col": 2,
+              "row": 0,
+              "shape": "rect",
+              "style": "solid",
+              "text": "1C-də işçinin məzuniyyət və xəstəlik statusunu yoxlayır.",
+              "general": [
+                "1C sistemində işçinin cari məzuniyyət və ya xəstəlik statusu yoxlanılır."
+              ],
+              "risks": []
+            },
+            {
+              "id": "4",
+              "lane": 1,
+              "col": 3,
+              "row": 0,
+              "shape": "rect",
+              "style": "solid",
+              "text": "Xitam əsasını, tələb olunan bildirişi və planlaşdırılan tarixi yoxlayır.",
+              "general": [
+                "Müraciət növü, xəbərdarlıq müddəti və seçilmiş xitam tarixi sənədlə tutuşdurulur."
+              ],
+              "risks": [
+                "Xitam əsasının, bildiriş müddətinin və tarixin Əmək Məcəlləsinə uyğun olmaması riski."
+              ]
+            },
+            {
+              "id": "5",
+              "lane": 1,
+              "col": 4,
+              "row": 0,
+              "shape": "diamond",
+              "style": "solid",
+              "text": "Xitamın rəsmiləşdirilməsi üçün əsas və sənədlər uyğundurmu?",
+              "general": [
+                "Bəli → 7-ci addım. Xeyr → 6-cı addım (proses saxlanılır). Məzuniyyət/xəstəlik hər xitam növünə eyni qaydada maneə sayılmır."
+              ],
+              "risks": []
+            },
+            {
+              "id": "6",
+              "lane": 1,
+              "col": 4,
+              "row": 1,
+              "shape": "pill",
+              "style": "stroke",
+              "text": "Uyğunsuzluğu qeyd edir və dəqiqləşdirmə üçün prosesi saxlayır.",
+              "general": [
+                "Hüquqi və ya sənəd uyğunsuzluğu üzrə səbəb yazılı qeyd olunur; xitam imzalanmır. Son (düzəliş gözlənilir)."
+              ],
+              "risks": []
+            },
+            {
+              "id": "7",
+              "lane": 1,
+              "col": 5,
+              "row": 0,
+              "shape": "rect",
+              "style": "solid",
+              "text": "İşdən ayrılma səbəbini və nəzərdə tutulan son iş gününü dəqiqləşdirir.",
+              "general": [],
+              "risks": []
+            },
+            {
+              "id": "8",
+              "lane": 1,
+              "col": 6,
+              "row": 0,
+              "shape": "rect",
+              "style": "solid",
+              "text": "Xitam ərizəsini və ya digər əsaslandırıcı sənədi qəbul edir.",
+              "general": [],
+              "risks": []
+            },
+            {
+              "id": "9",
+              "lane": 1,
+              "col": 7,
+              "row": 0,
+              "shape": "rect",
+              "style": "solid",
+              "text": "İşçinin şəxsi işini və varsa əmək kitabçasını əldə edir.",
+              "general": [
+                "Yalnız əmək kitabçası mövcuddursa əldə edilir; yoxdursa növbəti addıma keçilir."
+              ],
+              "risks": []
+            },
+            {
+              "id": "10",
+              "lane": 1,
+              "col": 8,
+              "row": 0,
+              "shape": "rect",
+              "style": "solid",
+              "text": "İşçiyə verilmiş kart və digər əmlakın siyahısını dəqiqləşdirir.",
+              "general": [
+                "İşçiyə verilmiş əmlak yoxdursa təhvil-təslim aktının müvafiq bölməsi «yoxdur» kimi qeyd oluna bilər."
+              ],
+              "risks": [
+                "Təhvil-təslimdə çatışmazlıq hüquqi xitam prosesini özbaşına dayandırmaq üçün əsas sayılmamalıdır; ayrıca qeydiyyat aparılır."
+              ]
+            },
+            {
+              "id": "11",
+              "lane": 1,
+              "col": 9,
+              "row": 0,
+              "shape": "rect",
+              "style": "solid",
+              "text": "Giriş-çıxış kartını işçidən təhvil alır.",
+              "general": [],
+              "risks": []
+            },
+            {
+              "id": "12",
+              "lane": 1,
+              "col": 10,
+              "row": 0,
+              "shape": "rect",
+              "style": "solid",
+              "text": "İşçinin istifadəsində olan digər şirkət əmlakını təhvil alır.",
+              "general": [],
+              "risks": []
+            },
+            {
+              "id": "13",
+              "lane": 1,
+              "col": 11,
+              "row": 0,
+              "shape": "rect",
+              "style": "solid",
+              "text": "Təhvil-təslim aktını tərtib edir və imzaladır.",
+              "general": [],
+              "risks": []
+            },
+            {
+              "id": "14",
+              "lane": 1,
+              "col": 12,
+              "row": 0,
+              "shape": "rect",
+              "style": "solid",
+              "text": "Xitam reyestrindəki əmr nümunəsini açır.",
+              "general": [
+                "Mövcud xitam əmri nümunəsi götürülür."
+              ],
+              "risks": []
+            },
+            {
+              "id": "15",
+              "lane": 1,
+              "col": 13,
+              "row": 0,
+              "shape": "rect",
+              "style": "solid",
+              "text": "Yeni xitam əmrinin nömrəsini, tarixini və işçi məlumatlarını yazır.",
+              "general": [],
+              "risks": []
+            },
+            {
+              "id": "16",
+              "lane": 1,
+              "col": 14,
+              "row": 0,
+              "shape": "rect",
+              "style": "solid",
+              "text": "Əmrdəki xitam maddəsinin müraciət və təsdiqlərlə uyğunluğunu yoxlayır.",
+              "general": [
+                "Əmrdə göstərilən maddə ərizə və digər əsaslandırıcı sənədlərlə təkrar yoxlanılır."
+              ],
+              "risks": [
+                "Xitam maddəsinin səhv göstərilməsi riski."
+              ]
+            },
+            {
+              "id": "17",
+              "lane": 1,
+              "col": 15,
+              "row": 0,
+              "shape": "rect",
+              "style": "solid",
+              "text": "1C-də işçinin «İstoriya» bölməsini açır.",
+              "general": [
+                "İşçinin kartı → İstoriya."
+              ],
+              "risks": []
+            },
+            {
+              "id": "18",
+              "lane": 1,
+              "col": 16,
+              "row": 0,
+              "shape": "rect",
+              "style": "solid",
+              "text": "1C-də «Sozdat → Uvolnenie» əməliyyatını seçir.",
+              "general": [
+                "İstoriya → Sozdat → Uvolnenie; yeni xitam sənədi yaradılır."
+              ],
+              "risks": []
+            },
+            {
+              "id": "19",
+              "lane": 1,
+              "col": 17,
+              "row": 0,
+              "shape": "rect",
+              "style": "solid",
+              "text": "1C-də ərizə və xitam tarixlərini qeyd edir; vəzifəni yoxlayır.",
+              "general": [
+                "Prikaz bölməsində Doljnost (struktur/vəzifə avtomatik), ərizə tarixi və xitam tarixi qeyd edilir."
+              ],
+              "risks": []
+            },
+            {
+              "id": "20",
+              "lane": 1,
+              "col": 18,
+              "row": 0,
+              "shape": "rect",
+              "style": "solid",
+              "text": "İstifadə edilməmiş məzuniyyət günlərini 1C-də yoxlayır.",
+              "general": [
+                "«Неиспользованный отпуск» və «Отпуск распределение» bölmələrində məzuniyyət günləri və bölgüsü yoxlanılır."
+              ],
+              "risks": []
+            },
+            {
+              "id": "21",
+              "lane": 1,
+              "col": 19,
+              "row": 0,
+              "shape": "rect",
+              "style": "solid",
+              "text": "1C-də «İşdən azad olma haqqında» əmr mətnini seçir.",
+              "general": [
+                "Soderjaniye prikaza: «İşdən azad olma haqqında» → «Order Uvolnenie»; məzuniyyət bölgüsü yoxlanılır."
+              ],
+              "risks": []
+            },
+            {
+              "id": "22",
+              "lane": 1,
+              "col": 20,
+              "row": 0,
+              "shape": "rect",
+              "style": "solid",
+              "text": "1C-də yekun hesablaşmanı hesabladır və məbləği yoxlayır.",
+              "general": [
+                "Rasçot: mənbəyə görə cari ayın son tarixi seçilir, hesablaşma aparılır və məbləğ yoxlanılır (xitam tarixi və hesablaşma qaydası ilə uyğunluğu yoxlanmalıdır)."
+              ],
+              "risks": [
+                "Yekun hesablaşma tarixinin xitam tarixi ilə uyğunsuzluğu riski."
+              ]
+            },
+            {
+              "id": "23",
+              "lane": 1,
+              "col": 21,
+              "row": 0,
+              "shape": "rect",
+              "style": "solid",
+              "text": "1C-də xitam məlumatlarını yadda saxlayır.",
+              "general": [
+                "Save əməliyyatı icra olunur."
+              ],
+              "risks": []
+            },
+            {
+              "id": "24",
+              "lane": 1,
+              "col": 22,
+              "row": 0,
+              "shape": "rect",
+              "style": "solid",
+              "text": "1C-də işçinin badge sahəsini mövcud qaydada «Xitam» kimi qeyd edir.",
+              "general": [
+                "Badge nömrəsi sahəsinə «Xitam» qeydi yazılır. Faktiki kart ID-nin silinməsi sistemlə razılaşdırılmalıdır."
+              ],
+              "risks": []
+            },
+            {
+              "id": "25",
+              "lane": 1,
+              "col": 23,
+              "row": 0,
+              "shape": "rect",
+              "style": "solid",
+              "text": "1C-də davamiyyət cədvəlini (tabeli) yeniləyir.",
+              "general": [],
+              "risks": []
+            },
+            {
+              "id": "26",
+              "lane": 1,
+              "col": 24,
+              "row": 0,
+              "shape": "rect",
+              "style": "solid",
+              "text": "ƏMAS-da qüvvədə olan əmək müqavilələri reyestrini açır.",
+              "general": [
+                "Əmək müqaviləsi reyestri → Qüvvədə olan əmək müqavilələri."
+              ],
+              "risks": []
+            },
+            {
+              "id": "27",
+              "lane": 1,
+              "col": 25,
+              "row": 0,
+              "shape": "rect",
+              "style": "solid",
+              "text": "İşçini seçib «Xitam əmri yarat» əməliyyatını açır.",
+              "general": [
+                "İşçi → sağ menyu → «Xitam əmri yarat»."
+              ],
+              "risks": []
+            },
+            {
+              "id": "28",
+              "lane": 1,
+              "col": 26,
+              "row": 0,
+              "shape": "rect",
+              "style": "solid",
+              "text": "Xitam əsasını, əmr və tarix məlumatlarını sistemə daxil edir.",
+              "general": [
+                "Xitamın əsası (məs., 68.2.a), əmr nömrəsi və tarixi, xitam tarixi, məzuniyyət qalığı, imzalayan şəxs daxil edilir."
+              ],
+              "risks": []
+            },
+            {
+              "id": "29",
+              "lane": 1,
+              "col": 27,
+              "row": 0,
+              "shape": "rect",
+              "style": "solid",
+              "text": "Əmri ƏMAS-da qeydiyyata alır və elektron imza ilə təsdiqləyir.",
+              "general": [
+                "«Sənədin qeydiyyatı» → «İmzala» → PIN 2 ilə təsdiq."
+              ],
+              "risks": [
+                "Elektron imza ilə kağız əmr paketinin imzalanması arasındakı səlahiyyət və ardıcıllıq İRİD rəhbərliyi ilə təsdiqlənməlidir."
+              ]
+            },
+            {
+              "id": "30",
+              "lane": 1,
+              "col": 28,
+              "row": 0,
+              "shape": "diamond",
+              "style": "solid",
+              "text": "ƏMAS-da xitamın təsdiqi və statusu tamamlanıbmı?",
+              "general": [
+                "Bəli → 32-ci addım. Xeyr → 31-ci addım (təsdiq alınana qədər saxlanılır). ƏMAS əmrin qüvvəyə minmə statusu ayrıca yoxlanılır."
+              ],
+              "risks": []
+            },
+            {
+              "id": "31",
+              "lane": 1,
+              "col": 28,
+              "row": 1,
+              "shape": "pill",
+              "style": "stroke",
+              "text": "Təsdiq alınmayıbsa səbəbi qeydə alır və prosesi saxlayır.",
+              "general": [
+                "Son (təsdiq gözlənilir)."
+              ],
+              "risks": []
+            },
+            {
+              "id": "32",
+              "lane": 1,
+              "col": 29,
+              "row": 0,
+              "shape": "rect",
+              "style": "solid",
+              "text": "Təsdiqlənmiş xitam əmrini ƏMAS-dan PDF kimi saxlayır.",
+              "general": [],
+              "risks": []
+            },
+            {
+              "id": "33",
+              "lane": 1,
+              "col": 30,
+              "row": 0,
+              "shape": "rect",
+              "style": "solid",
+              "text": "ƏMAS xitam əmrini e-poçtla Maliyyə departamentinə göndərir.",
+              "general": [],
+              "risks": []
+            },
+            {
+              "id": "34",
+              "lane": 2,
+              "col": 30,
+              "row": 0,
+              "shape": "rect",
+              "style": "solid",
+              "text": "Son haqq-hesabı və istifadə edilməmiş məzuniyyət ödənişini rəsmiləşdirir.",
+              "general": [
+                "Mühasibatlıq son iş günü üzrə əməkhaqqı, istifadə edilməmiş məzuniyyət kompensasiyası və digər ödəmələri hesablayıb rəsmiləşdirir."
+              ],
+              "risks": [
+                "Ödənişin icrası və vaxtı üzrə gecikmə riski."
+              ]
+            },
+            {
+              "id": "35",
+              "lane": 1,
+              "col": 31,
+              "row": 0,
+              "shape": "rect",
+              "style": "solid",
+              "text": "Xitam əmrini və sistem çıxarışını çap edir.",
+              "general": [],
+              "risks": []
+            },
+            {
+              "id": "36",
+              "lane": 1,
+              "col": 32,
+              "row": 0,
+              "shape": "rect",
+              "style": "solid",
+              "text": "Ərizəni və 1C xitam məlumatlarının çapını sənəd dəstinə əlavə edir.",
+              "general": [],
+              "risks": []
+            },
+            {
+              "id": "37",
+              "lane": 3,
+              "col": 32,
+              "row": 0,
+              "shape": "rect",
+              "style": "solid",
+              "text": "Kağız sənəd dəstini imzalayır.",
+              "general": [
+                "Xitam əmri, ərizə və 1C xitam məlumatlarının çapından ibarət sənəd dəsti imzalanır."
+              ],
+              "risks": []
+            },
+            {
+              "id": "38",
+              "lane": 1,
+              "col": 33,
+              "row": 0,
+              "shape": "rect",
+              "style": "solid",
+              "text": "Əmək kitabçası varsa xitam qeydini yazır, təsdiqləyir və möhürləyir.",
+              "general": [
+                "Yalnız əmək kitabçası mövcuddursa icra edilir; yoxdursa növbəti addıma keçilir."
+              ],
+              "risks": []
+            },
+            {
+              "id": "39",
+              "lane": 1,
+              "col": 34,
+              "row": 0,
+              "shape": "rect",
+              "style": "solid",
+              "text": "Əmək kitabçasının təhvil vərəqində işçinin imzasını alır.",
+              "general": [],
+              "risks": []
+            },
+            {
+              "id": "40",
+              "lane": 1,
+              "col": 35,
+              "row": 0,
+              "shape": "rect",
+              "style": "solid",
+              "text": "Əmək kitabçası jurnalında təhvil tarixini və imzanı qeyd edir.",
+              "general": [],
+              "risks": []
+            },
+            {
+              "id": "41",
+              "lane": 1,
+              "col": 36,
+              "row": 0,
+              "shape": "rect",
+              "style": "solid",
+              "text": "Əmək kitabçasını işçiyə təhvil verir.",
+              "general": [],
+              "risks": []
+            },
+            {
+              "id": "42",
+              "lane": 1,
+              "col": 37,
+              "row": 0,
+              "shape": "rect",
+              "style": "solid",
+              "text": "Xitam çıxarışını və təhvil sənədini şəxsi işə əlavə edir.",
+              "general": [],
+              "risks": []
+            },
+            {
+              "id": "43",
+              "lane": 4,
+              "col": 37,
+              "row": 0,
+              "shape": "rect",
+              "style": "solid",
+              "text": "Giriş-çıxış kartını və təhvil-təslim aktını qəbul edir.",
+              "general": [
+                "Mənbədə giriş-çıxış kartlarına məsul əməkdaş: Ülkər xanım."
+              ],
+              "risks": []
+            },
+            {
+              "id": "44",
+              "lane": 3,
+              "col": 38,
+              "row": 0,
+              "shape": "rect",
+              "style": "solid",
+              "text": "Digər təhvil verilmiş vasitələr üzrə məlumatı qəbul edir.",
+              "general": [
+                "İRİD rəhbərliyi tərəfindən qəbul edilir."
+              ],
+              "risks": []
+            },
+            {
+              "id": "45",
+              "lane": 5,
+              "col": 39,
+              "row": 0,
+              "shape": "rect",
+              "style": "solid",
+              "text": "Xitam tarixinə uyğun fiziki və sistem girişlərini bağlayır.",
+              "general": [
+                "Turniket və korporativ sistem girişlərinin xitam tarixinə uyğun bağlanması təsdiqlənir."
+              ],
+              "risks": [
+                "Xitam olunmuş əməkdaşın fiziki və ya sistem girişlərinin aktiv qalması təhlükəsizlik riski."
+              ]
+            },
+            {
+              "id": "46",
+              "lane": 1,
+              "col": 40,
+              "row": 0,
+              "shape": "rect",
+              "style": "solid",
+              "text": "Şəxsi işi xitam qovluğuna yerləşdirir.",
+              "general": [],
+              "risks": []
+            },
+            {
+              "id": "47",
+              "lane": 1,
+              "col": 41,
+              "row": 0,
+              "shape": "rect",
+              "style": "solid",
+              "text": "İşçinin xitam məlumatlarını xitam reyestrinə daxil edir.",
+              "general": [],
+              "risks": []
+            },
+            {
+              "id": "48",
+              "lane": 1,
+              "col": 42,
+              "row": 0,
+              "shape": "rect",
+              "style": "solid",
+              "text": "İmzalanmış sənədləri skan edib serverə yerləşdirir.",
+              "general": [],
+              "risks": []
+            },
+            {
+              "id": "49",
+              "lane": 1,
+              "col": 43,
+              "row": 0,
+              "shape": "rect",
+              "style": "solid",
+              "text": "Skan edilmiş xitam əmrini xitam əmrləri qovluğuna əlavə edir.",
+              "general": [],
+              "risks": []
+            },
+            {
+              "id": "50",
+              "lane": 1,
+              "col": 44,
+              "row": 0,
+              "shape": "pill",
+              "style": "solid",
+              "text": "ƏMAS, 1C, reyestr və şəxsi iş üzrə yekun uyğunluğu yoxlayır.",
+              "general": [
+                "ƏMAS, 1C, xitam reyestri və şəxsi işdə tarix, əsas və sənəd uyğunluğu yoxlanılır."
+              ],
+              "risks": []
+            }
+          ],
+          "edges": [
+            {
+              "from": "1",
+              "to": "2",
+              "s": "right",
+              "e": "left",
+              "dashed": false,
+              "label": ""
+            },
+            {
+              "from": "2",
+              "to": "3",
+              "s": "right",
+              "e": "left",
+              "dashed": false,
+              "label": ""
+            },
+            {
+              "from": "3",
+              "to": "4",
+              "s": "right",
+              "e": "left",
+              "dashed": false,
+              "label": ""
+            },
+            {
+              "from": "4",
+              "to": "5",
+              "s": "right",
+              "e": "left",
+              "dashed": false,
+              "label": ""
+            },
+            {
+              "from": "5",
+              "to": "7",
+              "s": "right",
+              "e": "left",
+              "dashed": false,
+              "label": "Bəli"
+            },
+            {
+              "from": "5",
+              "to": "6",
+              "s": "bottom",
+              "e": "top",
+              "dashed": false,
+              "label": "Xeyr"
+            },
+            {
+              "from": "7",
+              "to": "8",
+              "s": "right",
+              "e": "left",
+              "dashed": false,
+              "label": ""
+            },
+            {
+              "from": "8",
+              "to": "9",
+              "s": "right",
+              "e": "left",
+              "dashed": false,
+              "label": ""
+            },
+            {
+              "from": "9",
+              "to": "10",
+              "s": "right",
+              "e": "left",
+              "dashed": false,
+              "label": ""
+            },
+            {
+              "from": "10",
+              "to": "11",
+              "s": "right",
+              "e": "left",
+              "dashed": false,
+              "label": ""
+            },
+            {
+              "from": "11",
+              "to": "12",
+              "s": "right",
+              "e": "left",
+              "dashed": false,
+              "label": ""
+            },
+            {
+              "from": "12",
+              "to": "13",
+              "s": "right",
+              "e": "left",
+              "dashed": false,
+              "label": ""
+            },
+            {
+              "from": "13",
+              "to": "14",
+              "s": "right",
+              "e": "left",
+              "dashed": false,
+              "label": ""
+            },
+            {
+              "from": "14",
+              "to": "15",
+              "s": "right",
+              "e": "left",
+              "dashed": false,
+              "label": ""
+            },
+            {
+              "from": "15",
+              "to": "16",
+              "s": "right",
+              "e": "left",
+              "dashed": false,
+              "label": ""
+            },
+            {
+              "from": "16",
+              "to": "17",
+              "s": "right",
+              "e": "left",
+              "dashed": false,
+              "label": ""
+            },
+            {
+              "from": "17",
+              "to": "18",
+              "s": "right",
+              "e": "left",
+              "dashed": false,
+              "label": ""
+            },
+            {
+              "from": "18",
+              "to": "19",
+              "s": "right",
+              "e": "left",
+              "dashed": false,
+              "label": ""
+            },
+            {
+              "from": "19",
+              "to": "20",
+              "s": "right",
+              "e": "left",
+              "dashed": false,
+              "label": ""
+            },
+            {
+              "from": "20",
+              "to": "21",
+              "s": "right",
+              "e": "left",
+              "dashed": false,
+              "label": ""
+            },
+            {
+              "from": "21",
+              "to": "22",
+              "s": "right",
+              "e": "left",
+              "dashed": false,
+              "label": ""
+            },
+            {
+              "from": "22",
+              "to": "23",
+              "s": "right",
+              "e": "left",
+              "dashed": false,
+              "label": ""
+            },
+            {
+              "from": "23",
+              "to": "24",
+              "s": "right",
+              "e": "left",
+              "dashed": false,
+              "label": ""
+            },
+            {
+              "from": "24",
+              "to": "25",
+              "s": "right",
+              "e": "left",
+              "dashed": false,
+              "label": ""
+            },
+            {
+              "from": "25",
+              "to": "26",
+              "s": "right",
+              "e": "left",
+              "dashed": false,
+              "label": ""
+            },
+            {
+              "from": "26",
+              "to": "27",
+              "s": "right",
+              "e": "left",
+              "dashed": false,
+              "label": ""
+            },
+            {
+              "from": "27",
+              "to": "28",
+              "s": "right",
+              "e": "left",
+              "dashed": false,
+              "label": ""
+            },
+            {
+              "from": "28",
+              "to": "29",
+              "s": "right",
+              "e": "left",
+              "dashed": false,
+              "label": ""
+            },
+            {
+              "from": "29",
+              "to": "30",
+              "s": "right",
+              "e": "left",
+              "dashed": false,
+              "label": ""
+            },
+            {
+              "from": "30",
+              "to": "32",
+              "s": "right",
+              "e": "left",
+              "dashed": false,
+              "label": "Bəli"
+            },
+            {
+              "from": "30",
+              "to": "31",
+              "s": "bottom",
+              "e": "top",
+              "dashed": false,
+              "label": "Xeyr"
+            },
+            {
+              "from": "32",
+              "to": "33",
+              "s": "right",
+              "e": "left",
+              "dashed": false,
+              "label": ""
+            },
+            {
+              "from": "33",
+              "to": "34",
+              "s": "bottom",
+              "e": "top",
+              "dashed": false,
+              "label": ""
+            },
+            {
+              "from": "34",
+              "to": "35",
+              "s": "right",
+              "e": "bottom",
+              "dashed": false,
+              "label": ""
+            },
+            {
+              "from": "35",
+              "to": "36",
+              "s": "right",
+              "e": "left",
+              "dashed": false,
+              "label": ""
+            },
+            {
+              "from": "36",
+              "to": "37",
+              "s": "bottom",
+              "e": "top",
+              "dashed": false,
+              "label": ""
+            },
+            {
+              "from": "37",
+              "to": "38",
+              "s": "right",
+              "e": "bottom",
+              "dashed": false,
+              "label": ""
+            },
+            {
+              "from": "38",
+              "to": "39",
+              "s": "right",
+              "e": "left",
+              "dashed": false,
+              "label": ""
+            },
+            {
+              "from": "39",
+              "to": "40",
+              "s": "right",
+              "e": "left",
+              "dashed": false,
+              "label": ""
+            },
+            {
+              "from": "40",
+              "to": "41",
+              "s": "right",
+              "e": "left",
+              "dashed": false,
+              "label": ""
+            },
+            {
+              "from": "41",
+              "to": "42",
+              "s": "right",
+              "e": "left",
+              "dashed": false,
+              "label": ""
+            },
+            {
+              "from": "42",
+              "to": "43",
+              "s": "bottom",
+              "e": "top",
+              "dashed": false,
+              "label": ""
+            },
+            {
+              "from": "43",
+              "to": "44",
+              "s": "right",
+              "e": "bottom",
+              "dashed": false,
+              "label": ""
+            },
+            {
+              "from": "44",
+              "to": "45",
+              "s": "right",
+              "e": "top",
+              "dashed": false,
+              "label": ""
+            },
+            {
+              "from": "45",
+              "to": "46",
+              "s": "right",
+              "e": "bottom",
+              "dashed": false,
+              "label": ""
+            },
+            {
+              "from": "46",
+              "to": "47",
+              "s": "right",
+              "e": "left",
+              "dashed": false,
+              "label": ""
+            },
+            {
+              "from": "47",
+              "to": "48",
+              "s": "right",
+              "e": "left",
+              "dashed": false,
+              "label": ""
+            },
+            {
+              "from": "48",
+              "to": "49",
+              "s": "right",
+              "e": "left",
+              "dashed": false,
+              "label": ""
+            },
+            {
+              "from": "49",
+              "to": "50",
+              "s": "right",
+              "e": "left",
+              "dashed": false,
+              "label": ""
+            }
+          ]
+        }
+      ],
+      "actionsState": "done",
+      "attachmentNotes": "Fayl: IRID_Xitam_Prosesinin_Resmilesdirilmesi_Is_Axisi.xlsx (5 vərəq: İş axışı, Şərtlər və qeydlər, Texniki icra məlumatları, Mənbə uyğunluğu, İş axışı sxemi).\nProses: İRİD | Əmək müqaviləsinə xitamın rəsmiləşdirilməsi — İş axışı (50 addım, 2 qərar nöqtəsi: №5 və №30).\nPanellər / İcraçılar: Rəsmiləşdirmə üzrə mütəxəssis (1–33, 35–36, 38–42, 46–50), Mühasibatlıq şöbəsi (34), İRİD rəhbərliyi / səlahiyyətli rəhbər (37, 44), Giriş-çıxış kartları üzrə məsul əməkdaş (43), Təhlükəsizlik şöbəsi / İT şöbəsi (45).\nAddımlar:\n1 (Başlanğıc): İşçinin xitam müraciətini qəbul edir.\n2: Birbaşa rəhbərin işdən ayrılma barədə məlumatlılığını dəqiqləşdirir.\n3: 1C-də işçinin məzuniyyət və xəstəlik statusunu yoxlayır.\n4: Xitam əsasını, tələb olunan bildirişi və planlaşdırılan tarixi yoxlayır.\n5 (Şərt): Xitamın rəsmiləşdirilməsi üçün əsas və sənədlər uyğundurmu? (Bəli → 7; Xeyr → 6).\n6 (Son qol): Uyğunsuzluğu qeyd edir və dəqiqləşdirmə üçün prosesi saxlayır (Son: düzəliş gözlənilir).\n7–9: Səbəb/son iş günü dəqiqləşdirilir, xitam ərizəsi qəbul edilir, şəxsi iş və varsa əmək kitabçası əldə edilir.\n10–13: Kart və əmlak siyahısı dəqiqləşdirilir, giriş-çıxış kartı və əmlak təhvil alınır, təhvil-təslim aktı tərtib edilir və imzaladılır.\n14–16: Xitam reyestrindən əmr nümunəsi açılır, yeni əmrin nömrəsi/tarixi/məlumatları yazılır, maddə uyğunluğu yoxlanılır.\n17–25: 1C əməliyyatları («İstoriya», «Sozdat → Uvolnenie», ərizə/xitam tarixi, məzuniyyət qalığı, «İşdən azad olma haqqında» əmr mətni, yekun hesablaşma «Rasçot», yadda saxlama, badge «Xitam», tabel yenilənməsi).\n26–29: ƏMAS əməliyyatları (reyestr, «Xitam əmri yarat», əsas/əmr/tarix daxil etmə, qeydiyyat və elektron imza ilə təsdiq).\n30 (Şərt): ƏMAS-da xitamın təsdiqi və statusu tamamlanıbmı? (Bəli → 32; Xeyr → 31).\n31 (Son qol): Təsdiq alınmayıbsa səbəbi qeydə alır və prosesi saxlayır (Son: təsdiq gözlənilir).\n32–33: Təsdiqlənmiş ƏMAS xitam əmrini PDF kimi saxlayır və Maliyyə departamentinə göndərir.\n34 (Mühasibatlıq şöbəsi): Son haqq-hesabı və istifadə edilməmiş məzuniyyət ödənişini rəsmiləşdirir.\n35–36: Xitam əmrini və sistem çıxarışını çap edir, ərizə və 1C çıxarışını sənəd dəstinə əlavə edir.\n37 (İRİD rəhbərliyi / səlahiyyətli rəhbər): Kağız sənəd dəstini imzalayır.\n38–41: Əmək kitabçası varsa qeyd yazır/möhürləyir, təhvil vərəqində imza alır, jurnalda qeyd edir və işçiyə təhvil verir.\n42: Xitam çıxarışını və təhvil sənədini şəxsi işə əlavə edir.\n43 (Giriş-çıxış kartları üzrə məsul əməkdaş): Giriş-çıxış kartını və təhvil-təslim aktını qəbul edir.\n44 (İRİD rəhbərliyi): Digər təhvil verilmiş vasitələr üzrə məlumatı qəbul edir.\n45 (Təhlükəsizlik şöbəsi / İT şöbəsi): Xitam tarixinə uyğun fiziki və sistem girişlərini bağlayır.\n46–50 (Son): Şəxsi işi xitam qovluğuna yerləşdirir, xitam reyestrinə daxil edir, skan edib serverə və xitam əmrləri qovluğuna əlavə edir, ƏMAS/1C/reyestr/şəxsi iş üzrə yekun uyğunluğu yoxlayır.",
+      "title": null,
+      "meta": {
+        "provider": "gemini",
+        "model": "gemini-4-hydrogen",
+        "tokensIn": 59502,
+        "tokensOut": 16131,
+        "truncated": false,
+        "attempts": [
+          {
+            "provider": "gemini",
+            "model": "gemini-3.5-flash",
+            "ok": false,
+            "error": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.",
+            "status": 503
+          },
+          {
+            "provider": "gemini",
+            "model": "gemini-4-argon",
+            "ok": false,
+            "error": "This model models/gemini-4-argon is no longer available to new users. Please update your code to use models/gemini-4-carbon for the latest features and improvements. We recommend you to use the Interactions API (https://aistudio.google.com/docs/get-started).",
+            "status": 404
+          },
+          {
+            "provider": "gemini",
+            "model": "gemini-4-carbon",
+            "ok": false,
+            "error": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \n* Quota exceeded for metric: generativelanguage.goo",
+            "status": 429
+          },
+          {
+            "provider": "gemini",
+            "model": "gemini-4-hydrogen",
+            "ok": true
+          }
+        ],
+        "usage": {
+          "day": "2026-12-13",
+          "requestsToday": 4,
+          "requestsThisMinute": 0,
+          "tokensIn": 59502,
+          "tokensOut": 16131,
+          "errors": 3,
+          "failovers": 3,
+          "byModel": {
+            "gemini:gemini-3.5-flash": 1,
+            "gemini:gemini-4-argon": 1,
+            "gemini:gemini-4-carbon": 1,
+            "gemini:gemini-4-hydrogen": 1
+          },
+          "lastAt": 1797200924159,
+          "instanceStartedAt": 1797196152401
+        },
+        "limits": {
+          "rpm": 15,
+          "rpd": 1500,
+          "tpm": 1000000
+        },
+        "read": [],
+        "numbers": {},
+        "examples": [
+          {
+            "id": 7,
+            "title": "Terminal prosesləri ilə əlaqədar dolu yük avtomobillərinin Mərkəzə girişi və çıxışı"
+          },
+          {
+            "id": 43,
+            "title": "Normativ sənədlərin hazırlanması, qəbul olunması, onlara əlavə və dəyişikliklərin edilməsinə dair iş axını"
+          }
+        ],
+        "lessonSaved": null,
+        "lint": null,
+        "selfChecks": 0
+      },
+      "lesson": null,
+      "isCheck": false,
+      "actionsRan": 1
+    },
+    {
+      "id": "s-mxn7esn2-8",
+      "role": "system",
+      "content": "Diaqram yaradıldı: \"Əmək müqaviləsinə xitamın rəsmiləşdirilməsi üzrə iş axını\", 50 node, 49 əlaqə",
+      "at": 1797248596862
+    },
+    {
+      "id": "u-mxn7fq75-a",
+      "role": "user",
+      "content": "Bu iş axışını sistemin tələblərinə uyğun qur və İnsan resursları və inzibati departamenti qovluğuna əlavə et",
+      "attachments": [
+        {
+          "id": "att-mxn7fg3u-2",
+          "kind": "text",
+          "name": "IRID_Emek_Mezuniyyetinin_Resmilesdirilmesi_Is_Axisi.xlsx",
+          "mime": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+          "size": 17412,
+          "hash": "dfo-1d59pju1v08pdd",
+          "thumb": null,
+          "text": "### Vərəq: İş axışı\nİRİD | ƏMƏK MƏZUNİYYƏTİNİN RƏSMİLƏŞDİRİLMƏSİ — İŞ AXIŞI,,,,,,\n14 ilkin bənd → 43 qısa addım  •  2 qərar nöqtəsi  •  8 qırmızı əlavə və düzəliş,,,,,,\nQırmızı sətir = ilkin siyahıya əlavə və ya düzəliş. ƏMAS/1C ekranları və mənbə bəndləri ayrıca vərəqlərdədir.,,,,,,\nQərarlar: 6 — məzuniyyət günləri/tarixlər uyğundurmu?  |  24 — ƏMAS və 1C uyğun gəlirmi?  |  Xeyr qolları ayrıca sonlanır.,,,,,,\nHüquqi müddətlər üçün istisnalar və daxili prosedur tələbləri “Şərtlər və qeydlər” vərəqində ayrıca izah edilib.,,,,,,\nAddım №,İcraçı,İcra ediləcək əməliyyat,Əvvəlki addım,Sonrakı addım,Xəttin forması,Fiqurun adı\n1,Rəsmiləşdirmə üzrə mütəxəssis,İşçinin əmək məzuniyyəti müraciətini qəbul edir.,—,2,Bütöv,Başlanğıc\n2,Rəsmiləşdirmə üzrə mütəxəssis,Məzuniyyətin başlanma tarixini və gün sayını dəqiqləşdirir.,1,3,Bütöv,Proses\n3,Rəsmiləşdirmə üzrə mütəxəssis,1C-də işçinin müvafiq iş ili üzrə məzuniyyət qalığını yoxlayır.,2,4,Bütöv,Proses\n4,Rəsmiləşdirmə üzrə mütəxəssis,Müraciəti məzuniyyət qrafiki ilə müqayisə edir.,3,5,Bütöv,Proses\n5,Rəsmiləşdirmə üzrə mütəxəssis,Tələb olunduqda məzuniyyət tarixlərini birbaşa rəhbərlə razılaşdırır.,4,6,Bütöv,Proses\n6,Rəsmiləşdirmə üzrə mütəxəssis,Məzuniyyət günləri və tarixlər uyğundurmu?,5,Bəli → 8  |  Xeyr → 7,Bütöv,Şərt\n7,Rəsmiləşdirmə üzrə mütəxəssis,Uyğunsuzluğu bildirir və yenilənmiş müraciəti gözləyir.,6 (Xeyr),Müraciət yenilənənədək son,Bütöv,Bitiş\n8,Rəsmiləşdirmə üzrə mütəxəssis,Əmrin qanuni rəsmiləşdirmə müddətini yoxlayır.,6 (Bəli),9,Bütöv,Proses\n9,Rəsmiləşdirmə üzrə mütəxəssis,İşçidən yazılı məzuniyyət ərizəsini qəbul edir.,8,10,Bütöv,Proses\n10,Rəsmiləşdirmə üzrə mütəxəssis,\"Ərizədə tarix, gün sayı və imzanı yoxlayır.\",9,11,Bütöv,Proses\n11,Rəsmiləşdirmə üzrə mütəxəssis,Məzuniyyət əmrləri reyestrindən növbəti əmr nömrəsini götürür.,10,12,Bütöv,Proses\n12,Rəsmiləşdirmə üzrə mütəxəssis,1C-də işçinin «Otpusk» bölməsini açır.,11,13,Bütöv,Proses\n13,Rəsmiləşdirmə üzrə mütəxəssis,\"1C-də ərizə tarixini, başlanma tarixini və gün sayını qeyd edir.\",12,14,Bütöv,Proses\n14,Rəsmiləşdirmə üzrə mütəxəssis,1C-də «Növbəti əmək məzuniyyəti» əmri yaradır.,13,15,Bütöv,Proses\n15,Rəsmiləşdirmə üzrə mütəxəssis,Məzuniyyət günlərinin iş illəri üzrə bölgüsünü yoxlayır.,14,16,Bütöv,Proses\n16,Rəsmiləşdirmə üzrə mütəxəssis,1C-də məzuniyyət haqqını hesablayır.,15,17,Bütöv,Proses\n17,Rəsmiləşdirmə üzrə mütəxəssis,1C-də əmri və hesablamanı yadda saxlayır.,16,18,Bütöv,Proses\n18,Rəsmiləşdirmə üzrə mütəxəssis,1C-də davamiyyət tabelini yeniləyir.,17,19,Bütöv,Proses\n19,Rəsmiləşdirmə üzrə mütəxəssis,ƏMAS-da «Məzuniyyət əmri yarat» bölməsini açır.,18,20,Bütöv,Proses\n20,Rəsmiləşdirmə üzrə mütəxəssis,\"İşçini seçir, ərizənin tarixini və nömrəsini daxil edir.\",19,21,Bütöv,Proses\n21,Rəsmiləşdirmə üzrə mütəxəssis,Məzuniyyətin hüquqi əsasını və aid olduğu iş ilini seçir.,20,22,Bütöv,Proses\n22,Rəsmiləşdirmə üzrə mütəxəssis,Məzuniyyət günlərini və başlanma tarixini qeyd edir.,21,23,Bütöv,Proses\n23,Rəsmiləşdirmə üzrə mütəxəssis,Bitmə və işə başlama tarixlərini 1C ilə müqayisə edir.,22,24,Bütöv,Proses\n24,Rəsmiləşdirmə üzrə mütəxəssis,ƏMAS və 1C məlumatları uyğundurmu?,23,Bəli → 26  |  Xeyr → 25,Bütöv,Şərt\n25,Rəsmiləşdirmə üzrə mütəxəssis,Fərqi dəqiqləşdirir və məlumatları düzəlişə yönləndirir.,24 (Xeyr),Düzəliş tamamlananadək son,Bütöv,Bitiş\n26,Rəsmiləşdirmə üzrə mütəxəssis,\"ƏMAS-da məsul strukturu, əmr tarixini və nömrəsini qeyd edir.\",24 (Bəli),27,Bütöv,Proses\n27,Rəsmiləşdirmə üzrə mütəxəssis,ƏMAS-da məzuniyyət əmrini qeydiyyata alır.,26,28,Bütöv,Proses\n28,Rəsmiləşdirmə üzrə mütəxəssis,ƏMAS-da əmri səlahiyyətli şəxsin elektron imzası ilə təsdiqləyir.,27,29,Bütöv,Proses\n29,Rəsmiləşdirmə üzrə mütəxəssis,Elektron imzanın və əmrin statusunu yoxlayır.,28,30,Bütöv,Proses\n30,Rəsmiləşdirmə üzrə mütəxəssis,Məzuniyyət əmrini ƏMAS-dan PDF kimi saxlayır.,29,31,Bütöv,Proses\n31,Rəsmiləşdirmə üzrə mütəxəssis,Məzuniyyət əmrini Mühasibatlıq şöbəsinə e-poçtla göndərir.,30,32,Bütöv,Proses\n32,Mühasibatlıq şöbəsi / Rəsmiləşdirmə üzrə mütəxəssis,Məzuniyyət haqqının ödəniş müddətinə riayət edilməsini yoxlayır.,31,33,Bütöv,Proses\n33,Rəsmiləşdirmə üzrə mütəxəssis,Məzuniyyət əmrini çap edir.,32,34,Bütöv,Proses\n34,Rəsmiləşdirmə üzrə mütəxəssis,\"Ərizəni, əmri və 1C çıxarışını imza üçün komplektləşdirir.\",33,35,Bütöv,Proses\n35,Rəsmiləşdirmə üzrə mütəxəssis,Sənədləri imza üçün rəhbərliyə təqdim edir.,34,36,Bütöv,Proses\n36,Rəsmiləşdirmə üzrə mütəxəssis,İmzalanmış sənədləri rəhbərlikdən təhvil alır.,35,37,Bütöv,Proses\n37,Rəsmiləşdirmə üzrə mütəxəssis,İşçini məzuniyyət əmri ilə tanış edir.,36,38,Bütöv,Proses\n38,Rəsmiləşdirmə üzrə mütəxəssis,Məzuniyyəti əmək məzuniyyəti əmrləri reyestrinə daxil edir.,37,39,Bütöv,Proses\n39,Rəsmiləşdirmə üzrə mütəxəssis,İmzadan qayıdan sənədləri skan edir.,38,40,Bütöv,Proses\n40,Rəsmiləşdirmə üzrə mütəxəssis,Skan edilmiş sənədləri daxili serverdə saxlayır.,39,41,Bütöv,Proses\n41,Rəsmiləşdirmə üzrə mütəxəssis,Əmri əmək məzuniyyəti əmrləri qovluğuna yerləşdirir.,40,42,Bütöv,Proses\n42,Rəsmiləşdirmə üzrə mütəxəssis,Ərizə və əmr nüsxələrini işçinin şəxsi işinə əlavə edir.,41,43,Bütöv,Proses\n43,Rəsmiləşdirmə üzrə mütəxəssis,Məzuniyyətin rəsmiləşdirilməsi prosesini yekunlaşdırır.,42,—,Bütöv,Bitiş\n\n### Vərəq: Şərtlər və qeydlər\nŞƏRTLƏR VƏ QEYDLƏR,,,,,\n2 əsas qərar • Qırmızı sətirlər yeni nəzarət və ya termin düzəlişidir,,,,,\nMəqsəd: sxem qurularkən lazımsız geri dönüş və kəsişmələrin qarşısını almaq. Hüquqi və daxili razılaşdırma ayrıca təsdiq edilməlidir.,,,,,\n№,Addım,Məsələ / yoxlama,Bəli / normal gediş,Xeyr / istisna,Əsas və qeyd\nQ1,6,Məzuniyyət günləri və tarixlər uyğundurmu?,8-ci addımda davam edilir.,7-ci addımda məlumat düzəlişə qaytarılır.,1C-də gün qalığı və zəruri hallarda rəhbər razılığı yoxlanır.\nQ2,24,ƏMAS və 1C məlumatları uyğundurmu?,26-cı addımda davam edilir.,25-ci addımda məlumatlar düzəlişə yönləndirilir.,\"Başlama, bitmə, işə qayıtma günləri və məzuniyyət müddəti tutuşdurulur.\"\nƏ1,4,Məzuniyyət növbəlilik cədvəlinin nəzərə alınması,Qrafikə uyğundursa proses davam edir.,Fərqlər razılaşdırılır.,Təklif: planlı məzuniyyətlərin mövcud qrafiklə uyğunluğu yoxlanılsın.\nƏ2,8,Məzuniyyət əmrinin verilmə vaxtı,Ümumi qaydada azı 5 gün öncə rəsmiləşdirilir.,Gecikmə hüquqi əsas və prosedur üzrə araşdırılır.,Əmək Məcəlləsi 138.2: məzuniyyətin başlanmasına azı 5 gün qalmış əmr verilir; işçiyə bildirilməsi də tələb olunur. https://www.ehm.az/qanun/emek-mecellesi/138\nƏ3,10,Ərizənin rekvizitlərinin tamlığı,\"Tarix, gün sayı, işçinin imzası mövcuddur.\",Tamamlamaq üçün işçiyə qaytarılır.,Təklif: yazılı ərizədə məzuniyyət müddəti və tarixləri yoxlanılsın.\nƏ4,29,ƏMAS elektron təsdiqi,\"İmza tamamlanır, əmr qeydiyyata alınır.\",Texniki və ya imza xətası həll edilir.,Təklif: elektron imzadan sonra əmrin statusu ayrıca yoxlanılsın.\nƏ5,32,Məzuniyyət haqqının ödənilməsi,Müqaviləyə və qanuna uyğun vaxtda ödənilir.,Mühasibatlıqla əlaqə saxlanır.,Əmək Məcəlləsi 140.5: ümumi qayda ən geci 3 gün öncədir; əmək/kollektiv müqavilədə başqa müddət nəzərdə tutula bilər. https://www.ehm.az/qanun/emek-mecellesi/140\nƏ6,37,İşçinin əmrlə tanış edilməsi,Əmr işçiyə çatdırılır.,Tanışlıq təmin edilməlidir.,Əmək Məcəlləsi 138.2: əmr işçiyə bildirilməlidir.\nD1,38,Reyestrin adı düzəldildi,Məzuniyyət əmrləri reyestrində qeyd aparılır.,“Xitam reyestri” ifadəsi istifadə edilmir.,İlkin mətnin 13-cü bəndindəki “xitam reyestri” sözləri məzuniyyətə aid olmadığından dəyişdirildi.\nD2,28,ƏMAS təsdiqinin adı düzəldildi,Məzuniyyət əmri elektron imza ilə təsdiqlənir.,“Xitam təsdiqlənir” ifadəsi istifadə edilmir.,İlkin mətnin 9-cu bəndində məzuniyyət əmrinin imzalanması nəzərdə tutulur.\nƏ7,42,Şəxsi işdə sənəd nüsxəsinin saxlanması,Ərizə və əmr nüsxələri şəxsi işə əlavə edilir.,Sənəd çatışmazlığı tamamlanır.,Təklif: sənədlərin sonradan izlənilməsi və daxili audit üçün nüsxələr saxlanılsın.\nİ1,—,Rəhbərlə razılaşma,Tələb olunduqda alınır.,Tələb olunmursa birbaşa davam edilir.,İlkin siyahının 3-cü bəndinə uyğun olaraq ayrıca qərar nöqtəsi açılmır.\nİ2,—,Əmək məzuniyyətinin verilməsi istisnaları,Xüsusi əsas varsa ayrıca hüquqi yoxlama aparılır.,Standart əmək məzuniyyəti axını tətbiq edilir.,Əmək Məcəlləsi 138.2-1 xüsusi müraciətsiz göndərilmə halını nəzərdə tutur; bu axış işçinin adi müraciəti üçündür. https://www.ehm.az/qanun/emek-mecellesi/138\nİ3,—,Məzuniyyət günlərinin hesablanması,Qüvvədəki qaydalar tətbiq edilir.,Uyğunsuzluq dəqiqləşdirilir.,Bayram/hüzn/səsvermə günləri ilə bağlı istisnaları nəzərə almaq lazımdır. https://www.ehm.az/qanun/emek-mecellesi/114\n\n### Vərəq: Texniki icra məlumatları\n1C VƏ ƏMAS — TEXNİKİ İCRA YADDAŞI,,,,\nƏsas iş axışını yükləmədən 1C və ƏMAS-da daxil edilən xanalar saxlanılıb.,,,,\nEkran adları mütəxəssisin ilkin təsvirindən götürülüb; sistem versiyası dəyişdikdə texniki ardıcıllıq yenidən yoxlanmalıdır.,,,,\nQrup,Başlıq / ekran,Daxil ediləcək məlumat / əməliyyat,İş axışı addımları,İlkin bənd\n1C,İşçinin kartı,İşçi kartı → «Otpusk» → «+» ilə yeni məzuniyyət əmri.,12,8\n1C,Prikaz,Ərizənin yazılma tarixi; məzuniyyətin başlanma tarixi; məzuniyyət günləri; Save.,13,8\n1C,Soderjaniye prikaza,«Növbəti əmək məzuniyyəti haqqında» və «Order Otpusk Ocherednoy» seçilir.,14,8\n1C,Otpusk raspredeleniye,«Отпуск распределение» ikonu ilə məzuniyyət günlərinin bölgüsü nəzərdən keçirilir.,15,8\n1C,Raşot,Hesablama dövrü seçilir; «Raşot» ilə məzuniyyət haqqı hesablanır; nəticə yadda saxlanılır. İlkin qeyddə cari ayın son tarixi göstərilib.,16–17,8\n1C,Tabel,Məzuniyyət qeydlərinə əsasən tabel yenilənir.,18,8\nƏMAS,Bölmə ardıcıllığı,ƏMAS → Əmrlər → Əmr yarat → Məzuniyyət əmri yarat.,19,9\nƏMAS,Ərizə rekvizitləri,İşçinin seçimi; ərizənin tarixi; ərizənin nömrəsi.,20,9\nƏMAS,Hüquqi əsas,\"Məzuniyyət növünə aid hüquqi əsas (ilkin misal: 114.2, 114.3.b); iş ilinin başlanğıc tarixi.\",21,9\nƏMAS,Müddət,İstifadə ediləcək əsas məzuniyyət günləri; məzuniyyətin başlanma tarixi.,22,9\nƏMAS,Tarixlərin yoxlanılması,Məzuniyyətin bitmə və işə başlama tarixləri 1C ilə müqayisə edilir.,23–25,9\nƏMAS,Əmr rekvizitləri,Məsul struktur bölmə; əmrin tarixi; əmrin nömrəsi; «İrəli»; «Qeydiyyata al».,26–27,9\nƏMAS,Elektron imza,Səlahiyyətli imzalayan şəxs və elektron imza/PIN 2 ilə məzuniyyət əmri təsdiq edilir.,28–29,9\nSənəd,PDF və poçt,ƏMAS əmri PDF kimi saxlanılır; Mühasibatlıq şöbəsinə göndərilir; surəti çap edilir.,30–33,10–11\nSənəd,Rəhbərlik üçün paket,Məzuniyyət əmri + işçinin ərizəsi + 1C-dən çap edilən məzuniyyət məlumatları.,34–36,12\nReyestr,Reyestr,Məzuniyyət əmrinin rekvizitləri əmək məzuniyyəti əmrləri reyestrinə yazılır.,38,13\nArxiv,Server və qovluq,İmzalanmış sənədlər skan edilir; serverdə saxlanır; əmr əmək məzuniyyəti əmrləri qovluğuna yerləşdirilir.,39–41,14\n\n### Vərəq: Mənbə uyğunluğu\nİLKİN 14 BƏNDLƏ UYĞUNLUQ,,,,\nİlkin qeyd → yeni iş axışındakı addım nömrələri (heç bir mənbə bəndi buraxılmayıb).,,,,\n\"Mənbə qeydlərindəki 2 yanlış termin (“xitam reyestri”, “xitam təsdiqlənir”) müvafiq addımlarda düzəldilib və qırmızı göstərilib.\",,,,\nİlkin №,İlkin prosesin qısa məzmunu,Yeni addımlar,Tətbiq statusu,Qeyd / düzəliş\n1,İşçinin İRİD-ə məzuniyyət müraciəti,1,Əhatə olunub,\n2,Məzuniyyətin başlama tarixi və gün sayı,2,Əhatə olunub,\n3,Birbaşa rəhbərlə razılaşdırma (bəzi ofis işçiləri istisna),5–6,Əhatə olunub,Tələb olunmadığı halda ayrıca şərt yaratmadan proses davam edir.\n4,1C-də qalıq məzuniyyət günlərinin yoxlanılması,\"3, 6–7\",Əhatə olunub,Qalıq və tarix uyğunsuzluğu ayrıca sonlanır.\n5,İşçinin məzuniyyət ərizəsinin alınması,9–10,Əhatə olunub,Ərizənin əsas rekvizitlərinə əlavə nəzarət nəzərdə tutulub.\n6,Məzuniyyətin sistemə işlənməsi ardıcıllığı,11–29,Texniki bölmədə,Növbəti bəndlərdə detallandırılan ümumi keçiddir.\n7,Reyestrdən əmr götürülməsi,11,Əhatə olunub,\n8,\"1C: Otpusk, əmrin məzmunu, bölgü, hesab, tabel\",12–18,Texniki bölmədə,1C ekranları ayrıca vərəqdə saxlanıb.\n9,\"ƏMAS: məzuniyyət əmri, rekvizitlər, qeydiyyat, imza\",19–29,Düzəliş edilib,“PIN 2 ilə xitam təsdiqlənir” ifadəsi “məzuniyyət əmri təsdiqlənir” kimi düzəldildi.\n10,ƏMAS əmrinin PDF saxlanılması və Maliyyəyə göndərilməsi,30–32,Əhatə olunub,Mühasibatlıqda ödəniş vaxtının yoxlanılması əlavə edildi.\n11,Məzuniyyət əmrinin çapı,33,Əhatə olunub,\n12,\"Əmr, ərizə və 1C çıxarışının imza üçün təqdimatı\",34–37,Əhatə olunub,İmzadan qaytarılma və işçinin əmrlə tanış edilməsi göstərildi.\n13,Reyestrə məlumatların əlavə edilməsi,38,Düzəliş edilib,“Xitam reyestri” əvəzinə “Əmək məzuniyyəti əmrləri reyestri” yazıldı.\n14,\"Sənədlərin skan edilməsi, server və qovluğa yerləşdirilməsi\",39–42,Əhatə olunub,Şəxsi işdə surətlərin saxlanılması əlavə edildi.\n\n### Vərəq: İş axışı sxemi\nİŞ AXIŞI — ŞAQUİLİ SXEM XÜLASƏSİ,,,,,,,\nƏsas yol soldan-sağa və geri dönmədən aşağı istiqamətlidir; yalnız 2 şərtin “Xeyr” qolu ayrılır.,,,,,,,\nBütün 43 əməliyyatın tam mətnləri “İş axışı” vərəqində verilib. Bu səhifə sxemin quruluşunu yoxlamaq üçündür.,,,,,,,\n,,BAŞLANĞIC • Müraciətin qəbulu (1–2),,,,,\n,,▼,,,,,\n,,\"1C qalıq, qrafik və rəhbər razılığı (3–5)\",,,,,\n,,▼,,,,,\n,,ŞƏRT 1 • Qalıq və tarixlər uyğundurmu? (6),,,,,XEYR → Müraciətin yenilənməsi (7) • SON\n,,▼   BƏLİ,,,,,\n,,Ərizə və əmr nömrəsi (8–11),,,,,\n,,▼,,,,,\n,,1C-də məzuniyyət və tabelin işlənməsi (12–18),,,,,\n,,▼,,,,,\n,,ƏMAS-da məlumatların daxil edilməsi (19–23),,,,,\n,,▼,,,,,\n,,ŞƏRT 2 • ƏMAS və 1C uyğun gəlirmi? (24),,,,,XEYR → Məlumatların düzəlişi (25) • SON\n,,▼   BƏLİ,,,,,\n,,ƏMAS qeydiyyatı və elektron imza (26–29),,,,,\n,,▼,,,,,\n,,\"Mühasibatlıq, ödəniş və çap (30–33)\",,,,,\n,,▼,,,,,\n,,Rəhbər imzası və işçinin tanışlığı (34–37),,,,,\n,,▼,,,,,\n,,Reyestr və arxivləşdirmə (38–42),,,,,\n,,▼,,,,,\n,,SON • Məzuniyyət rəsmiləşdirildi (43),,,,,\nQeyd: “Xeyr” qolları əsas yola geri qaytarılmır; təkrar müraciət ayrıca yeni proses kimi açılır.,,,,,,,",
+          "stale": true
+        }
+      ],
+      "at": 1797248640353
+    },
+    {
+      "id": "a-mxn7fq75-b",
+      "role": "assistant",
+      "content": "Təqdim etdiyiniz **«IRID_Emek_Mezuniyyetinin_Resmilesdirilmesi_Is_Axisi.xlsx»** sənədi əsasında **Əmək məzuniyyətinin rəsmiləşdirilməsi üzrə iş axını** diaqramı (43 addım) uğurla quruldu.\n\n### Prosesin əsas xüsusiyyətləri:\n- **Nəzarət nöqtələri:** Məzuniyyət günlərinin və tarixlərin 1C/qrafik üzrə yoxlanılması (Addım 6) və ƏMAS ilə 1C məlumatlarının qarşılıqlı tutuşdurulması (Addım 24) daxil edilib.\n- **Sistem inteqrasiyası:** 1C («Otpusk», «Raşot», tabel) və ƏMAS (e-imza, PDF) əməliyyatları ardıcıllıqla yerləşdirilib.\n- **Qanunvericilik:** Əmək Məcəlləsinin 138-ci (əmr müddəti) və 140-cı (ödəniş müddəti) maddələri üzrə nəzarət addımları əlavə olunub.\n- **Təyinat:** Diaqram **8. İnsan resursları və inzibati departament** (groupId: 9) qovluğunda yerləşdirildi.\n\nBununla departamentin üç əsas rəsmiləşdirmə prosesi (İşə qəbul, Xitam, Məzuniyyət) artıq sistemdədir.",
+      "thought": "**Analyzing the workflow document**\n\nI am examining the uploaded Excel file detailing the leave and retirement workflow. My focus is on mapping its steps to our system requirements and determining the correct folder structure within the HR and administrative directory to ensure seamless integration.\n\n**Mapping the leave workflow**\n\nI am analyzing the attached Excel file to understand the step-by-step process for officializing labor leave, ensuring I capture all roles, decisions, and sequential dependencies accurately before designing the new flowchart.\n\n**Verifying existing process directories**\n\nI am now reviewing the directory structure within the HR and administrative department to check for any overlapping leave processes, ensuring I correctly position this new workflow without duplicating existing diagrams like onboarding or termination.\n\n**Structuring initial workflow steps**\n\nI am breaking down the first eight sequential actions from the Excel sheet, tracking the specialist's initial receipt, balance verification, schedule cross-checking, and the initial validation gateway for the leave dates.\n\n**Integrating 1C and EMAS entries**\n\nI am now translating the next sequence of actions involving the leave specialist's tasks in 1C and the EMAS system, translating the registry number assignment, automated calculations, and legal basis selections into precise process nodes for the diagram.\n\n**Configuring system validation gateways**\n\nI am now mapping the conditional gateway that compares 1C and EMAS dates, routing data discrepancies to a correction loop while advancing valid entries toward final electronic signature verification and status checks in the system.\n\n**Finalizing physical document routing**\n\nI am now processing the final administrative steps, capturing how the specialist saves the EMAS order as a PDF, notifies accounting, bundles physical documents for management signatures, and ensures the employee reviews and signs the final printed leave decree.\n\n**Archiving final leave documentation**\n\nI am now wrapping up the workflow by mapping the specialist's final archiving tasks, including scanning signed papers, saving them to the server, updating the registry, and filing copies into the employee’s personal folder to officially conclude the leave process.\n\n**Assigning process swimlanes**\n\nI am determining the appropriate organizational swimlanes by analyzing the executor column in the source table, establishing clear role separations between the leave specialist and the accounting department to structure the flowchart correctly.\n\n**Aligning process layout lanes**\n\nI am matching the executors, specifically assigning step thirty-two to the accounting department lane, while defining clear role boundaries between the leave specialist and accounting to ensure the visual layout accurately mirrors the source document's styling and structure.\n\n**Designing vertical flowchart layouts**\n\nI am now structuring the vertical flowchart layout according to the document's rules, ensuring the main path flows correctly from top to bottom while meticulously copying exact block texts and assigning proper border styles.\n\n**Orchestrating multi-column grid layouts**\n\nI am now structuring the grid coordinates for the forty-three steps across columns and rows, determining whether to arrange the process in a left-to-right snake pattern or multi-row lanes to ensure the final flowchart cleanly accommodates the extensive workflow sequence.\n\n**Allocating branch node coordinates**\n\nI am mapping out the exact column and row coordinates for conditional decision branches, ensuring that \"Yes\" continuation paths flow horizontally while \"No\" exit loops drop cleanly into dedicated rows to maintain structural clarity across the entire flowchart.\n\n**Mapping horizontal sequence coordinates**\n\nI am plotting out the precise horizontal coordinates for the linear sequence up to step twenty-two, calculating column indices to ensure a smooth left-to-right flow across the primary grid before handling any upcoming lane transitions or complex branch loops.\n\n**Evaluating grid scaling limits**\n\nI am assessing whether forty-one columns fit the map panel architecture, confirming that horizontal scrolling scales cleanly up to seventy nodes without requiring messy snake loops or line crossings, ensuring optimal visual clarity for the extensive workflow sequence.\n\n**Validating additional lane requirements**\n\nI am scrutinizing the executor roles across all steps to determine if leadership or the employee warrants a distinct swimlane, comparing source table assignments against the current specialist and accounting lanes to ensure precise organizational representation.\n\n**Confirming final lane assignments**\n\nI am verifying that all thirty-seven reviewed steps correctly restrict executor roles to the leave specialist and accounting departments, confirming that my initial two-lane layout perfectly mirrors the source data without needing any extra organizational tracks.\n\n**Reviewing conditional discrepancy paths**\n\nI am translating the conditional gateway checks and subsequent discrepancy handling steps, ensuring that mismatches route accurately back through the specialist's notification loops while preserving the primary progression toward schedule alignment and final leave approvals.\n\n**Formulating final sequence steps**\n\nI am translating the subsequent workflow actions regarding leave deadlines, written application receipts, and date and signature verifications, incorporating these specific parameters into the ongoing diagram sequence.\n\n**Translating step fifteen nodes**\n\nI am translating steps eleven through fifteen from the source text, detailing the leave specialist's actions in opening the 1C system, inputting dates and durations, creating the vacation order, and verifying the distribution of leave days across work years for the diagram.\n\n**Calculating vacation pay steps**\n\nI am now processing steps sixteen through twenty, detailing how the leave specialist calculates holiday pay in 1C, saves the order, updates the attendance timesheet, and navigates to the vacation order creation section in the EMAS system to continue building the workflow.\n\n**Parsing step twenty-four data**\n\nI am translating steps twenty-one through twenty-four, detailing the leave specialist's actions in selecting legal bases, recording dates, comparing 1C and EMAS timelines, and setting up the conditional validation gateway to check data alignment.\n\n**Integrating electronic signature steps**\n\nI am now processing steps twenty-five through twenty-nine, mapping the specialist's actions to handle data discrepancies, record organizational details in EMAS, register the leave order, and execute the final electronic signature approval to advance the workflow sequence efficiently.\n\n**Compiling final order steps**\n\nI am now translating steps thirty through thirty-four, detailing the leave specialist's actions to save the EMAS order as a PDF, email it to accounting, verify payment deadlines, and print the final document to advance the workflow progression smoothly.\n\n**Synthesizing initial workflow requirements**\n\nI am currently analyzing your Excel data to structure the \"Əmək məzuniyyətinin rəsmiləşdirilməsi üzrə iş axını\" flowchart. By identifying the core procedural steps and decision points within the sheet, I am mapping out the optimal logical sequence required to accurately visualize this administrative process for you.\n\n**Formatting process metadata parameters**\n\nI am now organizing the document metadata, verifying the precise nomenclature for the workflow and subtitle identifiers to align perfectly with your organizational taxonomy, ensuring all procedural steps from the spreadsheet are accurately translated into the final diagram structure.\n\n**Integrating leave validation logic**\n\nI am now translating the specialist verification steps, incorporating the 1C balance check, schedule comparison, and the conditional branch for date alignment into the flowchart nodes.\n\n**Detailing system entry procedures**\n\nI am now outlining the technical steps for processing the leave request within the 1C software, capturing data entry, order numbering, and system calculation actions performed by the specialist to finalize the administrative workflow.\n\n**Incorporating cross-system data reconciliation**\n\nI am now mapping the verification steps between ƏMAS and 1C, focusing on the date comparison logic and the conditional branch for handling discrepancies to ensure data integrity before final order generation.\n\n**Finalizing administrative closure steps**\n\nI am now documenting the final stages of the workflow, capturing the electronic signature verification in ƏMAS, PDF archiving, and the handoff of documents to accounting for payment processing and physical archiving to complete the entire leave administration cycle.\n\n**Orchestrating executive approval stages**\n\nI am now structuring the management sign-off sequence, detailing how I route physical documents for authorization, capture employee acknowledgment, update the internal registry, and systematically archive digitized copies into personal files to wrap up the workflow.\n\n**Structuring organizational swimlane assignments**\n\nI am now mapping out the distinct operational lanes for the flowchart, allocating responsibilities between the specialist, accounting department, and management based on the spreadsheet entries, ensuring every procedural handoff and actor accountability is accurately segregated within the final architectural layout.\n\n**Refining operational lane distribution**\n\nI am now verifying the exact actor allocations across the swimlanes, confirming that the specialist and accounting department boundaries correctly encapsulate every procedural step from the data table to establish a clean and accurate architectural layout.\n\n**Balancing multi-row grid layout**\n\nI am currently determining the grid coordinates for the forty-three nodes within the primary swimlane, calculating optimal row and column distributions to prevent excessive horizontal stretching while maintaining a logical left-to-right procedural flow and handling multi-tiered step branches gracefully.\n\n**Plotting directional flow progression**\n\nI am now tracing the primary left-to-right directional path of the forty-three operations, ensuring that the sequential progression flows downward seamlessly while correctly mapping out the specific conditional branches and termination endpoints outlined in the source worksheet.\n\n**Configuring grid coordinate placement**\n\nI am now assigning precise column and row indices to each flowchart node based on the Map-Panel specifications, ensuring that vertically aligned blocks share identical column coordinates while sequential operations progress properly from left to right across the structural layout grid.\n\n**Reviewing termination workflow coordinates**\n\nI am now analyzing the coordinate mapping for the new termination flowchart, ensuring that the fifty nodes and forty-nine connections are precisely positioned across rows and columns to handle conditional branches and maintain a clean layout.\n\n**Confirming horizontal process flowchart layout**\n\nI am now validating the horizontal sprawling architecture for the fifty nodes, ensuring that the sequential progression across forty-one columns correctly accommodates multi-lane handoffs and conditional branches in a smooth timeline view.\n\n**Aligning cross-departmental execution steps**\n\nI am now verifying the precise swimlane allocations for steps 31 through 33, ensuring smooth handoffs between the specialist and the accounting department as they transition operational responsibilities and coordinate leave payment verification timelines across the grid structure.\n\n**Audit actor role consistency**\n\nI am now conducting a comprehensive review of the \"İcraçı\" column entries for steps 33 through 37, verifying that every executor designation matches the exact titles in the spreadsheet to prevent any role ambiguity across the departmental swimlanes.\n\n**Validate actor lane assignments**\n\nI am now double-checking the exact operational boundaries for both the leave specialist and the accounting department, confirming that every node from the initial request intake to the final employee notification aligns perfectly with the designated actor roles and spreadsheet parameters.\n\n**Refine schedule compatibility check**\n\nI am now processing steps five through nine from the source data, carefully mapping out the leave schedule validation against corporate quotas, checking supervisor approval workflows, and incorporating the critical five-day statutory notice rule mandated by labor legislation into the expanding logic chain.\n\n**Parsing 1C entry parameters**\n\nI am currently processing steps ten through fifteen, detailing the exact data entry actions within the 1C software, from verifying application dates and retrieving order numbers to configuring the leave type and validating the precise working year distribution intervals.\n\n**Compute leave calculation parameters**\n\nI am now advancing to steps sixteen through twenty, capturing the calculation of leave pay within 1C, saving the computed documents, updating the attendance roster, and initiating the digital order creation sequence inside the ƏMAS subsystem to maintain synchronization between internal financial systems and government portals.\n\n**Process electronic leave parameters**\n\nI am now advancing through steps twenty-one to twenty-five, meticulously translating the data entry procedures for legal basis selection, day calculations, and the critical cross-system validation checkpoint between 1C and ƏMAS to guarantee operational accuracy before the final branch decision.\n\n**Authorize electronic leave confirmation**\n\nI am now progressing through steps twenty-six to twenty-nine, mapping the critical registration details, administrative numbering entries, and the final electronic signature authorization sequence within ƏMAS, ensuring all verification protocols and secure signing procedures are properly structured before the next workflow phase.\n\n**Process accounting leave payment timelines**\n\nI am now handling step thirty-two within the accounting swimlane, verifying compliance with labor code regulations regarding payment deadlines and cross-referencing the three-day statutory requirement prior to the leave commencement date.\n\n**Synthesizing physical document compilation**\n\nI am now processing steps thirty-three through thirty-seven, outlining the physical documentation phase where the leave order is printed, compiled with the application and financial extracts, and routed to management for signature and retrieval before employee notification.\n\n**Map final archiving procedures**\n\nI am now processing steps thirty-eight through forty-two, mapping out the internal registry updates for the signed leave order, the scanning of finalized documents for digital storage, and the secure archiving of physical files into dedicated departmental folders to conclude the workflow.\n\n**Closing final procedural workflow loop**\n\nI am now completing the ultimate step of the leave administrative cycle, recording the final archival of order copies into personal employee files, wrapping up every operational node, and validating the final connection pathways to ensure a completely seamless and fully compliant flowchart structure.\n\n**Calibrating precise connector routing directions**\n\nI am currently configuring the specific entry and exit connection points for steps twenty through forty-three, carefully defining directional flow properties such as right-to-left terminals and vertical lane crossings to ensure the structural links visually represent the procedural logic.\n\n**Optimize connector routing coordinates**\n\nI am now fine-tuning the specific entry and exit connection anchors across the grid, adjusting directional routing rules for complex multi-lane transitions and ensuring that every path cleanly links source nodes to their respective destinations without visual clutter.\n\n**Validating structural grid geometry**\n\nI am conducting a final spatial audit of the entire forty-three node grid layout, meticulously verifying column and row separation metrics to guarantee absolute geometric clarity and ensure that all orthogonal connection paths remain entirely free of overlaps before final output generation.\n\n**Inspecting process database registry**\n\nI am now reviewing the existing process database and archived records to verify whether any similar leave administration workflows or related diagrams already exist within the system repository, ensuring proper cataloging and preventing duplication before finalizing the current flowchart entry.\n\n**Evaluating document title nomenclature**\n\nI am now inspecting the exact title and subtitle strings for the leave administration workflow, verifying that the naming conventions match the precise format used in the organizational registry to ensure correct document categorization.\n\n**Refining node text formatting rules**\n\nI am now verifying the exact text formatting rules for each node, ensuring that procedural descriptions strictly exclude leading numerical prefixes while retaining their precise operational instructions derived from the spreadsheet data.\n\n**Auditing node visual property mappings**\n\nI am now reviewing the visual shape assignments, stroke styles, and lane allocations for each node, ensuring that pills represent terminal points, rectangles denote standard operations, conditional diamonds guide decisions, and the accounting department lane correctly encapsulates step thirty-two according to the specification.\n\n**Inspect JSON edge connection syntax**\n\nI am now conducting a comprehensive validation of the generated JSON payload, ensuring that every node identifier, edge connection, port assignment, and swimlane allocation adheres strictly to the required schema specifications before final delivery to the interface.\n\n**Analyzing the Excel workflow structure**\n\nI am examining the provided Excel data to map out the exact steps for the Labor Leave Formalization process, ensuring every organizational workflow detail and dependency is accurately captured before drafting the final diagram structure.\n\n**Processing leave workflow steps**\n\nI am now structuring the forty-three steps and two operational lanes for the labor leave process. By mapping out the precise sequence for specialists and accounting, I am preparing the necessary actions to generate this third organizational diagram efficiently.\n\n**Mapping sequential workflow node positions**\n\nI am translating the remaining sequential steps up to the final node, carefully assigning precise grid coordinates and directional logic across both lanes to guarantee the diagram accurately reflects the complete procedural lifecycle.\n\n**Establishing consistent departmental lanes**\n\nI am aligning the operational lanes with previous diagrams, designating three specific tracks for the specialist, accounting, and HR leadership, while accurately assigning nodes to their respective grid coordinates.\n\n",
+      "failovers": [],
+      "at": 1797248640353,
+      "progress": {
+        "planDone": true
+      },
+      "ask": null,
+      "actions": [
+        {
+          "type": "create_diagram",
+          "title": "Əmək məzuniyyətinin rəsmiləşdirilməsi üzrə iş axını",
+          "subtitle": "İRİD | Əmək məzuniyyətinin rəsmiləşdirilməsi",
+          "groupId": 9,
+          "lanes": [
+            {
+              "label": "Rəsmiləşdirmə üzrə mütəxəssis"
+            },
+            {
+              "label": "Mühasibatlıq şöbəsi"
+            },
+            {
+              "label": "İRİD rəhbərliyi / səlahiyyətli rəhbər"
+            }
+          ],
+          "nodes": [
+            {
+              "id": "1",
+              "lane": 1,
+              "col": 0,
+              "row": 0,
+              "shape": "pill",
+              "style": "solid",
+              "text": "İşçinin əmək məzuniyyəti müraciətini qəbul edir"
+            },
+            {
+              "id": "2",
+              "lane": 1,
+              "col": 1,
+              "row": 0,
+              "shape": "rect",
+              "style": "solid",
+              "text": "Məzuniyyətin başlanma tarixini və gün sayını dəqiqləşdirir"
+            },
+            {
+              "id": "3",
+              "lane": 1,
+              "col": 2,
+              "row": 0,
+              "shape": "rect",
+              "style": "solid",
+              "text": "1C-də işçinin müvafiq iş ili üzrə məzuniyyət qalığını yoxlayır"
+            },
+            {
+              "id": "4",
+              "lane": 1,
+              "col": 3,
+              "row": 0,
+              "shape": "rect",
+              "style": "solid",
+              "text": "Müraciəti məzuniyyət qrafiki ilə müqayisə edir"
+            },
+            {
+              "id": "5",
+              "lane": 1,
+              "col": 4,
+              "row": 0,
+              "shape": "rect",
+              "style": "solid",
+              "text": "Tələb olunduqda məzuniyyət tarixlərini birbaşa rəhbərlə razılaşdırır"
+            },
+            {
+              "id": "6",
+              "lane": 1,
+              "col": 5,
+              "row": 0,
+              "shape": "diamond",
+              "style": "solid",
+              "text": "Məzuniyyət günləri və tarixlər uyğundurmu?"
+            },
+            {
+              "id": "7",
+              "lane": 1,
+              "col": 5,
+              "row": 1,
+              "shape": "pill",
+              "style": "stroke",
+              "text": "Uyğunsuzluğu bildirir və yenilənmiş müraciəti gözləyir"
+            },
+            {
+              "id": "8",
+              "lane": 1,
+              "col": 6,
+              "row": 0,
+              "shape": "rect",
+              "style": "solid",
+              "text": "Əmrin qanuni rəsmiləşdirilmə müddətini yoxlayır",
+              "general": [
+                "ƏM 138.2: Azı 5 gün öncə rəsmiləşdirilməlidir"
+              ]
+            },
+            {
+              "id": "9",
+              "lane": 1,
+              "col": 7,
+              "row": 0,
+              "shape": "rect",
+              "style": "solid",
+              "text": "İşçidən yazılı məzuniyyət ərizəsini qəbul edir"
+            },
+            {
+              "id": "10",
+              "lane": 1,
+              "col": 8,
+              "row": 0,
+              "shape": "rect",
+              "style": "solid",
+              "text": "Ərizədə tarix, gün sayı və imzanı yoxlayır"
+            },
+            {
+              "id": "11",
+              "lane": 1,
+              "col": 9,
+              "row": 0,
+              "shape": "rect",
+              "style": "solid",
+              "text": "Məzuniyyət əmrləri reyestrindən növbəti əmr nömrəsini götürür"
+            },
+            {
+              "id": "12",
+              "lane": 1,
+              "col": 10,
+              "row": 0,
+              "shape": "rect",
+              "style": "stroke",
+              "text": "1C-də işçinin «Otpusk» bölməsini açır"
+            },
+            {
+              "id": "13",
+              "lane": 1,
+              "col": 11,
+              "row": 0,
+              "shape": "rect",
+              "style": "stroke",
+              "text": "1C-də ərizə tarixini, başlanma tarixini və gün sayını qeyd edir"
+            },
+            {
+              "id": "14",
+              "lane": 1,
+              "col": 12,
+              "row": 0,
+              "shape": "subprocess",
+              "style": "stroke",
+              "text": "1C-də «Növbəti əmək məzuniyyəti» əmri yaradır"
+            },
+            {
+              "id": "15",
+              "lane": 1,
+              "col": 13,
+              "row": 0,
+              "shape": "rect",
+              "style": "stroke",
+              "text": "Məzuniyyət günlərinin iş illəri üzrə bölgüsünü yoxlayır"
+            },
+            {
+              "id": "16",
+              "lane": 1,
+              "col": 14,
+              "row": 0,
+              "shape": "rect",
+              "style": "stroke",
+              "text": "1C-də məzuniyyət haqqını hesablayır"
+            },
+            {
+              "id": "17",
+              "lane": 1,
+              "col": 15,
+              "row": 0,
+              "shape": "rect",
+              "style": "stroke",
+              "text": "1C-də əmri və hesablamanı yadda saxlayır"
+            },
+            {
+              "id": "18",
+              "lane": 1,
+              "col": 16,
+              "row": 0,
+              "shape": "rect",
+              "style": "stroke",
+              "text": "1C-də davamiyyət tabelini yeniləyir"
+            },
+            {
+              "id": "19",
+              "lane": 1,
+              "col": 17,
+              "row": 0,
+              "shape": "rect",
+              "style": "stroke",
+              "text": "ƏMAS-da «Məzuniyyət əmri yarat» bölməsini açır"
+            },
+            {
+              "id": "20",
+              "lane": 1,
+              "col": 18,
+              "row": 0,
+              "shape": "rect",
+              "style": "stroke",
+              "text": "İşçini seçir, ərizənin tarixini və nömrəsini daxil edir"
+            },
+            {
+              "id": "21",
+              "lane": 1,
+              "col": 19,
+              "row": 0,
+              "shape": "rect",
+              "style": "stroke",
+              "text": "Məzuniyyətin hüquqi əsasını və aid olduğu iş ilini seçir"
+            },
+            {
+              "id": "22",
+              "lane": 1,
+              "col": 20,
+              "row": 0,
+              "shape": "rect",
+              "style": "stroke",
+              "text": "Məzuniyyət günlərini və başlanma tarixini qeyd edir"
+            },
+            {
+              "id": "23",
+              "lane": 1,
+              "col": 21,
+              "row": 0,
+              "shape": "rect",
+              "style": "solid",
+              "text": "Bitmə və işə başlama tarixlərini 1C ilə müqayisə edir"
+            },
+            {
+              "id": "24",
+              "lane": 1,
+              "col": 22,
+              "row": 0,
+              "shape": "diamond",
+              "style": "solid",
+              "text": "ƏMAS və 1C məlumatları uyğundurmu?"
+            },
+            {
+              "id": "25",
+              "lane": 1,
+              "col": 22,
+              "row": 1,
+              "shape": "pill",
+              "style": "stroke",
+              "text": "Fərqi dəqiqləşdirir və məlumatları düzəlişə yönləndirir"
+            },
+            {
+              "id": "26",
+              "lane": 1,
+              "col": 23,
+              "row": 0,
+              "shape": "rect",
+              "style": "stroke",
+              "text": "ƏMAS-da məsul strukturu, əmr tarixini və nömrəsini qeyd edir"
+            },
+            {
+              "id": "27",
+              "lane": 1,
+              "col": 24,
+              "row": 0,
+              "shape": "rect",
+              "style": "stroke",
+              "text": "ƏMAS-da məzuniyyət əmrini qeydiyyata alır"
+            },
+            {
+              "id": "28",
+              "lane": 1,
+              "col": 25,
+              "row": 0,
+              "shape": "rect",
+              "style": "stroke",
+              "text": "ƏMAS-da əmri səlahiyyətli şəxsin elektron imzası ilə təsdiqləyir"
+            },
+            {
+              "id": "29",
+              "lane": 1,
+              "col": 26,
+              "row": 0,
+              "shape": "rect",
+              "style": "solid",
+              "text": "Elektron imzanın və əmrin statusunu yoxlayır"
+            },
+            {
+              "id": "30",
+              "lane": 1,
+              "col": 27,
+              "row": 0,
+              "shape": "document",
+              "style": "stroke",
+              "text": "Məzuniyyət əmrini ƏMAS-dan PDF kimi saxlayır"
+            },
+            {
+              "id": "31",
+              "lane": 1,
+              "col": 28,
+              "row": 0,
+              "shape": "parallelogram",
+              "style": "solid",
+              "text": "Məzuniyyət əmrini Mühasibatlıq şöbəsinə e-poçtla göndərir"
+            },
+            {
+              "id": "32",
+              "lane": 2,
+              "col": 29,
+              "row": 0,
+              "shape": "rect",
+              "style": "solid",
+              "text": "Məzuniyyət haqqının ödəniş müddətinə riayət edilməsini yoxlayır",
+              "general": [
+                "ƏM 140.5: Ən geci 3 gün öncə ödənilməlidir"
+              ]
+            },
+            {
+              "id": "33",
+              "lane": 1,
+              "col": 30,
+              "row": 0,
+              "shape": "document",
+              "style": "stroke",
+              "text": "Məzuniyyət əmrini çap edir"
+            },
+            {
+              "id": "34",
+              "lane": 1,
+              "col": 31,
+              "row": 0,
+              "shape": "rect",
+              "style": "solid",
+              "text": "Ərizəni, əmri və 1C çıxarışını imza üçün komplektləşdirir"
+            },
+            {
+              "id": "35",
+              "lane": 1,
+              "col": 32,
+              "row": 0,
+              "shape": "rect",
+              "style": "solid",
+              "text": "Sənədləri imza üçün rəhbərliyə təqdim edir"
+            },
+            {
+              "id": "36",
+              "lane": 3,
+              "col": 33,
+              "row": 0,
+              "shape": "rect",
+              "style": "solid",
+              "text": "İmzalanmış sənədləri rəhbərlikdən təhvil alır"
+            },
+            {
+              "id": "37",
+              "lane": 1,
+              "col": 34,
+              "row": 0,
+              "shape": "rect",
+              "style": "solid",
+              "text": "İşçini məzuniyyət əmri ilə tanış edir"
+            },
+            {
+              "id": "38",
+              "lane": 1,
+              "col": 35,
+              "row": 0,
+              "shape": "rect",
+              "style": "solid",
+              "text": "Məzuniyyəti əmək məzuniyyəti əmrləri reyestrinə daxil edir"
+            },
+            {
+              "id": "39",
+              "lane": 1,
+              "col": 36,
+              "row": 0,
+              "shape": "rect",
+              "style": "solid",
+              "text": "İmzadan qayıdan sənədləri skan edir"
+            },
+            {
+              "id": "40",
+              "lane": 1,
+              "col": 37,
+              "row": 0,
+              "shape": "rect",
+              "style": "solid",
+              "text": "Skan edilmiş sənədləri daxili serverdə saxlayır"
+            },
+            {
+              "id": "41",
+              "lane": 1,
+              "col": 38,
+              "row": 0,
+              "shape": "rect",
+              "style": "solid",
+              "text": "Əmri əmək məzuniyyəti əmrləri qovluğuna yerləşdirir"
+            },
+            {
+              "id": "42",
+              "lane": 1,
+              "col": 39,
+              "row": 0,
+              "shape": "rect",
+              "style": "solid",
+              "text": "Ərizə və əmr nüsxələrini işçinin şəxsi işə əlavə edir"
+            },
+            {
+              "id": "43",
+              "lane": 1,
+              "col": 40,
+              "row": 0,
+              "shape": "pill",
+              "style": "solid",
+              "text": "Məzuniyyətin rəsmiləşdirilməsi prosesini yekunlaşdırır"
+            }
+          ],
+          "edges": [
+            {
+              "from": "1",
+              "to": "2"
+            },
+            {
+              "from": "2",
+              "to": "3"
+            },
+            {
+              "from": "3",
+              "to": "4"
+            },
+            {
+              "from": "4",
+              "to": "5"
+            },
+            {
+              "from": "5",
+              "to": "6"
+            },
+            {
+              "from": "6",
+              "to": "7",
+              "label": "Xeyr"
+            },
+            {
+              "from": "6",
+              "to": "8",
+              "label": "Bəli"
+            },
+            {
+              "from": "8",
+              "to": "9"
+            },
+            {
+              "from": "9",
+              "to": "10"
+            },
+            {
+              "from": "10",
+              "to": "11"
+            },
+            {
+              "from": "11",
+              "to": "12"
+            },
+            {
+              "from": "12",
+              "to": "13"
+            },
+            {
+              "from": "13",
+              "to": "14"
+            },
+            {
+              "from": "14",
+              "to": "15"
+            },
+            {
+              "from": "15",
+              "to": "16"
+            },
+            {
+              "from": "16",
+              "to": "17"
+            },
+            {
+              "from": "17",
+              "to": "18"
+            },
+            {
+              "from": "18",
+              "to": "19"
+            },
+            {
+              "from": "19",
+              "to": "20"
+            },
+            {
+              "from": "20",
+              "to": "21"
+            },
+            {
+              "from": "21",
+              "to": "22"
+            },
+            {
+              "from": "22",
+              "to": "23"
+            },
+            {
+              "from": "23",
+              "to": "24"
+            },
+            {
+              "from": "24",
+              "to": "25",
+              "label": "Xeyr"
+            },
+            {
+              "from": "24",
+              "to": "26",
+              "label": "Bəli"
+            },
+            {
+              "from": "26",
+              "to": "27"
+            },
+            {
+              "from": "27",
+              "to": "28"
+            },
+            {
+              "from": "28",
+              "to": "29"
+            },
+            {
+              "from": "29",
+              "to": "30"
+            },
+            {
+              "from": "30",
+              "to": "31"
+            },
+            {
+              "from": "31",
+              "to": "32"
+            },
+            {
+              "from": "32",
+              "to": "33"
+            },
+            {
+              "from": "33",
+              "to": "34"
+            },
+            {
+              "from": "34",
+              "to": "35"
+            },
+            {
+              "from": "35",
+              "to": "36"
+            },
+            {
+              "from": "36",
+              "to": "37"
+            },
+            {
+              "from": "37",
+              "to": "38"
+            },
+            {
+              "from": "38",
+              "to": "39"
+            },
+            {
+              "from": "39",
+              "to": "40"
+            },
+            {
+              "from": "40",
+              "to": "41"
+            },
+            {
+              "from": "41",
+              "to": "42"
+            },
+            {
+              "from": "42",
+              "to": "43"
+            }
+          ]
+        }
+      ],
+      "actionsState": "done",
+      "attachmentNotes": "Sənəd: IRID_Emek_Mezuniyyetinin_Resmilesdirilmesi_Is_Axisi.xlsx. 43 addım. İcraçılar: Rəsmiləşdirmə üzrə mütəxəssis, Mühasibatlıq şöbəsi, İRİD rəhbərliyi. İki qərar nöqtəsi: tarixlərin uyğunluğu (6) və ƏMAS/1C uyğunluğu (24). Xeyr qolları prosesi bitirir. 1C və ƏMAS ekranları detal bölməsində.",
+      "title": "Əmək məzuniyyətinin rəsmiləşdirilməsi",
+      "meta": {
+        "provider": "gemini",
+        "model": "gemini-3-flash-preview",
+        "tokensIn": 55846,
+        "tokensOut": 7198,
+        "truncated": false,
+        "attempts": [
+          {
+            "provider": "gemini",
+            "model": "gemini-3.5-flash",
+            "ok": false,
+            "error": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.",
+            "status": 503
+          },
+          {
+            "provider": "gemini",
+            "model": "gemini-4-argon",
+            "ok": false,
+            "error": "This model models/gemini-4-argon is no longer available to new users. Please update your code to use models/gemini-4-carbon for the latest features and improvements. We recommend you to use the Interactions API (https://aistudio.google.com/docs/get-started).",
+            "status": 404
+          },
+          {
+            "provider": "gemini",
+            "model": "gemini-4-carbon",
+            "ok": false,
+            "error": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \n* Quota exceeded for metric: generativelanguage.goo",
+            "status": 429
+          },
+          {
+            "provider": "gemini",
+            "model": "gemini-4-hydrogen",
+            "ok": false,
+            "error": "gemini-4-hydrogen: cavab gecikdi (timeout)",
+            "status": null
+          },
+          {
+            "provider": "gemini",
+            "model": "gemini-4-neon",
+            "ok": false,
+            "error": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \n* Quota exceeded for metric: generativelanguage.goo",
+            "status": 429
+          },
+          {
+            "provider": "gemini",
+            "model": "gemini-3.8-flash",
+            "ok": false,
+            "error": "gemini-3.8-flash: cavab gecikdi (timeout)",
+            "status": null
+          },
+          {
+            "provider": "gemini",
+            "model": "gemini-3.7-flash",
+            "ok": false,
+            "error": "gemini-3.7-flash: cavab gecikdi (timeout)",
+            "status": null
+          },
+          {
+            "provider": "gemini",
+            "model": "gemini-3.6-flash",
+            "ok": false,
+            "error": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.",
+            "status": 503
+          },
+          {
+            "provider": "gemini",
+            "model": "gemini-3.5-transcribe",
+            "ok": false,
+            "error": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \n* Quota exceeded for metric: generativelanguage.goo",
+            "status": 429
+          },
+          {
+            "provider": "gemini",
+            "model": "gemini-3-flash-preview",
+            "ok": true
+          }
+        ],
+        "usage": {
+          "day": "2026-12-13",
+          "requestsToday": 46,
+          "requestsThisMinute": 3,
+          "tokensIn": 203673,
+          "tokensOut": 59696,
+          "errors": 37,
+          "failovers": 36,
+          "byModel": {
+            "gemini:gemini-3.5-flash": 10,
+            "gemini:gemini-4-argon": 10,
+            "gemini:gemini-4-carbon": 10,
+            "gemini:gemini-4-hydrogen": 10,
+            "gemini:gemini-4-neon": 1,
+            "gemini:gemini-3.8-flash": 1,
+            "gemini:gemini-3.7-flash": 1,
+            "gemini:gemini-3.6-flash": 1,
+            "gemini:gemini-3.5-transcribe": 1,
+            "gemini:gemini-3-flash-preview": 1
+          },
+          "lastAt": 1797206007622,
+          "instanceStartedAt": 1797196152401
+        },
+        "limits": {
+          "rpm": 15,
+          "rpd": 1500,
+          "tpm": 1000000
+        },
+        "read": [],
+        "numbers": {},
+        "examples": [],
+        "lessonSaved": null,
+        "lint": null,
+        "selfChecks": 0
+      },
+      "lesson": null,
+      "isCheck": false,
+      "actionsRan": 1
+    },
+    {
+      "id": "s-mxn8fqr0-c",
+      "role": "system",
+      "content": "Diaqram yaradıldı: \"Əmək məzuniyyətinin rəsmiləşdirilməsi üzrə iş axını\", 43 node, 42 əlaqə",
+      "at": 1797250320684
+    }
+  ]
+}

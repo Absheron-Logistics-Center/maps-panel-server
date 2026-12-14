@@ -361,8 +361,10 @@ async function buildFrontend(plan) {
   // vite also reads the server's frontend/.env.production.local (VITE_API_URL …)
   await npm(['run', 'build', '--', '--outDir', `versions-next/${plan.version}`, '--emptyOutDir', '--base', base], fe, 'Frontend qurulması');
   if (!fss.existsSync(path.join(tmp, 'index.html'))) throw new Error('Frontend qurulmadı: index.html yoxdur.');
+  // a new interface starts as a TEST version: only the developer gets it until "Yayımla"
   await writeJson(path.join(tmp, 'ui-version.json'), {
-    version: plan.version, date: plan.date, title: plan.title, notes: plan.notes || [], builtAt: new Date().toISOString()
+    version: plan.version, date: plan.date, title: plan.title, notes: plan.notes || [], builtAt: new Date().toISOString(),
+    draft: plan.publish ? undefined : true
   });
   const dest = versionDir(plan.version);
   await fs.mkdir(path.dirname(dest), { recursive: true });

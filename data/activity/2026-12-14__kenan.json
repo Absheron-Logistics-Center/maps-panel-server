@@ -1,0 +1,133 @@
+{
+  "date": "2026-12-14",
+  "username": "kenan",
+  "minutes": 13,
+  "pages": {
+    "hub": 4,
+    "diagrams": 8,
+    "diagram": 1
+  },
+  "sessions": [
+    {
+      "start": "2026-12-13T20:17:58.266Z",
+      "end": "2026-12-13T20:20:50.300Z"
+    },
+    {
+      "start": "2026-12-13T20:28:26.256Z",
+      "end": "2026-12-13T20:32:18.266Z"
+    },
+    {
+      "start": "2026-12-13T20:41:18.241Z",
+      "end": "2026-12-13T20:43:18.239Z"
+    },
+    {
+      "start": "2026-12-14T00:29:08.674Z",
+      "end": "2026-12-14T00:30:08.674Z"
+    },
+    {
+      "start": "2026-12-14T00:55:52.100Z",
+      "end": "2026-12-14T00:59:44.117Z"
+    }
+  ],
+  "events": [
+    {
+      "t": "2026-12-13T20:18:49.703Z",
+      "type": "login",
+      "ip": "172.25.51.230",
+      "device": "Chrome, Windows"
+    },
+    {
+      "t": "2026-12-13T20:18:50.353Z",
+      "type": "open",
+      "ip": "172.25.51.230",
+      "device": "Chrome, Windows"
+    },
+    {
+      "t": "2026-12-13T20:21:57.300Z",
+      "type": "logout",
+      "ip": "172.25.51.230",
+      "device": "Chrome, Windows"
+    },
+    {
+      "t": "2026-12-13T20:23:27.302Z",
+      "type": "close",
+      "ip": "172.25.51.230",
+      "device": "Chrome, Windows"
+    },
+    {
+      "t": "2026-12-13T20:29:17.883Z",
+      "type": "login",
+      "ip": "172.25.51.230",
+      "device": "Chrome, Windows"
+    },
+    {
+      "t": "2026-12-13T20:29:18.375Z",
+      "type": "open",
+      "ip": "172.25.51.230",
+      "device": "Chrome, Windows"
+    },
+    {
+      "t": "2026-12-13T20:56:54.354Z",
+      "type": "open",
+      "ip": "172.25.51.230",
+      "device": "Chrome, Windows"
+    },
+    {
+      "t": "2026-12-13T20:58:36.355Z",
+      "type": "open",
+      "ip": "172.25.51.230",
+      "device": "Chrome, Windows"
+    },
+    {
+      "t": "2026-12-13T21:02:40.152Z",
+      "type": "open",
+      "ip": "172.25.51.230",
+      "device": "Chrome, Windows"
+    },
+    {
+      "t": "2026-12-13T21:09:14.803Z",
+      "type": "open",
+      "ip": "172.25.51.230",
+      "device": "Chrome, Windows"
+    },
+    {
+      "t": "2026-12-13T21:11:23.558Z",
+      "type": "close",
+      "ip": "172.25.51.230",
+      "device": "Chrome, Windows"
+    },
+    {
+      "t": "2026-12-14T00:30:00.315Z",
+      "type": "login",
+      "ip": "172.25.51.230",
+      "device": "Chrome, Windows"
+    },
+    {
+      "t": "2026-12-14T00:30:00.802Z",
+      "type": "open",
+      "ip": "172.25.51.230",
+      "device": "Chrome, Windows"
+    },
+    {
+      "t": "2026-12-14T00:35:57.214Z",
+      "type": "open",
+      "ip": "172.25.51.230",
+      "device": "Chrome, Windows"
+    },
+    {
+      "t": "2026-12-14T00:54:11.820Z",
+      "type": "open",
+      "ip": "172.25.51.230",
+      "device": "Chrome, Windows"
+    },
+    {
+      "t": "2026-12-14T01:01:18.821Z",
+      "type": "close",
+      "ip": "172.25.51.230",
+      "device": "Chrome, Windows"
+    }
+  ],
+  "lastMinute": 29953499,
+  "name": "Kenan Musali",
+  "role": "admin"
+}

@@ -1,5 +1,119 @@
 [
   {
+    "at": 1797211439882,
+    "type": "scan",
+    "message": "149 diaqram öyrənildi (72 nümunə), 9921 ms",
+    "reason": "server-start"
+  },
+  {
+    "at": 1797209691550,
+    "type": "scan",
+    "message": "149 diaqram öyrənildi (72 nümunə), 11205 ms",
+    "reason": "server-start"
+  },
+  {
+    "at": 1797208594921,
+    "type": "scan",
+    "message": "149 diaqram öyrənildi (72 nümunə), 10237 ms",
+    "reason": "server-start"
+  },
+  {
+    "at": 1797207864323,
+    "type": "scan",
+    "message": "149 diaqram öyrənildi (72 nümunə), 10826 ms",
+    "reason": "diagrams-changed"
+  },
+  {
+    "at": 1797206072010,
+    "type": "scan",
+    "message": "148 diaqram öyrənildi (72 nümunə), 18515 ms",
+    "reason": "diagrams-changed"
+  },
+  {
+    "at": 1797201563653,
+    "type": "scan",
+    "message": "147 diaqram öyrənildi (72 nümunə), 10115 ms",
+    "reason": "diagrams-changed"
+  },
+  {
+    "at": 1797196194418,
+    "type": "scan",
+    "message": "146 diaqram öyrənildi (72 nümunə), 11052 ms",
+    "reason": "server-start"
+  },
+  {
+    "at": 1797195799679,
+    "type": "scan",
+    "message": "146 diaqram öyrənildi (72 nümunə), 11202 ms",
+    "reason": "server-start"
+  },
+  {
+    "at": 1797195555589,
+    "type": "scan",
+    "message": "146 diaqram öyrənildi (72 nümunə), 11383 ms",
+    "reason": "server-start"
+  },
+  {
+    "at": 1797195452681,
+    "type": "scan",
+    "message": "146 diaqram öyrənildi (72 nümunə), 9978 ms",
+    "reason": "server-start"
+  },
+  {
+    "at": 1797192886589,
+    "type": "scan",
+    "message": "146 diaqram öyrənildi (72 nümunə), 10478 ms",
+    "reason": "server-start"
+  },
+  {
+    "at": 1797184155754,
+    "type": "scan",
+    "message": "146 diaqram öyrənildi (72 nümunə), 12263 ms",
+    "reason": "schedule"
+  },
+  {
+    "at": 1797162553453,
+    "type": "scan",
+    "message": "146 diaqram öyrənildi (72 nümunə), 9810 ms",
+    "reason": "schedule"
+  },
+  {
+    "at": 1797140952495,
+    "type": "scan",
+    "message": "146 diaqram öyrənildi (72 nümunə), 9936 ms",
+    "reason": "schedule"
+  },
+  {
+    "at": 1797119352875,
+    "type": "scan",
+    "message": "146 diaqram öyrənildi (72 nümunə), 10228 ms",
+    "reason": "schedule"
+  },
+  {
+    "at": 1797097751807,
+    "type": "scan",
+    "message": "146 diaqram öyrənildi (72 nümunə), 9656 ms",
+    "reason": "schedule"
+  },
+  {
+    "at": 1797076152270,
+    "type": "scan",
+    "message": "146 diaqram öyrənildi (72 nümunə), 10203 ms",
+    "reason": "schedule"
+  },
+  {
+    "at": 1797054551606,
+    "type": "scan",
+    "message": "146 diaqram öyrənildi (72 nümunə), 9859 ms",
+    "reason": "schedule"
+  },
+  {
+    "at": 1797032951586,
+    "type": "scan",
+    "message": "146 diaqram öyrənildi (72 nümunə), 9672 ms",
+    "reason": "schedule"
+  },
+  {
     "at": 1797011351055,
     "type": "scan",
     "message": "146 diaqram öyrənildi (72 nümunə), 9765 ms",

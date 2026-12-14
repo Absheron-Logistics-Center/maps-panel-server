@@ -96,10 +96,10 @@
       "type": "rect",
       "style": "solid",
       "x": 460,
-      "y": 260,
+      "y": 250,
       "laneId": "lane-1797053891770-1",
       "w": 240,
-      "h": 70,
+      "h": 90,
       "text": "Sifariş qeydiyyata alınması və unikal sifariş kodunun verilməsi",
       "info": {
         "general": [

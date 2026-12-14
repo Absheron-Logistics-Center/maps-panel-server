@@ -922,6 +922,24 @@
       "subtitle": "Ehtiyacın yaranmasından işin təhvil verilməsinədək vahid proses",
       "groupId": 32,
       "status": "Təsdiqlənmiş"
+    },
+    {
+      "id": 151,
+      "title": "İşə qəbulun rəsmiləşdirilməsi üzrə iş axını",
+      "subtitle": "ALM-IMS-PRD-IRID-007",
+      "groupId": 9
+    },
+    {
+      "id": 152,
+      "title": "Əmək müqaviləsinə xitamın rəsmiləşdirilməsi üzrə iş axını",
+      "subtitle": "İRİD | Əmək müqaviləsinə xitamın rəsmiləşdirilməsi",
+      "groupId": 9
+    },
+    {
+      "id": 153,
+      "title": "Əmək məzuniyyətinin rəsmiləşdirilməsi üzrə iş axını",
+      "subtitle": "İRİD | Əmək məzuniyyətinin rəsmiləşdirilməsi",
+      "groupId": 9
     }
   ]
 }

@@ -12,6 +12,7 @@ import { nodeView, SVG_SHAPES } from './nodeStyle.js';
 import { edgeGeometry, endpointOffsets, effectiveVia, stalePaths } from './DiagramCanvas.jsx';
 import { asColorString, contrastTextColor } from './colorUtils.js';
 import { buildPrintPages } from './printDiagramSvg.js';
+import { g2Path } from '../g2/g2Math.js';
 
 /* ---- palette (mirrors the :root tokens in styles.css) ---- */
 const PRIMARY = '#3a7894';
@@ -144,10 +145,10 @@ function shapeMarkup(node, c) {
   if (shape === 'subprocess') {
     const bar1 = `<rect x="${x + 8}" y="${y + 7}" width="3" height="${h - 14}" rx="1.5" fill="${c.text}" opacity="0.5" />`;
     const bar2 = `<rect x="${x + w - 11}" y="${y + 7}" width="3" height="${h - 14}" rx="1.5" fill="${c.text}" opacity="0.5" />`;
-    return `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="8" ry="8" ${common} />${bar1}${bar2}`;
+    return `<path d="${g2Path(x, y, w, h, 8)}" ${common} />${bar1}${bar2}`;
   }
   // rect (default)
-  return `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="8" ry="8" ${common} />`;
+  return `<path d="${g2Path(x, y, w, h, 8)}" ${common} />`;
 }
 
 // Very small word-wrapper so labels fit the shape width.
@@ -237,7 +238,7 @@ export function buildDiagramSvg(process, { padding = 24 } = {}) {
     edgeSvg += `<path d="${d}" fill="none" stroke="${col}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"${dash}${ms}${me} />`;
     if (e.label && String(e.label).trim()) {
       const lw = Math.max(22, String(e.label).length * 7 + 16);
-      edgeSvg += `<rect x="${mid.x - lw / 2}" y="${mid.y - 11}" width="${lw}" height="22" rx="6" fill="#fff" stroke="${col}" />` +
+      edgeSvg += `<path d="${g2Path(mid.x - lw / 2, mid.y - 11, lw, 22, 6)}" fill="#fff" stroke="${col}" />` +
         `<text x="${mid.x}" y="${mid.y}" font-size="11.5" fill="${TEXT_PRIMARY}" text-anchor="middle" ` +
         `dominant-baseline="central" font-family="'Segoe UI',system-ui,sans-serif">${esc(e.label)}</text>`;
     }
@@ -271,23 +272,37 @@ export function buildDiagramSvg(process, { padding = 24 } = {}) {
 /* ============================ PDF (print) ============================ */
 // Çap et goes straight to the browser's print dialog (Save as PDF there): the page is built in a
 // hidden frame, so no extra tab with buttons opens.
+let printFrame = null;
 function printHtml(html, title) {
+  // a frame left over from the last print (its dialog may still have been open) goes first
+  if (printFrame) { try { printFrame.remove(); } catch { /* ignore */ } printFrame = null; }
   const frame = document.createElement('iframe');
   frame.setAttribute('aria-hidden', 'true');
-  Object.assign(frame.style, { position: 'fixed', right: '0', bottom: '0', width: '0', height: '0', border: '0', opacity: '0' });
+  frame.setAttribute('tabindex', '-1');
+  // a real page size, just off screen: a 0 × 0 frame can print blank in Chrome
+  Object.assign(frame.style, { position: 'fixed', left: '-12000px', top: '0', width: '1200px', height: '850px', border: '0' });
   document.body.appendChild(frame);
+  printFrame = frame;
   const doc = frame.contentDocument;
   doc.open(); doc.write(html); doc.close();
+  const win = frame.contentWindow;
   const oldTitle = document.title;
-  let done = false;
+  let done = false, cleaned = false;
+  // Chrome's print preview of a frame does NOT wait: the frame must stay until the dialog closes
+  const cleanup = () => {
+    if (cleaned) return; cleaned = true;
+    document.title = oldTitle;
+    setTimeout(() => { if (printFrame === frame) printFrame = null; try { frame.remove(); } catch { /* ignore */ } }, 500);
+  };
+  win.addEventListener('afterprint', cleanup);
   const go = () => {
     if (done) return; done = true;
     document.title = title || oldTitle;            // the PDF's file name in the print dialog
-    try { frame.contentWindow.focus(); frame.contentWindow.print(); } catch { /* ignore */ }
-    setTimeout(() => { document.title = oldTitle; frame.remove(); }, 1500);
+    try { win.focus(); win.print(); } catch { cleanup(); }
+    // the title comes back when the dialog closes; just in case no afterprint comes
+    setTimeout(() => { document.title = oldTitle; }, 120000);
   };
   // wait until the page and the editor's font are loaded (at most 2.5 s), then print
-  const win = frame.contentWindow;
   const loaded = new Promise(r => { if (doc.readyState === 'complete') r(); else win.addEventListener('load', () => r(), { once: true }); })
     .then(() => win.document.fonts?.ready);
   Promise.race([loaded, new Promise(r => setTimeout(r, 2500))]).then(() => setTimeout(go, 100));
@@ -329,7 +344,12 @@ function diagramSections(process, { orientation, split }) {
  */
 export function exportDiagramToPdf(process, { orientation = 'landscape', split = false } = {}) {
   const title = process.title || 'Diaqram';
-  printHtml(printPageHtml({ title, orientation, sections: diagramSections(process, { orientation, split }) }), safeName(title));
+  printHtml(buildPrintHtml(process, { orientation, split }), safeName(title));
+}
+
+/** The Çap et page as HTML, without printing (also used by the self-check). */
+export function buildPrintHtml(process, { orientation = 'landscape', split = false } = {}) {
+  return printPageHtml({ title: process.title || 'Diaqram', orientation, sections: diagramSections(process, { orientation, split }) });
 }
 /* ============================ several diagrams ============================ */
 /** One JSON file holding several diagrams (e.g. a whole folder). */

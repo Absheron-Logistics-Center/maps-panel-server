@@ -7,6 +7,8 @@
 import { nodeView, SVG_SHAPES } from './nodeStyle.js';
 import { edgeGeometry, endpointOffsets, effectiveVia, stalePaths } from './DiagramCanvas.jsx';
 import { asColorString, contrastTextColor } from './colorUtils.js';
+import { laneLabelLayout, LANE_LINE_H } from './laneLabelLayout.js';
+import { g2Path } from '../g2/g2Math.js';
 
 /* ---- palette (mirrors the :root tokens in styles.css) ---- */
 const PRIMARY = '#3a7894';
@@ -63,23 +65,11 @@ function boxRadii(shape, w, h) {
   if (shape === 'roundright') return [c(40), c(100), c(100), c(40)];
   return [c(10), c(10), c(10), c(10)];            // rect: --r-md
 }
-// A rounded box path following the CSS rule: when two radii on one side don't fit, all are scaled down.
+// A rounded box path: the same G2 corner as the editor (g2/g2Math.js); radii that don't fit
+// are scaled down like CSS does.
 function roundBoxPath(x, y, w, h, radii, inset = 0) {
-  let [tl, tr, br, bl] = radii.map(r => ({ ...r }));
-  const f = Math.min(1,
-    w / ((tl.x + tr.x) || 1), w / ((bl.x + br.x) || 1),
-    h / ((tl.y + bl.y) || 1), h / ((tr.y + br.y) || 1));
-  [tl, tr, br, bl] = [tl, tr, br, bl].map(r => ({ x: Math.max(0, r.x * f - inset), y: Math.max(0, r.y * f - inset) }));
-  const X = x + inset, Y = y + inset, W = w - inset * 2, H = h - inset * 2;
-  const n = v => +v.toFixed(2);
-  return `M ${n(X + tl.x)} ${n(Y)} L ${n(X + W - tr.x)} ${n(Y)} ` +
-    (tr.x || tr.y ? `A ${n(tr.x)} ${n(tr.y)} 0 0 1 ${n(X + W)} ${n(Y + tr.y)} ` : '') +
-    `L ${n(X + W)} ${n(Y + H - br.y)} ` +
-    (br.x || br.y ? `A ${n(br.x)} ${n(br.y)} 0 0 1 ${n(X + W - br.x)} ${n(Y + H)} ` : '') +
-    `L ${n(X + bl.x)} ${n(Y + H)} ` +
-    (bl.x || bl.y ? `A ${n(bl.x)} ${n(bl.y)} 0 0 1 ${n(X)} ${n(Y + H - bl.y)} ` : '') +
-    `L ${n(X)} ${n(Y + tl.y)} ` +
-    (tl.x || tl.y ? `A ${n(tl.x)} ${n(tl.y)} 0 0 1 ${n(X + tl.x)} ${n(Y)} ` : '') + 'Z';
+  const r = radii.map(c => Math.max(0, Math.min(c.x, c.y) - inset));
+  return g2Path(x + inset, y + inset, w - inset * 2, h - inset * 2, r);
 }
 
 function shapeMarkup(node, c, x, y, w, h) {
@@ -228,49 +218,15 @@ function nodeMarkup(node, theme, m) {
   return { svg: `<g>${out}</g>`, h };
 }
 
-// Lane title on the rail, laid out like the editor's .lane-label (vertical, shrinks to 8px to fit).
+// Lane title on the rail: the same size and lines as the editor (laneLabelLayout), drawn vertically,
+// first line on the left, read bottom to top, centred in the lane.
 function laneLabelLines(label, laneH) {
-  const text = String(label || '');
-  const h0 = layoutHost();
-  if (h0) {
-    const rail = document.createElement('div'); rail.className = 'lane-rail';
-    Object.assign(rail.style, { top: '0px', left: '0px', height: `${laneH}px`, width: `${RAIL_W}px` });
-    const lab = document.createElement('div'); lab.className = 'lane-label';
-    lab.appendChild(document.createTextNode(text.replace(/\n/g, ' ')));
-    rail.appendChild(lab); h0.appendChild(rail);
-    try {
-      let size = 12;
-      for (let k = 0; k < 10; k++) {   // the same steps as LaneLabel in DiagramCanvas
-        lab.style.fontSize = `${size}px`;
-        const tooBig = lab.scrollWidth > rail.clientWidth - 4 || lab.scrollHeight > lab.clientHeight + 1;
-        if (!tooBig || size <= 8) break;
-        size = Math.max(8, +(size - 0.5).toFixed(1));
-      }
-      const rb = rail.getBoundingClientRect();
-      const tn = lab.firstChild; const range = document.createRange();
-      const cols = [];
-      for (let k = 0; k < (tn?.length || 0); k++) {
-        range.setStart(tn, k); range.setEnd(tn, k + 1);
-        const r = range.getClientRects()[0];
-        if (!r) continue;
-        const cx = Math.round((r.left + r.right) / 2 - rb.left);
-        let col = cols.find(cc => Math.abs(cc.cx - cx) < 3);
-        if (!col) { col = { cx, chars: [] }; cols.push(col); }
-        col.chars.push({ ch: tn.data[k], top: r.top - rb.top, bottom: r.bottom - rb.top });
-      }
-      // vertical-rl turned 180°: the first column is on the left, read bottom to top
-      const lines = cols.sort((a, b) => a.cx - b.cx).map(col => {
-        const vis = col.chars.filter(cc => cc.ch.trim());
-        if (!vis.length) return null;
-        const a = col.chars.indexOf(vis[0]), b = col.chars.indexOf(vis[vis.length - 1]);
-        const top = Math.min(...vis.map(v => v.top)), bottom = Math.max(...vis.map(v => v.bottom));
-        return { text: col.chars.slice(a, b + 1).map(cc => cc.ch).join('').replace(/\s+/g, ' '), cx: col.cx, cy: (top + bottom) / 2, len: bottom - top };
-      }).filter(Boolean);
-      return { size, lines };
-    } catch { /* fall through */ } finally { rail.remove(); }
-  }
-  const ls = text.split('\n');
-  return { size: 12, lines: ls.map((t, i) => ({ text: t, cx: RAIL_W / 2 + (i - (ls.length - 1) / 2) * 15.6, cy: laneH / 2, len: 0 })) };
+  const { size, lines } = laneLabelLayout(label, laneH);
+  const pitch = size * LANE_LINE_H;
+  return {
+    size,
+    lines: lines.map((t, i) => ({ text: t, cx: RAIL_W / 2 + (i - (lines.length - 1) / 2) * pitch, cy: laneH / 2, len: 0 }))
+  };
 }
 
 // Everything the picture is made of, kept apart so a wide diagram can be cut into pages.
@@ -305,7 +261,7 @@ function printParts(process, padding) {
     if (i < lanes.length - 1) lineSvg += `<line x1="${RAIL_W}" y1="${l.y + l.h - 0.5}" x2="${W}" y2="${l.y + l.h - 0.5}" stroke="${BORDER_LINE}" stroke-width="1" />`;
   });
   lanes.forEach(l => {
-    laneSvg += `<rect x="1" y="${l.y + 1}" width="${RAIL_W - 2}" height="${Math.max(0, l.h - 2)}" rx="7" ry="7" fill="${laneAccent}" stroke="#ffffff" stroke-width="2" />`;
+    laneSvg += `<path d="${g2Path(1, l.y + 1, RAIL_W - 2, Math.max(0, l.h - 2), 7)}" fill="${laneAccent}" stroke="#ffffff" stroke-width="2" />`;
     const { size, lines } = laneLabelLines(l.label, l.h);
     lines.forEach(ln => {
       const cx = +ln.cx.toFixed(2), cy = +(l.y + ln.cy).toFixed(2);
@@ -337,7 +293,7 @@ function printParts(process, padding) {
     edgeSvg += `<path d="${d}" fill="none" stroke="${col}" stroke-width="${EDGE_W}" stroke-linecap="round" stroke-linejoin="round"${dash}${ms}${me} />`;
     if (e.label && String(e.label).trim()) {
       const lw = Math.max(22, String(e.label).length * 7 + 16);
-      labelSvg += `<rect x="${mid.x - lw / 2}" y="${mid.y - 11}" width="${lw}" height="22" rx="6" fill="#ffffff" fill-opacity="0.96" stroke="${col}" stroke-width="1" />` +
+      labelSvg += `<path d="${g2Path(mid.x - lw / 2, mid.y - 11, lw, 22, 6)}" fill="#ffffff" fill-opacity="0.96" stroke="${col}" stroke-width="1" />` +
         `<text x="${mid.x}" y="${mid.y}" font-size="12" font-weight="600" fill="${TEXT_PRIMARY}" text-anchor="middle" ` +
         `dominant-baseline="central" font-family="${FONT}">${esc(e.label)}</text>`;
     }
