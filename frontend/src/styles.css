@@ -4201,3 +4201,5 @@ body.canvas-panning, body.canvas-panning * { cursor: grabbing !important; user-s
 .group-head .group-act-btn { border-radius: 5px; }
 /* folder count: one width for every folder (5, 14, 133 ...), 45 × 30 pill */
 .group-head .group-count { width: 45px; min-width: 45px; padding: 0; }
+/* the status of a row for an İstifadəçi (viewer): the admin's status button, read only */
+.status-control.is-readonly .edit-chip { cursor: default; pointer-events: none; }

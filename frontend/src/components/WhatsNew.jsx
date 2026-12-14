@@ -33,7 +33,7 @@ const PAGES = [
     img: commentsImg,
     who: 'admin',
     title: 'Ekranda şərh qoyun',
-    text: 'İstənilən yerə sağ düymə ilə basın və "Şərh yaz" seçin: diaqramda, siyahıda, hesabatda. Şərh həmin yerə bərkiyir, səhifə sürüşəndə onunla gedir. Cavab yazın, həll olunanda ✓ ilə bağlayın. İstifadəçi hesabları şərhləri görmür.'
+    text: 'İstənilən yerə sağ düymə ilə basın və "Şərh yaz" seçin: diaqramda, siyahıda, hesabatda. Şərh həmin yerə bərkiyir, səhifə sürüşəndə onunla gedir. Cavab yazın, həll olunanda ✓ ilə bağlayın. İstifadəçi hesabları yalnız adlarını @ ilə yazdığınız şərhi görür.'
   },
   {
     id: 'mentions',

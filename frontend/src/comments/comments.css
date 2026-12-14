@@ -108,3 +108,4 @@
 .cm-pin.movable { cursor: grab; }
 .cm-pin-ghost { position: fixed; bottom: auto; transform: translateY(-100%) scale(1.12); transform-origin: 0 100%; z-index: 2147483003; pointer-events: none; cursor: grabbing; box-shadow: 0 10px 24px rgba(20, 40, 70, .3); }
 body.cm-moving, body.cm-moving * { cursor: grabbing !important; user-select: none !important; }
+.cm-mlist em { margin-left: auto; font-style: normal; font-size: 10.5px; font-weight: 600; color: var(--text-muted, var(--text-secondary)); background: var(--bg-soft); border-radius: 5px; padding: 1px 6px; }

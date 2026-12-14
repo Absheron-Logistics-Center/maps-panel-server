@@ -281,7 +281,7 @@
       {
         "id": "5",
         "lane": 4,
-        "col": 1,
+        "col": 2,
         "row": 0,
         "shape": "rect",
         "style": "solid",
@@ -290,7 +290,7 @@
       {
         "id": "7",
         "lane": 4,
-        "col": 2,
+        "col": 3,
         "row": 0,
         "shape": "rect",
         "style": "solid",
@@ -299,7 +299,7 @@
       {
         "id": "11",
         "lane": 4,
-        "col": 3,
+        "col": 4,
         "row": 0,
         "shape": "rect",
         "style": "solid",
@@ -308,7 +308,7 @@
       {
         "id": "12",
         "lane": 4,
-        "col": 4,
+        "col": 5,
         "row": 0,
         "shape": "pill",
         "style": "solid",
@@ -326,7 +326,7 @@
       {
         "id": "6",
         "lane": 4,
-        "col": 1,
+        "col": 2,
         "row": 1,
         "shape": "rect",
         "style": "solid",
@@ -335,7 +335,7 @@
       {
         "id": "7.1",
         "lane": 4,
-        "col": 2,
+        "col": 3,
         "row": 1,
         "shape": "subprocess",
         "style": "stroke",
@@ -344,7 +344,7 @@
       {
         "id": "10",
         "lane": 4,
-        "col": 3,
+        "col": 4,
         "row": 1,
         "shape": "rect",
         "style": "solid",
@@ -353,7 +353,7 @@
       {
         "id": "8",
         "lane": 5,
-        "col": 2,
+        "col": 3,
         "row": 0,
         "shape": "rect",
         "style": "solid",
@@ -362,7 +362,7 @@
       {
         "id": "9",
         "lane": 5,
-        "col": 3,
+        "col": 4,
         "row": 0,
         "shape": "rect",
         "style": "solid",
@@ -371,7 +371,7 @@
       {
         "id": "7.2",
         "lane": 6,
-        "col": 2,
+        "col": 3,
         "row": 0,
         "shape": "subprocess",
         "style": "stroke",

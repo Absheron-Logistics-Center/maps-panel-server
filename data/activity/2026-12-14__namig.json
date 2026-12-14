@@ -72,6 +72,12 @@
       "type": "open",
       "ip": "172.25.49.65",
       "device": "Chrome, Windows"
+    },
+    {
+      "t": "2026-12-14T01:40:36.921Z",
+      "type": "open",
+      "ip": "172.25.49.65",
+      "device": "Chrome, Windows"
     }
   ],
   "lastMinute": 29953456,

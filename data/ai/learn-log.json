@@ -1,5 +1,11 @@
 [
   {
+    "at": 1797212476838,
+    "type": "scan",
+    "message": "149 diaqram öyrənildi (72 nümunə), 10093 ms",
+    "reason": "server-start"
+  },
+  {
     "at": 1797211439882,
     "type": "scan",
     "message": "149 diaqram öyrənildi (72 nümunə), 9921 ms",

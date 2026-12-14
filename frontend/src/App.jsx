@@ -433,8 +433,8 @@ export default function App() {
           me={user}
         />
       )}
-      {/* pinned comments: admins, editors and the developer; never İstifadəçi (viewer) accounts */}
-      {user && view !== 'login' && user.role !== 'viewer' && !user.mustChange && (
+      {/* pinned comments: admins, editors and the developer; an İstifadəçi (viewer) sees only the ones that name them */}
+      {user && view !== 'login' && !user.mustChange && (
         <CommentsLayer page={pathForView(view, { processId, sheetsKind })} me={user} />
       )}
       {user?.mustChange && (

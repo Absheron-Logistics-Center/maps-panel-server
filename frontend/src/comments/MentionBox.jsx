@@ -1,8 +1,9 @@
 // MentionBox.jsx: the comment text box. Typing "@" opens the list of people (login names);
 // "@k" narrows it to names starting with k. ↑ ↓ to move, Enter / Tab to pick, Esc to close the list.
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 
 const TOKEN = /(^|\s)@([\w.-]*)$/;
+// (an İstifadəçi / viewer is in the list too: an @ comment is the only kind they ever see)
 
 /** the @logins in a text that belong to real people (each once) */
 export function mentionsOf(text, people) {
@@ -19,6 +20,15 @@ export default function MentionBox({ value, onChange, onSubmit, onEscape, people
   const ref = useRef(null);
   const [q, setQ] = useState(null);      // the "@..." being typed, or null
   const [hi, setHi] = useState(0);
+  const caret = useRef(null);   // where the cursor goes after a name is picked
+  // put the cursor after the picked name in the same frame the text changes, before the next key
+  useLayoutEffect(() => {
+    if (caret.current == null || !ref.current) return;
+    const at = caret.current;
+    caret.current = null;
+    ref.current.focus();
+    ref.current.setSelectionRange(at, at);
+  }, [value]);
 
   const list = q == null ? [] : people.filter(p => {
     const s = q.toLowerCase();
@@ -35,9 +45,9 @@ export default function MentionBox({ value, onChange, onSubmit, onEscape, people
     const at = el.selectionStart;
     const before = el.value.slice(0, at).replace(TOKEN, (all, sp) => `${sp}@${p.username} `);
     const next = before + el.value.slice(at);
+    caret.current = before.length;
     onChange(next);
     setQ(null);
-    requestAnimationFrame(() => { el.focus(); el.setSelectionRange(before.length, before.length); });
   };
 
   return (
@@ -62,7 +72,7 @@ export default function MentionBox({ value, onChange, onSubmit, onEscape, people
         }}
         onKeyUp={e => { if (['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(e.key)) look(e.target); }}
       />
-      {q != null && (
+      {q != null && people.length > 0 && (
         <div className="cm-mlist" role="listbox" aria-label="Kimə">
           {list.length ? list.map((p, i) => (
             <button
@@ -71,7 +81,7 @@ export default function MentionBox({ value, onChange, onSubmit, onEscape, people
               onMouseDown={e => { e.preventDefault(); pick(p); }}
               onMouseEnter={() => setHi(i)}
             >
-              <b>@{p.username}</b><span>{p.name}</span>
+              <b>@{p.username}</b><span>{p.name}</span>{p.role === 'viewer' && <em>İstifadəçi</em>}
             </button>
           )) : <div className="cm-mnone">Belə ad yoxdur</div>}
         </div>

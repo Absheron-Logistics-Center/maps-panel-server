@@ -1,7 +1,8 @@
 // Pinned comments (Figma-like): right click anywhere → "Şərh yaz". A comment is
 // pinned to a spot of a page (a diagram point, a list row, a report row, an AI
 // message) and has a thread of replies. Admins, editors and the developer see them
-// (on pages they can open); İstifadəçi (viewer) accounts never do.
+// (on pages they can open). An İstifadəçi (viewer) sees ONLY a comment that names them
+// with @login (and can answer it there); they never see public comments and cannot start one.
 // Stored in data/comments.json as { threads: [...] }.
 import { Router } from 'express';
 import { getFile, putFile } from '../services/store.js';
@@ -41,7 +42,7 @@ function sectionOf(page) {
   return { kind, report: !!m[2] };
 }
 function canOpen(user, page) {
-  if (!user || user.role === 'viewer') return false;   // İstifadəçi accounts never see comments
+  if (!user) return false;
   if (page === '*ai') return user.role === 'admin' || !!user.dev;
   const a = user.access;
   if (!a) return true;
@@ -51,19 +52,20 @@ function canOpen(user, page) {
 }
 const isBoss = u => !!u.dev || u.role === 'admin' || u.role === 'superadmin';
 
-// people a comment can be addressed to with @login: every account that sees comments
-// (not İstifadəçi / viewer, not switched off). The developer is listed only for himself.
+// people a comment can be addressed to with @login: every account that is switched on,
+// İstifadəçi (viewer) accounts too (that is the only way they get a comment).
+// The developer is never listed for others.
 async function people(viewer) {
   const acc = await readAccounts();
   const list = [];
   for (const u of acc.users || []) {
-    if (u.disabled || u.role === 'viewer' || u.username === DEV_USERNAME) continue;
-    list.push({ username: u.username, name: u.name || u.username });
+    if (u.disabled || u.username === DEV_USERNAME) continue;
+    list.push({ username: u.username, name: u.name || u.username, role: u.role });
   }
   for (const b of BUILTIN_USERS) {
-    if (b.role === 'viewer' || acc.builtins?.[b.username]?.disabled) continue;
+    if (acc.builtins?.[b.username]?.disabled) continue;
     if (list.some(x => x.username === b.username)) continue;
-    list.push({ username: b.username, name: acc.builtins?.[b.username]?.name || b.name || b.username });
+    list.push({ username: b.username, name: acc.builtins?.[b.username]?.name || b.name || b.username, role: b.role });
   }
   return list.filter(x => x.username !== viewer?.username);
 }
@@ -80,7 +82,12 @@ async function mentionsIn(text, viewer) {
   return out;
 }
 // a comment with @names is private: only its writer and the people named see it
-const sees = (user, t) => canOpen(user, t.page) && (!t.to || !t.to.length || t.by === user.username || t.to.includes(user.username));
+// an İstifadəçi (viewer) only ever sees comments that name them
+const sees = (user, t) => {
+  if (!canOpen(user, t.page)) return false;
+  if (user.role === 'viewer') return !!(t.to && t.to.includes(user.username));
+  return !t.to || !t.to.length || t.by === user.username || t.to.includes(user.username);
+};
 const clean = t => String(t || '').replace(/\r/g, '').trim().slice(0, MAX_TEXT);
 const newId = p => `${p}${Date.now().toString(36)}${Math.random().toString(36).slice(2, 7)}`;
 function cleanAnchor(a) {
@@ -120,6 +127,7 @@ router.post('/', async (req, res, next) => {
     if (!page || !anchor) return res.status(400).json({ error: 'Yer düz deyil' });
     if (!text) return res.status(400).json({ error: 'Şərh boşdur' });
     if (!canOpen(req.user, page)) return res.status(403).json({ error: 'Bu bölməyə icazəniz yoxdur' });
+    if (req.user.role === 'viewer') return res.status(403).json({ error: 'Şərhi ancaq adminlər başlaya bilər' });
     const t = {
       id: newId('t'), page, anchor,
       by: req.user.username, name: req.user.name || req.user.username,

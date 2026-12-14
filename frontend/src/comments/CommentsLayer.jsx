@@ -3,7 +3,9 @@
 // report row, an AI message) and moves with it when you scroll or zoom. A pin on a
 // row inside a closed folder, or in the closed AI panel, hides with it.
 // Click a pin: the thread opens (replies, "Həll olundu", delete).
-// Admins, editors and the developer only: İstifadəçi (viewer) accounts never see comments.
+// Admins, editors and the developer see and write comments. An İstifadəçi (viewer) only sees
+// a comment that names them (@login) and can answer it; they cannot start one (the server
+// sends them nothing else).
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { MessageCirclePlus, MessageCircle, Check, Trash2, X, Send, Eye, EyeOff, RotateCcw, Lock, Users } from 'lucide-react';
@@ -60,13 +62,14 @@ export default function CommentsLayer({ page, me }) {
   pageRef.current = page;
   const myColor = () => window.__mpMyColor || colorFor(me?.name || me?.username);
   const boss = !!me?.dev || me?.role === 'admin' || me?.role === 'superadmin';
+  const viewer = me?.role === 'viewer';
 
   /* ---------- load ---------- */
   const load = useCallback(async () => {
     try { setThreads(await listComments([pageRef.current, '*ai'])); } catch { /* offline: keep what is shown */ }
   }, []);
   useEffect(() => { setThreads([]); setOpenId(null); setDraft(null); setCtx(null); load(); }, [page, load]);
-  useEffect(() => { listPeople().then(setPeople).catch(() => {}); }, []);
+  useEffect(() => { if (!viewer) listPeople().then(setPeople).catch(() => {}); }, [viewer]);
   useEffect(() => {
     const onChange = e => { const p = e.detail?.page; if (!p || p === pageRef.current || p === '*ai') load(); };
     window.addEventListener('mp-comments', onChange);
@@ -90,8 +93,9 @@ export default function CommentsLayer({ page, me }) {
     return () => { mo.disconnect(); window.removeEventListener('resize', bump); clearTimeout(t); };
   }, []);
 
-  /* ---------- right click → "Şərh yaz" ---------- */
+  /* ---------- right click → "Şərh yaz" (not for İstifadəçi accounts) ---------- */
   useEffect(() => {
+    if (viewer) return undefined;
     const onCtx = e => {
       if (e.defaultPrevented || e.shiftKey) return;   // Shift + right click: the browser's own menu
       const t = e.target;
@@ -112,7 +116,7 @@ export default function CommentsLayer({ page, me }) {
     window.addEventListener('contextmenu', onCtx);
     window.addEventListener('mp-comment-new', onNew);
     return () => { window.removeEventListener('contextmenu', onCtx); window.removeEventListener('mp-comment-new', onNew); };
-  }, []);
+  }, [viewer]);
   useEffect(() => {
     if (!ctx) return undefined;
     const close = e => { if (!e.target.closest?.('.cm-ctx')) setCtx(null); };
@@ -311,7 +315,7 @@ export default function CommentsLayer({ page, me }) {
   const whoSees = (named) => (
     named.length
       ? <div className="cm-who-sees private"><Lock size={12} />Yalnız siz və {named.map(p => `@${p.username}`).join(', ')} görəcək</div>
-      : <div className="cm-who-sees"><Users size={12} />Hamı görəcək · yalnız birinə yazmaq üçün @ yazın</div>
+      : <div className="cm-who-sees"><Users size={12} />Adminlər görəcək · İstifadəçiyə və ya bir nəfərə yazmaq üçün @ yazın</div>
   );
   const nameOf = u => (u === me?.username ? 'siz' : `@${u}`);
   // "@kenan" in a comment shows as a tag
@@ -363,9 +367,9 @@ export default function CommentsLayer({ page, me }) {
             <div ref={cardRef} className={`cm-card ${open.solved ? 'is-solved' : ''}`} style={{ left: cardAt.left, top: cardAt.top }} role="dialog" aria-label="Şərh" onMouseDown={e => e.stopPropagation()}>
               <div className="cm-card-head">
                 <span className="cm-card-title"><MessageCircle size={14} />Şərh</span>
-                <button type="button" className={`cm-ib ${open.solved ? 'on' : ''}`} onClick={() => toggleSolved(open)} title={open.solved ? 'Yenidən aç' : 'Həll olundu'} aria-label={open.solved ? 'Yenidən aç' : 'Həll olundu'}>
+                {!viewer && <button type="button" className={`cm-ib ${open.solved ? 'on' : ''}`} onClick={() => toggleSolved(open)} title={open.solved ? 'Yenidən aç' : 'Həll olundu'} aria-label={open.solved ? 'Yenidən aç' : 'Həll olundu'}>
                   {open.solved ? <RotateCcw size={15} /> : <Check size={15} />}
-                </button>
+                </button>}
                 {canDel(open) && <button type="button" className="cm-ib" onClick={() => removeThread(open)} title="Sil" aria-label="Sil"><Trash2 size={15} /></button>}
                 <button type="button" className="cm-ib" onClick={() => setOpenId(null)} title="Bağla" aria-label="Bağla"><X size={15} /></button>
               </div>
