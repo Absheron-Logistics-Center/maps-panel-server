@@ -86,11 +86,6 @@
       "parentId": null
     },
     {
-      "id": 32,
-      "name": "İnfrastruktur şöbəsi",
-      "parentId": null
-    },
-    {
       "id": 18,
       "name": "Təhlükəsizlik şöbəsi",
       "parentId": null
@@ -108,6 +103,11 @@
     {
       "id": 22,
       "name": "Vahid pəncərə departamenti",
+      "parentId": null
+    },
+    {
+      "id": 28,
+      "name": "İnfrastruktur şöbəsi",
       "parentId": null
     },
     {
@@ -915,31 +915,6 @@
       "subtitle": "HD-XİAN-PROC-002",
       "groupId": 7,
       "status": "Müzakirədədir"
-    },
-    {
-      "id": 150,
-      "title": "İNFRASTRUKTUR ŞÖBƏSİ / TƏMİR İŞLƏRİNİN İDARƏ EDİLMƏSİ",
-      "subtitle": "Ehtiyacın yaranmasından işin təhvil verilməsinədək vahid proses",
-      "groupId": 32,
-      "status": "Təsdiqlənmiş"
-    },
-    {
-      "id": 151,
-      "title": "İşə qəbulun rəsmiləşdirilməsi üzrə iş axını",
-      "subtitle": "ALM-IMS-PRD-IRID-007",
-      "groupId": 9
-    },
-    {
-      "id": 152,
-      "title": "Əmək müqaviləsinə xitamın rəsmiləşdirilməsi üzrə iş axını",
-      "subtitle": "İRİD | Əmək müqaviləsinə xitamın rəsmiləşdirilməsi",
-      "groupId": 9
-    },
-    {
-      "id": 153,
-      "title": "Əmək məzuniyyətinin rəsmiləşdirilməsi üzrə iş axını",
-      "subtitle": "İRİD | Əmək məzuniyyətinin rəsmiləşdirilməsi",
-      "groupId": 9
     }
   ]
 }

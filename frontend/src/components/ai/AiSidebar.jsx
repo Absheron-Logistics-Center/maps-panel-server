@@ -1037,8 +1037,7 @@ export default function AiSidebar({ open, onClose, context, runActions, suggesti
             />
           ) : (
             <div className="aip-thread">
-              {/* each message has a data-cm tag: a pinned comment can sit on it (comments/anchors.js) */}
-              {messages.map((m, i) => <div key={m.id} className="aip-cm" data-cm={`ai:${m.id}`}>{((m, i) => {
+              {messages.map((m, i) => {
                 if (m.role === 'user') {
                   return (
                     <UserMessage key={m.id} m={m} canEdit={!busy && i === lastUserIdx}
@@ -1076,7 +1075,7 @@ export default function AiSidebar({ open, onClose, context, runActions, suggesti
                     context={pending?.ctx}
                   />
                 );
-              })(m, i)}</div>)}
+              })}
             </div>
           )}
         </div>

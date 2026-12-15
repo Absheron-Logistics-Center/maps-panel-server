@@ -1,5 +1,5 @@
 import { useState, useEffect, useRef, useCallback } from 'react';
-import { Archive, Trash2, X, FileSpreadsheet, MessageCirclePlus } from 'lucide-react';
+import { Archive, Trash2, X, FileSpreadsheet } from 'lucide-react';
 import './marquee.css';
 
 /*
@@ -26,9 +26,7 @@ export function useMarquee(enabled) {
   useEffect(() => {
     if (!enabled) { setSel(new Set()); setBox(null); setMenu(null); return undefined; }
     const BLOCK = 'button,a,input,textarea,select,label,[contenteditable="true"],.group-card,.process-item,'
-      + '.sel-bar,.sel-menu,[role="dialog"],.rd-backdrop,.modal-backdrop,.modal,header,.topbar,.archive-section,'
-      // side panels and cards on top of the list (the AI panel, the self-check, the update window)
-      + '.aip,.sc-card,.sc-backdrop,.upd-backdrop,.pr-asks,.pr-watched,.pr-msgs,.pr-peer,.cm-pin,.cm-card,.cm-ctx,.cm-bar';
+      + '.sel-bar,.sel-menu,[role="dialog"],.rd-backdrop,.modal-backdrop,.modal,header,.topbar,.archive-section';
     let start = null; let base = null; let raf = 0; let last = null;
 
     function hitTest(x1, y1, x2, y2) {
@@ -167,9 +165,6 @@ export function MarqueeLayer({ m, itemWord = 'element', onArchive, onDelete, onE
       {m.menu && total > 0 && (
         <div className="sel-menu" style={menuPos} role="menu" onContextMenu={(e) => e.preventDefault()}>
           <div className="sel-menu-head">{total} seçildi · {label}</div>
-          {/* a comment pinned where the right click was (comments/CommentsLayer.jsx) */}
-          <button role="menuitem" onClick={() => { const at = m.menu; m.clear(); window.dispatchEvent(new CustomEvent('mp-comment-new', { detail: { x: at.x, y: at.y } })); }}><MessageCirclePlus size={15} /> Şərh yaz</button>
-          <div className="sel-menu-sep" />
           {onExcel && <button role="menuitem" disabled={busy} onClick={() => { m.setMenu(null); onExcel(); }}><FileSpreadsheet size={15} /> Hesabatı Excel olaraq yüklə</button>}
           <button role="menuitem" disabled={busy} onClick={() => { m.setMenu(null); onArchive(); }}><Archive size={15} /> Arxivlə</button>
           <button role="menuitem" className="danger" disabled={busy} onClick={() => { m.setMenu(null); onDelete(); }}><Trash2 size={15} /> Sil</button>

@@ -120,20 +120,10 @@ export function StatusControl({
     return () => { cancelAnimationFrame(raf); window.removeEventListener('scroll', place, true); window.removeEventListener('resize', place); };
   }, [open]);
 
+  if (!editable) return <StatusBadge value={v} size={size} meta={meta} />;
+
   const m = v ? meta[v] : null;
   const metaLabel = m ? t(m.id, m.default) : null;
-
-  // read only (İstifadəçi / viewer): the same button the admin sees, without the arrow and not clickable
-  if (!editable) {
-    if (!m) return null;
-    return (
-      <span className="status-control is-readonly">
-        <span className={`pill-chip edit-chip ${m.cls}`} title={metaLabel}>
-          <span className="status-btn-main"><m.Icon size={size} /><span>{metaLabel}</span></span>
-        </span>
-      </span>
-    );
-  }
 
   function pick(next) {
     setOpen(false);

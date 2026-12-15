@@ -325,16 +325,15 @@
       "dashed": true,
       "via": [
         {
-          "x": 78,
+          "x": 75,
           "y": 90
         },
         {
-          "x": 78,
+          "x": 75,
           "y": 590
         }
       ],
-      "viaHand": true,
-      "label": ""
+      "viaHand": true
     },
     {
       "from": "1.1",

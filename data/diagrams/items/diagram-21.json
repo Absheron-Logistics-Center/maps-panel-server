@@ -21,24 +21,24 @@
       "id": "lane-1785483057442",
       "label": "Data baza admini",
       "y": 370,
-      "h": 200
+      "h": 270
     },
     {
       "id": "lane-1785483069738",
       "label": "Nəqliyyatçı",
-      "y": 570,
+      "y": 640,
       "h": 160
     },
     {
       "id": "lane-1785483090082",
       "label": "NBM növbətçisi",
-      "y": 730,
-      "h": 160
+      "y": 800,
+      "h": 170
     },
     {
       "id": "lane-1785483119730",
       "label": "Departament Direktoru",
-      "y": 890,
+      "y": 970,
       "h": 160
     }
   ],
@@ -64,7 +64,7 @@
       "type": "rect",
       "style": "solid",
       "x": 100,
-      "y": 240,
+      "y": 230,
       "laneId": "lane-1785483043034",
       "w": 200,
       "h": 70,
@@ -96,10 +96,10 @@
       "type": "rect",
       "style": "solid",
       "x": 380,
-      "y": 240,
+      "y": 230,
       "laneId": "lane-1785483043034",
       "w": 200,
-      "h": 80,
+      "h": 70,
       "text": "Məlumatların Data baza admininə ötürülməsi",
       "info": {
         "general": [
@@ -112,7 +112,7 @@
       "type": "rect",
       "style": "solid",
       "x": 680,
-      "y": 240,
+      "y": 225,
       "laneId": "lane-1785483043034",
       "w": 200,
       "h": 80,
@@ -131,7 +131,7 @@
       "y": 400,
       "laneId": "lane-1785483057442",
       "w": 270,
-      "h": 140,
+      "h": 110,
       "text": "Sənədlərin arxivləşdirilməsi, müştəri adı, daşıma marşurutu, tarif, yük qrupu. (Müştəri və daşıyıcı yeni olarsa)",
       "info": {
         "general": [
@@ -144,7 +144,7 @@
       "type": "rect",
       "style": "solid",
       "x": 680,
-      "y": 612,
+      "y": 672,
       "laneId": "lane-1785483069738",
       "w": 200,
       "h": 70,
@@ -160,10 +160,10 @@
       "type": "rect",
       "style": "solid",
       "x": 1000,
-      "y": 240,
+      "y": 230,
       "laneId": "lane-1785483043034",
-      "w": 260,
-      "h": 80,
+      "w": 200,
+      "h": 70,
       "text": "Nəqliyyatın terminala girişinin təmin edilməsi",
       "info": {
         "general": [
@@ -176,9 +176,9 @@
       "type": "rect",
       "style": "solid",
       "x": 1000,
-      "y": 610,
+      "y": 672,
       "laneId": "lane-1785483069738",
-      "w": 260,
+      "w": 200,
       "h": 70,
       "text": "Yükün nəqliyyata qəbulu",
       "info": {
@@ -192,10 +192,10 @@
       "type": "subprocess",
       "style": "stroke",
       "x": 1000,
-      "y": 760,
+      "y": 830,
       "laneId": "lane-1785483090082",
-      "w": 260,
-      "h": 100,
+      "w": 200,
+      "h": 120,
       "text": "Daşıma üçün yol qaiməsini sürücüyə verilməsi və imzalanmış nüsxənin götürülməsi",
       "info": {
         "general": [
@@ -208,9 +208,9 @@
       "type": "rect",
       "style": "solid",
       "x": 1320,
-      "y": 610,
+      "y": 672,
       "laneId": "lane-1785483069738",
-      "w": 210,
+      "w": 200,
       "h": 70,
       "text": "Daşıma əməliyyatının icrası",
       "info": {
@@ -223,7 +223,7 @@
       "id": 10,
       "type": "rect",
       "style": "solid",
-      "x": 1340,
+      "x": 1320,
       "y": 110,
       "laneId": "lane-1785483027682",
       "w": 200,
@@ -240,7 +240,7 @@
       "type": "rect",
       "style": "solid",
       "x": 1560,
-      "y": 612,
+      "y": 672,
       "laneId": "lane-1785483069738",
       "w": 200,
       "h": 70,
@@ -256,9 +256,9 @@
       "type": "rect",
       "style": "solid",
       "x": 1810,
-      "y": 240,
+      "y": 220,
       "laneId": "lane-1785483043034",
-      "w": 360,
+      "w": 200,
       "h": 80,
       "text": "Qaimənin toplanması və Data baza adminə təhvili",
       "info": {
@@ -271,12 +271,12 @@
       "id": 13,
       "type": "rect",
       "style": "solid",
-      "x": 1805,
-      "y": 460,
+      "x": 1810,
+      "y": 420,
       "laneId": "lane-1785483057442",
-      "w": 370,
-      "h": 90,
-      "text": "Müştəri və sürücü təhvili üzrə qaimələrin arxivləşdirmə.Təhvil-təslim üzləşmə aktının hazırlanması",
+      "w": 200,
+      "h": 170,
+      "text": "Müştəri və sürücü təhvili üzrə qaimələrin arxivləşdirmə\n \n\n\nTəhvil-təslim üzləşmə aktının hazırlanması\n",
       "info": {
         "general": [
           ""
@@ -287,11 +287,11 @@
       "id": 14,
       "type": "rect",
       "style": "solid",
-      "x": 2240,
-      "y": 460,
+      "x": 2090,
+      "y": 470,
       "laneId": "lane-1785483057442",
-      "w": 210,
-      "h": 90,
+      "w": 200,
+      "h": 70,
       "text": "Təhvil-təslim üzləşmə aktının hazırlanması",
       "info": {
         "general": [
@@ -303,10 +303,10 @@
       "id": "14.1",
       "type": "rect",
       "style": "solid",
-      "x": 2530,
+      "x": 2380,
       "y": 380,
       "laneId": "lane-1785483057442",
-      "w": 250,
+      "w": 200,
       "h": 70,
       "text": "Daşımaların müştəri ilə üzləşdirmə",
       "info": {
@@ -319,11 +319,11 @@
       "id": "14.2",
       "type": "rect",
       "style": "solid",
-      "x": 2530,
-      "y": 465,
+      "x": 2380,
+      "y": 550,
       "laneId": "lane-1785483057442",
-      "w": 250,
-      "h": 80,
+      "w": 200,
+      "h": 70,
       "text": "Daşımaların nəqliyyatçı ilə üzləşdirmə",
       "info": {
         "general": [
@@ -335,10 +335,10 @@
       "id": "14.1.1",
       "type": "subprocess",
       "style": "stroke",
-      "x": 2530,
+      "x": 2380,
       "y": 100,
       "laneId": "lane-1785483027682",
-      "w": 250,
+      "w": 200,
       "h": 70,
       "text": "Üzləşmə aktının\ntəsdiqlənməsi\n",
       "info": {
@@ -351,10 +351,10 @@
       "id": 15,
       "type": "pill",
       "style": "solid",
-      "x": 2240,
-      "y": 945,
+      "x": 2380,
+      "y": 1030,
       "laneId": "lane-1785483119730",
-      "w": 210,
+      "w": 200,
       "h": 70,
       "text": "Üzləşmə aktının\ntəsdqilənməsi\n",
       "info": {
@@ -367,10 +367,10 @@
       "id": "14.2.1",
       "type": "subprocess",
       "style": "stroke",
-      "x": 2530,
-      "y": 635,
+      "x": 2380,
+      "y": 700,
       "laneId": "lane-1785483069738",
-      "w": 250,
+      "w": 200,
       "h": 70,
       "text": "Üzləşmə aktının\ntəsdiqlənməsi\n",
       "info": {
@@ -383,11 +383,11 @@
       "id": "9.1",
       "type": "subprocess",
       "style": "stroke",
-      "x": 1330,
-      "y": 240,
+      "x": 1460,
+      "y": 230,
       "laneId": "lane-1785483043034",
-      "w": 190,
-      "h": 70,
+      "w": 160,
+      "h": 80,
       "text": "Yükün ünvana çatmasına nəzarət",
       "info": {
         "general": [
@@ -401,15 +401,13 @@
       "from": "8.1",
       "to": 9,
       "s": "right",
-      "e": "bottom",
-      "dashed": true
+      "e": "bottom"
     },
     {
       "from": 8,
       "to": "8.1",
       "s": "bottom",
-      "e": "top",
-      "dashed": true
+      "e": "top"
     },
     {
       "from": 7,
@@ -438,6 +436,18 @@
     {
       "from": 13,
       "to": 14,
+      "s": "right",
+      "e": "left"
+    },
+    {
+      "from": 9,
+      "to": 10,
+      "s": "top",
+      "e": "bottom"
+    },
+    {
+      "from": 14,
+      "to": "14.1",
       "s": "right",
       "e": "left"
     },
@@ -481,8 +491,7 @@
       "from": 4,
       "to": "4.1",
       "s": "bottom",
-      "e": "top",
-      "dashed": true
+      "e": "top"
     },
     {
       "from": 4,
@@ -503,23 +512,16 @@
       "e": "left"
     },
     {
+      "from": 9,
+      "to": "9.1",
+      "s": "right",
+      "e": "bottom"
+    },
+    {
       "from": 14,
       "to": 15,
       "s": "bottom",
-      "e": "top"
-    },
-    {
-      "from": 9,
-      "to": 10,
-      "s": "left",
       "e": "left"
-    },
-    {
-      "from": 9,
-      "to": "9.1",
-      "s": "top",
-      "e": "bottom",
-      "dashed": true
     }
   ]
 }

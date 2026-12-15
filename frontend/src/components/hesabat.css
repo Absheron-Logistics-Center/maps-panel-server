@@ -544,19 +544,3 @@
 .hs-mt.no { background: #fef2f2; color: #b91c1c; }
 .hs-mt.warn { background: #fff7ed; color: #c2410c; }
 .hs-tag.good { background: #dcfce7; color: #15803d; }
-
-/* the status bar + counts sit to the right of the title (no separate block under it);
-   the chips always stay on ONE line: without room the whole block goes under the title */
-.hs-head { align-items: center; flex-wrap: wrap; }
-.hs-head-text { flex: 0 0 auto; }
-.hs-overview.in-head { flex: 0 1 auto; margin: 0 0 0 auto; padding: 12px 14px 10px; max-width: 100%; }
-.hs-overview.in-head .hs-bar { margin-bottom: 10px; }
-.hs-overview.in-head .hs-chips { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
-.hs-overview.in-head .hs-chips::-webkit-scrollbar { display: none; }
-.hs-overview.in-head .hs-chip { flex: 0 0 auto; }
-/* the report's buttons in the top bar */
-.topbar .hs-top-actions { flex-wrap: nowrap; gap: 6px; }
-.topbar .hs-top-actions .hs-btn { height: 34px; padding: 0 12px; font-size: 13px; }
-@media (max-width: 1200px) {
-  .topbar .hs-top-actions .hs-btn span:not(.hs-count) { display: none; }
-}

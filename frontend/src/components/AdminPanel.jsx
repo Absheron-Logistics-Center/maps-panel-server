@@ -537,7 +537,6 @@ function NodesSection({ process, selection, setSelection, updateProcess, addStyl
 function ExportShareSection({ process }) {
   const { tByText } = useLabels();
   const [orientation, setOrientation] = useState('landscape');
-  const [printSplit, setPrintSplit] = useState(false);   // Çap et: false = Bütöv (one sheet), true = Səhifələrə böl
   const [copied, setCopied] = useState(false);
   const isLoggedIn = !!getToken();
 
@@ -574,21 +573,11 @@ function ExportShareSection({ process }) {
               onClick={() => setOrientation('portrait')}>{tByText('Portret (şaquli)')}</button>
           </div>
         </div>
-        <div className="field-row col">
-          <label className="lbl">{tByText('Səhifə')}</label>
-          {/* Bütöv: the whole diagram on one sheet. Səhifələrə böl: a big diagram is cut into A4 pages */}
-          <div className="seg-toggle">
-            <button type="button" className={!printSplit ? 'on' : ''}
-              onClick={() => setPrintSplit(false)}>{tByText('Bütöv')}</button>
-            <button type="button" className={printSplit ? 'on' : ''}
-              onClick={() => setPrintSplit(true)}>{tByText('Səhifələrə böl')}</button>
-          </div>
-        </div>
-        <button className="btn primary" onClick={() => exportDiagramToPdf(process, { orientation, split: printSplit })}>
-          <Download size={15} /> <span>{tByText('Çap et / PDF')}</span>
+        <button className="btn primary" onClick={() => exportDiagramToPdf(process, { orientation })}>
+          <Download size={15} /> <span>{tByText('PDF-ə çıxart')}</span>
         </button>
         <div className="hint" style={{ marginTop: 6 }}>
-          {tByText('Çap pəncərəsi dərhal açılır. PDF üçün orada')} <b>{tByText('“PDF kimi yadda saxla”')}</b> {tByText('seçin.')}
+          {tByText('Çap pəncərəsi açılır — orada')} <b>{tByText('“PDF kimi yadda saxla”')}</b> {tByText('seçin.')}
         </div>
       </div>
 

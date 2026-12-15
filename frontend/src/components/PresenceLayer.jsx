@@ -9,7 +9,6 @@
 //   lists / tables  → x as a fraction, y in pixels from the top (mode "p")
 import { Fragment, useEffect, useLayoutEffect, useMemo, useRef, useState, useCallback, lazy, Suspense } from 'react';
 import { createPortal } from 'react-dom';
-import { X, MessageCircle, MonitorPlay, Send, CornerDownRight } from 'lucide-react';
 import { getToken } from '../api/client.js';
 
 const API_URL = import.meta.env.VITE_API_URL || '';
@@ -36,12 +35,11 @@ const LANDMARKS = [
   ['.topbar', 'tb', 'F']
 ];
 const TAGGED = '[data-pr], [data-sel], tr[data-key]';
-// menus that open on top of the page (status list, folder ⋯ menu): NOT shown to the others either
+// menus that open on top of the page (status list, folder ⋯ menu): mirrored to the others
 const MENU = '.status-menu, .gm-menu, [role="menu"], [role="listbox"]';
-// windows in the middle of the screen (rename, new folder, restore, ...): NOT shown to the others
-// (a copy of someone's window on your screen looked like a live view); their pointer is hidden meanwhile
+// windows in the middle of the screen (rename, new folder, restore, ...): mirrored too
 const DIALOG = '.pdf-modal-card, .rd-card, [role="dialog"]';
-const POPUP = MENU;
+const POPUP = `${MENU}, ${DIALOG}`;
 function idOf(el) {
   if (el.hasAttribute('data-pr')) return `p:${el.getAttribute('data-pr')}`;
   if (el.hasAttribute('data-sel')) return `s:${el.getAttribute('data-sel')}`;
@@ -62,7 +60,6 @@ function nearestTagged(x, y) {
 function anchorAt(x, y) {
   const el = document.elementFromPoint(x, y);
   if (!el || el.closest('.diagram-canvas')) return null;
-  if (openDialog()) return { id: 'dlg', el: null, mode: 'F' };   // busy in a window: no pointer for the others
   const pop = openPopup();
   if (pop && pop.p.contains(el)) return { id: 'pop', el: pop.p, mode: 'F', ap: pop.owner ? foldersAround(pop.owner) : [] };
   const tagged = el.closest(TAGGED);
@@ -96,18 +93,21 @@ function Pinned({ host, children }) {
 }
 const stop = e => e.stopPropagation();
 
-// a window or a menu open on this screen: nothing of it goes to the others, and the pointer hides meanwhile
-// (the owner asked that no copy of someone's menu or window ever shows on another screen)
-function openDialog() {
-  for (const p of document.querySelectorAll(`${DIALOG}, ${MENU}`)) {
+function openPopup() {
+  // a window on top wins over a menu under it
+  const list = [...document.querySelectorAll(DIALOG), ...document.querySelectorAll(MENU)];
+  for (const p of list) {
     if (p.closest('.pr-layer, .motion-ghost, .lw-backdrop')) continue;
     const r = p.getBoundingClientRect();
-    if (r.width && r.height) return p;
+    if (!r.width || !r.height || r.right < 0 || r.left > window.innerWidth) continue;
+    if (p.matches(DIALOG)) return { p, r, owner: null };        // placed from the middle of the screen
+    const ownerOf = (e) => e?.closest(TAGGED);
+    const owner = ownerOf(p.parentElement) || ownerOf(document.querySelector('[aria-expanded="true"]'));
+    if (!owner) continue;
+    return { p, r, owner };
   }
   return null;
 }
-// nothing is mirrored any more (see openDialog): no menu or window goes to the others
-function openPopup() { return null; }
 // what the open menu looks like, with the option under the pointer marked
 function popupSnapshot(pop) {
   const clone = pop.p.cloneNode(true);
@@ -210,10 +210,6 @@ function cid() {
 
 const LiveWatch = lazy(() => import('./LiveWatch.jsx'));
 
-// a phone / tablet: no mouse pointer, so touching and scrolling count as "here"
-const IS_TOUCH = typeof window !== 'undefined' && !!window.matchMedia
-  && window.matchMedia('(pointer: coarse)').matches && !window.matchMedia('(any-pointer: fine)').matches;
-
 export default function PresenceLayer({ page, me }) {
   const [enabled, setEnabled] = useState(false);
   const [roster, setRoster] = useState([]);
@@ -226,17 +222,7 @@ export default function PresenceLayer({ page, me }) {
   const popSent = useRef({ key: null, at: 0 });
   const [watch, setWatch] = useState(null);           // whose screen I am watching live
   const [watchedBy, setWatchedBy] = useState(null);   // { count, names } while someone watches mine
-  const [asks, setAsks] = useState([]);               // [{ reqId, name, color }] people asking to watch my screen
   const canWatch = me && me.role !== 'viewer';
-  // cursor messages: hover a name → "Mesaj yaz"; what arrives stays on screen until closed
-  const [peer, setPeer] = useState(null);             // { cid, name, color, left, top, mode: menu | write | sent, text, err, busy }
-  const [inbox, setInbox] = useState([]);             // messages people sent me
-  const [replyFor, setReplyFor] = useState(null);     // { id, from, text, err, busy } my answer being typed
-  const [replied, setReplied] = useState({});         // message id -> true once I answered it
-  const [heldAt, setHeldAt] = useState({});           // sender cid -> { left, top }: bubbles stand still under the mouse
-  const hoverRef = useRef(new Set());
-  const sentRef = useRef(new Map());                  // my sent message id -> its text (shown above their answer)
-  const peerTimer = useRef(0);
 
   /* ---------------- live view: record my page while someone watches it ---------------- */
   const rec = useRef({ stop: null, buf: [], timer: null, rrweb: null, starting: false });
@@ -267,13 +253,12 @@ export default function PresenceLayer({ page, me }) {
       r.stop = r.rrweb.record({
         emit(e) {
           r.buf.push(e);
-          if (!r.timer) r.timer = setTimeout(flushRecording, 25);   // send almost at once: the watcher sees it live
+          if (!r.timer) r.timer = setTimeout(flushRecording, 180);
         },
         blockClass: 'pr-layer',
-        blockSelector: '.pr-layer, .lw-backdrop, .pr-watched, .pr-pin, .pr-asks, .pr-msgs, .pr-peer',
+        blockSelector: '.pr-layer, .lw-backdrop, .pr-watched, .pr-pin',
         maskInputOptions: { password: true },
-        // the pointer every 40 ms (rrweb's default holds it 500 ms, which made it lag and jump)
-        sampling: { mousemove: 16, mousemoveCallback: 30, scroll: 50, input: 'last' },
+        sampling: { mousemove: 40, scroll: 120, input: 'last' },
         inlineStylesheet: true,
         recordCanvas: false,
         collectFonts: false
@@ -282,95 +267,6 @@ export default function PresenceLayer({ page, me }) {
     finally { r.starting = false; }
   }, [flushRecording]);
   useEffect(() => () => stopRecording(), [stopRecording]);
-
-  // end the live view of everyone I let in (the notice's "Dayandır")
-  const stopWatchers = useCallback(() => {
-    setWatchedBy(null);
-    const token = getToken();
-    fetch(`${API_URL}/api/presence/watch/stop`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json', ...(token ? { Authorization: `Bearer ${token}` } : {}) },
-      body: JSON.stringify({ cid: myCid })
-    }).catch(() => {});
-  }, [myCid]);
-
-  // my yes / no to someone who asked to watch my screen
-  const answerAsk = useCallback((a, ok) => {
-    setAsks(list => list.filter(x => x.reqId !== a.reqId));
-    const token = getToken();
-    fetch(`${API_URL}/api/presence/watch/answer`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json', ...(token ? { Authorization: `Bearer ${token}` } : {}) },
-      body: JSON.stringify({ cid: myCid, reqId: a.reqId, ok })
-    }).catch(() => {});
-  }, [myCid]);
-
-  /* ---------------- cursor messages ---------------- */
-  const postMsg = useCallback(async (to, text, replyTo) => {
-    const token = getToken();
-    const res = await fetch(`${API_URL}/api/presence/msg`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json', ...(token ? { Authorization: `Bearer ${token}` } : {}) },
-      body: JSON.stringify({ cid: myCid, to, text, replyTo: replyTo || null })
-    });
-    const d = await res.json().catch(() => ({}));
-    if (!res.ok) throw new Error(d.error || 'Göndərilmədi');
-    sentRef.current.set(d.id, text);
-    if (sentRef.current.size > 200) sentRef.current.delete(sentRef.current.keys().next().value);
-    return d.id;
-  }, [myCid]);
-
-  // hovering a name: a small menu under it (it stays put; the pointer itself keeps moving)
-  const openPeer = useCallback((e, r) => {
-    clearTimeout(peerTimer.current);
-    const rect = e.currentTarget.getBoundingClientRect();
-    // a message being written (or just sent) is never swapped for someone else's menu
-    setPeer(p => (p && (p.cid === r.cid || p.mode !== 'menu'))
-      ? p
-      : { cid: r.cid, name: r.name, color: r.color, left: Math.min(rect.left, window.innerWidth - 300), top: Math.min(rect.bottom + 6, window.innerHeight - 190), mode: 'menu', text: '' });
-  }, []);
-  const leavePeer = useCallback(() => {
-    clearTimeout(peerTimer.current);
-    peerTimer.current = setTimeout(() => setPeer(p => (p && p.mode === 'menu' ? null : p)), 280);
-  }, []);
-  const keepPeer = useCallback(() => clearTimeout(peerTimer.current), []);
-  const sendPeer = useCallback(async () => {
-    const p = peer;
-    if (!p || p.busy || !p.text.trim()) return;
-    setPeer(x => x && { ...x, busy: true, err: '' });
-    try {
-      await postMsg(p.cid, p.text.trim());
-      setPeer(x => x && { ...x, busy: false, mode: 'sent' });
-      clearTimeout(peerTimer.current);
-      peerTimer.current = setTimeout(() => setPeer(x => (x && x.mode === 'sent' ? null : x)), 1400);
-    } catch (err) {
-      setPeer(x => x && { ...x, busy: false, err: err.message });
-    }
-  }, [peer, postMsg]);
-
-  const unhold = useCallback((from) => {
-    if (hoverRef.current.has(from)) return;
-    setHeldAt(h => { if (!h[from]) return h; const n = { ...h }; delete n[from]; return n; });
-  }, []);
-  const closeMsg = useCallback((m) => {
-    setInbox(list => list.filter(x => x.id !== m.id));
-    setReplyFor(r => (r && r.id === m.id ? null : r));
-    hoverRef.current.delete(m.from);
-    unhold(m.from);
-  }, [unhold]);
-  const sendReply = useCallback(async () => {
-    const r = replyFor;
-    if (!r || r.busy || !r.text.trim()) return;
-    setReplyFor(x => x && { ...x, busy: true, err: '' });
-    try {
-      await postMsg(r.from, r.text.trim(), r.id);
-      setReplied(d => ({ ...d, [r.id]: true }));
-      setReplyFor(null);
-      unhold(r.from);
-    } catch (err) {
-      setReplyFor(x => x && { ...x, busy: false, err: err.message });
-    }
-  }, [replyFor, postMsg, unhold]);
 
   // only on the own server (Vercel instances do not share memory)
   useEffect(() => {
@@ -414,13 +310,13 @@ export default function PresenceLayer({ page, me }) {
     let anchor = {};
     if (c && l.v) {
       const a = anchorAt(l.x, l.y);
-      const r = a?.el?.getBoundingClientRect();
+      const r = a?.el.getBoundingClientRect();
       if (r && r.width && r.height) {
         const ax = a.mode === 'L' || a.mode === 'P' ? l.x - r.left : a.mode === 'R' ? r.right - l.x : (l.x - r.left) / r.width;
         const ay = a.mode === 'P' ? l.y - r.top : (l.y - r.top) / r.height;
         anchor = { a: a.id, am: a.mode, ax, ay, ap: a.ap || [] };
       } else {
-        anchor = { a: a?.id === 'dlg' ? 'dlg' : null };
+        anchor = { a: null };
       }
     }
     // an open menu goes along when it changes (and now and then, for someone who just arrived)
@@ -439,9 +335,6 @@ export default function PresenceLayer({ page, me }) {
       ...anchor,
       ...popPart,
       v: !!(l.v && c),
-      // tab in front, and a touch screen (no mouse): together they tell the others whether I am really here
-      tab: !document.hidden,
-      mob: IS_TOUCH,
       ...extra
     };
     const st = sendState.current;
@@ -463,11 +356,7 @@ export default function PresenceLayer({ page, me }) {
     if (!token) return;
     const url = `${API_URL}/api/presence/stream?token=${encodeURIComponent(token)}&cid=${myCid}&page=${encodeURIComponent(pageRef.current)}&title=${encodeURIComponent(pageLabel(pageRef.current))}`;
     const es = new EventSource(url);
-    es.addEventListener('hello', e => { try { const h = JSON.parse(e.data); if (h.color) window.__mpMyColor = h.color; setRoster(h.roster || []); sendCursor({ page: pageRef.current, title: pageLabel(pageRef.current) }); } catch { /* ignore */ } });
-    // pinned comments of a page changed somewhere: CommentsLayer reloads them
-    es.addEventListener('comments', e => {
-      try { window.dispatchEvent(new CustomEvent('mp-comments', { detail: JSON.parse(e.data) })); } catch { /* ignore */ }
-    });
+    es.addEventListener('hello', e => { try { setRoster(JSON.parse(e.data).roster || []); sendCursor({ page: pageRef.current, title: pageLabel(pageRef.current) }); } catch { /* ignore */ } });
     es.addEventListener('roster', e => { try { setRoster(JSON.parse(e.data) || []); } catch { /* ignore */ } });
     // live view
     es.addEventListener('watch', e => {
@@ -477,22 +366,9 @@ export default function PresenceLayer({ page, me }) {
         if (d.count > 0) startRecording(!!d.full); else stopRecording();
       } catch { /* ignore */ }
     });
-    // someone (not the developer) asks to watch my screen: I decide
-    es.addEventListener('watch-ask', e => { try { const d = JSON.parse(e.data); setAsks(a => [...a.filter(x => x.reqId !== d.reqId), d]); } catch { /* ignore */ } });
-    es.addEventListener('watch-ask-cancel', e => { try { const d = JSON.parse(e.data); setAsks(a => a.filter(x => x.reqId !== d.reqId)); } catch { /* ignore */ } });
-    // my request to watch someone was answered
-    es.addEventListener('watch-answer', e => { try { window.dispatchEvent(new CustomEvent('mp-watch-answer', { detail: JSON.parse(e.data) })); } catch { /* ignore */ } });
     es.addEventListener('rr', e => { try { window.dispatchEvent(new CustomEvent('mp-rr', { detail: JSON.parse(e.data) })); } catch { /* ignore */ } });
     es.addEventListener('saved', e => { try { window.dispatchEvent(new CustomEvent('mp-saved', { detail: JSON.parse(e.data) })); } catch { /* ignore */ } });
     es.addEventListener('rr-end', e => { try { window.dispatchEvent(new CustomEvent('mp-rr-end', { detail: JSON.parse(e.data) })); } catch { /* ignore */ } });
-    // a message someone wrote me next to their pointer
-    es.addEventListener('msg', e => {
-      try {
-        const d = JSON.parse(e.data);
-        if (!d || !d.id) return;
-        setInbox(list => (list.some(x => x.id === d.id) ? list : [...list, d].slice(-30)));
-      } catch { /* ignore */ }
-    });
     es.addEventListener('bye', e => {
       try { const { cid: c } = JSON.parse(e.data); setCursors(prev => { const n = { ...prev }; delete n[c]; return n; }); } catch { /* ignore */ }
     });
@@ -542,12 +418,7 @@ export default function PresenceLayer({ page, me }) {
       });
     };
     const onResize = () => setTick(t => t + 1);
-    const onVis = () => { if (document.hidden) last.current.v = false; sendCursor(); };
-    // a touch screen: a touch or a key says "I am here"; while the page is in front a beat every 25 s
-    const onTouch = () => sendCursor();
-    const beat = IS_TOUCH ? setInterval(() => { if (!document.hidden) sendCursor(); }, 25000) : 0;
-    window.addEventListener('touchstart', onTouch, { passive: true });
-    window.addEventListener('keydown', onTouch);
+    const onVis = () => { if (document.hidden) { last.current.v = false; sendCursor(); } };
     window.addEventListener('pointermove', onMove, { passive: true });
     document.addEventListener('mouseout', onLeave);
     window.addEventListener('scroll', onScroll, { passive: true, capture: true });
@@ -562,9 +433,6 @@ export default function PresenceLayer({ page, me }) {
       document.documentElement.classList.remove('pr-scrolling');
       window.removeEventListener('resize', onResize);
       document.removeEventListener('visibilitychange', onVis);
-      window.removeEventListener('touchstart', onTouch);
-      window.removeEventListener('keydown', onTouch);
-      if (beat) clearInterval(beat);
     };
   }, [enabled, sendCursor]);
 
@@ -602,11 +470,17 @@ export default function PresenceLayer({ page, me }) {
   const now = Date.now();
 
   // where someone's open menu sits on this screen: next to the same row or folder
-  // menus and windows sent by an older version are not shown
-  function popRect() { return null; }
+  function popRect(c) {
+    const pp = c.pop;
+    if (!pp) return null;
+    if (pp.o === 'vp') return { left: window.innerWidth / 2 + pp.dx, top: window.innerHeight / 2 + pp.dy, width: pp.w, height: pp.h, dialog: true };
+    const or = anchorEl(pp.o)?.getBoundingClientRect();
+    if (!or || !or.height) return null;
+    return { left: or.left + pp.dx, top: or.top + pp.dy, width: pp.w, height: pp.h };
+  }
 
   function place(c) {
-    if (c.x == null || c.a === 'dlg') return null;
+    if (c.x == null) return null;
     let left, top;
     const ar = c.a === 'pop' ? popRect(c) : anchorEl(c.a)?.getBoundingClientRect();
     let inside = null;
@@ -642,7 +516,7 @@ export default function PresenceLayer({ page, me }) {
 
   // people who have a diagram open: on the list, its row (or its closed folder) lights up in their colour
   const inDiagram = page === '/is-axislari'
-    ? others.filter(r => r.here).map(r => { const m = /^\/is-axislari\/(\d+)$/.exec(r.page || ''); return m ? { r, id: Number(m[1]) } : null; }).filter(Boolean)
+    ? others.map(r => { const m = /^\/is-axislari\/(\d+)$/.exec(r.page || ''); return m ? { r, id: Number(m[1]) } : null; }).filter(Boolean)
     : [];
   function diagramBox(id) {
     const row = document.querySelector(`[data-sel="p:${id}"]`);
@@ -655,32 +529,8 @@ export default function PresenceLayer({ page, me }) {
   }
   const tagsAt = new Map();   // two people in one diagram: their tags sit side by side
 
-  // people on this page whose pointer cannot be drawn (mouse outside their window, other tab, a
-  // window open, or not moved yet): a name tag at the top, so you still see that they are here
-  const herePlaced = new Set(here.filter(r => { const c = cursors[r.cid]; return c && c.v && place(c); }).map(r => r.cid));
-  // only people really here (tab in front, mouse on the page or a phone in use): an open tab alone is not enough
-  const quiet = here.filter(r => !herePlaced.has(r.cid) && r.here);
-  const onDiagram = /^\/is-axislari\/\d+$/.test(page || '');
-
   const layer = (
     <div className="pr-layer" aria-hidden="true">
-      {quiet.length > 0 && (
-        <div className="pr-here">
-          {quiet.map(r => (
-            <span
-              key={`q${r.cid}`}
-              className={`pr-tag pr-here-tag can-talk ${canWatch ? 'can-watch' : ''}`}
-              style={{ '--pc': r.color, '--pf': textOn(r.color) }}
-              onMouseDown={stop}
-              onMouseEnter={e => openPeer(e, r)}
-              onMouseLeave={leavePeer}
-              onClick={canWatch ? (e) => { e.stopPropagation(); setWatch({ cid: r.cid, name: r.name, color: r.color }); } : (e) => { e.stopPropagation(); openPeer(e, r); }}
-            >
-              {r.name}<small>{r.mob ? 'telefondan baxır' : onDiagram ? 'bu diaqramdadır' : 'bu səhifədədir'}</small>
-            </span>
-          ))}
-        </div>
-      )}
       {inDiagram.map(({ r, id }) => {
         const host = diagramBox(id);
         if (!host) return null;
@@ -690,12 +540,11 @@ export default function PresenceLayer({ page, me }) {
           <Pinned key={`d${r.cid}`} host={host}>
             <div className="pr-inside" style={{ '--pc': r.color }} />
             <span
-              className={`pr-tag can-talk ${canWatch ? 'can-watch' : ''}`}
+              className={`pr-tag ${canWatch ? 'can-watch' : ''}`}
               style={{ top: -27 - n * 25, '--pc': r.color, '--pf': textOn(r.color) }}
               onMouseDown={stop}
-              onMouseEnter={e => openPeer(e, r)}
-              onMouseLeave={leavePeer}
-              onClick={canWatch ? (e) => { e.stopPropagation(); setWatch({ cid: r.cid, name: r.name, color: r.color }); } : (e) => { e.stopPropagation(); openPeer(e, r); }}
+              onClick={canWatch ? (e) => { e.stopPropagation(); setWatch({ cid: r.cid, name: r.name, color: r.color }); } : undefined}
+              title={canWatch ? 'Canlı bax' : undefined}
             >
               {r.name}<small>diaqramı açıb</small>
             </span>
@@ -733,12 +582,11 @@ export default function PresenceLayer({ page, me }) {
             <Pinned key={r.cid} host={host}>
               <div className="pr-inside" style={{ '--pc': r.color }} />
               <span
-                className={`pr-tag can-talk ${canWatch ? 'can-watch' : ''}`}
+                className={`pr-tag ${canWatch ? 'can-watch' : ''}`}
                 style={{ top: -27 - n * 25, '--pc': r.color, '--pf': fg }}
                 onMouseDown={stop}
-                onMouseEnter={e => openPeer(e, r)}
-                onMouseLeave={leavePeer}
-                onClick={canWatch ? (e) => { e.stopPropagation(); setWatch({ cid: r.cid, name: r.name, color: r.color }); } : (e) => { e.stopPropagation(); openPeer(e, r); }}
+                onClick={canWatch ? (e) => { e.stopPropagation(); setWatch({ cid: r.cid, name: r.name, color: r.color }); } : undefined}
+                title={canWatch ? 'Canlı bax' : undefined}
               >
                 {r.name}<small>qovluğun içində</small>
               </span>
@@ -751,186 +599,31 @@ export default function PresenceLayer({ page, me }) {
               className={`pr-cursor ${p.edge ? 'edge' : ''} ${idle ? 'idle' : ''}`}
               style={{ transform: `translate(${p.left}px, ${p.top}px)`, '--pc': r.color, '--pf': fg }}
             >
-              {/* the very same pointer as the live view (styles: .pr-arrow = .lw-stage .replayer-mouse) */}
-              <i className="pr-arrow" />
+              <svg className="pr-arrow" width="20" height="22" viewBox="0 0 20 22">
+                <path d="M2.4 1.8 L2.4 18.6 L7.8 13.6 L16.2 13.2 Z" />
+              </svg>
               <span
-                className={`pr-name can-talk ${canWatch ? 'can-watch' : ''}`}
-                onMouseEnter={e => openPeer(e, r)}
-                onMouseLeave={leavePeer}
-                onClick={canWatch ? () => setWatch({ cid: r.cid, name: r.name, color: r.color }) : (e) => openPeer(e, r)}
+                className={`pr-name ${canWatch ? 'can-watch' : ''}`}
+                onClick={canWatch ? () => setWatch({ cid: r.cid, name: r.name, color: r.color }) : undefined}
+                title={canWatch ? 'Canlı bax: ekranını gör' : undefined}
               >{r.name}</span>
             </div>
           </Fragment>
         );
       })}
 
-    </div>
-  );
-
-  // messages: next to the sender's pointer when it is on this page, otherwise stacked at the bottom right
-  const hhmm = (iso) => { const d = new Date(iso); return Number.isNaN(d.getTime()) ? '' : d.toLocaleTimeString('az', { hour: '2-digit', minute: '2-digit' }); };
-  const bySender = new Map();
-  for (const m of inbox) { if (!bySender.has(m.from)) bySender.set(m.from, []); bySender.get(m.from).push(m); }
-  const atPointer = [];
-  const stacked = [];
-  for (const [from, list] of bySender) {
-    const held = heldAt[from];
-    const c = cursors[from];
-    const onPage = here.some(r => r.cid === from);
-    const p = !held && onPage && c && c.v ? place(c) : null;
-    if (held) atPointer.push({ from, list, left: held.left, top: held.top });
-    else if (p && !p.inside && !p.edge) atPointer.push({ from, list, left: Math.max(10, Math.min(vw - 330, p.left + 14)), top: Math.max(10, Math.min(vh - 200, p.top + 44)) });
-    else stacked.push(...list);
-  }
-  const holdHere = (from, el) => {
-    hoverRef.current.add(from);
-    const r = el.getBoundingClientRect();
-    setHeldAt(h => (h[from] ? h : { ...h, [from]: { left: r.left, top: r.top } }));
-  };
-  const letGo = (from) => {
-    hoverRef.current.delete(from);
-    if (replyFor && replyFor.from === from) return;
-    unhold(from);
-  };
-  const msgCard = (m) => {
-    const fg = textOn(m.color);
-    const mine = m.replyTo ? sentRef.current.get(m.replyTo) : null;
-    const writing = replyFor && replyFor.id === m.id;
-    return (
-      <div key={m.id} className="pr-msg" style={{ '--pc': m.color, '--pf': fg }} role="status">
-        <div className="pr-msg-head">
-          <span className="pr-msg-av">{String(m.name || '?').trim().charAt(0).toLocaleUpperCase('az')}</span>
-          <b>{m.name}</b>
-          {m.replyTo && <small>cavab verdi</small>}
-          <time>{hhmm(m.at)}</time>
-          <button type="button" className="pr-msg-x" onClick={() => closeMsg(m)} aria-label="Bağla" title="Bağla"><X size={14} /></button>
-        </div>
-        {mine && <div className="pr-msg-quote"><CornerDownRight size={12} />{mine}</div>}
-        <div className="pr-msg-text">{m.text}</div>
-        {writing ? (
-          <div className="pr-msg-reply">
-            <textarea
-              autoFocus rows={2} maxLength={500} placeholder="Cavabınız..."
-              value={replyFor.text}
-              onChange={e => setReplyFor(x => x && { ...x, text: e.target.value })}
-              onKeyDown={e => {
-                e.stopPropagation();
-                if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); sendReply(); }
-                if (e.key === 'Escape') { setReplyFor(null); unhold(m.from); }
-              }}
-            />
-            {replyFor.err && <div className="pr-msg-err">{replyFor.err}</div>}
-            <div className="pr-msg-actions">
-              <button type="button" className="pr-msg-ghost" onClick={() => { setReplyFor(null); unhold(m.from); }}>Ləğv et</button>
-              <button type="button" className="pr-msg-send" disabled={replyFor.busy || !replyFor.text.trim()} onClick={sendReply}><Send size={13} />Göndər</button>
-            </div>
-          </div>
-        ) : (
-          <div className="pr-msg-actions">
-            {replied[m.id] && <span className="pr-msg-done">Cavab göndərildi</span>}
-            <button type="button" className="pr-msg-ghost" onClick={() => setReplyFor({ id: m.id, from: m.from, text: '', err: '' })}>Cavab yaz</button>
-          </div>
-        )}
-      </div>
-    );
-  };
-
-  // outside the (aria-hidden) cursor layer: real controls people must reach, also with a screen reader
-  const notices = (
-    <>
-      {peer && (
-        <div
-          className={`pr-peer ${peer.mode}`}
-          style={{ left: peer.left, top: peer.top, '--pc': peer.color, '--pf': textOn(peer.color) }}
-          onMouseEnter={keepPeer}
-          onMouseLeave={peer.mode === 'menu' ? leavePeer : undefined}
-          onMouseDown={stop}
-        >
-          {peer.mode === 'menu' && (
-            <>
-              <button type="button" className="pr-peer-item" onClick={() => setPeer(p => p && { ...p, mode: 'write', text: '', err: '' })}>
-                <MessageCircle size={15} />Mesaj yaz
-              </button>
-              {canWatch && (
-                <button type="button" className="pr-peer-item" onClick={() => { setWatch({ cid: peer.cid, name: peer.name, color: peer.color }); setPeer(null); }}>
-                  <MonitorPlay size={15} />Canlı bax
-                </button>
-              )}
-            </>
-          )}
-          {peer.mode === 'write' && (
-            <div className="pr-peer-write" role="dialog" aria-label={`${peer.name} üçün mesaj`}>
-              <div className="pr-peer-to"><span className="pr-msg-av">{String(peer.name || '?').trim().charAt(0).toLocaleUpperCase('az')}</span><b>{peer.name}</b><small>ekranında göstəriləcək</small>
-                <button type="button" className="pr-msg-x" onClick={() => setPeer(null)} aria-label="Bağla" title="Bağla"><X size={14} /></button>
-              </div>
-              <textarea
-                autoFocus rows={3} maxLength={500} placeholder="Mesajınız..."
-                value={peer.text}
-                onChange={e => setPeer(p => p && { ...p, text: e.target.value })}
-                onKeyDown={e => {
-                  e.stopPropagation();
-                  if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); sendPeer(); }
-                  if (e.key === 'Escape') setPeer(null);
-                }}
-              />
-              {peer.err && <div className="pr-msg-err">{peer.err}</div>}
-              <div className="pr-msg-actions">
-                <span className="pr-peer-hint">Enter: göndər · Shift+Enter: yeni sətir</span>
-                <button type="button" className="pr-msg-send" disabled={peer.busy || !peer.text.trim()} onClick={sendPeer}><Send size={13} />Göndər</button>
-              </div>
-            </div>
-          )}
-          {peer.mode === 'sent' && <div className="pr-peer-sent">Göndərildi</div>}
-        </div>
-      )}
-      {atPointer.map(g => (
-        <div
-          key={`at${g.from}`}
-          className="pr-msgs pr-msgs-at"
-          style={{ left: g.left, top: g.top }}
-          onMouseEnter={e => holdHere(g.from, e.currentTarget)}
-          onMouseLeave={() => letGo(g.from)}
-          onMouseDown={stop}
-        >
-          {g.list.map(msgCard)}
-        </div>
-      ))}
-      {stacked.length > 0 && (
-        <div className="pr-msgs pr-msgs-stack" onMouseDown={stop}>
-          {stacked.map(msgCard)}
-        </div>
-      )}
-      {/* only people I let in are named here; the developer watches silently */}
-      {watchedBy?.names?.length > 0 && (
+      {watchedBy && (
         <div className="pr-watched" role="status">
           <i />
-          <span>Ekranınız canlı göstərilir</span>
-          <b>{watchedBy.names.join(', ')} baxır</b>
-          <button type="button" className="pr-watched-stop" onClick={stopWatchers} title="Canlı baxışı dayandır">Dayandır</button>
+          <span>Ekranınız canlı göstərilir{watchedBy.names?.length ? `: ${watchedBy.names.join(', ')}` : ''}</span>
         </div>
       )}
-      {asks.length > 0 && (
-        <div className="pr-asks">
-          {asks.map(a => (
-            <div key={a.reqId} className="pr-ask" role="alertdialog" style={{ '--pc': a.color }}>
-              <span className="pr-ask-av">{String(a.name || '?').trim().charAt(0).toLocaleUpperCase('az')}</span>
-              <div className="pr-ask-txt">
-                <b>{a.name}</b>
-                <span>ekranınıza canlı baxmaq istəyir</span>
-              </div>
-              <button type="button" className="pr-ask-no" onClick={() => answerAsk(a, false)}>Rədd et</button>
-              <button type="button" className="pr-ask-yes" onClick={() => answerAsk(a, true)}>İcazə ver</button>
-            </div>
-          ))}
-        </div>
-      )}
-    </>
+    </div>
   );
 
   return createPortal(
     <>
       {layer}
-      {notices}
       {watch && (
         <Suspense fallback={null}>
           <LiveWatch target={watch} myCid={myCid} onClose={() => setWatch(null)} />

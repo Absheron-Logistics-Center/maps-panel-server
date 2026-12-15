@@ -21,7 +21,6 @@ import { VERSIONS_DIR, indexFor } from './services/uiVersions.js';
 import usersRouter from './routes/users.js';
 import presenceRouter, { presenceStream } from './routes/presence.js';
 import activityRouter from './routes/activity.js';
-import commentsRouter from './routes/comments.js';
 import { markBootDone } from './services/updater.js';
 import { diagnose as diagnoseMongo, status as storeStatus, startBackgroundSync } from './services/store.js';
 import { ensureLayout } from './services/migrate.js';
@@ -164,7 +163,6 @@ app.use([mount('/api/sheets'), mount('/sheets')], requireAuth, sheetSection, she
 app.use([mount('/api/ai'), mount('/ai')], requireAuth, aiRouter);
 app.use([mount('/api/system'), mount('/system')], requireAuth, systemRouter);
 app.use([mount('/api/users'), mount('/users')], requireAuth, usersRouter);
-app.use([mount('/api/comments'), mount('/comments')], requireAuth, commentsRouter);
 app.use([mount('/api/ui'), mount('/ui-version')], requireAuth, uiRouter);
 
 // SELF-HOSTED FRONTEND — Vercel builds+serves the frontend separately

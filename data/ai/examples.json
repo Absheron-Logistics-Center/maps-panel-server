@@ -281,7 +281,7 @@
       {
         "id": "5",
         "lane": 4,
-        "col": 2,
+        "col": 1,
         "row": 0,
         "shape": "rect",
         "style": "solid",
@@ -290,7 +290,7 @@
       {
         "id": "7",
         "lane": 4,
-        "col": 3,
+        "col": 2,
         "row": 0,
         "shape": "rect",
         "style": "solid",
@@ -299,7 +299,7 @@
       {
         "id": "11",
         "lane": 4,
-        "col": 4,
+        "col": 3,
         "row": 0,
         "shape": "rect",
         "style": "solid",
@@ -308,7 +308,7 @@
       {
         "id": "12",
         "lane": 4,
-        "col": 5,
+        "col": 4,
         "row": 0,
         "shape": "pill",
         "style": "solid",
@@ -326,7 +326,7 @@
       {
         "id": "6",
         "lane": 4,
-        "col": 2,
+        "col": 1,
         "row": 1,
         "shape": "rect",
         "style": "solid",
@@ -335,7 +335,7 @@
       {
         "id": "7.1",
         "lane": 4,
-        "col": 3,
+        "col": 2,
         "row": 1,
         "shape": "subprocess",
         "style": "stroke",
@@ -344,7 +344,7 @@
       {
         "id": "10",
         "lane": 4,
-        "col": 4,
+        "col": 3,
         "row": 1,
         "shape": "rect",
         "style": "solid",
@@ -353,7 +353,7 @@
       {
         "id": "8",
         "lane": 5,
-        "col": 3,
+        "col": 2,
         "row": 0,
         "shape": "rect",
         "style": "solid",
@@ -362,7 +362,7 @@
       {
         "id": "9",
         "lane": 5,
-        "col": 4,
+        "col": 3,
         "row": 0,
         "shape": "rect",
         "style": "solid",
@@ -371,7 +371,7 @@
       {
         "id": "7.2",
         "lane": 6,
-        "col": 3,
+        "col": 2,
         "row": 0,
         "shape": "subprocess",
         "style": "stroke",
@@ -2313,8 +2313,8 @@
         "lane": 1,
         "col": 2,
         "row": 0,
-        "shape": "subprocess",
-        "style": "dashed",
+        "shape": "pill",
+        "style": "solid",
         "text": "Yükə dair sənədlərin VPD-yə təhvil verilməsİ"
       },
       {
@@ -2324,7 +2324,7 @@
         "row": 0,
         "shape": "rect",
         "style": "solid",
-        "text": "Yükə dair sənədlərin qəbul edilməsi"
+        "text": "3 Yükə dair sənədlərin qəbul edilməsi"
       },
       {
         "id": "5",
@@ -2342,7 +2342,7 @@
         "row": 0,
         "shape": "subprocess",
         "style": "dashed",
-        "text": "SMGS yük nəqliyyat qaiməsinin 1-ci və 2-ci nüsxələrinin möhürlənməsi"
+        "text": "5.1 SMGS yük nəqliyyat qaiməsinin 1-ci və 2-ci nüsxələrinin möhürlənməsi"
       },
       {
         "id": "5.2",
@@ -2351,7 +2351,7 @@
         "row": 0,
         "shape": "subprocess",
         "style": "dashed",
-        "text": "SMGS yük nəqliyyat qaiməsinin 2-ci və 3-cü nüsxələrinin ADY-yə təhvil verilməsi"
+        "text": "5.2 SMGS yük nəqliyyat qaiməsinin 2-ci və 3-cü nüsxələrinin ADY-yə təhvil verilməsi"
       },
       {
         "id": "4",
@@ -2455,6 +2455,12 @@
     ],
     "edges": [
       {
+        "from": "2",
+        "to": "3",
+        "s": "bottom",
+        "e": "top"
+      },
+      {
         "from": "4",
         "to": "5",
         "s": "right",
@@ -2546,12 +2552,6 @@
         "s": "right",
         "e": "left",
         "dashed": true
-      },
-      {
-        "from": "2",
-        "to": "3",
-        "s": "bottom",
-        "e": "top"
       }
     ]
   },
@@ -4515,7 +4515,7 @@
       {
         "id": "9.1",
         "lane": 2,
-        "col": 4,
+        "col": 5,
         "row": 0,
         "shape": "subprocess",
         "style": "stroke",
@@ -4540,6 +4540,24 @@
         "text": "Sənədlərin arxivləşdirilməsi, müştəri adı, daşıma marşurutu, tarif, yük qrupu. (Müştəri və daşıyıcı yeni olarsa)"
       },
       {
+        "id": "13",
+        "lane": 3,
+        "col": 6,
+        "row": 0,
+        "shape": "rect",
+        "style": "solid",
+        "text": "Müştəri və sürücü təhvili üzrə qaimələrin arxivləşdirmə Təhvil-təslim üzləşmə aktının hazırlanması"
+      },
+      {
+        "id": "14",
+        "lane": 3,
+        "col": 7,
+        "row": 0,
+        "shape": "rect",
+        "style": "solid",
+        "text": "Təhvil-təslim üzləşmə aktının hazırlanması"
+      },
+      {
         "id": "14.1",
         "lane": 3,
         "col": 8,
@@ -4547,24 +4565,6 @@
         "shape": "rect",
         "style": "solid",
         "text": "Daşımaların müştəri ilə üzləşdirmə"
-      },
-      {
-        "id": "13",
-        "lane": 3,
-        "col": 6,
-        "row": 1,
-        "shape": "rect",
-        "style": "solid",
-        "text": "Müştəri və sürücü təhvili üzrə qaimələrin arxivləşdirmə.Təhvil-təslim üzləşmə aktının hazırlanması"
-      },
-      {
-        "id": "14",
-        "lane": 3,
-        "col": 7,
-        "row": 1,
-        "shape": "rect",
-        "style": "solid",
-        "text": "Təhvil-təslim üzləşmə aktının hazırlanması"
       },
       {
         "id": "14.2",
@@ -4632,7 +4632,7 @@
       {
         "id": "15",
         "lane": 6,
-        "col": 7,
+        "col": 8,
         "row": 0,
         "shape": "pill",
         "style": "solid",
@@ -4644,15 +4644,13 @@
         "from": "8.1",
         "to": "9",
         "s": "right",
-        "e": "bottom",
-        "dashed": true
+        "e": "bottom"
       },
       {
         "from": "8",
         "to": "8.1",
         "s": "bottom",
-        "e": "top",
-        "dashed": true
+        "e": "top"
       },
       {
         "from": "7",
@@ -4681,6 +4679,18 @@
       {
         "from": "13",
         "to": "14",
+        "s": "right",
+        "e": "left"
+      },
+      {
+        "from": "9",
+        "to": "10",
+        "s": "top",
+        "e": "bottom"
+      },
+      {
+        "from": "14",
+        "to": "14.1",
         "s": "right",
         "e": "left"
       },
@@ -4724,8 +4734,7 @@
         "from": "4",
         "to": "4.1",
         "s": "bottom",
-        "e": "top",
-        "dashed": true
+        "e": "top"
       },
       {
         "from": "4",
@@ -4746,23 +4755,16 @@
         "e": "left"
       },
       {
+        "from": "9",
+        "to": "9.1",
+        "s": "right",
+        "e": "bottom"
+      },
+      {
         "from": "14",
         "to": "15",
         "s": "bottom",
-        "e": "top"
-      },
-      {
-        "from": "9",
-        "to": "10",
-        "s": "left",
         "e": "left"
-      },
-      {
-        "from": "9",
-        "to": "9.1",
-        "s": "top",
-        "e": "bottom",
-        "dashed": true
       }
     ]
   },
@@ -5876,6 +5878,12 @@
         "e": "right"
       },
       {
+        "from": "5",
+        "to": "6",
+        "s": "right",
+        "e": "left"
+      },
+      {
         "from": "8.2",
         "to": "9.1",
         "s": "right",
@@ -5915,12 +5923,6 @@
         "from": "3",
         "to": "4",
         "s": "right",
-        "e": "left"
-      },
-      {
-        "from": "5",
-        "to": "6",
-        "s": "top",
         "e": "left"
       }
     ]
@@ -10692,7 +10694,7 @@
       {
         "id": "9",
         "lane": 2,
-        "col": 5,
+        "col": 4,
         "row": 0,
         "shape": "pill",
         "style": "solid",
@@ -12327,6 +12329,12 @@
         "e": "top"
       },
       {
+        "from": "35",
+        "to": "36",
+        "s": "right",
+        "e": "left"
+      },
+      {
         "from": "36",
         "to": "37",
         "s": "bottom",
@@ -12365,12 +12373,6 @@
       {
         "from": "42",
         "to": "43",
-        "s": "right",
-        "e": "left"
-      },
-      {
-        "from": "35",
-        "to": "36",
         "s": "right",
         "e": "left"
       }

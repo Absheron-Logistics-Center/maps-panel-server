@@ -1,7 +1,7 @@
 // Diagram.jsx
 import { useState, useEffect, useLayoutEffect, useCallback, useRef, useMemo } from 'react';
 import {
-  ChevronLeft, Edit3, Eye, EyeOff, Save, Loader2, CheckCircle2, AlertCircle, Undo2, Redo2,
+  ChevronLeft, LogOut, Edit3, Eye, EyeOff, Save, Loader2, CheckCircle2, AlertCircle, Undo2, Redo2,
   Maximize2, Minimize2, PanelRight, PanelRightOpen, X,
   Play, Pause, SkipBack, SkipForward, RotateCcw, MonitorPlay, Clock
 } from './icons.jsx';
@@ -137,25 +137,6 @@ export default function Diagram({ processId, focusNodeId, onBack, onLogout, onOp
   const [containerW, setContainerW] = useState(0);
   const [containerH, setContainerH] = useState(0);
   const containerRef = useRef(null);
-  // width of the visible work area: the canvas is never narrower than the screen, so the lane
-  // lines run across the whole width even when zoomed out
-  const [viewW, setViewW] = useState(0);
-  useEffect(() => {
-    const sc = containerRef.current;
-    if (!sc || typeof ResizeObserver === 'undefined') return undefined;
-    // inside width: without the scroll area's own padding and the canvas's margin
-    const inner = () => {
-      const cs = getComputedStyle(sc);
-      const cv = sc.querySelector('.diagram-canvas');
-      const ms = cv ? getComputedStyle(cv) : null;
-      return sc.clientWidth - (parseFloat(cs.paddingLeft) || 0) - (parseFloat(cs.paddingRight) || 0)
-        - (ms ? (parseFloat(ms.marginLeft) || 0) + (parseFloat(ms.marginRight) || 0) : 0);
-    };
-    const ro = new ResizeObserver(() => setViewW(inner()));
-    ro.observe(sc);
-    setViewW(inner());
-    return () => ro.disconnect();
-  });
 
   const [hasDraft, setHasDraft] = useState(false);
   const [draftTs, setDraftTs] = useState(null); // ms timestamp of the last unsaved edit
@@ -958,13 +939,11 @@ export default function Diagram({ processId, focusNodeId, onBack, onLogout, onOp
     setSelection({ kind: 'node', id });
   }
 
-  /** Change zoom keeping one side in place: the left edge (slider, + / −), the box
-   *  under the pointer (Ctrl + wheel on a box), or the left / right edge by which half
-   *  of the canvas the pointer is in (Ctrl + wheel elsewhere). The new scroll position is set
+  /** Change zoom keeping one point of the diagram in place: the middle of the
+   *  view, or the mouse pointer (Ctrl + wheel). The new scroll position is set
    *  before the screen is drawn (layout effect below), so nothing jumps. A run
    *  of quick wheel steps keeps the first anchor until the screen catches up. */
   const zoomAnchorRef = useRef(null);
-  const zoomModeRef = useRef(null);   // { mode: 'box' | 'left' | 'right', t } of the wheel gesture going on
   function zoomAround(next, at) {
     const z0 = zoomRef.current || 1;
     const z1 = Math.round(Math.min(2, Math.max(0.25, next)) * 100) / 100;
@@ -973,25 +952,8 @@ export default function Diagram({ processId, focusNodeId, onBack, onLogout, onOp
     const sc = containerRef.current;
     if (sc && !zoomAnchorRef.current) {
       const r = sc.getBoundingClientRect();
-      // Which side stays in place when zooming:
-      //  - slider and + / −: the LEFT edge (the start of the diagram stays in sight);
-      //  - Ctrl + wheel / pinch ON a box: that box (zooms toward it);
-      //  - Ctrl + wheel / pinch elsewhere: the left edge when the pointer is in the left half of the
-      //    canvas, the right edge when it is in the right half.
-      // Up and down: the wheel keeps the pointer's height, the slider and buttons keep the top.
-      // One wheel / pinch gesture keeps the choice it started with: zooming moves the boxes, and
-      // a box sliding under a still pointer must not switch the side half way.
-      const now = Date.now();
-      let mode = 'left';
-      if (at) {
-        const prev = zoomModeRef.current;
-        if (prev && now - prev.t < 500) mode = prev.mode;
-        else mode = document.elementFromPoint(at.x, at.y)?.closest?.('.node') ? 'box'
-          : (at.x - r.left > sc.clientWidth / 2 ? 'right' : 'left');
-        zoomModeRef.current = { mode, t: now };
-      }
-      const ox = mode === 'box' ? at.x - r.left : mode === 'right' ? sc.clientWidth : 0;
-      const oy = at ? at.y - r.top : 0;
+      const ox = at ? at.x - r.left : sc.clientWidth / 2;
+      const oy = at ? at.y - r.top : sc.clientHeight / 2;
       zoomAnchorRef.current = { x: (sc.scrollLeft + ox) / z0, y: (sc.scrollTop + oy) / z0, ox, oy };
     }
     zoomRef.current = z1;
@@ -1562,7 +1524,7 @@ export default function Diagram({ processId, focusNodeId, onBack, onLogout, onOp
   })();
   const viewZoom = fitZoom ?? zoom;
   zoomRef.current = viewZoom;
-  // after a zoom step, put the anchored point back under the pointer / top-left corner
+  // after a zoom step, put the anchored point back under the pointer / centre
   // before the screen is drawn
   useLayoutEffect(() => {
     const a = zoomAnchorRef.current;
@@ -1691,7 +1653,9 @@ export default function Diagram({ processId, focusNodeId, onBack, onLogout, onOp
             </div>
           )}
 
-          {/* no Çıxış on the İş axışları pages (owner's wish); logging out is on the main page */}
+          <button className="logout-btn" onClick={logout}>
+            <LogOut size={16} /><span>{t('topbar.logout', 'Çıxış')}</span>
+          </button>
         </div>
       </div>
 
@@ -1818,7 +1782,6 @@ export default function Diagram({ processId, focusNodeId, onBack, onLogout, onOp
                   deleteSelectedNodes={deleteSelectedNodes}
                   presentActiveId={presenting ? (presentCurrent?.id ?? null) : null}
                   zoom={viewZoom}
-                  minW={viewW ? Math.floor(viewW / (viewZoom || 1)) : 0}
                   extraW={fit ? 0 : extra.w}
                   extraH={fit ? 0 : extra.h}
                 />

@@ -2,12 +2,11 @@ import { useState, useEffect, useRef } from 'react';
 import { LogoFull } from '../Logo.jsx';
 import {
   ChevronLeft, ChevronRight, ChevronDown, ChevronsDownUp, ChevronsUpDown,
-  Plus, Loader2, Trash2,
-  Eye, Edit3, Search, Folder, FolderOpen, FolderPlus, GripVertical,
-  Save, Upload
+  LogOut, Plus, Loader2, Trash2,
+  Eye, Edit3, Search, Folder, FolderOpen, FolderPlus, Pencil, GripVertical,
+  Save, Check, Undo2, Upload
 } from '../icons.jsx';
-import { Archive, ArchiveRestore, FileSpreadsheet, FileUp, CirclePlus, PenLine } from 'lucide-react';
-import ArchiveDownIcon from '../ArchiveDownIcon.jsx';
+import { Archive, ArchiveRestore, FileSpreadsheet, FileUp } from 'lucide-react';
 import { api, setToken, logActivityLogout } from '../../api/client.js';
 import { pdfsApi } from '../../api/pdfsClient.js';
 import { StatusControl, DOC_STATUS_META as DOC_META_DEFAULT, DOC_STATUS_ORDER as DOC_ORDER_DEFAULT } from '../Status.jsx';
@@ -23,7 +22,6 @@ import Collapse from '../../feel/Collapse.jsx';
 import { canHesabat } from '../../access.js';
 import { leave, expectArrival } from '../../lib/motion.js';
 import { useMarquee, MarqueeLayer } from '../MarqueeSelect.jsx';
-import { liftDrag } from '../../dnd/dragLift.js';
 
 function fmtTime(d) {
   const h = d.getHours();
@@ -158,15 +156,6 @@ export default function PdfList({
   const groupDrag = useRef(null);
   const [groupOver, setGroupOver] = useState(null);
   const [draggingGroupId, setDraggingGroupId] = useState(null);
-  const [addMenu, setAddMenu] = useState(null);   // folder whose "+" menu is open
-  useEffect(() => {
-    if (addMenu == null) return undefined;
-    const close = (e) => { if (!e.target.closest?.('.gm-wrap')) setAddMenu(null); };
-    const key = (e) => { if (e.key === 'Escape') setAddMenu(null); };
-    document.addEventListener('mousedown', close);
-    document.addEventListener('keydown', key);
-    return () => { document.removeEventListener('mousedown', close); document.removeEventListener('keydown', key); };
-  }, [addMenu]);
   const itemDrag = useRef(null);
   const [itemOver, setItemOver] = useState(null);
 
@@ -375,24 +364,11 @@ export default function PdfList({
     return ids;
   }
 
-  // reordering shows a line where the row will land: after the target when it is dragged
-  // down the list, before it when dragged up (or when it comes from another folder)
-  function groupDropSide(gid) {
-    const order = groups.map(g => g.id);
-    return order.indexOf(groupDrag.current) < order.indexOf(gid) ? 'drop-after' : 'drop-before';
-  }
-  function itemDropSide(gid, id) {
-    const d = itemDrag.current;
-    if (!d || Number(d.gid) !== Number(gid)) return 'drop-before';
-    const ids = pdfs.filter(p => Number(p.groupId) === Number(gid)).map(p => p.id);
-    return ids.indexOf(d.id) < ids.indexOf(id) ? 'drop-after' : 'drop-before';
-  }
   function onGroupDragStart(e, gid) {
     if (!isAdmin) return;
     groupDrag.current = gid;
     setDraggingGroupId(gid);
     e.dataTransfer.effectAllowed = 'move';
-    liftDrag(e, e.currentTarget);
   }
   function onGroupDragOver(e, gid) {
     if (groupDrag.current == null) return;
@@ -467,7 +443,6 @@ export default function PdfList({
     e.stopPropagation();
     itemDrag.current = { gid, id };
     e.dataTransfer.effectAllowed = 'move';
-    liftDrag(e, e.currentTarget);
   }
   function onItemDragOver(e, gid, id) {
     const d = itemDrag.current;
@@ -778,7 +753,7 @@ export default function PdfList({
     return (
       <div
         key={g.id}
-        className={`group-card ${mq.isSel(`g:${g.id}`) ? 'is-selected' : ''} ${isOpen ? 'open' : ''} ${isNestTarget ? 'drag-nest' : (isGroupOver ? `drag-over ${groupDropSide(g.id)}` : '')} ${depth > 0 ? 'nested' : ''}`}
+        className={`group-card ${mq.isSel(`g:${g.id}`) ? 'is-selected' : ''} ${isOpen ? 'open' : ''} ${isNestTarget ? 'drag-nest' : (isGroupOver ? 'drag-over' : '')} ${depth > 0 ? 'nested' : ''}`}
         style={depth > 0 ? { marginLeft: 0, borderRadius: '12px' } : undefined}
         title={isNestTarget ? `"${draggingG.name}" bura köçürüləcək` : undefined}
       >
@@ -809,36 +784,26 @@ export default function PdfList({
 
           {isAdmin && (
             <span className="group-actions" onClick={e => e.stopPropagation()}>
-              {/* one "add" button: a small menu picks a PDF or a folder inside this one */}
-              <span className="gm-wrap">
-                <button className={`group-act-btn ${addMenu === g.id ? 'on' : ''}`} title="Əlavə et"
-                  disabled={saving}
-                  onClick={() => setAddMenu(m => (m === g.id ? null : g.id))}>
-                  <CirclePlus size={16} />
-                </button>
-                {addMenu === g.id && (
-                  <div className="gm-menu gm-add">
-                    <button onClick={async () => {
-                      setAddMenu(null);
-                      const gid = await ensureGroupSaved(g.id);
-                      if (gid == null) return;
-                      setModal({ mode: 'create', defaultGroupId: gid });
-                    }}>
-                      <Plus size={16} /><span>PDF sənəd<small>Bu qovluğa yeni sənəd</small></span>
-                    </button>
-                    <button onClick={() => { setAddMenu(null); setGmodal({ type: 'create', parentId: g.id }); }}>
-                      <FolderPlus size={16} /><span>Qovluq<small>Bu qovluğun içində alt qovluq</small></span>
-                    </button>
-                  </div>
-                )}
-              </span>
+              <button className="group-act-btn" title="PDF əlavə et"
+                disabled={saving}
+                onClick={async () => {
+                  const gid = await ensureGroupSaved(g.id);
+                  if (gid == null) return;
+                  setModal({ mode: 'create', defaultGroupId: gid });
+                }}>
+                <Plus size={16} />
+              </button>
+              <button className="group-act-btn" title="Alt qrup əlavə et"
+                onClick={() => setGmodal({ type: 'create', parentId: g.id })}>
+                <FolderPlus size={15} />
+              </button>
               <button className="group-act-btn" title="Adı dəyiş"
                 onClick={() => setGmodal({ type: 'rename', group: g })}>
-                <PenLine size={16} />
+                <Pencil size={15} />
               </button>
               <button className="group-act-btn danger" title="Qovluğu götür (sənədlər arxivə)"
                 onClick={() => deleteGroup(g)}>
-                <ArchiveDownIcon size={16} />
+                <Archive size={15} />
               </button>
             </span>
           )}
@@ -861,7 +826,7 @@ export default function PdfList({
                   key={p.id}
                   ref={(el) => { itemRefs.current[p.id] = el; }}
                   data-sel={`p:${p.id}`}
-                  className={`process-item pdf-item ${mq.isSel(`p:${p.id}`) ? 'is-selected' : ''} ${isItemOver ? `drag-over ${itemDropSide(g.id, p.id)}` : ''} ${highlightId === p.id ? 'just-opened' : ''}`}
+                  className={`process-item pdf-item ${mq.isSel(`p:${p.id}`) ? 'is-selected' : ''} ${isItemOver ? 'drag-over' : ''} ${highlightId === p.id ? 'just-opened' : ''}`}
                   draggable={dndOn}
                   onDragStart={e => onItemDragStart(e, g.id, p.id)}
                   onDragOver={e => onItemDragOver(e, g.id, p.id)}
@@ -1025,8 +990,31 @@ export default function PdfList({
               {allOpen ? <ChevronsDownUp size={17} /> : <ChevronsUpDown size={17} />}
             </button>
           )}
-          {/* no "Saxlanılıb" / "Ləğv et" (every change saves by itself a moment later) and no Çıxış
-              (logging out is on the main page): the same as the İş axışları pages */}
+          {isAdmin && dirty && (
+            <button
+              className="icon-btn cancel-all-btn"
+              title="Yadda saxlanmamış dəyişiklikləri ləğv et"
+              onClick={cancelAll}
+              disabled={saving}
+            >
+              <Undo2 size={17} />
+              <span>Ləğv et</span>
+            </button>
+          )}
+          {isAdmin && (
+            <button
+              className={`icon-btn save-all-btn ${dirty ? 'dirty' : ''}`}
+              title={dirty ? 'Yadda saxlanmamış dəyişikliklər var' : 'Bütün dəyişikliklər saxlanılıb'}
+              onClick={saveAll}
+              disabled={!dirty || saving}
+            >
+              {saving ? <Loader2 size={17} className="spin" /> : (dirty ? <Save size={17} /> : <Check size={17} />)}
+              <span>{saving ? tByText('Saxlanılır...') : (dirty ? tByText('Hamısını yadda saxla') : tByText('Saxlanılıb'))}</span>
+            </button>
+          )}
+          <button className="logout-btn" onClick={logout}>
+            <LogOut size={16} /><span>{t('topbar.logout', 'Çıxış')}</span>
+          </button>
         </div>
       </div>
       {saveError && (

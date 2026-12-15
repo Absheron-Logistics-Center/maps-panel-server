@@ -15,38 +15,38 @@
       "id": "lane-1784965954963",
       "label": "VPD-nin Əməliyyatlar və koordinasiya şöbəsi",
       "y": 180,
-      "h": 240
+      "h": 280
     },
     {
       "id": "lane-1784965993330",
       "label": "Müştəri",
-      "y": 420,
+      "y": 460,
       "h": 160
     },
     {
       "id": "lane-1784966007231",
       "label": "VPD-nin Müştəri xidməti şöbəsi",
-      "y": 580,
-      "h": 170
+      "y": 620,
+      "h": 180
     },
     {
       "id": "lane-1784966024104",
       "label": "VPD-nin Müştəri xidməti şöbəsinin Xəzinəsi",
-      "y": 750,
+      "y": 800,
       "h": 160
     }
   ],
   "nodes": [
     {
       "id": 2,
-      "type": "subprocess",
-      "style": "dashed",
+      "type": "pill",
+      "style": "solid",
       "x": 590,
       "y": 50,
       "laneId": "lane-1784965930773",
       "w": 246,
-      "h": 70,
-      "text": "Yükə dair sənədlərin VPD-yə təhvil verilməsİ",
+      "h": 90,
+      "text": "\nYükə dair sənədlərin VPD-yə\ntəhvil verilməsİ\n",
       "info": {
         "general": [
           ""
@@ -61,8 +61,8 @@
       "y": 210,
       "laneId": "lane-1784965954963",
       "w": 230,
-      "h": 70,
-      "text": "Yükə dair sənədlərin qəbul edilməsi",
+      "h": 80,
+      "text": "3\nYükə dair sənədlərin qəbul\nedilməsi",
       "info": {
         "general": [
           ""
@@ -93,8 +93,8 @@
       "y": 210,
       "laneId": "lane-1784965954963",
       "w": 290,
-      "h": 80,
-      "text": "Yükə dair sənədlərin emal edilməsi və müvafiq məlumatların proqrama daxil edilməsi",
+      "h": 100,
+      "text": "\nYükə dair sənədlərin emal edilməsi və müvafiq məlumatların proqrama daxil edilməsi\n",
       "info": {
         "general": [
           ""
@@ -106,11 +106,11 @@
       "type": "rect",
       "style": "solid",
       "x": 400,
-      "y": 320,
+      "y": 340,
       "laneId": "lane-1784965954963",
       "w": 290,
-      "h": 80,
-      "text": "Müştəri ilə əlaqə yaradılması və yükün Mərkəzə çatması barədə məlumat verilməsi",
+      "h": 100,
+      "text": "\nMüştəri ilə əlaqə yaradılması və yükün Mərkəzə çatması barədə məlumat verilməsi\n",
       "info": {
         "general": [
           ""
@@ -125,8 +125,8 @@
       "y": 210,
       "laneId": "lane-1784965954963",
       "w": 260,
-      "h": 80,
-      "text": "SMGS yük nəqliyyat qaiməsinin 1-ci və 2-ci nüsxələrinin möhürlənməsi",
+      "h": 100,
+      "text": "5.1\nSMGS yük nəqliyyat qaiməsinin 1-ci və 2-ci nüsxələrinin möhürlənməsi\n",
       "info": {
         "general": [
           ""
@@ -141,8 +141,8 @@
       "y": 210,
       "laneId": "lane-1784965954963",
       "w": 270,
-      "h": 80,
-      "text": "SMGS yük nəqliyyat qaiməsinin 2-ci və 3-cü nüsxələrinin ADY-yə təhvil verilməsi",
+      "h": 100,
+      "text": "5.2\nSMGS yük nəqliyyat qaiməsinin 2-ci və 3-cü nüsxələrinin ADY-yə təhvil verilməsi\n",
       "info": {
         "general": [
           ""
@@ -154,7 +154,7 @@
       "type": "rect",
       "style": "solid",
       "x": 400,
-      "y": 475,
+      "y": 515,
       "laneId": "lane-1784965993330",
       "w": 290,
       "h": 70,
@@ -170,11 +170,11 @@
       "type": "rect",
       "style": "solid",
       "x": 795,
-      "y": 460,
+      "y": 500,
       "laneId": "lane-1784965993330",
       "w": 240,
-      "h": 70,
-      "text": "Gömrük rəsmiləşdirilməsinin\nhəyata keçirilməsi",
+      "h": 100,
+      "text": "\n\nGömrük rəsmiləşdirilməsinin\nhəyata keçirilməsi\n",
       "info": {
         "general": [
           ""
@@ -186,10 +186,10 @@
       "type": "rect",
       "style": "solid",
       "x": 1170,
-      "y": 460,
+      "y": 500,
       "laneId": "lane-1784965993330",
       "w": 250,
-      "h": 80,
+      "h": 70,
       "text": "\nÖdənişin həyata keçirilməsi\n",
       "info": {
         "general": [
@@ -202,11 +202,11 @@
       "type": "rect",
       "style": "solid",
       "x": 405,
-      "y": 620,
+      "y": 660,
       "laneId": "lane-1784966007231",
       "w": 280,
-      "h": 80,
-      "text": "Yükə dair sənədlərin gömrük rəsmiləşdirilməsi məqsədilə müştəriyə təqdim edilməsi",
+      "h": 100,
+      "text": "\nYükə dair sənədlərin gömrük rəsmiləşdirilməsi məqsədilə müştəriyə təqdim edilməsi\n",
       "info": {
         "general": [
           ""
@@ -218,11 +218,11 @@
       "type": "rect",
       "style": "solid",
       "x": 790,
-      "y": 640,
+      "y": 680,
       "laneId": "lane-1784966007231",
       "w": 250,
-      "h": 80,
-      "text": "Cəmiyyət tərəfindən\ngöstəriləcək xidmətlərə dair\nsifariş sənədinin hazırlanması",
+      "h": 100,
+      "text": "\nCəmiyyət tərəfindən\ngöstəriləcək xidmətlərə dair\nsifariş sənədinin hazırlanması\n",
       "info": {
         "general": [
           ""
@@ -234,11 +234,11 @@
       "type": "rect",
       "style": "solid",
       "x": 1165,
-      "y": 640,
+      "y": 680,
       "laneId": "lane-1784966007231",
       "w": 260,
-      "h": 80,
-      "text": "Müştərinin ödənişin icrası üçün\nMərkəzin xəzinəsinə yönləndirilməsi",
+      "h": 100,
+      "text": "\nMüştərinin ödənişin icrası üçün\nMərkəzin xəzinəsinə\n         yönləndirilməsi\n",
       "info": {
         "general": [
           ""
@@ -250,10 +250,10 @@
       "type": "subprocess",
       "style": "dashed",
       "x": 1730,
-      "y": 630,
+      "y": 670,
       "laneId": "lane-1784966007231",
       "w": 300,
-      "h": 100,
+      "h": 90,
       "text": "13.1\nMüştərinin yükaşırma\nsahəsinə yönləndirilməsi\n",
       "info": {
         "general": [
@@ -266,11 +266,11 @@
       "type": "rect",
       "style": "solid",
       "x": 1370,
-      "y": 770,
+      "y": 820,
       "laneId": "lane-1784966024104",
       "w": 270,
-      "h": 80,
-      "text": "Ödənişin qəbul edilməsi və ödənişə dair məlumatların proqramda emal olunması",
+      "h": 100,
+      "text": "\nÖdənişin qəbul edilməsi və ödənişə dair məlumatların proqramda emal olunması",
       "info": {
         "general": [
           ""
@@ -282,10 +282,10 @@
       "type": "pill",
       "style": "solid",
       "x": 1720,
-      "y": 785,
+      "y": 835,
       "laneId": "lane-1784966024104",
       "w": 320,
-      "h": 90,
+      "h": 70,
       "text": "\nProqramda buraxılışın verilməsi\n",
       "info": {
         "general": [
@@ -297,12 +297,12 @@
       "id": 1,
       "type": "pill",
       "style": "solid",
-      "x": 70,
-      "y": 50,
+      "x": 80,
+      "y": 60,
       "laneId": "lane-1784965930773",
       "w": 320,
       "h": 70,
-      "text": "Qatarların Mərkəzin qəbul-göndərmə\nparkına qəbul edilməsi",
+      "text": "Qatarların Mərkəzin qəbul-göndərmə\nparkına qəbul edilməsi\n",
       "info": {
         "general": [
           ""
@@ -311,6 +311,12 @@
     }
   ],
   "edges": [
+    {
+      "from": 2,
+      "to": 3,
+      "s": "bottom",
+      "e": "top"
+    },
     {
       "from": 4,
       "to": 5,
@@ -367,11 +373,11 @@
       "via": [
         {
           "x": 1505,
-          "y": 900
+          "y": 950
         },
         {
           "x": 1880,
-          "y": 900
+          "y": 950
         }
       ],
       "viaHand": true
@@ -414,12 +420,6 @@
       "s": "right",
       "e": "left",
       "dashed": true
-    },
-    {
-      "from": 2,
-      "to": 3,
-      "s": "bottom",
-      "e": "top"
     }
   ]
 }

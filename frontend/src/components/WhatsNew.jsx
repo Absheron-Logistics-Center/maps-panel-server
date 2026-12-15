@@ -8,13 +8,9 @@
 import { useEffect, useMemo, useState, useCallback } from 'react';
 import { createPortal } from 'react-dom';
 import { X, ChevronLeft, ChevronRight, Sparkles } from 'lucide-react';
-import messagesImg from '../assets/whatsnew/messages.jpg';
-import commentsImg from '../assets/whatsnew/comments.jpg';
-import addMenuImg from '../assets/whatsnew/addmenu.jpg';
-import dragMoveImg from '../assets/whatsnew/dragmove.jpg';
-import mentionsImg from '../assets/whatsnew/mentions.jpg';
+import switcherImg from '../assets/whatsnew/switcher.jpg';
 
-const TOUR_ID = 'v1.8.5';
+const TOUR_ID = 'v1.8';
 const KEY = u => `mp-whatsnew:${u || 'anon'}`;
 
 // who: 'all' | 'admin' (admins and the developer) | a function(role) => bool
@@ -22,39 +18,11 @@ const KEY = u => `mp-whatsnew:${u || 'anon'}`;
 // accounts never see it (the pictures show the admin screen they do not have).
 const PAGES = [
   {
-    id: 'messages',
-    img: messagesImg,
+    id: 'switcher',
+    img: switcherImg,
     who: 'admin',
-    title: 'Kursorla mesaj yazın',
-    text: 'Başqasının kursorundakı adın üstünə gəlin və "Mesaj yaz" seçin. Mesaj onun ekranında sizin kursorunuzun yanında görünür və o bağlayana qədər qalır. "Cavab yaz" ilə dərhal cavab vermək olur.'
-  },
-  {
-    id: 'comments',
-    img: commentsImg,
-    who: 'admin',
-    title: 'Ekranda şərh qoyun',
-    text: 'İstənilən yerə sağ düymə ilə basın və "Şərh yaz" seçin: diaqramda, siyahıda, hesabatda. Şərh həmin yerə bərkiyir, səhifə sürüşəndə onunla gedir. Cavab yazın, həll olunanda ✓ ilə bağlayın. İstifadəçi hesabları yalnız adlarını @ ilə yazdığınız şərhi görür.'
-  },
-  {
-    id: 'mentions',
-    img: mentionsImg,
-    who: 'admin',
-    title: 'Şərhi bir nəfərə yazın: @ad',
-    text: 'Şərhdə @ yazın, siyahıdan adamı seçin (məsələn @kenan). Belə şərhi yalnız siz və adı yazılan görür; qutunun altında kimin görəcəyi yazılır. Şərhin işarəsini sürükləyib başqa yerə qoya bilərsiniz.'
-  },
-  {
-    id: 'addmenu',
-    img: addMenuImg,
-    who: 'admin',
-    title: 'Bir "Əlavə et" düyməsi',
-    text: 'Qovluğun sətrində iki ayrı düymə yerinə indi bir (+) düyməsi var. Basın və seçin: bu qovluğa yeni diaqram, ya da içində alt qovluq. Yükləmə düyməsi də sənəd işarəsi ilə göstərilir.'
-  },
-  {
-    id: 'dragmove',
-    img: dragMoveImg,
-    who: 'admin',
-    title: 'Diaqramı başqa qovluğa sürükləyin',
-    text: 'Sətri tutacağından tutub sürükləyin: sətir əlinizdə gedir, yerində boş yer qalır. Başqa qovluğa buraxsanız, diaqram ora köçür və həmin qovluğun nömrəsini alır. "Redaktə et" pəncərəsində qovluğu dəyişəndə də eyni olur.'
+    title: 'Qovluğun iş axışları arasında keçid',
+    text: 'Diaqramın adının yanındakı oxa basın: həmin qovluğun bütün iş axışları nömrələri ilə açılır. Birinə basıb dərhal keçin, geri qayıdıb yenidən seçmək lazım deyil.'
   }
 ];
 

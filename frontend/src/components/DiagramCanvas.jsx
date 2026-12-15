@@ -1,5 +1,4 @@
 // DiagramCanvas.jsx
-import { laneLabelLayout } from './laneLabelLayout.js';
 import { useRef, useState, useMemo, useEffect, useLayoutEffect } from 'react';
 import { nodeView, SVG_SHAPES } from './nodeStyle.js';
 import { deriveAccentVars } from './colorUtils.js';
@@ -56,7 +55,6 @@ export default function DiagramCanvas({
   presentActiveId = null,  // id of the node currently spotlighted in presentation (animates its incoming arrow)
   zoom = 1,                // canvas zoom — scales ONLY the diagram
   extraW = 0,              // room added when the user scrolls to the right edge
-  minW = 0,                // the visible width (in canvas px): lanes reach the right side of the screen
   extraH = 0               // …and to the bottom edge
 }) {
   const zoomRef = useRef(zoom);
@@ -102,10 +100,10 @@ export default function DiagramCanvas({
       ? Math.max(...process.lanes.map(l => (l.y || 0) + (l.h || 0)))
       : 200;
     return {
-      canvasW: Math.max(MIN_W, contentRight + PAD_RIGHT, minW || 0) + (extraW || 0),
+      canvasW: Math.max(MIN_W, contentRight + PAD_RIGHT) + (extraW || 0),
       canvasH: Math.max(MIN_H, contentBottom + PAD_BOTTOM) + (extraH || 0)
     };
-  }, [process.nodes, process.lanes, extraW, extraH, minW]);
+  }, [process.nodes, process.lanes, extraW, extraH]);
 
   // The lane titles stay on the left while the diagram scrolls sideways.
   // This is done by CSS (position: sticky on .rail-layer), so they move in the
@@ -497,55 +495,16 @@ export default function DiagramCanvas({
     return set;
   }, [modalOpen, modalNodeId, process.edges]);
 
-  // left-drag panning in view mode: moves the scrolling box that holds the canvas
-  const didPanRef = useRef(false);
-  function startPan(e) {
-    let sc = canvasRef.current?.parentElement;
-    while (sc && sc !== document.body) {
-      const o = getComputedStyle(sc);
-      if (/(auto|scroll)/.test(o.overflowX + o.overflowY)) break;
-      sc = sc.parentElement;
-    }
-    if (!sc || sc === document.body) return;
-    const x0 = e.clientX, y0 = e.clientY, l0 = sc.scrollLeft, t0 = sc.scrollTop;
-    let moved = false;
-    didPanRef.current = false;
-    const move = (ev) => {
-      const dx = ev.clientX - x0, dy = ev.clientY - y0;
-      if (!moved && Math.abs(dx) + Math.abs(dy) < 4) return;
-      if (!moved) { moved = true; document.body.classList.add('canvas-panning'); }
-      sc.scrollLeft = l0 - dx;
-      sc.scrollTop = t0 - dy;
-      ev.preventDefault();
-    };
-    const up = () => {
-      window.removeEventListener('mousemove', move);
-      window.removeEventListener('mouseup', up);
-      document.body.classList.remove('canvas-panning');
-      if (moved) didPanRef.current = true;   // the click after a drag is not a background click
-    };
-    window.addEventListener('mousemove', move);
-    window.addEventListener('mouseup', up);
-    e.preventDefault();   // no text selection while dragging
-  }
-
   return (
     <div
       ref={canvasRef}
-      className={`diagram-canvas ${!editMode ? 'can-pan' : ''} ${link ? 'linking' : ''} ${dropPreview ? 'drop-active' : ''}`}
+      className={`diagram-canvas ${link ? 'linking' : ''} ${dropPreview ? 'drop-active' : ''}`}
       style={{ width: canvasW, height: canvasH, ...(zoom !== 1 ? { zoom } : {}) }}
       data-zoom={zoom}
       onMouseDown={(e) => {
-        // View mode: drag the empty canvas with the left button to move around (like Canva),
-        // no need for the scroll bars.
-        if (!editMode) {
-          if (e.button !== 0) return;
-          if (e.target.closest?.('.node, .lane-rail, button, a, input, textarea, .edge-label')) return;
-          startPan(e);
-          return;
-        }
         // Start a rubber-band selection when pressing on empty canvas in edit
         // mode (not on a node/handle, which stopPropagation on their own).
+        if (!editMode) return;
         if (e.button !== 0) return;
         if (e.target !== e.currentTarget && !e.target.classList?.contains('lane-row')) return;
         const pt = toCanvasPoint(e);
@@ -565,7 +524,7 @@ export default function DiagramCanvas({
       onDragOver={onCanvasDragOver}
       onDrop={onCanvasDrop}
       onDragLeave={onCanvasDragLeave}
-      onClick={() => { if (didPanRef.current) { didPanRef.current = false; return; } if (!drag?.moved && !marquee && !didMarqueeRef.current && !didLinkRef.current && onBackgroundClick) onBackgroundClick(); }}
+      onClick={() => { if (!drag?.moved && !marquee && !didMarqueeRef.current && !didLinkRef.current && onBackgroundClick) onBackgroundClick(); }}
     >
       <div className="rail-layer" ref={railLayerRef}>
         {process.lanes.map((lane, idx) => (
@@ -876,21 +835,21 @@ export default function DiagramCanvas({
 
 /* Vertical lane name that never gets cut off: if it doesn't fit the rail at
    12px, the font steps down (to 8px) until it does. */
-// The lane title: size and lines come from laneLabelLayout (text + lane height only), so it looks
-// the same at every zoom. Worked out again once the page font has loaded.
 function LaneLabel({ label, h }) {
-  const [fontTick, setFontTick] = useState(0);
+  const ref = useRef(null);
+  const [size, setSize] = useState(12);
+  useEffect(() => { setSize(12); }, [label, h]);
   useEffect(() => {
-    let alive = true;
-    document.fonts?.ready?.then(() => { if (alive) setFontTick(t => t + 1); });
-    return () => { alive = false; };
-  }, []);
-  // eslint-disable-next-line react-hooks/exhaustive-deps
-  const { size, lines } = useMemo(() => laneLabelLayout(label, h), [label, h, fontTick]);
+    const el = ref.current;
+    if (!el) return;
+    const rail = el.parentElement;
+    const tooBig = el.scrollWidth > (rail?.clientWidth || 56) - 4 || el.scrollHeight > el.clientHeight + 1;
+    if (tooBig && size > 8) setSize(s => Math.max(8, +(s - 0.5).toFixed(1)));
+  });
   return (
-    <div className="lane-label" style={{ fontSize: size, whiteSpace: 'nowrap' }} title={label}>
-      {lines.map((line, i) => (
-        <span key={i}>{line}{i < lines.length - 1 && <br />}</span>
+    <div className="lane-label" ref={ref} style={size !== 12 ? { fontSize: size } : undefined} title={label}>
+      {String(label || '').split('\n').map((line, i, arr) => (
+        <span key={i}>{line}{i < arr.length - 1 && <br />}</span>
       ))}
     </div>
   );
@@ -1570,108 +1529,7 @@ function endStubLen(e, eSide, ref) {
   return Math.min(END_STUB, d);
 }
 
-// Two boxes side by side whose arrow would only step a few px up or down (their middles are not
-// exactly level) get one straight line instead of a tiny Z-step before the arrowhead. The line is
-// put at a height that lies inside both boxes, so it still starts and ends on them.
-const SNAP_PX = 24;
-function straightened(pts, from, to, sSide, eSide) {
-  if (!pts || pts.length < 3) return null;
-  const opp = { left: 'right', right: 'left', top: 'bottom', bottom: 'top' };
-  if (opp[sSide] !== eSide) return null;
-  const horiz = sSide === 'left' || sSide === 'right';
-  const k = horiz ? 'y' : 'x';
-  const vals = pts.map(p => p[k]);
-  if (Math.max(...vals) - Math.min(...vals) >= SNAP_PX) return null;
-  const s = pts[0], e = pts[pts.length - 1];
-  // the arrow must still go forward (no doubling back)
-  if (horiz && (sSide === 'right' ? e.x <= s.x : e.x >= s.x)) return null;
-  if (!horiz && (sSide === 'bottom' ? e.y <= s.y : e.y >= s.y)) return null;
-  const span = n => horiz ? [(n.y || 0) + 6, (n.y || 0) + (n.h || 0) - 6] : [(n.x || 0) + 6, (n.x || 0) + (n.w || 0) - 6];
-  const [fa, fb] = span(from), [ta, tb] = span(to);
-  const lo = Math.max(fa, ta), hi = Math.min(fb, tb);
-  if (lo > hi) return null;
-  // a diamond, parallelogram, ... has one attach point on its slanted edge: that point must not move
-  // (moved, the arrow would start / end in the air next to the shape)
-  const slanted = n => !!SHAPE_POLY[nodeView(n).shape];
-  const fixS = slanted(from), fixE = slanted(to);
-  let v;
-  if (fixS && fixE) { if (Math.abs(s[k] - e[k]) > 0.5) return null; v = s[k]; }
-  else if (fixS) { if (s[k] < lo || s[k] > hi) return null; v = s[k]; }
-  else if (fixE) { if (e[k] < lo || e[k] > hi) return null; v = e[k]; }
-  // keep the arrowhead where it was if it can, else the start, else the middle of what both share
-  else v = e[k] >= lo && e[k] <= hi ? e[k] : s[k] >= lo && s[k] <= hi ? s[k] : (lo + hi) / 2;
-  return [{ ...s, [k]: v }, { ...e, [k]: v }];
-}
-
-// A tiny sideways piece (under JOG_PX) between two parallel pieces of a line looks like a glitch
-// (it appears e.g. after connecting with a slightly uneven bend): line the two pieces up instead.
-// The arrow's two ends and the short pieces leaving / entering the boxes are never moved.
-const JOG_PX = 6;
-function withoutJogs(pts) {
-  if (!pts || pts.length < 4) return pts;
-  const horiz = (a, b) => Math.abs(a.y - b.y) < 0.5;
-  const vert = (a, b) => Math.abs(a.x - b.x) < 0.5;
-  // first merge extra points on a straight stretch (routing around boxes can leave them),
-  // so a whole stretch moves together
-  const merged = [{ ...pts[0] }];
-  for (let i = 1; i < pts.length - 1; i++) {
-    const a = merged[merged.length - 1], b = pts[i], c = pts[i + 1];
-    if (Math.hypot(b.x - a.x, b.y - a.y) < 0.01) continue;
-    if ((vert(a, b) && vert(b, c)) || (horiz(a, b) && horiz(b, c))) continue;
-    merged.push({ ...b });
-  }
-  merged.push({ ...pts[pts.length - 1] });
-  if (merged.length < 4) return merged;
-  let p = merged;
-  const n = p.length;
-  const dir = (a, b) => ({ x: Math.sign(Math.round(b.x - a.x)), y: Math.sign(Math.round(b.y - a.y)) });
-  const d0 = dir(p[0], p[1]), d1 = dir(p[n - 2], p[n - 1]);
-  // still a right-angled line whose first and last pieces leave / enter the boxes the same way
-  const valid = (q) => {
-    for (let k = 0; k + 1 < q.length; k++) if (!horiz(q[k], q[k + 1]) && !vert(q[k], q[k + 1])) return false;
-    const a = dir(q[0], q[1]), b = dir(q[q.length - 2], q[q.length - 1]);
-    return a.x === d0.x && a.y === d0.y && b.x === d1.x && b.y === d1.y
-      && Math.hypot(q[1].x - q[0].x, q[1].y - q[0].y) >= 4 && Math.hypot(q[q.length - 1].x - q[q.length - 2].x, q[q.length - 1].y - q[q.length - 2].y) >= 4;
-  };
-  for (let pass = 0; pass < 3; pass++) {
-    let changed = false;
-    for (let i = 1; i + 2 < n; i++) {
-      const a = p[i], b = p[i + 1];
-      const len = Math.hypot(b.x - a.x, b.y - a.y);
-      if (len === 0 || len >= JOG_PX) continue;
-      const kH = horiz(a, b) && vert(p[i - 1], a) && vert(b, p[i + 2]);
-      const kV = vert(a, b) && horiz(p[i - 1], a) && horiz(b, p[i + 2]);
-      if (!kH && !kV) continue;
-      const k = kH ? 'x' : 'y';
-      // move the later run onto the earlier one; if that breaks the line, the earlier onto the later
-      const tryMove = (idx, val) => {
-        const q = p.map(o => ({ ...o }));
-        idx.forEach(t => { q[t][k] = val; });
-        return idx.every(t => t > 0 && t < n - 1) && valid(q) ? q : null;
-      };
-      const q = tryMove([i + 1, i + 2], a[k]) || tryMove([i, i - 1], b[k]);
-      if (q) { p = q; changed = true; }
-    }
-    if (!changed) break;
-  }
-  // drop points that no longer bend the line
-  const out = [p[0]];
-  for (let i = 1; i < p.length - 1; i++) {
-    const a = out[out.length - 1], b = p[i], c = p[i + 1];
-    if (Math.hypot(b.x - a.x, b.y - a.y) < 0.01) continue;
-    if ((vert(a, b) && vert(b, c)) || (horiz(a, b) && horiz(b, c))) continue;
-    out.push(b);
-  }
-  out.push(p[p.length - 1]);
-  return out;
-}
-
 function pathPoints(from, to, sSide, eSide, via, sOff = 0, eOff = 0) {
-  const pts = pathPoints0(from, to, sSide, eSide, via, sOff, eOff);
-  return straightened(pts, from, to, sSide, eSide) || withoutJogs(pts);
-}
-
-function pathPoints0(from, to, sSide, eSide, via, sOff = 0, eOff = 0) {
   const s = anchor(from, sSide, sOff);
   const e = anchor(to, eSide, eOff);
   const sStub = stubPoint(s, sSide);
@@ -1877,11 +1735,7 @@ function trySlideBend(pts, hitIdx, hitBox, boxes, stubStart, stubEnd) {
   return tryNeighbor(hitIdx - 1, hitIdx, stubStart) || tryNeighbor(hitIdx + 2, hitIdx + 1, stubEnd);
 }
 
-// routing around boxes can leave a tiny step too: tidy the result the same way as pathPoints
-function avoidObstacles(pts, obstacles, protectEnds = false) {
-  return withoutJogs(avoidObstacles0(pts, obstacles, protectEnds));
-}
-function avoidObstacles0(points, obstacles, protectEnds = false) {
+function avoidObstacles(points, obstacles, protectEnds = false) {
   if (!obstacles || !obstacles.length || points.length < 2) return points;
   const boxes = obstacles.map(toBox);
   let pts = points.slice();
