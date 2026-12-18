@@ -58,13 +58,24 @@
   --panel-w: 400px;
 
   --ease: cubic-bezier(0.32, 0.72, 0, 1);
+  /* the app's SF fonts (shipped with the app: fonts/fontFaces.js), by role:
+       --font-text     titles and all normal text           SF Pro Text
+       --font-display  large headings                       SF Pro Display
+       --font-num      numbers (1, 2, 1.1, counts, box no.)  SF Compact Rounded
+       --font-shape    text inside diagram shapes            SF Compact (if installed), else SF Pro Text
+     Inter is the last resort if the files cannot load. */
+  --font-text: "MP SF Text", "SF Pro Text", -apple-system, 'Inter', BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+  --font-display: "MP SF Display", "SF Pro Display", var(--font-text);
+  --font-num: "MP SF Rounded", ui-rounded, "SF Pro Rounded", var(--font-text);
+  --font-shape: "SF Compact Text", "SF Compact", var(--font-text);
+  --font-ui: var(--font-text);
 }
 
 /* ---------- reset ---------- */
 * { box-sizing: border-box; margin: 0; padding: 0; }
 html, body, #root { height: 100%; }
 body {
-  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  font-family: var(--font-text);
   background: var(--bg);
   color: var(--text-primary);
   font-size: 14px;
@@ -767,6 +778,43 @@ top: 50px;
   stroke: var(--primary-darker); stroke-width: 2; filter: none;
 }
 
+/* 1.8.25 shapes with more than one layer (shapes/newShapes.js):
+   back = the sheets behind "Çoxlu sənəd", rim = the top of "Verilənlər bazası",
+   line = the guides of "Daxili yaddaş", bracket = "Qeyd mötərizəsi" (a line only) */
+.shape-back, .shape-rim { fill: var(--primary); stroke: #fff; stroke-width: 1.6; transition: fill 0.2s var(--ease); }
+.node.s-solid.svg-shape:hover .shape-back, .node.s-solid.svg-shape:hover .shape-rim { fill: var(--primary-hover); }
+.node.s-solid.svg-shape.selected .shape-back, .node.s-solid.svg-shape.selected .shape-rim { fill: var(--primary); }
+.node.s-stroke .shape-back, .node.s-dashed .shape-back,
+.node.s-stroke .shape-rim, .node.s-dashed .shape-rim { fill: var(--stroke-bg); stroke: var(--stroke-border); stroke-width: 2; }
+.node.s-stroke:hover .shape-back, .node.s-dashed:hover .shape-back,
+.node.s-stroke:hover .shape-rim, .node.s-dashed:hover .shape-rim { fill: var(--surface-soft); stroke: var(--primary); }
+.shape-line { fill: none; stroke: rgba(255,255,255,0.85); stroke-width: 1.6; }
+.node.s-stroke .shape-line, .node.s-dashed .shape-line { stroke: var(--stroke-border); stroke-width: 2; }
+.node.s-stroke:hover .shape-line, .node.s-dashed:hover .shape-line { stroke: var(--primary); }
+.shape-bracket { fill: none; stroke: var(--stroke-border); stroke-width: 2.5; stroke-linejoin: round; }
+.node:hover .shape-bracket { stroke: var(--primary); }
+.node.selected .shape-bracket { stroke: var(--primary-darker); }
+.node.annotation { text-align: left; justify-content: flex-start; padding-left: 16px; }
+.node.annotation .text { max-width: 86%; }
+/* text room inside the tapered 1.8.25 shapes (max-width % is of the node, unlike padding %) */
+.node.extract { flex-direction: column; justify-content: flex-end; align-items: center; gap: 7px; padding-bottom: 12px; }
+.node.extract .num { min-width: 0; }
+.node.extract .text { max-width: 56%; }
+.node.circle .text { max-width: 70%; }
+.node.offpage { align-items: flex-start; padding-top: 16px; }
+.node.offpage .text { max-width: 80%; }
+.node.display .text { max-width: 74%; }
+.node.documents .text { max-width: 74%; }
+.node.database { padding-top: 22px; }
+/* the slanted shapes: text stays inside the slanted sides (same widths nodeMeasure uses for height) */
+.node.parallelogram.svg-shape .text { max-width: 70%; overflow-wrap: anywhere; }
+.node.trapezoid.svg-shape .text { max-width: 66%; overflow-wrap: anywhere; }
+.node.preparation.svg-shape .text { max-width: 60%; overflow-wrap: anywhere; }
+/* Daxili yaddaş: keep the number and text right of / below the two guide lines (15% / 20%) */
+.node.storage { justify-content: flex-start; }
+.node.storage > .num { margin-left: calc(15% + 6px); }
+.node.storage > .num, .node.storage > .text { margin-top: 12px; }
+
 /* subprocess (alt-proses) — a rectangle with two inset vertical bars,
    drawn with plain CSS (no SVG needed) */
 .node.subprocess { border-radius: var(--r-sm); }
@@ -1317,10 +1365,17 @@ border-radius: var(--r-lg) var(--r-lg) 25px 25px;
 .diagram-row .num, .pdf-item .num { min-width: 44px; }
 
 /* drop-target highlight */
-.group-card.drag-over {
-  border-color: var(--primary);
-  box-shadow: 0 0 0 2px var(--primary), var(--sh-md);
+/* reordering: a line in the gap where the dragged row will land (not a frame around the
+   target, which reads as "put it inside"; that green frame is kept for drag-nest only) */
+.group-card.drag-over, .process-item.drag-over { position: relative; }
+.group-card.drag-over::before, .process-item.drag-over::before {
+  content: ''; position: absolute; left: 6px; right: 6px; height: 3px; border-radius: 3px;
+  background: var(--primary); pointer-events: none; z-index: 5;
 }
+.group-card.drag-over.drop-before::before { top: -8px; }
+.group-card.drag-over.drop-after::before { bottom: -8px; }
+.process-item.drag-over.drop-before::before { top: -6px; }
+.process-item.drag-over.drop-after::before { bottom: -6px; }
 .group-card.drag-nest {
   border-color: #16a34a;
   box-shadow: 0 0 0 2px #16a34a, var(--sh-md);
@@ -1357,11 +1412,7 @@ border-radius: var(--r-lg) var(--r-lg) 25px 25px;
 }
 .cancel-all-btn:hover { color: #b91c1c; border-color: #b91c1c; }
 .cancel-all-btn:disabled { opacity: 0.6; cursor: default; }
-.process-item.drag-over {
-  border-color: var(--primary);
-  box-shadow: 0 0 0 2px var(--primary);
-  transform: translateY(-1px);
-}
+
 
 /* segmented border-style toggle (Tam / Stroke / Kəsik) */
 .seg-toggle {
@@ -1681,6 +1732,13 @@ border-radius: var(--r-lg) var(--r-lg) 25px 25px;
   cursor: text;
 }
 .node.pill .node-text-edit { font-weight: 600; }
+/* the text box is above the shape's own picture on every shape (on SVG shapes - romb, document,
+   database, documents, extract ... - it was under the picture, so the text could not be seen) */
+.node .node-text-edit { position: relative; z-index: 4; }
+/* romb and extract stack the number over the text: there the box is only as tall as its text
+   (DiagramCanvas sets the height), not the whole shape */
+.node.svg-shape .node-text-edit { overflow: hidden; }
+.node.diamond .node-text-edit, .node.extract .node-text-edit { flex: 0 0 auto; width: 100%; }
 .node.editing-text { cursor: text; }
 .node .text { cursor: text; }
 
@@ -3586,16 +3644,23 @@ button.pdf-nofile-upload:hover {
 /* someone scrolled out of your view: only their name stays, at the edge */
 .pr-cursor.edge .pr-arrow { opacity: 0; }
 .pr-cursor.edge .pr-name { opacity: .85; }
-.pr-arrow { position: absolute; left: -2px; top: -2px; overflow: visible; filter: drop-shadow(0 1px 1.5px rgba(0, 0, 0, .35)); }
-.pr-arrow path { fill: var(--pc); stroke: #fff; stroke-width: 1.6; stroke-linejoin: round; }
+.pr-arrow {
+  /* identical to the live view pointer (.lw-stage .replayer-mouse): same shape, size, white edge and shadow */
+  position: absolute; left: -2px; top: -2px; display: block; width: 22px; height: 24px;
+  filter: drop-shadow(0 0 .7px #fff) drop-shadow(0 0 .7px #fff) drop-shadow(0 1px 2px rgba(0, 0, 0, .35));
+}
+.pr-arrow::before {
+  content: ''; position: absolute; left: 0; top: 0; width: 22px; height: 24px; background: var(--pc);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 22'%3E%3Cpath d='M2.4 1.8 L2.4 18.6 L7.8 13.6 L16.2 13.2 Z' stroke='black' stroke-width='2.4' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat 0 0 / contain;
+          mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 22'%3E%3Cpath d='M2.4 1.8 L2.4 18.6 L7.8 13.6 L16.2 13.2 Z' stroke='black' stroke-width='2.4' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat 0 0 / contain;
+}
 .pr-name {
-  position: absolute; left: 14px; top: 18px; white-space: nowrap;
-  padding: 5px 11px 5px 10px; border-radius: 5px 15px 15px 15px;
+  /* the same look as the live view's pointer: a round pill in the person's color */
+  position: absolute; left: 16px; top: 18px; white-space: nowrap;
+  padding: 3px 9px; border-radius: 999px;
   background: var(--pc); color: var(--pf);
-  border: 1.5px solid rgba(0, 0, 0, .14);
-  font-size: 12.5px; font-weight: 600; line-height: 1.2; letter-spacing: .005em;
-  box-shadow: 0 3px 12px rgba(0, 0, 0, .14);
-  box-shadow: 0 3px 14px color-mix(in srgb, var(--pc) 45%, transparent);
+  font-size: 12px; font-weight: 600; line-height: 1.25; letter-spacing: .005em;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, .18);
 }
 /* round initials (accounts list) */
 .pr-av {
@@ -3895,6 +3960,7 @@ body.lane-resizing, body.lane-resizing * { cursor: ns-resize !important; user-se
 .cam-shape:focus-visible { outline: none; box-shadow: var(--ring); }
 .cam-thumb { width: 100%; height: 44px; display: grid; place-items: center; }
 .cam-thumb img { max-width: 90%; max-height: 40px; object-fit: contain; pointer-events: none; }
+.cam-thumb .shape-tile { width: 54px; height: 34px; overflow: visible; pointer-events: none; }
 .cam-label { font-size: 11px; font-weight: 600; line-height: 1.2; text-align: center; color: var(--text-secondary); }
 
 /* edit-mode selection: the same square frame on rectangles, pills and romb
@@ -3906,6 +3972,8 @@ body.lane-resizing, body.lane-resizing * { cursor: ns-resize !important; user-se
 .node.editable.selected, .node.editable.multi-selected.box-shape {
   box-shadow: 0 12px 26px rgba(28,75,100,0.2); outline: none;
 }
+/* SVG shapes: no square shadow behind the picture (it showed around curved and pointed shapes) */
+.node.editable.svg-shape.selected, .node.editable.svg-shape.multi-selected, .node.svg-shape.editing-text { box-shadow: none; }
 .node.editable.multi-selected { outline: none; }
 .node.editable.svg-shape.selected::after, .node.editable.svg-shape.multi-selected::after { content: none; }
 
@@ -4031,3 +4099,316 @@ body.lane-resizing, body.lane-resizing * { cursor: ns-resize !important; user-se
 .dsw-empty { padding: 14px 10px; text-align: center; font-size: 12.5px; color: var(--text-muted); }
 .dsw-search input, .dsw-search input:focus { border: 0 !important; box-shadow: none !important; padding: 0 !important; height: auto; min-height: 0; background: transparent !important; }
 .dsw-search:focus-within { border-color: var(--primary); }
+
+/* live view: the notice names who watches (PresenceLayer) */
+.pr-watched b { font-weight: 600; color: var(--text-secondary); padding-left: 8px; border-left: 1px solid var(--border-soft); }
+/* someone asks to watch my screen: İcazə ver / Rədd et */
+.pr-asks { position: fixed; top: 76px; left: 50%; transform: translateX(-50%); z-index: 2147483000; display: flex; flex-direction: column; gap: 8px; pointer-events: auto; }
+.pr-ask {
+  display: flex; align-items: center; gap: 12px; min-width: 380px; max-width: calc(100vw - 32px);
+  padding: 12px 12px 12px 14px; border-radius: 14px; background: var(--surface, #fff);
+  border: 1px solid var(--border); box-shadow: 0 16px 40px rgba(20, 40, 70, .20), 0 2px 8px rgba(20, 40, 70, .08);
+  animation: prAskIn .18s var(--ease, ease);
+}
+@keyframes prAskIn { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
+.pr-ask-av { width: 34px; height: 34px; flex: none; border-radius: 50%; display: grid; place-items: center; background: var(--pc); color: #fff; font-weight: 700; font-size: 14px; }
+.pr-ask-txt { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 1px; font-size: 13px; color: var(--text-secondary); }
+.pr-ask-txt b { color: var(--text-primary); font-size: 13.5px; }
+.pr-ask button { border-radius: 9px; padding: 8px 12px; font-size: 13px; font-weight: 600; cursor: pointer; border: 1px solid var(--border); background: var(--surface, #fff); color: var(--text-primary); }
+.pr-ask button:hover { background: var(--bg-soft); }
+.pr-ask .pr-ask-yes { background: var(--primary); border-color: var(--primary); color: #fff; }
+.pr-ask .pr-ask-yes:hover { background: var(--primary-hover, var(--primary)); }
+
+/* live view: their pointer drawn like the panel's own cursors (their color + name), not rrweb's black arrow and purple blob */
+.lw-stage .replayer-mouse {
+  width: 22px; height: 24px; background: none !important; border: 0;
+  transform: scale(var(--lw-inv, 1)); transform-origin: 0 0;
+  transition: left .04s linear, top .04s linear;
+  filter: drop-shadow(0 0 .7px #fff) drop-shadow(0 0 .7px #fff) drop-shadow(0 1px 2px rgba(0, 0, 0, .35));
+}
+.lw-stage .replayer-mouse::before {
+  content: ''; position: absolute; left: 0; top: 0; width: 22px; height: 24px; background: var(--pc);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 22'%3E%3Cpath d='M2.4 1.8 L2.4 18.6 L7.8 13.6 L16.2 13.2 Z' stroke='black' stroke-width='2.4' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat 0 0 / contain;
+          mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 22'%3E%3Cpath d='M2.4 1.8 L2.4 18.6 L7.8 13.6 L16.2 13.2 Z' stroke='black' stroke-width='2.4' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat 0 0 / contain;
+}
+.lw-stage .replayer-mouse::after { display: none !important; }   /* no name in the live view: only that person is there */
+/* a click: a short ring in their color */
+.lw-stage .replayer-mouse.active::after { animation: none; }
+.lw-stage .replayer-mouse.active::before { animation: lwClick .35s ease-out 1; }
+@keyframes lwClick { 0% { filter: drop-shadow(0 0 0 var(--pc)); } 50% { filter: drop-shadow(0 0 6px var(--pc)); } 100% { filter: drop-shadow(0 0 0 transparent); } }
+.lw-stage .replayer-mouse-tail { display: none; }
+/* live view is watch-only: the replayed page never takes clicks or keyboard focus (Esc always closes) */
+.lw-stage iframe { pointer-events: none !important; }
+/* the watched person can end it */
+.pr-watched { pointer-events: auto; }
+.pr-watched-stop {
+  margin-left: 4px; padding: 4px 10px; border-radius: 999px; border: 1px solid rgba(220, 38, 38, .35);
+  background: rgba(220, 38, 38, .08); color: #b91c1c; font-size: 12px; font-weight: 600; cursor: pointer;
+}
+.pr-watched-stop:hover { background: rgba(220, 38, 38, .15); }
+.pr-watched { z-index: 1400; }
+/* update window: the test version card */
+.upd-test { border: 1px solid #f1d9a6; background: #fffaf0; border-radius: 12px; padding: 12px 14px; }
+.upd-test .upd-h { color: #9a6a12; }
+.upd-test-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 10px; }
+/* view mode: the empty canvas can be dragged with the left button; the hand shows only while dragging */
+body.canvas-panning, body.canvas-panning * { cursor: grabbing !important; user-select: none !important; }
+/* Space held over the diagram: a drag moves the view */
+body.canvas-space .diagram-canvas, body.canvas-space .diagram-canvas * { cursor: grab !important; }
+/* people on this page whose pointer cannot be shown: name tags at the top of the work area */
+.pr-here { position: fixed; top: 70px; left: 50%; transform: translateX(-50%); display: flex; gap: 6px; z-index: 60; pointer-events: none; }
+.pr-here .pr-here-tag { position: static; transform: none; opacity: .92; }
+.pr-here .pr-here-tag.can-watch { pointer-events: auto; cursor: pointer; }
+/* live view: the person left / it ended — a clear card over their dimmed last picture */
+.lw-end { position: absolute; inset: 0; z-index: 3; display: grid; place-items: center; background: rgba(240, 244, 247, .72); backdrop-filter: blur(2px); }
+.lw-end-card { display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 22px 28px; background: #fff; border-radius: 16px; box-shadow: 0 16px 40px rgba(28, 75, 100, .18); text-align: center; max-width: 380px; }
+.lw-end-card b { font-size: 16px; color: var(--text-primary); }
+.lw-end-card span { font-size: 12.5px; color: var(--text-muted); }
+.lw-end-icon { width: 46px; height: 46px; border-radius: 999px; display: grid; place-items: center; color: #fff; background: var(--pc); margin-bottom: 2px; }
+.lw-end-btn { margin-top: 6px; font: 600 13px Inter, sans-serif; padding: 8px 18px; border-radius: 999px; border: 0; background: var(--primary); color: #fff; cursor: pointer; }
+.lw-end-btn:hover { background: var(--primary-hover); }
+/* a page that crashed */
+.page-crashed { min-height: 60vh; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; padding: 24px; text-align: center; }
+.page-crashed b { font-size: 17px; color: var(--text-primary); }
+.page-crashed span { font-size: 13.5px; color: var(--text-muted); max-width: 420px; }
+.page-crashed button { margin-top: 6px; font: 600 13.5px Inter, sans-serif; padding: 9px 18px; border-radius: 999px; border: 0; background: var(--primary); color: #fff; cursor: pointer; }
+
+/* cursor messages (PresenceLayer): hover a name → "Mesaj yaz"; the text shows next to the sender's pointer */
+.pr-tag.can-talk, .pr-name.can-talk { pointer-events: auto; cursor: pointer; }
+.pr-peer {
+  position: fixed; z-index: 2147483001; pointer-events: auto;
+  background: var(--surface, #fff); border: 1px solid var(--border); border-radius: 12px;
+  box-shadow: 0 14px 34px rgba(20, 40, 70, .18), 0 2px 6px rgba(20, 40, 70, .08);
+  animation: prAskIn .14s var(--ease, ease);
+}
+.pr-peer.menu { padding: 4px; display: flex; flex-direction: column; min-width: 160px; }
+.pr-peer-item {
+  display: flex; align-items: center; gap: 8px; padding: 8px 10px; border: 0; border-radius: 8px;
+  background: transparent; color: var(--text-primary); font-size: 13px; font-weight: 550; cursor: pointer; text-align: left;
+}
+.pr-peer-item:hover { background: var(--bg-soft); }
+.pr-peer-item svg { color: var(--pc); }
+.pr-peer.write { width: 300px; padding: 10px; }
+.pr-peer-to { display: flex; align-items: center; gap: 7px; margin-bottom: 8px; font-size: 13px; }
+.pr-peer-to b { color: var(--text-primary); font-weight: 650; }
+.pr-peer-to small { color: var(--text-muted, var(--text-secondary)); font-size: 11.5px; }
+.pr-peer-to .pr-msg-x { margin-left: auto; }
+.pr-peer textarea, .pr-msg-reply textarea {
+  width: 100%; box-sizing: border-box; resize: none; border: 1px solid var(--border); border-radius: 9px;
+  padding: 7px 9px; font: inherit; font-size: 13px; line-height: 1.4; color: var(--text-primary); background: var(--surface, #fff);
+}
+.pr-peer textarea:focus, .pr-msg-reply textarea:focus { outline: none; border-color: var(--pc); box-shadow: 0 0 0 3px color-mix(in srgb, var(--pc) 22%, transparent); }
+.pr-peer-hint { font-size: 11px; color: var(--text-muted, var(--text-secondary)); margin-right: auto; }
+.pr-peer.sent { padding: 9px 14px; font-size: 13px; font-weight: 600; color: var(--pc); }
+
+.pr-msgs { position: fixed; z-index: 2147482990; display: flex; flex-direction: column; gap: 8px; pointer-events: auto; width: 316px; }
+.pr-msgs-at { transition: left 90ms linear, top 90ms linear; }
+.pr-msgs-stack { right: 18px; bottom: 18px; max-height: calc(100vh - 120px); overflow-y: auto; }
+.pr-msg {
+  background: var(--surface, #fff); border: 1px solid var(--border); border-left: 4px solid var(--pc); border-radius: 12px;
+  padding: 9px 10px 8px 11px; box-shadow: 0 14px 34px rgba(20, 40, 70, .18), 0 2px 6px rgba(20, 40, 70, .08);
+  animation: prAskIn .18s var(--ease, ease);
+}
+.pr-msg-head { display: flex; align-items: center; gap: 7px; font-size: 12.5px; }
+.pr-msg-head b { color: var(--text-primary); font-weight: 650; }
+.pr-msg-head small { color: var(--text-muted, var(--text-secondary)); font-size: 11.5px; }
+.pr-msg-head time { margin-left: auto; color: var(--text-muted, var(--text-secondary)); font-size: 11px; }
+.pr-msg-av { width: 22px; height: 22px; flex: none; border-radius: 50%; display: grid; place-items: center; background: var(--pc); color: var(--pf, #fff); font-size: 11px; font-weight: 700; }
+.pr-msg-x { display: grid; place-items: center; width: 22px; height: 22px; border: 0; border-radius: 6px; background: transparent; color: var(--text-secondary); cursor: pointer; }
+.pr-msg-x:hover { background: var(--bg-soft); color: var(--text-primary); }
+.pr-msg-quote { display: flex; gap: 5px; align-items: flex-start; margin: 6px 0 0; padding: 4px 7px; border-radius: 7px; background: var(--bg-soft); color: var(--text-secondary); font-size: 12px; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+.pr-msg-quote svg { flex: none; margin-top: 2px; }
+.pr-msg-text { margin: 6px 0 2px; font-size: 13.5px; line-height: 1.45; color: var(--text-primary); white-space: pre-wrap; word-break: break-word; }
+.pr-msg-actions { display: flex; align-items: center; justify-content: flex-end; gap: 6px; margin-top: 6px; }
+.pr-msg-ghost { border: 1px solid var(--border); background: transparent; border-radius: 999px; padding: 4px 11px; font-size: 12px; font-weight: 600; color: var(--text-primary); cursor: pointer; }
+.pr-msg-ghost:hover { background: var(--bg-soft); }
+.pr-msg-send { display: inline-flex; align-items: center; gap: 5px; border: 0; border-radius: 999px; padding: 5px 12px; font-size: 12px; font-weight: 650; background: var(--pc); color: var(--pf, #fff); cursor: pointer; }
+.pr-msg-send:disabled { opacity: .45; cursor: default; }
+.pr-msg-done { margin-right: auto; font-size: 11.5px; color: #1f7a45; font-weight: 600; }
+.pr-msg-err { margin-top: 5px; font-size: 12px; color: #b42318; }
+.pr-msg-reply { margin-top: 6px; }
+@media print { .pr-msgs, .pr-peer { display: none !important; } }
+/* "Şərh yaz" at the top of the diagram's right-click menu (pinned comments) */
+.canvas-add-menu .cam-comment {
+  display: flex; align-items: center; gap: 8px; width: 100%; margin: 0 0 8px; padding: 8px 10px;
+  border: 1px solid var(--border); border-radius: 10px; background: transparent;
+  color: var(--text-primary); font-size: 13px; font-weight: 600; cursor: pointer; text-align: left;
+}
+.canvas-add-menu .cam-comment:hover { background: var(--bg-soft); }
+
+/* folder rows (İş axışları, Normativ, Şablonlar, Vəzifə Təlimatları), 1.8.3 look:
+   a 30px number square with 5px corners, every square button the same 30px and
+   on one line, 10px between them, 16px from the card's right edge */
+.group-head { padding-right: 16px; gap: 10px; }
+.group-head .folder-no {
+  width: 30px; min-width: 30px; height: 30px; padding: 0; box-sizing: border-box;
+  border-radius: 5px; font-size: 15px; font-weight: 800; line-height: 1;
+}
+.group-head .group-count {
+  min-width: 30px; height: 30px; padding: 0 9px; box-sizing: border-box;
+  border-radius: 999px; font-size: 15px; font-weight: 700; line-height: 1;
+}
+.group-head .group-actions { gap: 4px; margin-left: 0; align-items: center; }   /* the four buttons: one group, 4 px apart */
+.group-head .group-act-btn { width: 30px; height: 30px; padding: 0; flex: none; box-sizing: border-box; }
+.group-head .group-act-btn.on { border-color: var(--primary); color: var(--primary); background: var(--surface-soft); }
+.group-head .gm-wrap { align-items: center; }
+.gm-menu.gm-add { min-width: 236px; }
+/* diagram / document rows: the number (1.1) has the folder number's size and corners: 30 px high, 5 px */
+.process-item .num { height: 30px; border-radius: 5px; font-size: 15px; box-sizing: border-box; }
+/* folder row buttons: same 5 px corner as the folder number (both 30 px, so the same G2 shape) */
+.group-head .group-act-btn { border-radius: 5px; }
+/* folder count (all four sections): just the number in the row, before the buttons;
+   no circle or background (the developer's own design, 1.8.13) */
+.group-head .group-count {
+  position: static; width: auto; min-width: 20px; height: 30px; padding: 0; box-sizing: border-box;
+  display: inline-flex; align-items: center; justify-content: center;
+  background: none; border: 0; box-shadow: none; border-radius: 0;
+  color: var(--primary-dark); opacity: .9; font-size: 14px; font-weight: 700; line-height: 1;
+}
+
+/* the status of a row for an İstifadəçi (viewer): the admin's status button, read only */
+.status-control.is-readonly .edit-chip { cursor: default; pointer-events: none; }
+
+/* fonts by role (see --font-text / --font-num / --font-shape) */
+.node, .node-text-edit { font-family: var(--font-shape); }
+.folder-no, .process-item .num, .group-head .group-count, .node .num { font-family: var(--font-num); font-synthesis: none; }
+h1, h2, .home-title, .wn-title { font-family: var(--font-display); }
+/* diagram / document rows: status button, pencil and archive are one group, 4 px apart
+   (the row's own gap is 14 px) */
+.process-item .row-status + .row-actions { margin-left: -10px; }
+
+/* developer: look at an older interface (bell panel) and the way back (bar on every page) */
+.upd-old { margin-top: 10px; border-top: 1px solid var(--border); padding-top: 8px; }
+.upd-old summary { cursor: pointer; font-size: 13px; font-weight: 650; color: var(--text-primary); list-style: none; display: flex; align-items: center; gap: 6px; }
+.upd-old summary::-webkit-details-marker { display: none; }
+.upd-old summary::before { content: '›'; display: inline-block; transition: transform .15s; color: var(--text-muted); }
+.upd-old[open] summary::before { transform: rotate(90deg); }
+.upd-old summary small { font-weight: 500; color: var(--text-muted); }
+.upd-old-list { display: flex; flex-direction: column; gap: 2px; max-height: 240px; overflow-y: auto; margin-top: 6px; }
+.upd-old-row { display: flex; align-items: center; gap: 10px; padding: 7px 9px; border: 0; border-radius: 8px; background: transparent; cursor: pointer; text-align: left; font-size: 13px; color: var(--text-primary); }
+.upd-old-row:hover:not(:disabled) { background: var(--bg-soft); }
+.upd-old-row b { font-weight: 700; min-width: 64px; }
+.upd-old-row span { color: var(--text-muted); font-size: 12px; flex: 1; }
+.upd-old-row em { font-style: normal; font-size: 11px; font-weight: 600; color: var(--primary); }
+.upd-old-row svg { color: var(--text-muted); }
+.upd-old-row:disabled { cursor: default; }
+.upd-old-row.on { background: var(--primary-soft); }
+.upd-preview {
+  position: fixed; left: 16px; bottom: 16px; z-index: 2147483004;   /* bottom left: the comments bar sits in the middle */
+  display: flex; align-items: center; gap: 10px; padding: 7px 8px 7px 14px;
+  background: #fff7e6; border: 1px solid #f1d39a; border-radius: 999px; color: #7a4b00; font-size: 13px;
+  box-shadow: 0 10px 28px rgba(20, 40, 70, .18);
+}
+.upd-preview b { font-weight: 700; }
+/* the page logo in the top bar's middle once it scrolls under the bar (Logo.jsx DockLogo) */
+/* same size and height as the diagram page's top-bar logo: 45px tall, 7px from the bar's top */
+.topbar .top-logo {
+  position: absolute; left: 50%; top: 7px; height: 45px; width: auto;
+  transform: translate(-50%, 8px); opacity: 0; pointer-events: none;
+  transition: opacity .2s var(--ease), transform .25s var(--ease);
+}
+.topbar .top-logo.on { opacity: 1; transform: translate(-50%, 0); }
+
+/* "Yeni qrup yarat" and "Diaqram yüklə" side by side (Home) */
+.create-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.create-row > .create-btn { margin: 0; min-width: 0; }
+@media (max-width: 640px) { .create-row { grid-template-columns: 1fr; } }
+
+/* ============================================================
+   Diagram editor bar, edit mode (design "Təklif: redaktə rejimi"): every control is the folder
+   row's button: 30 px, 5 px corners, thin border, white; hover = primary border and colour.
+   Groups 4 px apart, a thin divider between groups. View mode is not touched (.tb-edit only).
+   ============================================================ */
+.tb-sep { width: 1px; height: 18px; background: var(--border); margin: 0 6px; flex: none; }
+.topbar.tb-edit .top-right { gap: 4px; }
+.topbar.tb-edit .history-group { background: none; border: 0; padding: 0; margin: 0; gap: 4px; }
+.topbar.tb-edit :is(.hist-btn, .save-btn, .icon-btn.ai-trigger, .edit-chip),
+.admin-panel :is(.pill-tab, .pill-zoom-btn, .pill-zoom-pct) {
+  height: 30px; box-sizing: border-box; flex: none;
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  border: 1px solid var(--border); border-radius: 5px; background: var(--surface);
+  color: var(--text-secondary); font-size: 13px; font-weight: 600; line-height: 1;
+  transition: border-color .15s var(--ease), color .15s var(--ease), background .15s var(--ease);
+  transform: none;
+}
+.topbar.tb-edit :is(.hist-btn, .save-btn, .icon-btn.ai-trigger),
+.admin-panel .pill-zoom-btn { width: 30px; padding: 0; }
+.topbar.tb-edit .edit-chip, .admin-panel .pill-tab { padding: 0 10px; }
+.topbar.tb-edit :is(.hist-btn, .save-btn, .icon-btn.ai-trigger, .edit-chip):not(:disabled):not(.active):hover,
+.admin-panel :is(.pill-tab, .pill-zoom-btn, .pill-zoom-pct):hover {
+  border-color: var(--primary); color: var(--primary); background: var(--surface-soft);
+}
+.topbar.tb-edit .hist-btn:disabled { color: #c3cfd8; background: var(--surface); }
+.topbar.tb-edit .hist-btn:active:not(:disabled) { transform: none; }
+/* the save button keeps its colours: grey when saved, green while a change waits */
+.topbar.tb-edit .save-btn.waiting { color: #94a3b8; }
+.topbar.tb-edit .save-btn.saved { color: #16a34a; }
+/* "on" states: like an open folder button */
+.topbar.tb-edit .notif-bell.active { border-color: var(--primary); color: var(--primary); background: var(--surface-soft); }
+.topbar.tb-edit .icon-btn.ai-trigger.active { background: var(--primary); border-color: var(--primary); color: #fff; }
+/* the status stays its own colour; only its shape follows the others */
+.topbar.tb-edit .topbar-status .pill-chip { height: 30px; box-sizing: border-box; padding: 0 10px; border-radius: 5px; font-size: 13px; }
+
+/* editor row: the six sections as the same buttons, the open one "on", counts as plain numbers */
+.admin-panel .pill-row { gap: 4px; align-items: center; }
+.admin-panel .pill-row .tb-sep { margin: 0 4px; }
+.admin-panel .pill-tab.open { border-color: var(--primary); color: var(--primary); background: var(--surface-soft); }
+.admin-panel .pill-badge, .admin-panel .pill-tab:not(.open) .pill-badge {
+  min-width: 0; height: auto; padding: 0; border-radius: 0; background: none;
+  color: var(--text-muted); font-size: 12px; font-weight: 700; font-variant-numeric: tabular-nums;
+}
+.admin-panel .pill-tab.open .pill-badge { color: var(--primary); }
+.admin-panel .pill-zoom { height: 30px; padding: 0; gap: 4px; border: 0; border-radius: 0; background: none; }
+.admin-panel .pill-zoom-range { width: 110px; margin: 0 4px; }
+.admin-panel .pill-zoom-pct { min-width: 52px; padding: 0 8px; color: var(--text-secondary); font-size: 12.5px; font-variant-numeric: tabular-nums; }
+
+/* The four section pages: the topbar's icon buttons (search, ALM-AI, open/close all) and each row's
+   buttons (status, pencil, archive, view, download...) are the folder row's button:
+   30 px, 5 px corners, thin border, white; hover = primary border and colour. */
+.topbar.tb-list .top-right .icon-btn,
+.process-item .action-btn,
+.process-item .row-status .status-control > .pill-chip {
+  height: 30px; box-sizing: border-box; border: 1px solid var(--border); border-radius: 5px;
+  background: var(--surface); color: var(--text-secondary);
+  transition: border-color .15s var(--ease), color .15s var(--ease), background .15s var(--ease);
+}
+.topbar.tb-list .top-right .icon-btn { width: 30px; padding: 0; }
+.process-item .action-btn { min-width: 30px; padding: 0 9px; justify-content: center; font-size: 12.5px; }
+.process-item .action-btn:not(:has(span)) { width: 30px; padding: 0; }
+.process-item .row-status .status-control > .pill-chip { padding: 0 10px; font-size: 13px; }
+.topbar.tb-list .top-right .icon-btn:not(.active):hover,
+.process-item .action-btn:hover:not(:disabled),
+.process-item .row-status .status-control:not(.is-readonly) > .pill-chip:hover {
+  border-color: var(--primary); color: var(--primary); background: var(--surface-soft);
+}
+.topbar.tb-list .top-right .icon-btn.ai-trigger.active { background: var(--primary); border-color: var(--primary); color: #fff; }
+.process-item .action-btn.confirm-yes { border-color: var(--danger, #dc2626); color: var(--danger, #dc2626); }
+
+/* Zoom (editor row and view mode): one 30 px box, 5 px corners, −, slider, + and the percentage inside */
+.admin-panel .pill-zoom, .zoom-slider {
+  height: 30px; box-sizing: border-box; padding: 0 2px; gap: 2px;
+  border: 1px solid var(--border); border-radius: 5px; background: var(--surface);
+}
+.zoom-slider { box-shadow: 0 4px 14px rgba(28, 75, 100, .08); backdrop-filter: none; -webkit-backdrop-filter: none; }
+.admin-panel .pill-zoom .pill-zoom-btn, .zoom-slider .zoom-btn {
+  width: 24px; height: 24px; padding: 0; border: 0; border-radius: 4px; background: none;
+  display: grid; place-items: center; color: var(--text-secondary);
+}
+.admin-panel .pill-zoom .pill-zoom-pct, .zoom-slider .zoom-pct {
+  height: 24px; min-width: 44px; padding: 0 6px; border: 0; border-radius: 4px; background: none;
+  margin-left: 2px; color: var(--text-secondary); font-size: 12.5px; font-weight: 700; font-variant-numeric: tabular-nums;
+}
+.admin-panel .pill-zoom :is(.pill-zoom-btn, .pill-zoom-pct):hover, .zoom-slider :is(.zoom-btn, .zoom-pct):hover {
+  background: var(--surface-soft); color: var(--primary);
+}
+.admin-panel .pill-zoom .pill-zoom-range, .zoom-slider .zoom-range { width: 110px; margin: 0 4px; }
+/* view mode: "Tam en" on (Klassik) is an "on" button like an open folder's */
+.topbar.tb-edit .edit-chip.active { border-color: var(--primary); color: var(--primary); background: var(--surface-soft); }
+
+/* (1.8.37) selection frame 4px OUTSIDE the box: drawn on the box edge it had the same colour as a
+   solid ("Tam") box and could not be seen; the corner handles sit on the frame's corners */
+.node .sel-frame { inset: -4px; }
+.node .resize-handle.nw { left: -4px; top: -4px; }
+.node .resize-handle.se { left: calc(100% + 4px); top: calc(100% + 4px); }
+.node .resize-handle.ne { left: calc(100% + 4px); top: -4px; }
+.node .resize-handle.sw { left: -4px; top: calc(100% + 4px); }

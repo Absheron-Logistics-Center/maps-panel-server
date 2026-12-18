@@ -1,4 +1,5 @@
 import './env.js'; // MUST be first: loads .env before any other module reads process.env
+import { noteClientTime } from './services/clock.js'; // the right time even when the server clock is wrong
 import path from 'path';
 import fs from 'fs';
 import { fileURLToPath } from 'url';
@@ -21,6 +22,7 @@ import { VERSIONS_DIR, indexFor } from './services/uiVersions.js';
 import usersRouter from './routes/users.js';
 import presenceRouter, { presenceStream } from './routes/presence.js';
 import activityRouter from './routes/activity.js';
+import commentsRouter from './routes/comments.js';
 import { markBootDone } from './services/updater.js';
 import { diagnose as diagnoseMongo, status as storeStatus, startBackgroundSync } from './services/store.js';
 import { ensureLayout } from './services/migrate.js';
@@ -28,6 +30,8 @@ import { startBackgroundLearning } from './services/aiLearn.js';
 import { startBrain } from './services/aiBrain.js';
 
 const app = express();
+// each browser's clock is one sample for services/clock.js
+app.use((req, _res, next) => { try { noteClientTime(req); } catch { /* never blocks a request */ } next(); });
 const PORT = process.env.PORT || 4000;
 const isVercel = !!(process.env.VERCEL === '1' || process.env.VERCEL_ENV || process.env.NOW_REGION);
 
@@ -163,6 +167,7 @@ app.use([mount('/api/sheets'), mount('/sheets')], requireAuth, sheetSection, she
 app.use([mount('/api/ai'), mount('/ai')], requireAuth, aiRouter);
 app.use([mount('/api/system'), mount('/system')], requireAuth, systemRouter);
 app.use([mount('/api/users'), mount('/users')], requireAuth, usersRouter);
+app.use([mount('/api/comments'), mount('/comments')], requireAuth, commentsRouter);
 app.use([mount('/api/ui'), mount('/ui-version')], requireAuth, uiRouter);
 
 // SELF-HOSTED FRONTEND — Vercel builds+serves the frontend separately
@@ -186,6 +191,12 @@ if (process.env.SERVE_FRONTEND === '1') {
     // from the user's own choice); without it, the newest one
     const m = /(?:^|;\s*)mp_ui=([^;]+)/.exec(req.headers.cookie || '');
     res.setHeader('Cache-Control', 'no-store');
+    // ".../?ui=reset": the way back from any old interface (even one without a "back" button):
+    // the newest interface is served and it moves this user's record to itself
+    if (req.query && req.query.ui === 'reset') {
+      res.setHeader('Set-Cookie', 'mp_ui=; Path=/; Max-Age=0; SameSite=Lax');
+      return res.sendFile(indexFor(null));
+    }
     res.sendFile(indexFor(m ? decodeURIComponent(m[1]) : null));
   });
 }

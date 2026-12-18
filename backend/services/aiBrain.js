@@ -115,6 +115,12 @@ async function learnStructure() {
   const home = (await getFile(homePath('diagrams')).catch(() => null))?.content || { groups: [], processes: [] };
   const groups = Array.isArray(home.groups) ? home.groups : [];
   const procs = (Array.isArray(home.processes) ? home.processes : []).filter(p => p && p.status !== 'cancelled');
+  // archived / deleted diagrams leave the memory; one taken back out of the archive is read again
+  const liveIds = new Set((Array.isArray(home.processes) ? home.processes : []).filter(Boolean).map(p => String(p.id)));
+  for (const rec of index.values()) {
+    if (!liveIds.has(String(rec.id)) && !rec.removed) { rec.removed = true; await saveRecord(rec); log(`#${rec.id} arxivdədir / silinib: yaddaşdan çıxdı`); }
+    else if (liveIds.has(String(rec.id)) && rec.removed) { pendingIds.add(String(rec.id)); schedule(); }
+  }
   const kids = pid => groups.filter(g => pidOf(g) === pid);
   const byDiagram = {};
   const walk = (pid, prefix, trail) => kids(pid).map((g, i) => {
@@ -185,7 +191,11 @@ async function saveRecord(rec) {
 
 async function learnDiagram(id, why = 'dəyişiklik') {
   const key = String(id);
-  const raw = (await getFile(diagramPath(id)).catch(() => null))?.content || null;
+  // a diagram that is not on the list (archived / deleted) is gone for Gemini, even though its
+  // file is kept for the Arxiv page
+  const home = (await getFile(homePath('diagrams')).catch(() => null))?.content || {};
+  const isLive = (home.processes || []).some(p => String(p.id) === key);
+  const raw = isLive ? (await getFile(diagramPath(id)).catch(() => null))?.content || null : null;
   const rec = index.get(key);
   if (!raw) {
     if (rec && !rec.removed) { rec.removed = true; await saveRecord(rec); log(`#${id} silinib/arxivdədir`); }
@@ -295,7 +305,7 @@ async function brainAsk(system, messages, { timeoutMs = 180000 } = {}) {
   lastCallAt = Date.now();
   state.calls++; saveState();
   const out = await askLLM({ system, messages, thinking: 'low', signal: AbortSignal.timeout(Math.min(timeoutMs, 180000)) });
-  recordUsage({ user: 'ALM-AI (fon)', ok: true, provider: out.provider, model: out.model, tokensIn: out.tokensIn, tokensOut: out.tokensOut, attempts: out.attempts || [] }).catch(() => {});
+  recordUsage({ user: 'Gemini (fon)', ok: true, provider: out.provider, model: out.model, tokensIn: out.tokensIn, tokensOut: out.tokensOut, attempts: out.attempts || [] }).catch(() => {});
   return out;
 }
 /* ------------------------------------------------------------------ */

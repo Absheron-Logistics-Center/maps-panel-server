@@ -1,3 +1,5 @@
+import ErrorBoundary from './components/ErrorBoundary.jsx';
+import { SelfCheckAuto } from './selfcheck/SelfCheck.jsx';
 import { useState, useEffect, useRef } from 'react';
 import { api, getToken, setToken, logActivityLogout } from './api/client.js';
 
@@ -10,9 +12,11 @@ import TemplateList from './components/pdfs/TemplateList.jsx';
 import JobList from './components/pdfs/JobList.jsx';
 import SheetsPage from './components/SheetsPage.jsx';
 import EditorBar from './components/EditorBar.jsx';
-import { syncMyInterface, AutoUpdater } from './components/UpdateCenter.jsx';
+import { syncMyInterface, AutoUpdater, PreviewBar } from './components/UpdateCenter.jsx';
 import PresenceLayer from './components/PresenceLayer.jsx';
+import CommentsLayer from './comments/CommentsLayer.jsx';
 import { AiProvider } from './components/ai/AiHost.jsx';
+import './components/sidePanel/dialogs.css';
 import WelcomeSplash from './components/WelcomeSplash.jsx';
 import WhatsNew, { shouldShowWhatsNew } from './components/WhatsNew.jsx';
 import { ChangePasswordModal } from './components/AccountsCenter.jsx';
@@ -347,6 +351,7 @@ export default function App() {
           onBack={backToHub}
           onOpenSheets={() => openSheets('diagrams')}
           focusProcessId={lastOpenedProcessId}
+          onSwitchHub={pickSection}
         />
       );
     }
@@ -369,6 +374,7 @@ export default function App() {
           onBack={backToHub}
           onLogout={onLogout}
           onOpenSheets={() => openSheets('pdfs')}
+          onSwitchHub={pickSection}
           focusItemId={pdfsFocusId}
         />
       );
@@ -380,6 +386,7 @@ export default function App() {
           onBack={backToHub}
           onLogout={onLogout}
           onOpenSheets={() => openSheets('templates')}
+          onSwitchHub={pickSection}
           focusItemId={templatesFocusId}
         />
       );
@@ -391,6 +398,7 @@ export default function App() {
           onBack={backToHub}
           onLogout={onLogout}
           onOpenSheets={() => openSheets('jobs')}
+          onSwitchHub={pickSection}
           focusItemId={jobsFocusId}
         />
       );
@@ -420,20 +428,42 @@ export default function App() {
       )}
       <AiProvider enabled={user?.role === 'admin' && view !== 'login'}>
       {user?.role === 'editor_2' && <EditorBar onLogout={onLogout} />}
-      {renderView()}
+      {/* a crash on a page shows a short message with a reload button instead of a blank screen */}
+      <ErrorBoundary resetKey={`${view}|${processId ?? ''}|${sheetsKind ?? ''}`} fallback={<PageCrashed />}>
+        {renderView()}
+      </ErrorBoundary>
       {user && view !== 'login' && (
         <PresenceLayer
           page={pathForView(view, { processId, sheetsKind })}
           me={user}
         />
       )}
+      {/* pinned comments: admins, editors and the developer; an İstifadəçi (viewer) sees only the ones that name them */}
+      {user && view !== 'login' && !user.mustChange && (
+        <CommentsLayer page={pathForView(view, { processId, sheetsKind })} me={user} />
+      )}
       {user?.mustChange && (
         <ChangePasswordModal forced onDone={() => setUser(u => ({ ...u, mustChange: false }))} onLogout={onLogout} />
       )}
       {user && view !== 'login' && <AutoUpdater />}
+      {/* the developer looking at an older interface: the way back */}
+      {user && view !== 'login' && <PreviewBar />}
+      {/* the developer's self-check of a newly installed version (runs by itself once per version) */}
+      {user?.dev && view !== 'login' && <SelfCheckAuto />}
       {user && view !== 'login' && <PlaceholderPens />}
       {welcome && <WelcomeSplash name={welcome} onDone={() => setWelcome(null)} />}
       </AiProvider>
     </LabelsProvider>
+  );
+}
+
+// shown instead of a page that crashed (the console has the details)
+function PageCrashed() {
+  return (
+    <div className="page-crashed" role="alert">
+      <b>Bu səhifədə xəta baş verdi</b>
+      <span>Məlumatlarınız yerindədir. Səhifəni yeniləyin; təkrarlanarsa, developer-ə bildirin.</span>
+      <button type="button" onClick={() => window.location.reload()}>Səhifəni yenilə</button>
+    </div>
   );
 }

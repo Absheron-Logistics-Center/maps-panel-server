@@ -8,9 +8,10 @@
 import { useEffect, useMemo, useState, useCallback } from 'react';
 import { createPortal } from 'react-dom';
 import { X, ChevronLeft, ChevronRight, Sparkles } from 'lucide-react';
-import switcherImg from '../assets/whatsnew/switcher.jpg';
+import shapesImg from '../assets/whatsnew/shapes.jpg';
+import hubbarImg from '../assets/whatsnew/hubbar.jpg';
 
-const TOUR_ID = 'v1.8';
+const TOUR_ID = 'v1.8.25';
 const KEY = u => `mp-whatsnew:${u || 'anon'}`;
 
 // who: 'all' | 'admin' (admins and the developer) | a function(role) => bool
@@ -18,11 +19,18 @@ const KEY = u => `mp-whatsnew:${u || 'anon'}`;
 // accounts never see it (the pictures show the admin screen they do not have).
 const PAGES = [
   {
-    id: 'switcher',
-    img: switcherImg,
+    id: 'shapes',
+    img: shapesImg,
     who: 'admin',
-    title: 'Qovluğun iş axışları arasında keçid',
-    text: 'Diaqramın adının yanındakı oxa basın: həmin qovluğun bütün iş axışları nömrələri ilə açılır. Birinə basıb dərhal keçin, geri qayıdıb yenidən seçmək lazım deyil.'
+    title: 'Doqquz yeni forma və yeni yan panellər',
+    text: 'Proseslər panelində doqquz yeni forma var: Dairə (istinad), Başqa səhifəyə, Verilənlər bazası, Çoxlu sənəd, Ekran, Dövr həddi, Qeyd mötərizəsi, Çıxarış və Daxili yaddaş. Hamısı Tam, Stroke və Kəsik ola bilər. Redaktə rejimindəki yan panellər (Başlıq, Rəng seçimi, Sütunlar, Proseslər, Oxlar, Paylaş) də yeni görünüşdədir: hər şey əvvəlki kimi işləyir.'
+  },
+  {
+    id: 'hubbar',
+    img: hubbarImg,
+    who: 'admin',
+    title: 'Bölmələr arasında birbaşa keçid',
+    text: 'Dörd bölmənin yuxarı zolağının ortasında İş Axışları, Normativ Sənədlər, Şablonlar və Vəzifə Təlimatları var: birinə basın, ana səhifəyə qayıtmadan o bölməyə keçin. Axtarış sahəsi həmişə açıqdır, yazmağa başlayın.'
   }
 ];
 

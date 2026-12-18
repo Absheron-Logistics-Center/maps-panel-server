@@ -1,0 +1,744 @@
+{
+  "id": "chat-mxsxznb3-x",
+  "title": "Sistem imkanları",
+  "view": "İş axışları",
+  "createdAt": 1797552683878,
+  "createdBy": "developer",
+  "updatedAt": 1797556600514,
+  "updatedBy": "developer",
+  "tokensIn": 117723,
+  "tokensOut": 4429,
+  "messages": [
+    {
+      "id": "u-mxsy48x8-y",
+      "role": "user",
+      "content": "Nə edə bilərsən?",
+      "at": 1797595785260
+    },
+    {
+      "id": "a-mxsy48x8-z",
+      "role": "assistant",
+      "content": "Salam! Map-Panel sistemində sizə aşağıdakı işlərdə kömək edə bilərəm:\n\n- **Qovluqlar:** Yeni qovluqlar yaratmaq, adlarını dəyişmək, yerlərini köçürmək və ya arxivləmək.\n- **Diaqramlar:** Sıfırdan və ya göndərdiyiniz PDF/şəkil/sənəd əsasında iş axını diaqramı qurmaq, mövcud diaqramları birləşdirmək, adını dəyişmək, başqa qovluğa köçürmək.\n- **Redaktə:** Açıq diaqramda yeni addımlar, panellər və oxlar əlavə etmək, mətnləri yeniləmək, qarışıq oxları səliqəyə salmaq.\n- **Yükləmə və sənəd:** Qovluqları və ya diaqramları PDF, Visio, Excel, Word formatında yükləmək, həmçinin mövcud iş axınları əsasında rəsmi Word proses sənədi hazırlamaq.\n- **Hesabat:** İş axınlarının hesabat cədvəlində sətirləri yeniləmək, filtrləmək, arxivləmək və Excel-ə çıxarmaq.\n\nNə etmək istəyirsiniz?",
+      "thought": "",
+      "failovers": [],
+      "at": 1797595785260,
+      "progress": {
+        "planDone": true
+      },
+      "ask": null,
+      "actions": [],
+      "actionsState": null,
+      "attachmentNotes": null,
+      "title": "Sistem imkanları",
+      "meta": {
+        "provider": "gemini",
+        "model": "gemini-4-hydrogen",
+        "tokensIn": 42804,
+        "tokensOut": 498,
+        "truncated": false,
+        "attempts": [
+          {
+            "provider": "gemini",
+            "model": "gemini-3.5-flash",
+            "ok": false,
+            "error": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.",
+            "status": 503
+          },
+          {
+            "provider": "gemini",
+            "model": "gemini-4-argon",
+            "ok": false,
+            "error": "This model models/gemini-4-argon is no longer available to new users. Please update your code to use models/gemini-4-carbon for the latest features and improvements. We recommend you to use the Interactions API (https://aistudio.google.com/docs/get-started).",
+            "status": 404
+          },
+          {
+            "provider": "gemini",
+            "model": "gemini-4-carbon",
+            "ok": false,
+            "error": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \n* Quota exceeded for metric: generativelanguage.goo",
+            "status": 429
+          },
+          {
+            "provider": "gemini",
+            "model": "gemini-4-hydrogen",
+            "ok": true
+          }
+        ],
+        "usage": {
+          "day": "2026-12-18",
+          "requestsToday": 5,
+          "requestsThisMinute": 0,
+          "tokensIn": 52457,
+          "tokensOut": 2466,
+          "errors": 3,
+          "failovers": 3,
+          "byModel": {
+            "gemini:gemini-3.5-flash": 2,
+            "gemini:gemini-4-argon": 1,
+            "gemini:gemini-4-carbon": 1,
+            "gemini:gemini-4-hydrogen": 1
+          },
+          "lastAt": 1797552637911,
+          "instanceStartedAt": 1797549615021
+        },
+        "limits": {
+          "rpm": 15,
+          "rpd": 1500,
+          "tpm": 1000000
+        },
+        "read": [],
+        "numbers": {},
+        "examples": [],
+        "lessonSaved": null,
+        "lint": null,
+        "selfChecks": 0
+      },
+      "lesson": null,
+      "isCheck": false,
+      "resultCheck": false
+    },
+    {
+      "id": "u-mxsy7mz8-11",
+      "role": "user",
+      "content": "Risklərə nəzarət və monitorinq şöbəsi haqqinda diagram yarat ve 15 qrupu n icinne at",
+      "at": 1797595943444
+    },
+    {
+      "id": "a-mxsy7mz8-12",
+      "role": "assistant",
+      "content": "Hazırdır, \"Risklərə nəzarət və monitorinq şöbəsi\" üçün nümunə iş axını diaqramı yaradıldı və 15 nömrəli \"Risklərə nəzarət və monitorinq şöbəsi\" qovluğuna əlavə edildi.",
+      "thought": "",
+      "failovers": [],
+      "at": 1797595943444,
+      "progress": {
+        "planDone": true
+      },
+      "ask": null,
+      "actions": [
+        {
+          "type": "create_diagram",
+          "title": "Risklərə nəzarət və monitorinq prosesi",
+          "subtitle": "RNM-PRC-001",
+          "groupId": 15,
+          "lanes": [
+            {
+              "label": "Biznes Sahəsi / Departament"
+            },
+            {
+              "label": "Risklərə nəzarət və monitorinq şöbəsi"
+            },
+            {
+              "label": "Rəhbərlik"
+            }
+          ],
+          "nodes": [
+            {
+              "id": "1",
+              "lane": 1,
+              "col": 0,
+              "row": 0,
+              "shape": "pill",
+              "style": "solid",
+              "text": "Risk müraciətinin və ya potensial riskin müəyyən olunması"
+            },
+            {
+              "id": "2",
+              "lane": 2,
+              "col": 1,
+              "row": 0,
+              "shape": "rect",
+              "style": "solid",
+              "text": "Məlumatların toplanması və risk göstəricilərinin təhlili"
+            },
+            {
+              "id": "3",
+              "lane": 2,
+              "col": 2,
+              "row": 0,
+              "shape": "diamond",
+              "style": "solid",
+              "text": "Kritik risk aşkar olundu?"
+            },
+            {
+              "id": "4",
+              "lane": 2,
+              "col": 3,
+              "row": 0,
+              "shape": "rect",
+              "style": "stroke",
+              "text": "Cari monitorinq planına daxil edilməsi və izləmə"
+            },
+            {
+              "id": "5",
+              "lane": 3,
+              "col": 3,
+              "row": 0,
+              "shape": "rect",
+              "style": "solid",
+              "text": "Təcili tədbirlər planının rəhbərliyə təqdim edilməsi"
+            },
+            {
+              "id": "6",
+              "lane": 3,
+              "col": 4,
+              "row": 0,
+              "shape": "rect",
+              "style": "stroke",
+              "text": "Tədbirlər planının təsdiqlənməsi və icraya yönəldilməsi"
+            },
+            {
+              "id": "7",
+              "lane": 2,
+              "col": 5,
+              "row": 0,
+              "shape": "pill",
+              "style": "solid",
+              "text": "Monitorinq hesabatının arxivləşdirilməsi və tamamlanması"
+            }
+          ],
+          "edges": [
+            {
+              "from": "1",
+              "to": "2",
+              "s": "right",
+              "e": "left",
+              "dashed": false,
+              "label": ""
+            },
+            {
+              "from": "2",
+              "to": "3",
+              "s": "right",
+              "e": "left",
+              "dashed": false,
+              "label": ""
+            },
+            {
+              "from": "3",
+              "to": "4",
+              "s": "right",
+              "e": "left",
+              "dashed": false,
+              "label": "Xeyr"
+            },
+            {
+              "from": "3",
+              "to": "5",
+              "s": "bottom",
+              "e": "top",
+              "dashed": false,
+              "label": "Bəli"
+            },
+            {
+              "from": "4",
+              "to": "7",
+              "s": "right",
+              "e": "left",
+              "dashed": false,
+              "label": ""
+            },
+            {
+              "from": "5",
+              "to": "6",
+              "s": "right",
+              "e": "left",
+              "dashed": false,
+              "label": ""
+            },
+            {
+              "from": "6",
+              "to": "7",
+              "s": "left",
+              "e": "right",
+              "dashed": false,
+              "label": ""
+            }
+          ]
+        }
+      ],
+      "actionsState": "done",
+      "attachmentNotes": null,
+      "title": null,
+      "meta": {
+        "provider": "gemini",
+        "model": "gemini-3.5-flash",
+        "tokensIn": 44028,
+        "tokensOut": 1076,
+        "truncated": false,
+        "attempts": [
+          {
+            "provider": "gemini",
+            "model": "gemini-3.5-flash",
+            "ok": true
+          }
+        ],
+        "usage": {
+          "day": "2026-12-18",
+          "requestsToday": 6,
+          "requestsThisMinute": 1,
+          "tokensIn": 96485,
+          "tokensOut": 3542,
+          "errors": 3,
+          "failovers": 3,
+          "byModel": {
+            "gemini:gemini-3.5-flash": 3,
+            "gemini:gemini-4-argon": 1,
+            "gemini:gemini-4-carbon": 1,
+            "gemini:gemini-4-hydrogen": 1
+          },
+          "lastAt": 1797552731865,
+          "instanceStartedAt": 1797549615021
+        },
+        "limits": {
+          "rpm": 15,
+          "rpd": 1500,
+          "tpm": 1000000
+        },
+        "read": [],
+        "numbers": {},
+        "examples": [],
+        "lessonSaved": null,
+        "lint": null,
+        "selfChecks": 0
+      },
+      "lesson": null,
+      "isCheck": false,
+      "resultCheck": false,
+      "actionsRan": 1
+    },
+    {
+      "id": "s-mxsy8pkq-13",
+      "role": "system",
+      "content": "Diaqram yaradıldı: \"Risklərə nəzarət və monitorinq prosesi\", \"Risklərə nəzarət və monitorinq şöbəsi\" qovluğunda, 7 node, 7 əlaqə",
+      "at": 1797595993466
+    },
+    {
+      "id": "u-mxsy90f7-14",
+      "role": "user",
+      "content": "make more compelse it just 7 node maoke mroe compexx one",
+      "at": 1797596007523
+    },
+    {
+      "id": "a-mxsy90f7-15",
+      "role": "assistant",
+      "content": "Hazırdır, prosesi daha detallı və hərtərəfli etdim: risklərin identifikasiyası, ilkin və dərin qiymətləndirmə, risk reyestrinin tərtibi, mitiqasiya tədbirlərinin seçilməsi, KRI (Əsas Risk Göstəriciləri) monitorinqi və rəhbərliyə dövri hesabatlılıq mərhələlərini əlavə etdim (cəmi 14 addım).",
+      "thought": "**Expanding the Risk Diagram**\n\nI am now addressing the request to make the current risk monitoring diagram significantly more complex, expanding beyond its existing seven nodes to build a more comprehensive and intricate structural representation.\n\n**Drafting Complex Diagram Structure**\n\nI am constructing a detailed SPEC format containing multiple lanes, decision branches, and iterative monitoring steps across various departments to fully map out the expanded risk control process.\n\n",
+      "failovers": [],
+      "at": 1797596007523,
+      "progress": {
+        "planDone": true
+      },
+      "ask": null,
+      "actions": [
+        {
+          "type": "generate_diagram",
+          "lanes": [
+            {
+              "label": "Biznes Sahəsi / Departament"
+            },
+            {
+              "label": "Risklərə nəzarət və monitorinq şöbəsi"
+            },
+            {
+              "label": "Rəhbərlik / Risk Komitəsi"
+            }
+          ],
+          "nodes": [
+            {
+              "id": 1,
+              "lane": 1,
+              "col": 0,
+              "row": 0,
+              "shape": "pill",
+              "style": "solid",
+              "text": "Potensial risk hadisəsinin və ya kənarlaşmanın müəyyən edilməsi",
+              "general": [
+                "Gündəlik fəaliyyət zamanı yaranan risklər və ya audit nəticələri üzrə bildiriş"
+              ],
+              "risks": []
+            },
+            {
+              "id": 2,
+              "lane": 1,
+              "col": 1,
+              "row": 0,
+              "shape": "rect",
+              "style": "solid",
+              "text": "İlkin risk bildiriş formasının doldurulub şöbəyə göndərilməsi",
+              "general": [
+                "Standart forma üzrə riskin xarakteri və təsir sahəsi qeyd olunur"
+              ],
+              "risks": []
+            },
+            {
+              "id": 3,
+              "lane": 2,
+              "col": 2,
+              "row": 0,
+              "shape": "rect",
+              "style": "solid",
+              "text": "Məlumatların qəbulu və risk reyestri üzrə ilkin yoxlama",
+              "general": [
+                "Mövcud risk reyestri ilə uyğunluğun və təkrarlanmanın yoxlanılması"
+              ],
+              "risks": []
+            },
+            {
+              "id": 4,
+              "lane": 2,
+              "col": 3,
+              "row": 0,
+              "shape": "rect",
+              "style": "solid",
+              "text": "Kəmiyyət və keyfiyyət risk təhlilinin aparılması",
+              "general": [
+                "Ehtimal və təsir matrisi üzrə risk dərəcəsinin (Score) hesablanması"
+              ],
+              "risks": []
+            },
+            {
+              "id": 5,
+              "lane": 2,
+              "col": 4,
+              "row": 0,
+              "shape": "diamond",
+              "style": "solid",
+              "text": "Risk dərəcəsi məqbul səviyyədədir?",
+              "general": [],
+              "risks": []
+            },
+            {
+              "id": 6,
+              "lane": 2,
+              "col": 5,
+              "row": 1,
+              "shape": "rect",
+              "style": "stroke",
+              "text": "Riskin qəbul edilməsi və dövri KRI monitorinqinə daxil edilməsi",
+              "general": [
+                "Aşağı dərəcəli risklər monitorinq siyahısına daxil edilərək izlənilir"
+              ],
+              "risks": []
+            },
+            {
+              "id": 7,
+              "lane": 2,
+              "col": 5,
+              "row": 0,
+              "shape": "rect",
+              "style": "solid",
+              "text": "Riskin azaldılması (mitiqasiya) üzrə tədbirlər planının hazırlanması",
+              "general": [
+                "Risk sahibi ilə birgə qabaqlayıcı tədbirlər və cavabdeh şəxslər təyin olunur"
+              ],
+              "risks": []
+            },
+            {
+              "id": 8,
+              "lane": 2,
+              "col": 6,
+              "row": 0,
+              "shape": "diamond",
+              "style": "solid",
+              "text": "Kritik / strateji risk kateqoriyasına aiddir?",
+              "general": [],
+              "risks": []
+            },
+            {
+              "id": 9,
+              "lane": 3,
+              "col": 7,
+              "row": 0,
+              "shape": "rect",
+              "style": "solid",
+              "text": "Tədbirlər planının Rəhbərlik / Risk Komitəsinə təqdim olunması",
+              "general": [
+                "Böyük maliyyə və ya reputasiya riskləri üzrə rəsmi müzakirə tələbi"
+              ],
+              "risks": []
+            },
+            {
+              "id": 10,
+              "lane": 3,
+              "col": 8,
+              "row": 0,
+              "shape": "diamond",
+              "style": "solid",
+              "text": "Plan və büdcə təsdiqləndi?",
+              "general": [],
+              "risks": []
+            },
+            {
+              "id": 11,
+              "lane": 2,
+              "col": 8,
+              "row": 1,
+              "shape": "rect",
+              "style": "stroke",
+              "text": "Tədbirlər planına yenidən baxılması və düzəlişlərin edilməsi",
+              "general": [
+                "Rəhbərliyin rəy və qeydləri nəzərə alınaraq tədbirlər yenilənir"
+              ],
+              "risks": []
+            },
+            {
+              "id": 12,
+              "lane": 1,
+              "col": 9,
+              "row": 0,
+              "shape": "rect",
+              "style": "solid",
+              "text": "Təsdiqlənmiş qabaqlayıcı tədbirlərin icrası",
+              "general": [
+                "Müvafiq biznes bölməsi tərəfindən fəaliyyət planının tətbiqi"
+              ],
+              "risks": []
+            },
+            {
+              "id": 13,
+              "lane": 2,
+              "col": 10,
+              "row": 0,
+              "shape": "rect",
+              "style": "solid",
+              "text": "İcra effektivliyinin monitorinqi və yekun risk hesabatının tərtibi",
+              "general": [
+                "Tədbirlərin nəticəsi qiymətləndirilir və risk reyestri yenilənir"
+              ],
+              "risks": []
+            },
+            {
+              "id": 14,
+              "lane": 2,
+              "col": 11,
+              "row": 0,
+              "shape": "pill",
+              "style": "solid",
+              "text": "Hesabatın arxivləşdirilməsi və dövri izləmənin bağlanması",
+              "general": [],
+              "risks": []
+            }
+          ],
+          "edges": [
+            {
+              "from": 1,
+              "to": 2,
+              "s": "right",
+              "e": "left",
+              "dashed": false,
+              "label": ""
+            },
+            {
+              "from": 2,
+              "to": 3,
+              "s": "bottom",
+              "e": "top",
+              "dashed": false,
+              "label": ""
+            },
+            {
+              "from": 3,
+              "to": 4,
+              "s": "right",
+              "e": "left",
+              "dashed": false,
+              "label": ""
+            },
+            {
+              "from": 4,
+              "to": 5,
+              "s": "right",
+              "e": "left",
+              "dashed": false,
+              "label": ""
+            },
+            {
+              "from": 5,
+              "to": 6,
+              "s": "bottom",
+              "e": "left",
+              "dashed": false,
+              "label": "Bəli (Aşağı)"
+            },
+            {
+              "from": 5,
+              "to": 7,
+              "s": "right",
+              "e": "left",
+              "dashed": false,
+              "label": "Xeyr (Orta/Yüksək)"
+            },
+            {
+              "from": 6,
+              "to": 13,
+              "s": "right",
+              "e": "bottom",
+              "dashed": true,
+              "label": "Dövri izləmə"
+            },
+            {
+              "from": 7,
+              "to": 8,
+              "s": "right",
+              "e": "left",
+              "dashed": false,
+              "label": ""
+            },
+            {
+              "from": 8,
+              "to": 12,
+              "s": "bottom",
+              "e": "left",
+              "dashed": false,
+              "label": "Xeyr (Daxili həll)"
+            },
+            {
+              "from": 8,
+              "to": 9,
+              "s": "bottom",
+              "e": "top",
+              "dashed": false,
+              "label": "Bəli (Kritik)"
+            },
+            {
+              "from": 9,
+              "to": 10,
+              "s": "right",
+              "e": "left",
+              "dashed": false,
+              "label": ""
+            },
+            {
+              "from": 10,
+              "to": 11,
+              "s": "bottom",
+              "e": "right",
+              "dashed": false,
+              "label": "Xeyr"
+            },
+            {
+              "from": 11,
+              "to": 7,
+              "s": "left",
+              "e": "bottom",
+              "dashed": false,
+              "label": "Düzəliş"
+            },
+            {
+              "from": 10,
+              "to": 12,
+              "s": "right",
+              "e": "bottom",
+              "dashed": false,
+              "label": "Bəli"
+            },
+            {
+              "from": 12,
+              "to": 13,
+              "s": "bottom",
+              "e": "top",
+              "dashed": false,
+              "label": ""
+            },
+            {
+              "from": 13,
+              "to": 14,
+              "s": "right",
+              "e": "left",
+              "dashed": false,
+              "label": ""
+            }
+          ]
+        },
+        {
+          "type": "save"
+        }
+      ],
+      "actionsState": "cancelled",
+      "attachmentNotes": null,
+      "title": null,
+      "meta": {
+        "provider": "gemini",
+        "model": "gemini-3.8-flash",
+        "tokensIn": 30891,
+        "tokensOut": 2855,
+        "truncated": false,
+        "attempts": [
+          {
+            "provider": "gemini",
+            "model": "gemini-3.5-flash",
+            "ok": false,
+            "error": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \n* Quota exceeded for metric: generativelanguage.goo",
+            "status": 429
+          },
+          {
+            "provider": "gemini",
+            "model": "gemini-4-argon",
+            "ok": false,
+            "error": "This model models/gemini-4-argon is no longer available to new users. Please update your code to use models/gemini-4-carbon for the latest features and improvements. We recommend you to use the Interactions API (https://aistudio.google.com/docs/get-started).",
+            "status": 404
+          },
+          {
+            "provider": "gemini",
+            "model": "gemini-4-carbon",
+            "ok": false,
+            "error": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \n* Quota exceeded for metric: generativelanguage.goo",
+            "status": 429
+          },
+          {
+            "provider": "gemini",
+            "model": "gemini-4-hydrogen",
+            "ok": false,
+            "error": "gemini-4-hydrogen: cavab gecikdi (timeout)",
+            "status": null
+          },
+          {
+            "provider": "gemini",
+            "model": "gemini-4-neon",
+            "ok": false,
+            "error": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \n* Quota exceeded for metric: generativelanguage.goo",
+            "status": 429
+          },
+          {
+            "provider": "gemini",
+            "model": "gemini-3.8-flash",
+            "ok": true
+          }
+        ],
+        "usage": {
+          "day": "2026-12-18",
+          "requestsToday": 16,
+          "requestsThisMinute": 0,
+          "tokensIn": 127376,
+          "tokensOut": 6397,
+          "errors": 11,
+          "failovers": 11,
+          "byModel": {
+            "gemini:gemini-3.5-flash": 5,
+            "gemini:gemini-4-argon": 3,
+            "gemini:gemini-4-carbon": 3,
+            "gemini:gemini-4-hydrogen": 3,
+            "gemini:gemini-4-neon": 1,
+            "gemini:gemini-3.8-flash": 1
+          },
+          "lastAt": 1797552977896,
+          "instanceStartedAt": 1797549615021
+        },
+        "limits": {
+          "rpm": 15,
+          "rpd": 1500,
+          "tpm": 1000000
+        },
+        "read": [],
+        "numbers": {},
+        "examples": [],
+        "lessonSaved": null,
+        "lint": null,
+        "selfChecks": 0
+      },
+      "lesson": null,
+      "isCheck": false,
+      "resultCheck": false
+    }
+  ]
+}

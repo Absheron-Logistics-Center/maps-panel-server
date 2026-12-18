@@ -238,6 +238,33 @@ export const readStatus = () => readJson(STATUS, { state: 'idle' });
 export const readHistory = () => readJson(HISTORY, []);
 
 let running = null;   // the install/rollback in progress (this process)
+// Claimed BEFORE the first await: checking `running` and setting it only after reading the zip let
+// two clicks (or two requests) both pass, and two installs then built into the same folder at once
+// (1.8.30 on Windows: EPERM while one vite emptied the folder the other was writing).
+let claimed = false;
+const LOCK = path.join(UPD, 'lock.json');
+const alive = (pid) => { try { process.kill(pid, 0); return true; } catch (e) { return e.code === 'EPERM'; } };
+/** One install / rollback at a time, also across processes (a second server started on the same folder). */
+function claim(busyText) {
+  if (running || claimed) throw httpErr(409, busyText);
+  try {
+    fss.mkdirSync(UPD, { recursive: true });
+    try {
+      const old = JSON.parse(fss.readFileSync(LOCK, 'utf8'));
+      const fresh = old && Date.now() - Date.parse(old.at) < 30 * 60 * 1000;
+      if (fresh && old.pid !== process.pid && alive(old.pid)) throw httpErr(409, `${busyText} (başqa server prosesi: ${old.pid})`);
+    } catch (e) { if (e.status === 409) throw e; /* no lock / unreadable lock: free */ }
+    fss.writeFileSync(LOCK, JSON.stringify({ pid: process.pid, at: new Date().toISOString() }));
+  } catch (e) { if (e.status === 409) throw e; /* lock file is only a guard */ }
+  claimed = true;
+}
+function release() {
+  claimed = false;
+  try {
+    const old = JSON.parse(fss.readFileSync(LOCK, 'utf8'));
+    if (old.pid === process.pid) fss.rmSync(LOCK, { force: true });
+  } catch { /* none */ }
+}
 let status = null;
 async function setStatus(patch) {
   status = { ...(status || {}), ...patch, updatedAt: new Date().toISOString() };
@@ -356,19 +383,35 @@ async function buildFrontend(plan) {
     await npm(['install', '--no-audit', '--no-fund'], fe, 'Frontend paketləri');
   }
   const base = `${(process.env.BASE_PATH || '').replace(/\/+$/, '')}/ui/${plan.version}/`;
-  const tmp = path.join(fe, 'versions-next', plan.version);
-  await fs.rm(path.join(fe, 'versions-next'), { recursive: true, force: true });
+  // a folder of its own for every build: nothing else can be emptying or writing it
+  // builds that died half way (an older updater's failed build) are cleared once they are an hour old
+  try {
+    for (const d of await fs.readdir(path.join(fe, 'versions-next'))) {
+      const st = await fs.stat(path.join(fe, 'versions-next', d)).catch(() => null);
+      if (st && Date.now() - st.mtimeMs > 60 * 60 * 1000) await fs.rm(path.join(fe, 'versions-next', d), { recursive: true, force: true }).catch(() => {});
+    }
+  } catch { /* no folder yet */ }
+  const dirName = `${plan.version}-${Date.now().toString(36)}`;
+  const tmp = path.join(fe, 'versions-next', dirName);
+  await fs.rm(tmp, { recursive: true, force: true });
   // vite also reads the server's frontend/.env.production.local (VITE_API_URL …)
-  await npm(['run', 'build', '--', '--outDir', `versions-next/${plan.version}`, '--emptyOutDir', '--base', base], fe, 'Frontend qurulması');
+  await npm(['run', 'build', '--', '--outDir', `versions-next/${dirName}`, '--emptyOutDir', '--base', base], fe, 'Frontend qurulması');
   if (!fss.existsSync(path.join(tmp, 'index.html'))) throw new Error('Frontend qurulmadı: index.html yoxdur.');
+  // a new interface starts as a TEST version: only the developer gets it until "Yayımla"
   await writeJson(path.join(tmp, 'ui-version.json'), {
-    version: plan.version, date: plan.date, title: plan.title, notes: plan.notes || [], builtAt: new Date().toISOString()
+    version: plan.version, date: plan.date, title: plan.title, notes: plan.notes || [], builtAt: new Date().toISOString(),
+    draft: plan.publish ? undefined : true
   });
   const dest = versionDir(plan.version);
   await fs.mkdir(path.dirname(dest), { recursive: true });
   await fs.rm(dest, { recursive: true, force: true });
   if (!(await renameRetry(tmp, dest))) await copyDir(tmp, dest);
-  await fs.rm(path.join(fe, 'versions-next'), { recursive: true, force: true });
+  await fs.rm(tmp, { recursive: true, force: true }).catch(() => {});
+  // leftovers of older builds (a failed one, an older updater): only when nothing else is building
+  try {
+    const left = await fs.readdir(path.join(fe, 'versions-next'));
+    if (!left.length) await fs.rm(path.join(fe, 'versions-next'), { recursive: true, force: true });
+  } catch { /* none */ }
   pruneUi();
 }
 
@@ -383,7 +426,13 @@ function requestRestart(reason) {
 /* ------------------------------------------------------------------ */
 export async function startInstall(user) {
   if (isVercel) throw httpErr(400, 'Vercel-də yeniləmə GitHub push ilə olur.');
-  if (running) throw httpErr(409, 'Yeniləmə artıq gedir.');
+  claim('Yeniləmə artıq gedir.');
+  try {
+    return await beginInstall(user);
+  } catch (e) { if (!running) release(); throw e; }
+}
+
+async function beginInstall(user) {
   const plan = await readPending();
   if (!plan || !fss.existsSync(PENDING_ZIP)) throw httpErr(400, 'Quraşdırılacaq yeniləmə yoxdur. Əvvəlcə faylı yükləyin.');
   const zip = await fs.readFile(PENDING_ZIP);
@@ -404,7 +453,7 @@ export async function startInstall(user) {
     steps, log: '', error: null, startedAt: new Date().toISOString(), finishedAt: null,
     needs: fresh.needs
   });
-  running = doInstall(fresh, files, user).finally(() => { running = null; });
+  running = doInstall(fresh, files, user).finally(() => { running = null; release(); });
   return status;
 }
 
@@ -526,7 +575,13 @@ async function restoreBackup(backupDir) {
 /* ------------------------------------------------------------------ */
 export async function startRollback(user) {
   if (isVercel) throw httpErr(400, 'Vercel-də geri qaytarma GitHub ilə olur.');
-  if (running) throw httpErr(409, 'Başqa əməliyyat gedir.');
+  claim('Başqa əməliyyat gedir.');
+  try {
+    return await beginRollback(user);
+  } catch (e) { if (!running) release(); throw e; }
+}
+
+async function beginRollback(user) {
   const hist = await readHistory();
   const last = hist.find(h => !h.rolledBack && h.backup);
   if (!last) throw httpErr(400, 'Geri qaytarmaq üçün quraşdırılmış yeniləmə yoxdur.');
@@ -572,11 +627,11 @@ export async function startRollback(user) {
       if (cur) await step(cur.key, 'failed');
       await setStatus({ state: 'failed', error: e.message, finishedAt: new Date().toISOString() });
     }
-  })().finally(() => { running = null; });
+  })().finally(() => { running = null; release(); });
   return status;
 }
 
-export function isRunning() { return !!running; }
+export function isRunning() { return !!running || claimed; }
 
 function httpErr(status, message) {
   const e = new Error(message);

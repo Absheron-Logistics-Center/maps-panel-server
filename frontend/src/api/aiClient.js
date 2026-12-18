@@ -170,6 +170,8 @@ export const aiApi = {
   chatStream: (messages, context, opts = {}) =>
     chatStream({ messages, context, model: opts.model, thinking: opts.thinking, chatId: opts.chatId }, opts),
   limits: () => request('GET', '/api/ai/limits'),
+  // ALM-AI checks a diagram converted from a Visio / JSON / Excel file (import/aiAssist.js)
+  importCheck: (draft, image, opts = {}) => request('POST', '/api/ai/import-check', { draft, image, model: opts.model }, { signal: opts.signal }),
   // live check of every provider key on THIS deployment (Vercel or server)
   diag: () => request('GET', '/api/ai/diag'),
   models: (fresh = false) => request('GET', `/api/ai/models${fresh ? '?fresh=1' : ''}`),

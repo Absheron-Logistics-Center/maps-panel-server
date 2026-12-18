@@ -1,5 +1,30 @@
 [
   {
+    "id": "l-mxs7fn7w",
+    "text": "Budaqlanan və kəsişən oxlar olduqda relayout tətbiq edərək addımların sütun/sıra nizamını bərpa etmək daha yaxşı nəticə verir.",
+    "by": "developer",
+    "chatId": "chat-mxswttut-0",
+    "at": 1797550967372,
+    "count": 2,
+    "lastAt": 1797551003409
+  },
+  {
+    "id": "l-mxr8oyye",
+    "text": "Bütün addımlar və data blokları tam daxil edilməlidir.",
+    "by": "developer",
+    "chatId": "chat-mxn0wr8r-0",
+    "at": 1797492615927,
+    "count": 1
+  },
+  {
+    "id": "l-mxr8o98d",
+    "text": "Qovluq yaratarkən və ya diaqram əlavə edərkən mütləq context-dəki mövcud 'id'-lərdən istifadə etməliyəm.",
+    "by": "developer",
+    "chatId": "chat-mxn0wr8r-0",
+    "at": 1797492582589,
+    "count": 1
+  },
+  {
     "id": "l-mx4lr7zl",
     "text": "Tək bir Word sənədinə (create_word_doc) 3-dən çox diaqram daxil edildikdə sistem məhdudiyyətinə görə dövrə düşmə, sənədləri məntiqi qruplara bölməyi təklif et.",
     "by": "developer",
@@ -81,7 +106,8 @@
     "by": "admin_2",
     "chatId": "chat-mw0ct3vl-0",
     "at": 1794312685532,
-    "count": 1
+    "count": 2,
+    "lastAt": 1797464835153
   },
   {
     "id": "l-mwajcb5z",

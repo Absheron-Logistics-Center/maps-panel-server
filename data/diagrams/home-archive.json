@@ -318,6 +318,171 @@
       "status": "Müzakirədədir",
       "groupName": "Tırpark və Minik avtomobillərinin dayanacağı şöbəsi",
       "archivedAt": "2026-11-26T20:14:29.329Z"
+    },
+    {
+      "id": 156,
+      "title": "Mal çıxışı əməliyyatları",
+      "subtitle": "001",
+      "groupId": 24,
+      "groupName": "Abşeron Express MMC",
+      "archivedAt": "2026-12-15T13:42:42.967Z"
+    },
+    {
+      "id": 164,
+      "title": "Title",
+      "subtitle": "",
+      "groupId": 33,
+      "groupName": "Testing",
+      "archivedAt": "2026-12-16T06:09:16.134Z"
+    },
+    {
+      "id": 165,
+      "title": "Title",
+      "subtitle": "",
+      "groupId": 33,
+      "groupName": "Testing",
+      "archivedAt": "2026-12-16T06:09:16.134Z"
+    },
+    {
+      "id": 158,
+      "title": "Title",
+      "subtitle": "",
+      "groupId": null,
+      "groupName": "",
+      "archivedAt": "2026-12-16T18:50:45.090Z",
+      "note": "Datadan bərpa edildi"
+    },
+    {
+      "id": 159,
+      "title": "Title",
+      "subtitle": "",
+      "groupId": null,
+      "groupName": "",
+      "archivedAt": "2026-12-16T18:50:45.155Z",
+      "note": "Datadan bərpa edildi"
+    },
+    {
+      "id": 160,
+      "title": "Title",
+      "subtitle": "",
+      "groupId": null,
+      "groupName": "",
+      "archivedAt": "2026-12-16T18:50:45.221Z",
+      "note": "Datadan bərpa edildi"
+    },
+    {
+      "id": 157,
+      "title": "Beynəlxalq daşıma çərçivəsində idxal əməliyyatlarına dair daxil olmuş müştəri sorğularının emalı və icrasına dair iş axını",
+      "subtitle": "",
+      "groupId": null,
+      "groupName": "",
+      "archivedAt": "2026-12-17T00:34:09.010Z",
+      "note": "Datadan bərpa edildi"
+    },
+    {
+      "id": 161,
+      "title": "Beynəlxalq yükdaşıma çərçivəsində ixrac əməliyyatlarına dair daxil olmuş müştəri sorğularının emalı və icrasına dair iş axını",
+      "subtitle": "",
+      "groupId": null,
+      "groupName": "",
+      "archivedAt": "2026-12-17T00:34:09.081Z",
+      "note": "Datadan bərpa edildi"
+    },
+    {
+      "id": 162,
+      "title": "Title",
+      "subtitle": "",
+      "groupId": null,
+      "groupName": "",
+      "archivedAt": "2026-12-17T00:34:09.152Z",
+      "note": "Datadan bərpa edildi"
+    },
+    {
+      "id": 163,
+      "title": "Title",
+      "subtitle": "",
+      "groupId": null,
+      "groupName": "",
+      "archivedAt": "2026-12-17T00:34:09.220Z",
+      "note": "Datadan bərpa edildi"
+    },
+    {
+      "id": 172,
+      "title": "Yeni iş axışı",
+      "subtitle": "ALC-IMS-PRC-DDD-001",
+      "groupId": 5,
+      "groupName": "Daxili daşımalar departamenti",
+      "archivedAt": "2026-12-17T17:59:30.644Z"
+    },
+    {
+      "id": 177,
+      "title": "Beynəlxalq yükdaşıma çərçivəsində ixrac əməliyyatlarına dair daxil olmuş müştəri sorğularının emalı və icrasına dair iş axını",
+      "subtitle": "",
+      "groupId": 5,
+      "groupName": "Daxili daşımalar departamenti",
+      "archivedAt": "2026-12-18T00:07:46.405Z"
+    },
+    {
+      "id": 178,
+      "title": "Risklərə nəzarət və monitorinq prosesi",
+      "subtitle": "RNM-PRC-001",
+      "groupId": 15,
+      "groupName": "Risklərə nəzarət və monitorinq şöbəsi",
+      "archivedAt": "2026-12-18T00:19:17.076Z"
+    },
+    {
+      "id": 169,
+      "title": "Beynəlxalq daşıma çərçivəsində idxal əməliyyatlarına dair daxil olmuş müştəri sorğularının emalı və icrasına dair iş axını (yeni)",
+      "subtitle": "ALC-IMS-PRC-IMP-001",
+      "groupId": null,
+      "groupName": "",
+      "archivedAt": "2026-12-18T01:15:59.200Z",
+      "note": "Datadan bərpa edildi"
+    },
+    {
+      "id": 171,
+      "title": "Beynəlxalq daşıma çərçivəsində idxal əməliyyatlarına dair daxil olmuş müştəri sorğularının emalı və icrasına dair iş axını (yeni)",
+      "subtitle": "ALC-IMS-PRC-IMP-001",
+      "groupId": null,
+      "groupName": "",
+      "archivedAt": "2026-12-18T01:15:59.266Z",
+      "note": "Datadan bərpa edildi"
+    },
+    {
+      "id": 173,
+      "title": "Beynəlxalq daşıma çərçivəsində idxal əməliyyatlarına dair daxil olmuş müştəri sorğularının emalı və icrasına dair iş axını (yeni)",
+      "subtitle": "",
+      "groupId": null,
+      "groupName": "",
+      "archivedAt": "2026-12-18T01:15:59.332Z",
+      "note": "Datadan bərpa edildi"
+    },
+    {
+      "id": 174,
+      "title": "Beynəlxalq yükdaşıma çərçivəsində ixrac əməliyyatlarına dair daxil olmuş müştəri sorğularının emalı və icrasına dair iş axını",
+      "subtitle": "",
+      "groupId": null,
+      "groupName": "",
+      "archivedAt": "2026-12-18T01:15:59.399Z",
+      "note": "Datadan bərpa edildi"
+    },
+    {
+      "id": 175,
+      "title": "Beynəlxalq yükdaşıma çərçivəsində ixrac əməliyyatlarına dair daxil olmuş müştəri sorğularının emalı və icrasına dair iş axını",
+      "subtitle": "",
+      "groupId": null,
+      "groupName": "",
+      "archivedAt": "2026-12-18T01:15:59.466Z",
+      "note": "Datadan bərpa edildi"
+    },
+    {
+      "id": 176,
+      "title": "Beynəlxalq yükdaşıma çərçivəsində ixrac əməliyyatlarına dair daxil olmuş müştəri sorğularının emalı və icrasına dair iş axını",
+      "subtitle": "",
+      "groupId": null,
+      "groupName": "",
+      "archivedAt": "2026-12-18T01:15:59.533Z",
+      "note": "Datadan bərpa edildi"
     }
   ]
 }

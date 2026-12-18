@@ -1,0 +1,73 @@
+{
+  "date": "2026-12-16",
+  "username": "namig",
+  "minutes": 66,
+  "pages": {
+    "diagrams": 32,
+    "diagram": 32,
+    "diagrams-hesabat": 2
+  },
+  "sessions": [
+    {
+      "start": "2026-12-16T07:41:11.597Z",
+      "end": "2026-12-16T07:44:03.627Z"
+    },
+    {
+      "start": "2026-12-16T11:41:03.475Z",
+      "end": "2026-12-16T11:59:03.453Z"
+    },
+    {
+      "start": "2026-12-16T12:06:03.507Z",
+      "end": "2026-12-16T12:12:03.421Z"
+    },
+    {
+      "start": "2026-12-16T12:28:07.287Z",
+      "end": "2026-12-16T12:44:22.101Z"
+    },
+    {
+      "start": "2026-12-16T14:08:27.728Z",
+      "end": "2026-12-16T14:37:25.301Z"
+    }
+  ],
+  "events": [
+    {
+      "t": "2026-12-16T07:42:03.941Z",
+      "type": "open",
+      "ip": "172.25.49.65",
+      "device": "Chrome, Windows"
+    },
+    {
+      "t": "2026-12-16T12:31:56.532Z",
+      "type": "close",
+      "ip": "172.25.49.65",
+      "device": "Chrome, Windows"
+    },
+    {
+      "t": "2026-12-16T12:36:34.771Z",
+      "type": "open",
+      "ip": "172.25.50.95",
+      "device": "Chrome, Windows"
+    },
+    {
+      "t": "2026-12-16T14:01:33.044Z",
+      "type": "close",
+      "ip": "172.25.50.95",
+      "device": "Chrome, Windows"
+    },
+    {
+      "t": "2026-12-16T14:07:41.272Z",
+      "type": "open",
+      "ip": "172.25.50.95",
+      "device": "Chrome, Windows"
+    },
+    {
+      "t": "2026-12-16T14:39:08.935Z",
+      "type": "close",
+      "ip": "172.25.50.95",
+      "device": "Chrome, Windows"
+    }
+  ],
+  "lastMinute": 29957197,
+  "name": "Namig Naghiyev",
+  "role": "admin"
+}

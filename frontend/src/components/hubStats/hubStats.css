@@ -1,0 +1,18 @@
+/* HubStats.jsx: (i) at the bottom left of the four section pages, numbers as plain mono text */
+.hub-stats { position: fixed; left: 22px; bottom: 20px; z-index: 40; }
+.hs-i {
+  display: grid; place-items: center; width: 22px; height: 22px; padding: 0; border: 0; border-radius: 50%;
+  background: none; color: var(--primary-darker, #1f4456); cursor: default; opacity: .8;
+}
+.hs-i:hover, .hs-i:focus-visible { opacity: 1; }
+.hs-text {
+  position: absolute; left: 2px; bottom: 30px;
+  font-family: "MP SF Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 10px; line-height: 1.32; white-space: pre; color: #5b7484;
+  pointer-events: none;
+}
+.hs-block + .hs-block { margin-top: 1.32em; }
+.hs-title { color: #0f2733; }
+/* "ə" is not in SF Mono: one character wide, like every other letter */
+.hs-ch { display: inline-block; width: 1ch; text-align: center; }
+@media print { .hub-stats { display: none; } }

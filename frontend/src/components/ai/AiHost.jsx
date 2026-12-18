@@ -12,6 +12,7 @@
 // wrong screen).
 import { createContext, useCallback, useContext, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import AiSidebar from './AiSidebar.jsx';
+import LiveStage from './live/LiveStage.jsx';
 
 const AiCtx = createContext(null);
 const NOOP = { open: false, setOpen: () => {}, toggle: () => {}, busy: false, register: () => {}, unregister: () => {}, bump: () => {} };
@@ -47,6 +48,7 @@ export function AiProvider({ enabled, children }) {
   return (
     <AiCtx.Provider value={value}>
       {children}
+      {enabled && <LiveStage />}
       {enabled && (
         <AiSidebar
           open={open}

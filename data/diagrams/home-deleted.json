@@ -383,6 +383,193 @@
       "groupName": "Maliyyə departamenti",
       "archivedAt": "2026-11-12T08:56:52.653Z",
       "deletedAt": "2026-11-12T08:57:02.925Z"
+    },
+    {
+      "id": 157,
+      "title": "Beynəlxalq daşıma çərçivəsində idxal əməliyyatlarına dair daxil olmuş müştəri sorğularının emalı və icrasına dair iş axını",
+      "subtitle": "",
+      "groupId": 1,
+      "groupName": "Anbar logistikası şöbəsi",
+      "archivedAt": "2026-12-16T06:05:55.177Z",
+      "deletedAt": "2026-12-16T06:05:55.602Z"
+    },
+    {
+      "id": 158,
+      "title": "Title",
+      "subtitle": "",
+      "groupId": 1,
+      "groupName": "Anbar logistikası şöbəsi",
+      "archivedAt": "2026-12-16T06:05:56.555Z",
+      "deletedAt": "2026-12-16T06:05:57.040Z"
+    },
+    {
+      "id": 159,
+      "title": "Title",
+      "subtitle": "",
+      "groupId": 1,
+      "groupName": "Anbar logistikası şöbəsi",
+      "archivedAt": "2026-12-16T06:05:57.588Z",
+      "deletedAt": "2026-12-16T06:05:58.012Z"
+    },
+    {
+      "id": 160,
+      "title": "Title",
+      "subtitle": "",
+      "groupId": 1,
+      "groupName": "Anbar logistikası şöbəsi",
+      "archivedAt": "2026-12-16T06:05:58.641Z",
+      "deletedAt": "2026-12-16T06:05:59.069Z"
+    },
+    {
+      "id": 169,
+      "title": "Beynəlxalq daşıma çərçivəsində idxal əməliyyatlarına dair daxil olmuş müştəri sorğularının emalı və icrasına dair iş axını (yeni)",
+      "subtitle": "ALC-IMS-PRC-IMP-001",
+      "groupId": 5,
+      "groupName": "Daxili daşımalar departamenti",
+      "archivedAt": "2026-12-17T10:58:32.775Z",
+      "deletedAt": "2026-12-17T10:58:41.963Z"
+    },
+    {
+      "id": 169,
+      "title": "Beynəlxalq daşıma çərçivəsində idxal əməliyyatlarına dair daxil olmuş müştəri sorğularının emalı və icrasına dair iş axını (yeni)",
+      "subtitle": "ALC-IMS-PRC-IMP-001",
+      "groupId": null,
+      "groupName": "",
+      "archivedAt": "2026-12-16T23:22:56.194Z",
+      "note": "Datadan bərpa edildi",
+      "deletedAt": "2026-12-16T23:41:25.686Z"
+    },
+    {
+      "id": 157,
+      "title": "Beynəlxalq daşıma çərçivəsində idxal əməliyyatlarına dair daxil olmuş müştəri sorğularının emalı və icrasına dair iş axını",
+      "subtitle": "",
+      "groupId": null,
+      "groupName": "",
+      "archivedAt": "2026-12-16T18:50:45.023Z",
+      "note": "Datadan bərpa edildi",
+      "deletedAt": "2026-12-17T00:16:26.361Z"
+    },
+    {
+      "id": 161,
+      "title": "Beynəlxalq yükdaşıma çərçivəsində ixrac əməliyyatlarına dair daxil olmuş müştəri sorğularının emalı və icrasına dair iş axını",
+      "subtitle": "",
+      "groupId": 33,
+      "groupName": "Testing",
+      "archivedAt": "2026-12-16T06:09:16.134Z",
+      "deletedAt": "2026-12-17T00:16:28.788Z"
+    },
+    {
+      "id": 162,
+      "title": "Title",
+      "subtitle": "",
+      "groupId": 33,
+      "groupName": "Testing",
+      "archivedAt": "2026-12-16T06:09:16.134Z",
+      "deletedAt": "2026-12-17T00:16:39.324Z"
+    },
+    {
+      "id": 163,
+      "title": "Title",
+      "subtitle": "",
+      "groupId": 33,
+      "groupName": "Testing",
+      "archivedAt": "2026-12-16T06:09:16.134Z",
+      "deletedAt": "2026-12-17T00:16:41.953Z"
+    },
+    {
+      "id": 169,
+      "title": "Beynəlxalq daşıma çərçivəsində idxal əməliyyatlarına dair daxil olmuş müştəri sorğularının emalı və icrasına dair iş axını (yeni)",
+      "subtitle": "ALC-IMS-PRC-IMP-001",
+      "groupId": null,
+      "groupName": "",
+      "archivedAt": "2026-12-17T00:34:09.289Z",
+      "note": "Datadan bərpa edildi",
+      "deletedAt": "2026-12-17T00:47:31.184Z"
+    },
+    {
+      "id": 169,
+      "title": "Beynəlxalq daşıma çərçivəsində idxal əməliyyatlarına dair daxil olmuş müştəri sorğularının emalı və icrasına dair iş axını (yeni)",
+      "subtitle": "ALC-IMS-PRC-IMP-001",
+      "groupId": null,
+      "groupName": "",
+      "archivedAt": "2026-12-17T17:56:32.195Z",
+      "note": "Datadan bərpa edildi",
+      "deletedAt": "2026-12-17T22:47:27.237Z"
+    },
+    {
+      "id": 171,
+      "title": "Beynəlxalq daşıma çərçivəsində idxal əməliyyatlarına dair daxil olmuş müştəri sorğularının emalı və icrasına dair iş axını (yeni)",
+      "subtitle": "ALC-IMS-PRC-IMP-001",
+      "groupId": 5,
+      "groupName": "Daxili daşımalar departamenti",
+      "archivedAt": "2026-12-17T22:47:13.841Z",
+      "deletedAt": "2026-12-17T22:47:28.937Z"
+    },
+    {
+      "id": 173,
+      "title": "Beynəlxalq daşıma çərçivəsində idxal əməliyyatlarına dair daxil olmuş müştəri sorğularının emalı və icrasına dair iş axını (yeni)",
+      "subtitle": "",
+      "groupId": 32,
+      "groupName": "İnfrastruktur şöbəsi",
+      "archivedAt": "2026-12-18T06:53:04.805Z",
+      "deletedAt": "2026-12-17T22:47:30.585Z"
+    },
+    {
+      "id": 175,
+      "title": "Beynəlxalq yükdaşıma çərçivəsində ixrac əməliyyatlarına dair daxil olmuş müştəri sorğularının emalı və icrasına dair iş axını",
+      "subtitle": "",
+      "groupId": 5,
+      "groupName": "Daxili daşımalar departamenti",
+      "archivedAt": "2026-12-17T23:30:12.926Z",
+      "deletedAt": "2026-12-17T23:33:17.120Z"
+    },
+    {
+      "id": 174,
+      "title": "Beynəlxalq yükdaşıma çərçivəsində ixrac əməliyyatlarına dair daxil olmuş müştəri sorğularının emalı və icrasına dair iş axını",
+      "subtitle": "",
+      "groupId": 5,
+      "groupName": "Daxili daşımalar departamenti",
+      "archivedAt": "2026-12-17T23:22:31.227Z",
+      "deletedAt": "2026-12-17T23:33:19.050Z"
+    },
+    {
+      "id": 173,
+      "title": "Beynəlxalq daşıma çərçivəsində idxal əməliyyatlarına dair daxil olmuş müştəri sorğularının emalı və icrasına dair iş axını (yeni)",
+      "subtitle": "",
+      "groupId": null,
+      "groupName": "",
+      "archivedAt": "2026-12-17T23:12:04.142Z",
+      "note": "Datadan bərpa edildi",
+      "deletedAt": "2026-12-17T23:33:20.941Z"
+    },
+    {
+      "id": 171,
+      "title": "Beynəlxalq daşıma çərçivəsində idxal əməliyyatlarına dair daxil olmuş müştəri sorğularının emalı və icrasına dair iş axını (yeni)",
+      "subtitle": "ALC-IMS-PRC-IMP-001",
+      "groupId": null,
+      "groupName": "",
+      "archivedAt": "2026-12-17T23:12:04.072Z",
+      "note": "Datadan bərpa edildi",
+      "deletedAt": "2026-12-17T23:33:22.785Z"
+    },
+    {
+      "id": 169,
+      "title": "Beynəlxalq daşıma çərçivəsində idxal əməliyyatlarına dair daxil olmuş müştəri sorğularının emalı və icrasına dair iş axını (yeni)",
+      "subtitle": "ALC-IMS-PRC-IMP-001",
+      "groupId": null,
+      "groupName": "",
+      "archivedAt": "2026-12-17T23:12:04.002Z",
+      "note": "Datadan bərpa edildi",
+      "deletedAt": "2026-12-17T23:33:24.760Z"
+    },
+    {
+      "id": 176,
+      "title": "Beynəlxalq yükdaşıma çərçivəsində ixrac əməliyyatlarına dair daxil olmuş müştəri sorğularının emalı və icrasına dair iş axını",
+      "subtitle": "",
+      "groupId": 5,
+      "groupName": "Daxili daşımalar departamenti",
+      "archivedAt": "2026-12-17T23:44:36.931Z",
+      "deletedAt": "2026-12-17T23:44:48.813Z"
     }
   ]
 }

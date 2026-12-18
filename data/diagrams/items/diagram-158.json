@@ -1,0 +1,484 @@
+{
+  "id": 158,
+  "title": "Title",
+  "subtitle": "",
+  "width": 2240,
+  "height": 1320,
+  "lanes": [
+    {
+      "id": "lane-1",
+      "label": "BD",
+      "y": 20,
+      "h": 160
+    },
+    {
+      "id": "lane-2",
+      "label": "Müştəri",
+      "y": 180,
+      "h": 186
+    },
+    {
+      "id": "lane-3",
+      "label": "BDD İdxal-ixrac əməliyyatlar şöbəsinin Tarif-qiymətləndirmə bölməsi",
+      "y": 366,
+      "h": 414
+    },
+    {
+      "id": "lane-4",
+      "label": "Subpodratçı",
+      "y": 780,
+      "h": 160
+    },
+    {
+      "id": "lane-5",
+      "label": "HD",
+      "y": 940,
+      "h": 160
+    },
+    {
+      "id": "lane-6",
+      "label": "MD",
+      "y": 1100,
+      "h": 160
+    }
+  ],
+  "nodes": [
+    {
+      "id": 1,
+      "type": "triangledown",
+      "style": "solid",
+      "x": 110,
+      "y": 502,
+      "w": 190,
+      "h": 130,
+      "laneId": "lane-3",
+      "text": "",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 2,
+      "type": "diamond",
+      "style": "solid",
+      "x": 333,
+      "y": 492,
+      "w": 150,
+      "h": 150,
+      "laneId": "lane-3",
+      "text": "7 Təklifin hazırlanması",
+      "info": {
+        "general": [
+          "Shape Number: 7"
+        ]
+      }
+    },
+    {
+      "id": 3,
+      "type": "rect",
+      "style": "solid",
+      "x": 289,
+      "y": 678,
+      "w": 240,
+      "h": 70,
+      "laneId": "lane-3",
+      "text": "8 Subpodratçının seçilməsi və sorğunun göndərilməsi",
+      "info": {
+        "general": [
+          "Shape Number: 8"
+        ]
+      }
+    },
+    {
+      "id": 4,
+      "type": "rect",
+      "style": "solid",
+      "x": 294,
+      "y": 813,
+      "w": 230,
+      "h": 70,
+      "laneId": "lane-4",
+      "text": "9 Təklifin hazırlanması və BDD-yə göndərilməsi",
+      "info": {
+        "general": [
+          "Shape Number: 9"
+        ]
+      }
+    },
+    {
+      "id": 5,
+      "type": "pill",
+      "style": "stroke",
+      "x": 341,
+      "y": 404,
+      "w": 135,
+      "h": 50,
+      "laneId": "lane-3",
+      "text": "End Event",
+      "info": {
+        "general": [
+          "EventType: End",
+          "TriggerOrResult: None",
+          "    EventDetailType: None",
+          "ElementType: Event"
+        ]
+      }
+    },
+    {
+      "id": 6,
+      "type": "diamond",
+      "style": "solid",
+      "x": 620,
+      "y": 557,
+      "w": 150,
+      "h": 150,
+      "laneId": "lane-3",
+      "text": "10 Təklifin hazırlanması",
+      "info": {
+        "general": [
+          "Shape Number: 10"
+        ]
+      }
+    },
+    {
+      "id": 7,
+      "type": "rect",
+      "style": "solid",
+      "x": 555,
+      "y": 409,
+      "w": 280,
+      "h": 70,
+      "laneId": "lane-3",
+      "text": "11 Təkliflərin müqayisəli cədvəlinin tərtibi və uyğun təklifin seçilməsi",
+      "info": {
+        "general": [
+          "Shape Number: 11"
+        ]
+      }
+    },
+    {
+      "id": 8,
+      "type": "rect",
+      "style": "solid",
+      "x": 905,
+      "y": 404,
+      "w": 330,
+      "h": 80,
+      "laneId": "lane-3",
+      "text": "12 Müştəri tələbləri əsasında qiymət təklifinin formalaşdırılması və rəsmi şəkildə təqdim edilməsi",
+      "info": {
+        "general": [
+          "Shape Number: 12"
+        ]
+      }
+    },
+    {
+      "id": 9,
+      "type": "rect",
+      "style": "solid",
+      "x": 965,
+      "y": 542,
+      "w": 210,
+      "h": 70,
+      "laneId": "lane-3",
+      "text": "10.1 Müştəri sorğusu qüvvədə deyil",
+      "info": {
+        "general": [
+          "Shape Number: 1",
+          "Shape Number Text: 10."
+        ]
+      }
+    },
+    {
+      "id": 10,
+      "type": "rect",
+      "style": "solid",
+      "x": 965,
+      "y": 664,
+      "w": 210,
+      "h": 70,
+      "laneId": "lane-3",
+      "text": "10.2 Təklif təqdim edilə bilmir",
+      "info": {
+        "general": [
+          "Shape Number: 2",
+          "Shape Number Text: 10."
+        ]
+      }
+    },
+    {
+      "id": 11,
+      "type": "diamond",
+      "style": "solid",
+      "x": 1189,
+      "y": 196,
+      "w": 151.6,
+      "h": 150,
+      "laneId": "lane-2",
+      "text": "13 Təklif üzrə qərar verir",
+      "info": {
+        "general": [
+          "Shape Number: 13"
+        ]
+      }
+    },
+    {
+      "id": 12,
+      "type": "pill",
+      "style": "stroke",
+      "x": 920,
+      "y": 220,
+      "w": 135,
+      "h": 50,
+      "laneId": "lane-2",
+      "text": "End Event",
+      "info": {
+        "general": [
+          "EventType: End",
+          "TriggerOrResult: None",
+          "    EventDetailType: None",
+          "ElementType: Event"
+        ]
+      }
+    },
+    {
+      "id": 13,
+      "type": "subprocess",
+      "style": "solid",
+      "x": 855,
+      "y": 46,
+      "w": 260,
+      "h": 70,
+      "laneId": "lane-1",
+      "text": "13.1 İmtinanın səbəblərini müştəridən dəqiqləşdirilməsi",
+      "info": {
+        "general": [
+          "Shape Number: 1",
+          "Shape Number Text: 13."
+        ]
+      }
+    },
+    {
+      "id": 14,
+      "type": "pill",
+      "style": "stroke",
+      "x": 1224,
+      "y": 619,
+      "w": 135,
+      "h": 50,
+      "laneId": "lane-3",
+      "text": "End Event",
+      "info": {
+        "general": [
+          "EventType: End",
+          "TriggerOrResult: None",
+          "    EventDetailType: None",
+          "ElementType: Event"
+        ]
+      }
+    },
+    {
+      "id": 15,
+      "type": "subprocess",
+      "style": "solid",
+      "x": 1389,
+      "y": 626,
+      "w": 280,
+      "h": 70,
+      "laneId": "lane-3",
+      "text": "A.1 Münasibətlərin rəsmiləşdirilməsi məqsədilə müraciətin edilməsi",
+      "info": {
+        "general": [
+          "Shape Number: 1",
+          "Shape Number Text: A."
+        ]
+      }
+    },
+    {
+      "id": 16,
+      "type": "subprocess",
+      "style": "solid",
+      "x": 1310,
+      "y": 960,
+      "w": 330,
+      "h": 80,
+      "laneId": "lane-5",
+      "text": "A.2 Müştəri ilə münasibətlərin rəsmiləşdirdilməsi və bağlanmış müqavilənin MD-yə təqdim edilməsi",
+      "info": {
+        "general": [
+          "Shape Number: 2",
+          "Shape Number Text: A."
+        ]
+      }
+    },
+    {
+      "id": 17,
+      "type": "subprocess",
+      "style": "solid",
+      "x": 1335,
+      "y": 1121,
+      "w": 280,
+      "h": 70,
+      "laneId": "lane-6",
+      "text": "A.3 Müqavilə əsasında proqramda müştəri profilinin formalaşdırılması",
+      "info": {
+        "general": [
+          "Shape Number: 3",
+          "Shape Number Text: A."
+        ]
+      }
+    },
+    {
+      "id": 18,
+      "type": "rect",
+      "style": "solid",
+      "x": 1780,
+      "y": 516,
+      "w": 260,
+      "h": 80,
+      "laneId": "lane-3",
+      "text": "14 Sorğunun icra üçün Əməliyyatlar bölməsinə yönəldirilməsi",
+      "info": {
+        "general": [
+          "Shape Number: 14"
+        ]
+      }
+    },
+    {
+      "id": 19,
+      "type": "triangledown",
+      "style": "solid",
+      "x": 1815,
+      "y": 630,
+      "w": 190,
+      "h": 130,
+      "laneId": "lane-3",
+      "text": "",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    }
+  ],
+  "edges": [
+    {
+      "from": 2,
+      "to": 5,
+      "s": "top",
+      "e": "bottom",
+      "label": "Mümkün deyil"
+    },
+    {
+      "from": 2,
+      "to": 3,
+      "s": "bottom",
+      "e": "top",
+      "label": "Mümkündür"
+    },
+    {
+      "from": 3,
+      "to": 4,
+      "s": "bottom",
+      "e": "top"
+    },
+    {
+      "from": 4,
+      "to": 6,
+      "s": "right",
+      "e": "bottom"
+    },
+    {
+      "from": 6,
+      "to": 7,
+      "s": "top",
+      "e": "bottom",
+      "label": "Mümkündür"
+    },
+    {
+      "from": 7,
+      "to": 8,
+      "s": "right",
+      "e": "left"
+    },
+    {
+      "from": 8,
+      "to": 11,
+      "s": "right",
+      "e": "bottom"
+    },
+    {
+      "from": 11,
+      "to": 12,
+      "s": "left",
+      "e": "right",
+      "label": "İmtina edir"
+    },
+    {
+      "from": 15,
+      "to": 16,
+      "s": "bottom",
+      "e": "top",
+      "dashed": true
+    },
+    {
+      "from": 16,
+      "to": 17,
+      "s": "bottom",
+      "e": "top",
+      "dashed": true
+    },
+    {
+      "from": 6,
+      "to": 9,
+      "s": "right",
+      "e": "left"
+    },
+    {
+      "from": 6,
+      "to": 10,
+      "s": "right",
+      "e": "left",
+      "label": "Mümkün deyil"
+    },
+    {
+      "from": 17,
+      "to": 18,
+      "s": "right",
+      "e": "left"
+    },
+    {
+      "from": 1,
+      "to": 2,
+      "s": "right",
+      "e": "left"
+    },
+    {
+      "from": 18,
+      "to": 19,
+      "s": "bottom",
+      "e": "top"
+    },
+    {
+      "from": 10,
+      "to": 14,
+      "s": "right",
+      "e": "left"
+    },
+    {
+      "from": 9,
+      "to": 14,
+      "s": "right",
+      "e": "left"
+    },
+    {
+      "from": 12,
+      "to": 13,
+      "s": "top",
+      "e": "bottom",
+      "dashed": true
+    }
+  ]
+}

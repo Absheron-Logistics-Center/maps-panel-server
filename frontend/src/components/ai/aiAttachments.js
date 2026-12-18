@@ -16,8 +16,11 @@
 import JSZip from 'jszip';
 
 export const ACCEPT = [
-  'image/*', '.pdf', '.docx', '.xlsx', '.xls', '.csv', '.txt', '.md', '.json', '.xml', '.html', '.htm', '.log'
+  'image/*', '.pdf', '.docx', '.xlsx', '.xls', '.csv', '.txt', '.md', '.json', '.xml', '.html', '.htm', '.log',
+  '.vsdx', '.vsdm', '.vsd', '.vdw', '.vdx', '.vstx', '.vstm', '.vst', '.vtx'
 ].join(',');
+// Visio files: converted in the browser (import/), the chat builds the diagram from them directly
+export const DIAGRAM_EXT = ['vsdx', 'vsdm', 'vsd', 'vdw', 'vdx', 'vstx', 'vstm', 'vst', 'vtx'];
 
 const MAX_FILE_BYTES = 40 * 1024 * 1024;
 const IMAGE_LONG_SIDE = 2400;     // keeps screenshot text readable
@@ -342,7 +345,7 @@ async function processText(file) {
 export function isSupported(file) {
   if (!file) return false;
   if (file.type?.startsWith('image/')) return true;
-  return ['pdf', 'docx', 'xlsx', 'xls', 'csv', 'txt', 'md', 'json', 'xml', 'html', 'htm', 'log'].includes(extOf(file.name))
+  return ['pdf', 'docx', 'xlsx', 'xls', 'csv', 'txt', 'md', 'json', 'xml', 'html', 'htm', 'log', ...DIAGRAM_EXT].includes(extOf(file.name))
     || /^text\//.test(file.type || '');
 }
 
@@ -352,7 +355,46 @@ export async function processFile(file, { pasted = false, onProgress } = {}) {
   if (file.size > MAX_FILE_BYTES) throw new Error(`"${file.name}" çox böyükdür (${formatBytes(file.size)}). Maksimum ${formatBytes(MAX_FILE_BYTES)}.`);
   if (file.type?.startsWith('image/')) return processImage(file, { pasted });
   if (extOf(file.name) === 'pdf' || file.type === 'application/pdf') return processPdf(file, onProgress);
+  if (DIAGRAM_EXT.includes(extOf(file.name))) return processDiagramFile(file, onProgress);
+  // a Map-Panel diagram export (.json with lanes / nodes / edges) is a diagram file too
+  if (extOf(file.name) === 'json') {
+    try {
+      const raw = JSON.parse(await file.text());
+      const one = Array.isArray(raw) ? raw[0] : Array.isArray(raw?.diagrams) ? raw.diagrams[0] : raw;
+      if (one && Array.isArray(one.nodes) && Array.isArray(one.lanes)) return processDiagramFile(file, onProgress);
+    } catch { /* not JSON: plain text */ }
+  }
   return processText(file);
+}
+
+/**
+ * Visio file / diagram export -> 'diagramfile': converted right here with the exact converter
+ * (pages that continue each other joined into one diagram). The chat offers the result as
+ * create_diagram without asking the model to redraw it.
+ */
+async function processDiagramFile(file, onProgress) {
+  onProgress?.('Diaqram faylı çevrilir…');
+  const buf = await file.arrayBuffer();
+  const [{ readImportFile }, { autoNodeHeight }, { tidyDiagram }] = await Promise.all([
+    import('../../import/importFile.js'), import('../nodeMeasure.js'), import('./tidyLayout.js')
+  ]);
+  const measure = (node, text) => { try { return autoNodeHeight(node, text); } catch { return 0; } };
+  const r = await readImportFile(file, { measure, join: true });
+  // the file's numbers, texts, shapes and wiring stay; the steps are put in clean flow columns
+  // (the Visio page positions, joined page after page, gave long detours and crossing arrows)
+  const tidied = [];
+  for (const p of r.pages || []) tidied.push({ ...p, diagram: await tidyDiagram(p.diagram) });
+  const pages = tidied.map(p => ({
+    title: p.title, subtitle: p.subtitle || '', diagram: p.diagram, merged: p.merged || 1,
+    stats: { nodes: p.diagram.nodes.length, edges: p.diagram.edges.length, lanes: p.diagram.lanes.length }
+  }));
+  const summary = pages.map(p => `${p.title}: ${p.stats.nodes} addım, ${p.stats.edges} ox, ${p.stats.lanes} panel`
+    + `\nPanellər: ${p.diagram.lanes.map(l => l.label).join(' | ')}`
+    + `\n${p.diagram.nodes.map(n => `${n.hideNum ? '•' : n.id} ${String(n.text || '').replace(/\s+/g, ' ')}`).join('\n')}`).join('\n\n');
+  return {
+    id: newId(), kind: 'diagramfile', name: file.name, size: file.size, hash: fingerprint(buf),
+    format: r.kind, pages, text: summary.slice(0, MAX_TEXT_CHARS)
+  };
 }
 
 /** Live picture of the open diagram (built from the same SVG the PDF export uses). */
@@ -395,7 +437,7 @@ function noteFor(att, digest) {
   if (!text && att.kind === 'pdf') {
     text = (att.pages || []).map(p => `--- Səhifə ${p.n} ---\n${p.text || ''}`).join('\n').slice(0, 30000);
   }
-  if (!text && att.kind === 'text') text = String(att.text || '').slice(0, 30000);
+  if (!text && (att.kind === 'text' || att.kind === 'diagramfile')) text = String(att.text || '').slice(0, 30000);
   if (!text) text = '(məzmun burada yoxdur)';
   // hash + fileKind let the server load the original from data/ai/files/
   const note = { kind: 'note', name: att.name, text };
@@ -430,6 +472,7 @@ function fullWire(att, provider) {
     return att.data ? { kind: 'pdf', name: att.name, data: att.data, pageCount: att.pageCount, pages } : null;
   }
   if (att.kind === 'text') return { kind: 'text', name: att.name, text: att.text };
+  if (att.kind === 'diagramfile') return { kind: 'text', name: att.name, text: att.text };
   return null;
 }
 
@@ -503,7 +546,7 @@ export function slimForStorage(att) {
     thumb: att.thumb && att.thumb.length < 40000 ? att.thumb : null
   };
   if (att.kind === 'pdf') keep.pages = (att.pages || []).map(p => ({ n: p.n, text: String(p.text || '').slice(0, 6000) }));
-  if (att.kind === 'text') keep.text = String(att.text || '').slice(0, 20000);
+  if (att.kind === 'text' || att.kind === 'diagramfile') keep.text = String(att.text || '').slice(0, 20000);
   keep.stale = true;
   return keep;
 }

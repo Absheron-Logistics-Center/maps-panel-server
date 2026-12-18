@@ -1,0 +1,620 @@
+{
+  "id": "chat-mxjzfo2g-1",
+  "title": "Təmir İşlərinin İdarə Edilməsi",
+  "view": "İş axışları",
+  "createdAt": 1797053912819,
+  "createdBy": "namig",
+  "updatedAt": 1797151021177,
+  "updatedBy": "namig",
+  "tokensIn": 35892,
+  "tokensOut": 14963,
+  "messages": [
+    {
+      "id": "u-mxjzgh6g-3",
+      "role": "user",
+      "content": "Bu iş axışını hazırla bə Keyfiyyətə nəzarət və SƏTƏM şöbəsi qovluğuna yerləşdir olduğu kimi",
+      "attachments": [
+        {
+          "id": "att-mxjzfuo0-0",
+          "kind": "image",
+          "name": "Infrastruktur_is_axini_Yeni.png",
+          "mime": "image/png",
+          "size": 311346,
+          "source": "file",
+          "width": 2400,
+          "height": 916,
+          "hash": "9ooo-zv67q4p0kqa",
+          "thumb": "data:image/jpeg;base64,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",
+          "stale": true
+        }
+      ],
+      "at": 1797053839864
+    },
+    {
+      "id": "a-mxjzgh6h-4",
+      "role": "assistant",
+      "content": "İnfrastruktur Şöbəsi / Təmir İşlərinin İdarə Edilməsi proses xəritəsi təqdim olunan şəkil əsasında dəqiqliklə təkrar olunaraq **Keyfiyyətə nəzarət və SƏTƏM şöbəsi** qovluğunda yaradılır.\n\n### Prosesin Quruluşu:\n- **Panellər (6 ədəd):** Sifarişçi struktur, Mühəndis, İnfrastruktur şöbə müdiri, Təchizat şöbəsi, Maliyyə departamenti, Təmir qrupu.\n- **Müraciət və Baxış:** 3 ayrı başlanğıcdan sifarişin qeydiyyata alınması (1) və yerində texniki baxışın keçirilməsi (2).\n- **İcraçı Seçimi (3):** Daxili əməkdaşlar olduqda birbaşa avadanlıq siyahısına keçid (4); Podratçı olduqda xidmət sifarişinin hazırlanması (3.1) və alışı (3.2).\n- **Anbar və Satınalma (5):** Materiallar mövcud olduqda silinmə aktı ilə verilməsi (6); çatışmadıqda satınalma sifarişi (5.1), şöbə müdirinin təsdiqi (5.2), mal-materialın alışı (5.3) və mədaxili (5.4).\n- **İcra və Nəzarət:** Materialın şöbə anbarına qəbulu (7), işçi/material bölgüsü (8), icra zamanı mühəndis nəzarəti (9), daxili (10A) və ya podratçı (10B) icrası.\n- **Təhvil:** İşin yoxlanılması (11) və təhvil-təslim aktının tərtibi (12).",
+      "failovers": [],
+      "at": 1797053839865,
+      "ask": null,
+      "actions": [
+        {
+          "type": "create_diagram",
+          "title": "İNFRASTRUKTUR ŞÖBƏSİ / TƏMİR İŞLƏRİNİN İDARƏ EDİLMƏSİ",
+          "subtitle": "Ehtiyacın yaranmasından işin təhvil verilməsinədək vahid proses",
+          "groupId": 10,
+          "lanes": [
+            {
+              "label": "Sifarişçi struktur"
+            },
+            {
+              "label": "Mühəndis"
+            },
+            {
+              "label": "İnfrastruktur şöbə müdiri"
+            },
+            {
+              "label": "Təchizat şöbəsi"
+            },
+            {
+              "label": "Maliyyə departamenti"
+            },
+            {
+              "label": "Təmir qrupu"
+            }
+          ],
+          "nodes": [
+            {
+              "id": "start1",
+              "lane": 1,
+              "col": 0,
+              "row": 0,
+              "shape": "pill",
+              "style": "stroke",
+              "text": "Strukturdan müraciət"
+            },
+            {
+              "id": "start2",
+              "lane": 2,
+              "col": 0,
+              "row": 0,
+              "shape": "pill",
+              "style": "stroke",
+              "text": "Gündəlik baxışda aşkarlanan nasazlıq"
+            },
+            {
+              "id": "start3",
+              "lane": 2,
+              "col": 0,
+              "row": 1,
+              "shape": "pill",
+              "style": "stroke",
+              "text": "Vaxtı çatan planlı cari təmir"
+            },
+            {
+              "id": "1",
+              "lane": 2,
+              "col": 1,
+              "row": 0,
+              "shape": "rect",
+              "style": "solid",
+              "text": "Sifariş qeydiyyatı\nUnikal sifariş kodu"
+            },
+            {
+              "id": "2",
+              "lane": 2,
+              "col": 2,
+              "row": 0,
+              "shape": "rect",
+              "style": "solid",
+              "text": "Yerində texniki baxış"
+            },
+            {
+              "id": "3",
+              "lane": 2,
+              "col": 3,
+              "row": 0,
+              "shape": "diamond",
+              "style": "solid",
+              "text": "İcraçı kimdir?"
+            },
+            {
+              "id": "3.1",
+              "lane": 2,
+              "col": 4,
+              "row": 1,
+              "shape": "rect",
+              "style": "solid",
+              "text": "Xidmət sifarişinin hazırlanması"
+            },
+            {
+              "id": "3.2",
+              "lane": 4,
+              "col": 4,
+              "row": 0,
+              "shape": "rect",
+              "style": "solid",
+              "text": "Xidmətin alışı\nPodratçının cəlbi"
+            },
+            {
+              "id": "4",
+              "lane": 2,
+              "col": 5,
+              "row": 0,
+              "shape": "rect",
+              "style": "solid",
+              "text": "Avadanlıq və material siyahısı"
+            },
+            {
+              "id": "5",
+              "lane": 2,
+              "col": 6,
+              "row": 0,
+              "shape": "diamond",
+              "style": "solid",
+              "text": "Anbarda mövcuddur?"
+            },
+            {
+              "id": "5.1",
+              "lane": 2,
+              "col": 7,
+              "row": 1,
+              "shape": "rect",
+              "style": "solid",
+              "text": "Satınalma sifarişi\n+ texniki tələblər"
+            },
+            {
+              "id": "5.2",
+              "lane": 3,
+              "col": 7,
+              "row": 0,
+              "shape": "diamond",
+              "style": "solid",
+              "text": "Sifariş təsdiqlənir?"
+            },
+            {
+              "id": "5.3",
+              "lane": 4,
+              "col": 7,
+              "row": 0,
+              "shape": "rect",
+              "style": "solid",
+              "text": "Mal-materialın satınalınması"
+            },
+            {
+              "id": "5.4",
+              "lane": 5,
+              "col": 7,
+              "row": 0,
+              "shape": "rect",
+              "style": "solid",
+              "text": "Mərkəzi anbara mədaxil"
+            },
+            {
+              "id": "6",
+              "lane": 5,
+              "col": 8,
+              "row": 0,
+              "shape": "rect",
+              "style": "solid",
+              "text": "Silinmə aktı ilə materialın verilməsi"
+            },
+            {
+              "id": "7",
+              "lane": 2,
+              "col": 9,
+              "row": 0,
+              "shape": "rect",
+              "style": "solid",
+              "text": "Şöbənin anbarına material qəbulu"
+            },
+            {
+              "id": "8",
+              "lane": 2,
+              "col": 10,
+              "row": 0,
+              "shape": "rect",
+              "style": "solid",
+              "text": "İşçi və material bölgüsü"
+            },
+            {
+              "id": "9",
+              "lane": 2,
+              "col": 11,
+              "row": 1,
+              "shape": "rect",
+              "style": "dashed",
+              "text": "İcra zamanı mühəndis nəzarəti"
+            },
+            {
+              "id": "10A",
+              "lane": 6,
+              "col": 11,
+              "row": 0,
+              "shape": "rect",
+              "style": "solid",
+              "text": "Təmir işinin daxili icrası"
+            },
+            {
+              "id": "10B",
+              "lane": 6,
+              "col": 12,
+              "row": 0,
+              "shape": "rect",
+              "style": "dashed",
+              "text": "Podratçı tərəfindən işin icrası"
+            },
+            {
+              "id": "11",
+              "lane": 2,
+              "col": 13,
+              "row": 0,
+              "shape": "rect",
+              "style": "solid",
+              "text": "İşin yoxlanılması və təhvilə hazırlanması"
+            },
+            {
+              "id": "12",
+              "lane": 1,
+              "col": 13,
+              "row": 0,
+              "shape": "rect",
+              "style": "solid",
+              "text": "Struktur rəhbəri ilə təhvil-təslim aktı"
+            }
+          ],
+          "edges": [
+            {
+              "from": "start1",
+              "to": "1",
+              "s": "right",
+              "e": "left"
+            },
+            {
+              "from": "start2",
+              "to": "1",
+              "s": "right",
+              "e": "left"
+            },
+            {
+              "from": "start3",
+              "to": "1",
+              "s": "right",
+              "e": "left"
+            },
+            {
+              "from": "1",
+              "to": "2",
+              "s": "right",
+              "e": "left"
+            },
+            {
+              "from": "2",
+              "to": "3",
+              "s": "right",
+              "e": "left"
+            },
+            {
+              "from": "3",
+              "to": "4",
+              "s": "right",
+              "e": "left",
+              "label": "Daxili əməkdaşlar"
+            },
+            {
+              "from": "3",
+              "to": "3.1",
+              "s": "bottom",
+              "e": "top",
+              "label": "Podratçı"
+            },
+            {
+              "from": "3.1",
+              "to": "3.2",
+              "s": "bottom",
+              "e": "top"
+            },
+            {
+              "from": "3.2",
+              "to": "4",
+              "s": "right",
+              "e": "bottom"
+            },
+            {
+              "from": "4",
+              "to": "5",
+              "s": "right",
+              "e": "left"
+            },
+            {
+              "from": "5",
+              "to": "6",
+              "s": "top",
+              "e": "top",
+              "label": "Hamısı mövcuddur"
+            },
+            {
+              "from": "5",
+              "to": "5.1",
+              "s": "bottom",
+              "e": "top",
+              "label": "Çatışmır"
+            },
+            {
+              "from": "5.1",
+              "to": "5.2",
+              "s": "bottom",
+              "e": "top"
+            },
+            {
+              "from": "5.2",
+              "to": "5.3",
+              "s": "bottom",
+              "e": "top",
+              "label": "Bəli"
+            },
+            {
+              "from": "5.2",
+              "to": "5.1",
+              "s": "right",
+              "e": "right",
+              "dashed": true,
+              "label": "Xeyr / Düzəliş"
+            },
+            {
+              "from": "5.3",
+              "to": "5.4",
+              "s": "bottom",
+              "e": "top"
+            },
+            {
+              "from": "5.4",
+              "to": "6",
+              "s": "right",
+              "e": "left"
+            },
+            {
+              "from": "6",
+              "to": "7",
+              "s": "top",
+              "e": "bottom"
+            },
+            {
+              "from": "7",
+              "to": "8",
+              "s": "right",
+              "e": "left"
+            },
+            {
+              "from": "8",
+              "to": "10A",
+              "s": "right",
+              "e": "top",
+              "label": "Daxili"
+            },
+            {
+              "from": "8",
+              "to": "10B",
+              "s": "right",
+              "e": "top",
+              "label": "Podratçı"
+            },
+            {
+              "from": "8",
+              "to": "9",
+              "s": "bottom",
+              "e": "left",
+              "dashed": true
+            },
+            {
+              "from": "10A",
+              "to": "11",
+              "s": "right",
+              "e": "bottom"
+            },
+            {
+              "from": "10B",
+              "to": "11",
+              "s": "right",
+              "e": "bottom"
+            },
+            {
+              "from": "11",
+              "to": "12",
+              "s": "top",
+              "e": "bottom"
+            }
+          ]
+        }
+      ],
+      "actionsState": "done",
+      "attachmentNotes": "**Fayl adı:** Infrastruktur_is_axini_Yeni.png (1 səhifəlik proses xəritəsi görüntüsü)\n**Başlıq:** İNFRASTRUKTUR ŞÖBƏSİ / TƏMİR İŞLƏRİNİN İDARƏ EDİLMƏSİ\n**Alt başlıq:** Ehtiyacın yaranmasından işin təhvil verilməsinədək vahid proses\n\n**Panellər (Swimlanes):**\n1. Sifarişçi struktur\n2. Mühəndis\n3. İnfrastruktur şöbə müdiri\n4. Təchizat şöbəsi\n5. Maliyyə departamenti\n6. Təmir qrupu\n\n**Addımlar (Nodes):**\n- [start1] (pill, stroke, Sifarişçi struktur): Strukturdan müraciət\n- [start2] (pill, stroke, Mühəndis): Gündəlik baxışda aşkarlanan nasazlıq\n- [start3] (pill, stroke, Mühəndis): Vaxtı çatan planlı cari təmir\n- [1] (rect, solid, Mühəndis): Sifariş qeydiyyatı / Unikal sifariş kodu\n- [2] (rect, solid, Mühəndis): Yerində texniki baxış\n- [3] (diamond, solid, Mühəndis): İcraçı kimdir?\n- [3.1] (rect, solid, Mühəndis): Xidmət sifarişinin hazırlanması\n- [3.2] (rect, solid, Təchizat şöbəsi): Xidmətin alışı / Podratçının cəlbi\n- [4] (rect, solid, Mühəndis): Avadanlıq və material siyahısı\n- [5] (diamond, solid, Mühəndis): Anbarda mövcuddur?\n- [5.1] (rect, solid, Mühəndis): Satınalma sifarişi + texniki tələblər\n- [5.2] (diamond, solid, İnfrastruktur şöbə müdiri): Sifariş təsdiqlənir?\n- [5.3] (rect, solid, Təchizat şöbəsi): Mal-materialın satınalınması\n- [5.4] (rect, solid, Maliyyə departamenti): Mərkəzi anbara mədaxil\n- [6] (rect, solid, Maliyyə departamenti): Silinmə aktı ilə materialın verilməsi\n- [7] (rect, solid, Mühəndis): Şöbənin anbarına material qəbulu\n- [8] (rect, solid, Mühəndis): İşçi və material bölgüsü\n- [9] (rect, dashed, Mühəndis): İcra zamanı mühəndis nəzarəti\n- [10A] (rect, solid, Təmir qrupu): Təmir işinin daxili icrası\n- [10B] (rect, dashed, Təmir qrupu): Podratçı tərəfindən işin icrası\n- [11] (rect, solid, Mühəndis): İşin yoxlanılması və təhvilə hazırlanması\n- [12] (rect, solid, Sifarişçi struktur): Struktur rəhbəri ilə təhvil-təslim aktı\n\n**Əlaqələr (Edges):**\n- start1 -> 1\n- start2 -> 1\n- start3 -> 1\n- 1 -> 2\n- 2 -> 3\n- 3 -> 4 (etiket: Daxili əməkdaşlar)\n- 3 -> 3.1 (etiket: Podratçı)\n- 3.1 -> 3.2\n- 3.2 -> 4\n- 4 -> 5\n- 5 -> 6 (etiket: Hamısı mövcuddur)\n- 5 -> 5.1 (etiket: Çatışmır)\n- 5.1 -> 5.2\n- 5.2 -> 5.3 (etiket: Bəli)\n- 5.2 -> 5.1 (etiket: Xeyr / Düzəliş, kəsik xətt)\n- 5.3 -> 5.4\n- 5.4 -> 6\n- 6 -> 7\n- 7 -> 8\n- 8 -> 10A (etiket: Daxili)\n- 8 -> 10B (etiket: Podratçı)\n- 8 -> 9 (kəsik xətt)\n- 10A -> 11\n- 10B -> 11\n- 11 -> 12",
+      "title": "Təmir İşlərinin İdarə Edilməsi",
+      "meta": {
+        "provider": "gemini",
+        "model": "gemini-3.5-flash",
+        "tokensIn": 35892,
+        "tokensOut": 14963,
+        "truncated": false,
+        "attempts": [
+          {
+            "provider": "gemini",
+            "model": "gemini-3.5-flash",
+            "ok": true
+          }
+        ],
+        "usage": {
+          "day": "2026-12-12",
+          "requestsToday": 1,
+          "requestsThisMinute": 0,
+          "tokensIn": 35892,
+          "tokensOut": 14963,
+          "errors": 0,
+          "failovers": 0,
+          "byModel": {
+            "gemini:gemini-3.5-flash": 1
+          },
+          "lastAt": 1797053836599,
+          "instanceStartedAt": 1797053161223
+        },
+        "limits": {
+          "rpm": 15,
+          "rpd": 1500,
+          "tpm": 1000000
+        },
+        "read": [],
+        "numbers": {},
+        "examples": [],
+        "lessonSaved": null,
+        "lint": null,
+        "selfChecks": 0
+      },
+      "lesson": null,
+      "isCheck": false,
+      "actionsRan": 1
+    },
+    {
+      "id": "u-mxjzhlhk-5",
+      "role": "user",
+      "auto": true,
+      "content": "[Avtomatik yoxlama] Əlavədəki şəkil sənin təklif etdiyin diaqramın proqramda REAL görünüşüdür. Onu orijinal sənədlə (əvvəlki əlavələr) diqqətlə müqayisə et: addımlar və nömrələr, panellər, sütun/sıra mövqeyi, forma, stil/rəng (tünd dolu / ağ çərçivəli / ikiqat xətt), oxların istiqaməti və tərəfləri, kəsik xətlər, etiketlər, üst-üstə düşən və ya qarışıq xətlər. Fərq varsa düzəldilmiş TAM action-u qaytar, yoxdursa eyni action-u qaytar.\n\n[Nömrə yoxlaması: bu id-lər sənəddə ola bilməz — PDF-in mətn qatından düzgün nömrəni tap və düzəlt: start1, start2, start3, 10A, 10B]",
+      "attachments": [
+        {
+          "id": "att-mxjzhlhd-1",
+          "kind": "image",
+          "name": "yoxlama.png",
+          "mime": "image/png",
+          "size": 106119,
+          "source": "preview",
+          "width": 3000,
+          "height": 837,
+          "thumb": "data:image/jpeg;base64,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",
+          "stale": true
+        }
+      ],
+      "missing": null,
+      "at": 1797053892104
+    },
+    {
+      "id": "a-mxjzhlhk-6",
+      "role": "assistant",
+      "content": "",
+      "thought": "**Analyzing automated diagram validation feedback**\n\nI am reviewing the validation notes from \"yoxlama.png\" to identify any invalid ID references flagged in the PDF text, ensuring strict adherence to the user's structural rules before I proceed with correcting the diagram layout.\n\n**Correlating diagram nodes visually**\n\nI am now meticulously cross-referencing the original image, \"Infrastruktur_is_axini_Yeni.png\", with the strict node ID naming conventions, verifying whether unnumbered blocks like \"Strukturdan müraciət\" require generated numeric identifiers or should remain blank according to your structural specifications.\n\n**Mapping numeric identifiers to nodes**\n\nI am systematically cataloging the visual node badges in the flowchart, matching unnumbered elements against confirmed identifiers from \"Sifariş qeydiyyatı\" through \"İşçi və material bölgüsü\" to establish a complete, sequential hierarchy.\n\n**Decoding valid badge identifiers**\n\nI am reconciling the validation warnings regarding node identifiers, verifying whether alphanumeric tags like \"10A\" and \"10B\" conform to the strict uppercase and numeric formatting rules while checking the PDF text for disallowed lowercase string prefixes.\n\n**Determining unnumbered block identifier rules**\n\nI am evaluating how to handle unnumbered start shapes and badges like \"10A\", weighing whether to assign sequential numeric IDs such as \"10.1\" or leave them blank according to your structural guidelines for unnumbered flowchart elements.\n\n**Evaluating badge rendering rules**\n\nI am examining how identifier formats dictate visual badges, assessing whether unnumbered elements like \"Strukturdan müraciət\" require blank ID fields to suppress badge rendering or if a structured numeric format is strictly demanded by the flowchart parser.\n\n**Decoding validation error flags**\n\nI am investigating why the validator rejected IDs like \"start1\" and \"10A\". I need to replace them with strict numeric or dot-separated formats like \"10.1\", ensuring all node identifiers comply precisely with the required parsing standards and structural rules.\n\n",
+      "failovers": [],
+      "at": 1797053892104,
+      "status": "Diaqram oxunur: 10.2 Normativ sənədlərin qüvvədən düşməsinə dair iş axını",
+      "reads": [
+        {
+          "id": 10,
+          "no": "1.1",
+          "title": "Mal qəbulu əməliyyatlarının həyata keçirilməsi üzrə iş axını"
+        },
+        {
+          "id": 2,
+          "no": "1.2",
+          "title": "Mal çıxışı əməliyyatlarının həyata keçirilməsi üzrə iş axını"
+        },
+        {
+          "id": 3,
+          "no": "1.3",
+          "title": "Yüklərin saxlanc anbarına qəbulu üzrə iş axını"
+        },
+        {
+          "id": 4,
+          "no": "1.4",
+          "title": "Saxlanc anbarından yüklərin çıxarılması və müştəriyə təhvil verilməsi üzrə iş axını"
+        },
+        {
+          "id": 5,
+          "no": "1.5",
+          "title": "Mal çıxışı (dağıtım) əməliyyatlarının həyata keçirilməsi üzrə iş axını"
+        },
+        {
+          "id": 124,
+          "no": "2.1",
+          "title": "Xidmət satışının və müqavilə prosesinin idarə edilməsi"
+        },
+        {
+          "id": 125,
+          "no": "2.2",
+          "title": "YIĞIM VƏ KONSOLİDASİYA ƏMƏLİYYATLARININ TƏŞKİLİ"
+        },
+        {
+          "id": 126,
+          "no": "2.3",
+          "title": "SATIŞ SONRASI XİDMƏT VƏ MÜŞTƏRİ MÜRACİƏTLƏRİNİN İDARƏ EDİLMƏSİ"
+        },
+        {
+          "id": 127,
+          "no": "2.4",
+          "title": "MÜŞTƏRİ PORTFELİNİN VƏ SATIŞ NƏTİCƏLƏRİNİN MONİTORİNQİ"
+        },
+        {
+          "id": 128,
+          "no": "2.5",
+          "title": "MÖVCUD MÜŞTƏRİLƏRLƏ XİDMƏT VƏ MÜNASİBƏTLƏRİN İDARƏ EDİLMƏSİ"
+        },
+        {
+          "id": 26,
+          "no": "3.1",
+          "title": "Vaqondan tıra tranzit prosesi"
+        },
+        {
+          "id": 30,
+          "no": "3.2",
+          "title": "Tırdan vaqona tranzit prosesi"
+        },
+        {
+          "id": 33,
+          "no": "3.3",
+          "title": "Vaqondan vaqona tranzit prosesi"
+        },
+        {
+          "id": 34,
+          "no": "3.4",
+          "title": "Tırdan tıra tranzit prosesi"
+        },
+        {
+          "id": 40,
+          "no": "3.5",
+          "title": "Beynəlxalq daşıma çərçivəsində idxal əməliyyatlarına dair daxil olmuş müştəri sorğularının emalı və icrasına dair iş axını"
+        },
+        {
+          "id": 41,
+          "no": "3.6",
+          "title": "Beynəlxalq yükdaşıma çərçivəsində ixrac əməliyyatlarına dair daxil olmuş müştəri sorğularının emalı və icrasına dair iş axını"
+        },
+        {
+          "id": 42,
+          "no": "3.7",
+          "title": "Beynəlxalq daşıma çərçivəsində müştəri sorğularının emalı və tranzit əməliyyatlarının həyata keçirilməsi üzrə iş axın"
+        },
+        {
+          "id": 45,
+          "no": "3.8",
+          "title": "Çindən gələn Ələt yüklərinin emalı və Tranzit əməliyyatlarının həyata keçirilməsi üzrə iş axını"
+        },
+        {
+          "id": 43,
+          "no": "10.1",
+          "title": "Normativ sənədlərin hazırlanması, qəbul olunması, onlara əlavə və dəyişikliklərin edilməsinə dair iş axını"
+        },
+        {
+          "id": 44,
+          "no": "10.2",
+          "title": "Normativ sənədlərin qüvvədən düşməsinə dair iş axını"
+        }
+      ],
+      "progress": {
+        "phase": "read"
+      },
+      "stopped": true
+    },
+    {
+      "id": "s-mxjzic7a-7",
+      "role": "system",
+      "content": "Diaqram yaradıldı: \"İNFRASTRUKTUR ŞÖBƏSİ / TƏMİR İŞLƏRİNİN İDARƏ EDİLMƏSİ\", 22 node, 25 əlaqə",
+      "at": 1797053926726
+    }
+  ]
+}

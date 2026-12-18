@@ -193,7 +193,7 @@
       "y": 60,
       "laneId": "lane-1789454236593",
       "w": 200,
-      "h": 140,
+      "h": 150,
       "text": "Hesab-faktura əsasında \nödənişin həyata keçirilməsi və \nödəniş tapşırığın BDD-yə \ntəqdim edilməsi",
       "info": {
         "general": [
@@ -289,7 +289,7 @@
       "y": 572,
       "laneId": "lane-1789454255801",
       "w": 200,
-      "h": 100,
+      "h": 120,
       "text": "\nTəqdim olunan məlumatların \nproqrama daxil edilməsi",
       "info": {
         "general": [
@@ -529,7 +529,7 @@
       "y": 852,
       "laneId": "lane-1789454255801",
       "w": 530,
-      "h": 200,
+      "h": 210,
       "text": "• Çəki\n• Ölçüləri\n• Qablaşdırma növü\n• Yükün təsnifat kodu\n• Yükün götürələcəyi ünvan\n• Təyinat ünvanı\n• INCOTERMS\n• Yükün hazırolma tarixi\n• Yükün təhlükəli olub olmadığı \nhaqqında məlumat",
       "info": {
         "general": [
@@ -929,7 +929,7 @@
       "y": 572,
       "laneId": "lane-1789454255801",
       "w": 150,
-      "h": 200,
+      "h": 210,
       "text": "Gömrük rəsmiləşdirilməsi \nCəmiyyət \ntərəfindən edilir?",
       "info": {
         "general": [
@@ -945,7 +945,7 @@
       "y": 607,
       "laneId": "lane-1789454255801",
       "w": 160,
-      "h": 100,
+      "h": 120,
       "text": "Tranzit bəyannaməsinin \nmüştəridən tələb \nedilməsi",
       "info": {
         "general": [
@@ -1009,7 +1009,7 @@
       "y": 622,
       "laneId": "lane-1789454255801",
       "w": 200,
-      "h": 100,
+      "h": 120,
       "text": "Subpodratçının mövcud \nbazadan seçilməsi və sorğunun \ngöndərilməs",
       "info": {
         "general": [
@@ -1025,7 +1025,7 @@
       "y": 582,
       "laneId": "lane-1789454255801",
       "w": 200,
-      "h": 150,
+      "h": 180,
       "text": "Yük son təyinat \nməntəqəsinə Cəmiyyət \ntərəfindən çatdırılır?",
       "info": {
         "general": [

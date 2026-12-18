@@ -3,13 +3,12 @@
 // Click a pill -> its editor opens in a SIDEBAR docked to the right edge
 // (not a dropdown). Click the pill again, another pill, or the sidebar's
 // X to close/switch. Only one section is open at a time.
-import { useState, useRef, useEffect } from 'react';
+import { useState, useRef, useEffect, Fragment } from 'react';
 import {
-  Plus, Trash2, Pill as PillIcon, Square, Diamond, Shapes, GripVertical, Eye, X,
-  ChevronDown
+  Plus, Trash2, Pill as PillIcon, Square, Diamond, Shapes, GripVertical, Eye, X
 } from './icons.jsx';
 import {
-  Palette, Waypoints, LayoutList, Layers, SlidersHorizontal,
+  Minus, Palette, Waypoints, LayoutList, Layers, SlidersHorizontal,
   Download, FileSpreadsheet, ArrowRightLeft, ArrowUp, ArrowDown,
   Type, ListOrdered, RotateCcw, Maximize2, FileText as PopupIcon,
   FileText as DocIcon, Keyboard, Wrench, Clock, Archive,
@@ -20,13 +19,18 @@ import { IconPicker, Icon } from './iconLibrary.jsx';
 import { makeSection } from './infoModel.js';
 import { exportDiagramToExcel, downloadTemplate } from './excel.js';
 import { exportDiagramToJson, exportDiagramToPdf } from './diagramExport.js';
+import { diagramToVsdx } from './export/vsdxWriter.js';
+import { downloadBlob, safeFileName } from './pdfFiles.js';
 import { asColorString } from './colorUtils.js';
 import { getToken } from '../api/client.js';
 import { repackLanes as repackLanesNodes } from './laneRepack.js';
 import { autoNodeHeight } from './nodeMeasure.js';
-import { shapeImage } from './shapeImages.js';
+import ShapeTile from './shapes/ShapeTile.jsx';
+import './sidePanel/sidePanel.css';
 import { useLabels } from '../labels/LabelsContext.jsx';
 import { tidyEdges } from './ai/aiRoute.js';
+import { tidyEdgesAvoid } from './ai/avoidRoute.js';
+import { portsFor } from './ai/aiBuild.js';
 
 /* ============ Pill: navbar tab button. Its content is NOT a dropdown —
    the AdminPanel renders the open pill's content in a right sidebar. ============ */
@@ -40,7 +44,6 @@ function PillTab({ pid, icon, label, badge, openPill, setOpenPill }) {
     >
       {icon}<span>{label}</span>
       {badge != null && <span className="pill-badge">{badge}</span>}
-      <ChevronDown size={12} className="pill-tab-chev" />
     </button>
   );
 }
@@ -99,24 +102,31 @@ export default function AdminPanel({ process, selection, setSelection, updatePro
       <div className="pill-row-label"></div>
       <div className="pill-row">
         {SECTIONS.map(s => (
-          <PillTab key={s.pid} pid={s.pid} icon={s.icon} label={s.label} badge={s.badge}
-            openPill={openPill} setOpenPill={setOpenPill} />
+          <Fragment key={s.pid}>
+            {/* Paylaş is output, not editing: a divider before it */}
+            {s.pid === 'export' && <span className="tb-sep" aria-hidden="true" />}
+            <PillTab pid={s.pid} icon={s.icon} label={s.label} badge={s.badge}
+              openPill={openPill} setOpenPill={setOpenPill} />
+          </Fragment>
         ))}
         {onZoom && (
-          <div className="pill-zoom" title="Miqyas — yalnız diaqramı böyüdür/kiçildir (Ctrl + təkər)">
-            <button className="pill-zoom-btn" onClick={() => onZoom(zoom - 0.1)} aria-label="Kiçilt">−</button>
+          <div className="pill-zoom" title="Miqyas: yalnız diaqramı böyüdür/kiçildir (Ctrl + təkər)">
+            <button className="pill-zoom-btn" onClick={() => onZoom(zoom - 0.1)} aria-label="Kiçilt"><Minus size={15} /></button>
             <input className="pill-zoom-range" type="range" min={25} max={200} step={5}
               value={Math.round(zoom * 100)} onChange={e => onZoom(Number(e.target.value) / 100)} aria-label="Miqyas" />
-            <button className="pill-zoom-btn" onClick={() => onZoom(zoom + 0.1)} aria-label="Böyüt">+</button>
+            <button className="pill-zoom-btn" onClick={() => onZoom(zoom + 0.1)} aria-label="Böyüt"><Plus size={15} /></button>
             <button className="pill-zoom-pct" onClick={() => onZoom(1)} title="100%-ə qaytar">{Math.round(zoom * 100)}%</button>
           </div>
         )}
       </div>
 
       {openSection && (
-        <div className="editor-sidebar">
+        <div className="editor-sidebar sp">
           <div className="editor-sidebar-head">
-            <span className="editor-sidebar-title">{openSection.icon} {openSection.label}</span>
+            <span className="editor-sidebar-title">
+              {openSection.icon} {openSection.label}
+              {openSection.badge != null && <span className="sp-head-badge">{openSection.badge}</span>}
+            </span>
             <button className="panel-close-btn" onClick={() => setOpenPill(null)} title="Bağla">
               <X size={15} />
             </button>
@@ -133,9 +143,10 @@ export default function AdminPanel({ process, selection, setSelection, updatePro
 function ArrowsSection({ process, updateProcess }) {
   const [msg, setMsg] = useState('');
   const routed = process.edges.filter(e => e.via?.length).length;
-  function tidy() {
+  async function tidy() {
     try {
-      const edges = tidyEdges(process);
+      // libavoid (ai/avoidRoute.js), the boxes stay where they are
+      const edges = await tidyEdgesAvoid(process, { portsFor, fallback: tidyEdges });
       updateProcess(p => ({ ...p, edges }), 'tidy-edges');
       setMsg(`${edges.length} ox səliqəyə salındı. Ctrl+Z ilə geri ala bilərsiniz.`);
     } catch (e) {
@@ -147,21 +158,27 @@ function ArrowsSection({ process, updateProcess }) {
     setMsg('Bütün oxlar avtomatik marşruta qaytarıldı.');
   }
   return (
-    <div className="arrows-section">
-      <p className="arrows-help">
-        Hər oxu qutuların arasındakı boş yollardan, mümkün qədər az döngə ilə, digər oxları
-        kəsmədən və üst-üstə düşmədən yenidən çəkir. Qutu sonra yerini dəyişsə, onun oxları
-        avtomatik yenidən çəkilir.
-      </p>
-      <button className="arrows-btn primary" onClick={tidy}>
-        <Waypoints size={15} /> Bütün oxları səliqəyə sal
-      </button>
-      <button className="arrows-btn" onClick={reset} disabled={!routed}>
-        <RotateCcw size={14} /> Avtomatik marşruta qaytar
-      </button>
-      <div className="arrows-stat">{process.edges.length} ox · {routed} səliqəli marşrutla</div>
-      {msg && <div className="arrows-msg">{msg}</div>}
-    </div>
+    <>
+      <div className="sp-sec">
+        <p className="sp-lbl">Səliqə</p>
+        <p className="sp-hint">
+          Hər oxu qutuların arasındakı boş yollardan, mümkün qədər az döngə ilə, digər oxları
+          kəsmədən və üst-üstə düşmədən yenidən çəkir. Qutu sonra yerini dəyişsə, onun oxları
+          avtomatik yenidən çəkilir.
+        </p>
+        <button className="sp-btn pri wide" onClick={tidy}>
+          <Waypoints size={15} /> Bütün oxları səliqəyə sal
+        </button>
+        <button className="sp-btn wide" onClick={reset} disabled={!routed}>
+          <RotateCcw size={14} /> Avtomatik marşruta qaytar
+        </button>
+        {msg && <div className="sp-msg">{msg}</div>}
+      </div>
+      <div className="sp-sec sp-stats">
+        <div><p className="sp-lbl">Oxlar</p><p className="sp-stat-n">{process.edges.length}</p></div>
+        <div><p className="sp-lbl">Səliqəli marşrut</p><p className="sp-stat-n">{routed}</p></div>
+      </div>
+    </>
   );
 }
 
@@ -221,30 +238,55 @@ export function ColorField({ label, value, onChange, onClear, placeholder = 'Sta
 function DiagramMetaSection({ process, updateProcess, onArchive }) {
   const { t } = useLabels();
   return (
-    <>
-      <div className="field-row col">
-        <label>{t('meta.doc_name_label', 'Sənədin Adı')}</label>
-        <textarea rows={2} value={process.title || ''}
+    <div className="sp-fill">
+      <div className="sp-sec">
+        <p className="sp-lbl">{t('meta.doc_name_label', 'Sənədin Adı')}</p>
+        <textarea className="sp-in" rows={2} value={process.title || ''}
           onChange={e => updateProcess(p => ({ ...p, title: e.target.value }), 'meta-title')}
           placeholder="Sənədin adını yazın" />
-      </div>
-      <div className="field-row col">
-        <label>{t('meta.doc_number_label', 'Sənədin Nömrəsi')}</label>
-        <input value={process.subtitle || ''}
+        <p className="sp-lbl gap">{t('meta.doc_number_label', 'Sənədin Nömrəsi')}</p>
+        <input className="sp-in" value={process.subtitle || ''}
           onChange={e => updateProcess(p => ({ ...p, subtitle: e.target.value }), 'meta-subtitle')}
           placeholder="məs. ALM-X1-2-3S" />
+        <p className="sp-hint">{t('meta.save_hint', 'Dəyişikliklər "Yadda saxla" düyməsi ilə qeyd olunur.')}</p>
       </div>
-      <div className="hint">{t('meta.save_hint', 'Dəyişikliklər "Yadda saxla" düyməsi ilə qeyd olunur.')}</div>
       {onArchive && (
-        <button className="btn" style={{ marginTop: 14 }} onClick={onArchive}>
-          <Archive size={14} /> <span>{t('meta.archive_btn', 'Bu diaqramı arxivə köçür')}</span>
-        </button>
+        <div className="sp-foot">
+          <button className="sp-btn wide" onClick={onArchive}>
+            <Archive size={14} /> <span>{t('meta.archive_btn', 'Bu diaqramı arxivə köçür')}</span>
+          </button>
+        </div>
       )}
-    </>
+    </div>
   );
 }
 
 /* ===================== RƏNG / TEMA ===================== */
+// One colour group: the current colour beside the label, then a 9-column grid:
+// STD (back to the standard colour), the 16 swatches and a picker for any other colour.
+export function SwatchGroup({ label, value, onPick, onStd, stdTitle = 'Standart', emptyName = 'Standart' }) {
+  const v = asColorString(value).toLowerCase();
+  return (
+    <div className="sp-sec">
+      <p className="sp-lbl">{label}
+        <span className="sp-cur">
+          <span className="sp-cur-chip" style={{ background: v || (emptyName === 'Standart' ? 'var(--primary)' : '#fff') }} />
+          {v || emptyName}
+        </span>
+      </p>
+      <div className="sp-swatches">
+        <button type="button" className={`sp-sw std ${!v && emptyName === 'Standart' ? 'on' : ''}`} title={stdTitle} onClick={onStd}>STD</button>
+        {SWATCHES.map(c => (
+          <button key={c} type="button" className={`sp-sw ${v === c ? 'on' : ''}`} style={{ background: c }} title={c} onClick={() => onPick(c)} />
+        ))}
+        <label className={`sp-sw pick ${v && !SWATCHES.includes(v) ? 'on' : ''}`} title="Başqa rəng seç">
+          <input type="color" value={v && /^#[0-9a-f]{6}$/.test(v) ? v : '#3a7894'} onChange={e => onPick(e.target.value)} />
+        </label>
+      </div>
+    </div>
+  );
+}
+
 function ThemeSection({ process, updateProcess }) {
   const { t } = useLabels();
   const theme = process.theme || {};
@@ -258,50 +300,22 @@ function ThemeSection({ process, updateProcess }) {
   function resetAll() {
     updateProcess(p => { const { theme, ...rest } = p; return rest; });
   }
+  const same = theme.node && theme.node === theme.edge && theme.node === theme.lane ? theme.node : '';
 
   return (
-    <div className="theme-panel">
-      <div className="hint" style={{ marginBottom: 14 }}>
-        {t('theme.hint', 'Bütün diaqrama tətbiq olunan rənglər. Ayrı-ayrı node və oxlar öz rənglərini üstələyə bilər.')}
+    <>
+      <div className="sp-sec">
+        <p className="sp-hint">{t('theme.hint', 'Bütün diaqrama tətbiq olunan rənglər. Ayrı-ayrı node və oxlar öz rənglərini üstələyə bilər.')}</p>
       </div>
-
-      <div className="theme-card">
-        <div className="theme-card-head">
-          <span className="theme-dot" style={{ background: theme.node || 'var(--primary)' }} />
-          <span>{t('theme.node_label', 'Proseslərin rəngini dəyişin')}</span>
-        </div>
-        <ColorField label="" value={theme.node || ''}
-          onChange={v => setTheme({ node: v })} onClear={() => setTheme({ node: '' })} />
-      </div>
-
-      <div className="theme-card">
-        <div className="theme-card-head">
-          <span className="theme-dot" style={{ background: theme.edge || 'var(--primary)' }} />
-          <span>{t('theme.edge_label', 'Yalnız oxların rəngini dəyişin')}</span>
-        </div>
-        <ColorField label="" value={theme.edge || ''}
-          onChange={v => setTheme({ edge: v })} onClear={() => setTheme({ edge: '' })} />
-      </div>
-
-      <div className="theme-card">
-        <div className="theme-card-head">
-          <span className="theme-dot" style={{ background: theme.lane || 'var(--primary)' }} />
-          <span>{t('theme.lane_label', 'Sütunların rəngini dəyişin')}</span>
-        </div>
-        <ColorField label="" value={theme.lane || ''}
-          onChange={v => setTheme({ lane: v })} onClear={() => setTheme({ lane: '' })} />
-      </div>
-
-      <div className="theme-card theme-all-card">
-        <div className="theme-card-head"><span>{t('theme.all_label', 'Hamısına birdən tətbiq et')}</span></div>
-        <ColorField label="" value=""
-          onChange={v => applyAll(v)} onClear={() => {}} placeholder="Bir rəng seç" />
-      </div>
-
-      <button className="btn" onClick={resetAll} style={{ marginTop: 6 }}>
-        <RotateCcw size={14} /> <span>{t('theme.reset_btn', 'Standart rəngə qaytar')}</span>
-      </button>
-    </div>
+      <SwatchGroup label={t('theme.group_node', 'Proseslər')} value={theme.node}
+        onPick={c => setTheme({ node: c })} onStd={() => setTheme({ node: '' })} />
+      <SwatchGroup label={t('theme.group_edge', 'Oxlar')} value={theme.edge}
+        onPick={c => setTheme({ edge: c })} onStd={() => setTheme({ edge: '' })} />
+      <SwatchGroup label={t('theme.group_lane', 'Sütunlar')} value={theme.lane}
+        onPick={c => setTheme({ lane: c })} onStd={() => setTheme({ lane: '' })} />
+      <SwatchGroup label={t('theme.group_all', 'Hamısına birdən')} value={same} emptyName="Bir rəng seç"
+        onPick={applyAll} onStd={resetAll} stdTitle={t('theme.reset_btn', 'Standart rəngə qaytar')} />
+    </>
   );
 }
 
@@ -392,33 +406,38 @@ function PanelsSection({ process, selection, setSelection, updateProcess }) {
   }
   function onDragEnd() { dragIdx.current = null; setDragOver(null); }
 
+  const laneColor = asColorString(process.theme?.lane) || 'var(--primary)';
   return (
     <>
-      <div className="panel-add-row">
-        <input value={newPanelName} onChange={e => setNewPanelName(e.target.value)}
-          onKeyDown={e => e.key === 'Enter' && addLane()} placeholder="Yeni sütun adı" />
-        <button className="btn primary small" onClick={addLane}><Plus size={14} /> Əlavə et</button>
+      <div className="sp-sec">
+        <p className="sp-lbl">Yeni sütun</p>
+        <div className="sp-seg">
+          <input value={newPanelName} onChange={e => setNewPanelName(e.target.value)}
+            onKeyDown={e => e.key === 'Enter' && addLane()} placeholder="Sütunun adı" />
+          <button type="button" className="sp-seg-pri" onClick={addLane}><Plus size={14} /> Əlavə et</button>
+        </div>
       </div>
 
-      <div className="panel-list">
-        {process.lanes.length === 0 && <div className="hint">Hələ panel yoxdur.</div>}
+      <div className="sp-sec flush last">
+        <p className="sp-lbl" style={{ marginBottom: 6 }}>Sütunlar <span className="sp-lbl-note">· sürükləyib sıranı dəyişin</span></p>
+        {process.lanes.length === 0 && <div className="sp-hint">Hələ sütun yoxdur.</div>}
         {process.lanes.map((lane, i) => {
           const isSel = selection?.kind === 'lane' && selection.id === i;
           const nodeCount = process.nodes.filter(n => n.laneId === lane.id).length;
           return (
             <div key={lane.id}
-              className={`panel-item ${isSel ? 'selected' : ''} ${dragOver === i ? 'drag-over' : ''}`}
+              className={`sp-lane ${isSel ? 'selected' : ''} ${dragOver === i ? 'drag-over' : ''}`}
               onClick={() => setSelection({ kind: 'lane', id: i })}
               draggable onDragStart={e => onDragStart(e, i)} onDragOver={e => onDragOver(e, i)}
               onDrop={e => onDrop(e, i)} onDragEnd={onDragEnd}>
-              <div className="drag-handle" title="Sürükləyin"><GripVertical size={14} /></div>
-              <div className="panel-bar" />
+              <span className="sp-lane-grip" title="Sürükləyin"><GripVertical size={15} /></span>
+              <span className="sp-lane-bar" style={{ background: asColorString(lane.color) || laneColor }} />
               <input value={lane.label} onChange={e => renamePanel(lane.id, e.target.value)}
                 onClick={e => e.stopPropagation()} />
-              <div className="panel-meta">{nodeCount}</div>
-              <button className="icon-btn ghost danger"
+              <span className="sp-lane-n">{nodeCount} addım</span>
+              <button type="button" className="sp-icon-btn"
                 onClick={(e) => { e.stopPropagation(); deleteLane(i); }} title="Sil">
-                <Trash2 size={14} />
+                <Trash2 size={15} />
               </button>
             </div>
           );
@@ -480,54 +499,53 @@ function NodesSection({ process, selection, setSelection, updateProcess, addStyl
   return (
     <>
       {selectedNode && (
-        <div className="edit-selected-banner">
-          <div className="edit-selected-info">
-            <Wrench size={14} />
-            <span>Seçili node redaktə olunur: <b>#{selectedNode.id}</b></span>
-          </div>
-          <button type="button" className="edit-selected-clear" onClick={() => setSelection(null)}
-            title="Seçimi ləğv et — yeni node əlavə et">
+        <div className="sp-banner">
+          <span><Wrench size={14} /> Seçili node redaktə olunur: <b>#{selectedNode.id}</b></span>
+          <button type="button" className="sp-btn" onClick={() => setSelection(null)}
+            title="Seçimi ləğv et, yeni node əlavə et">
             <X size={13} /> <span>Yeni əlavə et</span>
           </button>
         </div>
       )}
 
-      <div className="field-row col">
-        <label className="lbl">{t('shapes.border_label', 'Sərhəd:')}</label>
-        <div className="seg-toggle">
+      <div className="sp-sec">
+        <p className="sp-lbl">{t('shapes.border_label', 'Sərhəd').replace(/:$/, '')}</p>
+        <div className="sp-seg">
           {STYLES.map(s => (
             <button key={s} type="button" className={style === s ? 'on' : ''} onClick={() => setStyle(s)}>
               {t(`style.${s}`, STYLE_LABEL[s])}
             </button>
           ))}
         </div>
+        <p className="sp-hint">
+          {selectedNode
+            ? <>Aşağıdan forma seçin: seçili <b>#{selectedNode.id}</b> node-un forması dəyişəcək (yeni node əlavə olunmayacaq).</>
+            : t('shapes.drag_hint', 'Formanı diaqrama sürükləyin, ya da klikləyin: ekranda görünən panelə əlavə olunur.')}
+        </p>
       </div>
-      <p className="node-types-intro">
-        {selectedNode
-          ? <>Aşağıdan forma seçin — seçili <b>#{selectedNode.id}</b> node-un forması dəyişəcək (yeni node əlavə olunmayacaq).</>
-          : t('shapes.drag_hint', 'Formanı canvas üzərinə sürükləyin — buraxdığınız yerə əlavə olunur. Yaxud klikləyin — ekranda görünən panelə avtomatik əlavə olunur.')}
-      </p>
-      <div className="node-types img-grid">
-        {SHAPES.map(shape => {
-          const isCur = selectedNode && nodeView(selectedNode).shape === shape;
-          const shapeLabel = t(`shape.${shape}`, SHAPE_LABEL[shape]);
-          return (
-            <button
-              key={shape}
-              className={`type-btn shape-card ${isCur ? 'on' : ''}`}
-              draggable={!selectedNode}
-              onDragStart={e => !selectedNode && onDragStart(e, shape)}
-              onClick={() => pickShape(shape)}
-              title={selectedNode
-                ? `Seçili node-u ${shapeLabel} formasına dəyiş`
-                : `${shapeLabel} — sürükləyin və ya klikləyin`}>
-              <span className="shape-thumb">
-                <img src={shapeImage(shape)} alt={shapeLabel} draggable={false} />
-              </span>
-              <span>{shapeLabel}</span>
-            </button>
-          );
-        })}
+      <div className="sp-sec last">
+        <p className="sp-lbl">Formalar</p>
+        <div className="sp-tiles">
+          {SHAPES.map(shape => {
+            const isCur = selectedNode && nodeView(selectedNode).shape === shape;
+            const shapeLabel = t(`shape.${shape}`, SHAPE_LABEL[shape]);
+            return (
+              <button
+                key={shape}
+                type="button"
+                className={`sp-tile ${isCur ? 'on' : ''}`}
+                draggable={!selectedNode}
+                onDragStart={e => !selectedNode && onDragStart(e, shape)}
+                onClick={() => pickShape(shape)}
+                title={selectedNode
+                  ? `Seçili node-u ${shapeLabel} formasına dəyiş`
+                  : `${shapeLabel}: sürükləyin və ya klikləyin`}>
+                <ShapeTile shape={shape} style={style} />
+                <span className="sp-tile-label">{shapeLabel}</span>
+              </button>
+            );
+          })}
+        </div>
       </div>
     </>
   );
@@ -537,6 +555,16 @@ function NodesSection({ process, selection, setSelection, updateProcess, addStyl
 function ExportShareSection({ process }) {
   const { tByText } = useLabels();
   const [orientation, setOrientation] = useState('landscape');
+  const [printSplit, setPrintSplit] = useState(false);   // Çap et: false = Bütöv (one sheet), true = Səhifələrə böl
+  const [visioSplit, setVisioSplit] = useState(true);    // Visio: true = pages like Çap et, false = the whole diagram on one page
+  const [visioBusy, setVisioBusy] = useState(false);
+  async function downloadVisio() {
+    if (visioBusy) return;
+    setVisioBusy(true);
+    try { downloadBlob(await diagramToVsdx(process, { split: visioSplit }), `${safeFileName(process.title || 'diaqram')}.vsdx`); }
+    catch (e) { window.alert(e?.message || String(e)); }
+    finally { setVisioBusy(false); }
+  }
   const [copied, setCopied] = useState(false);
   const isLoggedIn = !!getToken();
 
@@ -560,67 +588,91 @@ function ExportShareSection({ process }) {
   }
 
   return (
-    <div className="export-panel">
+    <>
       {/* ---- Save as PDF ---- */}
-      <div className="export-block">
-        <div className="export-block-title"><PdfIcon size={14} /> {tByText('PDF kimi saxla')}</div>
-        <div className="field-row col">
-          <label className="lbl">{tByText('İstiqamət')}</label>
-          <div className="seg-toggle">
+      <div className="sp-sec">
+        <p className="sp-lbl">PDF</p>
+        <div className="sp-form">
+          <span>{tByText('İstiqamət')}</span>
+          <div className="sp-seg">
             <button type="button" className={orientation === 'landscape' ? 'on' : ''}
-              onClick={() => setOrientation('landscape')}>{tByText('Albom (üfüqi)')}</button>
+              onClick={() => setOrientation('landscape')}>{tByText('Albom')}</button>
             <button type="button" className={orientation === 'portrait' ? 'on' : ''}
-              onClick={() => setOrientation('portrait')}>{tByText('Portret (şaquli)')}</button>
+              onClick={() => setOrientation('portrait')}>{tByText('Portret')}</button>
+          </div>
+          <span>{tByText('Səhifə')}</span>
+          {/* Bütöv: the whole diagram on one sheet. Səhifələrə böl: a big diagram is cut into A4 pages */}
+          <div className="sp-seg">
+            <button type="button" className={!printSplit ? 'on' : ''}
+              onClick={() => setPrintSplit(false)}>{tByText('Bütöv')}</button>
+            <button type="button" className={printSplit ? 'on' : ''}
+              onClick={() => setPrintSplit(true)}>{tByText('Səhifələrə böl')}</button>
           </div>
         </div>
-        <button className="btn primary" onClick={() => exportDiagramToPdf(process, { orientation })}>
-          <Download size={15} /> <span>{tByText('PDF-ə çıxart')}</span>
+        <button className="sp-btn pri wide" style={{ marginTop: 2 }} onClick={() => exportDiagramToPdf(process, { orientation, split: printSplit })}>
+          <Download size={15} /> <span>{tByText('Çap et / PDF')}</span>
         </button>
-        <div className="hint" style={{ marginTop: 6 }}>
-          {tByText('Çap pəncərəsi açılır — orada')} <b>{tByText('“PDF kimi yadda saxla”')}</b> {tByText('seçin.')}
-        </div>
+        <p className="sp-hint">
+          {tByText('Çap pəncərəsi dərhal açılır. PDF üçün orada')} <b>{tByText('“PDF kimi yadda saxla”')}</b> {tByText('seçin.')}
+        </p>
       </div>
 
       {/* ---- Save as Excel ---- */}
-      <div className="export-block">
-        <div className="export-block-title"><FileSpreadsheet size={14} /> {tByText('Excel kimi saxla')}</div>
-        <button className="btn" onClick={() => exportDiagramToExcel(process)}>
-          <Download size={15} /> <span>{tByText('Excel-ə (.xlsx) çıxart')}</span>
-        </button>
-        <button className="btn" style={{ marginTop: 8 }} onClick={downloadTemplate}>
-          <FileSpreadsheet size={15} /> <span>{tByText('Boş Excel şablonu yüklə')}</span>
-        </button>
+      <div className="sp-sec">
+        <p className="sp-lbl">Excel</p>
+        <div className="sp-two">
+          <button className="sp-btn" onClick={() => exportDiagramToExcel(process)}>
+            <FileSpreadsheet size={14} /> <span>{tByText('Excel-ə (.xlsx) çıxart')}</span>
+          </button>
+          <button className="sp-btn" onClick={downloadTemplate} title={tByText('Boş Excel şablonu yüklə')}>
+            <Download size={14} /> <span>{tByText('Boş şablon')}</span>
+          </button>
+        </div>
       </div>
 
       {/* ---- Save as JSON ---- */}
-      <div className="export-block">
-        <div className="export-block-title"><FileJson size={14} /> {tByText('JSON kimi saxla')}</div>
-        <button className="btn" onClick={() => exportDiagramToJson(process)}>
-          <Download size={15} /> <span>{tByText('JSON məlumatını yüklə')}</span>
+      <div className="sp-sec">
+        <p className="sp-lbl">JSON</p>
+        <button className="sp-btn wide" onClick={() => exportDiagramToJson(process)}>
+          <FileJson size={14} /> <span>{tByText('JSON məlumatını yüklə')}</span>
         </button>
-        <div className="hint" style={{ marginTop: 6 }}>
-          {tByText('Bütün paneller, node-lar və oxlar tam şəkildə JSON faylına yazılır.')}
+        <p className="sp-hint">{tByText('Bütün paneller, node-lar və oxlar tam şəkildə JSON faylına yazılır.')}</p>
+      </div>
+
+      {/* ---- Save as Visio ---- */}
+      <div className="sp-sec">
+        <p className="sp-lbl">Visio</p>
+        <div className="sp-form">
+          <span>{tByText('Səhifə')}</span>
+          <div className="sp-seg">
+            <button type="button" className={!visioSplit ? 'on' : ''}
+              onClick={() => setVisioSplit(false)}>{tByText('Bütöv')}</button>
+            <button type="button" className={visioSplit ? 'on' : ''}
+              onClick={() => setVisioSplit(true)}>{tByText('Səhifələrə böl')}</button>
+          </div>
         </div>
+        <button className="sp-btn wide" style={{ marginTop: 2 }} onClick={downloadVisio} disabled={visioBusy}>
+          <Download size={14} /> <span>{tByText('Visio (.vsdx) yüklə')}</span>
+        </button>
       </div>
 
       {/* ---- Share as link ---- */}
-      <div className="export-block">
-        <div className="export-block-title"><Link2 size={14} /> {tByText('Link ilə paylaş')}</div>
-        <div className="share-link-row">
-          <input className="share-link-input" readOnly value={shareUrl}
-            onFocus={e => e.target.select()} />
-          <button className="btn primary share-copy-btn" onClick={copyLink}>
-            {copied ? <Check size={15} /> : <Copy size={15} />}
+      <div className="sp-sec last">
+        <p className="sp-lbl">Link</p>
+        <div className="sp-seg">
+          <input className="sp-link" readOnly value={shareUrl} onFocus={e => e.target.select()} />
+          <button type="button" className="sp-seg-txt" onClick={copyLink}>
+            {copied ? <Check size={14} /> : <Copy size={14} />}
             <span>{copied ? tByText('Kopyalandı') : tByText('Kopyala')}</span>
           </button>
         </div>
-        <div className="hint" style={{ marginTop: 6 }}>
+        <p className="sp-hint">
           {tByText('Bu link birbaşa')} <b>{tByText('bu diaqramı')}</b> {tByText('açır.')} {isLoggedIn
             ? tByText('İstifadəçi daxil olubsa, diaqram dərhal açılacaq.')
             : tByText('Açan şəxs daxil olmayıbsa, əvvəlcə giriş tələb olunacaq, sonra diaqram açılacaq.')}
-        </div>
+        </p>
       </div>
-    </div>
+    </>
   );
 }
 

@@ -8,6 +8,7 @@ import { X, Trash2, Plus, Edit3, Save, Folder, Archive, Search, Play, LogOut, Ch
 import { Sparkles, ArrowRight, ExternalLink } from 'lucide-react';
 import { describeAction, withRefs } from './aiActions.js';
 import { buildFromSpec } from './aiBuild.js';
+import { laidOutForAction } from './tidyLayout.js';
 import { buildDiagramSvg } from '../diagramExport.js';
 
 // What a create/generate_diagram will really look like — drawn by the same
@@ -16,14 +17,15 @@ function DiagramPreview({ action }) {
   const [url, setUrl] = useState(null);
   const [big, setBig] = useState(false);
   useEffect(() => {
-    let u = null;
-    try {
-      const built = buildFromSpec(action);
+    let u = null, gone = false;
+    // the same layout the diagram will get (ELK + libavoid)
+    laidOutForAction(action, buildFromSpec).then((built) => {
+      if (gone) return;
       const { svg } = buildDiagramSvg({ ...built, title: action.title || '' });
       u = URL.createObjectURL(new Blob([svg], { type: 'image/svg+xml;charset=utf-8' }));
       setUrl(u);
-    } catch { setUrl(null); }
-    return () => { if (u) URL.revokeObjectURL(u); };
+    }).catch(() => { if (!gone) setUrl(null); });
+    return () => { gone = true; if (u) URL.revokeObjectURL(u); };
   }, [action]);
   if (!url) return null;
   return (
@@ -75,7 +77,7 @@ export default function AiActionPopup({ actions, context, onCancel, onConfirm })
         </div>
 
         <p className="ai-popup-lead">
-          ALM-AI aşağıdakı {actions.length} əməliyyatı təklif edir.
+          Gemini aşağıdakı {actions.length} əməliyyatı təklif edir.
           Təsdiqləməyincə heç nə dəyişmir.
         </p>
 

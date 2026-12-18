@@ -1,19 +1,21 @@
 import { useState, useEffect, useMemo } from 'react';
-import { Download, FileText, FileJson, X, Loader2, Check, FileArchive, Files } from 'lucide-react';
+import { Download, FileText, FileJson, X, Loader2, Check, FileArchive, Files, Shapes } from 'lucide-react';
 import { api } from '../api/client.js';
 import { exportDiagramsToJson } from './diagramExport.js';
 import { diagramsToPdfBlob, diagramsToZip, downloadBlob, safeFileName } from './pdfFiles.js';
+import { diagramsToVsdx } from './export/vsdxWriter.js';
 import './homeArchive.css';
 
 /*
   Folder "⋯" menu -> download the folder's diagrams.
-  - format: PDF (one diagram per page, landscape or portrait) or JSON data
+  - format: PDF (one diagram per page, landscape or portrait), JSON data, or Visio (.vsdx, a page per diagram)
   - choose which diagrams (all ticked by default; subfolders included)
 */
 export default function GroupExportDialog({ group, items, initialFormat = 'pdf', onClose }) {
   const [format, setFormat] = useState(initialFormat);
   const [orientation, setOrientation] = useState('landscape');
   const [pdfMode, setPdfMode] = useState('one'); // 'one' = one combined PDF, 'zip' = one PDF per diagram in a ZIP
+  const [visioSplit, setVisioSplit] = useState(true); // Visio: a long diagram on several pages like Çap et, or each on one page
   const [picked, setPicked] = useState(() => new Set(items.map((p) => p.id)));
   const [busy, setBusy] = useState(false);
   const [progress, setProgress] = useState(0);
@@ -51,6 +53,8 @@ export default function GroupExportDialog({ group, items, initialFormat = 'pdf',
       const tick = () => setProgress((n) => n + 1);
       if (format === 'json') {
         exportDiagramsToJson(full, { name: group.name, group: group.name });
+      } else if (format === 'visio') {
+        downloadBlob(await diagramsToVsdx(full, { onProgress: tick, split: visioSplit }), `${safeFileName(group.name)}.vsdx`);
       } else if (pdfMode === 'zip') {
         downloadBlob(await diagramsToZip(full, { orientation, onProgress: tick }), `${safeFileName(group.name)}.zip`);
       } else {
@@ -62,7 +66,7 @@ export default function GroupExportDialog({ group, items, initialFormat = 'pdf',
       setBusy(false);
     }
   }
-  const steps = format === 'json' ? chosen.length : chosen.length * 2;
+  const steps = format === 'pdf' || format === 'visio' ? chosen.length * 2 : chosen.length;
 
   return (
     <div className="rd-backdrop" onMouseDown={(e) => { if (e.target === e.currentTarget && !busy) onClose(); }}>
@@ -78,10 +82,21 @@ export default function GroupExportDialog({ group, items, initialFormat = 'pdf',
         </div>
 
         <div className="rd-body">
-          <div className="ge-seg">
+          <div className="ge-seg three">
             <button className={format === 'pdf' ? 'on' : ''} onClick={() => setFormat('pdf')}><FileText size={15} /> PDF</button>
             <button className={format === 'json' ? 'on' : ''} onClick={() => setFormat('json')}><FileJson size={15} /> JSON məlumat</button>
+            <button className={format === 'visio' ? 'on' : ''} onClick={() => setFormat('visio')}><Shapes size={15} /> Visio</button>
           </div>
+          {format === 'visio' && (
+            <div className="ge-seg small">
+              <button className={visioSplit ? 'on' : ''} onClick={() => setVisioSplit(true)}>
+                <Files size={14} /> Çap kimi səhifələrə böl
+              </button>
+              <button className={!visioSplit ? 'on' : ''} onClick={() => setVisioSplit(false)}>
+                <span className="ge-page land" /> Hər diaqram bir səhifədə
+              </button>
+            </div>
+          )}
           {format === 'pdf' && (
             <div className="ge-seg small">
               <button className={pdfMode === 'one' ? 'on' : ''} onClick={() => setPdfMode('one')}>
@@ -129,7 +144,7 @@ export default function GroupExportDialog({ group, items, initialFormat = 'pdf',
           <button className="rd-btn" onClick={onClose} disabled={busy}>Ləğv et</button>
           <button className="rd-btn primary" onClick={run} disabled={!chosen.length || busy}>
             {busy ? <Loader2 size={15} className="spin" /> : (format === 'pdf' ? <FileText size={15} /> : <Check size={15} />)}
-            <span>{busy ? `Hazırlanır ${Math.min(progress, steps)}/${steps}` : `${format === 'json' ? 'JSON' : (pdfMode === 'zip' ? 'ZIP' : 'PDF')} yüklə (${chosen.length})`}</span>
+            <span>{busy ? `Hazırlanır ${Math.min(progress, steps)}/${steps}` : `${format === 'json' ? 'JSON' : format === 'visio' ? 'Visio' : (pdfMode === 'zip' ? 'ZIP' : 'PDF')} yüklə (${chosen.length})`}</span>
           </button>
         </div>
       </div>

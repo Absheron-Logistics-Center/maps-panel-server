@@ -13,6 +13,7 @@ import {
 } from '../services/aiLearn.js';
 import { fillWordSections } from '../services/aiWordWriter.js';
 import * as brain from '../services/aiBrain.js';
+import { checkImport } from '../services/aiImport.js';
 
 const router = Router();
 const isVercel = !!(process.env.VERCEL || process.env.VERCEL_ENV || process.env.NOW_REGION);
@@ -311,6 +312,12 @@ router.post('/chat', async (req, res, next) => {
   ].filter(Boolean).join(' ');
   let knowledge = '', examples = [];
   try { knowledge = await promptKnowledge(); } catch (e) { console.warn('[ai] knowledge:', e.message); }
+  // "#55 title" read like a number the admin talks about ("4 qrupa" -> #4): show the number on the
+  // admin's screen first, the id only as the key for read_diagram
+  knowledge = String(knowledge || '').replace(/^#(\d+) (.*)$/gm, (m, id, rest) => {
+    const no = numberOf(id);
+    return `- ${no ? `[nömrə ${no}] ` : ''}${rest} (processId ${id})`;
+  });
   // own server: the folder map and the AI's own notes from ai-brain/
   try { const b = brain.promptText(); if (b) knowledge = [knowledge, b].filter(Boolean).join('\n\n'); } catch { /* optional */ }
   // worked examples only when a diagram is being built / converted — not for small talk
@@ -326,12 +333,30 @@ router.post('/chat', async (req, res, next) => {
   let sourcesText = '';
   let wordTargets = [];
   const wordFlows = new Map();
+  // a document is being built (sent now, or a few messages ago and the admin says "fix it / again")
+  // pictures the app itself takes of the open diagram (source 'preview') are not documents; document pages ('page') are
+  const docKinds = a => a && a.source !== 'preview' && (a.kind === 'pdf' || a.kind === 'image' || a.kind === 'diagramfile'
+    || (a.kind === 'note' && (a.fileKind === 'pdf' || a.fileKind === 'image' || /\.(pdf|vsdx?|png|jpe?g)$/i.test(a.name || ''))));
+  const docInPlay = clean.slice(-6).some(m => m.role === 'user' && (m.attachments || []).some(docKinds))
+    && !/\b(word|wordu|docx|vord|reqlament)\b/i.test(last.content || '');
   {
     const msg = last.content || '';
-    const verb = /(düzəlt|duzelt|düzəld|duzeld|hazırla|hazirla|yarat|tərtib|word|wordu|vord|docx)/i.test(msg);
-    const wantsWord = /\b(word|wordu|docx|vord)\b/i.test(msg)
-      || /(sənəd|reqlament)\S*\s+(yarat|hazırla|tərtib)/i.test(msg)
-      || /(proses|porses|prses)\S*\s+(düzəlt|duzelt|düzəld|duzeld|hazırla|hazirla)/i.test(msg);
+    // a PDF / picture / Visio file sent to be BUILT, or "add it to folder 4", is never a Word document
+    // unless Word is named: "düzəlt yenidən 4 qrupa əlavə et" + a PDF read 11 diagrams for a document
+    const buildFrom = docInPlay;
+    const placeInto = /(əlavə|elave|elavə|qoy|köçür|kocur|apar)\S*/i.test(msg)
+      && /(qrup|qovluğ|qovlug|qovluq|şöbə|sobe|departament)\S*(a|ə|na|nə|ya|yə|una|ünə|ına|inə)\b/i.test(msg);
+    // "3-cü qovluğu word olaraq yüklə" = the folder menu's ready report (export_folder), not a
+    // document written by the model: a download ask never starts the Word writing
+    const downloadAsk = /(yüklə|yukle|yüklə|endir|download|export|eksport)/i.test(msg)
+      && /(pdf|json|visio|vsdx|excel|xlsx|word|wordu|docx|vord)/i.test(msg)
+      && !/(hazırla|hazirla|yarat|tərtib|terib|yaz\b|yazın|düzəlt|duzelt)/i.test(msg);
+    const explicitWord = !downloadAsk && /\b(word|wordu|docx|vord|reqlament)\b/i.test(msg);
+    const verb = !downloadAsk && !((buildFrom || placeInto) && !explicitWord)
+      && /(düzəlt|duzelt|düzəld|duzeld|hazırla|hazirla|yarat|tərtib|word|wordu|vord|docx)/i.test(msg);
+    const wantsWord = explicitWord || (!((buildFrom || placeInto)) && (
+      /(sənəd|reqlament)\S*\s+(yarat|hazırla|tərtib)/i.test(msg)
+      || /(proses|porses|prses)\S*\s+(düzəlt|duzelt|düzəld|duzeld|hazırla|hazirla)/i.test(msg)));
     let targets = [];
     try { targets = resolveWordTargets(msg, context); } catch (e) { console.warn('[ai] targets:', e.message); }
     const bareTitle = targets.length === 1 && targets[0].kind === 'diagram' && msg.length <= targets[0].name.length + 14;
@@ -407,7 +432,10 @@ router.post('/chat', async (req, res, next) => {
 
       // read_diagram tool: open the requested diagrams and continue
       const reads = (parsed.actions || []).filter(a => a.type === 'read_diagram' && a.processId != null && !readIds.has(String(a.processId))).slice(0, 3);
-      if (reads.length && round < 3) {
+      // building from a document: the document is the source, other diagrams are not read
+      if (reads.length && docInPlay) {
+        parsed.actions = (parsed.actions || []).filter(a => a.type !== 'read_diagram');
+      } else if (reads.length && round < 3) {
         const got = [];
         for (const r of reads) {
           readIds.add(String(r.processId));
@@ -599,6 +627,27 @@ router.post('/chat', async (req, res, next) => {
 });
 
 /* ---------------- what it learned (data/ai/) ---------------- */
+/**
+ * POST /api/ai/import-check {draft, image?, model?}
+ * ALM-AI looks at a diagram converted from a Visio / JSON / Excel file (and at the picture of the
+ * original page) and answers with a list of fixes; the import window applies and shows them.
+ */
+router.post('/import-check', async (req, res) => {
+  const { draft, image, model } = req.body || {};
+  if (!draft || !Array.isArray(draft.nodes)) return res.status(400).json({ error: 'draft tələb olunur' });
+  const img = typeof image === 'string' && image.length < 8_000_000 ? image.replace(/^data:image\/png;base64,/, '') : null;
+  const ctl = new AbortController();
+  res.on('close', () => { if (!res.writableEnded) ctl.abort(); });
+  try {
+    const { patch, out } = await checkImport({ draft, image: img, model, signal: ctl.signal });
+    recordUsage({ user: req.user?.username || null, ok: true, provider: out.provider, model: out.model, tokensIn: out.tokensIn, tokensOut: out.tokensOut, attempts: out.attempts || [] });
+    res.json({ patch, model: `${out.provider}:${out.model}` });
+  } catch (e) {
+    recordUsage({ user: req.user?.username || null, ok: false, attempts: e.attempts || [] });
+    res.status(e.status || 500).json({ error: e.message || 'Gemini cavab vermədi' });
+  }
+});
+
 router.get('/learn', async (_req, res, next) => {
   try {
     const [k, lessons, log] = await Promise.all([getKnowledge().catch(() => null), listLessons(), readLog(40)]);

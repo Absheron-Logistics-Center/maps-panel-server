@@ -27,18 +27,18 @@
       "id": "lane-1784623605456",
       "label": "ƏKTD",
       "y": 500,
-      "h": 340
+      "h": 300
     },
     {
       "id": "lane-1784623617560",
       "label": "ALŞ",
-      "y": 840,
+      "y": 800,
       "h": 160
     },
     {
       "id": "lane-1784623626914",
       "label": "SƏO",
-      "y": 1000,
+      "y": 960,
       "h": 160
     }
   ],
@@ -79,10 +79,10 @@
       "id": 3,
       "type": "rect",
       "style": "solid",
-      "x": 110,
-      "y": 660,
+      "x": 450,
+      "y": 560,
       "laneId": "lane-1784623605456",
-      "w": 270,
+      "w": 280,
       "h": 100,
       "text": "Sorğunun qəbulu, emalı, müştəri ilə əlaqənin qurulması və yükə dair zəruri sənədlərin sorğulanması",
       "info": {
@@ -94,12 +94,12 @@
     {
       "id": "2.2",
       "type": "rect",
-      "style": "solid",
+      "style": "stroke",
       "x": 445,
       "y": 360,
       "laneId": "lane-1784623598576",
       "w": 290,
-      "h": 120,
+      "h": 100,
       "text": "Sorğunun qəbulu, emalı, müştəri ilə əməkdaşlıq münasibətlərin rəsmiləşdirilməsi və zəruri məlumatların ƏKTD-yə göndərilməsi",
       "info": {
         "general": [
@@ -111,8 +111,8 @@
       "id": 6,
       "type": "rect",
       "style": "solid",
-      "x": 455,
-      "y": 710,
+      "x": 845,
+      "y": 670,
       "laneId": "lane-1784623605456",
       "w": 270,
       "h": 110,
@@ -143,8 +143,8 @@
       "id": 5,
       "type": "rect",
       "style": "solid",
-      "x": 455,
-      "y": 570,
+      "x": 845,
+      "y": 530,
       "laneId": "lane-1784623605456",
       "w": 270,
       "h": 110,
@@ -159,8 +159,8 @@
       "id": 7,
       "type": "rect",
       "style": "solid",
-      "x": 835,
-      "y": 520,
+      "x": 1225,
+      "y": 530,
       "laneId": "lane-1784623605456",
       "w": 240,
       "h": 80,
@@ -175,8 +175,8 @@
       "id": 11,
       "type": "rect",
       "style": "solid",
-      "x": 1220,
-      "y": 530,
+      "x": 1520,
+      "y": 540,
       "laneId": "lane-1784623605456",
       "w": 350,
       "h": 90,
@@ -191,10 +191,10 @@
       "id": 10,
       "type": "rect",
       "style": "solid",
-      "x": 1280,
-      "y": 670,
+      "x": 1520,
+      "y": 680,
       "laneId": "lane-1784623605456",
-      "w": 230,
+      "w": 350,
       "h": 80,
       "text": "Cəmiyyət tərəfindən həyata keçiriləcək işlərə dair  “sIfariş”in yazılması",
       "info": {
@@ -207,12 +207,12 @@
       "id": 12,
       "type": "pill",
       "style": "solid",
-      "x": 1710,
-      "y": 520,
+      "x": 1930,
+      "y": 530,
       "laneId": "lane-1784623605456",
       "w": 310,
-      "h": 110,
-      "text": "“mal qəbulu” və “mal ehtiyyatı” sənədlərinin müştəriyə təqdim edilməsi",
+      "h": 70,
+      "text": "“Mal qəbulu” və “Mal ehtiyyatı” sənədlərinin müştəriyə təqdim edilməsi",
       "info": {
         "general": [
           ""
@@ -223,10 +223,10 @@
       "id": 9,
       "type": "rect",
       "style": "solid",
-      "x": 1285,
-      "y": 885,
+      "x": 1520,
+      "y": 850,
       "laneId": "lane-1784623617560",
-      "w": 220,
+      "w": 360,
       "h": 70,
       "text": "Yüklərin anbara fiziki qəbulu",
       "info": {
@@ -239,8 +239,8 @@
       "id": 8,
       "type": "rect",
       "style": "solid",
-      "x": 840,
-      "y": 880,
+      "x": 1230,
+      "y": 850,
       "laneId": "lane-1784623617560",
       "w": 230,
       "h": 80,
@@ -255,8 +255,8 @@
       "id": "7.2",
       "type": "subprocess",
       "style": "stroke",
-      "x": 900,
-      "y": 1025,
+      "x": 1230,
+      "y": 995,
       "laneId": "lane-1784623626914",
       "w": 270,
       "h": 70,
@@ -287,8 +287,8 @@
       "id": "7.1",
       "type": "subprocess",
       "style": "stroke",
-      "x": 830,
-      "y": 650,
+      "x": 1220,
+      "y": 660,
       "laneId": "lane-1784623605456",
       "w": 250,
       "h": 80,
@@ -306,13 +306,6 @@
       "to": "2.1",
       "s": "bottom",
       "e": "top"
-    },
-    {
-      "from": "2.1",
-      "to": 3,
-      "s": "bottom",
-      "e": "top",
-      "arrow": "end"
     },
     {
       "from": 5,
@@ -354,7 +347,8 @@
       "from": "1.2",
       "to": "2.2",
       "s": "bottom",
-      "e": "top"
+      "e": "top",
+      "dashed": true
     },
     {
       "from": 7,
@@ -379,7 +373,38 @@
       "from": 4,
       "to": 5,
       "s": "bottom",
-      "e": "top"
+      "e": "top",
+      "via": [
+        {
+          "x": 990,
+          "y": 341
+        },
+        {
+          "x": 990,
+          "y": 496
+        }
+      ],
+      "viaHand": true
+    },
+    {
+      "from": "2.1",
+      "to": 3,
+      "s": "bottom",
+      "e": "left"
+    },
+    {
+      "from": "2.2",
+      "to": 3,
+      "s": "bottom",
+      "e": "top",
+      "dashed": true
+    },
+    {
+      "from": 3,
+      "to": 4,
+      "s": "right",
+      "e": "left",
+      "dashed": true
     }
   ]
 }

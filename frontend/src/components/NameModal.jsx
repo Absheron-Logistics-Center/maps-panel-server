@@ -6,7 +6,7 @@ import { STATUS_META } from './Status.jsx';
 
 // Flattens a flat groups array (with optional parentId) into depth-first
 // order, so a plain <select> can show nested groups with indentation.
-function orderedGroupOptions(groups) {
+export function orderedGroupOptions(groups) {
   const pid = (g) => (g.parentId === undefined || g.parentId === null || g.parentId === 0)
     ? null
     : Number(g.parentId);

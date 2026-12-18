@@ -1,11 +1,13 @@
 import { useState, useEffect, useRef } from 'react';
 import { LogoFull } from './Logo.jsx';
+import HubBar from './hubBar/HubBar.jsx';
 import {
-  Search, LogOut, Plus, Loader2, ChevronLeft,
+  Search, Plus, Loader2, ChevronLeft,
   ChevronRight, ChevronDown, ChevronsDownUp, ChevronsUpDown,
-  Folder, FolderOpen, FolderPlus, Pencil, Edit3, GripVertical, Save, Check, Undo2
+  Folder, FolderOpen, FolderPlus, Edit3, GripVertical, Save, Check
 } from './icons.jsx';
-import { Archive, ArchiveRestore, FileSpreadsheet, Trash2, Copy, MoreHorizontal, FileText, FileJson } from 'lucide-react';
+import { Archive, ArchiveRestore, FileSpreadsheet, Trash2, Copy, FileText, FileJson, FileDown, CirclePlus, PenLine, FileUp, Shapes } from 'lucide-react';
+import ArchiveDownIcon from './ArchiveDownIcon.jsx';
 import './homeArchive.css';
 import RestoreDialog from './RestoreDialog.jsx';
 import ArchiveSection from './ArchiveSection.jsx';
@@ -20,11 +22,18 @@ import TitleEditButton from './TitleEditButton.jsx';
 import { StatusControl, PROCESS_STATUS_META } from './Status.jsx';
 import { importDiagramFromExcel, downloadTemplate } from './excel.js';
 import { importDiagramFromJson } from './diagramExport.js';
-import AiButton from './ai/AiButton.jsx';
 import { useLabels } from '../labels/LabelsContext.jsx';
 import { AiBinding, useAi } from './ai/AiHost.jsx';
 import Collapse from '../feel/Collapse.jsx';
 import { buildFromSpec } from './ai/aiBuild.js';
+import { chooseSides } from './ai/aiRoute.js';
+import { createDiagramAction } from './ai/createDiagram.js';
+import { moveRenameAction, mergeDiagramsAction } from './ai/diagramOps.js';
+import { folderByName, itemByTitle } from './ai/folderMatch.js';
+import { exportDiagramToJson, exportDiagramToPdf } from './diagramExport.js';
+import { downloadBlob, safeFileName } from './pdfFiles.js';
+import { diagramToVsdx } from './export/vsdxWriter.js';
+import { liftDrag } from '../dnd/dragLift.js';
 
 function fmtTime(d) {
   const h = d.getHours();
@@ -70,11 +79,10 @@ function WordIcon() {
   );
 }
 
-export default function Home({ onOpen, onLogout, onBack, onOpenSheets, focusProcessId }) {
+export default function Home({ onOpen, onLogout, onBack, onOpenSheets, focusProcessId, onSwitchHub }) {
   const { t, tByText, rawByText, LabelPen } = useLabels();
   const [now, setNow] = useState(new Date());
   const [query, setQuery] = useState('');
-  const [searchOpen, setSearchOpen] = useState(false);
   const [groups, setGroups] = useState([]);
   const [processes, setProcesses] = useState([]);
   const [archived, setArchived] = useState([]);
@@ -251,7 +259,6 @@ export default function Home({ onOpen, onLogout, onBack, onOpenSheets, focusProc
 
   useEffect(() => { load(); }, []);
   useEffect(() => { api.getSettings().then(setSettings).catch(() => setSettings({})); }, []);
-  useEffect(() => { if (searchOpen) searchInputRef.current?.focus(); }, [searchOpen]);
 
   // Restore position for the diagram we just came back from: open its
   // folder chain, scroll it into view, and highlight it for a couple
@@ -387,13 +394,35 @@ export default function Home({ onOpen, onLogout, onBack, onOpenSheets, focusProc
     return ids;
   }
 
+  // reordering shows a line where the row will land: after the target when it is dragged
+  // down the list, before it when dragged up (or when it comes from another folder)
+  function groupDropSide(gid) {
+    const order = groups.map(g => g.id);
+    return order.indexOf(groupDrag.current) < order.indexOf(gid) ? 'drop-after' : 'drop-before';
+  }
+  function itemDropSide(gid, id) {
+    const d = itemDrag.current;
+    if (!d || Number(d.gid) !== Number(gid)) return 'drop-before';
+    const ids = processes.filter(p => Number(p.groupId) === Number(gid)).map(p => p.id);
+    return ids.indexOf(d.id) < ids.indexOf(id) ? 'drop-after' : 'drop-before';
+  }
   function onGroupDragStart(e, gid) {
     if (isViewer) return;
     groupDrag.current = gid;
     setDraggingGroupId(gid);
     e.dataTransfer.effectAllowed = 'move';
+    liftDrag(e, e.currentTarget);
   }
   function onGroupDragOver(e, gid) {
+    if (itemDrag.current && groupDrag.current == null) {
+      // a diagram over another folder's header: it can go into that folder
+      if (Number(itemDrag.current.gid) === Number(gid)) return;
+      e.preventDefault();
+      e.stopPropagation();
+      e.dataTransfer.dropEffect = 'move';
+      if (groupOver !== gid) setGroupOver(gid);
+      return;
+    }
     if (groupDrag.current == null) return;
     e.preventDefault();
     e.stopPropagation();
@@ -403,6 +432,14 @@ export default function Home({ onOpen, onLogout, onBack, onOpenSheets, focusProc
   function onGroupDrop(e, gid) {
     e.preventDefault();
     e.stopPropagation();
+    if (itemDrag.current && groupDrag.current == null) {
+      const d = itemDrag.current;
+      itemDrag.current = null;
+      setItemOver(null);
+      setGroupOver(null);
+      if (Number(d.gid) !== Number(gid)) moveToGroup(d.id, gid);
+      return;
+    }
     const from = groupDrag.current;
     groupDrag.current = null;
     setDraggingGroupId(null);
@@ -468,10 +505,11 @@ export default function Home({ onOpen, onLogout, onBack, onOpenSheets, focusProc
     e.stopPropagation();
     itemDrag.current = { gid, id };
     e.dataTransfer.effectAllowed = 'move';
+    liftDrag(e, e.currentTarget);
   }
   function onItemDragOver(e, gid, id) {
     const d = itemDrag.current;
-    if (!d || Number(d.gid) !== Number(gid)) return; // only within the same folder
+    if (!d) return;   // any folder: dropping in another folder moves the diagram there
     e.preventDefault();
     e.stopPropagation();
     e.dataTransfer.dropEffect = 'move';
@@ -481,9 +519,12 @@ export default function Home({ onOpen, onLogout, onBack, onOpenSheets, focusProc
     const d = itemDrag.current;
     itemDrag.current = null;
     setItemOver(null);
-    if (!d || Number(d.gid) !== Number(gid) || d.id === id) return;
+    if (!d || d.id === id) return;
     e.preventDefault();
     e.stopPropagation();
+    // dropped on a diagram of ANOTHER folder: it moves into that folder, at that place,
+    // and takes that folder's numbering
+    if (Number(d.gid) !== Number(gid)) { await moveToGroup(d.id, gid, id); return; }
 
     const groupIds = processes.filter(p => Number(p.groupId) === Number(gid)).map(p => p.id);
     const fi = groupIds.indexOf(d.id);
@@ -502,7 +543,29 @@ export default function Home({ onOpen, onLogout, onBack, onOpenSheets, focusProc
     setProcesses(reordered); // optimistic
     try { await api.reorderProcesses(Number(gid), groupIds); } catch { load(); }
   }
-  function onItemDragEnd() { itemDrag.current = null; setItemOver(null); }
+  function onItemDragEnd() { itemDrag.current = null; setItemOver(null); setGroupOver(null); }
+
+  /** Move a diagram into another folder: before diagram `beforeId`, or at its end. */
+  async function moveToGroup(id, gid, beforeId = null) {
+    if (Number(gid) < 0) { alert('Bu qovluq hələ yadda saxlanmayıb, bir an sonra yenidən cəhd edin.'); return; }
+    const moving = processes.find(p => p.id === id);
+    if (!moving) return;
+    const rest = processes.filter(p => p.id !== id);
+    const moved = { ...moving, groupId: Number(gid) };
+    let at = beforeId != null ? rest.findIndex(p => p.id === beforeId) : -1;
+    if (at < 0) {   // after the folder's last diagram (or at the end)
+      let last = -1;
+      rest.forEach((p, i) => { if (Number(p.groupId) === Number(gid)) last = i; });
+      at = last >= 0 ? last + 1 : rest.length;
+    }
+    const next = [...rest.slice(0, at), moved, ...rest.slice(at)];
+    setProcesses(next);   // at once on screen
+    setExpanded(prev => ({ ...prev, [gid]: true }));
+    try {
+      await api.updateProcessMeta(id, { groupId: Number(gid) });
+      await api.reorderProcesses(Number(gid), next.filter(p => Number(p.groupId) === Number(gid)).map(p => p.id));
+    } catch (err) { alert('Köçürülə bilmədi: ' + err.message); load(); }
+  }
 
   /* ---------- group actions (staged locally, sent on Save All) ---------- */
   function saveGroupCreate({ name }) {
@@ -712,8 +775,19 @@ export default function Home({ onOpen, onLogout, onBack, onOpenSheets, focusProc
     await load();
     onOpen(p.id);
   }
+  // (1.8.29) "Diaqram yüklə" is gone: a Visio file sent to the assistant is converted and built there
+
   async function saveDiagramEdit({ name, subtitle, groupId }) {
-    await api.updateProcessMeta(modal.proc.id, { title: name, subtitle, groupId });
+    const proc = modal.proc;
+    const moved = groupId != null && Number(groupId) !== Number(proc.groupId);
+    await api.updateProcessMeta(proc.id, { title: name, subtitle, groupId });
+    if (moved) {
+      // a new folder picked here works like dragging it there: it goes to the end of
+      // that folder and takes that folder's numbering
+      const ids = processes.filter(x => x.id !== proc.id && Number(x.groupId) === Number(groupId)).map(x => x.id);
+      try { await api.reorderProcesses(Number(groupId), [...ids, proc.id]); } catch { /* the list reload below shows the real order */ }
+      setExpanded(prev => ({ ...prev, [groupId]: true }));
+    }
     setModal(null);
     await load();
   }
@@ -838,7 +912,7 @@ export default function Home({ onOpen, onLogout, onBack, onOpenSheets, focusProc
         // "no" = the number the admin sees on the row (2.1, 2.2 ...): talk about diagrams by it, never by id
         return { id: p.id, no: idx >= 0 ? `${gno}.${idx + 1}` : null, title: p.title, subtitle: p.subtitle, groupId: p.groupId, groupNo: gno };
       }),
-      archived: archived.map(p => ({ id: p.id, title: p.title, subtitle: p.subtitle, groupName: p.groupName || '' })),
+      // archived diagrams are not sent: for Gemini they do not exist (1.9.6)
       selection,
       openFolders: tree.filter(g => expanded[g.id]).map(g => g.id),
       note: 'Əsas səhifə hesabatdan AYRIDIR. Silmə = arxivə köçürmə; arxivdən silinən data-da saxlanılır.',
@@ -988,45 +1062,90 @@ export default function Home({ onOpen, onLogout, onBack, onOpenSheets, focusProc
             break;
           }
           case 'create_diagram': {
+            // groupId / groupRef first; a folder given by name (groupName) or none -> the shared rules
             let gid = resolve(a, 'groupId', 'groupRef');
-            if (gid === undefined) gid = gs[0]?.id ?? null;
-            if (gid == null || Number.isNaN(gid)) { log.push(`Xəta: "${a.title}" üçün qovluq tapılmadı, diaqram yaradılmadı.`); break; }
-            const built = buildFromSpec(a);
-            const p = await api.createProcess({
-              title: a.title || 'Yeni diaqram',
-              subtitle: a.subtitle || '',
-              groupId: gid,
-              width: built.width,
-              height: built.height,
-              lanes: built.lanes,
-              nodes: built.nodes,
-              edges: built.edges
-            });
-            touched.add(gid);
-            log.push(`Diaqram yaradıldı: "${p.title}", ${built.nodes.length} node, ${built.edges.length} əlaqə`);
+            if (Number.isNaN(gid)) gid = undefined;
+            const r = await createDiagramAction({ ...a, groupId: gid ?? null }, { groups: gs, fallbackGroupId: a.groupName || a.folder ? null : gs[0]?.id ?? null });
+            touched.add(r.groupId);
+            log.push(`Diaqram yaradıldı: "${r.process.title}", "${r.groupName}" qovluğunda, ${r.nodes} node, ${r.edges} əlaqə`);
             needsReload = true;
-            openAfter = p.id;
+            openAfter = r.process.id;
             break;
           }
           case 'move_diagram':
           case 'rename_diagram': {
-            // Same call the "Redaktə et" modal makes — only the sent fields change.
-            const patchMeta = {};
-            if (a.title != null) patchMeta.title = a.title;
-            if (a.subtitle != null) patchMeta.subtitle = a.subtitle;
-            if (a.groupId != null || a.groupRef != null) {
-              const gid = resolve(a, 'groupId', 'groupRef');
-              if (gid == null || Number.isNaN(gid)) { log.push('Xəta: hədəf qovluq tapılmadı, diaqram köçürülmədi.'); break; }
-              patchMeta.groupId = gid;
-              touched.add(gid);
-            }
-            if (!Object.keys(patchMeta).length) { log.push('Dəyişiləcək sahə göstərilmədi.'); break; }
-            await api.updateProcessMeta(a.processId, patchMeta);
-            const title = patchMeta.title || processes.find(p => Number(p.id) === Number(a.processId))?.title || a.processId;
-            log.push(patchMeta.groupId != null && a.type === 'move_diagram'
-              ? `Diaqram köçürüldü: "${title}" → "${gName(patchMeta.groupId)}"`
-              : `Diaqram yeniləndi: "${title}"`);
+            // folder / diagram may be named instead of numbered; a folder made in this same batch
+            // is still reached through groupRef
+            const gidRef = a.groupRef != null ? resolve(a, 'groupId', 'groupRef') : a.groupId;
+            const fresh = await api.listProcesses();
+            const r = await moveRenameAction({ ...a, groupId: gidRef }, {
+              lists: {
+                groups: (fresh.groups || []).map(g => ({ id: Number(g.id), name: g.name })),
+                processes: (fresh.processes || []).map(p => ({ id: Number(p.id), title: p.title, groupId: p.groupId, archived: !!p.archived }))
+              }
+            });
+            if (typeof r === 'string') { log.push(r); break; }
+            if (r.groupId != null) touched.add(r.groupId);
+            log.push(r.line);
             needsReload = true;
+            break;
+          }
+          case 'merge_diagrams': {
+            const r = await mergeDiagramsAction(a);
+            log.push(r.line);
+            needsReload = true;
+            openAfter = r.process.id;
+            break;
+          }
+          case 'export_diagram': {
+            // one diagram from the list: found by id, by its list number ("4.2") or by its title; the
+            // same downloads as the diagram's own panel (PDF / JSON) and the Visio file
+            const fmt = ({ vsdx: 'visio', vsd: 'visio' })[String(a.format || 'pdf').toLowerCase()] || String(a.format || 'pdf').toLowerCase();
+            const noOfP = (p) => {
+              const g = groups.find(x => Number(x.id) === Number(p.groupId));
+              if (!g) return null;
+              const idx = itemsOfGroup(p.groupId).indexOf(p);
+              return idx >= 0 ? `${groupNumber(g)}.${idx + 1}` : null;
+            };
+            let proc = processes.find(p => a.processId != null && Number(p.id) === Number(a.processId));
+            const wantNo = a.processNo ?? a.no ?? (typeof a.processId === 'string' && /\./.test(a.processId) ? a.processId : null);
+            if (!proc && wantNo != null) proc = processes.find(p => noOfP(p) === String(wantNo));
+            if (!proc && (a.processTitle || a.title)) {
+              const hit = itemByTitle(String(a.processTitle || a.title), processes.map(p => ({ id: p.id, name: p.title || '' })));
+              proc = hit ? processes.find(p => Number(p.id) === Number(hit.id)) : null;
+            }
+            if (!proc) throw new Error(`Diaqram tapılmadı: "${wantNo ?? a.processId ?? a.processTitle ?? ''}". Heç nə yüklənmədi.`);
+            const full = await api.getProcess(proc.id);
+            if (fmt === 'pdf') exportDiagramToPdf(full, { orientation: a.orientation === 'portrait' ? 'portrait' : 'landscape' });
+            else if (fmt === 'json') exportDiagramToJson(full);
+            else if (fmt === 'visio') downloadBlob(await diagramToVsdx(full, { split: a.split !== false && a.onePage !== true }), `${safeFileName(full.title || 'diaqram')}.vsdx`);
+            else throw new Error(`"${a.format}" formatı yoxdur. Olar: PDF, JSON, Visio.`);
+            log.push(`${noOfP(proc) || ''} "${full.title}" ${fmt === 'visio' ? 'Visio faylı' : fmt.toUpperCase()} olaraq yükləndi${fmt === 'pdf' ? ' (çap pəncərəsində "PDF kimi saxla" seçin)' : ''}.`.trim());
+            break;
+          }
+          case 'export_folder': {
+            // the folder "Yüklə" menu itself: the same window (PDF / JSON / Visio) or the same report
+            // (Excel / Word). The folder may be given by id, by its list number ("3") or by name.
+            const fmt = ({ xlsx: 'excel', docx: 'word', vsdx: 'visio', vsd: 'visio' })[String(a.format || 'pdf').toLowerCase()] || String(a.format || 'pdf').toLowerCase();
+            const gid = a.groupRef != null ? resolve(a, 'groupId', 'groupRef') : a.groupId;
+            // the folders as the list shows them (their numbers come from the list order)
+            let g = groups.find(x => Number(x.id) === Number(gid));
+            if (!g && a.groupNo != null) g = groups.find(x => String(groupNumber(x)) === String(a.groupNo));
+            if (!g && (a.groupName || a.folder)) {
+              const hit = folderByName(String(a.groupName || a.folder), groups.map(x => ({ id: x.id, name: x.name })));
+              g = hit ? groups.find(x => Number(x.id) === Number(hit.id)) : null;
+            }
+            if (!g) throw new Error(`Qovluq tapılmadı: "${a.groupNo ?? a.groupName ?? a.folder ?? a.groupId ?? ''}". Heç nə yüklənmədi.`);
+            if (fmt === 'excel' || fmt === 'word') {
+              if (!canHesabat('diagrams')) throw new Error('Hesabat yükləmək üçün icazəniz yoxdur.');
+              await exportGroupHesabat(g, fmt);
+              log.push(`"${groupNumber(g)} ${g.name}" qovluğunun hesabatı ${fmt === 'word' ? 'Word' : 'Excel'} olaraq yükləndi.`);
+            } else if (fmt === 'pdf' || fmt === 'json' || fmt === 'visio') {
+              setExportFor({ group: g, format: fmt });
+              log.push(`"${groupNumber(g)} ${g.name}" üçün ${fmt === 'visio' ? 'Visio' : fmt.toUpperCase()} yükləmə pəncərəsi açıldı: diaqramları seçib "Yüklə" basın.`);
+            } else {
+              throw new Error(`"${a.format}" formatı yoxdur. Olar: PDF, JSON, Visio, Excel, Word.`);
+            }
             break;
           }
           case 'archive_diagram':
@@ -1056,9 +1175,20 @@ export default function Home({ onOpen, onLogout, onBack, onOpenSheets, focusProc
             openAfter = a.processId;
             log.push('Diaqram açılır...');
             break;
+          case 'open_sheets':
+            // the "İş axışların hesabatı" card at the top of the list
+            if (!onOpenSheets) throw new Error('Hesabat bu hesabla açılmır.');
+            setTimeout(() => onOpenSheets(), 0);
+            log.push('İş axışlarının hesabatı açılır...');
+            break;
+          case 'open_archive':
+            // on this page: the archive of diagrams (the report's own archive is on the report page)
+            setArchiveOpen(true);
+            setTimeout(() => document.querySelector('[data-live="archive"]')?.scrollIntoView({ block: 'start', behavior: 'smooth' }), 50);
+            log.push('Diaqram arxivi açıldı.');
+            break;
           case 'filter':
             setQuery(a.query || '');
-            setSearchOpen(true);
             log.push(`Filtr tətbiq olundu: "${a.query}"`);
             break;
           case 'logout':
@@ -1162,14 +1292,17 @@ export default function Home({ onOpen, onLogout, onBack, onOpenSheets, focusProc
     const folderNo = groupNumber(g);
     const isGroupOver = groupOver === g.id && groupDrag.current !== g.id;
     const draggingG = draggingGroupId != null ? groups.find(x => x.id === draggingGroupId) : null;
-    const isNestTarget = isGroupOver && draggingG && normPid(draggingG) !== normPid(g);
+    // a folder dropped into another, or a diagram from another folder: "goes inside" look
+    const isNestTarget = isGroupOver && ((draggingG && normPid(draggingG) !== normPid(g)) || (itemDrag.current && Number(itemDrag.current.gid) !== Number(g.id)));
 
     return (
       <div
         key={g.id}
-        className={`group-card ${mq.isSel(`g:${g.id}`) ? 'is-selected' : ''} ${isOpen ? 'open' : ''} ${isNestTarget ? 'drag-nest' : (isGroupOver ? 'drag-over' : '')} ${depth > 0 ? 'nested' : ''}`}
+        className={`group-card ${mq.isSel(`g:${g.id}`) ? 'is-selected' : ''} ${isOpen ? 'open' : ''} ${isNestTarget ? 'drag-nest' : (isGroupOver ? `drag-over ${groupDropSide(g.id)}` : '')} ${depth > 0 ? 'nested' : ''}`}
         style={depth > 0 ? { marginLeft: 0, borderRadius: '12px' } : undefined}
-        title={isNestTarget ? `"${draggingG.name}" bura köçürüləcək` : undefined}
+        title={isNestTarget
+          ? (draggingG ? `"${draggingG.name}" bura köçürüləcək` : 'Diaqram bu qovluğa köçürüləcək')
+          : undefined}
       >
         <div
           data-sel={`g:${g.id}`}
@@ -1196,56 +1329,69 @@ export default function Home({ onOpen, onLogout, onBack, onOpenSheets, focusProc
           <span className="group-name">{g.name}</span>
           <span className="group-count" title={total !== directCount ? `${directCount} bu qovluqda, ${total - directCount} alt qovluqlarda` : undefined}>{total}</span>
 
-          <span className="gm-wrap" onClick={e => e.stopPropagation()}>
-            <button className="group-act-btn" title="Yüklə" disabled={hesabatBusy === g.id}
-              onClick={() => setGroupMenu(m => (m === g.id ? null : g.id))}>
-              {hesabatBusy === g.id ? <Loader2 size={16} className="spin" /> : <MoreHorizontal size={16} />}
-            </button>
-            {groupMenu === g.id && (
-              <div className="gm-menu">
-                <button onClick={() => { setGroupMenu(null); setExportFor({ group: g, format: 'pdf' }); }}>
-                  <FileText size={16} /><span>PDF olaraq yüklə<small>Albom və ya kitab · seçərək</small></span>
-                </button>
-                <button onClick={() => { setGroupMenu(null); setExportFor({ group: g, format: 'json' }); }}>
-                  <FileJson size={16} /><span>JSON məlumat olaraq yüklə<small>Diaqramların datası · seçərək</small></span>
-                </button>
-                {canHesabat('diagrams') && (
-                  <>
-                    <i className="gm-sep" />
-                    <button onClick={() => exportGroupHesabat(g, 'excel')}>
-                      <FileSpreadsheet size={16} /><span>Hesabatı Excel olaraq yüklə<small>Yalnız bu qovluğun hesabatı</small></span>
-                    </button>
-                    <button onClick={() => exportGroupHesabat(g, 'word')}>
-                      <WordIcon /><span>Hesabatı Word olaraq yüklə<small>Yalnız bu qovluğun hesabatı</small></span>
-                    </button>
-                  </>
-                )}
-              </div>
-            )}
-          </span>
-
           {!isViewer && (
             <span className="group-actions" onClick={e => e.stopPropagation()}>
-              <button className="group-act-btn" title="Diaqram əlavə et"
-                disabled={saving}
-                onClick={async () => {
-                  const gid = await ensureGroupSaved(g.id);
-                  if (gid == null) return;
-                  setModal({ type: 'diagram-create', groupId: gid });
-                }}>
-                <Plus size={16} />
-              </button>
-              <button className="group-act-btn" title="Alt qrup əlavə et"
-                onClick={() => setModal({ type: 'group-create', parentId: g.id })}>
-                <FolderPlus size={15} />
-              </button>
+              {/* download (PDF / JSON / report): first of the four buttons, one group, 4 px apart */}
+              <span className="gm-wrap">
+                <button className="group-act-btn" title="Yüklə" disabled={hesabatBusy === g.id}
+                  onClick={() => setGroupMenu(m => (m === g.id ? null : g.id))}>
+                  {hesabatBusy === g.id ? <Loader2 size={16} className="spin" /> : <FileDown size={16} />}
+                </button>
+                {groupMenu === g.id && (
+                  <div className="gm-menu">
+                    <button onClick={() => { setGroupMenu(null); setExportFor({ group: g, format: 'pdf' }); }}>
+                      <FileText size={16} /><span>PDF olaraq yüklə<small>Albom və ya kitab · seçərək</small></span>
+                    </button>
+                    <button onClick={() => { setGroupMenu(null); setExportFor({ group: g, format: 'json' }); }}>
+                      <FileJson size={16} /><span>JSON məlumat olaraq yüklə<small>Diaqramların datası · seçərək</small></span>
+                    </button>
+                    <button onClick={() => { setGroupMenu(null); setExportFor({ group: g, format: 'visio' }); }}>
+                      <Shapes size={16} /><span>Visio olaraq yüklə<small>Hər diaqram ayrı səhifədə · seçərək</small></span>
+                    </button>
+                    {canHesabat('diagrams') && (
+                      <>
+                        <i className="gm-sep" />
+                        <button onClick={() => exportGroupHesabat(g, 'excel')}>
+                          <FileSpreadsheet size={16} /><span>Hesabatı Excel olaraq yüklə<small>Yalnız bu qovluğun hesabatı</small></span>
+                        </button>
+                        <button onClick={() => exportGroupHesabat(g, 'word')}>
+                          <WordIcon /><span>Hesabatı Word olaraq yüklə<small>Yalnız bu qovluğun hesabatı</small></span>
+                        </button>
+                      </>
+                    )}
+                  </div>
+                )}
+              </span>
+              {/* one "add" button: a small menu picks a diagram or a folder inside this one */}
+              <span className="gm-wrap">
+                <button className={`group-act-btn ${groupMenu === `add:${g.id}` ? 'on' : ''}`} title="Əlavə et"
+                  disabled={saving}
+                  onClick={() => setGroupMenu(m => (m === `add:${g.id}` ? null : `add:${g.id}`))}>
+                  <CirclePlus size={16} />
+                </button>
+                {groupMenu === `add:${g.id}` && (
+                  <div className="gm-menu gm-add">
+                    <button onClick={async () => {
+                      setGroupMenu(null);
+                      const gid = await ensureGroupSaved(g.id);
+                      if (gid == null) return;
+                      setModal({ type: 'diagram-create', groupId: gid });
+                    }}>
+                      <Plus size={16} /><span>Diaqram<small>Bu qovluğa yeni diaqram</small></span>
+                    </button>
+                    <button onClick={() => { setGroupMenu(null); setModal({ type: 'group-create', parentId: g.id }); }}>
+                      <FolderPlus size={16} /><span>Qovluq<small>Bu qovluğun içində alt qovluq</small></span>
+                    </button>
+                  </div>
+                )}
+              </span>
               <button className="group-act-btn" title="Adı dəyiş"
                 onClick={() => setModal({ type: 'group-rename', group: g })}>
-                <Pencil size={15} />
+                <PenLine size={16} />
               </button>
               <button className="group-act-btn danger" title="Qovluğu götür (diaqramlar arxivə)"
                 onClick={() => deleteGroup(g)}>
-                <Archive size={15} />
+                <ArchiveDownIcon size={16} />
               </button>
             </span>
           )}
@@ -1268,7 +1414,7 @@ export default function Home({ onOpen, onLogout, onBack, onOpenSheets, focusProc
                   key={p.id}
                   ref={el => { if (el) itemRefs.current[p.id] = el; }}
                   data-sel={`p:${p.id}`}
-                  className={`process-item diagram-row ${mq.isSel(`p:${p.id}`) ? 'is-selected' : ''} ${isItemOver ? 'drag-over' : ''} ${highlightId === p.id ? 'just-opened' : ''}`}
+                  className={`process-item diagram-row ${mq.isSel(`p:${p.id}`) ? 'is-selected' : ''} ${isItemOver ? `drag-over ${itemDropSide(g.id, p.id)}` : ''} ${highlightId === p.id ? 'just-opened' : ''}`}
                   onClick={() => { if (!selecting()) onOpen(p.id); }}
                   draggable={dndOn && armed === `p:${p.id}`}
                   onDragStart={e => onItemDragStart(e, g.id, p.id)}
@@ -1343,78 +1489,21 @@ export default function Home({ onOpen, onLogout, onBack, onOpenSheets, focusProc
 
   return (
     <>
-      <div className="topbar">
-        <div className="top-left">
-          {onBack && (
-            <button className="pill-chip back-chip" onClick={onBack}>
-              <ChevronLeft size={16} /><span>{tByText('Geri')}</span>
-            </button>
-          )}
-          <div className="pill-chip">{fmtTime(now)}</div>
-          <div className="pill-chip">{fmtDate(now)}</div>
-        </div>
-        <div className="top-right">
-          <div className={`topbar-search ${searchOpen ? 'open' : ''}`}>
-            {searchOpen && (
-              <input
-                ref={searchInputRef}
-                type="text"
-                placeholder={rawByText('Ad və ya nömrə ilə axtar')}
-                value={query}
-                onChange={e => setQuery(e.target.value)}
-                onKeyDown={e => { if (e.key === 'Escape') { setQuery(''); setSearchOpen(false); } }}
-              />
-            )}
-            <LabelPen text="Ad və ya nömrə ilə axtar" />
-            <button
-              className="icon-btn"
-              title={searchOpen ? 'Axtarışı bağla' : 'Axtar'}
-              onClick={() => setSearchOpen(v => {
-                const next = !v;
-                if (!next) setQuery('');
-                return next;
-              })}
-            >
-              <Search size={17} />
-            </button>
-          </div>
-          <AiButton active={aiOpen} onClick={() => setAiOpen(v => !v)} />
-          {groups.length > 0 && (
-            <button
-              className="icon-btn"
-              title={allOpen ? 'Hamısını bağla' : 'Hamısını aç'}
-              onClick={toggleCollapseAll}
-            >
-              {allOpen ? <ChevronsDownUp size={17} /> : <ChevronsUpDown size={17} />}
-            </button>
-          )}
-          {!isViewer && dirty && (
-            <button
-              className="icon-btn cancel-all-btn"
-              title="Yadda saxlanmamış dəyişiklikləri ləğv et"
-              onClick={cancelAll}
-              disabled={saving}
-            >
-              <Undo2 size={17} />
-              <span>{tByText('Ləğv et')}</span>
-            </button>
-          )}
-          {!isViewer && (
-            <button
-              className={`icon-btn save-all-btn ${dirty ? 'dirty' : ''}`}
-              title={dirty ? 'Yadda saxlanmamış dəyişikliklər var' : 'Bütün dəyişikliklər saxlanılıb'}
-              onClick={saveAll}
-              disabled={!dirty || saving}
-            >
-              {saving ? <Loader2 size={17} className="spin" /> : (dirty ? <Save size={17} /> : <Check size={17} />)}
-              <span>{saving ? tByText('Saxlanılır...') : (dirty ? tByText('Hamısını yadda saxla') : tByText('Saxlanılıb'))}</span>
-            </button>
-          )}
-          <button className="logout-btn" onClick={logout}>
-            <LogOut size={16} /><span>{t('topbar.logout', 'Çıxış')}</span>
-          </button>
-        </div>
-      </div>
+      <HubBar
+        current='diagrams'
+        onBack={onBack}
+        onSwitch={onSwitchHub}
+        time={fmtTime(now)}
+        date={fmtDate(now)}
+        query={query}
+        setQuery={setQuery}
+        searchRef={searchInputRef}
+        aiOpen={aiOpen}
+        setAiOpen={setAiOpen}
+        showCollapse={groups.length > 0}
+        allOpen={allOpen}
+        onToggleCollapse={toggleCollapseAll}
+      />
       {saveError && (
         <div className="empty-state error" style={{ margin: '8px 24px 0' }}>
           Yadda saxlanmadı: {saveError}

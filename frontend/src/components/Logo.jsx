@@ -1,3 +1,4 @@
+import { useEffect, useState } from 'react';
 import LogoSvg from '../header-logo.svg';
 
 export function LogoMark({ size = 44 }) {
@@ -17,4 +18,26 @@ export function LogoFull({ size = 'normal' }) {
       />
     </div>
   );
+}
+/**
+ * In the top bar: the page's big logo moves into the bar when it scrolls up under it
+ * (shown once less than half of the big logo is still visible below the bar).
+ */
+export function DockLogo({ onDock } = {}) {
+  const [on, setOn] = useState(false);
+  useEffect(() => { if (onDock) onDock(on); }, [on, onDock]);
+  useEffect(() => {
+    let io = null, raf = 0;
+    const attach = () => {
+      const el = document.querySelector('.home-wrap .logo-full');
+      if (!el) { raf = requestAnimationFrame(attach); return; }
+      const h = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--topbar-h')) || 56;
+      io = new IntersectionObserver(([en]) => setOn(en.intersectionRatio < 0.5),
+        { rootMargin: `-${h}px 0px 0px 0px`, threshold: [0, 0.5, 1] });
+      io.observe(el);
+    };
+    attach();
+    return () => { if (io) io.disconnect(); cancelAnimationFrame(raf); };
+  }, []);
+  return <img src={LogoSvg} alt="" aria-hidden="true" className={`top-logo ${on ? 'on' : ''}`} draggable={false} />;
 }

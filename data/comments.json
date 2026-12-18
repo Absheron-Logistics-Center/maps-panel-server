@@ -1,0 +1,42 @@
+{
+  "threads": [
+    {
+      "id": "tmxqus6iad3uv6",
+      "page": "/is-axislari",
+      "anchor": {
+        "k": "r",
+        "x": 1.4247,
+        "y": 110
+      },
+      "by": "kenan",
+      "name": "Kenan Musali",
+      "color": "#E0218A",
+      "text": "@namig   vaxtiniz olsa AI da baxsris problemleri hell edtim, \n\nAI ya visio pdf excel word file ata bilersiz",
+      "at": "2026-12-17T01:00:51.058Z",
+      "replies": [],
+      "solved": false,
+      "to": [
+        "namig"
+      ]
+    },
+    {
+      "id": "tmxry2u6kcu641",
+      "page": "/is-axislari",
+      "anchor": {
+        "k": "r",
+        "x": -0.5473,
+        "y": 923
+      },
+      "by": "kenan",
+      "name": "Kenan Musali",
+      "color": "#E0218A",
+      "text": "@namig bele necedir?",
+      "at": "2026-12-17T19:20:53.324Z",
+      "replies": [],
+      "solved": false,
+      "to": [
+        "namig"
+      ]
+    }
+  ]
+}

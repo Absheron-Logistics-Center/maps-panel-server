@@ -1,0 +1,1243 @@
+{
+  "id": 153,
+  "title": "Əmək məzuniyyətinin rəsmiləşdirilməsi üzrə iş axını",
+  "subtitle": "İRİD | Əmək məzuniyyətinin rəsmiləşdirilməsi",
+  "width": 14190,
+  "height": 900,
+  "lanes": [
+    {
+      "id": "lane-1797249240705-0",
+      "label": "Rəsmiləşdirmə üzrə mütəxəssis",
+      "y": 20,
+      "h": 440
+    },
+    {
+      "id": "lane-1797249240705-1",
+      "label": "Mühasibatlıq şöbəsi",
+      "y": 460,
+      "h": 160
+    },
+    {
+      "id": "lane-1797249240705-2",
+      "label": "İRİD rəhbərliyi / səlahiyyətli rəhbər",
+      "y": 620,
+      "h": 160
+    }
+  ],
+  "nodes": [
+    {
+      "id": 1,
+      "type": "pill",
+      "style": "solid",
+      "x": 110,
+      "y": 100,
+      "laneId": "lane-1797249240705-0",
+      "w": 260,
+      "h": 70,
+      "text": "İşçinin əmək məzuniyyəti müraciətini qəbul edir",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 2,
+      "type": "rect",
+      "style": "solid",
+      "x": 120,
+      "y": 210,
+      "laneId": "lane-1797249240705-0",
+      "w": 240,
+      "h": 80,
+      "text": "Məzuniyyətin başlanma tarixini və gün sayını dəqiqləşdirir",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 3,
+      "type": "rect",
+      "style": "solid",
+      "x": 120,
+      "y": 340,
+      "laneId": "lane-1797249240705-0",
+      "w": 240,
+      "h": 80,
+      "text": "1C-də işçinin müvafiq iş ili üzrə məzuniyyət qalığını yoxlayır",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 4,
+      "type": "rect",
+      "style": "solid",
+      "x": 430,
+      "y": 100,
+      "laneId": "lane-1797249240705-0",
+      "w": 240,
+      "h": 70,
+      "text": "Müraciəti məzuniyyət qrafiki ilə müqayisə edir",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 5,
+      "type": "rect",
+      "style": "solid",
+      "x": 430,
+      "y": 210,
+      "laneId": "lane-1797249240705-0",
+      "w": 240,
+      "h": 80,
+      "text": "Tələb olunduqda məzuniyyət tarixlərini birbaşa rəhbərlə razılaşdırır",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 6,
+      "type": "diamond",
+      "style": "solid",
+      "x": 740,
+      "y": 60,
+      "laneId": "lane-1797249240705-0",
+      "w": 160,
+      "h": 150,
+      "text": "Məzuniyyət günləri və tarixlər uyğundurmu?",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 7,
+      "type": "rect",
+      "style": "solid",
+      "x": 690,
+      "y": 300,
+      "laneId": "lane-1797249240705-0",
+      "w": 260,
+      "h": 70,
+      "text": "Uyğunsuzluğu bildirir və yenilənmiş müraciəti gözləyir",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 8,
+      "type": "rect",
+      "style": "solid",
+      "x": 1040,
+      "y": 100,
+      "laneId": "lane-1797249240705-0",
+      "w": 240,
+      "h": 70,
+      "text": "Əmrin qanuni rəsmiləşdirilmə müddətini yoxlayır",
+      "info": {
+        "general": [
+          "ƏM 138.2: Azı 5 gün öncə rəsmiləşdirilməlidir"
+        ]
+      }
+    },
+    {
+      "id": 9,
+      "type": "rect",
+      "style": "solid",
+      "x": 1040,
+      "y": 215,
+      "laneId": "lane-1797249240705-0",
+      "w": 240,
+      "h": 70,
+      "text": "İşçidən yazılı məzuniyyət ərizəsini qəbul edir",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 10,
+      "type": "rect",
+      "style": "solid",
+      "x": 1040,
+      "y": 340,
+      "laneId": "lane-1797249240705-0",
+      "w": 240,
+      "h": 70,
+      "text": "Ərizədə tarix, gün sayı və imzanı yoxlayır",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 11,
+      "type": "rect",
+      "style": "solid",
+      "x": 1360,
+      "y": 95,
+      "laneId": "lane-1797249240705-0",
+      "w": 240,
+      "h": 80,
+      "text": "Məzuniyyət əmrləri reyestrindən növbəti əmr nömrəsini götürür",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 12,
+      "type": "rect",
+      "style": "solid",
+      "x": 1350,
+      "y": 220,
+      "laneId": "lane-1797249240705-0",
+      "w": 260,
+      "h": 70,
+      "text": "1C-də işçinin «Otpusk» bölməsini açır",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 13,
+      "type": "rect",
+      "style": "solid",
+      "x": 1350,
+      "y": 340,
+      "laneId": "lane-1797249240705-0",
+      "w": 260,
+      "h": 70,
+      "text": "1C-də ərizə tarixini, başlanma tarixini və gün sayını qeyd edir",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 14,
+      "type": "rect",
+      "style": "solid",
+      "x": 1690,
+      "y": 100,
+      "laneId": "lane-1797249240705-0",
+      "w": 260,
+      "h": 70,
+      "text": "1C-də «Növbəti əmək məzuniyyəti» əmri yaradır",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 15,
+      "type": "rect",
+      "style": "solid",
+      "x": 1690,
+      "y": 230,
+      "laneId": "lane-1797249240705-0",
+      "w": 260,
+      "h": 70,
+      "text": "Məzuniyyət günlərinin iş illəri üzrə bölgüsünü yoxlayır",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 16,
+      "type": "rect",
+      "style": "solid",
+      "x": 1690,
+      "y": 345,
+      "laneId": "lane-1797249240705-0",
+      "w": 260,
+      "h": 70,
+      "text": "1C-də məzuniyyət haqqını hesablayır",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 17,
+      "type": "rect",
+      "style": "solid",
+      "x": 2060,
+      "y": 100,
+      "laneId": "lane-1797249240705-0",
+      "w": 260,
+      "h": 70,
+      "text": "1C-də əmri və hesablamanı yadda saxlayır",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 18,
+      "type": "rect",
+      "style": "solid",
+      "x": 2060,
+      "y": 215,
+      "laneId": "lane-1797249240705-0",
+      "w": 260,
+      "h": 70,
+      "text": "1C-də davamiyyət tabelini yeniləyir",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 19,
+      "type": "rect",
+      "style": "solid",
+      "x": 2060,
+      "y": 345,
+      "laneId": "lane-1797249240705-0",
+      "w": 260,
+      "h": 70,
+      "text": "ƏMAS-da «Məzuniyyət əmri yarat» bölməsini açır",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 20,
+      "type": "rect",
+      "style": "solid",
+      "x": 2390,
+      "y": 100,
+      "laneId": "lane-1797249240705-0",
+      "w": 260,
+      "h": 70,
+      "text": "İşçini seçir, ərizənin tarixini və nömrəsini daxil edir",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 21,
+      "type": "rect",
+      "style": "solid",
+      "x": 2390,
+      "y": 220,
+      "laneId": "lane-1797249240705-0",
+      "w": 260,
+      "h": 70,
+      "text": "Məzuniyyətin hüquqi əsasını və aid olduğu iş ilini seçir",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 22,
+      "type": "rect",
+      "style": "solid",
+      "x": 2390,
+      "y": 340,
+      "laneId": "lane-1797249240705-0",
+      "w": 260,
+      "h": 70,
+      "text": "Məzuniyyət günlərini və başlanma tarixini qeyd edir",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 23,
+      "type": "rect",
+      "style": "solid",
+      "x": 2780,
+      "y": 100,
+      "laneId": "lane-1797249240705-0",
+      "w": 240,
+      "h": 70,
+      "text": "Bitmə və işə başlama tarixlərini 1C ilə müqayisə edir",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 24,
+      "type": "diamond",
+      "style": "solid",
+      "x": 3160,
+      "y": 60,
+      "laneId": "lane-1797249240705-0",
+      "w": 160,
+      "h": 150,
+      "text": "ƏMAS və 1C məlumatları uyğundurmu?",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 25,
+      "type": "rect",
+      "style": "solid",
+      "x": 3110,
+      "y": 270,
+      "laneId": "lane-1797249240705-0",
+      "w": 260,
+      "h": 70,
+      "text": "Fərqi dəqiqləşdirir və məlumatları düzəlişə yönləndirir",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 26,
+      "type": "rect",
+      "style": "solid",
+      "x": 3460,
+      "y": 100,
+      "laneId": "lane-1797249240705-0",
+      "w": 260,
+      "h": 70,
+      "text": "ƏMAS-da məsul strukturu, əmr tarixini və nömrəsini qeyd edir",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 27,
+      "type": "rect",
+      "style": "solid",
+      "x": 3450,
+      "y": 220,
+      "laneId": "lane-1797249240705-0",
+      "w": 260,
+      "h": 70,
+      "text": "ƏMAS-da məzuniyyət əmrini qeydiyyata alır",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 28,
+      "type": "rect",
+      "style": "solid",
+      "x": 3450,
+      "y": 345,
+      "laneId": "lane-1797249240705-0",
+      "w": 260,
+      "h": 70,
+      "text": "ƏMAS-da əmri səlahiyyətli şəxsin elektron imzası ilə təsdiqləyir",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 29,
+      "type": "rect",
+      "style": "solid",
+      "x": 3810,
+      "y": 100,
+      "laneId": "lane-1797249240705-0",
+      "w": 240,
+      "h": 70,
+      "text": "Elektron imzanın və əmrin statusunu yoxlayır",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 30,
+      "type": "document",
+      "style": "stroke",
+      "x": 4140,
+      "y": 90,
+      "laneId": "lane-1797249240705-0",
+      "w": 260,
+      "h": 90,
+      "text": "Məzuniyyət əmrini ƏMAS-dan PDF kimi saxlayır",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 31,
+      "type": "parallelogram",
+      "style": "solid",
+      "x": 4490,
+      "y": 95,
+      "laneId": "lane-1797249240705-0",
+      "w": 280,
+      "h": 80,
+      "text": "Məzuniyyət əmrini Mühasibatlıq şöbəsinə e-poçtla göndərir",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 32,
+      "type": "rect",
+      "style": "solid",
+      "x": 4690,
+      "y": 500,
+      "laneId": "lane-1797249240705-1",
+      "w": 240,
+      "h": 80,
+      "text": "Məzuniyyət haqqının ödəniş müddətinə riayət edilməsini yoxlayır",
+      "info": {
+        "general": [
+          "ƏM 140.5: Ən geci 3 gün öncə ödənilməlidir"
+        ]
+      }
+    },
+    {
+      "id": 33,
+      "type": "document",
+      "style": "stroke",
+      "x": 5020,
+      "y": 90,
+      "laneId": "lane-1797249240705-0",
+      "w": 260,
+      "h": 90,
+      "text": "Məzuniyyət əmrini çap edir",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 34,
+      "type": "rect",
+      "style": "solid",
+      "x": 5370,
+      "y": 100,
+      "laneId": "lane-1797249240705-0",
+      "w": 240,
+      "h": 70,
+      "text": "Ərizəni, əmri və 1C çıxarışını imza üçün komplektləşdirir",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 35,
+      "type": "rect",
+      "style": "solid",
+      "x": 5370,
+      "y": 230,
+      "laneId": "lane-1797249240705-0",
+      "w": 240,
+      "h": 70,
+      "text": "Sənədləri imza üçün rəhbərliyə təqdim edir",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 36,
+      "type": "rect",
+      "style": "solid",
+      "x": 5540,
+      "y": 660,
+      "laneId": "lane-1797249240705-2",
+      "w": 240,
+      "h": 70,
+      "text": "İmzalanmış sənədləri rəhbərlikdən təhvil alır",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 37,
+      "type": "rect",
+      "style": "solid",
+      "x": 5870,
+      "y": 100,
+      "laneId": "lane-1797249240705-0",
+      "w": 240,
+      "h": 70,
+      "text": "İşçini məzuniyyət əmri ilə tanış edir",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 38,
+      "type": "rect",
+      "style": "solid",
+      "x": 5870,
+      "y": 225,
+      "laneId": "lane-1797249240705-0",
+      "w": 240,
+      "h": 80,
+      "text": "Məzuniyyəti əmək məzuniyyəti əmrləri reyestrinə daxil edir",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 39,
+      "type": "rect",
+      "style": "solid",
+      "x": 5870,
+      "y": 370,
+      "laneId": "lane-1797249240705-0",
+      "w": 240,
+      "h": 70,
+      "text": "İmzadan qayıdan sənədləri skan edir",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 40,
+      "type": "rect",
+      "style": "solid",
+      "x": 6180,
+      "y": 100,
+      "laneId": "lane-1797249240705-0",
+      "w": 240,
+      "h": 70,
+      "text": "Skan edilmiş sənədləri daxili serverdə saxlayır",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 41,
+      "type": "rect",
+      "style": "solid",
+      "x": 6180,
+      "y": 230,
+      "laneId": "lane-1797249240705-0",
+      "w": 240,
+      "h": 70,
+      "text": "Əmri əmək məzuniyyəti əmrləri qovluğuna yerləşdirir",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 42,
+      "type": "rect",
+      "style": "solid",
+      "x": 6180,
+      "y": 370,
+      "laneId": "lane-1797249240705-0",
+      "w": 240,
+      "h": 70,
+      "text": "Ərizə və əmr nüsxələrini işçinin şəxsi işə əlavə edir",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 43,
+      "type": "pill",
+      "style": "solid",
+      "x": 6500,
+      "y": 100,
+      "laneId": "lane-1797249240705-0",
+      "w": 260,
+      "h": 70,
+      "text": "Məzuniyyətin rəsmiləşdirilməsi prosesini yekunlaşdırır",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    }
+  ],
+  "edges": [
+    {
+      "from": 3,
+      "to": 4,
+      "s": "right",
+      "e": "left",
+      "dashed": false,
+      "via": [
+        {
+          "x": 1048,
+          "y": 135
+        },
+        {
+          "x": 1102,
+          "y": 135
+        }
+      ],
+      "viaFor": "790,95,240,80|1120,100,240,70|right|left"
+    },
+    {
+      "from": 5,
+      "to": 6,
+      "s": "right",
+      "e": "left",
+      "dashed": false,
+      "via": [
+        {
+          "x": 1708,
+          "y": 135
+        },
+        {
+          "x": 1815,
+          "y": 135
+        }
+      ],
+      "viaFor": "1450,95,240,80|1830,60,160,150|right|left"
+    },
+    {
+      "from": 6,
+      "to": 7,
+      "s": "bottom",
+      "e": "top",
+      "dashed": false,
+      "via": [
+        {
+          "x": 1910,
+          "y": 225
+        },
+        {
+          "x": 1910,
+          "y": 262
+        }
+      ],
+      "viaFor": "1830,60,160,150|1780,280,260,70|bottom|top",
+      "label": "Xeyr"
+    },
+    {
+      "from": 6,
+      "to": 8,
+      "s": "right",
+      "e": "left",
+      "dashed": false,
+      "via": [
+        {
+          "x": 2005,
+          "y": 135
+        },
+        {
+          "x": 2112,
+          "y": 135
+        }
+      ],
+      "viaFor": "1830,60,160,150|2130,100,240,70|right|left",
+      "label": "Bəli"
+    },
+    {
+      "from": 10,
+      "to": 11,
+      "s": "right",
+      "e": "left",
+      "dashed": false,
+      "via": [
+        {
+          "x": 3048,
+          "y": 135
+        },
+        {
+          "x": 3102,
+          "y": 135
+        }
+      ],
+      "viaFor": "2790,100,240,70|3120,95,240,80|right|left"
+    },
+    {
+      "from": 13,
+      "to": 14,
+      "s": "right",
+      "e": "left",
+      "dashed": false,
+      "via": [
+        {
+          "x": 4078,
+          "y": 135
+        },
+        {
+          "x": 4132,
+          "y": 135
+        }
+      ],
+      "viaFor": "3800,100,260,70|4150,100,260,70|right|left"
+    },
+    {
+      "from": 16,
+      "to": 17,
+      "s": "right",
+      "e": "left",
+      "dashed": false,
+      "via": [
+        {
+          "x": 5128,
+          "y": 135
+        },
+        {
+          "x": 5182,
+          "y": 135
+        }
+      ],
+      "viaFor": "4850,100,260,70|5200,100,260,70|right|left"
+    },
+    {
+      "from": 19,
+      "to": 20,
+      "s": "right",
+      "e": "left",
+      "dashed": false,
+      "via": [
+        {
+          "x": 6178,
+          "y": 135
+        },
+        {
+          "x": 6232,
+          "y": 135
+        }
+      ],
+      "viaFor": "5900,100,260,70|6250,100,260,70|right|left"
+    },
+    {
+      "from": 23,
+      "to": 24,
+      "s": "right",
+      "e": "left",
+      "dashed": false,
+      "via": [
+        {
+          "x": 7558,
+          "y": 135
+        },
+        {
+          "x": 7665,
+          "y": 135
+        }
+      ],
+      "viaFor": "7300,100,240,70|7680,60,160,150|right|left"
+    },
+    {
+      "from": 24,
+      "to": 25,
+      "s": "bottom",
+      "e": "top",
+      "dashed": false,
+      "via": [
+        {
+          "x": 7760,
+          "y": 225
+        },
+        {
+          "x": 7760,
+          "y": 252
+        }
+      ],
+      "viaFor": "7680,60,160,150|7630,270,260,90|bottom|top",
+      "label": "Xeyr"
+    },
+    {
+      "from": 24,
+      "to": 26,
+      "s": "right",
+      "e": "left",
+      "dashed": false,
+      "via": [
+        {
+          "x": 7855,
+          "y": 135
+        },
+        {
+          "x": 7962,
+          "y": 135
+        }
+      ],
+      "viaFor": "7680,60,160,150|7980,100,260,70|right|left",
+      "label": "Bəli"
+    },
+    {
+      "from": 28,
+      "to": 29,
+      "s": "right",
+      "e": "left",
+      "dashed": false,
+      "via": [
+        {
+          "x": 8958,
+          "y": 135
+        },
+        {
+          "x": 9012,
+          "y": 135
+        }
+      ],
+      "viaFor": "8680,100,260,70|9030,100,240,70|right|left"
+    },
+    {
+      "from": 29,
+      "to": 30,
+      "s": "right",
+      "e": "left",
+      "dashed": false,
+      "via": [
+        {
+          "x": 9288,
+          "y": 135
+        },
+        {
+          "x": 9342,
+          "y": 135
+        }
+      ],
+      "viaFor": "9030,100,240,70|9360,90,260,90|right|left"
+    },
+    {
+      "from": 30,
+      "to": 31,
+      "s": "right",
+      "e": "left",
+      "dashed": false,
+      "via": [
+        {
+          "x": 9638,
+          "y": 135
+        },
+        {
+          "x": 9665,
+          "y": 135
+        },
+        {
+          "x": 9665,
+          "y": 61
+        },
+        {
+          "x": 9850,
+          "y": 61
+        },
+        {
+          "x": 9850,
+          "y": 81
+        }
+      ],
+      "viaFor": "9360,90,260,90|9710,95,280,80|right|top"
+    },
+    {
+      "from": 31,
+      "to": 32,
+      "s": "bottom",
+      "e": "left",
+      "dashed": false,
+      "via": [
+        {
+          "x": 9850,
+          "y": 189
+        },
+        {
+          "x": 9850,
+          "y": 480
+        },
+        {
+          "x": 10062,
+          "y": 480
+        }
+      ],
+      "viaFor": "9710,95,280,80|10080,440,240,80|bottom|left"
+    },
+    {
+      "from": 32,
+      "to": 33,
+      "s": "right",
+      "e": "left",
+      "dashed": false,
+      "via": [
+        {
+          "x": 10338,
+          "y": 480
+        },
+        {
+          "x": 10392,
+          "y": 480
+        },
+        {
+          "x": 10392,
+          "y": 135
+        }
+      ],
+      "viaFor": "10080,440,240,80|10410,90,260,90|right|left"
+    },
+    {
+      "from": 33,
+      "to": 34,
+      "s": "right",
+      "e": "left",
+      "dashed": false,
+      "via": [
+        {
+          "x": 10688,
+          "y": 135
+        },
+        {
+          "x": 10742,
+          "y": 135
+        }
+      ],
+      "viaFor": "10410,90,260,90|10760,100,240,70|right|left"
+    },
+    {
+      "from": 35,
+      "to": 36,
+      "s": "bottom",
+      "e": "left",
+      "dashed": false,
+      "via": [
+        {
+          "x": 11348,
+          "y": 135
+        },
+        {
+          "x": 11402,
+          "y": 135
+        },
+        {
+          "x": 11402,
+          "y": 635
+        }
+      ],
+      "viaFor": "11090,100,240,70|11420,600,240,70|right|left"
+    },
+    {
+      "from": 36,
+      "to": 37,
+      "s": "right",
+      "e": "left",
+      "dashed": false,
+      "via": [
+        {
+          "x": 11678,
+          "y": 635
+        },
+        {
+          "x": 11732,
+          "y": 635
+        },
+        {
+          "x": 11732,
+          "y": 135
+        }
+      ],
+      "viaFor": "11420,600,240,70|11750,100,240,70|right|left"
+    },
+    {
+      "from": 39,
+      "to": 40,
+      "s": "right",
+      "e": "left",
+      "dashed": false,
+      "via": [
+        {
+          "x": 12668,
+          "y": 135
+        },
+        {
+          "x": 12722,
+          "y": 135
+        }
+      ],
+      "viaFor": "12410,100,240,70|12740,100,240,70|right|left"
+    },
+    {
+      "from": 1,
+      "to": 2,
+      "s": "bottom",
+      "e": "top"
+    },
+    {
+      "from": 2,
+      "to": 3,
+      "s": "bottom",
+      "e": "top"
+    },
+    {
+      "from": 4,
+      "to": 5,
+      "s": "bottom",
+      "e": "top"
+    },
+    {
+      "from": 8,
+      "to": 9,
+      "s": "bottom",
+      "e": "top"
+    },
+    {
+      "from": 9,
+      "to": 10,
+      "s": "bottom",
+      "e": "top"
+    },
+    {
+      "from": 11,
+      "to": 12,
+      "s": "bottom",
+      "e": "top"
+    },
+    {
+      "from": 12,
+      "to": 13,
+      "s": "bottom",
+      "e": "top"
+    },
+    {
+      "from": 14,
+      "to": 15,
+      "s": "bottom",
+      "e": "top"
+    },
+    {
+      "from": 15,
+      "to": 16,
+      "s": "bottom",
+      "e": "top"
+    },
+    {
+      "from": 17,
+      "to": 18,
+      "s": "bottom",
+      "e": "top"
+    },
+    {
+      "from": 18,
+      "to": 19,
+      "s": "bottom",
+      "e": "top"
+    },
+    {
+      "from": 20,
+      "to": 21,
+      "s": "bottom",
+      "e": "top"
+    },
+    {
+      "from": 21,
+      "to": 22,
+      "s": "bottom",
+      "e": "top"
+    },
+    {
+      "from": 22,
+      "to": 23,
+      "s": "right",
+      "e": "left"
+    },
+    {
+      "from": 26,
+      "to": 27,
+      "s": "bottom",
+      "e": "top"
+    },
+    {
+      "from": 27,
+      "to": 28,
+      "s": "bottom",
+      "e": "top"
+    },
+    {
+      "from": 34,
+      "to": 35,
+      "s": "bottom",
+      "e": "top"
+    },
+    {
+      "from": 37,
+      "to": 38,
+      "s": "bottom",
+      "e": "top"
+    },
+    {
+      "from": 38,
+      "to": 39,
+      "s": "bottom",
+      "e": "top"
+    },
+    {
+      "from": 40,
+      "to": 41,
+      "s": "bottom",
+      "e": "top"
+    },
+    {
+      "from": 41,
+      "to": 42,
+      "s": "bottom",
+      "e": "top"
+    },
+    {
+      "from": 42,
+      "to": 43,
+      "s": "right",
+      "e": "left"
+    }
+  ]
+}

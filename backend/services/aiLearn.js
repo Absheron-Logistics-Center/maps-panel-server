@@ -19,7 +19,7 @@
 
 import crypto from 'crypto';
 import { getFile, putFile, listJson } from './store.js';
-import { dataDir, homePath, homeArchivePath, diagramPath } from './paths.js';
+import { dataDir, homePath, diagramPath } from './paths.js';
 
 const base = () => `${dataDir()}/ai`;
 const P = {
@@ -114,15 +114,12 @@ export function learnAll({ reason = 'manual' } = {}) {
   learning = (async () => {
     const t0 = Date.now();
     const home = await readJson(homePath('diagrams'), { groups: [], processes: [] });
-    const archive = await readJson(homeArchivePath('diagrams'), { items: [] });
     const groups = new Map((home.groups || []).map(g => [String(g.id), g.name]));
     const meta = new Map();
     (home.processes || []).forEach(p => meta.set(String(p.id), { ...p, archived: false, group: groups.get(String(p.groupId)) || '' }));
-    (archive.items || []).forEach(p => { if (!meta.has(String(p.id))) meta.set(String(p.id), { ...p, archived: true, group: p.groupName || '' }); });
-
-    let paths = [];
-    try { paths = await listJson(`${dataDir()}/diagrams/items/`); } catch { paths = []; }
-    const ids = new Set([...meta.keys(), ...paths.map(p => (p.match(/diagram-(.+)\.json$/) || [])[1]).filter(Boolean)]);
+    // only the diagrams in use: an archived or deleted diagram does not exist for Gemini (its file
+    // stays on disk for the Arxiv page, but it is never read, learned, copied or offered)
+    const ids = new Set(meta.keys());
 
     const stats = { diagrams: 0, nodes: 0, edges: 0 };
     const shape = {}, styleByShape = {}, laneNames = {}, edgeLabels = {}, idKinds = {};
@@ -234,6 +231,12 @@ export async function getKnowledge() {
   try { return await learnAll({ reason: 'first-use' }); } catch { return null; }
 }
 
+/** Ids of the diagrams in use (on the İş Axışları list). Archived / deleted ones are not there. */
+export async function liveDiagramIds() {
+  const home = await readJson(homePath('diagrams'), { processes: [] });
+  return new Set((home.processes || []).map(p => String(p.id)));
+}
+
 /** The diagrams most similar to what the admin is working on → worked examples. */
 export async function findExamples(queryText, { limit = 2, exclude = [] } = {}) {
   const k = await getKnowledge();
@@ -242,8 +245,9 @@ export async function findExamples(queryText, { limit = 2, exclude = [] } = {}) 
   if (!q.size) return [];
   const ex = await readJson(P.examples(), {});
   const skip = new Set(exclude.map(String));
+  const live = await liveDiagramIds();
   return k.index
-    .filter(d => !d.aiMade && ex[String(d.id)] && !skip.has(String(d.id)))
+    .filter(d => !d.aiMade && ex[String(d.id)] && !skip.has(String(d.id)) && live.has(String(d.id)))
     .map(d => {
       const kw = new Set(d.keywords || []);
       let hit = 0;
@@ -271,8 +275,9 @@ export async function findSources(queryText, { limit = 3, include = [] } = {}) {
   if (!k?.index?.length) return [];
   const q = stemsOf(queryText);
   const forced = new Set(include.filter(x => x != null).map(String));
+  const live = await liveDiagramIds();
   const scored = k.index
-    .filter(d => !d.archived)
+    .filter(d => !d.archived && live.has(String(d.id)))
     .map(d => {
       const title = new Set(stemsOf(d.title));
       const lanes = new Set(stemsOf((d.lanes || []).join(' ')));
@@ -300,7 +305,9 @@ export async function findSources(queryText, { limit = 3, include = [] } = {}) {
 const SHAPE_AZ = {
   pill: 'başlanğıc/son', rect: 'addım', diamond: 'qərar', parallelogram: 'məlumat giriş/çıxışı',
   subprocess: 'alt proses', manualinput: 'əl ilə daxiletmə', document: 'sənəd', preparation: 'hazırlıq',
-  delay: 'gözləmə', trapezoid: 'mərhələ', triangledown: 'keçid nişanı', roundright: 'gecikmə'
+  delay: 'gözləmə', trapezoid: 'mərhələ', triangledown: 'keçid nişanı', roundright: 'gecikmə',
+  circle: 'istinad', offpage: 'başqa səhifəyə keçid', database: 'verilənlər bazası', documents: 'çoxlu sənəd',
+  display: 'ekran', looplimit: 'dövr həddi', annotation: 'qeyd', extract: 'çıxarış', storage: 'daxili yaddaş'
 };
 const oneLine = t => String(t || '').replace(/\s*\n\s*/g, ' ').replace(/\s+/g, ' ').trim();
 const idKey = v => String(v).split('.').map(x => (Number.isFinite(Number(x)) ? Number(x) : 1e6));
@@ -428,6 +435,7 @@ export function flowOf(id, d, { cap = 16000 } = {}) {
 
 /** One diagram read for a Word document (null if it is not there). */
 export async function readFlow(id, opts) {
+  if (!(await liveDiagramIds()).has(String(id))) return null;     // archived / deleted: not there
   const d = await readJson(diagramPath(id), null);
   return d ? flowOf(id, d, opts) : null;
 }
@@ -558,6 +566,7 @@ export async function sourcesForTargets(docs, { totalCap = 160000 } = {}) {
 
 /** Full content of one diagram, compact (for the read_diagram tool). */
 export async function readDiagramCompact(id) {
+  if (!(await liveDiagramIds()).has(String(id))) return null;     // archived / deleted: not there
   const d = await readJson(diagramPath(id), null);
   if (!d) return null;
   return { id, ...diagramToSpec(d) };

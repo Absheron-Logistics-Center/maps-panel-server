@@ -86,6 +86,11 @@
       "parentId": null
     },
     {
+      "id": 32,
+      "name": "İnfrastruktur şöbəsi",
+      "parentId": null
+    },
+    {
       "id": 18,
       "name": "Təhlükəsizlik şöbəsi",
       "parentId": null
@@ -103,11 +108,6 @@
     {
       "id": 22,
       "name": "Vahid pəncərə departamenti",
-      "parentId": null
-    },
-    {
-      "id": 28,
-      "name": "İnfrastruktur şöbəsi",
       "parentId": null
     },
     {
@@ -490,16 +490,16 @@
       "status": "Təsdiqlənmiş"
     },
     {
-      "id": 81,
-      "title": "Müştəri məmnuniyyətinin ölçülməsinə dair iş axını",
-      "subtitle": "ALC-IMS-PRC-MCD-1/2-FC-1/2",
+      "id": 83,
+      "title": "Müştəri şikayətlərinin idarə edilməsinə dair iş axını",
+      "subtitle": "ALC-IMS-PRC-MCD-1/2-FC-2/2",
       "groupId": 29,
       "status": "Təsdiqlənmiş"
     },
     {
-      "id": 83,
-      "title": "Müştəri şikayətlərinin idarə edilməsinə dair iş axını",
-      "subtitle": "ALC-IMS-PRC-MCD-1/2-FC-2/2",
+      "id": 81,
+      "title": "Müştəri məmnuniyyətinin ölçülməsinə dair iş axını",
+      "subtitle": "ALC-IMS-PRC-MCD-1/2-FC-1/2",
       "groupId": 29,
       "status": "Təsdiqlənmiş"
     },
@@ -626,7 +626,7 @@
       "id": 102,
       "title": "Boş vaqonların Mərkəzdən çıxması prosesinin iş axını",
       "subtitle": "ALM-İMS-MPO-004",
-      "groupId": 14,
+      "groupId": 22,
       "status": "Təsdiqlənmiş"
     },
     {
@@ -687,7 +687,7 @@
     },
     {
       "id": 114,
-      "title": "BÜDCƏ İCRASININ MONİTORİNQİ VƏ KƏNARLAŞMALARIN TƏHLİLİ",
+      "title": "Büdcə icrasinin monitorinqi̇ və kənarlaşmalarin təhlili̇",
       "subtitle": "ALM-İMS-BAD-002",
       "groupId": 30,
       "status": "Hazırlıq prosesindədir"
@@ -915,6 +915,72 @@
       "subtitle": "HD-XİAN-PROC-002",
       "groupId": 7,
       "status": "Müzakirədədir"
+    },
+    {
+      "id": 150,
+      "title": "İNFRASTRUKTUR ŞÖBƏSİ / TƏMİR İŞLƏRİNİN İDARƏ EDİLMƏSİ",
+      "subtitle": "Ehtiyacın yaranmasından işin təhvil verilməsinədək vahid proses",
+      "groupId": 32,
+      "status": "Təsdiqlənmiş"
+    },
+    {
+      "id": 151,
+      "title": "İşə qəbulun rəsmiləşdirilməsi üzrə iş axını",
+      "subtitle": "ALM-IMS-PRD-IRID-007",
+      "groupId": 9,
+      "status": "Hazırlıq prosesindədir"
+    },
+    {
+      "id": 152,
+      "title": "Əmək müqaviləsinə xitamın rəsmiləşdirilməsi üzrə iş axını",
+      "subtitle": "İRİD | Əmək müqaviləsinə xitamın rəsmiləşdirilməsi",
+      "groupId": 9,
+      "status": "Hazırlıq prosesindədir"
+    },
+    {
+      "id": 153,
+      "title": "Əmək məzuniyyətinin rəsmiləşdirilməsi üzrə iş axını",
+      "subtitle": "İRİD | Əmək məzuniyyətinin rəsmiləşdirilməsi",
+      "groupId": 9,
+      "status": "Hazırlıq prosesindədir"
+    },
+    {
+      "id": 154,
+      "title": "Yüklərin dəmir yolu ilə ixracı zamanı həyata keçirilən proseslərin iş axını",
+      "subtitle": "ALC-IMS-PRC-SWIN-2/1-FC-1/1",
+      "groupId": 22,
+      "status": "Təsdiqlənmiş"
+    },
+    {
+      "id": 155,
+      "title": "TIR vasitəsilə daxil olan yüklərin tranziti zamanı həyata keçirilən proseslərin iş axını",
+      "subtitle": "Səhifə 1",
+      "groupId": 22,
+      "status": "Təsdiqlənmiş"
+    },
+    {
+      "id": 166,
+      "title": "Cari təmir işlərinin idarə edilməsi",
+      "subtitle": "TTN-01",
+      "groupId": 20
+    },
+    {
+      "id": 167,
+      "title": "TTN-02 | Planlı (dövri) təmir işlərinin idarə edilməsi",
+      "subtitle": "TTN-02",
+      "groupId": 20
+    },
+    {
+      "id": 168,
+      "title": "Beynəlxalq daşıma çərçivəsində idxal əməliyyatlarına dair daxil olmuş müştəri sorğularının emalı və icrasına dair iş axını",
+      "subtitle": "",
+      "groupId": 18
+    },
+    {
+      "id": 170,
+      "title": "3.5 Beynəlxalq daşıma çərçivəsində idxal əməliyyatlarına dair daxil olmuş müştəri sorğularının emalı və icrasına dair iş axını (yeni)",
+      "subtitle": "BDD-01",
+      "groupId": 3
     }
   ]
 }

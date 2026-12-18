@@ -1,0 +1,101 @@
+{
+  "id": "chat-mxriqcdl-0",
+  "title": "Köməkçinin imkanları",
+  "view": "İş axışları",
+  "createdAt": 1797466905154,
+  "createdBy": "developer",
+  "updatedAt": 1797466905154,
+  "updatedBy": "developer",
+  "tokensIn": 45656,
+  "tokensOut": 486,
+  "messages": [
+    {
+      "id": "u-mxrj36ri-1",
+      "role": "user",
+      "content": "Nə edə bilərsən?",
+      "at": 1797510075390
+    },
+    {
+      "id": "a-mxrj36rj-2",
+      "role": "assistant",
+      "content": "Salam! Mən **Map-Panel** sistemində iş axınları və qovluqlarla bağlı işlərinizdə sizə kömək edə bilərəm:\n\n- **Qovluqları idarə etmək:** Yeni qovluqlar yaratmaq, adlarını dəyişmək, yerlərini köçürmək və ya silmək.\n- **Diaqramlar yaratmaq və düzəltmək:** Sıfırdan iş axını qurmaq, göndərdiyiniz PDF və ya şəkil əsasında diaqram hazırlamaq, mövcud diaqramları birləşdirmək, adını dəyişmək, başqa qovluğa köçürmək və ya arxivə göndərmək.\n- **Diaqramın içində işləmək:** Açıq diaqramda yeni panellər, addımlar və oxlar əlavə etmək, mətnləri yeniləmək, qarışıq oxları səliqəyə salmaq.\n- **Word sənədi hazırlamaq:** İstədiyiniz proses və ya qovluq üzrə şirkətin rəsmi şablonuna uyğun Word (.docx) prosedur sənədi yaratmaq.\n- **Axtarış və analiz:** Mövcud proseslərə baxmaq, onları müqayisə etmək və ya siyahıda axtarış etmək.\n\nNədən başlayaq?",
+      "thought": "",
+      "failovers": [],
+      "at": 1797510075391,
+      "progress": {
+        "planDone": true
+      },
+      "ask": null,
+      "actions": [],
+      "actionsState": null,
+      "attachmentNotes": null,
+      "title": "Köməkçinin imkanları",
+      "meta": {
+        "provider": "gemini",
+        "model": "gemini-4-hydrogen",
+        "tokensIn": 45656,
+        "tokensOut": 486,
+        "truncated": false,
+        "attempts": [
+          {
+            "provider": "gemini",
+            "model": "gemini-3.5-flash",
+            "ok": false,
+            "error": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \n* Quota exceeded for metric: generativelanguage.goo",
+            "status": 429
+          },
+          {
+            "provider": "gemini",
+            "model": "gemini-4-argon",
+            "ok": false,
+            "error": "This model models/gemini-4-argon is no longer available to new users. Please update your code to use models/gemini-4-carbon for the latest features and improvements. We recommend you to use the Interactions API (https://aistudio.google.com/docs/get-started).",
+            "status": 404
+          },
+          {
+            "provider": "gemini",
+            "model": "gemini-4-carbon",
+            "ok": false,
+            "error": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \n* Quota exceeded for metric: generativelanguage.goo",
+            "status": 429
+          },
+          {
+            "provider": "gemini",
+            "model": "gemini-4-hydrogen",
+            "ok": true
+          }
+        ],
+        "usage": {
+          "day": "2026-12-17",
+          "requestsToday": 20,
+          "requestsThisMinute": 4,
+          "tokensIn": 62630,
+          "tokensOut": 12885,
+          "errors": 16,
+          "failovers": 15,
+          "byModel": {
+            "gemini:gemini-3.5-flash": 5,
+            "gemini:gemini-4-argon": 5,
+            "gemini:gemini-4-carbon": 5,
+            "gemini:gemini-4-hydrogen": 5
+          },
+          "lastAt": 1797466866103,
+          "instanceStartedAt": 1797464367838
+        },
+        "limits": {
+          "rpm": 15,
+          "rpd": 1500,
+          "tpm": 1000000
+        },
+        "read": [],
+        "numbers": {},
+        "examples": [],
+        "lessonSaved": null,
+        "lint": null,
+        "selfChecks": 0
+      },
+      "lesson": null,
+      "isCheck": false,
+      "resultCheck": false
+    }
+  ]
+}

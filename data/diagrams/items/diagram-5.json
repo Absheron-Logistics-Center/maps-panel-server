@@ -58,9 +58,9 @@
       "type": "rect",
       "style": "solid",
       "x": 500,
-      "y": 45,
+      "y": 50,
       "laneId": "lane-1784710757899",
-      "w": 550,
+      "w": 330,
       "h": 100,
       "text": "Sifarişin sistemə operator tərəfindən daxil edilməsi və sifarişin gözləmə rejimində saxlanılması ( Təyinat ünvanı qeyd etməklə) və TMS-dən maşın nömrəsinin alınması",
       "info": {
@@ -118,14 +118,14 @@
       }
     },
     {
-      "id": 3,
-      "type": "subprocess",
+      "id": "4.1",
+      "type": "document",
       "style": "stroke",
       "x": 600,
       "y": 350,
       "laneId": "lane-1784710770348",
       "w": 210,
-      "h": 80,
+      "h": 90,
       "text": "Daşınma xidmətinin hesablanıb sistemə yazılması",
       "info": {
         "general": [
@@ -217,11 +217,11 @@
       "id": 11,
       "type": "rect",
       "style": "solid",
-      "x": 860,
-      "y": 570,
+      "x": 1180,
+      "y": 530,
       "laneId": "lane-1784710783628",
-      "w": 250,
-      "h": 80,
+      "w": 380,
+      "h": 110,
       "text": "Dispetcher tərəfindən çatdırılma prosesinin real vaxt üzrə izlənməsi (tracking)",
       "info": {
         "general": [
@@ -249,11 +249,11 @@
       "id": 12,
       "type": "rect",
       "style": "solid",
-      "x": 1190,
-      "y": 560,
+      "x": 1630,
+      "y": 530,
       "laneId": "lane-1784710783628",
       "w": 330,
-      "h": 100,
+      "h": 110,
       "text": "Ekspeditor tərəfindən sifarişin müştəriyə təhfili və sənədlərin imzalanıb imzalanmış təhvil-təslim sənədlərinin dispetcherə təqdimi",
       "info": {
         "general": [
@@ -265,8 +265,8 @@
       "id": 13,
       "type": "rect",
       "style": "solid",
-      "x": 1200,
-      "y": 700,
+      "x": 1920,
+      "y": 715,
       "laneId": "lane-1784710799203",
       "w": 310,
       "h": 100,
@@ -281,8 +281,8 @@
       "id": 14,
       "type": "pill",
       "style": "solid",
-      "x": 1330,
-      "y": 220,
+      "x": 1955,
+      "y": 280,
       "laneId": "lane-1784710770348",
       "w": 240,
       "h": 90,
@@ -339,28 +339,16 @@
     },
     {
       "from": " 4",
-      "to": 3,
+      "to": "4.1",
       "s": "top",
       "e": "bottom",
       "dashed": true
-    },
-    {
-      "from": 12,
-      "to": 13,
-      "s": "bottom",
-      "e": "top"
     },
     {
       "from": 11,
       "to": 12,
       "s": "right",
       "e": "left"
-    },
-    {
-      "from": " 10",
-      "to": 11,
-      "s": "top",
-      "e": "bottom"
     },
     {
       "from": " 9",
@@ -400,39 +388,39 @@
       "dashed": true
     },
     {
-      "from": 13,
-      "to": 14,
-      "s": "right",
-      "e": "right"
-    },
-    {
-      "from": 3,
+      "from": " 4",
       "to": " 5",
-      "s": "left",
+      "s": "bottom",
       "e": "top",
       "via": [
         {
-          "x": 537,
-          "y": 390
-        },
-        {
-          "x": 537,
-          "y": 508
-        },
-        {
-          "x": 81,
-          "y": 508
-        },
-        {
-          "x": 81,
-          "y": 695
+          "x": 705,
+          "y": 672
         },
         {
           "x": 215,
-          "y": 695
+          "y": 672
         }
       ],
       "viaHand": true
+    },
+    {
+      "from": " 10",
+      "to": 11,
+      "s": "top",
+      "e": "bottom"
+    },
+    {
+      "from": 12,
+      "to": 13,
+      "s": "bottom",
+      "e": "left"
+    },
+    {
+      "from": 13,
+      "to": 14,
+      "s": "top",
+      "e": "bottom"
     }
   ]
 }

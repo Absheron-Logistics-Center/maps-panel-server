@@ -4,7 +4,7 @@
 // Only the developer sees the button; the server refuses everyone else.
 import { useEffect, useMemo, useState } from 'react';
 import { createPortal } from 'react-dom';
-import { Activity, X, ArrowLeft, LogIn, LogOut, RefreshCw, Loader2, Clock } from 'lucide-react';
+import { Activity, X, ArrowLeft, LogIn, LogOut, RefreshCw, Loader2, Clock, MonitorUp, MonitorOff, AlertTriangle } from 'lucide-react';
 import { api } from '../api/client.js';
 import './activity.css';
 
@@ -106,8 +106,10 @@ function ActivityCenter({ onClose }) {
 
   const people = useMemo(() => (data?.people || []).map(p => {
     const minutes = p.days.reduce((a, d) => a + (d.minutes || 0), 0);
-    const events = p.days.flatMap(d => d.events || []);
-    const logins = events.filter(e => e.type === 'login').length;
+    const events = p.days.flatMap(dayEntries);
+    // how many times the person came to the panel: opened it (or logged in when nothing else is known)
+    const opens = events.filter(e => e.type === 'open').length;
+    const logins = opens || events.filter(e => e.type === 'login').length;
     const sessions = p.days.flatMap(d => d.sessions || []);
     const lastSeen = [...sessions.map(s => s.end), ...events.map(e => e.t)].sort().pop() || null;
     return { ...p, minutes, logins, lastSeen, color: colorFor(p.username) };
@@ -137,6 +139,7 @@ function ActivityCenter({ onClose }) {
         <div className="upd-body act-body">
           {error && <div className="act-error">{error}</div>}
           {!data && !error && <div className="act-empty"><Loader2 size={18} className="spin" /> Yüklənir…</div>}
+          {data && !person && <ClockCheck clock={data.clock} onFixed={() => load()} />}
           {data && !people.length && (
             <div className="act-empty">
               <b>Bu müddətdə heç kim işləməyib</b>
@@ -153,12 +156,76 @@ function ActivityCenter({ onClose }) {
   );
 }
 
+/* ------------------------------ server clock ------------------------------ */
+// The server measures its clock against the office computers (backend/services/clock.js). When it is
+// off, the panel already writes the right time; this box says so and moves the old records.
+const fmtShift = (ms) => {
+  const m = Math.round(Math.abs(ms) / 60000), h = Math.floor(m / 60), r = m % 60;
+  return [h ? `${h} saat` : '', r ? `${r} dəq` : ''].filter(Boolean).join(' ') || '0 dəq';
+};
+function ClockCheck({ clock, onFixed }) {
+  const off = Number(clock?.offsetMs) || 0;
+  const wrong = Math.abs(off) >= 3 * 60000;
+  const [open, setOpen] = useState(false);
+  const [hours, setHours] = useState(() => (wrong ? String(Math.round((off / 3600000) * 4) / 4) : ''));
+  const [prev, setPrev] = useState(null);
+  const [busy, setBusy] = useState(false);
+  const [err, setErr] = useState('');
+  const [done, setDone] = useState('');
+  if (!clock) return null;
+  async function run(apply) {
+    setBusy(true); setErr(''); setDone('');
+    try {
+      const r = await api.activityRepair(Number(String(hours).replace(',', '.')) || 0, apply);
+      if (apply) { setDone(`${r.files} günün qeydləri düzəldildi. Köhnələri ehtiyat nüsxədə qalır.`); setPrev(null); onFixed?.(); }
+      else setPrev(r);
+    } catch (e) { setErr(e.message); }
+    finally { setBusy(false); }
+  }
+  const repair = (
+    <div className="act-clock-fix">
+      <label>
+        Köhnə qeydləri neçə saat sürüşdürmək
+        <input type="text" inputMode="decimal" value={hours} placeholder="məs. 12" onChange={e => { setHours(e.target.value); setPrev(null); }} />
+        <small>Server geri qalırdısa müsbət (12), irəli gedirdisə mənfi (-12).</small>
+      </label>
+      <div className="act-clock-btns">
+        <button type="button" className="act-btn" disabled={busy || !hours} onClick={() => run(false)}>{busy && !prev ? <Loader2 size={14} className="spin" /> : null}Yoxla</button>
+        {prev && prev.files > 0 && <button type="button" className="act-btn primary" disabled={busy} onClick={() => run(true)}>{busy ? <Loader2 size={14} className="spin" /> : null}{prev.files} günü düzəlt</button>}
+      </div>
+      {prev && (prev.files
+        ? <ul className="act-clock-list">{prev.preview.slice(0, 12).map(x => <li key={x.date + x.username}>{shortDay(x.date)} · {x.name} · {fmtDur(x.minutes)}</li>)}{prev.files > 12 && <li>və daha {prev.files - 12}</li>}</ul>
+        : <p className="act-clock-note">Səhv vaxtla yazılmış qeyd tapılmadı (iş gecəyə düşən gün yoxdur).</p>)}
+      {done && <p className="act-clock-ok">{done}</p>}
+      {err && <p className="act-error">{err}</p>}
+    </div>
+  );
+  if (wrong) {
+    return (
+      <section className="act-clock warn">
+        <div className="act-clock-head"><AlertTriangle size={17} /><b>Serverin saatı {fmtShift(off)} {off > 0 ? 'geri qalır' : 'irəli gedir'}</b></div>
+        <p>Ofis kompüterlərinin saatı ilə müqayisə edildi. Panel bunu özü düzəldir: yeni qeydlər artıq düzgün vaxtla yazılır.
+          Serverin özündə də düzəldin: Windows-da <b>Tarix və saat</b> → Saat qurşağı <b>(UTC+04:00) Bakı</b> və <b>Saatı avtomatik təyin et</b> açıq olsun.</p>
+        {repair}
+      </section>
+    );
+  }
+  return (
+    <section className="act-clock">
+      <button type="button" className="act-clock-toggle" onClick={() => setOpen(v => !v)}>
+        <Clock size={14} /> Server saatı: {clock.computers >= 2 ? 'düzdür' : 'yoxlanır (azı 2 kompüter lazımdır)'} · köhnə qeydləri düzəltmək
+      </button>
+      {open && repair}
+    </section>
+  );
+}
+
 /* ------------------------------ overview ------------------------------ */
 function Overview({ people, from, to, days, onPick }) {
   const total = people.reduce((a, p) => a + p.minutes, 0);
   const logins = people.reduce((a, p) => a + p.logins, 0);
   const max = Math.max(1, ...people.map(p => p.minutes));
-  const log = useMemo(() => people.flatMap(p => p.days.flatMap(d => (d.events || []).map(e => ({ ...e, p })))).sort((a, b) => b.t.localeCompare(a.t)).slice(0, 120), [people]);
+  const log = useMemo(() => people.flatMap(p => p.days.flatMap(d => dayEntries(d).map(e => ({ ...e, p })))).sort((a, b) => b.t.localeCompare(a.t)).slice(0, 150), [people]);
 
   return (
     <>
@@ -218,7 +285,7 @@ function PersonView({ p, from, to, days }) {
   const maxSec = Math.max(1, ...secs.map(s => s[1]));
   const sel = p.days.find(d => d.date === day);
   const items = [
-    ...(sel?.events || []),
+    ...(sel ? dayEntries(sel) : []),
     ...(sel?.sessions || []).map(s => ({ t: s.start, type: 'session', end: s.end }))
   ].sort((a, b) => b.t.localeCompare(a.t));
 
@@ -329,6 +396,24 @@ function DayLines({ people, date, single }) {
   );
 }
 
+/**
+ * The lines of one person's day: Daxil ol / Çıxış (buttons), panelə girdi / paneldən çıxdı (the own server
+ * records opening the first tab and closing the last one). A day without those (older days, Vercel) gets them
+ * from its work periods: start = came in, end = left (only once the period is over, 6 min with no use).
+ */
+const GAP_MS = 6 * 60000;
+export function dayEntries(d) {
+  const ev = Array.isArray(d?.events) ? d.events : [];
+  if (ev.some(e => e.type === 'open' || e.type === 'close')) return ev;
+  const derived = [];
+  for (const s of Array.isArray(d?.sessions) ? d.sessions : []) {
+    if (s.start) derived.push({ t: s.start, type: 'open', derived: true });
+    if (s.end && Date.now() - Date.parse(s.end) > GAP_MS) derived.push({ t: s.end, type: 'close', derived: true });
+  }
+  return [...ev, ...derived];
+}
+const LABEL = { login: 'daxil oldu', logout: 'çıxış etdi', open: 'panelə girdi', close: 'paneldən çıxdı' };
+
 function LogList({ items, withName }) {
   if (!items.length) return <div className="act-none">Qeyd yoxdur.</div>;
   return (
@@ -336,11 +421,12 @@ function LogList({ items, withName }) {
       {items.map((e, i) => (
         <li key={i}>
           <span className={`act-ico ${e.type}`}>
-            {e.type === 'login' ? <LogIn size={14} /> : e.type === 'logout' ? <LogOut size={14} /> : <Clock size={14} />}
+            {e.type === 'login' ? <LogIn size={14} /> : e.type === 'logout' ? <LogOut size={14} />
+              : e.type === 'open' ? <MonitorUp size={14} /> : e.type === 'close' ? <MonitorOff size={14} /> : <Clock size={14} />}
           </span>
           <span className="act-log-main">
             {withName && <b style={{ '--c': e.color }}>{e.name}</b>}
-            {e.type === 'login' ? 'daxil oldu' : e.type === 'logout' ? 'çıxış etdi' : `paneldə işlədi: ${hm(e.t)}–${hm(e.end)} (${fmtDur(minutesOf({ start: e.t, end: e.end }))})`}
+            {LABEL[e.type] || `paneldə işlədi: ${hm(e.t)}–${hm(e.end)} (${fmtDur(minutesOf({ start: e.t, end: e.end }))})`}
             {(e.device || e.ip) && <small>{[e.device, e.ip].filter(Boolean).join(', ')}</small>}
           </span>
           <time>{withName ? `${dayLabel(localDay(e.t))} ` : ''}{hm(e.t)}</time>

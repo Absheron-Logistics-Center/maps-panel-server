@@ -82,13 +82,15 @@
       "role": "viewer",
       "hash": "scrypt$hIkjV8yUhSW5/3h3P/DCDg==$QUm/pxI1vuXFWzAlsuI30JU0udtr8feM2NeIvAXgHy4=",
       "mustChange": false,
-      "disabled": false,
+      "disabled": true,
       "createdAt": "2026-12-03T08:45:00.435Z",
       "createdBy": "developer",
       "access": [
         "diagrams",
         "pdfs"
-      ]
+      ],
+      "updatedAt": "2026-12-18T13:00:37.218Z",
+      "updatedBy": "developer"
     },
     {
       "username": "huseyn.h",
@@ -96,9 +98,11 @@
       "role": "admin",
       "hash": "scrypt$t36A1d5N7CfTgDUi0YPuSA==$bO4a7+7zyHVr4PZKBTd9GM5sO4T0BoVPLex9WnsaAGU=",
       "mustChange": false,
-      "disabled": false,
+      "disabled": true,
       "createdAt": "2026-12-08T06:45:10.848Z",
-      "createdBy": "developer"
+      "createdBy": "developer",
+      "updatedAt": "2026-12-18T13:00:26.995Z",
+      "updatedBy": "developer"
     }
   ],
   "builtins": {
@@ -116,5 +120,5 @@
       "disabled": true
     }
   },
-  "updatedAt": "2026-12-08T06:45:10.849Z"
+  "updatedAt": "2026-12-18T13:00:37.218Z"
 }

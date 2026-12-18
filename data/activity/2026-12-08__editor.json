@@ -1,0 +1,100 @@
+{
+  "date": "2026-12-08",
+  "username": "editor",
+  "minutes": 5,
+  "pages": {
+    "diagram": 3,
+    "diagrams": 2
+  },
+  "sessions": [
+    {
+      "start": "2026-12-08T12:51:15.613Z",
+      "end": "2026-12-08T12:55:07.618Z"
+    },
+    {
+      "start": "2026-12-08T13:04:19.373Z",
+      "end": "2026-12-08T13:05:19.373Z"
+    },
+    {
+      "start": "2026-12-08T13:10:41.846Z",
+      "end": "2026-12-08T13:11:41.846Z"
+    }
+  ],
+  "events": [
+    {
+      "t": "2026-12-08T12:52:07.187Z",
+      "type": "login",
+      "ip": "172.25.51.230",
+      "device": "Chrome, Windows"
+    },
+    {
+      "t": "2026-12-08T12:52:07.737Z",
+      "type": "open",
+      "ip": "172.25.51.230",
+      "device": "Chrome, Windows"
+    },
+    {
+      "t": "2026-12-08T12:55:08.389Z",
+      "type": "logout",
+      "ip": "172.25.51.230",
+      "device": "Chrome, Windows"
+    },
+    {
+      "t": "2026-12-08T12:56:38.362Z",
+      "type": "close",
+      "ip": "172.25.51.230",
+      "device": "Chrome, Windows"
+    },
+    {
+      "t": "2026-12-08T13:05:10.888Z",
+      "type": "login",
+      "ip": "172.25.51.230",
+      "device": "Chrome, Windows"
+    },
+    {
+      "t": "2026-12-08T13:05:11.538Z",
+      "type": "open",
+      "ip": "172.25.51.230",
+      "device": "Chrome, Windows"
+    },
+    {
+      "t": "2026-12-08T13:05:53.803Z",
+      "type": "logout",
+      "ip": "172.25.51.230",
+      "device": "Chrome, Windows"
+    },
+    {
+      "t": "2026-12-08T13:07:23.799Z",
+      "type": "close",
+      "ip": "172.25.51.230",
+      "device": "Chrome, Windows"
+    },
+    {
+      "t": "2026-12-08T13:11:33.328Z",
+      "type": "login",
+      "ip": "172.25.51.230",
+      "device": "Chrome, Windows"
+    },
+    {
+      "t": "2026-12-08T13:11:33.886Z",
+      "type": "open",
+      "ip": "172.25.51.230",
+      "device": "Chrome, Windows"
+    },
+    {
+      "t": "2026-12-08T13:12:42.822Z",
+      "type": "logout",
+      "ip": "172.25.51.230",
+      "device": "Chrome, Windows"
+    },
+    {
+      "t": "2026-12-08T13:14:12.855Z",
+      "type": "close",
+      "ip": "172.25.51.230",
+      "device": "Chrome, Windows"
+    }
+  ],
+  "lastMinute": 29945591,
+  "name": "Editor",
+  "role": "editor_2"
+}

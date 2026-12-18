@@ -1,0 +1,162 @@
+{
+  "id": "chat-mxslc5xu-8",
+  "title": "4.2 visio faylina cevr",
+  "view": "İş axışları",
+  "createdAt": 1797531690262,
+  "createdBy": "developer",
+  "updatedAt": 1797531697289,
+  "updatedBy": "developer",
+  "tokensIn": 47778,
+  "tokensOut": 177,
+  "messages": [
+    {
+      "id": "u-mxsloi9j-9",
+      "role": "user",
+      "content": "4.2 visio faylina cevr",
+      "at": 1797574895479
+    },
+    {
+      "id": "a-mxsloi9j-a",
+      "role": "assistant",
+      "content": "Əlbəttə, 4.2 nömrəli \"Beynəlxalq daşıma çərçivəsində idxal əməliyyatlarına dair daxil olmuş müştəri sorğularının emalı və icrasına dair iş axını\" diaqramını Visio formatında hazırlayıram. Bir neçə saniyəyə hazır olacaq.",
+      "thought": "",
+      "failovers": [],
+      "at": 1797574895479,
+      "progress": {
+        "planDone": true
+      },
+      "ask": null,
+      "actions": [
+        {
+          "type": "export_diagram",
+          "processNo": "4.2",
+          "format": "visio"
+        }
+      ],
+      "actionsState": "done",
+      "attachmentNotes": null,
+      "title": null,
+      "meta": {
+        "provider": "gemini",
+        "model": "gemini-3-flash-preview",
+        "tokensIn": 47778,
+        "tokensOut": 177,
+        "truncated": false,
+        "attempts": [
+          {
+            "provider": "gemini",
+            "model": "gemini-3.5-flash",
+            "ok": false,
+            "error": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \n* Quota exceeded for metric: generativelanguage.goo",
+            "status": 429
+          },
+          {
+            "provider": "gemini",
+            "model": "gemini-4-argon",
+            "ok": false,
+            "error": "This model models/gemini-4-argon is no longer available to new users. Please update your code to use models/gemini-4-carbon for the latest features and improvements. We recommend you to use the Interactions API (https://aistudio.google.com/docs/get-started).",
+            "status": 404
+          },
+          {
+            "provider": "gemini",
+            "model": "gemini-4-carbon",
+            "ok": false,
+            "error": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \n* Quota exceeded for metric: generativelanguage.goo",
+            "status": 429
+          },
+          {
+            "provider": "gemini",
+            "model": "gemini-4-hydrogen",
+            "ok": false,
+            "error": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \n* Quota exceeded for metric: generativelanguage.goo",
+            "status": 429
+          },
+          {
+            "provider": "gemini",
+            "model": "gemini-4-neon",
+            "ok": false,
+            "error": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \n* Quota exceeded for metric: generativelanguage.goo",
+            "status": 429
+          },
+          {
+            "provider": "gemini",
+            "model": "gemini-3.8-flash",
+            "ok": false,
+            "error": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \n* Quota exceeded for metric: generativelanguage.goo",
+            "status": 429
+          },
+          {
+            "provider": "gemini",
+            "model": "gemini-3.7-flash",
+            "ok": false,
+            "error": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \n* Quota exceeded for metric: generativelanguage.goo",
+            "status": 429
+          },
+          {
+            "provider": "gemini",
+            "model": "gemini-3.6-flash",
+            "ok": false,
+            "error": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \n* Quota exceeded for metric: generativelanguage.goo",
+            "status": 429
+          },
+          {
+            "provider": "gemini",
+            "model": "gemini-3.5-transcribe",
+            "ok": false,
+            "error": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \n* Quota exceeded for metric: generativelanguage.goo",
+            "status": 429
+          },
+          {
+            "provider": "gemini",
+            "model": "gemini-3-flash-preview",
+            "ok": true
+          }
+        ],
+        "usage": {
+          "day": "2026-12-17",
+          "requestsToday": 30,
+          "requestsThisMinute": 10,
+          "tokensIn": 143415,
+          "tokensOut": 412,
+          "errors": 27,
+          "failovers": 27,
+          "byModel": {
+            "gemini:gemini-3.5-flash": 3,
+            "gemini:gemini-4-argon": 3,
+            "gemini:gemini-4-carbon": 3,
+            "gemini:gemini-4-hydrogen": 3,
+            "gemini:gemini-4-neon": 3,
+            "gemini:gemini-3.8-flash": 3,
+            "gemini:gemini-3.7-flash": 3,
+            "gemini:gemini-3.6-flash": 3,
+            "gemini:gemini-3.5-transcribe": 3,
+            "gemini:gemini-3-flash-preview": 3
+          },
+          "lastAt": 1797531687164,
+          "instanceStartedAt": 1797531029942
+        },
+        "limits": {
+          "rpm": 15,
+          "rpd": 1500,
+          "tpm": 1000000
+        },
+        "read": [],
+        "numbers": {},
+        "examples": [],
+        "lessonSaved": null,
+        "lint": null,
+        "selfChecks": 0
+      },
+      "lesson": null,
+      "isCheck": false,
+      "resultCheck": false,
+      "actionsRan": 1
+    },
+    {
+      "id": "s-mxslosc5-b",
+      "role": "system",
+      "content": "4.2 \"Beynəlxalq daşıma çərçivəsində idxal əməliyyatlarına dair daxil olmuş müştəri sorğularının emalı və icrasına dair iş axını (yeni)\" Visio faylı olaraq yükləndi.",
+      "at": 1797574908533
+    }
+  ]
+}

@@ -31,7 +31,7 @@ export default function ArchiveSection({
   const sorted = [...items].sort((a, b) => String(b.archivedAt || '').localeCompare(String(a.archivedAt || '')));
   return (
     <div className={`group-card archive-group ${open ? 'open' : ''}`}>
-      <div className="group-head" onClick={onToggle}>
+      <div className="group-head" data-live="archive" onClick={onToggle}>
         <span className="folder-no archive-no"><Archive size={14} /></span>
         <span className="group-chevron"><ChevronRight size={18} /></span>
         <span className="group-name">Arxiv</span>

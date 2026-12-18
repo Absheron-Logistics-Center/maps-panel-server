@@ -1,0 +1,398 @@
+{
+  "id": 159,
+  "title": "Title",
+  "subtitle": "",
+  "width": 2563,
+  "height": 949,
+  "lanes": [
+    {
+      "id": "lane-1",
+      "label": "Müştəri",
+      "y": 20,
+      "h": 160
+    },
+    {
+      "id": "lane-2",
+      "label": "Subpodratçı",
+      "y": 180,
+      "h": 166
+    },
+    {
+      "id": "lane-3",
+      "label": "BDD İdxal-ixrac əməliyyatlar şöbəsinin Əməliyyatlar bölməsi",
+      "y": 346,
+      "h": 383
+    },
+    {
+      "id": "lane-4",
+      "label": "BDD Təhlil və hesabatlıq şöbəsi",
+      "y": 729,
+      "h": 160
+    }
+  ],
+  "nodes": [
+    {
+      "id": 1,
+      "type": "triangledown",
+      "style": "solid",
+      "x": 110,
+      "y": 422,
+      "w": 190,
+      "h": 130,
+      "laneId": "lane-3",
+      "text": "",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 2,
+      "type": "rect",
+      "style": "solid",
+      "x": 330,
+      "y": 447,
+      "w": 330,
+      "h": 80,
+      "laneId": "lane-3",
+      "text": "15 Prosesin icrasına dair müştəriyə təsdiqedici məlumatların göndərilməsi və zəruri məlumatların tələb edilməsi",
+      "info": {
+        "general": [
+          "Shape Number: 15"
+        ]
+      }
+    },
+    {
+      "id": 3,
+      "type": "parallelogram",
+      "style": "solid",
+      "x": 315,
+      "y": 589,
+      "w": 330,
+      "h": 120,
+      "laneId": "lane-3",
+      "text": "Yükü göndərən barədə məlumatlar Təhlükəli yük olduqda, təhlükəli yük bəyannaməsi Yükə dair əlavə məlumatlar",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 4,
+      "type": "rect",
+      "style": "solid",
+      "x": 375,
+      "y": 52,
+      "w": 210,
+      "h": 70,
+      "laneId": "lane-1",
+      "text": "16 Zəruri məlumatların təqdim edilməsi",
+      "info": {
+        "general": [
+          "Shape Number: 16"
+        ]
+      }
+    },
+    {
+      "id": 5,
+      "type": "rect",
+      "style": "solid",
+      "x": 772,
+      "y": 446,
+      "w": 330,
+      "h": 80,
+      "laneId": "lane-3",
+      "text": "17 Subpodratçıya zəruri məlumatların təqdim edilməsi / subpodratçı ilə müştəri arasında koordinasiyanın təşkil edilməsi",
+      "info": {
+        "general": [
+          "Shape Number: 17"
+        ]
+      }
+    },
+    {
+      "id": 6,
+      "type": "rect",
+      "style": "solid",
+      "x": 802,
+      "y": 208,
+      "w": 270,
+      "h": 70,
+      "laneId": "lane-2",
+      "text": "18 Yükün təhvil alma vaxtına dair məlumatın BDD-yə təqdim edilməsi",
+      "info": {
+        "general": [
+          "Shape Number: 18"
+        ]
+      }
+    },
+    {
+      "id": 7,
+      "type": "rect",
+      "style": "solid",
+      "x": 1177,
+      "y": 203,
+      "w": 270,
+      "h": 80,
+      "laneId": "lane-2",
+      "text": "19 Yükün faktiki təhvil alınması barədə BDD-nin məlumatlandırılması",
+      "info": {
+        "general": [
+          "Shape Number: 19"
+        ]
+      }
+    },
+    {
+      "id": 8,
+      "type": "rect",
+      "style": "solid",
+      "x": 1543,
+      "y": 203,
+      "w": 290,
+      "h": 80,
+      "laneId": "lane-2",
+      "text": "20 Yükün təyinat məntəqəsinə yola düşməsi barədə BDD-nin məlumatlandırılması",
+      "info": {
+        "general": [
+          "Shape Number: 20"
+        ]
+      }
+    },
+    {
+      "id": 9,
+      "type": "diamond",
+      "style": "solid",
+      "x": 1588,
+      "y": 407,
+      "w": 199.60000000000002,
+      "h": 150,
+      "laneId": "lane-3",
+      "text": "B.1 Gömrük rəsmiləşdirilməsi Cəmiyyət tərəfindən edilir?",
+      "info": {
+        "general": [
+          "Shape Number: 1",
+          "Shape Number Text: B."
+        ]
+      }
+    },
+    {
+      "id": 10,
+      "type": "rect",
+      "style": "solid",
+      "x": 1543,
+      "y": 609,
+      "w": 290,
+      "h": 80,
+      "laneId": "lane-3",
+      "text": "B.1.1 Qısa idxal bəyannaməsinin hazırlanmasına nəzarət (quru yolla gəldikdə)",
+      "info": {
+        "general": [
+          "Shape Number: 1",
+          "Shape Number Text: B.1."
+        ]
+      }
+    },
+    {
+      "id": 11,
+      "type": "rect",
+      "style": "solid",
+      "x": 1573,
+      "y": 761,
+      "w": 230,
+      "h": 80,
+      "laneId": "lane-4",
+      "text": "B.1.1.1 Qısa idxal bəyannaməsinin hazırlanması",
+      "info": {
+        "general": [
+          "Shape Number: 1",
+          "Shape Number Text: B.1.1."
+        ]
+      }
+    },
+    {
+      "id": 12,
+      "type": "triangledown",
+      "style": "solid",
+      "x": 1869,
+      "y": 196,
+      "w": 190,
+      "h": 130,
+      "laneId": "lane-2",
+      "text": "",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 13,
+      "type": "rect",
+      "style": "solid",
+      "x": 1873,
+      "y": 766,
+      "w": 240,
+      "h": 70,
+      "laneId": "lane-4",
+      "text": "B.1.1.2 Yük çatdıqdan sonra gömrük rəsmiləşdirilməsi",
+      "info": {
+        "general": [
+          "Shape Number: 2",
+          "Shape Number Text: B.1.1."
+        ]
+      }
+    },
+    {
+      "id": 14,
+      "type": "rect",
+      "style": "solid",
+      "x": 1940,
+      "y": 442,
+      "w": 300,
+      "h": 80,
+      "laneId": "lane-3",
+      "text": "B.1.2 Qısa idxal bəyannaməsinin müştəridən tələb edilməsi (quru yolla gəldikdə)",
+      "info": {
+        "general": [
+          "Shape Number: 2",
+          "Shape Number Text: B.1."
+        ]
+      }
+    },
+    {
+      "id": 15,
+      "type": "rect",
+      "style": "solid",
+      "x": 1975,
+      "y": 49,
+      "w": 230,
+      "h": 80,
+      "laneId": "lane-1",
+      "text": "B.1.2.1 Qısa idxal bəyannaməsinin tərtib edilməsi",
+      "info": {
+        "general": [
+          "Shape Number: 1",
+          "Shape Number Text: B.1.2."
+        ]
+      }
+    },
+    {
+      "id": 16,
+      "type": "subprocess",
+      "style": "solid",
+      "x": 2143,
+      "y": 766,
+      "w": 220,
+      "h": 70,
+      "laneId": "lane-4",
+      "text": "",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    }
+  ],
+  "edges": [
+    {
+      "from": 2,
+      "to": 4,
+      "s": "top",
+      "e": "bottom"
+    },
+    {
+      "from": 5,
+      "to": 6,
+      "s": "top",
+      "e": "bottom"
+    },
+    {
+      "from": 6,
+      "to": 7,
+      "s": "right",
+      "e": "left"
+    },
+    {
+      "from": 1,
+      "to": 2,
+      "s": "right",
+      "e": "left"
+    },
+    {
+      "from": 2,
+      "to": 3,
+      "s": "bottom",
+      "e": "top"
+    },
+    {
+      "from": 4,
+      "to": 5,
+      "s": "right",
+      "e": "left"
+    },
+    {
+      "from": 8,
+      "to": 9,
+      "s": "bottom",
+      "e": "top",
+      "dashed": true
+    },
+    {
+      "from": 9,
+      "to": 10,
+      "s": "bottom",
+      "e": "top",
+      "label": "Bəli",
+      "dashed": true
+    },
+    {
+      "from": 9,
+      "to": 14,
+      "s": "right",
+      "e": "left",
+      "label": "Xeyr",
+      "dashed": true
+    },
+    {
+      "from": 10,
+      "to": 11,
+      "s": "bottom",
+      "e": "top",
+      "dashed": true
+    },
+    {
+      "from": 11,
+      "to": 13,
+      "s": "right",
+      "e": "left",
+      "dashed": true
+    },
+    {
+      "from": 14,
+      "to": 15,
+      "s": "top",
+      "e": "bottom",
+      "dashed": true
+    },
+    {
+      "from": 13,
+      "to": 16,
+      "s": "right",
+      "e": "left",
+      "dashed": true
+    },
+    {
+      "from": 7,
+      "to": 8,
+      "s": "right",
+      "e": "left"
+    },
+    {
+      "from": 8,
+      "to": 12,
+      "s": "right",
+      "e": "left"
+    }
+  ]
+}

@@ -1,0 +1,61 @@
+/* LiveStage (1.8.39): Gemini builds a diagram live, design C */
+.live-stage {
+  position: fixed; left: 16px; top: 64px; bottom: 16px; z-index: 1200;
+  display: flex; flex-direction: column; overflow: hidden;
+  background: var(--surface); border: 1px solid #e6ecf0; border-radius: 12px;
+  box-shadow: 0 18px 48px rgba(16, 38, 54, .18);
+  animation: live-in .18s var(--ease);
+}
+@keyframes live-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+.live-head { flex: none; height: 52px; display: flex; align-items: center; gap: 10px; padding: 0 12px 0 14px; border-bottom: 1px solid #e6ecf0; }
+.live-mark { width: 28px; height: 28px; border-radius: 7px; background: #1a73e8; color: #fff; display: grid; place-items: center; flex: none; }
+.live-mark.sm { width: 22px; height: 22px; border-radius: 6px; }
+.live-title { min-width: 0; display: flex; flex-direction: column; line-height: 1.25; }
+.live-title strong { font-size: 14px; font-weight: 600; color: var(--text-primary); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.live-title span { font-size: 12px; color: var(--text-muted); }
+.live-x { margin-left: auto; width: 30px; height: 30px; border-radius: 6px; border: 1px solid #d6dee5; display: grid; place-items: center; color: #4a6475; background: #fff; }
+.live-x:hover { border-color: var(--primary); color: var(--primary); }
+.live-body { flex: 1; min-height: 0; overflow: auto; position: relative; background: #fff; }
+.live-canvas { position: relative; display: inline-block; min-width: 100%; }
+.live-canvas .node { animation: live-node-in .35s var(--ease) both; }
+@keyframes live-node-in { from { opacity: 0; transform: scale(.92); } to { opacity: 1; transform: none; } }
+.live-wait { height: 100%; display: grid; place-items: center; color: var(--text-muted); font-size: 13px; }
+
+/* the same pointer and name pill as everyone's live cursor, gliding from step to step */
+.live-cursor { position: absolute; left: 0; top: 0; z-index: 50; pointer-events: none; transition: none; }
+.live-fly { z-index: 1360; }
+.live-fly .live-cursor { position: fixed; transition: opacity .3s; }
+.group-head.live-target { box-shadow: 0 0 0 2px #1a73e8; border-radius: 10px; transition: box-shadow .2s; }
+
+.live-bar {
+  flex: none; height: 52px; display: flex; align-items: center; gap: 10px; padding: 0 12px 0 14px;
+  border-top: 1px solid #e6ecf0; font-size: 13px; color: var(--text-primary);
+}
+.live-bar strong { font-weight: 600; }
+.live-count { color: var(--text-muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.live-track { flex: 1; min-width: 60px; height: 4px; border-radius: 2px; background: #eef2f5; overflow: hidden; }
+.live-track i { display: block; height: 100%; background: #1a73e8; border-radius: 2px; transition: width .3s var(--ease); }
+.live-btn {
+  height: 30px; padding: 0 10px; display: inline-flex; align-items: center; gap: 6px; white-space: nowrap;
+  border: 1px solid #d6dee5; border-radius: 6px; background: #fff; color: var(--text-primary); font-size: 12.5px; font-weight: 600;
+}
+.live-btn:hover { border-color: #1a73e8; color: #1a73e8; }
+.live-seg { display: inline-flex; border: 1px solid #d6dee5; border-radius: 6px; overflow: hidden; }
+.live-seg button { height: 28px; padding: 0 9px; font-size: 12.5px; font-weight: 600; color: #4a6475; background: #fff; }
+.live-seg button + button { border-left: 1px solid #d6dee5; }
+.live-seg button.on { background: #e8f0fe; color: #1a73e8; }
+.live-ready { color: #2d7a4f; font-weight: 600; white-space: nowrap; }
+@media (prefers-reduced-motion: reduce) { .live-cursor, .live-canvas .node { transition: none; animation: none; } }
+
+/* (1.8.40) the cursor clicks: a press and a ring, like a person's click */
+.live-fly .live-cursor { animation: live-appear .3s var(--ease) both; }
+@keyframes live-appear { from { opacity: 0; } to { opacity: 1; } }
+.live-cursor.clicking .pr-arrow { transform: scale(.86); transition: transform .12s; }
+.live-click {
+  position: absolute; left: -14px; top: -14px; width: 30px; height: 30px; border-radius: 50%;
+  border: 2px solid #1a73e8; animation: live-ring .45s ease-out forwards; pointer-events: none;
+}
+@keyframes live-ring { from { transform: scale(.3); opacity: 1; } to { transform: scale(1.3); opacity: 0; } }
+[data-sel].live-target, .live-target { outline: 2px solid #1a73e8; outline-offset: 2px; border-radius: 8px; transition: outline-color .2s; }
+/* the motion comes from humanCursor.js, not from a CSS transition */
+.pr-cursor.live-cursor { transition: opacity .3s; }

@@ -797,3 +797,120 @@ body.aip-resizing-win, body.aip-resizing-win * { user-select: none !important; }
 .aip-file .dl { flex: none; color: var(--primary); }
 .aip-sys-text { min-width: 0; flex: 1; }
 .aip-files, .aip-file { max-width: 100%; min-width: 0; }
+
+/* ---------- design B (1.8.32): cards ---------- */
+.aip-mark { width: 30px; height: 30px; border-radius: 8px; }
+.aip-welcome.b { text-align: center; padding: 34px 20px 20px; max-width: 520px; }
+.aip-welcome.b .aip-welcome-mark { width: 46px; height: 46px; border-radius: 12px; margin: 0 auto 12px; }
+.aip-welcome.b h2 { font-size: 19px; margin-bottom: 4px; }
+.aip-welcome.b > p { font-size: 13px; margin-bottom: 18px; }
+.aip-welcome.b .aip-warn { text-align: left; margin-bottom: 14px; }
+.aip-tiles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; text-align: left; }
+.aip-tile {
+  display: flex; flex-direction: column; align-items: flex-start; gap: 3px;
+  padding: 12px 12px 11px; border-radius: 10px;
+  background: var(--surface); border: 1px solid #e6ecf0;
+  transition: border-color .12s, background .12s;
+}
+.aip-tile > svg { color: var(--primary); margin-bottom: 4px; }
+.aip-tile strong { font-size: 13px; font-weight: 600; color: var(--text-primary); }
+.aip-tile em { font-style: normal; font-size: 11.5px; color: var(--text-muted); }
+.aip-tile:hover { border-color: var(--primary-light); background: var(--surface-soft); }
+.aip-welcome.b .aip-tiles { margin-bottom: 18px; }
+.aip-welcome.b .aip-sugg { text-align: left; border-top: 0; }
+.aip-sugg-h {
+  font-size: 11px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase;
+  color: #6b7c8a; padding: 0 4px 6px; border-bottom: 1px solid var(--border);
+}
+
+/* page-by-page progress card */
+.aip-pp {
+  margin-top: 10px; padding: 11px 12px; display: grid; gap: 7px;
+  border: 1px solid #e6ecf0; border-radius: 10px; background: var(--surface);
+}
+.aip-pp-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.aip-pp-head strong { font-size: 13px; font-weight: 600; color: var(--text-primary); }
+.aip-pp-head span { font-size: 12px; color: var(--text-muted); font-variant-numeric: tabular-nums; }
+.aip-pp-bar { height: 4px; border-radius: 2px; background: #eef2f5; overflow: hidden; }
+.aip-pp-bar i { display: block; height: 100%; border-radius: 2px; background: var(--primary); transition: width .3s var(--ease); }
+.aip-pp-row { display: flex; align-items: center; gap: 7px; font-size: 12.5px; }
+.aip-pp-row.ok { color: #2d7a4f; }
+.aip-pp-row.on { color: var(--primary); }
+.aip-pp-row.wait { color: #a9b6bf; }
+.aip-pp-row svg { flex: none; }
+
+/* actions card in the same card look */
+.aip-acts { border: 1px solid #e6ecf0; border-radius: 10px; background: var(--surface); }
+
+/* stop while working: red, so it reads as "stop" */
+.aip-send.stop { background: #c4413a; }
+.aip-send.stop:hover:not(:disabled) { background: #a8342e; }
+
+/* ---------- design C tabs (1.8.33): icon rail on the left ---------- */
+.aip { flex-direction: row; }
+.aip-main { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.aip-chatpane { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+.aip-chatpane.hidden { display: none; }
+.aip-rail {
+  flex: none; width: 48px; display: flex; flex-direction: column; align-items: center; gap: 6px;
+  padding: 10px 0; background: var(--surface); border-right: 1px solid #e6ecf0;
+}
+.aip-rail .aip-mark { width: 30px; height: 30px; }
+.aip-rail-sep { width: 24px; height: 1px; background: #e6ecf0; margin: 4px 0; }
+.aip-rail-btn {
+  width: 32px; height: 32px; border-radius: 7px; display: grid; place-items: center;
+  color: #4a6475; transition: background .12s, color .12s;
+}
+.aip-rail-btn:hover { background: var(--surface-soft); color: var(--text-primary); }
+.aip-rail-btn.on { background: #e8f1f5; color: var(--primary); }
+.aip-rail-bottom { margin-top: auto; display: flex; flex-direction: column; align-items: center; gap: 6px; }
+
+/* an open tab fills the panel */
+.aip-drawer.tab {
+  flex: 1; max-height: none; border-bottom: 0; padding: 14px 14px 18px;
+  display: flex; flex-direction: column; gap: 10px; background: var(--surface-soft);
+}
+.aip-drawer.tab .aip-drawer-head { margin-bottom: 0; }
+
+/* Tarixçə */
+.aip-hist-top { display: flex; gap: 8px; }
+.aip-hist-search { flex: 1; min-width: 0; position: relative; display: block; }
+.aip-hist-search > svg { position: absolute; left: 10px; top: 50%; transform: translateY(-50%); color: var(--text-muted); pointer-events: none; z-index: 1; }
+.aip .aip-hist-search input {
+  width: 100%; height: 32px; padding: 0 10px 0 30px; border-width: 1px; border-style: solid; border-color: #d6dee5;
+  border-radius: 6px; background: var(--surface); font: inherit; font-size: 13px; color: var(--text-primary); outline: none;
+  padding-left: 32px !important;   /* the global field rule sets its own padding with !important */
+}
+.aip .aip-hist-search input:focus { border-color: var(--primary); box-shadow: var(--ring); }
+.aip-hist-new {
+  height: 32px; padding: 0 12px; display: inline-flex; align-items: center; gap: 5px;
+  border-radius: 6px; background: var(--primary); color: #fff; font-size: 13px; font-weight: 600;
+}
+.aip-hist-new:hover { background: var(--primary-hover); }
+.aip-hist-group { display: grid; grid-template-columns: minmax(0, 1fr); gap: 6px; }
+.aip-drawer.tab > * { min-width: 0; }
+.aip-hist-day { font-size: 11px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: #6b7c8a; margin-top: 4px; }
+.aip-hist-card {
+  display: flex; align-items: center; gap: 8px; padding: 9px 10px; cursor: pointer;
+  border: 1px solid #e6ecf0; border-radius: 8px; background: var(--surface);
+  transition: border-color .12s;
+}
+.aip-hist-card:hover { border-color: var(--primary-light); }
+.aip-hist-card.on { border-color: var(--primary); }
+.aip-hist-card .aip-ib { opacity: 0; }
+.aip-hist-card:hover .aip-ib { opacity: 1; }
+
+/* Model və istifadə: numbers and settings as cards */
+.aip-drawer.tab .aip-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin: 0; }
+.aip-drawer.tab .aip-stats > div { background: var(--surface); border: 1px solid #e6ecf0; border-radius: 8px; padding: 10px 12px; }
+.aip-drawer.tab .aip-stats b { font-size: 18px; }
+.aip-drawer.tab .aip-check { background: var(--surface); border: 1px solid #e6ecf0; border-radius: 8px; padding: 10px 12px; margin: 0; }
+.aip-kvs { background: var(--surface); border: 1px solid #e6ecf0; border-radius: 8px; padding: 6px 10px; }
+.aip-drawer.tab .aip-bymodel { margin: 0; background: var(--surface); border: 1px solid #e6ecf0; border-radius: 8px; padding: 8px 10px; }
+.aip-drawer.tab .aip-provs { margin: 0; }
+
+/* Öyrəndikləri: the same card surfaces */
+.aip-drawer.tab .aip-learn-brain, .aip-drawer.tab .aip-learn-rules { background: var(--surface); border: 1px solid #e6ecf0; border-radius: 8px; padding: 10px 12px 10px 28px; margin: 0; }
+.aip-drawer.tab .aip-learn-brain { padding-left: 12px; }
+.aip-drawer.tab .aip-learn-h { margin: 6px 0 0; }
+.aip-drawer.tab .aip-learn-log { background: var(--surface); border: 1px solid #e6ecf0; border-radius: 8px; padding: 8px 10px; max-height: 220px; }

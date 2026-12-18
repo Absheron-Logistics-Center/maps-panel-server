@@ -1,0 +1,120 @@
+{
+  "id": "chat-mxrh1yfz-0",
+  "title": "duzelt yeniden 4 qrupa elave et",
+  "view": "İş axışları",
+  "createdAt": 1797463573625,
+  "createdBy": "developer",
+  "updatedAt": 1797463643305,
+  "updatedBy": "developer",
+  "tokensIn": 0,
+  "tokensOut": 0,
+  "messages": [
+    {
+      "id": "u-mxrh36zv-3",
+      "role": "user",
+      "content": "duzelt yeniden 4 qrupa elave et",
+      "attachments": [
+        {
+          "id": "att-mxrh2u9p-1",
+          "kind": "pdf",
+          "name": "Beynəlxalq yükdaşıma çərçivəsində .pdf",
+          "mime": "application/pdf",
+          "size": 643137,
+          "pageCount": 4,
+          "hash": "ds8x-wkxszg14vttfw",
+          "thumb": "data:image/jpeg;base64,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",
+          "pages": [
+            {
+              "n": 1,
+              "text": "Beynəlxalq daşıma çərçivəsində idxal əməliyyatlarına dair  daxil olmuş müştəri sorğularının emalı və icrasına dair iş axını\n\nMKD\n\nMüştəri\nBD\n\nBDD\n\nİdxal-ixrac əməliyyatlar şöbəsinin\nTarif-qiymətləndirmə bölməsi\n\nSəhifə 1\n\n1.1\n\nSorğunun Cəmiyyətin rəsmi\n\nkommunikasiya vasitələr\n\nüzərindən yaradılması\n\n1.2\n\nSorğunun BD-yə müraciət\n\nedilməklə formalaşdırılması\n\n1.3\n\nSorğunun BDD-yə müraciət\n\nedilməklə formalaşdırılması\n\n2.1\n\nSorğunun emal edilməsi və\n\nəməliyyat zərurəti yarandıqda\n\naidiyyəti üzrə ötürülməsi\n\n2.2\nSorğunun emal edilməsi və\n\nəməliyyat zərurəti yarandıqda\n\naidiyyəti üzrə ötürülməsi\n\n3\n\nSorğunun qəbul edilməsi və\n\nemalı\n\n3.1\n\nProqramda sorğunun qeydiyyata\n\nalınması və unikal identifikasiya\n\nkodun formalaşdırılması\n\n3.2\n\nUnikal kodun müştəriyə təqdim edilməsi və\n\nyükə dair zəruri məlumatların tələb edilməsi\n\n4\n\nZəruri məlumatların təqdim\n\nedilməsi\n\n  Yükün çəkisi və ölçüsü\n\n  Yükün qablaşdırma növü\n\n  Yükün təsnifat kodu\n\n  Yükün təhvil alınacağı ünvan\n\n  Yükün təyinat ünvanı\n\n  Incoterms şərti\n\n  Yükün yüklənmə üçün nəzərdə\ntutulan tarixi\n\n  Yükün təhlükəli hesab edilməsi və\nya xüsusi rejimlə daşınması zərurəti\n\nbarədə məlumat\n\n5\n\nTəqdim olunan məlumatların\n\nproqrama daxil edilməsi\n\n6\n\nMüvafiq meyarlar əsasında uyğun\n\nsubpodratçının bazadan seçilməsi\n\n  Nəqliyyat növü\n\n  Ölkə və istiqamət\n\n  Yükün\nxüsusiyyətləri"
+            },
+            {
+              "n": 2,
+              "text": "Müştəri\n\nBDD\n\nİdxal-ixrac əməliyyatlar şöbəsinin\n\nTarif-qiymətləndirmə bölməsi\n\nSubpodratçı\nHD\nMD\n\nBD\n\nSəhifə 2\n\n7\n\nTəklifin\n\nhazırlanması\n\nMümkün deyil\n\n8\n\nSubpodratçının seçilməsi\n\nvə sorğunun göndərilməsi\n\nMümkündür\n\n9\n\nTəklifin hazırlanması və\n\nBDD-yə göndərilməsi\n\n10\n\nTəklifin\n\nhazırlanması\n\n10.1\n\nMüştəri sorğusu\n\nqüvvədə deyil\n\n10.2\n\nTəklif təqdim edilə\n\nbilmir\n\n11\n\nTəkliflərin müqayisəli\n\ncədvəlinin tərtibi və uyğun\n\ntəklifin seçilməsi\n\nMümkündür\n\n12\n\nMüştəri tələbləri əsasında qiymət\n\ntəklifinin formalaşdırılması və rəsmi\n\nşəkildə təqdim edilməsi\n\n13\nTəklif üzrə\nqərar verir\n\nİmtina\n\nedir\n\nTəklifi qəbul\n\nedir\n\nMövcud\n\nmüştəri\n\nA.1\nMünasibətlərin\nrəsmiləşdirilməsi\n\nməqsədilə\n\nmüraciətin edilməsi\n\nA.2\n\nMüştəri ilə münasibətlərin rəsmiləşdirdilməsi və\n\nbağlanmış müqavilənin MD-yə təqdim edilməsi\n\nA.3\n\nMüqavilə əsasında proqramda müştəri profilinin\n\nformalaşdırılması\n\n14\n\nSorğunun icra üçün\n\nƏməliyyatlar bölməsinə\n\nyönəldirilməsi\n\nYeni\n\nmüştəri\n\nMümkün\n\ndeyil\n\n13.1\n\nİmtinanın səbəblərini müştəridən\n\ndəqiqləşdirilməsi"
+            },
+            {
+              "n": 3,
+              "text": "BDD\nİdxal-ixrac əməliyyatlar şöbəsinin\n\nƏməliyyatlar bölməsi\n\nSubpodratçı\n\nMüştəri\n\nBDD\nTəhlil və hesabatlıq\n\nşöbəsi\n\nSəhifə 3\n\n15\n\nProsesin icrasına dair\nmüştəriyə təsdiqedici\nməlumatların göndərilməsi və\nzəruri məlumatların tələb\n\nedilməsi\n\n17\nSubpodratçıya zəruri məlumatların\n\ntəqdim edilməsi / subpodratçı ilə müştəri\n\narasında koordinasiyanın təşkil edilməsi\n\n18\n\nYükün təhvil alma vaxtına\n\ndair məlumatın BDD-yə\n\ntəqdim edilməsi\n\n19\n\nYükün faktiki təhvil alınması\n\nbarədə BDD-nin\n\nməlumatlandırılması\n\n  Yükü göndərən\nbarədə məlumatlar\n\n  Təhlükəli yük olduqda,\ntəhlükəli yük\n\nbəyannaməsi\n\n  Yükə dair əlavə\nməlumatlar\n\n16\n\nZəruri məlumatların\n\ntəqdim edilməsi\n\n20\n\nYükün təyinat məntəqəsinə\n\nyola düşməsi barədə BDD-\n\nnin məlumatlandırılması\n\nB.1\n\nGömrük\n\nrəsmiləşdirilməsi\n\nCəmiyyət\n\ntərəfindən\n\nedilir?\n\nB.1.1\n\nQısa idxal bəyannaməsinin\n\nhazırlanmasına nəzarət\n\n(quru yolla gəldikdə)\n\nBəli\n\nXeyr\n\nB.1.2\n\nQısa idxal bəyannaməsinin\n\nmüştəridən tələb edilməsi\n\n(quru yolla gəldikdə)\n\nB.1.2.1\n\nQısa idxal bəyannaməsinin\n\ntərtib edilməsi\n\nB.1.1.1\n\nQısa idxal\n\nbəyannaməsinin\n\nhazırlanması\n\nB.1.1.2\n\nYük çatdıqdan sonra\n\ngömrük\n\nrəsmiləşdirilməsi"
+            },
+            {
+              "n": 4,
+              "text": "BDD\nİdxal-ixrac əməliyyatlar şöbəsinin\n\nƏməliyyatlar bölməsi\n\nSubpodratçı\n\nMüştəri\n\nBDD\nTəhlil və hesabatlıq\n\nşöbəsi\n\nMD\n\nSəhifə 4\n\n21\n\nYükün təyinat məntəqəsinə\n\nçatmağı haqqında BDD-nin\n\nməlumatlandırılması\n\n24\n\nMüştəriyə zəruri sənədlərin\ntərtib edilməsi məqsədilə\nproqramda sorğunun\nformalaşdırılması\n\n22\n\nYükün təyinat məntəqəsinə\n\nçatması barədə müştərinin\n\nməlumatlandırılması\n\nC.1\n\nNəqliyyat qayiməsinin imzalanması\n\nməqsədilə müştəriyə təqdim\n\nedilməsi və imzalanmış sənədin\n\nBDD-yə təqdim edilməsi\n\nC.2\n\nYol qayiməsinin imzalanması\n\nİstisna\n\nhal?\nXeyr\n\nBəli\n\n(FCL, Orta dəhliz olduqda)\n\n23\n\nDaşınma zamanı\n\nyük zərər görüb?\n\n23.1\nİnsidentin aradan\nqaldırılmasına dair\n\nzəruri tədbirlərin\n\nhəyata keçirilməsi\n\nXeyr\n\nBəli\n\n25\nHesab-fakturanın və təhvil-təslim\naktının proqramda tərtib edilməsi,\nzəruri hallarda isə elektron qaimə-\n\nfakturanın hazırlanması\n\n26\n\nÖdənişin həyata keçirilməsi\n\nüçün zəruri sənədlərin\n\nmüştəriyə təqdim edilməsi\n\n27\n\nHesab-faktura əsasında ödənişin\n\nhəyata keçirilməsi və ödəniş\n\ntapşırığının BDD-yə təqdim edilməsi\n\n28\n\nSubpodratçıya müqavilə şərtlərinə\nuyğun olaraq ödənişin icra edilməsi\nməqsədilə «1C» proqramında\nsifarişin yaradılması\n\n29\n\nSubpodratçıya ödənişin\n\nedilməsi"
+            }
+          ],
+          "stale": true
+        }
+      ],
+      "at": 1797506716459
+    },
+    {
+      "id": "a-mxrh36zw-4",
+      "role": "assistant",
+      "content": "",
+      "thought": "",
+      "failovers": [],
+      "at": 1797506716460,
+      "status": "Diaqram oxunur: 4.1 Daxili daşıma prosesi",
+      "reads": [
+        {
+          "id": 38,
+          "no": "12.1",
+          "title": "Büdcə planlama və icrasına nəzarət proses axışı"
+        },
+        {
+          "id": 114,
+          "no": "12.2",
+          "title": "Büdcə icrasinin monitorinqi̇ və kənarlaşmalarin təhlili̇"
+        },
+        {
+          "id": 115,
+          "no": "12.3",
+          "title": "MALİYYƏ PROQNOZLAŞDIRILMASI VƏ PUL AXINININ TƏHLİLİ"
+        },
+        {
+          "id": 116,
+          "no": "12.4",
+          "title": "DÖVRİ İDARƏETMƏ HESABATLARININ VƏ MALİYYƏ KPI-LARININ HAZIRLANMASI"
+        },
+        {
+          "id": 117,
+          "no": "12.5",
+          "title": "MALİYYƏ VƏ BİZNES TƏHLİLLƏRİNİN APARILMASI"
+        },
+        {
+          "id": 118,
+          "no": "12.6",
+          "title": "DEBİTOR VƏ KREDİTOR BORCLARININ MALİYYƏ TƏHLİLİ"
+        },
+        {
+          "id": 119,
+          "no": "12.7",
+          "title": "ƏMƏLİYYAT VƏ XİDMƏT GƏLİRLƏRİNİN TAMLIĞININ VƏ TARİFLƏRƏ UYĞUNLUĞUNUN YOXLANILMASI"
+        },
+        {
+          "id": 120,
+          "no": "12.8",
+          "title": "TÖRƏMƏ MÜƏSSİSƏLƏRİN MALİYYƏ HESABATLARININ KONSOLİDASİYASI VƏ TƏHLİLİ"
+        },
+        {
+          "id": 11,
+          "no": "17.1",
+          "title": "Satınalmaların idarə edilməsinə dair iş axını"
+        },
+        {
+          "id": 32,
+          "no": "17.2",
+          "title": "Daxili anbar idarəetməsi prosesi"
+        },
+        {
+          "id": 21,
+          "no": "4.1",
+          "title": "Daxili daşıma prosesi"
+        }
+      ],
+      "progress": {
+        "phase": "read"
+      },
+      "stopped": true
+    }
+  ]
+}

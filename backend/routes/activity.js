@@ -4,13 +4,18 @@
 //                                       the panel (tab in front, moved or typed in the
 //                                       last 5 minutes). One minute of screen time.
 //   POST /api/activity/logout           "Çıxış" pressed
-//   GET  /api/activity?days=7           developer: everything in the last N days
+//   (own server) routes/presence.js writes "open" when a person opens the panel (first tab)
+//   and "close" when their last tab has been closed for 90 s
+//   GET  /api/activity?days=7           developer: everything in the last N days (+ server clock check)
+//   POST /api/activity/repair {hours, apply}  developer: fix records written by a wrong server clock
 //
 // Logins are written by routes/auth.js (logActivity). One small JSON per person per
 // day: data/activity/<YYYY-MM-DD>__<username>.json (Baku time), so two people never write
 // the same document. The developer is never recorded.
 import { Router } from 'express';
 import { getFile, putFile, listJson } from '../services/store.js';
+import { clockInfo, clockOffset } from '../services/clock.js';
+import { repairActivity } from '../services/activityRepair.js';
 
 const router = Router();
 const requireDev = (req, res, next) => (req.user?.dev ? next() : res.status(403).json({ error: 'Yalnız developer' }));
@@ -112,8 +117,20 @@ router.get('/', requireDev, async (req, res) => {
       p.days.push({ date: d.date, minutes: d.minutes || 0, pages: d.pages || {}, sessions: d.sessions || [], events: d.events || [] });
     }
     for (const p of people.values()) p.days.sort((a, b) => a.date.localeCompare(b.date));
-    res.json({ from, to: bakuDate(), days, people: [...people.values()] });
+    res.json({ from, to: bakuDate(), days, people: [...people.values()], clock: clockInfo() });
   } catch (e) { res.status(500).json({ error: e.message }); }
+});
+
+/**
+ * POST /api/activity/repair {hours?, apply?}  developer: move the records written while the
+ * server clock was wrong. hours defaults to the measured clock error. apply=false: only preview.
+ */
+router.post('/repair', requireDev, async (req, res) => {
+  try {
+    const h = Number(req.body?.hours);
+    const shift = Number.isFinite(h) && h !== 0 ? Math.round(h * 3600000) : clockOffset();
+    res.json(await repairActivity({ shift, apply: req.body?.apply === true }));
+  } catch (e) { res.status(e.status || 500).json({ error: e.message }); }
 });
 
 export default router;

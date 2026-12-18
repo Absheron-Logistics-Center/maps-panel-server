@@ -9,7 +9,9 @@
 export const SHAPES = [
   'pill', 'rect', 'diamond', 'parallelogram',
   'subprocess', 'manualinput', 'document', 'preparation', 'delay', 'trapezoid',
-  'triangledown', 'roundright'
+  'triangledown', 'roundright',
+  // 1.8.25: nine shapes from Visio's flowchart stencils (shapes/newShapes.js)
+  'circle', 'offpage', 'database', 'documents', 'display', 'looplimit', 'annotation', 'extract', 'storage'
 ];
 export const STYLES = ['solid', 'stroke', 'dashed'];
 
@@ -17,7 +19,8 @@ export const STYLES = ['solid', 'stroke', 'dashed'];
 // DiagramCanvas.jsx) instead of a plain CSS-box (border-radius etc).
 // diamond/parallelogram were the original two; preparation, manualinput,
 // document, trapezoid and triangledown reuse the same overlay mechanism.
-export const SVG_SHAPES = ['diamond', 'parallelogram', 'preparation', 'manualinput', 'document', 'trapezoid', 'triangledown'];
+export const SVG_SHAPES = ['diamond', 'parallelogram', 'preparation', 'manualinput', 'document', 'trapezoid', 'triangledown',
+  'circle', 'offpage', 'database', 'documents', 'display', 'looplimit', 'annotation', 'extract', 'storage'];
 
 export const SHAPE_LABEL = {
   pill: 'Başlıq',
@@ -32,6 +35,15 @@ export const SHAPE_LABEL = {
   trapezoid: 'Trapesiya',
   triangledown: 'Birləşdirmə',
   roundright: 'Gecikmə',
+  circle: 'Dairə (istinad)',
+  offpage: 'Başqa səhifəyə',
+  database: 'Verilənlər bazası',
+  documents: 'Çoxlu sənəd',
+  display: 'Ekran',
+  looplimit: 'Dövr həddi',
+  annotation: 'Qeyd mötərizəsi',
+  extract: 'Çıxarış',
+  storage: 'Daxili yaddaş',
 };
 
 export const STYLE_LABEL = {
@@ -55,6 +67,8 @@ export function nodeView(node) {
 
   if (!SHAPES.includes(shape)) shape = 'rect';
   if (!STYLES.includes(style)) style = 'solid';
+  // the note bracket is only a line, so it is never filled
+  if (shape === 'annotation' && style === 'solid') style = 'stroke';
   return { shape, style };
 }
 
@@ -72,6 +86,15 @@ export function nodeDefaults(shape) {
     case 'trapezoid': return { w: 210, h: 80 };
     case 'triangledown': return { w: 180, h: 130 };
     case 'roundright': return { w: 210, h: 60 };
+    case 'circle': return { w: 110, h: 110 };
+    case 'offpage': return { w: 150, h: 110 };
+    case 'database': return { w: 170, h: 110 };
+    case 'documents': return { w: 210, h: 95 };
+    case 'display': return { w: 210, h: 75 };
+    case 'looplimit': return { w: 200, h: 75 };
+    case 'annotation': return { w: 200, h: 70 };
+    case 'extract': return { w: 180, h: 130 };
+    case 'storage': return { w: 200, h: 85 };
     default: return { w: 200, h: 70 };
   }
 }

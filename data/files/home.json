@@ -36,6 +36,11 @@
       "parentId": null
     },
     {
+      "id": 24,
+      "name": "İnfrastruktur şöbəsi",
+      "parentId": null
+    },
+    {
       "id": 8,
       "name": "Keyfiyyətə nəzarət və SƏTƏM şöbəsi",
       "parentId": null
@@ -109,11 +114,6 @@
       "id": 22,
       "name": "XİAN Absheron",
       "parentId": null
-    },
-    {
-      "id": 23,
-      "name": "İnfrastruktur şöbəsi",
-      "parentId": null
     }
   ],
   "pdfs": [
@@ -124,7 +124,8 @@
       "filename": "ALM Servis xidməti.pdf",
       "size": 3278401,
       "groupId": 1,
-      "uploadedAt": "2026-09-09T08:38:42.855Z"
+      "uploadedAt": "2026-09-09T08:38:42.855Z",
+      "status": "Planlaşdırılır"
     },
     {
       "id": 143,

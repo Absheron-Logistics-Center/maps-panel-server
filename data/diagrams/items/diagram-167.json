@@ -1,0 +1,937 @@
+{
+  "id": 167,
+  "title": "TTN-02 | Planlı (dövri) təmir işlərinin idarə edilməsi",
+  "subtitle": "TTN-02",
+  "width": 8450,
+  "height": 1100,
+  "lanes": [
+    {
+      "id": "lane-1797424769929-0",
+      "label": "Təmir və texnikaya nəzarət şöbəsinin müdiri",
+      "y": 20,
+      "h": 430
+    },
+    {
+      "id": "lane-1797424769929-1",
+      "label": "Təmir sahəsinin ustası",
+      "y": 450,
+      "h": 290
+    },
+    {
+      "id": "lane-1797424769929-2",
+      "label": "Təchizat şöbəsinin məsul əməkdaşı",
+      "y": 740,
+      "h": 160
+    },
+    {
+      "id": "lane-1797424769929-3",
+      "label": "Texnika operatoru",
+      "y": 900,
+      "h": 160
+    }
+  ],
+  "nodes": [
+    {
+      "id": 1,
+      "type": "pill",
+      "style": "solid",
+      "x": 110,
+      "y": 120,
+      "laneId": "lane-1797424769929-0",
+      "w": 260,
+      "h": 90,
+      "text": "Texnikaların gündəlik motosaat göstəricilərini UDEPAS-a daxil edir.",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 2,
+      "type": "rect",
+      "style": "solid",
+      "x": 460,
+      "y": 125,
+      "laneId": "lane-1797424769929-0",
+      "w": 240,
+      "h": 80,
+      "text": "250–300 moto saata çatan texnikaları planlı təmir üçün müəyyən edir.",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 3,
+      "type": "rect",
+      "style": "solid",
+      "x": 790,
+      "y": 125,
+      "laneId": "lane-1797424769929-0",
+      "w": 240,
+      "h": 80,
+      "text": "Planlı təmirə çağırılan texnika barədə aidiyyəti struktur rəhbərinə məlumat verir.",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 4,
+      "type": "rect",
+      "style": "solid",
+      "x": 1120,
+      "y": 125,
+      "laneId": "lane-1797424769929-0",
+      "w": 240,
+      "h": 80,
+      "text": "Texnikanın təmir sahəsinə gətirilmə vaxtını struktur rəhbəri ilə razılaşdırır.",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 5,
+      "type": "rect",
+      "style": "solid",
+      "x": 1450,
+      "y": 130,
+      "laneId": "lane-1797424769929-0",
+      "w": 240,
+      "h": 70,
+      "text": "Texnikaya uyğun dövri texniki xidmət işlərini müəyyən edir.",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 6,
+      "type": "rect",
+      "style": "solid",
+      "x": 1780,
+      "y": 490,
+      "laneId": "lane-1797424769929-1",
+      "w": 240,
+      "h": 80,
+      "text": "Təmir üçün yağ, ehtiyat hissəsi və material siyahısını hazırlayır.",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 7,
+      "type": "rect",
+      "style": "solid",
+      "x": 2110,
+      "y": 490,
+      "laneId": "lane-1797424769929-1",
+      "w": 240,
+      "h": 80,
+      "text": "Materialların anbar qalığını Daxili anbar bölməsinin müdiri ilə dəqiqləşdirir.",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 8,
+      "type": "diamond",
+      "style": "solid",
+      "x": 2440,
+      "y": 60,
+      "laneId": "lane-1797424769929-0",
+      "w": 160,
+      "h": 210,
+      "text": "Anbarda çatışmayan ehtiyat hissəsi və ya material varmı?",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 9,
+      "type": "rect",
+      "style": "solid",
+      "x": 2690,
+      "y": 330,
+      "laneId": "lane-1797424769929-0",
+      "w": 240,
+      "h": 80,
+      "text": "Çatışmayan ehtiyat hissələri üçün satınalma sifarişi hazırlayır.",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 10,
+      "type": "rect",
+      "style": "solid",
+      "x": 3020,
+      "y": 780,
+      "laneId": "lane-1797424769929-2",
+      "w": 240,
+      "h": 80,
+      "text": "Sifariş üzrə alışı Satınalma proseduruna uyğun təmin edir.",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 11,
+      "type": "rect",
+      "style": "solid",
+      "x": 3350,
+      "y": 125,
+      "laneId": "lane-1797424769929-0",
+      "w": 240,
+      "h": 80,
+      "text": "Lazımi ehtiyat hissələri və materialların hazır olduğunu yoxlayır.",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 12,
+      "type": "rect",
+      "style": "solid",
+      "x": 3680,
+      "y": 940,
+      "laneId": "lane-1797424769929-3",
+      "w": 240,
+      "h": 80,
+      "text": "Razılaşdırılmış vaxtda texnikanı təmir sahəsinə gətirir.",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 13,
+      "type": "rect",
+      "style": "solid",
+      "x": 4010,
+      "y": 495,
+      "laneId": "lane-1797424769929-1",
+      "w": 240,
+      "h": 70,
+      "text": "Texnikaya ilkin baxış keçirir və xidmət işlərini dəqiqləşdirir.",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 14,
+      "type": "rect",
+      "style": "stroke",
+      "x": 4340,
+      "y": 630,
+      "laneId": "lane-1797424769929-1",
+      "w": 260,
+      "h": 70,
+      "text": "Əlavə nasazlıq aşkar edərsə, şöbə müdirinə məlumat verir.",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 15,
+      "type": "rect",
+      "style": "solid",
+      "x": 4690,
+      "y": 495,
+      "laneId": "lane-1797424769929-1",
+      "w": 240,
+      "h": 70,
+      "text": "Planlı təmir materialları üçün anbar sifariş blankını doldurur.",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 16,
+      "type": "rect",
+      "style": "solid",
+      "x": 5020,
+      "y": 130,
+      "laneId": "lane-1797424769929-0",
+      "w": 240,
+      "h": 70,
+      "text": "Anbar sifariş blankını yoxlayır və imzası ilə təsdiqləyir.",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 17,
+      "type": "rect",
+      "style": "solid",
+      "x": 5350,
+      "y": 490,
+      "laneId": "lane-1797424769929-1",
+      "w": 240,
+      "h": 80,
+      "text": "Təsdiqlənmiş blankla ehtiyat hissələrini Daxili anbardan təhvil alır.",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 18,
+      "type": "rect",
+      "style": "solid",
+      "x": 5680,
+      "y": 495,
+      "laneId": "lane-1797424769929-1",
+      "w": 240,
+      "h": 70,
+      "text": "Texnikanın dövri texniki xidmət işlərini icra edir.",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 19,
+      "type": "rect",
+      "style": "solid",
+      "x": 6010,
+      "y": 495,
+      "laneId": "lane-1797424769929-1",
+      "w": 240,
+      "h": 70,
+      "text": "Planlı texniki xidmət işlərini tamamlayır.",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 20,
+      "type": "rect",
+      "style": "solid",
+      "x": 6340,
+      "y": 495,
+      "laneId": "lane-1797424769929-1",
+      "w": 240,
+      "h": 70,
+      "text": "Görülən işləri və texnikanın işlək vəziyyətini yoxlayır.",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 21,
+      "type": "rect",
+      "style": "solid",
+      "x": 6670,
+      "y": 125,
+      "laneId": "lane-1797424769929-0",
+      "w": 240,
+      "h": 80,
+      "text": "İstifadə olunmuş ehtiyat hissələrini UDEPAS-da qeydə alır.",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 22,
+      "type": "rect",
+      "style": "solid",
+      "x": 7000,
+      "y": 125,
+      "laneId": "lane-1797424769929-0",
+      "w": 240,
+      "h": 80,
+      "text": "Material silinməsini operator, anbar müdiri və Baş mexaniklə birlikdə imzalayır.",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 23,
+      "type": "rect",
+      "style": "solid",
+      "x": 7330,
+      "y": 130,
+      "laneId": "lane-1797424769929-0",
+      "w": 240,
+      "h": 70,
+      "text": "Planlı təmirin bitdiyini aidiyyəti struktur rəhbərinə bildirir.",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 24,
+      "type": "rect",
+      "style": "solid",
+      "x": 7660,
+      "y": 130,
+      "laneId": "lane-1797424769929-0",
+      "w": 240,
+      "h": 70,
+      "text": "Texnikanı operatora təhvil verir və istismara qaytarır.",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 25,
+      "type": "pill",
+      "style": "stroke",
+      "x": 7990,
+      "y": 120,
+      "laneId": "lane-1797424769929-0",
+      "w": 260,
+      "h": 90,
+      "text": "Növbəti dövri texniki xidmət üçün motosaat izlənməsini davam etdirir.",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    }
+  ],
+  "edges": [
+    {
+      "from": 1,
+      "to": 2,
+      "s": "right",
+      "e": "left",
+      "dashed": false,
+      "via": [
+        {
+          "x": 388,
+          "y": 165
+        },
+        {
+          "x": 442,
+          "y": 165
+        }
+      ],
+      "viaFor": "110,120,260,90|460,125,240,80|right|left"
+    },
+    {
+      "from": 2,
+      "to": 3,
+      "s": "right",
+      "e": "left",
+      "dashed": false,
+      "via": [
+        {
+          "x": 718,
+          "y": 165
+        },
+        {
+          "x": 772,
+          "y": 165
+        }
+      ],
+      "viaFor": "460,125,240,80|790,125,240,80|right|left"
+    },
+    {
+      "from": 3,
+      "to": 4,
+      "s": "right",
+      "e": "left",
+      "dashed": false,
+      "via": [
+        {
+          "x": 1048,
+          "y": 165
+        },
+        {
+          "x": 1102,
+          "y": 165
+        }
+      ],
+      "viaFor": "790,125,240,80|1120,125,240,80|right|left"
+    },
+    {
+      "from": 4,
+      "to": 5,
+      "s": "right",
+      "e": "left",
+      "dashed": false,
+      "via": [
+        {
+          "x": 1378,
+          "y": 165
+        },
+        {
+          "x": 1432,
+          "y": 165
+        }
+      ],
+      "viaFor": "1120,125,240,80|1450,130,240,70|right|left"
+    },
+    {
+      "from": 5,
+      "to": 6,
+      "s": "right",
+      "e": "left",
+      "dashed": false,
+      "via": [
+        {
+          "x": 1708,
+          "y": 165
+        },
+        {
+          "x": 1762,
+          "y": 165
+        },
+        {
+          "x": 1762,
+          "y": 530
+        }
+      ],
+      "viaFor": "1450,130,240,70|1780,490,240,80|right|left"
+    },
+    {
+      "from": 6,
+      "to": 7,
+      "s": "right",
+      "e": "left",
+      "dashed": false,
+      "via": [
+        {
+          "x": 2038,
+          "y": 530
+        },
+        {
+          "x": 2092,
+          "y": 530
+        }
+      ],
+      "viaFor": "1780,490,240,80|2110,490,240,80|right|left"
+    },
+    {
+      "from": 7,
+      "to": 8,
+      "s": "right",
+      "e": "left",
+      "dashed": false,
+      "via": [
+        {
+          "x": 2368,
+          "y": 530
+        },
+        {
+          "x": 2425,
+          "y": 530
+        },
+        {
+          "x": 2425,
+          "y": 165
+        }
+      ],
+      "viaFor": "2110,490,240,80|2440,60,160,210|right|left"
+    },
+    {
+      "from": 8,
+      "to": 9,
+      "s": "bottom",
+      "e": "left",
+      "dashed": false,
+      "via": [
+        {
+          "x": 2520,
+          "y": 284
+        },
+        {
+          "x": 2520,
+          "y": 370
+        },
+        {
+          "x": 2672,
+          "y": 370
+        }
+      ],
+      "viaFor": "2440,60,160,210|2690,330,240,80|bottom|left",
+      "label": "Bəli"
+    },
+    {
+      "from": 9,
+      "to": 10,
+      "s": "right",
+      "e": "left",
+      "dashed": false,
+      "via": [
+        {
+          "x": 2948,
+          "y": 370
+        },
+        {
+          "x": 3002,
+          "y": 370
+        },
+        {
+          "x": 3002,
+          "y": 820
+        }
+      ],
+      "viaFor": "2690,330,240,80|3020,780,240,80|right|left"
+    },
+    {
+      "from": 10,
+      "to": 11,
+      "s": "right",
+      "e": "bottom",
+      "dashed": false,
+      "via": [
+        {
+          "x": 3278,
+          "y": 820
+        },
+        {
+          "x": 3470,
+          "y": 820
+        },
+        {
+          "x": 3470,
+          "y": 223
+        }
+      ],
+      "viaFor": "3020,780,240,80|3350,125,240,80|right|bottom"
+    },
+    {
+      "from": 8,
+      "to": 11,
+      "s": "right",
+      "e": "left",
+      "dashed": false,
+      "via": [
+        {
+          "x": 2615,
+          "y": 165
+        },
+        {
+          "x": 3332,
+          "y": 165
+        }
+      ],
+      "viaFor": "2440,60,160,210|3350,125,240,80|right|left",
+      "label": "Xeyr"
+    },
+    {
+      "from": 11,
+      "to": 12,
+      "s": "right",
+      "e": "left",
+      "dashed": false,
+      "via": [
+        {
+          "x": 3608,
+          "y": 165
+        },
+        {
+          "x": 3662,
+          "y": 165
+        },
+        {
+          "x": 3662,
+          "y": 980
+        }
+      ],
+      "viaFor": "3350,125,240,80|3680,940,240,80|right|left"
+    },
+    {
+      "from": 12,
+      "to": 13,
+      "s": "right",
+      "e": "left",
+      "dashed": false,
+      "via": [
+        {
+          "x": 3938,
+          "y": 980
+        },
+        {
+          "x": 3992,
+          "y": 980
+        },
+        {
+          "x": 3992,
+          "y": 530
+        }
+      ],
+      "viaFor": "3680,940,240,80|4010,495,240,70|right|left"
+    },
+    {
+      "from": 13,
+      "to": 14,
+      "s": "right",
+      "e": "left",
+      "dashed": false,
+      "via": [
+        {
+          "x": 4268,
+          "y": 530
+        },
+        {
+          "x": 4322,
+          "y": 530
+        },
+        {
+          "x": 4322,
+          "y": 665
+        }
+      ],
+      "viaFor": "4010,495,240,70|4340,630,260,70|right|left"
+    },
+    {
+      "from": 14,
+      "to": 15,
+      "s": "right",
+      "e": "left",
+      "dashed": false,
+      "via": [
+        {
+          "x": 4618,
+          "y": 665
+        },
+        {
+          "x": 4672,
+          "y": 665
+        },
+        {
+          "x": 4672,
+          "y": 530
+        }
+      ],
+      "viaFor": "4340,630,260,70|4690,495,240,70|right|left"
+    },
+    {
+      "from": 15,
+      "to": 16,
+      "s": "right",
+      "e": "left",
+      "dashed": false,
+      "via": [
+        {
+          "x": 4948,
+          "y": 530
+        },
+        {
+          "x": 5002,
+          "y": 530
+        },
+        {
+          "x": 5002,
+          "y": 165
+        }
+      ],
+      "viaFor": "4690,495,240,70|5020,130,240,70|right|left"
+    },
+    {
+      "from": 16,
+      "to": 17,
+      "s": "right",
+      "e": "left",
+      "dashed": false,
+      "via": [
+        {
+          "x": 5278,
+          "y": 165
+        },
+        {
+          "x": 5332,
+          "y": 165
+        },
+        {
+          "x": 5332,
+          "y": 530
+        }
+      ],
+      "viaFor": "5020,130,240,70|5350,490,240,80|right|left"
+    },
+    {
+      "from": 17,
+      "to": 18,
+      "s": "right",
+      "e": "left",
+      "dashed": false,
+      "via": [
+        {
+          "x": 5608,
+          "y": 530
+        },
+        {
+          "x": 5662,
+          "y": 530
+        }
+      ],
+      "viaFor": "5350,490,240,80|5680,495,240,70|right|left"
+    },
+    {
+      "from": 18,
+      "to": 19,
+      "s": "right",
+      "e": "left",
+      "dashed": false,
+      "via": [
+        {
+          "x": 5938,
+          "y": 530
+        },
+        {
+          "x": 5992,
+          "y": 530
+        }
+      ],
+      "viaFor": "5680,495,240,70|6010,495,240,70|right|left"
+    },
+    {
+      "from": 19,
+      "to": 20,
+      "s": "right",
+      "e": "left",
+      "dashed": false,
+      "via": [
+        {
+          "x": 6268,
+          "y": 530
+        },
+        {
+          "x": 6322,
+          "y": 530
+        }
+      ],
+      "viaFor": "6010,495,240,70|6340,495,240,70|right|left"
+    },
+    {
+      "from": 20,
+      "to": 21,
+      "s": "right",
+      "e": "left",
+      "dashed": false,
+      "via": [
+        {
+          "x": 6598,
+          "y": 530
+        },
+        {
+          "x": 6652,
+          "y": 530
+        },
+        {
+          "x": 6652,
+          "y": 165
+        }
+      ],
+      "viaFor": "6340,495,240,70|6670,125,240,80|right|left"
+    },
+    {
+      "from": 21,
+      "to": 22,
+      "s": "right",
+      "e": "left",
+      "dashed": false,
+      "via": [
+        {
+          "x": 6928,
+          "y": 165
+        },
+        {
+          "x": 6982,
+          "y": 165
+        }
+      ],
+      "viaFor": "6670,125,240,80|7000,125,240,80|right|left"
+    },
+    {
+      "from": 22,
+      "to": 23,
+      "s": "right",
+      "e": "left",
+      "dashed": false,
+      "via": [
+        {
+          "x": 7258,
+          "y": 165
+        },
+        {
+          "x": 7312,
+          "y": 165
+        }
+      ],
+      "viaFor": "7000,125,240,80|7330,130,240,70|right|left"
+    },
+    {
+      "from": 23,
+      "to": 24,
+      "s": "right",
+      "e": "left",
+      "dashed": false,
+      "via": [
+        {
+          "x": 7588,
+          "y": 165
+        },
+        {
+          "x": 7642,
+          "y": 165
+        }
+      ],
+      "viaFor": "7330,130,240,70|7660,130,240,70|right|left"
+    },
+    {
+      "from": 24,
+      "to": 25,
+      "s": "right",
+      "e": "left",
+      "dashed": false,
+      "via": [
+        {
+          "x": 7918,
+          "y": 165
+        },
+        {
+          "x": 7972,
+          "y": 165
+        }
+      ],
+      "viaFor": "7660,130,240,70|7990,120,260,90|right|left"
+    }
+  ]
+}

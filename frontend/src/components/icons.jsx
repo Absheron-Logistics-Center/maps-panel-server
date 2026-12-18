@@ -65,5 +65,6 @@ export {
   RefreshCw,
   MessageCircleQuestion,
   Ban,
-  ExternalLink
+  ExternalLink,
+  Minus
 } from 'lucide-react';

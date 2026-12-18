@@ -12,13 +12,16 @@ import {
 import { SHAPES, STYLES, SHAPE_LABEL, STYLE_LABEL, nodeView, nodeDefaults } from './nodeStyle.js';
 import { IconPicker, Icon } from './iconLibrary.jsx';
 import PopupEditor from './PopupEditor.jsx';
-import { ColorField } from './AdminPanel.jsx';
+import { SwatchGroup } from './AdminPanel.jsx';
+import ShapeTile from './shapes/ShapeTile.jsx';
+import './sidePanel/menus.css';
 import { repackLanes } from './laneRepack.js';
 import { autoNodeHeight } from './nodeMeasure.js';
 import { useLabels } from '../labels/LabelsContext.jsx';
 
 const MENU_W = 230;
-const FLYOUT_W = 400;
+const FLYOUT_W = 340;
+const FLYOUT_MAX_H = 460;
 const MARGIN = 10;
 
 function clampMenuPos(anchorRect) {
@@ -52,7 +55,9 @@ function MenuItem({ pid, icon, label, danger, action, openItem, setOpenItem, sid
       if (!btnRef.current || !flyoutRef.current) return;
       const vw = window.innerWidth, vh = window.innerHeight;
       const btnRect = btnRef.current.getBoundingClientRect();
-      const fh = Math.min(flyoutRef.current.scrollHeight, vh - MARGIN * 2);
+      // (1.8.37) no taller than FLYOUT_MAX_H: a long menu (all the shapes) scrolls inside itself
+      const maxH = Math.min(FLYOUT_MAX_H, vh - MARGIN * 2);
+      const fh = Math.min(flyoutRef.current.scrollHeight, maxH);
 
       let left = side === 'right' ? btnRect.right + 6 : btnRect.left - FLYOUT_W - 6;
       left = Math.max(MARGIN, Math.min(left, vw - FLYOUT_W - MARGIN));
@@ -60,7 +65,7 @@ function MenuItem({ pid, icon, label, danger, action, openItem, setOpenItem, sid
       let top = btnRect.top - 6;
       top = Math.max(MARGIN, Math.min(top, vh - MARGIN - fh));
 
-      setFlyoutPos({ left, top, maxHeight: vh - MARGIN * 2 });
+      setFlyoutPos({ left, top, maxHeight: maxH });
     }
 
     place();
@@ -357,8 +362,10 @@ function EdgeMenu({ index, process, updateProcess, openItem, setOpenItem, side, 
           <input type="checkbox" checked={!!edge.dashed} onChange={e => patch({ dashed: e.target.checked })} />
           <span>Kəsik xətt</span>
         </label>
-        <ColorField label="Ox rəngi" value={edge.color || ''}
-          onChange={v => patch({ color: v })} onClear={() => patch({ color: '' })} />
+        <div className="sm-flush">
+          <SwatchGroup label="Ox rəngi" value={edge.color || ''}
+            onPick={v => patch({ color: v })} onStd={() => patch({ color: '' })} />
+        </div>
       </MenuItem>
       <MenuItem pid="edge-del" icon={<Trash2 size={14} />} label={t('nodemenu.delete', 'Sil')} danger action={del} />
     </>
@@ -451,14 +458,8 @@ function NodeMenu({ node, process, updateProcess, openItem, setOpenItem, side, o
           <Icon name={node.icon || 'Square'} size={15} /> Node #{node.id}
           <span className={`type-badge ${shape} s-${style}`}>{t(`shape.${shape}`, SHAPE_LABEL[shape])} · {t(`style.${style}`, STYLE_LABEL[style])}</span>
         </h4>
-        <div className="field-row two">
+        <div className="field-row col">
           <div><label>ID</label><input defaultValue={node.id} onBlur={e => changeId(e.target.value)} /></div>
-          <div>
-            <label>Forma</label>
-            <select value={shape} onChange={e => setShapeStyle(e.target.value, style)}>
-              {SHAPES.map(s => <option key={s} value={s}>{t(`shape.${s}`, SHAPE_LABEL[s])}</option>)}
-            </select>
-          </div>
         </div>
         <div className="field-row col">
           <label>Sərhəd stili</label>
@@ -468,6 +469,21 @@ function NodeMenu({ node, process, updateProcess, openItem, setOpenItem, side, o
                 {t(`style.${s}`, STYLE_LABEL[s])}
               </button>
             ))}
+          </div>
+        </div>
+        <div className="field-row col">
+          <label>Forma</label>
+          <div className="sm-tiles">
+            {SHAPES.map(s => {
+              const nm = t(`shape.${s}`, SHAPE_LABEL[s]);
+              return (
+                <button key={s} type="button" className={`sm-tile ${shape === s ? 'on' : ''}`} title={nm}
+                  onClick={() => setShapeStyle(s, style)}>
+                  <ShapeTile shape={s} style={style} />
+                  <span>{nm}</span>
+                </button>
+              );
+            })}
           </div>
         </div>
       </MenuItem>
@@ -495,8 +511,10 @@ function NodeMenu({ node, process, updateProcess, openItem, setOpenItem, side, o
       </MenuItem>
 
       <MenuItem pid="color" icon={<Palette size={14} />} label={t('nodemenu.color_tab', 'Rəng')} openItem={openItem} setOpenItem={setOpenItem} side={side}>
-        <ColorField label="Node rəngi (fərdi)" value={node.color || ''}
-          onChange={v => patch('color', v)} onClear={() => patch('color', '')} />
+        <div className="sm-flush">
+          <SwatchGroup label="Bu addımın rəngi" value={node.color || ''}
+            onPick={v => patch('color', v)} onStd={() => patch('color', '')} />
+        </div>
         <div className="hint" style={{ marginTop: 8 }}>Bu rəng yalnız bu node-a tətbiq olunur.</div>
       </MenuItem>
 

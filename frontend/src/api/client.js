@@ -26,6 +26,8 @@ async function request(method, path, body) {
 
   const headers = { 'Content-Type': 'application/json' };
   if (token) headers['Authorization'] = `Bearer ${token}`;
+  // this computer's clock: the server checks its own clock against the office computers
+  headers['X-Client-Time'] = String(Date.now());
   // which open window sent it (so a "diagram saved" notice skips the sender)
   try { const c = sessionStorage.getItem('presence-cid'); if (c) headers['X-MP-Cid'] = c; } catch { /* ignore */ }
 
@@ -82,6 +84,7 @@ export const api = {
   // screen time and the developer's activity log (routes/activity.js)
   activityBeat: (page) => request('POST', '/api/activity/beat', { page }),
   activity: (days) => request('GET', `/api/activity?days=${days}`),
+  activityRepair: (hours, apply = false) => request('POST', '/api/activity/repair', { hours, apply }),
   me:    () => request('GET',  '/api/me'),
   changePassword: (current, next) => request('POST', '/api/account/password', { current, next }),
   // developer only

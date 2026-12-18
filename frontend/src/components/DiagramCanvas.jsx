@@ -1,8 +1,10 @@
 // DiagramCanvas.jsx
+import { laneLabelLayout } from './laneLabelLayout.js';
 import { useRef, useState, useMemo, useEffect, useLayoutEffect } from 'react';
 import { nodeView, SVG_SHAPES } from './nodeStyle.js';
+import { NEW_SHAPES, NEW_SHAPE_POLY } from './shapes/newShapes.js';
 import { deriveAccentVars } from './colorUtils.js';
-import { shapeImage } from './shapeImages.js';
+import { shapeTileUrl } from './shapes/ShapeTile.jsx';
 import { useLabels } from '../labels/LabelsContext.jsx';
 import { rerouteStale } from './ai/aiRoute.js';
 import CanvasAddMenu from './CanvasAddMenu.jsx';
@@ -55,6 +57,7 @@ export default function DiagramCanvas({
   presentActiveId = null,  // id of the node currently spotlighted in presentation (animates its incoming arrow)
   zoom = 1,                // canvas zoom — scales ONLY the diagram
   extraW = 0,              // room added when the user scrolls to the right edge
+  minW = 0,                // the visible width (in canvas px): lanes reach the right side of the screen
   extraH = 0               // …and to the bottom edge
 }) {
   const zoomRef = useRef(zoom);
@@ -66,6 +69,7 @@ export default function DiagramCanvas({
   const [resize, setResize] = useState(null);
   const [editingId, setEditingId] = useState(null);
   const [editingText, setEditingText] = useState('');
+  const editBoxW = useRef(null);   // the text's width when editing started (px, unzoomed)
   const [editingEdge, setEditingEdge] = useState(null); // { index, x, y, text } inline edge-label editor
   const [hoverNodeId, setHoverNodeId] = useState(null);
   const [link, setLink] = useState(null);
@@ -100,10 +104,10 @@ export default function DiagramCanvas({
       ? Math.max(...process.lanes.map(l => (l.y || 0) + (l.h || 0)))
       : 200;
     return {
-      canvasW: Math.max(MIN_W, contentRight + PAD_RIGHT) + (extraW || 0),
+      canvasW: Math.max(MIN_W, contentRight + PAD_RIGHT, minW || 0) + (extraW || 0),
       canvasH: Math.max(MIN_H, contentBottom + PAD_BOTTOM) + (extraH || 0)
     };
-  }, [process.nodes, process.lanes, extraW, extraH]);
+  }, [process.nodes, process.lanes, extraW, extraH, minW]);
 
   // The lane titles stay on the left while the diagram scrolls sideways.
   // This is done by CSS (position: sticky on .rail-layer), so they move in the
@@ -272,6 +276,11 @@ export default function DiagramCanvas({
     if (!editMode) return;
     e.preventDefault();
     e.stopPropagation();
+    // the edit box takes the same width the text had, so it stays inside the shape's text area
+    // (slanted and pointed shapes keep their text away from the edges)
+    const txt = e.currentTarget?.closest?.('.node')?.querySelector('.text');
+    const zoomNow = txt ? (txt.getBoundingClientRect().width / Math.max(1, txt.offsetWidth)) || 1 : 1;
+    editBoxW.current = txt ? Math.round(txt.getBoundingClientRect().width / zoomNow) : null;
     setEditingId(node.id);
     setEditingText(node.text || '');
     if (onNodeInteractionStart) onNodeInteractionStart();
@@ -495,36 +504,230 @@ export default function DiagramCanvas({
     return set;
   }, [modalOpen, modalNodeId, process.edges]);
 
+  // the scrolling box that holds the canvas
+  function scrollerOf() {
+    let sc = canvasRef.current?.parentElement;
+    while (sc && sc !== document.body) {
+      const o = getComputedStyle(sc);
+      if (/(auto|scroll)/.test(o.overflowX + o.overflowY)) break;
+      sc = sc.parentElement;
+    }
+    return sc && sc !== document.body ? sc : null;
+  }
+
+  // Panning: drag the view around. View mode: a left drag on an empty spot (like Canva).
+  // Edit mode (where a left drag draws the selection box): Space + drag, the middle button,
+  // a right-button drag, or press and hold still for a moment before dragging (see pressEmpty).
+  const didPanRef = useRef(false);
+  const noMenuRef = useRef(false);     // a right-button drag panned: no add menu after it
+  const rightRef = useRef(null);       // a right press in progress: { moved, menu } (the menu waits for the release)
+  const spaceRef = useRef(false);      // Space is held down
+  function startPan(e, { now = false } = {}) {
+    const sc = scrollerOf();
+    if (!sc) return;
+    const x0 = e.clientX, y0 = e.clientY, l0 = sc.scrollLeft, t0 = sc.scrollTop;
+    const right = e.button === 2;
+    let moved = false;
+    if (right) rightRef.current = { moved: false, menu: null };
+    didPanRef.current = false;
+    if (now) document.body.classList.add('canvas-panning');
+    const move = (ev) => {
+      const dx = ev.clientX - x0, dy = ev.clientY - y0;
+      if (!moved && Math.abs(dx) + Math.abs(dy) < 4) return;
+      if (!moved) { moved = true; document.body.classList.add('canvas-panning'); if (rightRef.current) rightRef.current.moved = true; }
+      sc.scrollLeft = l0 - dx;
+      sc.scrollTop = t0 - dy;
+      ev.preventDefault();
+    };
+    const up = () => {
+      window.removeEventListener('mousemove', move);
+      window.removeEventListener('mouseup', up);
+      document.body.classList.remove('canvas-panning');
+      let menuCame = false;
+      if (right) {
+        // a right click that did not move: its add menu opens now (some systems send the
+        // menu event at the press, others at the release)
+        const r = rightRef.current; rightRef.current = null;
+        menuCame = !!r?.menu;
+        if (r && !r.moved && r.menu) setAddMenu(r.menu);
+      }
+      if (moved) {
+        didPanRef.current = true;   // the click after a drag is not a background click
+        // the menu event still to come (it comes at the release on Windows): no menu for this drag
+        if (right && !menuCame) { noMenuRef.current = true; setTimeout(() => { noMenuRef.current = false; }, 400); }
+      }
+    };
+    window.addEventListener('mousemove', move);
+    window.addEventListener('mouseup', up);
+    if (!right) e.preventDefault();   // no text selection while dragging (a right press keeps its menu)
+  }
+
+  // Edit mode, left press on an empty spot (on the canvas or the empty area around it):
+  // moving right away draws the selection box; holding still for a moment first turns the
+  // cursor into a hand and the drag moves the view instead. A plain click clears the selection.
+  const HOLD_MS = 350;
+  function pressEmpty(e) {
+    const sc = scrollerOf();
+    const x0 = e.clientX, y0 = e.clientY;
+    const l0 = sc?.scrollLeft || 0, t0 = sc?.scrollTop || 0;
+    const pt0 = toCanvasPoint(e);
+    let mode = 'wait';
+    didPanRef.current = false;
+    const timer = setTimeout(() => {
+      if (mode !== 'wait' || !sc) return;
+      mode = 'pan';
+      document.body.classList.add('canvas-panning');
+    }, HOLD_MS);
+    const done = () => {
+      clearTimeout(timer);
+      window.removeEventListener('mousemove', move);
+      window.removeEventListener('mouseup', up);
+    };
+    const move = (ev) => {
+      const dx = ev.clientX - x0, dy = ev.clientY - y0;
+      if (mode === 'wait') {
+        if (Math.abs(dx) + Math.abs(dy) < 4) return;
+        mode = 'box';
+        done();
+        const pt = toCanvasPoint(ev);
+        setMarquee({ x0: pt0.x, y0: pt0.y, x1: pt.x, y1: pt.y });   // the box follows the mouse from here
+        return;
+      }
+      if (mode === 'pan') {
+        sc.scrollLeft = l0 - dx;
+        sc.scrollTop = t0 - dy;
+        if (Math.abs(dx) + Math.abs(dy) >= 4) didPanRef.current = true;
+        ev.preventDefault();
+      }
+    };
+    const up = () => {
+      done();
+      if (mode === 'pan') { document.body.classList.remove('canvas-panning'); return; }
+      if (mode === 'wait' && onClearMultiSelect) onClearMultiSelect();
+    };
+    window.addEventListener('mousemove', move);
+    window.addEventListener('mouseup', up);
+    e.preventDefault();
+  }
+  const pressRef = useRef(null);
+  pressRef.current = { pressEmpty, startPan, editMode };
+
+  // the selection box follows the mouse everywhere, also outside the canvas
+  // (it used to end as soon as the mouse left the canvas)
+  const endRef = useRef(null);
+  endRef.current = endDrag;
+  const marqueeOn = !!marquee;
+  useEffect(() => {
+    if (!marqueeOn) return undefined;
+    const mv = (e) => moveRef.current && moveRef.current(e);
+    const up = () => endRef.current && endRef.current();
+    window.addEventListener('mousemove', mv);
+    window.addEventListener('mouseup', up);
+    return () => { window.removeEventListener('mousemove', mv); window.removeEventListener('mouseup', up); };
+  }, [marqueeOn]);
+
+  // Space held while the mouse is over the diagram: the hand cursor, and a drag moves the view
+  // (not while typing in a field; a toolbar button that still has focus is not pressed by it)
+  const overRef = useRef(false);
+  useEffect(() => {
+    const typing = (t) => t && (t.closest?.('input, textarea, select, [contenteditable="true"]'));
+    const down = (e) => {
+      if (e.code !== 'Space' || typing(e.target)) return;
+      if (!overRef.current && !spaceRef.current) return;
+      e.preventDefault();   // no page jump, no button press
+      if (e.repeat || spaceRef.current) return;
+      spaceRef.current = true;
+      document.body.classList.add('canvas-space');
+    };
+    const up = (e) => {
+      if (e.code !== 'Space' || !spaceRef.current) return;
+      e.preventDefault();
+      spaceRef.current = false;
+      document.body.classList.remove('canvas-space');
+    };
+    const blur = () => { spaceRef.current = false; document.body.classList.remove('canvas-space'); };
+    window.addEventListener('keydown', down, true);
+    window.addEventListener('keyup', up, true);
+    window.addEventListener('blur', blur);
+    return () => { window.removeEventListener('keydown', down, true); window.removeEventListener('keyup', up, true); window.removeEventListener('blur', blur); blur(); };
+  }, []);
+
+  // A press on the empty area around the canvas (below or right of the diagram when zoomed
+  // out): the same as a press on an empty spot of the canvas
+  useEffect(() => {
+    const sc = scrollerOf();
+    const cv = canvasRef.current;
+    if (!sc || !cv) return undefined;
+    const down = (e) => {
+      if (cv.contains(e.target)) return;
+      if (e.target.closest?.('button, a, input, textarea, select, [role="dialog"], [role="menu"], .editor-sidebar, .pill-row, .pill-zoom')) return;
+      const r = sc.getBoundingClientRect();
+      if (e.clientX > r.left + sc.clientWidth || e.clientY > r.top + sc.clientHeight) return;   // the scroll bars
+      const P = pressRef.current;
+      if (e.button === 1 || e.button === 2 || (e.button === 0 && (!P.editMode || spaceRef.current))) { if (e.button !== 2 || P.editMode) P.startPan(e); return; }
+      if (e.button === 0 && P.editMode) P.pressEmpty(e);
+    };
+    const enter = () => { overRef.current = true; };
+    const leave = () => { overRef.current = false; };
+    sc.addEventListener('mousedown', down);
+    sc.addEventListener('mouseenter', enter);
+    sc.addEventListener('mousemove', enter);
+    sc.addEventListener('mouseleave', leave);
+    return () => { sc.removeEventListener('mousedown', down); sc.removeEventListener('mouseenter', enter); sc.removeEventListener('mousemove', enter); sc.removeEventListener('mouseleave', leave); };
+  }, []);
+
   return (
     <div
       ref={canvasRef}
-      className={`diagram-canvas ${link ? 'linking' : ''} ${dropPreview ? 'drop-active' : ''}`}
+      className={`diagram-canvas ${!editMode ? 'can-pan' : ''} ${link ? 'linking' : ''} ${dropPreview ? 'drop-active' : ''}`}
       style={{ width: canvasW, height: canvasH, ...(zoom !== 1 ? { zoom } : {}) }}
       data-zoom={zoom}
+      onMouseDownCapture={(e) => {
+        // Space + drag or the middle button: move the view, also when the press is on a box
+        if (e.button === 1 || (e.button === 0 && spaceRef.current)) {
+          if (e.target.closest?.('input, textarea, select, button')) return;
+          e.stopPropagation();
+          startPan(e);
+        }
+      }}
       onMouseDown={(e) => {
-        // Start a rubber-band selection when pressing on empty canvas in edit
-        // mode (not on a node/handle, which stopPropagation on their own).
-        if (!editMode) return;
-        if (e.button !== 0) return;
+        // View mode: drag the empty canvas with the left button to move around (like Canva),
+        // no need for the scroll bars.
+        if (!editMode) {
+          if (e.button !== 0) return;
+          if (e.target.closest?.('.node, .lane-rail, button, a, input, textarea, .edge-label')) return;
+          startPan(e);
+          return;
+        }
+        // Edit mode, a press on an empty spot (not on a node/handle, which stopPropagation on
+        // their own): a right-button drag moves the view (a right click still opens the menu);
+        // a left press draws the selection box, or moves the view after a short hold
         if (e.target !== e.currentTarget && !e.target.classList?.contains('lane-row')) return;
-        const pt = toCanvasPoint(e);
-        setMarquee({ x0: pt.x, y0: pt.y, x1: pt.x, y1: pt.y });
+        if (e.button === 2) { startPan(e); return; }
+        if (e.button !== 0) return;
+        pressEmpty(e);
       }}
       onContextMenu={(e) => {
+        // a right-button drag that moved the view: no menu
+        if (noMenuRef.current) { e.preventDefault(); noMenuRef.current = false; return; }
         // right click on an empty spot: a menu to put a new box right there
         if (!editMode || !onCanvasDropShape) return;
         if (e.target !== e.currentTarget && !e.target.classList?.contains('lane-row')) return;
         e.preventDefault();
         const pt = toCanvasPoint(e);
-        setAddMenu({ sx: e.clientX, sy: e.clientY, x: pt.x, y: pt.y });
+        const menu = { sx: e.clientX, sy: e.clientY, x: pt.x, y: pt.y };
+        // the button is still down (the menu event came at the press): wait, it may be a drag
+        if (rightRef.current) { rightRef.current.menu = menu; return; }
+        setAddMenu(menu);
       }}
       onMouseMove={onMouseMove}
-      onMouseUp={endDrag}
-      onMouseLeave={endDrag}
+      // the selection box ends on the window's mouseup (it may end outside the canvas)
+      onMouseUp={() => { if (!marquee) endDrag(); }}
+      onMouseLeave={() => { if (!marquee) endDrag(); }}
       onDragOver={onCanvasDragOver}
       onDrop={onCanvasDrop}
       onDragLeave={onCanvasDragLeave}
-      onClick={() => { if (!drag?.moved && !marquee && !didMarqueeRef.current && !didLinkRef.current && onBackgroundClick) onBackgroundClick(); }}
+      onClick={() => { if (didPanRef.current) { didPanRef.current = false; return; } if (!drag?.moved && !marquee && !didMarqueeRef.current && !didLinkRef.current && onBackgroundClick) onBackgroundClick(); }}
     >
       <div className="rail-layer" ref={railLayerRef}>
         {process.lanes.map((lane, idx) => (
@@ -654,7 +857,7 @@ export default function DiagramCanvas({
       {dropPreview && (
         <img
           className="drop-ghost"
-          src={shapeImage(dropPreview.shape)}
+          src={shapeTileUrl(dropPreview.shape)}
           alt=""
           style={{ left: dropPreview.x, top: dropPreview.y }}
         />
@@ -770,11 +973,16 @@ export default function DiagramCanvas({
             }}
           >
             <ShapeBg shape={shape} style={style} />
-            <div className="num">{node.id}</div>
+            {/* a shape the source file gave no number keeps its id hidden (imported page markers, data blocks) */}
+            {!node.hideNum && <div className="num">{node.id}</div>}
             {isEditingText ? (
               <textarea
                 className="node-text-edit"
                 autoFocus
+                rows={1}
+                // as tall as the text (it grows line by line while typing), so it stays inside the shape
+                ref={(el) => { if (el) { el.style.height = 'auto'; el.style.height = `${el.scrollHeight}px`; } }}
+                style={isSvgShape && editBoxW.current ? { width: Math.max(90, editBoxW.current + 14), flex: '0 0 auto', maxWidth: '100%' } : undefined}
                 value={editingText}
                 onMouseDown={(e) => e.stopPropagation()}
                 onClick={(e) => e.stopPropagation()}
@@ -835,21 +1043,21 @@ export default function DiagramCanvas({
 
 /* Vertical lane name that never gets cut off: if it doesn't fit the rail at
    12px, the font steps down (to 8px) until it does. */
+// The lane title: size and lines come from laneLabelLayout (text + lane height only), so it looks
+// the same at every zoom. Worked out again once the page font has loaded.
 function LaneLabel({ label, h }) {
-  const ref = useRef(null);
-  const [size, setSize] = useState(12);
-  useEffect(() => { setSize(12); }, [label, h]);
+  const [fontTick, setFontTick] = useState(0);
   useEffect(() => {
-    const el = ref.current;
-    if (!el) return;
-    const rail = el.parentElement;
-    const tooBig = el.scrollWidth > (rail?.clientWidth || 56) - 4 || el.scrollHeight > el.clientHeight + 1;
-    if (tooBig && size > 8) setSize(s => Math.max(8, +(s - 0.5).toFixed(1)));
-  });
+    let alive = true;
+    document.fonts?.ready?.then(() => { if (alive) setFontTick(t => t + 1); });
+    return () => { alive = false; };
+  }, []);
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  const { size, lines } = useMemo(() => laneLabelLayout(label, h), [label, h, fontTick]);
   return (
-    <div className="lane-label" ref={ref} style={size !== 12 ? { fontSize: size } : undefined} title={label}>
-      {String(label || '').split('\n').map((line, i, arr) => (
-        <span key={i}>{line}{i < arr.length - 1 && <br />}</span>
+    <div className="lane-label" style={{ fontSize: size, whiteSpace: 'nowrap' }} title={label}>
+      {lines.map((line, i) => (
+        <span key={i}>{line}{i < lines.length - 1 && <br />}</span>
       ))}
     </div>
   );
@@ -875,6 +1083,21 @@ function ShapeBg({ shape, style }) {
           vectorEffect="non-scaling-stroke"
           strokeDasharray={dash}
         />
+      </svg>
+    );
+  }
+  if (NEW_SHAPES[shape]) {
+    return (
+      <svg className="shape-svg" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+        {NEW_SHAPES[shape].map((l, i) => (
+          <path
+            key={i}
+            d={l.d}
+            className={l.kind === 'fill' ? 'shape-fill' : `shape-${l.kind}`}
+            vectorEffect="non-scaling-stroke"
+            strokeDasharray={l.kind === 'line' ? undefined : dash}
+          />
+        ))}
       </svg>
     );
   }
@@ -1122,7 +1345,7 @@ function Edges({ process, width, height, editMode, selectedEdgeId, onEdgeClick, 
         const dragging = segDrag && segDrag.i === i;
         const pts = dragging ? moveSegment(segDrag.base, segDrag.k, segDrag.delta) : lines[i];
         const d = pts ? roundedPath(pts, CORNER_R) : '';
-        const mid = pts ? polylineMidpoint(pts) : { x: 0, y: 0 };
+        const mid = pts ? labelPoint(pts) : { x: 0, y: 0 };
         void obstacles;
         const stroke = e.color || (e.dashed ? '#7ba0b3' : 'var(--edge-color, var(--primary))');
         const isSel = String(selectedEdgeId) === String(i);
@@ -1409,6 +1632,7 @@ const SHAPE_POLY = {
   trapezoid:     [[22, 4], [78, 4], [98, 96], [2, 96]],
   document:      [[0, 0], [100, 0], [100, 86], [50, 88], [0, 86]],
   triangledown:  [[3, 6], [97, 6], [50, 97]],
+  ...NEW_SHAPE_POLY,
 };
 
 // First point where the ray from the shape centre toward `target` crosses the
@@ -1479,7 +1703,23 @@ export function endpointOffsets(process) {
   const slot = i => (out[i] || (out[i] = { fromOff: 0, toOff: 0 }));
   const GAP = 20, MARGIN = 12;
 
-  for (const [key, arr] of groups) {
+  // an arrow laid out by ELK (ai/elkLayout.js) keeps the exact points where ELK let it leave
+  // and enter its boxes (so / eo), as long as its saved route still fits where the boxes are
+  const fixed = new Set();
+  process.edges.forEach((e, i) => {
+    if (!e.offFor || (typeof e.so !== 'number' && typeof e.eo !== 'number')) return;
+    const from = nodeMap[String(e.from)], to = nodeMap[String(e.to)];
+    if (!from || !to) return;
+    const r = n => `${Math.round(n.x)},${Math.round(n.y)},${Math.round(n.w)},${Math.round(n.h)}`;
+    if (e.offFor !== `${r(from)}|${r(to)}|${e.s || 'right'}|${e.e || 'left'}`) return;   // a box moved since
+    const s = slot(i);
+    if (typeof e.so === 'number') s.fromOff = e.so;
+    if (typeof e.eo === 'number') s.toOff = e.eo;
+    fixed.add(i);
+  });
+
+  for (const [key, all] of groups) {
+    const arr = all.filter(rec => !fixed.has(rec.i));   // ELK's points stay as they are
     if (arr.length < 2) continue; // a lone endpoint stays centered
     const node = nodeMap[key.slice(0, key.lastIndexOf('|'))];
     const side = key.slice(key.lastIndexOf('|') + 1);
@@ -1529,7 +1769,108 @@ function endStubLen(e, eSide, ref) {
   return Math.min(END_STUB, d);
 }
 
+// Two boxes side by side whose arrow would only step a few px up or down (their middles are not
+// exactly level) get one straight line instead of a tiny Z-step before the arrowhead. The line is
+// put at a height that lies inside both boxes, so it still starts and ends on them.
+const SNAP_PX = 24;
+function straightened(pts, from, to, sSide, eSide) {
+  if (!pts || pts.length < 3) return null;
+  const opp = { left: 'right', right: 'left', top: 'bottom', bottom: 'top' };
+  if (opp[sSide] !== eSide) return null;
+  const horiz = sSide === 'left' || sSide === 'right';
+  const k = horiz ? 'y' : 'x';
+  const vals = pts.map(p => p[k]);
+  if (Math.max(...vals) - Math.min(...vals) >= SNAP_PX) return null;
+  const s = pts[0], e = pts[pts.length - 1];
+  // the arrow must still go forward (no doubling back)
+  if (horiz && (sSide === 'right' ? e.x <= s.x : e.x >= s.x)) return null;
+  if (!horiz && (sSide === 'bottom' ? e.y <= s.y : e.y >= s.y)) return null;
+  const span = n => horiz ? [(n.y || 0) + 6, (n.y || 0) + (n.h || 0) - 6] : [(n.x || 0) + 6, (n.x || 0) + (n.w || 0) - 6];
+  const [fa, fb] = span(from), [ta, tb] = span(to);
+  const lo = Math.max(fa, ta), hi = Math.min(fb, tb);
+  if (lo > hi) return null;
+  // a diamond, parallelogram, ... has one attach point on its slanted edge: that point must not move
+  // (moved, the arrow would start / end in the air next to the shape)
+  const slanted = n => !!SHAPE_POLY[nodeView(n).shape];
+  const fixS = slanted(from), fixE = slanted(to);
+  let v;
+  if (fixS && fixE) { if (Math.abs(s[k] - e[k]) > 0.5) return null; v = s[k]; }
+  else if (fixS) { if (s[k] < lo || s[k] > hi) return null; v = s[k]; }
+  else if (fixE) { if (e[k] < lo || e[k] > hi) return null; v = e[k]; }
+  // keep the arrowhead where it was if it can, else the start, else the middle of what both share
+  else v = e[k] >= lo && e[k] <= hi ? e[k] : s[k] >= lo && s[k] <= hi ? s[k] : (lo + hi) / 2;
+  return [{ ...s, [k]: v }, { ...e, [k]: v }];
+}
+
+// A tiny sideways piece (under JOG_PX) between two parallel pieces of a line looks like a glitch
+// (it appears e.g. after connecting with a slightly uneven bend): line the two pieces up instead.
+// The arrow's two ends and the short pieces leaving / entering the boxes are never moved.
+const JOG_PX = 6;
+function withoutJogs(pts) {
+  if (!pts || pts.length < 4) return pts;
+  const horiz = (a, b) => Math.abs(a.y - b.y) < 0.5;
+  const vert = (a, b) => Math.abs(a.x - b.x) < 0.5;
+  // first merge extra points on a straight stretch (routing around boxes can leave them),
+  // so a whole stretch moves together
+  const merged = [{ ...pts[0] }];
+  for (let i = 1; i < pts.length - 1; i++) {
+    const a = merged[merged.length - 1], b = pts[i], c = pts[i + 1];
+    if (Math.hypot(b.x - a.x, b.y - a.y) < 0.01) continue;
+    if ((vert(a, b) && vert(b, c)) || (horiz(a, b) && horiz(b, c))) continue;
+    merged.push({ ...b });
+  }
+  merged.push({ ...pts[pts.length - 1] });
+  if (merged.length < 4) return merged;
+  let p = merged;
+  const n = p.length;
+  const dir = (a, b) => ({ x: Math.sign(Math.round(b.x - a.x)), y: Math.sign(Math.round(b.y - a.y)) });
+  const d0 = dir(p[0], p[1]), d1 = dir(p[n - 2], p[n - 1]);
+  // still a right-angled line whose first and last pieces leave / enter the boxes the same way
+  const valid = (q) => {
+    for (let k = 0; k + 1 < q.length; k++) if (!horiz(q[k], q[k + 1]) && !vert(q[k], q[k + 1])) return false;
+    const a = dir(q[0], q[1]), b = dir(q[q.length - 2], q[q.length - 1]);
+    return a.x === d0.x && a.y === d0.y && b.x === d1.x && b.y === d1.y
+      && Math.hypot(q[1].x - q[0].x, q[1].y - q[0].y) >= 4 && Math.hypot(q[q.length - 1].x - q[q.length - 2].x, q[q.length - 1].y - q[q.length - 2].y) >= 4;
+  };
+  for (let pass = 0; pass < 3; pass++) {
+    let changed = false;
+    for (let i = 1; i + 2 < n; i++) {
+      const a = p[i], b = p[i + 1];
+      const len = Math.hypot(b.x - a.x, b.y - a.y);
+      if (len === 0 || len >= JOG_PX) continue;
+      const kH = horiz(a, b) && vert(p[i - 1], a) && vert(b, p[i + 2]);
+      const kV = vert(a, b) && horiz(p[i - 1], a) && horiz(b, p[i + 2]);
+      if (!kH && !kV) continue;
+      const k = kH ? 'x' : 'y';
+      // move the later run onto the earlier one; if that breaks the line, the earlier onto the later
+      const tryMove = (idx, val) => {
+        const q = p.map(o => ({ ...o }));
+        idx.forEach(t => { q[t][k] = val; });
+        return idx.every(t => t > 0 && t < n - 1) && valid(q) ? q : null;
+      };
+      const q = tryMove([i + 1, i + 2], a[k]) || tryMove([i, i - 1], b[k]);
+      if (q) { p = q; changed = true; }
+    }
+    if (!changed) break;
+  }
+  // drop points that no longer bend the line
+  const out = [p[0]];
+  for (let i = 1; i < p.length - 1; i++) {
+    const a = out[out.length - 1], b = p[i], c = p[i + 1];
+    if (Math.hypot(b.x - a.x, b.y - a.y) < 0.01) continue;
+    if ((vert(a, b) && vert(b, c)) || (horiz(a, b) && horiz(b, c))) continue;
+    out.push(b);
+  }
+  out.push(p[p.length - 1]);
+  return out;
+}
+
 function pathPoints(from, to, sSide, eSide, via, sOff = 0, eOff = 0) {
+  const pts = pathPoints0(from, to, sSide, eSide, via, sOff, eOff);
+  return straightened(pts, from, to, sSide, eSide) || withoutJogs(pts);
+}
+
+function pathPoints0(from, to, sSide, eSide, via, sOff = 0, eOff = 0) {
   const s = anchor(from, sSide, sOff);
   const e = anchor(to, eSide, eOff);
   const sStub = stubPoint(s, sSide);
@@ -1735,7 +2076,11 @@ function trySlideBend(pts, hitIdx, hitBox, boxes, stubStart, stubEnd) {
   return tryNeighbor(hitIdx - 1, hitIdx, stubStart) || tryNeighbor(hitIdx + 2, hitIdx + 1, stubEnd);
 }
 
-function avoidObstacles(points, obstacles, protectEnds = false) {
+// routing around boxes can leave a tiny step too: tidy the result the same way as pathPoints
+function avoidObstacles(pts, obstacles, protectEnds = false) {
+  return withoutJogs(avoidObstacles0(pts, obstacles, protectEnds));
+}
+function avoidObstacles0(points, obstacles, protectEnds = false) {
   if (!obstacles || !obstacles.length || points.length < 2) return points;
   const boxes = obstacles.map(toBox);
   let pts = points.slice();
@@ -1826,7 +2171,8 @@ function edgeGeometry(from, to, sSide, eSide, via, obstacles, sOff = 0, eOff = 0
   if (!via || !via.length) {
     points = avoidObstacles(points, obstacles);
   }
-  return { d: roundedPath(points, CORNER_R), mid: polylineMidpoint(points) };
+  // points too: the Visio export draws the same line (export/vsdxWriter.js)
+  return { d: roundedPath(points, CORNER_R), mid: labelPoint(points), points };
 }
 export { edgeGeometry };
 
@@ -1841,14 +2187,40 @@ export function effectiveVia(e, from, to) {
   return e.viaFor === `${r(from)}|${r(to)}|${e.s || 'right'}|${e.e || 'left'}` ? e.via : null;
 }
 
-/** { edgeIndex: via } for router-made arrows whose saved bends are stale. */
+/** { edgeIndex: via } for every arrow without bends of its own: router-made arrows whose
+ *  saved bends are stale AND arrows that never had bends. All of them go through the grid
+ *  router together (1.8.25), so they keep off boxes and off each other instead of each
+ *  taking the simple corner route on its own. Hand-placed bends are kept as they are. */
+// the last answer, kept while no box moved, changed size or got other arrows (typing a
+// box's text, opening a panel, a status change ... redraw at once without routing again)
+let staleCache = { key: '', out: {} };
 export function stalePaths(process) {
+  try {
+    const key = JSON.stringify([
+      (process?.nodes || []).map(n => [n.id, n.type, Math.round(n.x), Math.round(n.y), Math.round(n.w), Math.round(n.h)]),
+      (process?.edges || []).map(e => [e.from, e.to, e.s, e.e, e.via || null, e.viaFor || null, e.offFor || null, e.so ?? null, e.eo ?? null])
+    ]);
+    if (key === staleCache.key) return staleCache.out;
+    const out = stalePaths0(process);
+    staleCache = { key, out };
+    return out;
+  } catch {
+    return {};
+  }
+}
+function stalePaths0(process) {
   try {
     const byId = new Map((process?.nodes || []).map(n => [String(n.id), n]));
     return rerouteStale(process, e => {
-      if (!e?.viaFor || !e.via?.length) return false;
+      if (!e || String(e.from) === String(e.to)) return false;
       const a = byId.get(String(e.from)), b = byId.get(String(e.to));
-      return !!a && !!b && !effectiveVia(e, a, b);
+      if (!a || !b) return false;
+      // a straight arrow laid out by ELK (no bends) is not stale while its boxes stay put
+      if (!(e.via && e.via.length) && e.offFor) {
+        const r = n => `${Math.round(n.x)},${Math.round(n.y)},${Math.round(n.w)},${Math.round(n.h)}`;
+        if (e.offFor === `${r(a)}|${r(b)}|${e.s || 'right'}|${e.e || 'left'}`) return false;
+      }
+      return !effectiveVia(e, a, b);
     });
   } catch {
     return {};
@@ -1875,6 +2247,28 @@ export function polylinesCross(a, b) {
     for (let j = 0; j < b.length - 1; j++)
       if (segCross(a[i], a[i + 1], b[j], b[j + 1])) return true;
   return false;
+}
+
+// Where an arrow's label goes: the middle of its longest flat (across) stretch, away from
+// the boxes at its ends (labels are wide, so a flat stretch holds them best). Short arrows,
+// or ones that are mostly up / down, use the middle of the longest stretch of any kind.
+function labelPoint(pts) {
+  if (!pts || pts.length < 2) return polylineMidpoint(pts || []);
+  const segs = [];
+  for (let i = 0; i < pts.length - 1; i++) {
+    const a = pts[i], b = pts[i + 1];
+    const len = Math.hypot(b.x - a.x, b.y - a.y);
+    if (len < 1) continue;
+    segs.push({ a, b, len, flat: Math.abs(a.y - b.y) < 0.5 });
+  }
+  if (!segs.length) return polylineMidpoint(pts);
+  // the short runs right at the boxes are not used when there is anything else
+  const inner = segs.length > 2 ? segs.slice(1, -1) : segs;
+  const best = (list) => list.reduce((m, x) => (x.len > m.len ? x : m), list[0]);
+  const flat = inner.filter(x => x.flat);
+  const any = best(inner);
+  const pick = flat.length && best(flat).len >= Math.min(120, any.len * 0.6) ? best(flat) : any;
+  return { x: (pick.a.x + pick.b.x) / 2, y: (pick.a.y + pick.b.y) / 2 };
 }
 
 // Point at half the total arc-length of a polyline — a stable label anchor.

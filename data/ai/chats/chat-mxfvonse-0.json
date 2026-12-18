@@ -1,0 +1,76 @@
+{
+  "id": "chat-mxfvonse-0",
+  "title": "do ypou see screnen which is axisalri iam at right now",
+  "view": "Diaqram · ALM - Kompleks logistika xidmətlərinə dair çərçivə müqavilələrin rəsmiləşdirilməsi (VPD tərəfindən tərtib edil",
+  "createdAt": 1796762789569,
+  "createdBy": "developer",
+  "updatedAt": 1796860922636,
+  "updatedBy": "developer",
+  "tokensIn": 27964,
+  "tokensOut": 289,
+  "messages": [
+    {
+      "id": "u-mxfvvpvv-1",
+      "role": "user",
+      "content": "do ypou see screnen which is axisalri iam at right now",
+      "at": 1796805967819
+    },
+    {
+      "id": "a-mxfvvpvw-2",
+      "role": "assistant",
+      "content": "Yes, I can see the details of the diagram currently opened on your screen.\n\nYou are presently viewing the diagram titled **\"5.1 ALM - Kompleks logistika xidmətlərinə dair çərçivə müqavilələrin rəsmiləşdirilməsi (VPD tərəfindən tərtib edilən)\"** (ID: 139, Subtitle: `HD-ALM-PROC-001`).\n\nHere is a quick summary of what is loaded on your canvas:\n- **Lanes (6 roles):** Sifarişçi struktur vahidi, HD İDŞ, HD HTKŞ, Maliyyə Departamenti, VPD, İRİD Arxiv və Kargüzarlıq Ş.\n- **Nodes:** 17 steps/nodes in total (from initial negotiation step #1 to final status update step 13.3).\n- **Status:** Standard edit mode (unsaved changes: false).\n\nLet me know if you would like me to modify steps, adjust connections, or perform any analysis on this process!",
+      "thought": "",
+      "failovers": [],
+      "at": 1796805967820,
+      "progress": {
+        "planDone": true
+      },
+      "ask": null,
+      "actions": [],
+      "actionsState": null,
+      "attachmentNotes": null,
+      "title": null,
+      "meta": {
+        "provider": "gemini",
+        "model": "gemini-3.5-flash",
+        "tokensIn": 27964,
+        "tokensOut": 289,
+        "truncated": false,
+        "attempts": [
+          {
+            "provider": "gemini",
+            "model": "gemini-3.5-flash",
+            "ok": true
+          }
+        ],
+        "usage": {
+          "day": "2026-12-08",
+          "requestsToday": 1,
+          "requestsThisMinute": 1,
+          "tokensIn": 27964,
+          "tokensOut": 289,
+          "errors": 0,
+          "failovers": 0,
+          "byModel": {
+            "gemini:gemini-3.5-flash": 1
+          },
+          "lastAt": 1796762763710,
+          "instanceStartedAt": 1796735041572
+        },
+        "limits": {
+          "rpm": 15,
+          "rpd": 1500,
+          "tpm": 1000000
+        },
+        "read": [],
+        "numbers": {},
+        "examples": [],
+        "lessonSaved": null,
+        "lint": null,
+        "selfChecks": 0
+      },
+      "lesson": null,
+      "isCheck": false
+    }
+  ]
+}

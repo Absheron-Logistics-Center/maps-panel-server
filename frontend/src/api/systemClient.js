@@ -48,12 +48,18 @@ export const systemApi = {
   install: () => call('POST', '/api/system/update/install'),
   status: () => call('GET', '/api/system/update/status'),
   rollback: () => call('POST', '/api/system/update/rollback'),
+  // a test version (only the developer has it): give it to everyone, or undo it
+  publish: (version) => call('POST', '/api/system/update/publish', { version }),
+  cancelTest: (version) => call('POST', '/api/system/update/cancel', { version }),
+  // the self-check after a new version (frontend/src/selfcheck/)
+  selfChecks: () => call('GET', '/api/system/selfcheck'),
+  saveSelfCheck: (result) => call('POST', '/api/system/selfcheck', result),
   // developer: send this server's project (code + data) to GitHub
   github: () => call('GET', '/api/system/github'),
   githubConfig: (cfg) => call('POST', '/api/system/github/config', cfg),
   githubPush: (message) => call('POST', '/api/system/github/push', { message }),
   // my own interface version (every user)
   myUi: () => call('GET', '/api/ui'),
-  setMyUi: (version) => call('POST', '/api/ui', { version }),
+  setMyUi: (version, preview = false) => call('POST', '/api/ui', preview ? { version, preview: true } : { version }),
   setMyAuto: (auto) => call('POST', '/api/ui', { auto })
 };

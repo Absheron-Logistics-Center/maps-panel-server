@@ -15,17 +15,23 @@
 // back to automatic routing for that arrow (see effectiveVia in DiagramCanvas).
 
 import { anchor, endpointOffsets } from '../DiagramCanvas.jsx';
+import { ObstacleMap } from '../routing/obstacleMap.js';
 
 const STUB = 12;        // must match DiagramCanvas
 const CLEAR = 14;       // gap kept between a line and any box
 const BEND = 40;        // cost of one bend (in px of length)
 const SHORT_RUN = 36;   // a turn after less than this many px reads as a "bump"
 const BUMP = 90;        // …and costs this much
-const CROSS = 320;      // crossing another arrow (avoid unless there is no other way)
+const CROSS = 320;
+const JOIN = 360;      // two arrows touching end to end on one line      // crossing another arrow (avoid unless there is no other way)
 const ENDZONE = 1400;   // passing through another arrow's start / arrowhead
-const OVERLAP = 3;      // per px running on top of another arrow
-const NEAR = 1.2;       // per px running closer than 18px to another arrow
-const HUG = 1.5;       // per px running right along a box edge instead of mid-gap
+const OVERLAP = 6;      // per px running on top of (or within 10px of) another arrow
+const NEAR = 2.5;       // per px running closer than 18px to another arrow
+const HUG = 1.5;
+const TRACK = 18;
+const WINDOW = 260;
+const PASS_MS = 90;    // time for the rip-up passes (from the start of a redraw)
+const PAIR_MS = 160;   // time for the pairwise clean-up (from the start of a redraw)    // first search area: this far round the two boxes     // spacing of the extra tracks in a wide gap       // per px running right along a box edge instead of mid-gap
 const SIDES = ['top', 'right', 'bottom', 'left'];
 const DIRV = { top: [0, -1], bottom: [0, 1], left: [-1, 0], right: [1, 0] };
 
@@ -38,10 +44,20 @@ export function viaSignature(a, b, s, t) {
 // own 12px stub is inside it); the point is collinear with the stub, so the
 // canvas still draws a straight exit.
 const EXT = CLEAR + 4;
+// The arrow's end gets a longer straight run so the arrowhead never sits on a bend:
+// maxGraph's "auto jetty" rule (Orthogonal.ts getJettySize, Apache-2.0): the marker size
+// plus a buffer, rounded up to whole buffers (arrowhead ~14px, buffer 10 -> 30px).
+const JETTY_BUFFER = 10, MARKER = 14;
+const END_EXT = Math.max(2, Math.ceil((MARKER + JETTY_BUFFER) / JETTY_BUFFER)) * JETTY_BUFFER;
 function stubOf(node, side, off, dist = EXT) {
   const p = anchor(node, side, off || 0);
   const [dx, dy] = DIRV[side];
-  return { x: Math.round(p.x + dx * dist), y: Math.round(p.y + dy * dist), anchor: p };
+  // on slanted shapes (romb, parallelogram, ...) the arrow point sits inside the box: measure
+  // the run from the box edge, or it ends inside the clearance round its own box
+  const inset = side === 'left' ? p.x - node.x : side === 'right' ? node.x + node.w - p.x
+    : side === 'top' ? p.y - node.y : node.y + node.h - p.y;
+  const d = dist + Math.max(0, inset);
+  return { x: Math.round(p.x + dx * d), y: Math.round(p.y + dy * d), anchor: p };
 }
 
 /* ---------------- tiny binary heap ---------------- */
@@ -79,23 +95,13 @@ class Heap {
 // line routed there would be invisible — treat it as a wall.
 const RAIL_EDGE = 56 + 10;
 function boxesOf(nodes) {
+  return new ObstacleMap(boxRects(nodes));
+}
+function boxRects(nodes) {
   return [
     { x1: -1e5, y1: -1e5, x2: RAIL_EDGE, y2: 1e5, id: '__rail' },
     ...nodes.map(n => ({ x1: n.x - CLEAR, y1: n.y - CLEAR, x2: n.x + n.w + CLEAR, y2: n.y + n.h + CLEAR, id: String(n.id) }))
   ];
-}
-function inside(x, y, b) { return x > b.x1 && x < b.x2 && y > b.y1 && y < b.y2; }
-function segBlocked(x1, y1, x2, y2, boxes) {
-  for (const b of boxes) {
-    if (y1 === y2) {
-      if (y1 <= b.y1 || y1 >= b.y2) continue;
-      if (Math.max(x1, x2) > b.x1 && Math.min(x1, x2) < b.x2) return true;
-    } else {
-      if (x1 <= b.x1 || x1 >= b.x2) continue;
-      if (Math.max(y1, y2) > b.y1 && Math.min(y1, y2) < b.y2) return true;
-    }
-  }
-  return false;
 }
 function uniqSorted(vals) {
   const s = [...new Set(vals.map(v => Math.round(v)))].sort((a, b) => a - b);
@@ -113,7 +119,7 @@ function endZones(pairs, sides, offs) {
     [[p.a, sd.s, o.fromOff], [p.b, sd.t, o.toOff]].forEach(([n, side, off]) => {
       const a = anchor(n, side, off || 0);
       const [dx, dy] = DIRV[side];
-      const L = 30, W = 9;
+      const L = END_EXT + 6, W = 9;   // a little past the end run, so touching it counts too
       const x1 = Math.min(a.x, a.x + dx * L) - (dx ? 0 : W), x2 = Math.max(a.x, a.x + dx * L) + (dx ? 0 : W);
       const y1 = Math.min(a.y, a.y + dy * L) - (dy ? 0 : W), y2 = Math.max(a.y, a.y + dy * L) + (dy ? 0 : W);
       z.push({ x1, y1, x2, y2, edge: i });
@@ -144,7 +150,9 @@ function trafficCost(x1, y1, x2, y2, placed) {
       if (gap < 18) {
         const ov = Math.min(hi, s.hi) - Math.max(lo, s.lo);
         // on top of each other = very bad; just running too close = bad
-        if (ov > 0) c += (gap < 6 ? OVERLAP : NEAR) * ov;
+        if (ov > 0) c += (gap < 10 ? OVERLAP : NEAR) * ov;
+        // two lines on one line meeting end to end: they read as one joined arrow
+        else if (gap < 6 && ov > -3) c += JOIN;
       }
     } else {
       // perpendicular: crossing if s.c is strictly between lo..hi and our line is strictly within s.lo..s.hi
@@ -167,18 +175,69 @@ function toSegs(pts) {
   return out;
 }
 
+/* Per grid: which points are free and which one-step moves are open, worked out once and
+   shared by every search on that grid (X6 asks its obstacle map on every step; asking once
+   per grid point keeps a whole page of arrows quick enough to redo on every change). */
+function prep(grid, boxes) {
+  if (grid._prep && grid._prepBoxes === boxes) return grid._prep;
+  const { xs, ys, hugX, hugY } = grid;
+  const W = xs.length, H = ys.length;
+  const free = new Uint8Array(W * H), openR = new Uint8Array(W * H), openD = new Uint8Array(W * H);
+  for (let j = 0; j < H; j++) for (let i = 0; i < W; i++) free[j * W + i] = boxes.isAccessible(xs[i], ys[j]) ? 1 : 0;
+  for (let j = 0; j < H; j++) for (let i = 0; i < W - 1; i++) {
+    const k = j * W + i;
+    openR[k] = free[k + 1] && !boxes.segBlocked(xs[i], ys[j], xs[i + 1], ys[j]) ? 1 : 0;
+  }
+  for (let j = 0; j < H - 1; j++) for (let i = 0; i < W; i++) {
+    const k = j * W + i;
+    openD[k] = free[k + W] && !boxes.segBlocked(xs[i], ys[j], xs[i], ys[j + 1]) ? 1 : 0;
+  }
+  const N = W * H * 8;
+  const P = {
+    W, H, free, openR, openD,
+    xi: new Map(xs.map((v, i) => [v, i])), yi: new Map(ys.map((v, i) => [v, i])),
+    hugXa: Uint8Array.from(xs, v => (hugX.has(v) ? 1 : 0)), hugYa: Uint8Array.from(ys, v => (hugY.has(v) ? 1 : 0)),
+    gB: new Float64Array(N), prev: new Int32Array(N), run: new Float64Array(N)
+  };
+  grid._prep = P; grid._prepBoxes = boxes;
+  return P;
+}
+
+/* How badly two drawn arrows get in each other's way: crossings, and lines lying on one
+   line (overlapping, or meeting end to end). Used to decide whether redrawing helps. */
+function segClash(s1, s2) {
+  if (s1.h !== s2.h) {
+    const h = s1.h ? s1 : s2, v = s1.h ? s2 : s1;
+    return v.c > h.lo + 0.5 && v.c < h.hi - 0.5 && h.c > v.lo + 0.5 && h.c < v.hi - 0.5 ? 1 : 0;
+  }
+  if (Math.abs(s1.c - s2.c) >= 6) return 0;
+  return Math.min(s1.hi, s2.hi) - Math.max(s1.lo, s2.lo) > -3 ? 1 : 0;
+}
+function clash(a, b) {
+  let c = 0;
+  for (const s1 of toSegs(a)) for (const s2 of toSegs(b)) c += segClash(s1, s2);
+  return c;
+}
+function clashFixed(a, segs) {
+  let c = 0;
+  for (const s1 of toSegs(a)) for (const s2 of segs) c += segClash(s1, s2);
+  return c;
+}
+
 /**
  * One arrow: A* over the grid of "interesting" coordinates (box edges + gap
- * middles + the candidate stubs). `starts` / `goals` = [{ side, x, y, extra }].
+ * middles and tracks + the candidate stubs). `starts` / `goals` = [{ side, x, y, extra }].
  * Returns { pts, side, goalSide, cost } or null.
+ * A search state is (grid point, heading, arrived-at-goal); its cost, the state it came
+ * from and the length of its current straight run live in flat number arrays.
  */
-function search(grid, boxes, starts, goals, placed, zones = [], self = -1) {
-  const { xs, ys, hugX, hugY } = grid;
-  const xi = new Map(xs.map((v, i) => [v, i]));
-  const yi = new Map(ys.map((v, i) => [v, i]));
-  const W = xs.length, H = ys.length;
-  const key = (i, j, d) => ((j * W + i) << 2) | d;
-  const best = new Map();
+function search(grid, boxes, starts, goals, placed, zones = [], self = -1, win = null) {
+  const { xs, ys } = grid;
+  const P = prep(grid, boxes);
+  const { W, H, xi, yi, free, openR, openD, hugXa, hugYa, gB, prev, run } = P;
+  gB.fill(Infinity); prev.fill(-1);
+  const S = (cell, d, done) => (((cell << 2) | d) << 1) | (done ? 1 : 0);
+  const roots = new Map();
   const heap = new Heap();
   const goalAt = new Map();
   for (const g of goals) {
@@ -193,63 +252,80 @@ function search(grid, boxes, starts, goals, placed, zones = [], self = -1) {
   };
   const dirIdx = { right: 0, bottom: 1, left: 2, top: 3 };
   const moves = [[1, 0, 0], [0, 1, 1], [-1, 0, 2], [0, -1, 3]];
-  for (const s of starts) {
-    const i = xi.get(Math.round(s.x)), j = yi.get(Math.round(s.y));
+  for (const st of starts) {
+    const i = xi.get(Math.round(st.x)), j = yi.get(Math.round(st.y));
     if (i === undefined || j === undefined) continue;
-    const d = dirIdx[s.side];
-    const k = key(i, j, d);
-    const g = s.extra || 0;
-    if (!best.has(k) || best.get(k).g > g) {
-      const node = { i, j, d, g, f: g + hFn(i, j), prev: null, start: s, run: STUB };
-      best.set(k, node);
-      heap.push(node);
+    const s = S(j * W + i, dirIdx[st.side], false);
+    const g = st.extra || 0;
+    if (g < gB[s]) {
+      gB[s] = g; prev[s] = -1; run[s] = STUB; roots.set(s, st);
+      heap.push({ f: g + hFn(i, j), s, g });
     }
   }
+  // a start or end point inside another box can never be reached: stop now instead of
+  // searching the whole page first (same answer, a lot quicker)
+  if (!heap.size || ![...goalAt.keys()].some(c => free[c])) return null;
+  let anyFree = false;
+  for (const st of starts) {
+    const i = xi.get(Math.round(st.x)), j = yi.get(Math.round(st.y));
+    if (i !== undefined && j !== undefined && free[j * W + i]) { anyFree = true; break; }
+  }
+  if (!anyFree) return null;
   let expanded = 0;
   while (heap.size) {
     const cur = heap.pop();
-    if (best.get(key(cur.i, cur.j, cur.d)) !== cur) continue;
+    const s = cur.s;
+    if (cur.g > gB[s]) continue;
     if (++expanded > 60000) break;
-    const gHere = goalAt.get(cur.j * W + cur.i);
-    if (gHere && cur.done) {
+    const done = s & 1, cd = (s >> 1) & 3, cell = s >> 3;
+    const ci = cell % W, cj = (cell - ci) / W;
+    const gHere = goalAt.get(cell);
+    if (gHere && done) {
       const pts = [];
-      for (let n = cur; n; n = n.prev) pts.push({ x: xs[n.i], y: ys[n.j] });
+      let t = s, root = s;
+      while (t >= 0) { const c = t >> 3, ii = c % W; pts.push({ x: xs[ii], y: ys[(c - ii) / W] }); root = t; t = prev[t]; }
       pts.reverse();
-      let st = cur; while (st.prev) st = st.prev;
-      return { pts, side: st.start.side, goalSide: gHere.side, cost: cur.g };
+      const st = roots.get(root);
+      return { pts, side: st ? st.side : 'right', goalSide: gHere.side, cost: cur.g };
     }
-    if (gHere && !cur.done) {
+    if (gHere && !done) {
       // arriving at a goal stub: must continue INTO the box (opposite of its side)
       const inward = dirIdx[{ top: 'bottom', bottom: 'top', left: 'right', right: 'left' }[gHere.side]];
-      let turn = cur.d === inward ? 0 : ((cur.d + 2) % 4 === inward ? 4 * BEND : BEND);
-      if (cur.d !== inward && cur.run < SHORT_RUN && cur.prev) turn += BUMP;   // step right before the box
+      let turn = cd === inward ? 0 : ((cd + 2) % 4 === inward ? 4 * BEND : BEND);
+      if (cd !== inward && run[s] < SHORT_RUN && prev[s] >= 0) turn += BUMP;   // step right before the box
       const g2 = cur.g + turn + (gHere.extra || 0);
-      const node = { ...cur, g: g2, f: g2, done: true, prev: cur.prev, i: cur.i, j: cur.j };
-      heap.push(node);
-      best.set(key(cur.i, cur.j, cur.d), node);
+      const ds = s | 1;
+      if (g2 < gB[ds]) {
+        gB[ds] = g2; prev[ds] = prev[s]; run[ds] = run[s];
+        if (prev[s] < 0) {
+          // the start point is the goal point: the "previous" state is the start itself
+          let t = s; while (prev[t] >= 0) t = prev[t];
+          if (roots.has(t)) roots.set(ds, roots.get(t));
+        }
+        heap.push({ f: g2, s: ds, g: g2 });
+      }
       continue;
     }
     for (const [di, dj, nd] of moves) {
-      if ((nd + 2) % 4 === cur.d) continue;           // no reversing
-      const ni = cur.i + di, nj = cur.j + dj;
+      if ((nd + 2) % 4 === cd) continue;           // no reversing
+      const ni = ci + di, nj = cj + dj;
       if (ni < 0 || nj < 0 || ni >= W || nj >= H) continue;
-      const x1 = xs[cur.i], y1 = ys[cur.j], x2 = xs[ni], y2 = ys[nj];
-      if (boxes.some(b => inside(x2, y2, b))) continue;
-      if (segBlocked(x1, y1, x2, y2, boxes)) continue;
+      const open = di === 1 ? openR[cell] : di === -1 ? openR[cell - 1] : dj === 1 ? openD[cell] : openD[cell - W];
+      if (!open || !free[nj * W + ni]) continue;
+      const x1 = xs[ci], y1 = ys[cj], x2 = xs[ni], y2 = ys[nj];
+      if (win && (x2 < win.x1 || x2 > win.x2 || y2 < win.y1 || y2 > win.y2)) continue;
       const len = Math.abs(x2 - x1) + Math.abs(y2 - y1);
-      let step = len + (nd === cur.d ? 0 : BEND);
-      if (nd !== cur.d && cur.run < SHORT_RUN) step += BUMP;             // short jog = bump
-      if (dj === 0 && hugY.has(y1)) step += HUG * len;
-      if (di === 0 && hugX.has(x1)) step += HUG * len;
-      step += trafficCost(x1, y1, x2, y2, placed);
+      let step = len + (nd === cd ? 0 : BEND);
+      if (nd !== cd && run[s] < SHORT_RUN) step += BUMP;             // short jog = bump
+      if (dj === 0 && hugYa[cj]) step += HUG * len;
+      if (di === 0 && hugXa[ci]) step += HUG * len;
+      if (placed.length) step += trafficCost(x1, y1, x2, y2, placed);
       if (zones.length) step += zoneCost(x1, y1, x2, y2, zones, self);
       const g = cur.g + step;
-      const k = key(ni, nj, nd);
-      const old = best.get(k);
-      if (old && old.g <= g) continue;
-      const node = { i: ni, j: nj, d: nd, g, f: g + hFn(ni, nj), prev: cur, run: nd === cur.d ? cur.run + len : len };
-      best.set(k, node);
-      heap.push(node);
+      const ns = S(nj * W + ni, nd, false);
+      if (g >= gB[ns]) continue;
+      gB[ns] = g; prev[ns] = s; run[ns] = nd === cd ? run[s] + len : len;
+      heap.push({ f: g + hFn(ni, nj), s: ns, g });
     }
   }
   return null;
@@ -267,10 +343,21 @@ function buildGrid(nodes, extraPts) {
     xsRaw.push(n.x + n.w / 2); ysRaw.push(n.y + n.h / 2);
   }
   // middles of the free gaps → lines sit centred between boxes
+  // Wide gaps also get a track either side of the middle, so two arrows that share a gap
+  // run side by side instead of on top of each other (X6 routes on a fine step grid for the
+  // same reason; a few tracks per gap keep the search small).
   const mids = (arr) => {
     const s = uniqSorted(arr);
     const out = [];
-    for (let i = 0; i < s.length - 1; i++) if (s[i + 1] - s[i] > 8) out.push((s[i] + s[i + 1]) / 2);
+    for (let i = 0; i < s.length - 1; i++) {
+      const gap = s[i + 1] - s[i];
+      if (gap <= 8) continue;
+      const m = (s[i] + s[i + 1]) / 2;
+      out.push(m);
+      // (1.8.36) a wide gap gets a track every TRACK px across it (up to 4 a side), so several
+      // arrows in one gap run apart, not on top of or right against each other
+      for (let k = 1; k <= 4 && gap / 2 - k * TRACK >= 12; k++) out.push(m - k * TRACK, m + k * TRACK);
+    }
     return out;
   };
   xsRaw.push(...mids([...lefts, ...rights]));
@@ -336,7 +423,7 @@ export function routeEdges(nodes, pairs) {
       const placed = [];
       p1.forEach((r, j) => { if (j !== i && r) placed.push(...r.segs); });
       const starts = SIDES.map(sd => ({ side: sd, ...stubOf(a, sd), extra: (docS && sd !== docS ? 18 : 0) + sideCost(a, sd) }));
-      const goals = SIDES.map(sd => ({ side: sd, ...stubOf(b, sd), extra: (docE && sd !== docE ? 18 : 0) + sideCost(b, sd) }));
+      const goals = SIDES.map(sd => ({ side: sd, ...stubOf(b, sd, 0, END_EXT), extra: (docE && sd !== docE ? 18 : 0) + sideCost(b, sd) }));
       const r = search(grid, boxes, starts, goals, placed);
       if (r) {
         p1[i] = { s: r.side, t: r.goalSide, segs: toSegs(simplify(r.pts)) };
@@ -379,7 +466,7 @@ export function routeEdges(nodes, pairs) {
     const placed = [];
     cur.forEach((r, j) => { if (j !== i && r) placed.push(...r.segs); });
     const starts = SIDES.map(sd => ({ side: sd, ...stubOf(a, sd), extra: (docS && sd !== docS ? 18 : 0) + sideCost(a, sd) }));
-    const goals = SIDES.map(sd => ({ side: sd, ...stubOf(b, sd), extra: (docE && sd !== docE ? 18 : 0) + sideCost(b, sd) }));
+    const goals = SIDES.map(sd => ({ side: sd, ...stubOf(b, sd, 0, END_EXT), extra: (docE && sd !== docE ? 18 : 0) + sideCost(b, sd) }));
     const r = search(grid, boxes, starts, goals, placed);
     return r ? { s: r.side, t: r.goalSide, segs: toSegs(simplify(r.pts)) } : cur[i];
   };
@@ -416,7 +503,7 @@ export function routeEdges(nodes, pairs) {
   const stubs2 = pairs.map((p, i) => {
     if (!result[i]) return null;
     const o = offs[i] || { fromOff: 0, toOff: 0 };
-    return { s: stubOf(p.a, result[i].s, o.fromOff), e: stubOf(p.b, result[i].t, o.toOff) };
+    return { s: stubOf(p.a, result[i].s, o.fromOff), e: stubOf(p.b, result[i].t, o.toOff, END_EXT) };
   });
   grid = buildGrid(nodes, stubs2.filter(Boolean).flatMap(x => [x.s, x.e]));
   const zones = endZones(pairs, result, offs);
@@ -518,6 +605,10 @@ export function rerouteStale(process, isStale) {
   const edges = process?.edges || [];
   const idx = edges.map((e, i) => i).filter(i => isStale(edges[i]));
   if (!idx.length) return {};
+  // the clean-up passes below make a good drawing better; they stop after this long so a
+  // big page still redraws at once (the first pass always runs to the end)
+  const t0 = (typeof performance !== 'undefined' ? performance : Date).now();
+  const late = (ms) => (typeof performance !== 'undefined' ? performance : Date).now() - t0 > ms;
   const byId = new Map(nodes.map(n => [String(n.id), n]));
   const boxes = boxesOf(nodes);
   let offs = {};
@@ -532,22 +623,135 @@ export function rerouteStale(process, isStale) {
     const sp = stubOf(a, e.s || 'right', o.fromOff, STUB), ep = stubOf(b, e.e || 'left', o.toOff, STUB);
     placed = placed.concat(toSegs(simplify([sp, ...expandVia(sp, e.via), ep])));
   });
+  // boxes set close together leave no room for the usual run: try shorter ones
+  const fit = (n, side, off, dists) => {
+    for (const d of dists) { const p = stubOf(n, side, off, d); if (boxes.isAccessible(p.x, p.y)) return p; }
+    return stubOf(n, side, off, dists[0]);
+  };
+  const OPP = { top: 'bottom', bottom: 'top', left: 'right', right: 'left' };
+  // room between two boxes that face each other on these sides (null if they don't)
+  const facingGap = (a, b, s, t) => {
+    if (OPP[s] !== t) return null;
+    // only boxes that really face each other (side by side, or one under the other)
+    const overlapY = a.y < b.y + b.h && b.y < a.y + a.h, overlapX = a.x < b.x + b.w && b.x < a.x + a.w;
+    if ((s === 'left' || s === 'right') ? !overlapY : !overlapX) return null;
+    if (s === 'right') return b.x - (a.x + a.w);
+    if (s === 'left') return a.x - (b.x + b.w);
+    if (s === 'bottom') return b.y - (a.y + a.h);
+    return a.y - (b.y + b.h);
+  };
   const stubs = idx.map(i => {
     const e = edges[i];
     const a = byId.get(String(e.from)), b = byId.get(String(e.to));
     if (!a || !b) return null;
     const o = offs[i] || {};
-    return { i, a, b, s: e.s || 'right', t: e.e || 'left', sp: stubOf(a, e.s || 'right', o.fromOff), ep: stubOf(b, e.e || 'left', o.toOff) };
+    const s = e.s || 'right', t = e.e || 'left';
+    const gap = facingGap(a, b, s, t);
+    let sd = [EXT, STUB + 3], td = [END_EXT, EXT, STUB + 3];
+    if (gap !== null && gap < EXT + END_EXT + 8) {
+      // facing boxes close together: both runs must fit in the gap, or the line would
+      // overshoot and loop back; with no room at all the plain straight route is best
+      if (gap < 2 * STUB + 8) return null;
+      const h = Math.floor((gap - 8) / 2);
+      sd = [h]; td = [h];
+    }
+    return { i, a, b, s, t, sp: fit(a, s, o.fromOff, sd), ep: fit(b, t, o.toOff, td) };
   }).filter(Boolean);
+  // every arrow's start and arrowhead stretch is kept free of other lines (as the tidy
+  // router does), otherwise two arrows meet on one point and look joined
+  const zones = endZones(
+    edges.map(e => ({ a: byId.get(String(e.from)), b: byId.get(String(e.to)) })),
+    edges.map(e => (byId.get(String(e.from)) && byId.get(String(e.to)) ? { s: e.s || 'right', t: e.e || 'left' } : null)),
+    offs
+  );
   const grid = buildGrid(nodes, stubs.flatMap(x => [x.sp, x.ep]));
-  const out = {};
+  // short arrows first: they have the fewest ways to go, long ones can go round them
+  const dist = st => Math.abs(st.sp.x - st.ep.x) + Math.abs(st.sp.y - st.ep.y);
+  stubs.sort((p, q) => dist(p) - dist(q));
+  const fixedSegs = placed;
+  const found = new Map();
+  // first inside a window round the two ends (most arrows never need more), then the whole
+  // page: the same idea as X6's loop limit with a fallback, without losing far detours
+  const one = (st, traffic) => {
+    const a = [{ side: st.s, x: st.sp.x, y: st.sp.y }], b = [{ side: st.t, x: st.ep.x, y: st.ep.y }];
+    const box = [st.a, st.b];
+    const win = {
+      x1: Math.min(...box.map(n => n.x)) - WINDOW, x2: Math.max(...box.map(n => n.x + n.w)) + WINDOW,
+      y1: Math.min(...box.map(n => n.y)) - WINDOW, y2: Math.max(...box.map(n => n.y + n.h)) + WINDOW
+    };
+    const r = search(grid, boxes, a, b, traffic, zones, st.i, win) || search(grid, boxes, a, b, traffic, zones, st.i);
+    return r ? simplify(r.pts) : null;
+  };
   for (const st of stubs) {
-    const r = search(grid, boxes, [{ side: st.s, x: st.sp.x, y: st.sp.y }], [{ side: st.t, x: st.ep.x, y: st.ep.y }], placed);
-    if (!r) continue;
-    const pts = simplify(r.pts);
+    const pts = one(st, placed);
+    if (!pts) continue;
     placed = placed.concat(toSegs(pts));
-    out[st.i] = pts.map(p => ({ x: p.x, y: p.y }));
+    found.set(st.i, pts);
   }
+  // rip-up passes: every arrow again, now seeing all the others (an early arrow could not
+  // know where a later one would go), until nothing changes. Then, for two arrows that still
+  // cross or touch, take both out and draw them in the other order. Skipped on very busy
+  // pages to stay quick.
+  const othersOf = (i, map) => {
+    let traffic = fixedSegs.slice();
+    map.forEach((pts, j) => { if (j !== i) traffic = traffic.concat(toSegs(pts)); });
+    return traffic;
+  };
+  const byI = new Map(stubs.map(st => [st.i, st]));
+  if (stubs.length > 1 && stubs.length <= 80) {
+    for (let pass = 0; pass < 3 && !late(PASS_MS); pass++) {
+      let changed = false;
+      for (const st of stubs) {
+        if (late(PASS_MS)) break;
+        if (!found.has(st.i)) continue;
+        const pts = one(st, othersOf(st.i, found));
+        if (pts && JSON.stringify(pts) !== JSON.stringify(found.get(st.i))) { found.set(st.i, pts); changed = true; }
+      }
+      if (!changed) break;
+    }
+    // how clean the drawing is: clashes count most, then bends, then length
+    const total = map => {
+      const ids = [...map.keys()];
+      let c = 0;
+      for (let x = 0; x < ids.length; x++) for (let y = x + 1; y < ids.length; y++) c += 1000 * clash(map.get(ids[x]), map.get(ids[y]));
+      for (const id of ids) {
+        const pts = map.get(id);
+        c += 1000 * clashFixed(pts, fixedSegs) + BEND * Math.max(0, pts.length - 2);
+        for (let k = 0; k < pts.length - 1; k++) c += 0.05 * (Math.abs(pts[k + 1].x - pts[k].x) + Math.abs(pts[k + 1].y - pts[k].y));
+      }
+      return c;
+    };
+    const bbox = pts => ({
+      x1: Math.min(...pts.map(p => p.x)) - 20, x2: Math.max(...pts.map(p => p.x)) + 20,
+      y1: Math.min(...pts.map(p => p.y)) - 20, y2: Math.max(...pts.map(p => p.y)) + 20
+    });
+    const near = (a, b) => { const A = bbox(a), B = bbox(b); return A.x1 < B.x2 && B.x1 < A.x2 && A.y1 < B.y2 && B.y1 < A.y2; };
+    for (let iter = 0; iter < 6 && !late(PAIR_MS); iter++) {
+      const base = total(found);
+      if (!base) break;
+      let improved = false;
+      const ids = [...found.keys()];
+      outer:
+      for (let x = 0; x < ids.length; x++) for (let y = x + 1; y < ids.length; y++) {
+        if (late(PAIR_MS)) break outer;
+        if (!near(found.get(ids[x]), found.get(ids[y]))) continue;
+        for (const [p, q] of [[ids[y], ids[x]], [ids[x], ids[y]]]) {
+          const trial = new Map(found);
+          trial.delete(p); trial.delete(q);
+          const pp = one(byI.get(p), othersOf(p, trial));
+          if (!pp) continue;
+          trial.set(p, pp);
+          const qq = one(byI.get(q), othersOf(q, trial));
+          if (!qq) continue;
+          trial.set(q, qq);
+          if (total(trial) < base - 1) { found.clear(); trial.forEach((v, k) => found.set(k, v)); improved = true; break outer; }
+        }
+      }
+      if (!improved) break;
+    }
+  }
+  const out = {};
+  found.forEach((pts, i) => { out[i] = pts.map(p => ({ x: p.x, y: p.y })); });
   return out;
 }
 
@@ -625,4 +829,66 @@ export function layoutScore(nodes, pairs) {
     }
   }
   return { score: crossings * 1000 + failed * 2000 + bends * 14 + length / 10 + near * 2, crossings, crossPairs, routed };
+}
+
+
+/**
+ * Imported diagrams: the sides an arrow had in the file sometimes force a detour (the target's
+ * side faces away, or two arrows must share a narrow channel). For each arrow without bends of
+ * its own, every pair of sides is tried on its own and the cheapest line wins; a side differing
+ * from the file's costs SIDE_CHANGE, so the file's sides stay unless another pair is clearly
+ * cleaner. Only the sides change: the canvas' router draws the paths. Returns new edges.
+ */
+const SIDE_CHANGE = 160;
+export function chooseSides(process) {
+  const nodes = process?.nodes || [];
+  const edges = process?.edges || [];
+  const byId = new Map(nodes.map(n => [String(n.id), n]));
+  const boxes = boxesOf(nodes);
+  const OPP = { top: 'bottom', bottom: 'top', left: 'right', right: 'left' };
+  const plan = (a, b, s, t) => {
+    let sd = [EXT, STUB + 3], td = [END_EXT, EXT, STUB + 3];
+    if (OPP[s] === t) {
+      const ov = (s === 'left' || s === 'right') ? (a.y < b.y + b.h && b.y < a.y + a.h) : (a.x < b.x + b.w && b.x < a.x + a.w);
+      if (ov) {
+        const gap = s === 'right' ? b.x - (a.x + a.w) : s === 'left' ? a.x - (b.x + b.w) : s === 'bottom' ? b.y - (a.y + a.h) : a.y - (b.y + b.h);
+        if (gap < 2 * STUB + 8) return null;
+        if (gap < EXT + END_EXT + 8) { const h = Math.floor((gap - 8) / 2); sd = [h]; td = [h]; }
+      }
+    }
+    const fit = (n, side, dists) => {
+      for (const d of dists) { const p = stubOf(n, side, 0, d); if (boxes.isAccessible(p.x, p.y)) return p; }
+      return null;
+    };
+    const sp = fit(a, s, sd), ep = fit(b, t, td);
+    return sp && ep ? { sp, ep } : null;
+  };
+  return edges.map((e) => {
+    if (e.via?.length || String(e.from) === String(e.to)) return e;
+    const a = byId.get(String(e.from)), b = byId.get(String(e.to));
+    if (!a || !b) return e;
+    const list = [];
+    for (const s of SIDES) for (const t of SIDES) {
+      const p = plan(a, b, s, t);
+      if (p) list.push({ s, t, ...p });
+    }
+    if (!list.length) return e;
+    // a small grid of its own: only the boxes round these two (quick, also on big pages)
+    const win = {
+      x1: Math.min(a.x, b.x) - WINDOW, x2: Math.max(a.x + a.w, b.x + b.w) + WINDOW,
+      y1: Math.min(a.y, b.y) - WINDOW, y2: Math.max(a.y + a.h, b.y + b.h) + WINDOW
+    };
+    const near = nodes.filter(n => n.x < win.x2 && n.x + n.w > win.x1 && n.y < win.y2 && n.y + n.h > win.y1);
+    const grid = buildGrid(near, list.flatMap(o => [o.sp, o.ep]));
+    const s0 = e.s || 'right', t0 = e.e || 'left';
+    let best = null;
+    for (const o of list) {
+      const r = search(grid, boxes, [{ side: o.s, x: o.sp.x, y: o.sp.y }], [{ side: o.t, x: o.ep.x, y: o.ep.y }], [], [], -1, win);
+      if (!r) continue;
+      const cost = r.cost + (o.s !== s0 ? SIDE_CHANGE : 0) + (o.t !== t0 ? SIDE_CHANGE : 0);
+      if (globalThis.__sideDbg === String(e.from) + '>' + String(e.to)) console.log('SIDES', o.s, o.t, Math.round(r.cost), Math.round(cost));
+      if (!best || cost < best.cost) best = { cost, s: o.s, t: o.t };
+    }
+    return best && (best.s !== s0 || best.t !== t0) ? { ...e, s: best.s, e: best.t } : e;
+  });
 }

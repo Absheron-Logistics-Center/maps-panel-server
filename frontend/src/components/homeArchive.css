@@ -194,3 +194,6 @@
 .archive-meta { display: flex !important; flex-wrap: wrap; align-items: center; gap: 4px 12px; }
 .archive-meta .ha-tag { font-size: 11px; }
 .gm-menu .gm-sep { display: block; height: 1px; margin: 5px 6px; background: var(--border-soft); }
+
+/* (1.8.38) PDF / JSON / Visio */
+.ge-seg.three { grid-template-columns: repeat(3, minmax(0, 1fr)); }

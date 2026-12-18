@@ -1,6 +1,6 @@
 import { useState, useEffect, useRef, useMemo, useCallback, useDeferredValue, startTransition } from 'react';
 import {
-  LogOut, ChevronLeft, Download, Upload, Plus, Search, X, Archive, ArchiveRestore,
+  ChevronLeft, Download, Upload, Plus, Search, X, Archive, ArchiveRestore,
   Link2, Unlink, ExternalLink, Loader2, Check, ArrowRight, ArrowLeft, FolderOpen, Trash2, AlertTriangle, Menu, Link2Off, MoreHorizontal, ListChecks
 } from 'lucide-react';
 import { api } from '../api/client.js';
@@ -83,10 +83,6 @@ function fmtDate(iso) {
   const d = new Date(iso);
   if (Number.isNaN(d.getTime())) return '—';
   return `${String(d.getDate()).padStart(2, '0')}.${String(d.getMonth() + 1).padStart(2, '0')}.${d.getFullYear()}`;
-}
-function fmtTime(d) {
-  const h = d.getHours();
-  return `${String(h % 12 || 12).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')} ${h >= 12 ? 'PM' : 'AM'}`;
 }
 const MONTH_SHORT = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 // Excel imports can leave a Date.toString() dump in a free-text date field.
@@ -1169,60 +1165,9 @@ export default function SheetsPage({ kind = 'diagrams', onBack, onLogout, onOpen
     );
   }
 
-  return (
-    <div className="hs-page">
-      <div className="topbar">
-        <div className="top-left">
-          <button className="pill-chip back-chip" onClick={onBack}>
-            <ChevronLeft size={16} /><span>{tByText('Geri')}</span>
-          </button>
-          <div className="pill-chip">{fmtTime(now)}</div>
-          <div className="pill-chip">{fmtDate(now)}</div>
-        </div>
-        <div className="top-right">
-          {isAdmin && <AiButton active={aiOpen} onClick={() => setAiOpen(v => !v)} />}
-          <button className="logout-btn" onClick={onLogout}>
-            <LogOut size={16} /><span>{t('topbar.logout', 'Çıxış')}</span>
-          </button>
-        </div>
-      </div>
-
-      <main className="hs-main">
-        <header className="hs-head">
-          <div className="hs-head-text">
-            <div className="hs-eyebrow">{meta.section}</div>
-            <h1>{tByText(meta.title)}</h1>
-            <p>Əsas səhifədən ayrıca saxlanılır · {stats.total} sətir</p>
-          </div>
-          <div className="hs-head-actions">
-            <button className="hs-btn ghost" onClick={() => handleExport()} title="Görünən sətirləri Excel-ə çıxart">
-              <Download size={16} /><span>{tByText('Excel-ə çıxart')}</span>
-            </button>
-            {isAdmin && (
-              <button className="hs-btn ghost" onClick={() => importInputRef.current?.click()} disabled={importBusy}>
-                {importBusy ? <Loader2 size={16} className="spin" /> : <Upload size={16} />}<span>{tByText('Excel-dən idxal et')}</span>
-              </button>
-            )}
-            <button className="hs-btn ghost" onClick={() => setArchiveOpen(true)}>
-              <Archive size={16} /><span>Arxiv</span>{archiveCount ? <span className="hs-count">{archiveCount}</span> : null}
-            </button>
-            {isAdmin && items.length > 0 && (
-              <button className="hs-btn ghost danger" onClick={() => setClearOpen(true)} title="Bütün hesabatı təmizlə (əsas səhifəyə toxunmur)">
-                <Trash2 size={16} /><span>Hamısını təmizlə</span>
-              </button>
-            )}
-            {isAdmin && (
-              <button className="hs-btn primary" onClick={startDraft}>
-                <Plus size={16} /><span>Yeni sətir</span>
-              </button>
-            )}
-            <input ref={importInputRef} type="file" accept=".xlsx,.xls" hidden onChange={handleImportFile} />
-            <input ref={fileInputRef} type="file" accept=".pdf,.doc,.docx,.xls,.xlsx" hidden onChange={onRowFilePicked} />
-          </div>
-        </header>
-
-        {withStatus && (
-          <section className="hs-overview">
+  // status bar + counts (full width above the table)
+  const overview = (
+          <section className="hs-overview hs-overview-full">
             <div className="hs-bar" aria-hidden>
               {STATUS_ORDER.map(k => stats.by[k] ? (
                 <span key={k} className={`hs-bar-seg st-${k}`} style={{ width: `${(stats.by[k] / total) * 100}%` }} />
@@ -1245,7 +1190,52 @@ export default function SheetsPage({ kind = 'diagrams', onBack, onLogout, onOpen
               )}
             </div>
           </section>
-        )}
+  );
+
+  return (
+    <div className="hs-page">
+      <div className="topbar tb-list">
+        <div className="top-left">
+          <button className="pill-chip back-chip" onClick={onBack}>
+            <ChevronLeft size={16} /><span>{tByText('Geri')}</span>
+          </button>
+          {/* the report's name in the top bar (no clock / date here) */}
+          <div className="hs-top-title">{tByText(meta.title)}</div>
+        </div>
+        <div className="top-right">
+          {/* the report's actions live in the top bar (owner's wish); no Çıxış here */}
+              <div className="hs-head-actions hs-top-actions">
+                <button className="hs-btn ghost" onClick={() => handleExport()} title="Görünən sətirləri Excel-ə çıxart">
+                  <Download size={16} /><span>{tByText('Excel-ə çıxart')}</span>
+                </button>
+                {isAdmin && (
+                  <button className="hs-btn ghost" onClick={() => importInputRef.current?.click()} disabled={importBusy}>
+                    {importBusy ? <Loader2 size={16} className="spin" /> : <Upload size={16} />}<span>{tByText('Excel-dən idxal et')}</span>
+                  </button>
+                )}
+                <button className="hs-btn ghost" onClick={() => setArchiveOpen(true)}>
+                  <Archive size={16} /><span>Arxiv</span>{archiveCount ? <span className="hs-count">{archiveCount}</span> : null}
+                </button>
+                {isAdmin && items.length > 0 && (
+                  <button className="hs-btn ghost danger" onClick={() => setClearOpen(true)} title="Bütün hesabatı təmizlə (əsas səhifəyə toxunmur)">
+                    <Trash2 size={16} /><span>Hamısını təmizlə</span>
+                  </button>
+                )}
+                {isAdmin && (
+                  <button className="hs-btn primary" onClick={startDraft}>
+                    <Plus size={16} /><span>Yeni sətir</span>
+                  </button>
+                )}
+                <input ref={importInputRef} type="file" accept=".xlsx,.xls" hidden onChange={handleImportFile} />
+                <input ref={fileInputRef} type="file" accept=".pdf,.doc,.docx,.xls,.xlsx" hidden onChange={onRowFilePicked} />
+              </div>
+          {isAdmin && <AiButton active={aiOpen} onClick={() => setAiOpen(v => !v)} />}
+        </div>
+      </div>
+
+      <main className="hs-main">
+        {/* the status bar and its counts: full width, like the table under it */}
+        {withStatus && overview}
 
         <section className="hs-card">
           <div className="hs-toolbar">

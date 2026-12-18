@@ -1,9 +1,9 @@
 // Diagram.jsx
 import { useState, useEffect, useLayoutEffect, useCallback, useRef, useMemo } from 'react';
 import {
-  ChevronLeft, LogOut, Edit3, Eye, EyeOff, Save, Loader2, CheckCircle2, AlertCircle, Undo2, Redo2,
+  ChevronLeft, Edit3, Eye, EyeOff, Save, Loader2, CheckCircle2, AlertCircle, Undo2, Redo2,
   Maximize2, Minimize2, PanelRight, PanelRightOpen, X,
-  Play, Pause, SkipBack, SkipForward, RotateCcw, MonitorPlay, Clock
+  Play, Pause, SkipBack, SkipForward, RotateCcw, MonitorPlay, Clock, Minus, Plus
 } from './icons.jsx';
 import { LogoFull } from './Logo.jsx';
 import DiagramSwitcher from './DiagramSwitcher.jsx';
@@ -19,6 +19,7 @@ import { autoNodeHeight } from './nodeMeasure.js';
 import { nodeDefaults } from './nodeStyle.js';
 import { resolveNodePlacement, findFreeSpot } from './nodeLayout.js';
 import AiButton from './ai/AiButton.jsx';
+import { createDiagramAction } from './ai/createDiagram.js';
 import { AiBinding, useAi } from './ai/AiHost.jsx';
 import { StatusControl } from './Status.jsx';
 import SaveReminder from './SaveReminder.jsx';
@@ -28,7 +29,13 @@ import { repackLanes } from './laneRepack.js';
 import { buildFromSpec, findLane, nextNodeId as nextFreeNodeId, portsFor, safeShape, safeStyle } from './ai/aiBuild.js';
 import { buildDiagramSvg } from './diagramExport.js';
 import { svgToAttachment } from './ai/aiAttachments.js';
-import { tidyEdges } from './ai/aiRoute.js';
+import { tidyEdges, chooseSides } from './ai/aiRoute.js';
+import { tidyDiagram, laidOutForAction } from './ai/tidyLayout.js';
+import { tidyEdgesAvoid } from './ai/avoidRoute.js';
+import { exportDiagramToJson, exportDiagramToPdf } from './diagramExport.js';
+import { downloadBlob, safeFileName } from './pdfFiles.js';
+import { diagramToVsdx } from './export/vsdxWriter.js';
+import { moveRenameAction, mergeDiagramsAction } from './ai/diagramOps.js';
 
 const DRAFT_KEY = (id) => `absheron_draft_${id}`;
 const DRAFT_TS_KEY = (id) => `absheron_draft_${id}_ts`;
@@ -137,6 +144,25 @@ export default function Diagram({ processId, focusNodeId, onBack, onLogout, onOp
   const [containerW, setContainerW] = useState(0);
   const [containerH, setContainerH] = useState(0);
   const containerRef = useRef(null);
+  // width of the visible work area: the canvas is never narrower than the screen, so the lane
+  // lines run across the whole width even when zoomed out
+  const [viewW, setViewW] = useState(0);
+  useEffect(() => {
+    const sc = containerRef.current;
+    if (!sc || typeof ResizeObserver === 'undefined') return undefined;
+    // inside width: without the scroll area's own padding and the canvas's margin
+    const inner = () => {
+      const cs = getComputedStyle(sc);
+      const cv = sc.querySelector('.diagram-canvas');
+      const ms = cv ? getComputedStyle(cv) : null;
+      return sc.clientWidth - (parseFloat(cs.paddingLeft) || 0) - (parseFloat(cs.paddingRight) || 0)
+        - (ms ? (parseFloat(ms.marginLeft) || 0) + (parseFloat(ms.marginRight) || 0) : 0);
+    };
+    const ro = new ResizeObserver(() => setViewW(inner()));
+    ro.observe(sc);
+    setViewW(inner());
+    return () => ro.disconnect();
+  });
 
   const [hasDraft, setHasDraft] = useState(false);
   const [draftTs, setDraftTs] = useState(null); // ms timestamp of the last unsaved edit
@@ -939,11 +965,13 @@ export default function Diagram({ processId, focusNodeId, onBack, onLogout, onOp
     setSelection({ kind: 'node', id });
   }
 
-  /** Change zoom keeping one point of the diagram in place: the middle of the
-   *  view, or the mouse pointer (Ctrl + wheel). The new scroll position is set
+  /** Change zoom keeping one side in place: the left edge (slider, + / −), the box
+   *  under the pointer (Ctrl + wheel on a box), or the left / right edge by which half
+   *  of the canvas the pointer is in (Ctrl + wheel elsewhere). The new scroll position is set
    *  before the screen is drawn (layout effect below), so nothing jumps. A run
    *  of quick wheel steps keeps the first anchor until the screen catches up. */
   const zoomAnchorRef = useRef(null);
+  const zoomModeRef = useRef(null);   // { mode: 'box' | 'left' | 'right', t } of the wheel gesture going on
   function zoomAround(next, at) {
     const z0 = zoomRef.current || 1;
     const z1 = Math.round(Math.min(2, Math.max(0.25, next)) * 100) / 100;
@@ -952,8 +980,25 @@ export default function Diagram({ processId, focusNodeId, onBack, onLogout, onOp
     const sc = containerRef.current;
     if (sc && !zoomAnchorRef.current) {
       const r = sc.getBoundingClientRect();
-      const ox = at ? at.x - r.left : sc.clientWidth / 2;
-      const oy = at ? at.y - r.top : sc.clientHeight / 2;
+      // Which side stays in place when zooming:
+      //  - slider and + / −: the LEFT edge (the start of the diagram stays in sight);
+      //  - Ctrl + wheel / pinch ON a box: that box (zooms toward it);
+      //  - Ctrl + wheel / pinch elsewhere: the left edge when the pointer is in the left half of the
+      //    canvas, the right edge when it is in the right half.
+      // Up and down: the wheel keeps the pointer's height, the slider and buttons keep the top.
+      // One wheel / pinch gesture keeps the choice it started with: zooming moves the boxes, and
+      // a box sliding under a still pointer must not switch the side half way.
+      const now = Date.now();
+      let mode = 'left';
+      if (at) {
+        const prev = zoomModeRef.current;
+        if (prev && now - prev.t < 500) mode = prev.mode;
+        else mode = document.elementFromPoint(at.x, at.y)?.closest?.('.node') ? 'box'
+          : (at.x - r.left > sc.clientWidth / 2 ? 'right' : 'left');
+        zoomModeRef.current = { mode, t: now };
+      }
+      const ox = mode === 'box' ? at.x - r.left : mode === 'right' ? sc.clientWidth : 0;
+      const oy = at ? at.y - r.top : 0;
       zoomAnchorRef.current = { x: (sc.scrollLeft + ox) / z0, y: (sc.scrollTop + oy) / z0, ox, oy };
     }
     zoomRef.current = z1;
@@ -1302,6 +1347,7 @@ export default function Diagram({ processId, focusNodeId, onBack, onLogout, onOp
         id: p.id,
         title: p.title,
         subtitle: p.subtitle || '',
+        groupId: p.groupId ?? null,
         lanes: (p.lanes || []).map(l => ({ id: l.id, label: l.label })),
         nodes: (p.nodes || []).map(n => ({
           id: n.id,
@@ -1330,12 +1376,19 @@ export default function Diagram({ processId, focusNodeId, onBack, onLogout, onOp
 
   async function runAiActions(actions) {
     const log = [];
+    // new steps can be named by the model ("ref"), so arrows in the same batch reach them
+    const refs = new Map();
+    const idOf = (v) => (v != null && refs.has(String(v)) ? refs.get(String(v)) : v);
+    // steps whose arrows must be drawn again when the batch is done (1.8.29): the model only
+    // edits the data, it cannot see where boxes land, so their arrows are routed here
+    const touched = new Set();
     // Anything that mutates the diagram goes through updateProcess(), so every
     // AI edit lands in the undo stack and Ctrl+Z takes it back.
-    for (const a of actions) {
+    for (let a of actions) {
       switch (a.type) {
         case 'generate_diagram': {
-          const built = buildFromSpec(a);
+          // laid out by ELK + libavoid, like every diagram Gemini makes
+          const built = await laidOutForAction(a, buildFromSpec);
           updateProcess(p => ({
             ...p,
             lanes: built.lanes,
@@ -1383,7 +1436,13 @@ export default function Diagram({ processId, focusNodeId, onBack, onLogout, onOp
           const style = safeStyle(a.style);
           const text = a.text || 'Yeni addım';
           const def = nodeDefaults(shape);
-          const id = nextFreeNodeId(p0.nodes);
+          // the document's own number when the model gives one that is still free
+          const want = a.id != null && /^(\d+|[A-Z])(\.\d+)*$/i.test(String(a.id))
+            && !p0.nodes.some(n => String(n.id) === String(a.id)) ? String(a.id) : null;
+          const id = want ? (/^\d+$/.test(want) ? Number(want) : want) : nextFreeNodeId(p0.nodes);
+          if (a.ref != null) refs.set(String(a.ref), id);
+          // next to the step it follows (after / from), not at the far end of the lane
+          const after = p0.nodes.find(n => String(n.id) === String(idOf(a.after ?? a.from ?? a.next_to)));
           let h = def.h;
           try { h = autoNodeHeight({ type: shape, style, w: def.w }, text); } catch { /* default */ }
           updateProcess(p => {
@@ -1391,25 +1450,41 @@ export default function Diagram({ processId, focusNodeId, onBack, onLogout, onOp
             const laneNodes = p.nodes.filter(n => n.laneId === l.id);
             // Land it to the right of whatever is already in the lane, then let
             // the shared placement helper clear any leftover overlap.
-            const startX = laneNodes.length
-              ? Math.max(...laneNodes.map(n => n.x + n.w)) + 70
-              : 85;
-            const { x, y } = resolveNodePlacement(
-              { x: startX, y: l.y + 30, w: def.w, h },
+            const startX = after
+              ? after.x + after.w + 70
+              : laneNodes.length
+                ? Math.max(...laneNodes.map(n => n.x + n.w)) + 70
+                : 85;
+            // in the same row as the step it follows when that is in this lane
+            const startY = after && after.laneId === l.id ? after.y + (after.h - h) / 2 : l.y + 30;
+            let { x, y } = resolveNodePlacement(
+              { x: startX, y: startY, w: def.w, h },
               laneNodes,
               { laneTop: l.y }
             );
+            // the nearest spot where it touches no other box (the lane grows if it must)
+            const free = findFreeSpot({ x: startX, y: startY, w: def.w, h }, laneNodes, { laneTop: l.y, laneBottom: l.y + l.h });
+            if (free) ({ x, y } = free);
             const info = { general: (a.general?.length ? a.general : ['']) };
             if (a.risks?.length) info.risks = a.risks;
             const node = { id, type: shape, style, x, y, laneId: l.id, w: def.w, h, text, info };
             const r = repackLanes(p.lanes, [...p.nodes, node]);
             return { ...p, lanes: r.lanes, nodes: r.nodes };
           });
+          touched.add(String(id));
+          // "after" also means an arrow from that step, unless the model draws its own
+          if (after && a.connect !== false && !actions.some(x => x.type === 'add_edge' && String(idOf(x.to)) === String(a.ref ?? id))) {
+            const { s: ps, t: pt } = portsFor(after, { x: after.x + after.w + 70, y: after.y, w: def.w, h });
+            updateProcess(p => ({ ...p, edges: [...p.edges, { from: after.id, to: id, s: ps, e: pt, dashed: false }] }));
+            touched.add(String(after.id));
+          }
           setSelection({ kind: 'node', id });
           log.push(`Node #${id} əlavə edildi: "${text}"`);
           break;
         }
         case 'update_node': {
+          a = { ...a, nodeId: idOf(a.nodeId) };
+          touched.add(String(a.nodeId));
           const exists = (processRef.current?.nodes || []).some(n => String(n.id) === String(a.nodeId));
           if (!exists) { log.push(`Node #${a.nodeId} tapılmadı.`); break; }
           updateProcess(p => ({
@@ -1435,6 +1510,12 @@ export default function Diagram({ processId, focusNodeId, onBack, onLogout, onOp
           break;
         }
         case 'delete_node': {
+          a = { ...a, nodeId: idOf(a.nodeId) };
+          // the arrows of its neighbours go round a box that is no longer there
+          for (const e of processRef.current?.edges || []) {
+            if (String(e.from) === String(a.nodeId)) touched.add(String(e.to));
+            if (String(e.to) === String(a.nodeId)) touched.add(String(e.from));
+          }
           updateProcess(p => ({
             ...p,
             nodes: p.nodes.filter(n => String(n.id) !== String(a.nodeId)),
@@ -1446,8 +1527,8 @@ export default function Diagram({ processId, focusNodeId, onBack, onLogout, onOp
         }
         case 'add_edge': {
           const p0 = processRef.current;
-          const from = p0?.nodes.find(n => String(n.id) === String(a.from));
-          const to = p0?.nodes.find(n => String(n.id) === String(a.to));
+          const from = p0?.nodes.find(n => String(n.id) === String(idOf(a.from)));
+          const to = p0?.nodes.find(n => String(n.id) === String(idOf(a.to)));
           if (!from || !to) { log.push('Ox üçün node tapılmadı.'); break; }
           // Ports come from the real geometry, not from the model's guess.
           const { s, t } = portsFor(from, to);
@@ -1458,13 +1539,14 @@ export default function Diagram({ processId, focusNodeId, onBack, onLogout, onOp
             if (a.label) edge.label = a.label;
             return { ...p, edges: [...p.edges, edge] };
           });
+          touched.add(String(from.id)); touched.add(String(to.id));
           log.push(`Ox: #${from.id} → #${to.id}`);
           break;
         }
         case 'delete_edge': {
           updateProcess(p => ({
             ...p,
-            edges: p.edges.filter(e => !(String(e.from) === String(a.from) && String(e.to) === String(a.to)))
+            edges: p.edges.filter(e => !(String(e.from) === String(idOf(a.from)) && String(e.to) === String(idOf(a.to))))
           }));
           log.push(`Ox silindi: #${a.from} → #${a.to}`);
           break;
@@ -1479,15 +1561,16 @@ export default function Diagram({ processId, focusNodeId, onBack, onLogout, onOp
           break;
         }
         case 'relayout': {
-          updateProcess(p => {
-            const r = repackLanes(p.lanes, p.nodes);
-            return { ...p, lanes: r.lanes, nodes: r.nodes };
-          });
-          log.push('Yerləşmə səliqəyə salındı.');
+          // the whole map in clean flow columns, every arrow drawn fresh (Ctrl+Z takes it back)
+          const t = await tidyDiagram(processRef.current);
+          updateProcess(p => ({ ...p, lanes: t.lanes, nodes: t.nodes, edges: t.edges, width: Math.max(p.width || 0, t.width), height: t.height }), 'relayout');
+          log.push('Diaqram səliqəyə salındı: addımlar axın sırası ilə sütunlara düzüldü, oxlar yenidən çəkildi. Ctrl+Z ilə geri ala bilərsiniz.');
           break;
         }
         case 'tidy_edges': {
-          updateProcess(p => ({ ...p, edges: tidyEdges(p) }), 'tidy-edges');
+          // libavoid, the boxes stay where they are
+          const edges = await tidyEdgesAvoid(processRef.current, { portsFor, fallback: tidyEdges });
+          updateProcess(p => ({ ...p, edges }), 'tidy-edges');
           log.push('Bütün oxlar səliqəyə salındı (kəsişmə və üst-üstə düşmə olmadan). Ctrl+Z ilə geri ala bilərsiniz.');
           break;
         }
@@ -1503,12 +1586,79 @@ export default function Diagram({ processId, focusNodeId, onBack, onLogout, onOp
         case 'archive_diagram':
           await onArchiveDiagram();
           return log;
+        case 'export_diagram': {
+          // the same downloads as the diagram's own "Paylaş" panel (PDF / JSON), plus Visio
+          const fmt = ({ vsdx: 'visio', vsd: 'visio' })[String(a.format || 'pdf').toLowerCase()] || String(a.format || 'pdf').toLowerCase();
+          // another diagram named by id: downloaded from the server; otherwise the open one
+          const p = a.processId != null && String(a.processId) !== String(processId)
+            ? await api.getProcess(a.processId)
+            : processRef.current;
+          if (!p) throw new Error('Diaqram açıq deyil.');
+          if (fmt === 'pdf') exportDiagramToPdf(p, { orientation: a.orientation === 'portrait' ? 'portrait' : 'landscape' });
+          else if (fmt === 'json') exportDiagramToJson(p);
+          else if (fmt === 'visio') downloadBlob(await diagramToVsdx(p, { split: a.split !== false && a.onePage !== true }), `${safeFileName(p.title || 'diaqram')}.vsdx`);
+          else throw new Error(`"${a.format}" formatı yoxdur. Olar: PDF, JSON, Visio.`);
+          log.push(`"${p.title}" ${fmt === 'visio' ? 'Visio' : fmt.toUpperCase()} olaraq yükləndi${fmt === 'pdf' ? ' (çap pəncərəsində "PDF kimi saxla" seçin)' : ''}.`);
+          break;
+        }
+        case 'export_folder':
+          throw new Error('Qovluğu yükləmək İş axışları siyahısında olur: oraya keçin və yenidən deyin (və ya qovluğun "Yüklə" düyməsini basın).');
+        case 'rename_diagram':
+        case 'move_diagram': {
+          const r = await moveRenameAction(a, { currentId: processId });
+          if (typeof r === 'string') { log.push(r); break; }
+          // the open diagram: keep the screen in step, so the next save does not undo it
+          if (String(r.id) === String(processId)) {
+            setProcess(p => (p ? {
+              ...p,
+              ...(r.title ? { title: r.title } : {}),
+              ...(a.subtitle != null ? { subtitle: a.subtitle } : {}),
+              ...(r.groupId != null ? { groupId: r.groupId } : {})
+            } : p));
+          }
+          log.push(r.line);
+          break;
+        }
+        case 'merge_diagrams': {
+          // save first: the join reads the diagrams from the server
+          if (dirty && !isViewer) { try { await save({ auto: true }); } catch { /* joined from the last save */ } }
+          const r = await mergeDiagramsAction(a, { currentId: processId });
+          log.push(r.line);
+          if (onOpenProcess) setTimeout(() => onOpenProcess(r.process.id), 0);
+          return log;
+        }
+        case 'create_diagram': {
+          // a NEW diagram asked for while this one is open: made in the named folder (or this
+          // diagram's folder), then opened
+          const r = await createDiagramAction(a, { fallbackGroupId: process?.groupId ?? null });
+          log.push(`Diaqram yaradıldı: "${r.process.title}", "${r.groupName}" qovluğunda, ${r.nodes} node, ${r.edges} əlaqə`);
+          if (onOpenProcess) setTimeout(() => onOpenProcess(r.process.id), 0);
+          return log;
+        }
         case 'logout':
           logout();
           return log;
         default:
           log.push(`Naməlum əməliyyat: ${a.type}`);
       }
+    }
+    if (touched.size) {
+      // arrows of the changed steps: best sides for where the boxes really are, old bends dropped
+      // (the canvas draws a clean path round the boxes for an arrow without bends)
+      updateProcess(p => {
+        let routed = p.edges;
+        try { routed = chooseSides(p); } catch { /* keep sides */ }
+        const hit = (e) => touched.has(String(e.from)) || touched.has(String(e.to));
+        return {
+          ...p,
+          edges: p.edges.map((e, i) => {
+            // bends drawn by hand stay as the user made them
+            if (!hit(e) || e.viaHand) return e;
+            const { via: _old, ...rest } = routed[i] || e;
+            return rest;
+          })
+        };
+      }, 'ai-route');
     }
     return log;
   }
@@ -1524,7 +1674,7 @@ export default function Diagram({ processId, focusNodeId, onBack, onLogout, onOp
   })();
   const viewZoom = fitZoom ?? zoom;
   zoomRef.current = viewZoom;
-  // after a zoom step, put the anchored point back under the pointer / centre
+  // after a zoom step, put the anchored point back under the pointer / top-left corner
   // before the screen is drawn
   useLayoutEffect(() => {
     const a = zoomAnchorRef.current;
@@ -1537,7 +1687,7 @@ export default function Diagram({ processId, focusNodeId, onBack, onLogout, onOp
 
   return (
     <>
-      <div className={`topbar ${presenting ? 'is-hidden' : ''}`}>
+      <div className={`topbar tb-edit ${presenting ? 'is-hidden' : ''}`}>
         <div className="top-left">
           <button className="pill-chip back-chip" onClick={onBack}>
             <ChevronLeft size={16} />
@@ -1586,11 +1736,9 @@ export default function Diagram({ processId, focusNodeId, onBack, onLogout, onOp
           )}
 
           {!isViewer && editMode && (
-            <SaveStatus saving={saving} dirty={dirty} error={saveError} savedAt={savedAt} />
-          )}
-
-          {!isViewer && editMode && (
             <div className="history-group">
+              {/* save state, undo, redo: one group (edit mode) */}
+              <SaveStatus saving={saving} dirty={dirty} error={saveError} savedAt={savedAt} />
               <button
                 className="hist-btn"
                 onClick={undo}
@@ -1610,7 +1758,16 @@ export default function Diagram({ processId, focusNodeId, onBack, onLogout, onOp
             </div>
           )}
 
+          {!isViewer && editMode && <span className="tb-sep" aria-hidden="true" />}
+
           <AiButton active={aiOpen} onClick={() => setAiOpen(v => !v)} />
+
+          {/* the notification bell sits with the AI button (icon tools), before the text buttons */}
+          {!isViewer && editMode && (
+            <SaveReminder editMode={editMode} dirty={dirty} onSave={save} />
+          )}
+
+          <span className="tb-sep" aria-hidden="true" />
 
           {process && process.nodes.length > 0 && (
             <button
@@ -1621,10 +1778,6 @@ export default function Diagram({ processId, focusNodeId, onBack, onLogout, onOp
               <MonitorPlay size={16} />
               <span>{t('topbar.presentation', 'Təqdimat')}</span>
             </button>
-          )}
-
-          {!isViewer && editMode && (
-            <SaveReminder editMode={editMode} dirty={dirty} onSave={save} />
           )}
 
           {!isViewer && editMode && (
@@ -1653,9 +1806,7 @@ export default function Diagram({ processId, focusNodeId, onBack, onLogout, onOp
             </div>
           )}
 
-          <button className="logout-btn" onClick={logout}>
-            <LogOut size={16} /><span>{t('topbar.logout', 'Çıxış')}</span>
-          </button>
+          {/* no Çıxış on the İş axışları pages (owner's wish); logging out is on the main page */}
         </div>
       </div>
 
@@ -1782,6 +1933,7 @@ export default function Diagram({ processId, focusNodeId, onBack, onLogout, onOp
                   deleteSelectedNodes={deleteSelectedNodes}
                   presentActiveId={presenting ? (presentCurrent?.id ?? null) : null}
                   zoom={viewZoom}
+                  minW={viewW ? Math.floor(viewW / (viewZoom || 1)) : 0}
                   extraW={fit ? 0 : extra.w}
                   extraH={fit ? 0 : extra.h}
                 />
@@ -1988,7 +2140,7 @@ function ZoomSlider({ zoom, onZoom, shifted }) {
   const pct = Math.round(zoom * 100);
   return (
     <div className={`zoom-slider ${shifted ? 'shifted' : ''}`} onMouseDown={e => e.stopPropagation()}>
-      <button className="zoom-btn" onClick={() => onZoom(zoom - 0.1)} title="Kiçilt (Ctrl + təkər)" aria-label="Kiçilt">−</button>
+      <button className="zoom-btn" onClick={() => onZoom(zoom - 0.1)} title="Kiçilt (Ctrl + təkər)" aria-label="Kiçilt"><Minus size={15} /></button>
       <input
         className="zoom-range"
         type="range" min={25} max={200} step={5}
@@ -1996,7 +2148,7 @@ function ZoomSlider({ zoom, onZoom, shifted }) {
         onChange={e => onZoom(Number(e.target.value) / 100)}
         aria-label="Miqyas"
       />
-      <button className="zoom-btn" onClick={() => onZoom(zoom + 0.1)} title="Böyüt (Ctrl + təkər)" aria-label="Böyüt">+</button>
+      <button className="zoom-btn" onClick={() => onZoom(zoom + 0.1)} title="Böyüt (Ctrl + təkər)" aria-label="Böyüt"><Plus size={15} /></button>
       <button className="zoom-pct" onClick={() => onZoom(1)} title="100%-ə qaytar">{pct}%</button>
     </div>
   );

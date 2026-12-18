@@ -1,8 +1,3 @@
-## 1.6.5 (2026-12-03)
-
-- Corrected update package manifest version so the updater detects this release as newer than 1.6.2.
-- Workflow explanation validation and automatic diagram reading changes are included in this release.
-
 ## 1.6.2 (2026-12-03)
 - Word proses sənədində hər bölmənin mətn keyfiyyəti artıq yoxlanılır: dəqiq 2 ayrı abzas və hər abzasda dəqiq 5 tam cümlə tələb olunur.
 - Bir cümləlik, natamam və ya siyahı formasında olan bölmələr öz-özünə qəbul edilmir; AI-yə konkret xəta bildirilərək tam məzmunu yenidən yaratmaq tapşırılır.

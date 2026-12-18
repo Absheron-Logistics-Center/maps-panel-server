@@ -1,0 +1,41 @@
+{
+  "id": "chat-mxrjk403-0",
+  "title": "Nə edə bilərsən?",
+  "view": "İş axışları",
+  "createdAt": 1797467665154,
+  "createdBy": "developer",
+  "updatedAt": 1797467665154,
+  "updatedBy": "developer",
+  "tokensIn": 0,
+  "tokensOut": 0,
+  "messages": [
+    {
+      "id": "u-mxrjkbb8-1",
+      "role": "user",
+      "content": "Nə edə bilərsən?",
+      "at": 1797510874436
+    },
+    {
+      "id": "a-mxrjkbb8-2",
+      "role": "assistant",
+      "content": "",
+      "thought": "",
+      "failovers": [
+        {
+          "type": "failover",
+          "from": "gemini:gemini-3.5-flash",
+          "to": "gemini:gemini-4-argon",
+          "reason": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-"
+        },
+        {
+          "type": "failover",
+          "from": "gemini:gemini-4-argon",
+          "to": "gemini:gemini-4-carbon",
+          "reason": "This model models/gemini-4-argon is no longer available to new users. Please update your code to use models/gemini-4-carbon for the latest features and improvem"
+        }
+      ],
+      "at": 1797510874436,
+      "stopped": true
+    }
+  ]
+}

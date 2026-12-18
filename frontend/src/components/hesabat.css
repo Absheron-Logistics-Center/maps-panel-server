@@ -195,23 +195,8 @@
 }
 .hs-suggest button:hover { background: var(--primary-soft); color: var(--primary-dark); }
 
-/* status pill inside the table */
-.hs-table .status-control .edit-chip {
-  height: 30px; padding: 0 10px; gap: 6px; border-radius: var(--r-pill);
-  font-size: 12.5px; font-weight: 600; border: 1px solid var(--border);
-  background: var(--surface); color: var(--text-muted); width: auto;
-}
-.hs-table .status-control .edit-chip .status-btn-main { display: inline-flex; align-items: center; gap: 6px; }
-.hs-table .status-control .edit-chip .status-btn-chevron { opacity: .5; }
-.hs-table .edit-chip.progress  { color: #0e7490; background: rgba(8,145,178,.10); border-color: rgba(8,145,178,.28); }
-.hs-table .edit-chip.prep      { color: #6d28d9; background: rgba(124,58,237,.10); border-color: rgba(124,58,237,.28); }
-.hs-table .edit-chip.notdone   { color: #b45309; background: rgba(217,119,6,.10); border-color: rgba(217,119,6,.28); }
-.hs-table .edit-chip.done      { color: #15803d; background: rgba(22,163,74,.10); border-color: rgba(22,163,74,.28); }
-.hs-table .edit-chip.cancelled { color: #b91c1c; background: rgba(220,38,38,.10); border-color: rgba(220,38,38,.28); }
-.hs-table .edit-chip.sign      { color: #86198f; background: rgba(162,28,175,.10); border-color: rgba(162,28,175,.28); }
-.hs-table .edit-chip.renew     { color: #0f766e; background: rgba(13,148,136,.10); border-color: rgba(13,148,136,.28); }
-.hs-table .edit-chip.none { border-style: dashed; }
-
+/* status inside the table: the same button as in the İş axışları list (styles.css
+   .status-control > .pill-chip.edit-chip), only filling its column */
 /* new row */
 .hs-draft td { background: var(--primary-soft) !important; padding-top: 8px; padding-bottom: 8px; }
 .hs-draft .c-n { color: var(--primary); }
@@ -544,3 +529,74 @@
 .hs-mt.no { background: #fef2f2; color: #b91c1c; }
 .hs-mt.warn { background: #fff7ed; color: #c2410c; }
 .hs-tag.good { background: #dcfce7; color: #15803d; }
+
+/* the status bar + counts sit to the right of the title (no separate block under it);
+   the chips always stay on ONE line: without room the whole block goes under the title */
+.hs-head { align-items: center; flex-wrap: wrap; }
+.hs-head-text { flex: 0 0 auto; }
+.hs-overview.in-head { flex: 0 1 auto; margin: 0 0 0 auto; padding: 12px 14px 10px; max-width: 100%; }
+.hs-overview.in-head .hs-bar { margin-bottom: 10px; }
+.hs-overview.in-head .hs-chips { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
+.hs-overview.in-head .hs-chips::-webkit-scrollbar { display: none; }
+.hs-overview.in-head .hs-chip { flex: 0 0 auto; }
+/* the report's buttons in the top bar */
+.topbar .hs-top-actions { flex-wrap: nowrap; gap: 6px; }
+.topbar .hs-top-actions .hs-btn { height: 34px; padding: 0 12px; font-size: 13px; }
+@media (max-width: 1200px) {
+  .topbar .hs-top-actions .hs-btn span:not(.hs-count) { display: none; }
+}
+
+/* ---------- 1.8.18: one screen, one scroll ----------
+   The page itself never scrolls: the status bar sits full width at the top and the table card
+   fills the rest of the window; only the table scrolls (up / down and sideways). */
+.hs-page { height: 100vh; min-height: 0; overflow: hidden; display: flex; flex-direction: column; }
+.hs-main {
+  flex: 1; min-height: 0; width: 100%; box-sizing: border-box;
+  display: flex; flex-direction: column;
+  padding: calc(var(--topbar-h) + 20px) 28px 20px;
+}
+.hs-overview.hs-overview-full { flex: none; width: 100%; box-sizing: border-box; margin: 0 0 14px; padding: 12px 14px 10px; }
+.hs-overview.hs-overview-full .hs-bar { margin-bottom: 10px; }
+.hs-overview.hs-overview-full .hs-chips { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
+.hs-overview.hs-overview-full .hs-chips::-webkit-scrollbar { display: none; }
+.hs-overview.hs-overview-full .hs-chip { flex: 0 0 auto; }
+.hs-main > .hs-card { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+.hs-main > .hs-card > .hs-toolbar { flex: none; }
+.hs-main > .hs-card > .hs-scroll { flex: 1; min-height: 0; max-height: none; }
+/* the report's name in the top bar */
+.hs-top-title { margin-left: 6px; font-size: 15px; font-weight: 700; color: var(--text-primary); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+/* the status pill fills its column (no empty gap on its right); the arrow sits at the end */
+.hs-table td.c-status .status-control { display: flex; width: 100%; }
+.hs-table td.c-status .status-control .edit-chip { width: 100%; min-width: 0; max-width: none; justify-content: space-between; box-sizing: border-box; }
+
+/* Report pages: the panel's folder-row buttons (30 px, 5 px corners, thin border, white;
+   hover = primary border and colour). Top bar, status chips, search, toolbar and row buttons. */
+.hs-top-actions { gap: 4px; }
+.hs-top-actions .hs-btn {
+  height: 30px; padding: 0 10px; gap: 6px; border-radius: 5px; font-size: 13px; color: var(--text-secondary);
+}
+.hs-top-actions .hs-btn:hover:not(:disabled) { border-color: var(--primary); color: var(--primary); background: var(--surface-soft); }
+.hs-top-actions .hs-btn.danger:hover:not(:disabled) { border-color: var(--danger); color: var(--danger); background: var(--danger-soft); }
+.hs-top-actions .hs-btn.primary { color: #fff; }
+.hs-top-actions .hs-btn.primary:hover:not(:disabled) { background: var(--primary-hover); border-color: var(--primary-hover); color: #fff; }
+.hs-top-actions .hs-count { min-width: 0; height: auto; padding: 0; border-radius: 0; background: none; color: var(--text-muted); font-size: 12.5px; }
+.hs-chips { gap: 4px; }
+.hs-chip { height: 30px; padding: 0 10px; border-radius: 5px; gap: 7px; }
+.hs-chip:hover { border-color: var(--primary); background: var(--surface-soft); }
+.hs-chip.on { background: var(--surface-soft); border-color: var(--primary); color: var(--primary); }
+.hs-chip.on b { color: var(--primary); }
+.hs-chip.on .hs-dot { box-shadow: none; }
+.hs-search { height: 30px; border-radius: 5px; background: var(--surface); }
+.hs-toolbar .hs-icon:not(.sm), .hs-actions .hs-icon {
+  width: 30px; height: 30px; box-sizing: border-box; border-radius: 5px;
+  border: 1px solid var(--border); background: var(--surface); color: var(--text-secondary);
+}
+.hs-toolbar .hs-icon:not(.sm):hover:not(:disabled), .hs-actions .hs-icon:hover:not(:disabled),
+.hs-toolbar .hs-icon.on { border-color: var(--primary); color: var(--primary); background: var(--surface-soft); }
+.hs-actions { gap: 4px; }
+.hs-actions .hs-icon.ok { background: var(--primary); border-color: var(--primary); color: #fff; }
+.hs-table td.c-status .status-control .edit-chip {
+  height: 30px; padding: 0 10px; border: 1px solid var(--border); border-radius: 5px;
+  background: var(--surface); font-size: 13px;
+}
+.hs-table td.c-status .status-control:not(.is-readonly) .edit-chip:hover { border-color: var(--primary); color: var(--primary); background: var(--surface-soft); }

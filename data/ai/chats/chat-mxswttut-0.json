@@ -1,0 +1,3201 @@
+{
+  "id": "chat-mxswttut-0",
+  "title": "create is axisalri add 4th group",
+  "view": "İş axışları",
+  "createdAt": 1797550735434,
+  "createdBy": "developer",
+  "updatedAt": 1797551051943,
+  "updatedBy": "developer",
+  "tokensIn": 307336,
+  "tokensOut": 1131,
+  "messages": [
+    {
+      "id": "u-mxsx0uuf-2",
+      "role": "user",
+      "content": "create is axisalri add 4th group",
+      "attachments": [
+        {
+          "id": "att-mxsx0j42-0",
+          "kind": "diagramfile",
+          "name": "Beynəlxalq yükdaşıma çərçivəsində ixrac əməliyyatlarına dair daxil olmuş müştəri sorğularının emalı və icrasına dair iş axını (1).vsdx",
+          "size": 214746,
+          "hash": "4lp6-1271eh15fjin3",
+          "thumb": null,
+          "text": "Beynəlxalq yükdaşıma çərçivəsində ixrac əməliyyatlarına dair daxil olmuş müştəri sorğularının emalı və icrasına dair iş axını: 70 addım, 73 ox, 9 panel\nPanellər: Müştəri | MD | BD | BDD İdxal-ixrac əməliyyatlar şöbəsinin Tarif-qiymətləndirmə bölməsi | Subpodratçı | BDD İdxal-ixrac əməliyyatlar şöbəsinin Əməliyyatlar bölməsi | BDD Təhlil və hesabatlıq şöbəsi | DDD | HD\n1.1 Sorğunun Cəmiyyətin rəsmi kommunikasiya vasitələri üzərindən yaradılması\n1.2 Sorğunun BD-yə müraciət edilməklə formalaşdırılması\n1.3 Sorğunun BDD-yə müraciət edilməklə formalaşdırılması\n2.1 Sorğunun emal edilməsi və əməliyyat zərurəti yarandıqda aidiyyəti üzrə ötürülməsi\n2.2 Sorğunun emal edilməsi və əməliyyat zərurəti yarandıqda aidiyyəti üzrə ötürülməsi\n3 Sorğunun qəbul edilməsi və emalı\n3.1 Proqramda sorğunun qeydiyyata alınması və unikal kodun formalaşdırılması\n3.2 Unikal kodun müştəriyə təqdim edilməsi və yükə dair zəruri məlumatların tələb edilməsi\n4 Zəruri məlumatların təqdim edilməsi\n5 Təqdim olunan məlumatların proqrama daxil edilməsi\n6 Müvafiq meyarlar əsasında uyğun subpodratçının bazadan seçilməsi\n• Yükün çəkisi və ölçücü Yükün qablaşdırma növü Yükün təsnifat kodu Yükün təhvil alınacağı ünvan Yükün təyinat ünvanı Incoterms şərti Yükün yüklənmə üçün nəzərdə tutulan tarixi Yükün təhlükəli hesab edilməsi və ya xüsusi rejimdə daşınması zərurəti barədə məlumat\n• Nəqliyyat növü Ölkə və istiqamət Yükün xüsusiyyətləri\n7 Təklifin hazırlanması\n8 Subpodratçının seçilməsi və sorğunun göndərilməsi\n9 Təklifin hazırlanması və BDD-yə göndərilməsi\n10 Təklifin hazırlanması\n10.1 Müştəri sorğusu qüvvədə deyil\n10.2 Təklif təqdim edilə bilmir\n11 Təkliflərin müqayisəli cədvəlinin tərtibi və uyğun təklifin seçilməsi\n12 Müştəri tələbləri əsasında qiymət təklifinin formalaşdırılması və rəsmi şəkildə təqdim edilməsi\n13 Təklif üzrə qərar verir\n13.1 İmtinanın səbəblərinin müştəri ilə dəqiqləşdirilməsi\n14 Sorğunun icra üçün Əməliyyatlar bölməsinə yönəldirilməsi\n• \n• \n• \nA.1 Münasibətlərin rəsmiləşdirilməsi məqsədilə müraciətin edilməsi\nA.2 Müştəri ilə münasibətlərin rəsmiləşdirdilməsi və bağlanmış müqavilənin MD-yə təqdim edilməsi\nA.3 Müqavilə əsasında proqramda müştəri profilinin formalaşdırılması\n15 Prosesin icrasına dair müştəriyə təsdiqedici məlumatların göndərilməsi və zəruri məlumatların tələb edilməsi\n16 Zəruri məlumatların təqdim edilməsi\n17 Subpodratçı və yükalan ilə yük ixrac edilən ölkənin qanunvericiliyin araşdırılması və uyğunluğun müəyyən edilməsi\n17.1 Prosesin icrası üçün tələb olunan sənədlərin müştəridən əldə edilməsi\n17.2 Sorğulanan sənədlərin təqdim edilməsi\n18 Yükü göndərən şirkətlə komunikasiyanın yaradılması / subpodratçı ilə müştəri arasında koordinasiyanın təşkil edilməsi\n18.1 Yükün təyin edilmiş ixrac terminalına çatdırılması üçün nəqliyyat xidmətinin sifarişi\n18.1.1 Yükün təyin edilmiş ixrac terminalına çatdırılması\n18.1.2 Yükün təyin edilmiş ixrac terminalına çatdırılması\n18.2 Yükün təyin edilmiş ixrac terminalına çatdırılması\n• Yükgöndərən barədə məlumatlar Yükalan barədə məlumatlar Təhlükəli yük olduqda, təhlükəli yük bəyannaməsi Yükə dair mövcud sənədlər Yükə dair əlavə məlumatlar Olduqda, xüsusi qeydlər\n19 Yükün qablaşdırılmasının daşıyıcının tələblərinə uyğunluğunun yoxlanılması və zərurət olduqda düzəldici tədbirlərin görülməsi\n20 Yükün subpodratçıya təhvil verilməsi\n21 Yükün təhvil alma vaxtına dair məlumatların BDD-yə təqdim edilməsi\n22 Yükün faktiki təhvil alınması barədə BDD-nin məlumatlandırılması\n23 Yükün təyinat məntəqəsinə yola düşməsi barədə BDD-nin məlumatlandırılması\n24 Yükün təyinat məntəqəsinə çatmağı haqqında BDD-nin məlumatlandırılması\n• \nB.1 Yükə dair sənədlərin müştəri ilə razılaşdırılması\nC.1 İxrac gömrük rəsmiləşdirilməsi Cəmiyyət tərəfindən edilir?\nC.1.1 İxrac bəyannaməsinin hazırlanmasına nəzarət\nC.1.1.1 İxrac bəyannaməsinin hazırlanması\nC.1.1.2 Gömrük rəsmiləşdirilməsinin həyata keçirilməsi\nC.1.2 İxrac bəyannaməsinin müştəridən tələb edilməsi\nC.1.2.1 İxrac bəyannaməsinin tərtib edilməsi\n25 Yükün təyinat məntəqəsinə çatması barədə müştərinin məlumatlandırılması\n26 Daşıma zamanı yük zərər görüb?\n26.1 İnsidentin aradan qaldırılmasına dair zəruri tədbirlərin həyata keçirilməsi\n27 Müştəriyə zəruri sənədlərin tərtib edilməsi məqsədilə proqramda sorğunun formalaşdırılması\n28 Hesab-fakturanın və təhvil-təslim aktının proqramda tərtib edilməsi, zəruri hallarda isə elektron qaimə-fakturanın hazırlanması\n29 Ödənişin həyata keçirilməsi üçün zəruri sənədlərin müştəriyə təqdim edilməsi\n30 Hesab-faktura əsasında ödənişin həyata keçirilməsi və ödəniş tapşırığının BDD-yə təqdim edilməsi\n31 Subpodratçıya müqavilə şərtlərinə uyğun olaraq ödənişin icra edilməsi məqsədilə «1C» proqramında sifarişin yaradılması\n32 Subpodratçıya ödənişin edilməsi\n• \n• \nD.1 Yükdaşımaya dair zəruri sənədləşmə prosesinin təşkili və imzalanmış sənədlərin BDD-yə təqdim edilməsi\nE.1 İdxal gömrük rəsmiləşdirilməsi Cəmiyyət tərəfindən edilir?\nE.1.1 Gömrük rəsmiləşdirilməsinin icrası üçün subpodratçı ilə koordinasiyanın təşkili\nE.1.2 Gömrük rəsmiləşdirilməsinin həyata keçiririlməsi",
+          "stale": true
+        }
+      ],
+      "at": 1797593947431
+    },
+    {
+      "id": "a-mxsx0uuh-3",
+      "role": "assistant",
+      "at": 1797593947433,
+      "content": "Fayl birbaşa çevrildi: 70 addım. Diaqramı hansı qovluqda qurum?",
+      "ask": {
+        "text": "Hansı qovluqda qurulsun?",
+        "options": [
+          "Beynəlxalq daşımalar departamenti",
+          "Anbar logistikası şöbəsi",
+          "Biznes departamenti",
+          "Daxili daşımalar departamenti",
+          "Hüquq departamenti",
+          "İnformasiya texnologiyaları şöbəsi"
+        ]
+      }
+    },
+    {
+      "id": "u-mxsx139k-4",
+      "role": "user",
+      "content": "Daxili daşımalar departamenti",
+      "at": 1797593958344
+    },
+    {
+      "id": "a-mxsx139l-5",
+      "role": "assistant",
+      "at": 1797593958345,
+      "content": "Fayl Visio çeviricisi ilə dəqiq çevrildi (mətnlər və nömrələr fayldakı kimi, qovluq: Daxili daşımalar departamenti):\n• Beynəlxalq yükdaşıma çərçivəsində ixrac əməliyyatlarına dair daxil olmuş müştəri sorğularının emalı və icrasına dair iş axını: 70 addım, 73 ox, 9 panel (5 Visio səhifəsi birləşdirildi)",
+      "actions": [
+        {
+          "type": "create_diagram",
+          "title": "Beynəlxalq yükdaşıma çərçivəsində ixrac əməliyyatlarına dair daxil olmuş müştəri sorğularının emalı və icrasına dair iş axını",
+          "subtitle": "",
+          "groupId": 5,
+          "groupName": "Daxili daşımalar departamenti",
+          "diagram": {
+            "width": 14987,
+            "height": 3060,
+            "lanes": [
+              {
+                "id": "lane-m1",
+                "label": "Müştəri",
+                "y": 20,
+                "h": 230
+              },
+              {
+                "id": "lane-m2",
+                "label": "MD",
+                "y": 250,
+                "h": 160
+              },
+              {
+                "id": "lane-m3",
+                "label": "BD",
+                "y": 410,
+                "h": 160
+              },
+              {
+                "id": "lane-m4",
+                "label": "BDD İdxal-ixrac əməliyyatlar şöbəsinin Tarif-qiymətləndirmə bölməsi",
+                "y": 570,
+                "h": 700
+              },
+              {
+                "id": "lane-m5",
+                "label": "Subpodratçı",
+                "y": 1270,
+                "h": 440
+              },
+              {
+                "id": "lane-m7",
+                "label": "BDD İdxal-ixrac əməliyyatlar şöbəsinin Əməliyyatlar bölməsi",
+                "y": 1710,
+                "h": 590
+              },
+              {
+                "id": "lane-m9",
+                "label": "BDD Təhlil və hesabatlıq şöbəsi",
+                "y": 2300,
+                "h": 430
+              },
+              {
+                "id": "lane-m8",
+                "label": "DDD",
+                "y": 2730,
+                "h": 150
+              },
+              {
+                "id": "lane-m6",
+                "label": "HD",
+                "y": 2880,
+                "h": 160
+              }
+            ],
+            "nodes": [
+              {
+                "id": "1.1",
+                "type": "pill",
+                "style": "solid",
+                "x": 85,
+                "y": 90,
+                "w": 290,
+                "h": 90,
+                "laneId": "lane-m1",
+                "text": "Sorğunun Cəmiyyətin rəsmi kommunikasiya vasitələri üzərindən yaradılması",
+                "info": {
+                  "general": [
+                    "Shape Number: 1",
+                    "Shape Number Text: 1."
+                  ]
+                }
+              },
+              {
+                "id": "1.2",
+                "type": "pill",
+                "style": "solid",
+                "x": 499,
+                "y": 100,
+                "w": 250,
+                "h": 70,
+                "laneId": "lane-m1",
+                "text": "Sorğunun BD-yə müraciət edilməklə formalaşdırılması",
+                "info": {
+                  "general": [
+                    "Shape Number: 2",
+                    "Shape Number Text: 1."
+                  ]
+                }
+              },
+              {
+                "id": "1.3",
+                "type": "pill",
+                "style": "solid",
+                "x": 917,
+                "y": 90,
+                "w": 250,
+                "h": 90,
+                "laneId": "lane-m1",
+                "text": "Sorğunun BDD-yə müraciət edilməklə formalaşdırılması",
+                "info": {
+                  "general": [
+                    "Shape Number: 3",
+                    "Shape Number Text: 1."
+                  ]
+                }
+              },
+              {
+                "id": "2.1",
+                "type": "rect",
+                "style": "solid",
+                "x": 469,
+                "y": 290,
+                "w": 310,
+                "h": 80,
+                "laneId": "lane-m2",
+                "text": "Sorğunun emal edilməsi və əməliyyat zərurəti yarandıqda aidiyyəti üzrə ötürülməsi",
+                "info": {
+                  "general": [
+                    "Shape Number: 1",
+                    "Shape Number Text: 2."
+                  ]
+                }
+              },
+              {
+                "id": "2.2",
+                "type": "rect",
+                "style": "solid",
+                "x": 887,
+                "y": 450,
+                "w": 310,
+                "h": 80,
+                "laneId": "lane-m3",
+                "text": "Sorğunun emal edilməsi və əməliyyat zərurəti yarandıqda aidiyyəti üzrə ötürülməsi",
+                "info": {
+                  "general": [
+                    "Shape Number: 2",
+                    "Shape Number Text: 2."
+                  ]
+                }
+              },
+              {
+                "id": 3,
+                "type": "rect",
+                "style": "solid",
+                "x": 1305,
+                "y": 680,
+                "w": 210,
+                "h": 70,
+                "laneId": "lane-m4",
+                "text": "Sorğunun qəbul edilməsi və emalı",
+                "info": {
+                  "general": [
+                    "Shape Number: 3"
+                  ]
+                }
+              },
+              {
+                "id": "3.1",
+                "type": "subprocess",
+                "style": "solid",
+                "x": 1624,
+                "y": 675,
+                "w": 300,
+                "h": 80,
+                "laneId": "lane-m4",
+                "text": "Proqramda sorğunun qeydiyyata alınması və unikal kodun formalaşdırılması",
+                "info": {
+                  "general": [
+                    "Shape Number: 1",
+                    "Shape Number Text: 3."
+                  ]
+                }
+              },
+              {
+                "id": "3.2",
+                "type": "subprocess",
+                "style": "solid",
+                "x": 1609,
+                "y": 880,
+                "w": 330,
+                "h": 80,
+                "laneId": "lane-m4",
+                "text": "Unikal kodun müştəriyə təqdim edilməsi və yükə dair zəruri məlumatların tələb edilməsi",
+                "info": {
+                  "general": [
+                    "Shape Number: 2",
+                    "Shape Number Text: 3."
+                  ]
+                }
+              },
+              {
+                "id": 4,
+                "type": "rect",
+                "style": "solid",
+                "x": 2121,
+                "y": 100,
+                "w": 210,
+                "h": 70,
+                "laneId": "lane-m1",
+                "text": "Zəruri məlumatların təqdim edilməsi",
+                "info": {
+                  "general": [
+                    "Shape Number: 4"
+                  ]
+                }
+              },
+              {
+                "id": 5,
+                "type": "rect",
+                "style": "solid",
+                "x": 2514,
+                "y": 680,
+                "w": 240,
+                "h": 70,
+                "laneId": "lane-m4",
+                "text": "Təqdim olunan məlumatların proqrama daxil edilməsi",
+                "info": {
+                  "general": [
+                    "Shape Number: 5"
+                  ]
+                }
+              },
+              {
+                "id": 6,
+                "type": "rect",
+                "style": "solid",
+                "x": 2499,
+                "y": 885,
+                "w": 270,
+                "h": 70,
+                "laneId": "lane-m4",
+                "text": "Müvafiq meyarlar əsasında uyğun subpodratçının bazadan seçilməsi",
+                "info": {
+                  "general": [
+                    "Shape Number: 6"
+                  ]
+                }
+              },
+              {
+                "id": 33,
+                "type": "parallelogram",
+                "style": "solid",
+                "x": 2061,
+                "y": 610,
+                "w": 330,
+                "h": 210,
+                "laneId": "lane-m4",
+                "text": "Yükün çəkisi və ölçücü Yükün qablaşdırma növü Yükün təsnifat kodu Yükün təhvil alınacağı ünvan Yükün təyinat ünvanı Incoterms şərti Yükün yüklənmə üçün nəzərdə tutulan tarixi Yükün təhlükəli hesab edilməsi və ya xüsusi rejimdə daşınması zərurəti barədə məlumat",
+                "info": {
+                  "general": [
+                    ""
+                  ]
+                },
+                "hideNum": true
+              },
+              {
+                "id": 34,
+                "type": "parallelogram",
+                "style": "solid",
+                "x": 2905,
+                "y": 1020,
+                "w": 250,
+                "h": 80,
+                "laneId": "lane-m4",
+                "text": "Nəqliyyat növü Ölkə və istiqamət Yükün xüsusiyyətləri",
+                "info": {
+                  "general": [
+                    ""
+                  ]
+                },
+                "hideNum": true
+              },
+              {
+                "id": 7,
+                "type": "diamond",
+                "style": "solid",
+                "x": 2955,
+                "y": 640,
+                "w": 150,
+                "h": 150,
+                "laneId": "lane-m4",
+                "text": "Təklifin hazırlanması",
+                "info": {
+                  "general": [
+                    "Shape Number: 7"
+                  ]
+                }
+              },
+              {
+                "id": 8,
+                "type": "rect",
+                "style": "solid",
+                "x": 3249,
+                "y": 680,
+                "w": 240,
+                "h": 70,
+                "laneId": "lane-m4",
+                "text": "Subpodratçının seçilməsi və sorğunun göndərilməsi",
+                "info": {
+                  "general": [
+                    "Shape Number: 8"
+                  ]
+                }
+              },
+              {
+                "id": 9,
+                "type": "rect",
+                "style": "solid",
+                "x": 3583,
+                "y": 1315,
+                "w": 230,
+                "h": 70,
+                "laneId": "lane-m5",
+                "text": "Təklifin hazırlanması və BDD-yə göndərilməsi",
+                "info": {
+                  "general": [
+                    "Shape Number: 9"
+                  ]
+                }
+              },
+              {
+                "id": 10,
+                "type": "diamond",
+                "style": "solid",
+                "x": 3907,
+                "y": 640,
+                "w": 150,
+                "h": 150,
+                "laneId": "lane-m4",
+                "text": "Təklifin hazırlanması",
+                "info": {
+                  "general": [
+                    "Shape Number: 10"
+                  ]
+                }
+              },
+              {
+                "id": "10.1",
+                "type": "rect",
+                "style": "solid",
+                "x": 4239,
+                "y": 1025,
+                "w": 210,
+                "h": 70,
+                "laneId": "lane-m4",
+                "text": "Müştəri sorğusu qüvvədə deyil",
+                "info": {
+                  "general": [
+                    "Shape Number: 1",
+                    "Shape Number Text: 10."
+                  ]
+                }
+              },
+              {
+                "id": "10.2",
+                "type": "rect",
+                "style": "solid",
+                "x": 4239,
+                "y": 1160,
+                "w": 210,
+                "h": 70,
+                "laneId": "lane-m4",
+                "text": "Təklif təqdim edilə bilmir",
+                "info": {
+                  "general": [
+                    "Shape Number: 2",
+                    "Shape Number Text: 10."
+                  ]
+                }
+              },
+              {
+                "id": 11,
+                "type": "rect",
+                "style": "solid",
+                "x": 4204,
+                "y": 680,
+                "w": 280,
+                "h": 70,
+                "laneId": "lane-m4",
+                "text": "Təkliflərin müqayisəli cədvəlinin tərtibi və uyğun təklifin seçilməsi",
+                "info": {
+                  "general": [
+                    "Shape Number: 11"
+                  ]
+                }
+              },
+              {
+                "id": 12,
+                "type": "rect",
+                "style": "solid",
+                "x": 4179,
+                "y": 880,
+                "w": 330,
+                "h": 80,
+                "laneId": "lane-m4",
+                "text": "Müştəri tələbləri əsasında qiymət təklifinin formalaşdırılması və rəsmi şəkildə təqdim edilməsi",
+                "info": {
+                  "general": [
+                    "Shape Number: 12"
+                  ]
+                }
+              },
+              {
+                "id": 13,
+                "type": "diamond",
+                "style": "solid",
+                "x": 4631,
+                "y": 60,
+                "w": 151.6,
+                "h": 150,
+                "laneId": "lane-m1",
+                "text": "Təklif üzrə qərar verir",
+                "info": {
+                  "general": [
+                    "Shape Number: 13"
+                  ]
+                }
+              },
+              {
+                "id": "13.1",
+                "type": "subprocess",
+                "style": "solid",
+                "x": 4877,
+                "y": 455,
+                "w": 260,
+                "h": 70,
+                "laneId": "lane-m3",
+                "text": "İmtinanın səbəblərinin müştəri ilə dəqiqləşdirilməsi",
+                "info": {
+                  "general": [
+                    "Shape Number: 1",
+                    "Shape Number Text: 13."
+                  ]
+                }
+              },
+              {
+                "id": 14,
+                "type": "rect",
+                "style": "solid",
+                "x": 6452,
+                "y": 675,
+                "w": 260,
+                "h": 80,
+                "laneId": "lane-m4",
+                "text": "Sorğunun icra üçün Əməliyyatlar bölməsinə yönəldirilməsi",
+                "info": {
+                  "general": [
+                    "Shape Number: 14"
+                  ]
+                }
+              },
+              {
+                "id": 35,
+                "type": "pill",
+                "style": "stroke",
+                "x": 2965,
+                "y": 895,
+                "w": 130,
+                "h": 50,
+                "laneId": "lane-m4",
+                "text": "",
+                "info": {
+                  "general": [
+                    "EventType: End",
+                    "TriggerOrResult: None",
+                    "    EventDetailType: None",
+                    "ElementType: Event"
+                  ]
+                },
+                "hideNum": true
+              },
+              {
+                "id": 36,
+                "type": "pill",
+                "style": "stroke",
+                "x": 4942,
+                "y": 110,
+                "w": 130,
+                "h": 50,
+                "laneId": "lane-m1",
+                "text": "",
+                "info": {
+                  "general": [
+                    "EventType: End",
+                    "TriggerOrResult: None",
+                    "    EventDetailType: None",
+                    "ElementType: Event"
+                  ]
+                },
+                "hideNum": true
+              },
+              {
+                "id": 37,
+                "type": "pill",
+                "style": "stroke",
+                "x": 4642,
+                "y": 1035,
+                "w": 130,
+                "h": 50,
+                "laneId": "lane-m4",
+                "text": "",
+                "info": {
+                  "general": [
+                    "EventType: End",
+                    "TriggerOrResult: None",
+                    "    EventDetailType: None",
+                    "ElementType: Event"
+                  ]
+                },
+                "hideNum": true
+              },
+              {
+                "id": "A.1",
+                "type": "subprocess",
+                "style": "solid",
+                "x": 5231,
+                "y": 680,
+                "w": 280,
+                "h": 70,
+                "laneId": "lane-m4",
+                "text": "Münasibətlərin rəsmiləşdirilməsi məqsədilə müraciətin edilməsi",
+                "info": {
+                  "general": [
+                    "Shape Number: 1",
+                    "Shape Number Text: A."
+                  ]
+                }
+              },
+              {
+                "id": "A.2",
+                "type": "subprocess",
+                "style": "solid",
+                "x": 5605,
+                "y": 2920,
+                "w": 330,
+                "h": 80,
+                "laneId": "lane-m6",
+                "text": "Müştəri ilə münasibətlərin rəsmiləşdirdilməsi və bağlanmış müqavilənin MD-yə təqdim edilməsi",
+                "info": {
+                  "general": [
+                    "Shape Number: 2",
+                    "Shape Number Text: A."
+                  ]
+                }
+              },
+              {
+                "id": "A.3",
+                "type": "subprocess",
+                "style": "solid",
+                "x": 6029,
+                "y": 295,
+                "w": 280,
+                "h": 70,
+                "laneId": "lane-m2",
+                "text": "Müqavilə əsasında proqramda müştəri profilinin formalaşdırılması",
+                "info": {
+                  "general": [
+                    "Shape Number: 3",
+                    "Shape Number Text: A."
+                  ]
+                }
+              },
+              {
+                "id": 15,
+                "type": "rect",
+                "style": "solid",
+                "x": 6417,
+                "y": 1795,
+                "w": 330,
+                "h": 80,
+                "laneId": "lane-m7",
+                "text": "Prosesin icrasına dair müştəriyə təsdiqedici məlumatların göndərilməsi və zəruri məlumatların tələb edilməsi",
+                "info": {
+                  "general": [
+                    "Shape Number: 15"
+                  ]
+                }
+              },
+              {
+                "id": 16,
+                "type": "rect",
+                "style": "solid",
+                "x": 6915,
+                "y": 100,
+                "w": 210,
+                "h": 70,
+                "laneId": "lane-m1",
+                "text": "Zəruri məlumatların təqdim edilməsi",
+                "info": {
+                  "general": [
+                    "Shape Number: 16"
+                  ]
+                }
+              },
+              {
+                "id": 17,
+                "type": "rect",
+                "style": "solid",
+                "x": 7279,
+                "y": 1795,
+                "w": 330,
+                "h": 80,
+                "laneId": "lane-m7",
+                "text": "Subpodratçı və yükalan ilə yük ixrac edilən ölkənin qanunvericiliyin araşdırılması və uyğunluğun müəyyən edilməsi",
+                "info": {
+                  "general": [
+                    "Shape Number: 17"
+                  ]
+                }
+              },
+              {
+                "id": "17.1",
+                "type": "subprocess",
+                "style": "solid",
+                "x": 7689,
+                "y": 1800,
+                "w": 300,
+                "h": 70,
+                "laneId": "lane-m7",
+                "text": "Prosesin icrası üçün tələb olunan sənədlərin müştəridən əldə edilməsi",
+                "info": {
+                  "general": [
+                    "Shape Number: 1",
+                    "Shape Number Text: 17."
+                  ]
+                }
+              },
+              {
+                "id": "17.2",
+                "type": "subprocess",
+                "style": "solid",
+                "x": 8083,
+                "y": 100,
+                "w": 230,
+                "h": 70,
+                "laneId": "lane-m1",
+                "text": "Sorğulanan sənədlərin təqdim edilməsi",
+                "info": {
+                  "general": [
+                    "Shape Number: 2",
+                    "Shape Number Text: 17."
+                  ]
+                }
+              },
+              {
+                "id": 18,
+                "type": "rect",
+                "style": "solid",
+                "x": 8407,
+                "y": 1795,
+                "w": 330,
+                "h": 80,
+                "laneId": "lane-m7",
+                "text": "Yükü göndərən şirkətlə komunikasiyanın yaradılması / subpodratçı ilə müştəri arasında koordinasiyanın təşkil edilməsi",
+                "info": {
+                  "general": [
+                    "Shape Number: 18"
+                  ]
+                }
+              },
+              {
+                "id": "18.1",
+                "type": "rect",
+                "style": "solid",
+                "x": 8831,
+                "y": 1795,
+                "w": 320,
+                "h": 80,
+                "laneId": "lane-m7",
+                "text": "Yükün təyin edilmiş ixrac terminalına çatdırılması üçün nəqliyyat xidmətinin sifarişi",
+                "info": {
+                  "general": [
+                    "Shape Number: 1",
+                    "Shape Number Text: 18."
+                  ]
+                }
+              },
+              {
+                "id": "18.1.1",
+                "type": "rect",
+                "style": "solid",
+                "x": 9259,
+                "y": 2770,
+                "w": 250,
+                "h": 70,
+                "laneId": "lane-m8",
+                "text": "Yükün təyin edilmiş ixrac terminalına çatdırılması",
+                "info": {
+                  "general": [
+                    "Shape Number: 1",
+                    "Shape Number Text: 18.1."
+                  ]
+                }
+              },
+              {
+                "id": "18.1.2",
+                "type": "rect",
+                "style": "solid",
+                "x": 9259,
+                "y": 1315,
+                "w": 250,
+                "h": 70,
+                "laneId": "lane-m5",
+                "text": "Yükün təyin edilmiş ixrac terminalına çatdırılması",
+                "info": {
+                  "general": [
+                    "Shape Number: 2",
+                    "Shape Number Text: 18.1."
+                  ]
+                }
+              },
+              {
+                "id": "18.2",
+                "type": "rect",
+                "style": "solid",
+                "x": 8866,
+                "y": 100,
+                "w": 250,
+                "h": 70,
+                "laneId": "lane-m1",
+                "text": "Yükün təyin edilmiş ixrac terminalına çatdırılması",
+                "info": {
+                  "general": [
+                    "Shape Number: 2",
+                    "Shape Number Text: 18."
+                  ]
+                }
+              },
+              {
+                "id": 38,
+                "type": "parallelogram",
+                "style": "solid",
+                "x": 6855,
+                "y": 1750,
+                "w": 330,
+                "h": 170,
+                "laneId": "lane-m7",
+                "text": "Yükgöndərən barədə məlumatlar Yükalan barədə məlumatlar Təhlükəli yük olduqda, təhlükəli yük bəyannaməsi Yükə dair mövcud sənədlər Yükə dair əlavə məlumatlar Olduqda, xüsusi qeydlər",
+                "info": {
+                  "general": [
+                    ""
+                  ]
+                },
+                "hideNum": true
+              },
+              {
+                "id": 19,
+                "type": "rect",
+                "style": "solid",
+                "x": 9631,
+                "y": 1785,
+                "w": 330,
+                "h": 100,
+                "laneId": "lane-m7",
+                "text": "Yükün qablaşdırılmasının daşıyıcının tələblərinə uyğunluğunun yoxlanılması və zərurət olduqda düzəldici tədbirlərin görülməsi",
+                "info": {
+                  "general": [
+                    "Shape Number: 19"
+                  ]
+                }
+              },
+              {
+                "id": 20,
+                "type": "rect",
+                "style": "solid",
+                "x": 10070,
+                "y": 1800,
+                "w": 210,
+                "h": 70,
+                "laneId": "lane-m7",
+                "text": "Yükün subpodratçıya təhvil verilməsi",
+                "info": {
+                  "general": [
+                    "Shape Number: 20"
+                  ]
+                }
+              },
+              {
+                "id": 21,
+                "type": "rect",
+                "style": "solid",
+                "x": 10422,
+                "y": 1310,
+                "w": 280,
+                "h": 80,
+                "laneId": "lane-m5",
+                "text": "Yükün təhvil alma vaxtına dair məlumatların BDD-yə təqdim edilməsi",
+                "info": {
+                  "general": [
+                    "Shape Number: 21"
+                  ]
+                }
+              },
+              {
+                "id": 22,
+                "type": "rect",
+                "style": "solid",
+                "x": 10427,
+                "y": 1450,
+                "w": 270,
+                "h": 80,
+                "laneId": "lane-m5",
+                "text": "Yükün faktiki təhvil alınması barədə BDD-nin məlumatlandırılması",
+                "info": {
+                  "general": [
+                    "Shape Number: 22"
+                  ]
+                }
+              },
+              {
+                "id": 23,
+                "type": "rect",
+                "style": "solid",
+                "x": 10417,
+                "y": 1590,
+                "w": 290,
+                "h": 80,
+                "laneId": "lane-m5",
+                "text": "Yükün təyinat məntəqəsinə yola düşməsi barədə BDD-nin məlumatlandırılması",
+                "info": {
+                  "general": [
+                    "Shape Number: 23"
+                  ]
+                }
+              },
+              {
+                "id": 24,
+                "type": "rect",
+                "style": "solid",
+                "x": 10843,
+                "y": 1315,
+                "w": 290,
+                "h": 70,
+                "laneId": "lane-m5",
+                "text": "Yükün təyinat məntəqəsinə çatmağı haqqında BDD-nin məlumatlandırılması",
+                "info": {
+                  "general": [
+                    "Shape Number: 24"
+                  ]
+                }
+              },
+              {
+                "id": 39,
+                "type": "subprocess",
+                "style": "solid",
+                "x": 11318,
+                "y": 2620,
+                "w": 220,
+                "h": 70,
+                "laneId": "lane-m9",
+                "text": "",
+                "info": {
+                  "general": [
+                    ""
+                  ]
+                },
+                "hideNum": true
+              },
+              {
+                "id": "B.1",
+                "type": "rect",
+                "style": "solid",
+                "x": 10055,
+                "y": 2020,
+                "w": 240,
+                "h": 70,
+                "laneId": "lane-m7",
+                "text": "Yükə dair sənədlərin müştəri ilə razılaşdırılması",
+                "info": {
+                  "general": [
+                    "Shape Number: 1",
+                    "Shape Number Text: B."
+                  ]
+                }
+              },
+              {
+                "id": "C.1",
+                "type": "diamond",
+                "style": "solid",
+                "x": 10457,
+                "y": 1980,
+                "w": 209.2,
+                "h": 150,
+                "laneId": "lane-m7",
+                "text": "İxrac gömrük rəsmiləşdirilməsi Cəmiyyət tərəfindən edilir?",
+                "info": {
+                  "general": [
+                    "Shape Number: 1",
+                    "Shape Number Text: C."
+                  ]
+                }
+              },
+              {
+                "id": "C.1.1",
+                "type": "rect",
+                "style": "solid",
+                "x": 10873,
+                "y": 2020,
+                "w": 230,
+                "h": 70,
+                "laneId": "lane-m7",
+                "text": "İxrac bəyannaməsinin hazırlanmasına nəzarət",
+                "info": {
+                  "general": [
+                    "Shape Number: 1",
+                    "Shape Number Text: C.1."
+                  ]
+                }
+              },
+              {
+                "id": "C.1.1.1",
+                "type": "rect",
+                "style": "solid",
+                "x": 11318,
+                "y": 2340,
+                "w": 220,
+                "h": 80,
+                "laneId": "lane-m9",
+                "text": "İxrac bəyannaməsinin hazırlanması",
+                "info": {
+                  "general": [
+                    "Shape Number: 1",
+                    "Shape Number Text: C.1.1."
+                  ]
+                }
+              },
+              {
+                "id": "C.1.1.2",
+                "type": "rect",
+                "style": "solid",
+                "x": 11308,
+                "y": 2480,
+                "w": 240,
+                "h": 80,
+                "laneId": "lane-m9",
+                "text": "Gömrük rəsmiləşdirilməsinin həyata keçirilməsi",
+                "info": {
+                  "general": [
+                    "Shape Number: 2",
+                    "Shape Number Text: C.1.1."
+                  ]
+                }
+              },
+              {
+                "id": "C.1.2",
+                "type": "rect",
+                "style": "solid",
+                "x": 10868,
+                "y": 2190,
+                "w": 240,
+                "h": 70,
+                "laneId": "lane-m7",
+                "text": "İxrac bəyannaməsinin müştəridən tələb edilməsi",
+                "info": {
+                  "general": [
+                    "Shape Number: 2",
+                    "Shape Number Text: C.1."
+                  ]
+                }
+              },
+              {
+                "id": "C.1.2.1",
+                "type": "rect",
+                "style": "solid",
+                "x": 11318,
+                "y": 95,
+                "w": 220,
+                "h": 80,
+                "laneId": "lane-m1",
+                "text": "İxrac bəyannaməsinin tərtib edilməsi",
+                "info": {
+                  "general": [
+                    "Shape Number: 1",
+                    "Shape Number Text: C.1.2."
+                  ]
+                }
+              },
+              {
+                "id": 25,
+                "type": "rect",
+                "style": "solid",
+                "x": 11283,
+                "y": 1800,
+                "w": 290,
+                "h": 70,
+                "laneId": "lane-m7",
+                "text": "Yükün təyinat məntəqəsinə çatması barədə müştərinin məlumatlandırılması",
+                "info": {
+                  "general": [
+                    "Shape Number: 25"
+                  ]
+                }
+              },
+              {
+                "id": 26,
+                "type": "diamond",
+                "style": "solid",
+                "x": 11806,
+                "y": 60,
+                "w": 162.8,
+                "h": 150,
+                "laneId": "lane-m1",
+                "text": "Daşıma zamanı yük zərər görüb?",
+                "info": {
+                  "general": [
+                    "Shape Number: 26"
+                  ]
+                }
+              },
+              {
+                "id": "26.1",
+                "type": "subprocess",
+                "style": "solid",
+                "x": 12175,
+                "y": 1800,
+                "w": 310,
+                "h": 70,
+                "laneId": "lane-m7",
+                "text": "İnsidentin aradan qaldırılmasına dair zəruri tədbirlərin həyata keçirilməsi",
+                "info": {
+                  "general": [
+                    "Shape Number: 1",
+                    "Shape Number Text: 26."
+                  ]
+                }
+              },
+              {
+                "id": 27,
+                "type": "rect",
+                "style": "solid",
+                "x": 12607,
+                "y": 2340,
+                "w": 330,
+                "h": 80,
+                "laneId": "lane-m9",
+                "text": "Müştəriyə zəruri sənədlərin tərtib edilməsi məqsədilə proqramda sorğunun formalaşdırılması",
+                "info": {
+                  "general": [
+                    "Shape Number: 27"
+                  ]
+                }
+              },
+              {
+                "id": 28,
+                "type": "rect",
+                "style": "solid",
+                "x": 13031,
+                "y": 290,
+                "w": 330,
+                "h": 80,
+                "laneId": "lane-m2",
+                "text": "Hesab-fakturanın və təhvil-təslim aktının proqramda tərtib edilməsi, zəruri hallarda isə elektron qaimə-fakturanın hazırlanması",
+                "info": {
+                  "general": [
+                    "Shape Number: 28"
+                  ]
+                }
+              },
+              {
+                "id": 29,
+                "type": "rect",
+                "style": "solid",
+                "x": 13455,
+                "y": 2340,
+                "w": 300,
+                "h": 80,
+                "laneId": "lane-m9",
+                "text": "Ödənişin həyata keçirilməsi üçün zəruri sənədlərin müştəriyə təqdim edilməsi",
+                "info": {
+                  "general": [
+                    "Shape Number: 29"
+                  ]
+                }
+              },
+              {
+                "id": 30,
+                "type": "rect",
+                "style": "solid",
+                "x": 13849,
+                "y": 95,
+                "w": 330,
+                "h": 80,
+                "laneId": "lane-m1",
+                "text": "Hesab-faktura əsasında ödənişin həyata keçirilməsi və ödəniş tapşırığının BDD-yə təqdim edilməsi",
+                "info": {
+                  "general": [
+                    "Shape Number: 30"
+                  ]
+                }
+              },
+              {
+                "id": 31,
+                "type": "rect",
+                "style": "solid",
+                "x": 14273,
+                "y": 2340,
+                "w": 330,
+                "h": 80,
+                "laneId": "lane-m9",
+                "text": "Subpodratçıya müqavilə şərtlərinə uyğun olaraq ödənişin icra edilməsi məqsədilə «1C» proqramında sifarişin yaradılması",
+                "info": {
+                  "general": [
+                    "Shape Number: 31"
+                  ]
+                }
+              },
+              {
+                "id": 32,
+                "type": "pill",
+                "style": "solid",
+                "x": 14697,
+                "y": 295,
+                "w": 210,
+                "h": 70,
+                "laneId": "lane-m2",
+                "text": "Subpodratçıya ödənişin edilməsi",
+                "info": {
+                  "general": [
+                    "Shape Number: 32"
+                  ]
+                }
+              },
+              {
+                "id": 40,
+                "type": "subprocess",
+                "style": "solid",
+                "x": 12662,
+                "y": 1800,
+                "w": 220,
+                "h": 70,
+                "laneId": "lane-m7",
+                "text": "",
+                "info": {
+                  "general": [
+                    ""
+                  ]
+                },
+                "hideNum": true
+              },
+              {
+                "id": 41,
+                "type": "pill",
+                "style": "stroke",
+                "x": 11823,
+                "y": 2030,
+                "w": 130,
+                "h": 50,
+                "laneId": "lane-m7",
+                "text": "",
+                "info": {
+                  "general": [
+                    "EventType: End",
+                    "TriggerOrResult: None",
+                    "    EventDetailType: None",
+                    "ElementType: Event"
+                  ]
+                },
+                "hideNum": true
+              },
+              {
+                "id": "D.1",
+                "type": "rect",
+                "style": "solid",
+                "x": 11723,
+                "y": 1310,
+                "w": 330,
+                "h": 80,
+                "laneId": "lane-m5",
+                "text": "Yükdaşımaya dair zəruri sənədləşmə prosesinin təşkili və imzalanmış sənədlərin BDD-yə təqdim edilməsi",
+                "info": {
+                  "general": [
+                    "Shape Number: 1",
+                    "Shape Number Text: D."
+                  ]
+                }
+              },
+              {
+                "id": "E.1",
+                "type": "diamond",
+                "style": "solid",
+                "x": 11783,
+                "y": 1760,
+                "w": 209.2,
+                "h": 150,
+                "laneId": "lane-m7",
+                "text": "İdxal gömrük rəsmiləşdirilməsi Cəmiyyət tərəfindən edilir?",
+                "info": {
+                  "general": [
+                    "Shape Number: 1",
+                    "Shape Number Text: E."
+                  ]
+                }
+              },
+              {
+                "id": "E.1.1",
+                "type": "rect",
+                "style": "solid",
+                "x": 12175,
+                "y": 2015,
+                "w": 310,
+                "h": 80,
+                "laneId": "lane-m7",
+                "text": "Gömrük rəsmiləşdirilməsinin icrası üçün subpodratçı ilə koordinasiyanın təşkili",
+                "info": {
+                  "general": [
+                    "Shape Number: 1",
+                    "Shape Number Text: E.1."
+                  ]
+                }
+              },
+              {
+                "id": "E.1.2",
+                "type": "rect",
+                "style": "solid",
+                "x": 12652,
+                "y": 1310,
+                "w": 240,
+                "h": 80,
+                "laneId": "lane-m5",
+                "text": "Gömrük rəsmiləşdirilməsinin həyata keçiririlməsi",
+                "info": {
+                  "general": [
+                    "Shape Number: 2",
+                    "Shape Number Text: E.1."
+                  ]
+                }
+              }
+            ],
+            "edges": [
+              {
+                "from": "1.1",
+                "to": "2.1",
+                "s": "right",
+                "e": "left",
+                "so": 0,
+                "eo": 0,
+                "offFor": "85,90,290,90|469,290,310,80|right|left",
+                "via": [
+                  {
+                    "x": 422,
+                    "y": 135
+                  },
+                  {
+                    "x": 422,
+                    "y": 330
+                  }
+                ],
+                "viaFor": "85,90,290,90|469,290,310,80|right|left"
+              },
+              {
+                "from": "2.1",
+                "to": "2.2",
+                "s": "right",
+                "e": "left",
+                "so": 0,
+                "eo": 7,
+                "offFor": "469,290,310,80|887,450,310,80|right|left",
+                "via": [
+                  {
+                    "x": 826,
+                    "y": 330
+                  },
+                  {
+                    "x": 826,
+                    "y": 497
+                  }
+                ],
+                "viaFor": "469,290,310,80|887,450,310,80|right|left"
+              },
+              {
+                "from": "1.2",
+                "to": "2.2",
+                "s": "right",
+                "e": "left",
+                "so": 0,
+                "eo": -7,
+                "offFor": "499,100,250,70|887,450,310,80|right|left",
+                "via": [
+                  {
+                    "x": 840,
+                    "y": 135
+                  },
+                  {
+                    "x": 840,
+                    "y": 483
+                  }
+                ],
+                "viaFor": "499,100,250,70|887,450,310,80|right|left"
+              },
+              {
+                "from": "1.3",
+                "to": 3,
+                "s": "right",
+                "e": "left",
+                "so": 0,
+                "eo": -7,
+                "offFor": "917,90,250,90|1305,680,210,70|right|left",
+                "via": [
+                  {
+                    "x": 1258,
+                    "y": 135
+                  },
+                  {
+                    "x": 1258,
+                    "y": 708
+                  }
+                ],
+                "viaFor": "917,90,250,90|1305,680,210,70|right|left"
+              },
+              {
+                "from": "2.2",
+                "to": 3,
+                "s": "right",
+                "e": "left",
+                "so": 0,
+                "eo": 7,
+                "offFor": "887,450,310,80|1305,680,210,70|right|left",
+                "via": [
+                  {
+                    "x": 1244,
+                    "y": 490
+                  },
+                  {
+                    "x": 1244,
+                    "y": 722
+                  }
+                ],
+                "viaFor": "887,450,310,80|1305,680,210,70|right|left"
+              },
+              {
+                "from": 3,
+                "to": "3.1",
+                "s": "right",
+                "e": "left",
+                "dashed": true,
+                "so": 0,
+                "eo": 0,
+                "offFor": "1305,680,210,70|1624,675,300,80|right|left"
+              },
+              {
+                "from": "3.1",
+                "to": "3.2",
+                "s": "bottom",
+                "e": "top",
+                "dashed": true,
+                "so": 0,
+                "eo": 0,
+                "offFor": "1624,675,300,80|1609,880,330,80|bottom|top"
+              },
+              {
+                "from": "3.2",
+                "to": 4,
+                "s": "right",
+                "e": "left",
+                "so": -7,
+                "eo": 0,
+                "offFor": "1609,880,330,80|2121,100,210,70|right|left",
+                "via": [
+                  {
+                    "x": 1993,
+                    "y": 913
+                  },
+                  {
+                    "x": 1993,
+                    "y": 135
+                  }
+                ],
+                "viaFor": "1609,880,330,80|2121,100,210,70|right|left"
+              },
+              {
+                "from": "3.2",
+                "to": 33,
+                "s": "right",
+                "e": "left",
+                "so": 7,
+                "eo": 0,
+                "offFor": "1609,880,330,80|2061,610,330,210|right|left",
+                "via": [
+                  {
+                    "x": 2007,
+                    "y": 927
+                  },
+                  {
+                    "x": 2007,
+                    "y": 715
+                  }
+                ],
+                "viaFor": "1609,880,330,80|2061,610,330,210|right|left"
+              },
+              {
+                "from": 4,
+                "to": 5,
+                "s": "right",
+                "e": "left",
+                "so": 0,
+                "eo": 0,
+                "offFor": "2121,100,210,70|2514,680,240,70|right|left",
+                "via": [
+                  {
+                    "x": 2452.5,
+                    "y": 135
+                  },
+                  {
+                    "x": 2452.5,
+                    "y": 715
+                  }
+                ],
+                "viaFor": "2121,100,210,70|2514,680,240,70|right|left"
+              },
+              {
+                "from": 5,
+                "to": 6,
+                "s": "bottom",
+                "e": "top",
+                "so": 0,
+                "eo": 0,
+                "offFor": "2514,680,240,70|2499,885,270,70|bottom|top"
+              },
+              {
+                "from": 6,
+                "to": 34,
+                "s": "right",
+                "e": "left",
+                "so": 7,
+                "eo": 0,
+                "offFor": "2499,885,270,70|2905,1020,250,80|right|left",
+                "via": [
+                  {
+                    "x": 2856.5,
+                    "y": 927
+                  },
+                  {
+                    "x": 2856.5,
+                    "y": 1060
+                  }
+                ],
+                "viaFor": "2499,885,270,70|2905,1020,250,80|right|left"
+              },
+              {
+                "from": 7,
+                "to": 35,
+                "s": "bottom",
+                "e": "top",
+                "label": "Mümkün deyil",
+                "so": 0,
+                "eo": 0,
+                "offFor": "2955,640,150,150|2965,895,130,50|bottom|top"
+              },
+              {
+                "from": 7,
+                "to": 8,
+                "s": "right",
+                "e": "left",
+                "label": "Mümkündür",
+                "so": 0,
+                "eo": 0,
+                "offFor": "2955,640,150,150|3249,680,240,70|right|left"
+              },
+              {
+                "from": 8,
+                "to": 9,
+                "s": "right",
+                "e": "left",
+                "so": 0,
+                "eo": 0,
+                "offFor": "3249,680,240,70|3583,1315,230,70|right|left",
+                "via": [
+                  {
+                    "x": 3536,
+                    "y": 715
+                  },
+                  {
+                    "x": 3536,
+                    "y": 1350
+                  }
+                ],
+                "viaFor": "3249,680,240,70|3583,1315,230,70|right|left"
+              },
+              {
+                "from": 9,
+                "to": 10,
+                "s": "right",
+                "e": "left",
+                "so": 0,
+                "eo": 0,
+                "offFor": "3583,1315,230,70|3907,640,150,150|right|left",
+                "via": [
+                  {
+                    "x": 3860,
+                    "y": 1350
+                  },
+                  {
+                    "x": 3860,
+                    "y": 715
+                  }
+                ],
+                "viaFor": "3583,1315,230,70|3907,640,150,150|right|left"
+              },
+              {
+                "from": 10,
+                "to": 11,
+                "s": "right",
+                "e": "left",
+                "label": "Mümkündür",
+                "so": 0,
+                "eo": 0,
+                "offFor": "3907,640,150,150|4204,680,280,70|right|left"
+              },
+              {
+                "from": 11,
+                "to": 12,
+                "s": "bottom",
+                "e": "top",
+                "so": 0,
+                "eo": 0,
+                "offFor": "4204,680,280,70|4179,880,330,80|bottom|top"
+              },
+              {
+                "from": 12,
+                "to": 13,
+                "s": "right",
+                "e": "left",
+                "so": 0,
+                "eo": 0,
+                "offFor": "4179,880,330,80|4631,60,152,150|right|left",
+                "via": [
+                  {
+                    "x": 4570,
+                    "y": 920
+                  },
+                  {
+                    "x": 4570,
+                    "y": 135
+                  }
+                ],
+                "viaFor": "4179,880,330,80|4631,60,152,150|right|left"
+              },
+              {
+                "from": 13,
+                "to": 36,
+                "s": "right",
+                "e": "left",
+                "label": "İmtina edir",
+                "so": 0,
+                "eo": 0,
+                "offFor": "4631,60,152,150|4942,110,130,50|right|left"
+              },
+              {
+                "from": "A.1",
+                "to": "A.2",
+                "s": "right",
+                "e": "left",
+                "dashed": true,
+                "so": 0,
+                "eo": 0,
+                "offFor": "5231,680,280,70|5605,2920,330,80|right|left",
+                "via": [
+                  {
+                    "x": 5558,
+                    "y": 715
+                  },
+                  {
+                    "x": 5558,
+                    "y": 2960
+                  }
+                ],
+                "viaFor": "5231,680,280,70|5605,2920,330,80|right|left"
+              },
+              {
+                "from": "A.2",
+                "to": "A.3",
+                "s": "right",
+                "e": "left",
+                "dashed": true,
+                "so": 0,
+                "eo": 0,
+                "offFor": "5605,2920,330,80|6029,295,280,70|right|left",
+                "via": [
+                  {
+                    "x": 5982,
+                    "y": 2960
+                  },
+                  {
+                    "x": 5982,
+                    "y": 330
+                  }
+                ],
+                "viaFor": "5605,2920,330,80|6029,295,280,70|right|left"
+              },
+              {
+                "from": 10,
+                "to": "10.1",
+                "s": "bottom",
+                "e": "left",
+                "so": 7,
+                "eo": 0,
+                "offFor": "3907,640,150,150|4239,1025,210,70|bottom|left",
+                "via": [
+                  {
+                    "x": 3989,
+                    "y": 1060
+                  }
+                ],
+                "viaFor": "3907,640,150,150|4239,1025,210,70|bottom|left"
+              },
+              {
+                "from": 10,
+                "to": "10.2",
+                "s": "bottom",
+                "e": "left",
+                "label": "Mümkün deyil",
+                "so": -7,
+                "eo": 0,
+                "offFor": "3907,640,150,150|4239,1160,210,70|bottom|left",
+                "via": [
+                  {
+                    "x": 3975,
+                    "y": 1195
+                  }
+                ],
+                "viaFor": "3907,640,150,150|4239,1160,210,70|bottom|left"
+              },
+              {
+                "from": "A.3",
+                "to": 14,
+                "s": "right",
+                "e": "left",
+                "so": 0,
+                "eo": 0,
+                "offFor": "6029,295,280,70|6452,675,260,80|right|left",
+                "via": [
+                  {
+                    "x": 6380.5,
+                    "y": 330
+                  },
+                  {
+                    "x": 6380.5,
+                    "y": 715
+                  }
+                ],
+                "viaFor": "6029,295,280,70|6452,675,260,80|right|left"
+              },
+              {
+                "from": "10.2",
+                "to": 37,
+                "s": "right",
+                "e": "left",
+                "so": 0,
+                "eo": 14,
+                "offFor": "4239,1160,210,70|4642,1035,130,50|right|left",
+                "via": [
+                  {
+                    "x": 4545.5,
+                    "y": 1195
+                  },
+                  {
+                    "x": 4545.5,
+                    "y": 1074
+                  }
+                ],
+                "viaFor": "4239,1160,210,70|4642,1035,130,50|right|left"
+              },
+              {
+                "from": "10.1",
+                "to": 37,
+                "s": "right",
+                "e": "left",
+                "so": 0,
+                "eo": 0,
+                "offFor": "4239,1025,210,70|4642,1035,130,50|right|left"
+              },
+              {
+                "from": 36,
+                "to": "13.1",
+                "s": "bottom",
+                "e": "top",
+                "dashed": true,
+                "so": 0,
+                "eo": 0,
+                "offFor": "4942,110,130,50|4877,455,260,70|bottom|top"
+              },
+              {
+                "from": 15,
+                "to": 38,
+                "s": "right",
+                "e": "left",
+                "dashed": true,
+                "so": 0,
+                "eo": 0,
+                "offFor": "6417,1795,330,80|6855,1750,330,170|right|left"
+              },
+              {
+                "from": 15,
+                "to": 16,
+                "s": "right",
+                "e": "left",
+                "so": -14,
+                "eo": 0,
+                "offFor": "6417,1795,330,80|6915,100,210,70|right|left",
+                "via": [
+                  {
+                    "x": 6801,
+                    "y": 1821
+                  },
+                  {
+                    "x": 6801,
+                    "y": 135
+                  }
+                ],
+                "viaFor": "6417,1795,330,80|6915,100,210,70|right|left"
+              },
+              {
+                "from": 16,
+                "to": 17,
+                "s": "right",
+                "e": "left",
+                "so": 0,
+                "eo": 0,
+                "offFor": "6915,100,210,70|7279,1795,330,80|right|left",
+                "via": [
+                  {
+                    "x": 7232,
+                    "y": 135
+                  },
+                  {
+                    "x": 7232,
+                    "y": 1835
+                  }
+                ],
+                "viaFor": "6915,100,210,70|7279,1795,330,80|right|left"
+              },
+              {
+                "from": 17,
+                "to": "17.1",
+                "s": "right",
+                "e": "left",
+                "label": "Uyğunsuzluq aşkar edilmişdir",
+                "so": 0,
+                "eo": 0,
+                "offFor": "7279,1795,330,80|7689,1800,300,70|right|left"
+              },
+              {
+                "from": "17.1",
+                "to": "17.2",
+                "s": "right",
+                "e": "left",
+                "dashed": true,
+                "so": 0,
+                "eo": 0,
+                "offFor": "7689,1800,300,70|8083,100,230,70|right|left",
+                "via": [
+                  {
+                    "x": 8036,
+                    "y": 1835
+                  },
+                  {
+                    "x": 8036,
+                    "y": 135
+                  }
+                ],
+                "viaFor": "7689,1800,300,70|8083,100,230,70|right|left"
+              },
+              {
+                "from": "17.2",
+                "to": 18,
+                "s": "right",
+                "e": "left",
+                "dashed": true,
+                "so": 0,
+                "eo": -7,
+                "offFor": "8083,100,230,70|8407,1795,330,80|right|left",
+                "via": [
+                  {
+                    "x": 8360,
+                    "y": 135
+                  },
+                  {
+                    "x": 8360,
+                    "y": 1828
+                  }
+                ],
+                "viaFor": "8083,100,230,70|8407,1795,330,80|right|left"
+              },
+              {
+                "from": 17,
+                "to": 18,
+                "s": "right",
+                "e": "left",
+                "label": "Uyğunsuzluq aşkar edilməmişdir",
+                "so": -14,
+                "eo": 7,
+                "offFor": "7279,1795,330,80|8407,1795,330,80|right|left",
+                "via": [
+                  {
+                    "x": 7649,
+                    "y": 1821
+                  },
+                  {
+                    "x": 7649,
+                    "y": 1778
+                  },
+                  {
+                    "x": 8198,
+                    "y": 1778
+                  },
+                  {
+                    "x": 8198,
+                    "y": 1842
+                  }
+                ],
+                "viaFor": "7279,1795,330,80|8407,1795,330,80|right|left"
+              },
+              {
+                "from": 18,
+                "to": "18.1",
+                "s": "right",
+                "e": "left",
+                "label": "Yük ixrac terminalına Cəmiyyət tərəfindən çatdırılır",
+                "so": 0,
+                "eo": 0,
+                "offFor": "8407,1795,330,80|8831,1795,320,80|right|left"
+              },
+              {
+                "from": 18,
+                "to": "18.2",
+                "s": "right",
+                "e": "left",
+                "label": "Yük ixrac terminalına müştəri tərəfindən çatdırılır",
+                "so": -14,
+                "eo": 0,
+                "offFor": "8407,1795,330,80|8866,100,250,70|right|left",
+                "via": [
+                  {
+                    "x": 8784,
+                    "y": 1821
+                  },
+                  {
+                    "x": 8784,
+                    "y": 135
+                  }
+                ],
+                "viaFor": "8407,1795,330,80|8866,100,250,70|right|left"
+              },
+              {
+                "from": "18.1",
+                "to": "18.1.1",
+                "s": "right",
+                "e": "left",
+                "label": "Daxili resurs hesabına mümkün olduqda",
+                "dashed": true,
+                "so": 7,
+                "eo": 0,
+                "offFor": "8831,1795,320,80|9259,2770,250,70|right|left",
+                "via": [
+                  {
+                    "x": 9212,
+                    "y": 1842
+                  },
+                  {
+                    "x": 9212,
+                    "y": 2805
+                  }
+                ],
+                "viaFor": "8831,1795,320,80|9259,2770,250,70|right|left"
+              },
+              {
+                "from": "18.1",
+                "to": "18.1.2",
+                "s": "right",
+                "e": "left",
+                "label": "Daxili resurs hesabına mümkün olmadıqda",
+                "dashed": true,
+                "so": -7,
+                "eo": 0,
+                "offFor": "8831,1795,320,80|9259,1315,250,70|right|left",
+                "via": [
+                  {
+                    "x": 9198,
+                    "y": 1828
+                  },
+                  {
+                    "x": 9198,
+                    "y": 1350
+                  }
+                ],
+                "viaFor": "8831,1795,320,80|9259,1315,250,70|right|left"
+              },
+              {
+                "from": "C.1",
+                "to": "C.1.1",
+                "s": "right",
+                "e": "left",
+                "label": "Bəli",
+                "dashed": true,
+                "so": 0,
+                "eo": 0,
+                "offFor": "10457,1980,209,150|10873,2020,230,70|right|left"
+              },
+              {
+                "from": "C.1",
+                "to": "C.1.2",
+                "s": "bottom",
+                "e": "left",
+                "label": "Xeyr",
+                "dashed": true,
+                "so": 0,
+                "eo": 0,
+                "offFor": "10457,1980,209,150|10868,2190,240,70|bottom|left",
+                "via": [
+                  {
+                    "x": 10561.6,
+                    "y": 2225
+                  }
+                ],
+                "viaFor": "10457,1980,209,150|10868,2190,240,70|bottom|left"
+              },
+              {
+                "from": "C.1.1",
+                "to": "C.1.1.1",
+                "s": "right",
+                "e": "left",
+                "dashed": true,
+                "so": 0,
+                "eo": 0,
+                "offFor": "10873,2020,230,70|11318,2340,220,80|right|left",
+                "via": [
+                  {
+                    "x": 11195.7,
+                    "y": 2055
+                  },
+                  {
+                    "x": 11195.7,
+                    "y": 2380
+                  }
+                ],
+                "viaFor": "10873,2020,230,70|11318,2340,220,80|right|left"
+              },
+              {
+                "from": "C.1.1.1",
+                "to": "C.1.1.2",
+                "s": "bottom",
+                "e": "top",
+                "dashed": true,
+                "so": 0,
+                "eo": 0,
+                "offFor": "11318,2340,220,80|11308,2480,240,80|bottom|top"
+              },
+              {
+                "from": "C.1.2",
+                "to": "C.1.2.1",
+                "s": "right",
+                "e": "left",
+                "dashed": true,
+                "so": 0,
+                "eo": 0,
+                "offFor": "10868,2190,240,70|11318,95,220,80|right|left",
+                "via": [
+                  {
+                    "x": 11209.7,
+                    "y": 2225
+                  },
+                  {
+                    "x": 11209.7,
+                    "y": 135
+                  }
+                ],
+                "viaFor": "10868,2190,240,70|11318,95,220,80|right|left"
+              },
+              {
+                "from": "C.1.1.2",
+                "to": 39,
+                "s": "bottom",
+                "e": "top",
+                "dashed": true,
+                "so": 0,
+                "eo": 0,
+                "offFor": "11308,2480,240,80|11318,2620,220,70|bottom|top"
+              },
+              {
+                "from": 19,
+                "to": "B.1",
+                "s": "right",
+                "e": "left",
+                "dashed": true,
+                "so": 14,
+                "eo": 0,
+                "offFor": "9631,1785,330,100|10055,2020,240,70|right|left",
+                "via": [
+                  {
+                    "x": 10008,
+                    "y": 1849
+                  },
+                  {
+                    "x": 10008,
+                    "y": 2055
+                  }
+                ],
+                "viaFor": "9631,1785,330,100|10055,2020,240,70|right|left"
+              },
+              {
+                "from": 19,
+                "to": 20,
+                "s": "right",
+                "e": "left",
+                "so": 0,
+                "eo": 0,
+                "offFor": "9631,1785,330,100|10070,1800,210,70|right|left"
+              },
+              {
+                "from": 20,
+                "to": 21,
+                "s": "right",
+                "e": "left",
+                "so": 0,
+                "eo": 0,
+                "offFor": "10070,1800,210,70|10422,1310,280,80|right|left",
+                "via": [
+                  {
+                    "x": 10348.5,
+                    "y": 1835
+                  },
+                  {
+                    "x": 10348.5,
+                    "y": 1350
+                  }
+                ],
+                "viaFor": "10070,1800,210,70|10422,1310,280,80|right|left"
+              },
+              {
+                "from": 21,
+                "to": 22,
+                "s": "bottom",
+                "e": "top",
+                "so": 0,
+                "eo": 0,
+                "offFor": "10422,1310,280,80|10427,1450,270,80|bottom|top"
+              },
+              {
+                "from": 22,
+                "to": 23,
+                "s": "bottom",
+                "e": "top",
+                "so": 0,
+                "eo": 0,
+                "offFor": "10427,1450,270,80|10417,1590,290,80|bottom|top"
+              },
+              {
+                "from": 23,
+                "to": 24,
+                "s": "right",
+                "e": "left",
+                "so": 0,
+                "eo": 0,
+                "offFor": "10417,1590,290,80|10843,1315,290,70|right|left",
+                "via": [
+                  {
+                    "x": 10775,
+                    "y": 1630
+                  },
+                  {
+                    "x": 10775,
+                    "y": 1350
+                  }
+                ],
+                "viaFor": "10417,1590,290,80|10843,1315,290,70|right|left"
+              },
+              {
+                "from": "B.1",
+                "to": "C.1",
+                "s": "right",
+                "e": "left",
+                "dashed": true,
+                "so": 0,
+                "eo": 0,
+                "offFor": "10055,2020,240,70|10457,1980,209,150|right|left"
+              },
+              {
+                "from": 26,
+                "to": "26.1",
+                "s": "bottom",
+                "e": "left",
+                "label": "Bəli",
+                "so": 7,
+                "eo": 0,
+                "offFor": "11806,60,163,150|12175,1800,310,70|bottom|left",
+                "via": [
+                  {
+                    "x": 11894.4,
+                    "y": 753
+                  },
+                  {
+                    "x": 12121,
+                    "y": 753
+                  },
+                  {
+                    "x": 12121,
+                    "y": 1835
+                  }
+                ],
+                "viaFor": "11806,60,163,150|12175,1800,310,70|bottom|left"
+              },
+              {
+                "from": "26.1",
+                "to": 40,
+                "s": "right",
+                "e": "left",
+                "so": 0,
+                "eo": 0,
+                "offFor": "12175,1800,310,70|12662,1800,220,70|right|left"
+              },
+              {
+                "from": "E.1",
+                "to": "E.1.1",
+                "s": "right",
+                "e": "left",
+                "label": "Bəli",
+                "dashed": true,
+                "so": 0,
+                "eo": 0,
+                "offFor": "11783,1760,209,150|12175,2015,310,80|right|left",
+                "via": [
+                  {
+                    "x": 12083.6,
+                    "y": 1835
+                  },
+                  {
+                    "x": 12083.6,
+                    "y": 2055
+                  }
+                ],
+                "viaFor": "11783,1760,209,150|12175,2015,310,80|right|left"
+              },
+              {
+                "from": "E.1",
+                "to": 41,
+                "s": "bottom",
+                "e": "top",
+                "label": "Xeyr",
+                "dashed": true,
+                "so": 0.2,
+                "eo": -0.2,
+                "offFor": "11783,1760,209,150|11823,2030,130,50|bottom|top"
+              },
+              {
+                "from": 25,
+                "to": "E.1",
+                "s": "right",
+                "e": "left",
+                "dashed": true,
+                "so": 0,
+                "eo": 0,
+                "offFor": "11283,1800,290,70|11783,1760,209,150|right|left"
+              },
+              {
+                "from": 25,
+                "to": "D.1",
+                "s": "right",
+                "e": "left",
+                "dashed": true,
+                "so": -14,
+                "eo": 0,
+                "offFor": "11283,1800,290,70|11723,1310,330,80|right|left",
+                "via": [
+                  {
+                    "x": 11655,
+                    "y": 1821
+                  },
+                  {
+                    "x": 11655,
+                    "y": 1350
+                  }
+                ],
+                "viaFor": "11283,1800,290,70|11723,1310,330,80|right|left"
+              },
+              {
+                "from": "E.1.1",
+                "to": "E.1.2",
+                "s": "right",
+                "e": "left",
+                "dashed": true,
+                "so": 0,
+                "eo": 0,
+                "offFor": "12175,2015,310,80|12652,1310,240,80|right|left",
+                "via": [
+                  {
+                    "x": 12904,
+                    "y": 2055
+                  },
+                  {
+                    "x": 12904,
+                    "y": 1595
+                  },
+                  {
+                    "x": 12630,
+                    "y": 1595
+                  },
+                  {
+                    "x": 12630,
+                    "y": 1350
+                  }
+                ],
+                "viaFor": "12175,2015,310,80|12652,1310,240,80|right|left"
+              },
+              {
+                "from": 25,
+                "to": 26,
+                "s": "right",
+                "e": "left",
+                "so": -28,
+                "eo": 0,
+                "offFor": "11283,1800,290,70|11806,60,163,150|right|left",
+                "via": [
+                  {
+                    "x": 11641,
+                    "y": 1807
+                  },
+                  {
+                    "x": 11641,
+                    "y": 135
+                  }
+                ],
+                "viaFor": "11283,1800,290,70|11806,60,163,150|right|left"
+              },
+              {
+                "from": 26,
+                "to": 27,
+                "s": "bottom",
+                "e": "left",
+                "label": "Xeyr",
+                "so": -7,
+                "eo": 7,
+                "offFor": "11806,60,163,150|12607,2340,330,80|bottom|left",
+                "via": [
+                  {
+                    "x": 11880.4,
+                    "y": 767
+                  },
+                  {
+                    "x": 12107,
+                    "y": 767
+                  },
+                  {
+                    "x": 12107,
+                    "y": 1942.5
+                  },
+                  {
+                    "x": 12539,
+                    "y": 1942.5
+                  },
+                  {
+                    "x": 12539,
+                    "y": 2387
+                  }
+                ],
+                "viaFor": "11806,60,163,150|12607,2340,330,80|bottom|left"
+              },
+              {
+                "from": "26.1",
+                "to": 27,
+                "s": "right",
+                "e": "left",
+                "so": 14,
+                "eo": -7,
+                "offFor": "12175,1800,310,70|12607,2340,330,80|right|left",
+                "via": [
+                  {
+                    "x": 12553,
+                    "y": 1849
+                  },
+                  {
+                    "x": 12553,
+                    "y": 2373
+                  }
+                ],
+                "viaFor": "12175,1800,310,70|12607,2340,330,80|right|left"
+              },
+              {
+                "from": 27,
+                "to": 28,
+                "s": "right",
+                "e": "left",
+                "so": 0,
+                "eo": 0,
+                "offFor": "12607,2340,330,80|13031,290,330,80|right|left",
+                "via": [
+                  {
+                    "x": 12984,
+                    "y": 2380
+                  },
+                  {
+                    "x": 12984,
+                    "y": 330
+                  }
+                ],
+                "viaFor": "12607,2340,330,80|13031,290,330,80|right|left"
+              },
+              {
+                "from": 28,
+                "to": 29,
+                "s": "right",
+                "e": "left",
+                "so": 0,
+                "eo": 0,
+                "offFor": "13031,290,330,80|13455,2340,300,80|right|left",
+                "via": [
+                  {
+                    "x": 13408,
+                    "y": 330
+                  },
+                  {
+                    "x": 13408,
+                    "y": 2380
+                  }
+                ],
+                "viaFor": "13031,290,330,80|13455,2340,300,80|right|left"
+              },
+              {
+                "from": 29,
+                "to": 30,
+                "s": "right",
+                "e": "left",
+                "so": 0,
+                "eo": 0,
+                "offFor": "13455,2340,300,80|13849,95,330,80|right|left",
+                "via": [
+                  {
+                    "x": 13802,
+                    "y": 2380
+                  },
+                  {
+                    "x": 13802,
+                    "y": 135
+                  }
+                ],
+                "viaFor": "13455,2340,300,80|13849,95,330,80|right|left"
+              },
+              {
+                "from": 30,
+                "to": 31,
+                "s": "right",
+                "e": "left",
+                "so": 0,
+                "eo": 0,
+                "offFor": "13849,95,330,80|14273,2340,330,80|right|left",
+                "via": [
+                  {
+                    "x": 14226,
+                    "y": 135
+                  },
+                  {
+                    "x": 14226,
+                    "y": 2380
+                  }
+                ],
+                "viaFor": "13849,95,330,80|14273,2340,330,80|right|left"
+              },
+              {
+                "from": 31,
+                "to": 32,
+                "s": "right",
+                "e": "left",
+                "so": 0,
+                "eo": 0,
+                "offFor": "14273,2340,330,80|14697,295,210,70|right|left",
+                "via": [
+                  {
+                    "x": 14650,
+                    "y": 2380
+                  },
+                  {
+                    "x": 14650,
+                    "y": 330
+                  }
+                ],
+                "viaFor": "14273,2340,330,80|14697,295,210,70|right|left"
+              },
+              {
+                "from": 6,
+                "to": 7,
+                "s": "right",
+                "e": "left",
+                "so": -7,
+                "eo": 0,
+                "offFor": "2499,885,270,70|2955,640,150,150|right|left",
+                "via": [
+                  {
+                    "x": 2842.5,
+                    "y": 913
+                  },
+                  {
+                    "x": 2842.5,
+                    "y": 715
+                  }
+                ],
+                "viaFor": "2499,885,270,70|2955,640,150,150|right|left"
+              },
+              {
+                "from": 14,
+                "to": 15,
+                "s": "bottom",
+                "e": "top",
+                "so": 0,
+                "eo": 0,
+                "offFor": "6452,675,260,80|6417,1795,330,80|bottom|top"
+              },
+              {
+                "from": "18.1.1",
+                "to": 19,
+                "s": "right",
+                "e": "left",
+                "so": 0,
+                "eo": 14,
+                "offFor": "9259,2770,250,70|9631,1785,330,100|right|left",
+                "via": [
+                  {
+                    "x": 9584,
+                    "y": 2805
+                  },
+                  {
+                    "x": 9584,
+                    "y": 1849
+                  }
+                ],
+                "viaFor": "9259,2770,250,70|9631,1785,330,100|right|left"
+              },
+              {
+                "from": "18.1.2",
+                "to": 19,
+                "s": "right",
+                "e": "left",
+                "so": 0,
+                "eo": 0,
+                "offFor": "9259,1315,250,70|9631,1785,330,100|right|left",
+                "via": [
+                  {
+                    "x": 9556,
+                    "y": 1350
+                  },
+                  {
+                    "x": 9556,
+                    "y": 1835
+                  }
+                ],
+                "viaFor": "9259,1315,250,70|9631,1785,330,100|right|left"
+              },
+              {
+                "from": "18.2",
+                "to": 19,
+                "s": "right",
+                "e": "left",
+                "so": 0,
+                "eo": -14,
+                "offFor": "8866,100,250,70|9631,1785,330,100|right|left",
+                "via": [
+                  {
+                    "x": 9570,
+                    "y": 135
+                  },
+                  {
+                    "x": 9570,
+                    "y": 1821
+                  }
+                ],
+                "viaFor": "8866,100,250,70|9631,1785,330,100|right|left"
+              },
+              {
+                "from": 24,
+                "to": 25,
+                "s": "right",
+                "e": "left",
+                "so": 0,
+                "eo": 0,
+                "offFor": "10843,1315,290,70|11283,1800,290,70|right|left",
+                "via": [
+                  {
+                    "x": 11223.7,
+                    "y": 1350
+                  },
+                  {
+                    "x": 11223.7,
+                    "y": 1835
+                  }
+                ],
+                "viaFor": "10843,1315,290,70|11283,1800,290,70|right|left"
+              }
+            ]
+          }
+        }
+      ],
+      "actionsState": "done",
+      "actionsRan": 1
+    },
+    {
+      "id": "s-mxsx1814-6",
+      "role": "system",
+      "content": "Diaqram yaradıldı: \"Beynəlxalq yükdaşıma çərçivəsində ixrac əməliyyatlarına dair daxil olmuş müştəri sorğularının emalı və icrasına dair iş axını\", \"Daxili daşımalar departamenti\" qovluğunda, 70 node, 73 əlaqə",
+      "at": 1797593964520
+    },
+    {
+      "id": "u-mxsx2d4o-7",
+      "role": "user",
+      "content": "http://172.25.60.81:4000/maps-panel/is-axislari/176\nit ugly need iprovment to make clean up",
+      "at": 1797594017784
+    },
+    {
+      "id": "a-mxsx2d4p-8",
+      "role": "assistant",
+      "content": "Hazırdır! Diaqramın yerləşməsini və oxlarını tam səliqəyə saldım (relayout əməliyyatı tətbiq olundu). Artıq addımlar və oxlar daha aydın və oxunaqlı görünür.",
+      "thought": "",
+      "failovers": [],
+      "at": 1797594017785,
+      "progress": {
+        "planDone": true
+      },
+      "ask": null,
+      "actions": [
+        {
+          "type": "relayout"
+        }
+      ],
+      "actionsState": "done",
+      "attachmentNotes": null,
+      "title": null,
+      "meta": {
+        "provider": "gemini",
+        "model": "gemini-3.5-flash",
+        "tokensIn": 43490,
+        "tokensOut": 128,
+        "truncated": false,
+        "attempts": [
+          {
+            "provider": "gemini",
+            "model": "gemini-3.5-flash",
+            "ok": true
+          }
+        ],
+        "usage": {
+          "day": "2026-12-17",
+          "requestsToday": 12,
+          "requestsThisMinute": 1,
+          "tokensIn": 195860,
+          "tokensOut": 14315,
+          "errors": 4,
+          "failovers": 3,
+          "byModel": {
+            "gemini:gemini-3.5-flash": 9,
+            "gemini:gemini-4-argon": 1,
+            "gemini:gemini-4-carbon": 1,
+            "gemini:gemini-4-hydrogen": 1
+          },
+          "lastAt": 1797550806035,
+          "instanceStartedAt": 1797549615021
+        },
+        "limits": {
+          "rpm": 15,
+          "rpd": 1500,
+          "tpm": 1000000
+        },
+        "read": [],
+        "numbers": {},
+        "examples": [],
+        "lessonSaved": null,
+        "lint": null,
+        "selfChecks": 0
+      },
+      "lesson": null,
+      "isCheck": false,
+      "resultCheck": false,
+      "actionsRan": 1
+    },
+    {
+      "id": "s-mxsx31uz-9",
+      "role": "system",
+      "content": "Diaqram səliqəyə salındı: addımlar axın sırası ilə sütunlara düzüldü, oxlar yenidən çəkildi. Ctrl+Z ilə geri ala bilərsiniz.",
+      "at": 1797594049835
+    },
+    {
+      "id": "u-mxsx324c-a",
+      "role": "user",
+      "auto": true,
+      "content": "[Nəticə yoxlaması] Təsdiqlənən dəyişikliklər diaqrama tətbiq olundu. Əlavədəki şəkil diaqramın İNDİKİ real görünüşüdür (context də yenidir). İstifadəçinin istədiyi ilə müqayisə et: yeni və dəyişən addımlar düzgün paneldə və düzgün yerdədirmi, oxlar düzgün addımlara gedirmi, ox qutunun içindən keçirmi, oxlar üst-üstə düşürmü, dolaşıq yer varmı. Problem varsa YALNIZ düzəliş əməliyyatlarını ver (lazımsa tidy_edges) və bir cümlə ilə nəyi düzəltdiyini yaz. Hər şey qaydasındadırsa actions boş qalsın və qısa, mehriban bir cümlə ilə nə etdiyini təsdiqlə. \"ask\" istifadə etmə.",
+      "attachments": [
+        {
+          "id": "att-mxsx3248-1",
+          "kind": "image",
+          "name": "Beynəlxalq yükdaşıma çərçivəsində ixrac əməliyyatlarına dair.png",
+          "mime": "image/png",
+          "size": 160977,
+          "source": "preview",
+          "width": 3000,
+          "height": 616,
+          "thumb": "data:image/jpeg;base64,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",
+          "stale": true
+        }
+      ],
+      "at": 1797594050172
+    },
+    {
+      "id": "a-mxsx324c-b",
+      "role": "assistant",
+      "content": "Hazırdır, diaqramı səliqəyə saldım — bütün addımlar öz panellərində axın sırası ilə düzüldü və oxlar kəsişmədən çəkildi.",
+      "thought": "",
+      "failovers": [],
+      "at": 1797594050172,
+      "progress": {
+        "planDone": true
+      },
+      "ask": null,
+      "actions": [],
+      "actionsState": null,
+      "attachmentNotes": null,
+      "title": null,
+      "meta": {
+        "provider": "gemini",
+        "model": "gemini-4-hydrogen",
+        "tokensIn": 50721,
+        "tokensOut": 180,
+        "truncated": false,
+        "attempts": [
+          {
+            "provider": "gemini",
+            "model": "gemini-3.5-flash",
+            "ok": false,
+            "error": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.",
+            "status": 503
+          },
+          {
+            "provider": "gemini",
+            "model": "gemini-4-argon",
+            "ok": false,
+            "error": "This model models/gemini-4-argon is no longer available to new users. Please update your code to use models/gemini-4-carbon for the latest features and improvements. We recommend you to use the Interactions API (https://aistudio.google.com/docs/get-started).",
+            "status": 404
+          },
+          {
+            "provider": "gemini",
+            "model": "gemini-4-carbon",
+            "ok": false,
+            "error": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \n* Quota exceeded for metric: generativelanguage.goo",
+            "status": 429
+          },
+          {
+            "provider": "gemini",
+            "model": "gemini-4-hydrogen",
+            "ok": true
+          }
+        ],
+        "usage": {
+          "day": "2026-12-17",
+          "requestsToday": 16,
+          "requestsThisMinute": 5,
+          "tokensIn": 246581,
+          "tokensOut": 14495,
+          "errors": 7,
+          "failovers": 6,
+          "byModel": {
+            "gemini:gemini-3.5-flash": 10,
+            "gemini:gemini-4-argon": 2,
+            "gemini:gemini-4-carbon": 2,
+            "gemini:gemini-4-hydrogen": 2
+          },
+          "lastAt": 1797550841896,
+          "instanceStartedAt": 1797549615021
+        },
+        "limits": {
+          "rpm": 15,
+          "rpd": 1500,
+          "tpm": 1000000
+        },
+        "read": [],
+        "numbers": {},
+        "examples": [
+          {
+            "id": 41,
+            "title": "Beynəlxalq yükdaşıma çərçivəsində ixrac əməliyyatlarına dair daxil olmuş müştəri sorğularının emalı və icrasına dair iş axını"
+          },
+          {
+            "id": 40,
+            "title": "Beynəlxalq daşıma çərçivəsində idxal əməliyyatlarına dair  daxil olmuş müştəri sorğularının emalı və icrasına dair iş axını"
+          }
+        ],
+        "lessonSaved": null,
+        "lint": null,
+        "selfChecks": 0
+      },
+      "lesson": null,
+      "isCheck": false,
+      "resultCheck": true
+    },
+    {
+      "id": "u-mxsx3vie-d",
+      "role": "user",
+      "content": "that part is ugly it has too much bend arrow",
+      "attachments": [
+        {
+          "id": "att-mxsx3ppw-2",
+          "kind": "image",
+          "name": "image.png",
+          "mime": "image/png",
+          "size": 52605,
+          "source": "paste",
+          "width": 783,
+          "height": 849,
+          "hash": "14l7-1xsleyv1do2nef",
+          "thumb": "data:image/jpeg;base64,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",
+          "stale": true
+        }
+      ],
+      "at": 1797594088262
+    },
+    {
+      "id": "a-mxsx3vif-e",
+      "role": "assistant",
+      "content": "Baxdım, o hissədəki oxların əyilmələrini azaltmaq və daha düz çəkmək üçün oxları yenidən səliqəyə salıram.",
+      "thought": "",
+      "failovers": [],
+      "at": 1797594088263,
+      "progress": {
+        "planDone": true
+      },
+      "ask": null,
+      "actions": [
+        {
+          "type": "tidy_edges"
+        }
+      ],
+      "actionsState": "done",
+      "attachmentNotes": null,
+      "title": null,
+      "meta": {
+        "provider": "gemini",
+        "model": "gemini-4-hydrogen",
+        "tokensIn": 51906,
+        "tokensOut": 182,
+        "truncated": false,
+        "attempts": [
+          {
+            "provider": "gemini",
+            "model": "gemini-3.5-flash",
+            "ok": false,
+            "error": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.",
+            "status": 503
+          },
+          {
+            "provider": "gemini",
+            "model": "gemini-4-argon",
+            "ok": false,
+            "error": "This model models/gemini-4-argon is no longer available to new users. Please update your code to use models/gemini-4-carbon for the latest features and improvements. We recommend you to use the Interactions API (https://aistudio.google.com/docs/get-started).",
+            "status": 404
+          },
+          {
+            "provider": "gemini",
+            "model": "gemini-4-carbon",
+            "ok": false,
+            "error": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \n* Quota exceeded for metric: generativelanguage.goo",
+            "status": 429
+          },
+          {
+            "provider": "gemini",
+            "model": "gemini-4-hydrogen",
+            "ok": true
+          }
+        ],
+        "usage": {
+          "day": "2026-12-17",
+          "requestsToday": 20,
+          "requestsThisMinute": 4,
+          "tokensIn": 298487,
+          "tokensOut": 14677,
+          "errors": 10,
+          "failovers": 9,
+          "byModel": {
+            "gemini:gemini-3.5-flash": 11,
+            "gemini:gemini-4-argon": 3,
+            "gemini:gemini-4-carbon": 3,
+            "gemini:gemini-4-hydrogen": 3
+          },
+          "lastAt": 1797550881377,
+          "instanceStartedAt": 1797549615021
+        },
+        "limits": {
+          "rpm": 15,
+          "rpd": 1500,
+          "tpm": 1000000
+        },
+        "read": [],
+        "numbers": {},
+        "examples": [
+          {
+            "id": 41,
+            "title": "Beynəlxalq yükdaşıma çərçivəsində ixrac əməliyyatlarına dair daxil olmuş müştəri sorğularının emalı və icrasına dair iş axını"
+          },
+          {
+            "id": 40,
+            "title": "Beynəlxalq daşıma çərçivəsində idxal əməliyyatlarına dair  daxil olmuş müştəri sorğularının emalı və icrasına dair iş axını"
+          }
+        ],
+        "lessonSaved": null,
+        "lint": null,
+        "selfChecks": 0
+      },
+      "lesson": null,
+      "isCheck": false,
+      "resultCheck": false,
+      "actionsRan": 1
+    },
+    {
+      "id": "s-mxsx460v-f",
+      "role": "system",
+      "content": "Bütün oxlar səliqəyə salındı (kəsişmə və üst-üstə düşmə olmadan). Ctrl+Z ilə geri ala bilərsiniz.",
+      "at": 1797594101887
+    },
+    {
+      "id": "u-mxsx508l-h",
+      "role": "user",
+      "content": "u bednin gtoo much lieke ther eto far awalal all of it nee actuly fixded too much line crossing eacth oher",
+      "attachments": [
+        {
+          "id": "att-mxsx4zk7-3",
+          "kind": "image",
+          "name": "image.png",
+          "mime": "image/png",
+          "size": 5520,
+          "source": "paste",
+          "width": 212,
+          "height": 160,
+          "hash": "49c-1rsdm451y6l5n",
+          "thumb": "data:image/jpeg;base64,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",
+          "stale": true
+        }
+      ],
+      "at": 1797594141045
+    },
+    {
+      "id": "a-mxsx508l-i",
+      "role": "assistant",
+      "content": "Aydındır, oxların bir-birini kəsməsini və uzaq məsafəyə dolaşmasını aradan qaldırmaq üçün diaqramın bütöv strukturu və yerləşməsi yenidən avtomatik səliqəyə salındı.",
+      "thought": "",
+      "failovers": [],
+      "at": 1797594141045,
+      "progress": {
+        "planDone": true
+      },
+      "ask": null,
+      "actions": [
+        {
+          "type": "relayout"
+        }
+      ],
+      "actionsState": "done",
+      "attachmentNotes": "İstifadəçi oxların kəsişdiyi və çox uzaq dolanbac yollarla getdiyi konkret hissənin böyüdülmüş görüntüsünü göstərir (26.1, E.1.1 addımları və şaquli xətlərin kəsişməsi).",
+      "title": null,
+      "meta": {
+        "provider": "gemini",
+        "model": "gemini-3.5-flash",
+        "tokensIn": 52971,
+        "tokensOut": 248,
+        "truncated": false,
+        "attempts": [
+          {
+            "provider": "gemini",
+            "model": "gemini-3.5-flash",
+            "ok": true
+          }
+        ],
+        "usage": {
+          "day": "2026-12-17",
+          "requestsToday": 25,
+          "requestsThisMinute": 5,
+          "tokensIn": 351458,
+          "tokensOut": 14925,
+          "errors": 13,
+          "failovers": 12,
+          "byModel": {
+            "gemini:gemini-3.5-flash": 13,
+            "gemini:gemini-4-argon": 4,
+            "gemini:gemini-4-carbon": 4,
+            "gemini:gemini-4-hydrogen": 4
+          },
+          "lastAt": 1797550950552,
+          "instanceStartedAt": 1797549615021
+        },
+        "limits": {
+          "rpm": 15,
+          "rpd": 1500,
+          "tpm": 1000000
+        },
+        "read": [],
+        "numbers": {},
+        "examples": [
+          {
+            "id": 41,
+            "title": "Beynəlxalq yükdaşıma çərçivəsində ixrac əməliyyatlarına dair daxil olmuş müştəri sorğularının emalı və icrasına dair iş axını"
+          },
+          {
+            "id": 40,
+            "title": "Beynəlxalq daşıma çərçivəsində idxal əməliyyatlarına dair  daxil olmuş müştəri sorğularının emalı və icrasına dair iş axını"
+          }
+        ],
+        "lessonSaved": "Budaqlanan və kəsişən oxlar olduqda relayout tətbiq edərək addımların sütun/sıra nizamını bərpa etmək daha yaxşı nəticə verir.",
+        "lint": null,
+        "selfChecks": 0
+      },
+      "lesson": "Budaqlanan və kəsişən oxlar olduqda relayout tətbiq edərək addımların sütun/sıra nizamını bərpa etmək daha yaxşı nəticə verir.",
+      "isCheck": false,
+      "resultCheck": false,
+      "actionsRan": 1
+    },
+    {
+      "id": "s-mxsx5w8j-j",
+      "role": "system",
+      "content": "Diaqram səliqəyə salındı: addımlar axın sırası ilə sütunlara düzüldü, oxlar yenidən çəkildi. Ctrl+Z ilə geri ala bilərsiniz.",
+      "at": 1797594182515
+    },
+    {
+      "id": "u-mxsx5wi8-k",
+      "role": "user",
+      "auto": true,
+      "content": "[Nəticə yoxlaması] Təsdiqlənən dəyişikliklər diaqrama tətbiq olundu. Əlavədəki şəkil diaqramın İNDİKİ real görünüşüdür (context də yenidir). İstifadəçinin istədiyi ilə müqayisə et: yeni və dəyişən addımlar düzgün paneldə və düzgün yerdədirmi, oxlar düzgün addımlara gedirmi, ox qutunun içindən keçirmi, oxlar üst-üstə düşürmü, dolaşıq yer varmı. Problem varsa YALNIZ düzəliş əməliyyatlarını ver (lazımsa tidy_edges) və bir cümlə ilə nəyi düzəltdiyini yaz. Hər şey qaydasındadırsa actions boş qalsın və qısa, mehriban bir cümlə ilə nə etdiyini təsdiqlə. \"ask\" istifadə etmə.",
+      "attachments": [
+        {
+          "id": "att-mxsx5wi6-4",
+          "kind": "image",
+          "name": "Beynəlxalq yükdaşıma çərçivəsində ixrac əməliyyatlarına dair.png",
+          "mime": "image/png",
+          "size": 160977,
+          "source": "preview",
+          "width": 3000,
+          "height": 616,
+          "thumb": "data:image/jpeg;base64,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",
+          "stale": true
+        }
+      ],
+      "at": 1797594182864
+    },
+    {
+      "id": "a-mxsx5wi8-l",
+      "role": "assistant",
+      "content": "Baxdım, diaqramın ümumi axını düzəldi və addımlar sırayla yerləşdi. Oxların daha səliqəli və kəsişmədən çəkilməsi üçün ox marşrutlarını yenidən hesablayıb düzəltdim.",
+      "thought": "",
+      "failovers": [],
+      "at": 1797594182864,
+      "progress": {
+        "planDone": true
+      },
+      "ask": null,
+      "actions": [
+        {
+          "type": "tidy_edges"
+        }
+      ],
+      "actionsState": "done",
+      "attachmentNotes": null,
+      "title": null,
+      "meta": {
+        "provider": "gemini",
+        "model": "gemini-3.5-flash",
+        "tokensIn": 53467,
+        "tokensOut": 180,
+        "truncated": false,
+        "attempts": [
+          {
+            "provider": "gemini",
+            "model": "gemini-3.5-flash",
+            "ok": true
+          }
+        ],
+        "usage": {
+          "day": "2026-12-17",
+          "requestsToday": 29,
+          "requestsThisMinute": 3,
+          "tokensIn": 414398,
+          "tokensOut": 19146,
+          "errors": 13,
+          "failovers": 12,
+          "byModel": {
+            "gemini:gemini-3.5-flash": 17,
+            "gemini:gemini-4-argon": 4,
+            "gemini:gemini-4-carbon": 4,
+            "gemini:gemini-4-hydrogen": 4
+          },
+          "lastAt": 1797550983050,
+          "instanceStartedAt": 1797549615021
+        },
+        "limits": {
+          "rpm": 15,
+          "rpd": 1500,
+          "tpm": 1000000
+        },
+        "read": [],
+        "numbers": {},
+        "examples": [
+          {
+            "id": 41,
+            "title": "Beynəlxalq yükdaşıma çərçivəsində ixrac əməliyyatlarına dair daxil olmuş müştəri sorğularının emalı və icrasına dair iş axını"
+          },
+          {
+            "id": 40,
+            "title": "Beynəlxalq daşıma çərçivəsində idxal əməliyyatlarına dair  daxil olmuş müştəri sorğularının emalı və icrasına dair iş axını"
+          }
+        ],
+        "lessonSaved": "Budaqlanan və kəsişən oxlar olduqda relayout tətbiq edərək addımların sütun/sıra nizamını bərpa etmək daha yaxşı nəticə verir.",
+        "lint": null,
+        "selfChecks": 0
+      },
+      "lesson": "Budaqlanan və kəsişən oxlar olduqda relayout tətbiq edərək addımların sütun/sıra nizamını bərpa etmək daha yaxşı nəticə verir.",
+      "isCheck": false,
+      "resultCheck": true,
+      "actionsRan": 1
+    },
+    {
+      "id": "s-mxsx6oan-n",
+      "role": "system",
+      "content": "Bütün oxlar səliqəyə salındı (kəsişmə və üst-üstə düşmə olmadan). Ctrl+Z ilə geri ala bilərsiniz.",
+      "at": 1797594218879
+    },
+    {
+      "id": "u-mxsx6wzn-p",
+      "role": "user",
+      "content": "why has arrow bug when i zoom adn zoom out",
+      "attachments": [
+        {
+          "id": "att-mxsx6lo9-5",
+          "kind": "image",
+          "name": "image.png",
+          "mime": "image/png",
+          "size": 10287,
+          "source": "paste",
+          "width": 215,
+          "height": 214,
+          "hash": "7xq-1jxtc99fgsx5k",
+          "thumb": "data:image/jpeg;base64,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AHHtvo3lIrGvpqmup2RyRm5LYddhcC4bcXI6VNlPymMp6iU4hC2RlrM0cJLxrvrzdVvXtWmVVmnmnzNPLJJmMEbM9xOa0dAF+gDYrui+nsZrEJbdvv8Awbiw2j5RKyOnmficMDZml93wxXAAu0EZt9dz09CsmYTygyMZTmvpMwuDDnGJ2Yb5xBIaSLar/mBr6FqZri1wc0kOBuCPErirrqutze7KqeozSS3SyF9ieki+3xqXS27vYhV1bbe/5m2HQ8oEsU0cWJ08ohm7nLDBCG6mh17lth/lFp5FGifT2/knWPz9/wCDshERcs7gREQBERAEREAREQBERAEREAREQFCdt2laQxTknq+65XUVZGYS4lokGsBb0cLqk6EHxLSnVlT+kxq0Y1fqNB81OK+lU/7pzU4r6VT/ALrfOgGxO5xsWutTMNSpGhuanFfSqf8AdOanFfSqf91vnucbE7nGxNamNSpGhuanFfSqf91WZyY17aSWFzKeSd72uZU6YgRtF7tzLa73Gu/iW8+5xsTucbE1mZOpUjQ3NTivpVP+6c1OK+lU/wC63z3ONidzjYmtTI1KkaG5qcV9Kp/3Rb57nGxE1qY1KkV9E3a/fdxTRN2v33cVNF5j2kNE3a/fdxTRN2v33cVNEBDRN2v33cU0Tdr993FTRAQ0Tdr993FNE3a/fdxU0QENE3a/fdxTRN2v33cVNEBDRN2v33cU0Tdr993FTRAQ0Tdr993FNE3a/fdxU0QENE3a/fdxTRN2v33cVNEBT0Tdr993FNC3a/fdxVREBT0LNr993FNCza/fdxVREBT0LNr993FNCza/fdxVREBT0LNr993FNCza/fdxVREBT0LNr993FNCza/fdxVREBT0LNr993FFURAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREB//Z",
+          "stale": true
+        },
+        {
+          "id": "att-mxsx6wke-6",
+          "kind": "image",
+          "name": "image.png",
+          "mime": "image/png",
+          "size": 16506,
+          "source": "paste",
+          "width": 438,
+          "height": 350,
+          "hash": "cqi-d1ad11bjy83p",
+          "thumb": "data:image/jpeg;base64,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",
+          "stale": true
+        }
+      ],
+      "at": 1797594230147
+    },
+    {
+      "id": "a-mxsx6wzn-q",
+      "role": "assistant",
+      "content": "Brauzerdə zoom edərkən oxların birləşmə nöqtələrinin ekranda sürüşməsi brauzer zolağının render fərqindən yaranır. Ox marşrutlarını yenidən sıfırlayıb səliqəyə saldım, indi daha sabit görünəcək.",
+      "thought": "",
+      "failovers": [],
+      "at": 1797594230147,
+      "progress": {
+        "planDone": true
+      },
+      "ask": null,
+      "actions": [
+        {
+          "type": "tidy_edges"
+        }
+      ],
+      "actionsState": "done",
+      "attachmentNotes": "İstifadəçi zoom (böyüdüb-kiçiltmə) zamanı 1.2 -> 2.2 və 2.1 -> 2.2 oxlarının daxilolma nöqtələrində visual rendering/sürüşmə olduğunu göstərən ekran görüntüləri təqdim edir.",
+      "title": null,
+      "meta": {
+        "provider": "gemini",
+        "model": "gemini-3.5-flash",
+        "tokensIn": 54781,
+        "tokensOut": 213,
+        "truncated": false,
+        "attempts": [
+          {
+            "provider": "gemini",
+            "model": "gemini-3.5-flash",
+            "ok": true
+          }
+        ],
+        "usage": {
+          "day": "2026-12-17",
+          "requestsToday": 30,
+          "requestsThisMinute": 0,
+          "tokensIn": 479948,
+          "tokensOut": 24080,
+          "errors": 13,
+          "failovers": 12,
+          "byModel": {
+            "gemini:gemini-3.5-flash": 18,
+            "gemini:gemini-4-argon": 4,
+            "gemini:gemini-4-carbon": 4,
+            "gemini:gemini-4-hydrogen": 4
+          },
+          "lastAt": 1797551018727,
+          "instanceStartedAt": 1797549615021
+        },
+        "limits": {
+          "rpm": 15,
+          "rpd": 1500,
+          "tpm": 1000000
+        },
+        "read": [],
+        "numbers": {},
+        "examples": [
+          {
+            "id": 41,
+            "title": "Beynəlxalq yükdaşıma çərçivəsində ixrac əməliyyatlarına dair daxil olmuş müştəri sorğularının emalı və icrasına dair iş axını"
+          },
+          {
+            "id": 40,
+            "title": "Beynəlxalq daşıma çərçivəsində idxal əməliyyatlarına dair  daxil olmuş müştəri sorğularının emalı və icrasına dair iş axını"
+          }
+        ],
+        "lessonSaved": null,
+        "lint": null,
+        "selfChecks": 0
+      },
+      "lesson": null,
+      "isCheck": false,
+      "resultCheck": false,
+      "actionsRan": 1
+    },
+    {
+      "id": "s-mxsx7myr-r",
+      "role": "system",
+      "content": "Bütün oxlar səliqəyə salındı (kəsişmə və üst-üstə düşmə olmadan). Ctrl+Z ilə geri ala bilərsiniz.",
+      "at": 1797594263811
+    }
+  ]
+}

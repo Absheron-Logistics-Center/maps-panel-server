@@ -1,0 +1,233 @@
+{
+  "id": 178,
+  "title": "Risklərə nəzarət və monitorinq prosesi",
+  "subtitle": "RNM-PRC-001",
+  "width": 1429,
+  "height": 720,
+  "lanes": [
+    {
+      "id": "lane-1797595984852-0",
+      "label": "Biznes Sahəsi / Departament",
+      "y": 20,
+      "h": 170
+    },
+    {
+      "id": "lane-1797595984852-1",
+      "label": "Risklərə nəzarət və monitorinq şöbəsi",
+      "y": 190,
+      "h": 230
+    },
+    {
+      "id": "lane-1797595984852-2",
+      "label": "Rəhbərlik",
+      "y": 420,
+      "h": 280
+    }
+  ],
+  "nodes": [
+    {
+      "id": 1,
+      "type": "pill",
+      "style": "solid",
+      "x": 85,
+      "y": 60,
+      "laneId": "lane-1797595984852-0",
+      "w": 260,
+      "h": 90,
+      "text": "Risk müraciətinin və ya potensial riskin müəyyən olunması",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 2,
+      "type": "rect",
+      "style": "solid",
+      "x": 95,
+      "y": 270,
+      "laneId": "lane-1797595984852-1",
+      "w": 240,
+      "h": 70,
+      "text": "Məlumatların toplanması və risk göstəricilərinin təhlili",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 3,
+      "type": "diamond",
+      "style": "solid",
+      "x": 453,
+      "y": 230,
+      "laneId": "lane-1797595984852-1",
+      "w": 160,
+      "h": 150,
+      "text": "Kritik risk aşkar olundu?",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 4,
+      "type": "rect",
+      "style": "stroke",
+      "x": 721,
+      "y": 270,
+      "laneId": "lane-1797595984852-1",
+      "w": 260,
+      "h": 70,
+      "text": "Cari monitorinq planına daxil edilməsi və izləmə",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 5,
+      "type": "rect",
+      "style": "solid",
+      "x": 721,
+      "y": 460,
+      "laneId": "lane-1797595984852-2",
+      "w": 260,
+      "h": 70,
+      "text": "Təcili tədbirlər planının rəhbərliyə təqdim edilməsi",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 6,
+      "type": "rect",
+      "style": "stroke",
+      "x": 721,
+      "y": 590,
+      "laneId": "lane-1797595984852-2",
+      "w": 260,
+      "h": 70,
+      "text": "Tədbirlər planının təsdiqlənməsi və icraya yönəldilməsi",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 7,
+      "type": "pill",
+      "style": "solid",
+      "x": 1089,
+      "y": 260,
+      "laneId": "lane-1797595984852-1",
+      "w": 260,
+      "h": 90,
+      "text": "Monitorinq hesabatının arxivləşdirilməsi və tamamlanması",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    }
+  ],
+  "edges": [
+    {
+      "from": 1,
+      "to": 2,
+      "s": "bottom",
+      "e": "top",
+      "dashed": false,
+      "so": 0,
+      "eo": 0,
+      "offFor": "85,60,260,90|95,270,240,70|bottom|top"
+    },
+    {
+      "from": 2,
+      "to": 3,
+      "s": "right",
+      "e": "left",
+      "dashed": false,
+      "so": 0,
+      "eo": 0,
+      "offFor": "95,270,240,70|453,230,160,150|right|left"
+    },
+    {
+      "from": 3,
+      "to": 4,
+      "s": "right",
+      "e": "left",
+      "dashed": false,
+      "label": "Xeyr",
+      "so": 0,
+      "eo": 0,
+      "offFor": "453,230,160,150|721,270,260,70|right|left"
+    },
+    {
+      "from": 3,
+      "to": 5,
+      "s": "bottom",
+      "e": "left",
+      "dashed": false,
+      "label": "Bəli",
+      "so": 0,
+      "eo": 0,
+      "offFor": "453,230,160,150|721,460,260,70|bottom|left",
+      "via": [
+        {
+          "x": 533,
+          "y": 495
+        }
+      ],
+      "viaFor": "453,230,160,150|721,460,260,70|bottom|left"
+    },
+    {
+      "from": 4,
+      "to": 7,
+      "s": "right",
+      "e": "left",
+      "dashed": false,
+      "so": 0,
+      "eo": 0,
+      "offFor": "721,270,260,70|1089,260,260,90|right|left"
+    },
+    {
+      "from": 5,
+      "to": 6,
+      "s": "bottom",
+      "e": "top",
+      "dashed": false,
+      "so": 0,
+      "eo": 0,
+      "offFor": "721,460,260,70|721,590,260,70|bottom|top"
+    },
+    {
+      "from": 6,
+      "to": 7,
+      "s": "right",
+      "e": "left",
+      "dashed": false,
+      "so": 0,
+      "eo": 14,
+      "offFor": "721,590,260,70|1089,260,260,90|right|left",
+      "via": [
+        {
+          "x": 1035,
+          "y": 625
+        },
+        {
+          "x": 1035,
+          "y": 319
+        }
+      ],
+      "viaFor": "721,590,260,70|1089,260,260,90|right|left"
+    }
+  ]
+}

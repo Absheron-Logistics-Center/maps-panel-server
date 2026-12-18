@@ -9,8 +9,12 @@
 // is imported so arrows are identical), colours resolved to concrete hex so the
 // print window needs no CSS variables.
 import { nodeView, SVG_SHAPES } from './nodeStyle.js';
+import { NEW_SHAPES, newShapeMarkup } from './shapes/newShapes.js';
 import { edgeGeometry, endpointOffsets, effectiveVia, stalePaths } from './DiagramCanvas.jsx';
 import { asColorString, contrastTextColor } from './colorUtils.js';
+import { buildPrintPages } from './printDiagramSvg.js';
+import { g2Path } from '../g2/g2Math.js';
+import { fontFaceCss } from '../fonts/fontFaces.js';
 
 /* ---- palette (mirrors the :root tokens in styles.css) ---- */
 const PRIMARY = '#3a7894';
@@ -21,6 +25,8 @@ const TEXT_PRIMARY = '#243f4f';
 const LANE_BG = '#f0f4f8';
 const LANE_TEXT = '#1a2a3a';
 const RAIL_W = 56;
+// the editor's font, for the Çap et windows (same link as index.html)
+const FONT_LINK = '<link rel="preconnect" href="https://fonts.googleapis.com" /><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />';
 
 function esc(s) {
   return String(s == null ? '' : s)
@@ -112,6 +118,7 @@ function shapeMarkup(node, c) {
   const common = `fill="${c.fill}" stroke="${c.stroke}" stroke-width="${c.strokeWidth}"` +
     (c.dash ? ` stroke-dasharray="${c.dash}"` : '') + ` stroke-linejoin="round"`;
 
+  if (NEW_SHAPES[shape]) return newShapeMarkup(shape, c, x, y, w, h, nodeView(node).style === 'solid');
   if (POLY[shape]) {
     const pts = POLY[shape].split(' ').map(p => {
       const [px, py] = p.split(',').map(Number);
@@ -141,10 +148,10 @@ function shapeMarkup(node, c) {
   if (shape === 'subprocess') {
     const bar1 = `<rect x="${x + 8}" y="${y + 7}" width="3" height="${h - 14}" rx="1.5" fill="${c.text}" opacity="0.5" />`;
     const bar2 = `<rect x="${x + w - 11}" y="${y + 7}" width="3" height="${h - 14}" rx="1.5" fill="${c.text}" opacity="0.5" />`;
-    return `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="8" ry="8" ${common} />${bar1}${bar2}`;
+    return `<path d="${g2Path(x, y, w, h, 8)}" ${common} />${bar1}${bar2}`;
   }
   // rect (default)
-  return `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="8" ry="8" ${common} />`;
+  return `<path d="${g2Path(x, y, w, h, 8)}" ${common} />`;
 }
 
 // Very small word-wrapper so labels fit the shape width.
@@ -177,7 +184,7 @@ function nodeTextMarkup(node, c) {
     `<text x="${cx}" y="${ty + i * lh}" font-size="${fs}" font-weight="${weight}" ` +
     `fill="${c.text}" text-anchor="middle" font-family="'Segoe UI',system-ui,sans-serif">${esc(ln)}</text>`
   ).join('');
-  const idBadge = `<text x="${x + 10}" y="${y + 16}" font-size="11" font-weight="800" ` +
+  const idBadge = node.hideNum ? '' : `<text x="${x + 10}" y="${y + 16}" font-size="11" font-weight="800" ` +
     `fill="${c.text}" opacity="0.85" font-family="'Segoe UI',system-ui,sans-serif">${esc(node.id)}</text>`;
   return idBadge + tspans;
 }
@@ -234,7 +241,7 @@ export function buildDiagramSvg(process, { padding = 24 } = {}) {
     edgeSvg += `<path d="${d}" fill="none" stroke="${col}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"${dash}${ms}${me} />`;
     if (e.label && String(e.label).trim()) {
       const lw = Math.max(22, String(e.label).length * 7 + 16);
-      edgeSvg += `<rect x="${mid.x - lw / 2}" y="${mid.y - 11}" width="${lw}" height="22" rx="6" fill="#fff" stroke="${col}" />` +
+      edgeSvg += `<path d="${g2Path(mid.x - lw / 2, mid.y - 11, lw, 22, 6)}" fill="#fff" stroke="${col}" />` +
         `<text x="${mid.x}" y="${mid.y}" font-size="11.5" fill="${TEXT_PRIMARY}" text-anchor="middle" ` +
         `dominant-baseline="central" font-family="'Segoe UI',system-ui,sans-serif">${esc(e.label)}</text>`;
     }
@@ -265,44 +272,88 @@ export function buildDiagramSvg(process, { padding = 24 } = {}) {
   return { svg, width: W, height: H };
 }
 
-/* ============================ PDF (print window) ============================ */
-/**
- * Open a print window with the diagram laid out on a page, letting the user
- * "Save as PDF". orientation: 'landscape' | 'portrait'.
- */
-export function exportDiagramToPdf(process, { orientation = 'landscape' } = {}) {
-  const { svg } = buildDiagramSvg(process, { padding: 24 });
-  const title = safeName(process.title);
-  const win = window.open('', '_blank');
-  if (!win) {
-    alert('PDF pəncərəsi açıla bilmədi — brauzerin pop-up bloklamasını yoxlayın.');
-    return;
-  }
-  const subtitle = process.subtitle ? ` — ${esc(process.subtitle)}` : '';
-  win.document.write(
-    `<!doctype html><html lang="az"><head><meta charset="utf-8"><title>${esc(process.title || 'Diaqram')}</title>` +
+/* ============================ PDF (print) ============================ */
+// Çap et goes straight to the browser's print dialog (Save as PDF there): the page is built in a
+// hidden frame, so no extra tab with buttons opens.
+let printFrame = null;
+function printHtml(html, title) {
+  // a frame left over from the last print (its dialog may still have been open) goes first
+  if (printFrame) { try { printFrame.remove(); } catch { /* ignore */ } printFrame = null; }
+  const frame = document.createElement('iframe');
+  frame.setAttribute('aria-hidden', 'true');
+  frame.setAttribute('tabindex', '-1');
+  // a real page size, just off screen: a 0 × 0 frame can print blank in Chrome
+  Object.assign(frame.style, { position: 'fixed', left: '-12000px', top: '0', width: '1200px', height: '850px', border: '0' });
+  document.body.appendChild(frame);
+  printFrame = frame;
+  const doc = frame.contentDocument;
+  doc.open(); doc.write(html); doc.close();
+  const win = frame.contentWindow;
+  const oldTitle = document.title;
+  let done = false, cleaned = false;
+  // Chrome's print preview of a frame does NOT wait: the frame must stay until the dialog closes
+  const cleanup = () => {
+    if (cleaned) return; cleaned = true;
+    document.title = oldTitle;
+    setTimeout(() => { if (printFrame === frame) printFrame = null; try { frame.remove(); } catch { /* ignore */ } }, 500);
+  };
+  win.addEventListener('afterprint', cleanup);
+  const go = () => {
+    if (done) return; done = true;
+    document.title = title || oldTitle;            // the PDF's file name in the print dialog
+    try { win.focus(); win.print(); } catch { cleanup(); }
+    // the title comes back when the dialog closes; just in case no afterprint comes
+    setTimeout(() => { document.title = oldTitle; }, 120000);
+  };
+  // wait until the page and the editor's font are loaded (at most 2.5 s), then print
+  const loaded = new Promise(r => { if (doc.readyState === 'complete') r(); else win.addEventListener('load', () => r(), { once: true }); })
+    .then(() => win.document.fonts?.ready);
+  Promise.race([loaded, new Promise(r => setTimeout(r, 2500))]).then(() => setTimeout(go, 100));
+}
+
+function printPageHtml({ title, sections, orientation }) {
+  // the app's SF fonts: the print page must lay out with the same fonts as the editor
+  return `<!doctype html><html lang="az"><head><meta charset="utf-8"><title>${esc(title)}</title>` + FONT_LINK + `<style>${fontFaceCss()}</style>` +
     `<style>` +
     `@page { size: A4 ${orientation}; margin: 12mm; }` +
+    `@page ls { size: A4 landscape; margin: 12mm; } @page pt { size: A4 portrait; margin: 12mm; }` +
     `* { box-sizing: border-box; }` +
-    `body { margin: 0; font-family: 'Segoe UI', system-ui, sans-serif; color: #243f4f; }` +
+    `body { margin: 0; font-family: 'MP SF Text', Inter, 'Segoe UI', system-ui, sans-serif; color: #243f4f; }` +
+    `.pg { page-break-after: always; break-after: page; }` +
+    `.pg:last-child { page-break-after: auto; break-after: auto; }` +
+    `.pg.ls { page: ls; } .pg.pt { page: pt; }` +
     `.hd { display:flex; align-items:baseline; gap:8px; margin:0 0 10px; }` +
     `.hd h1 { font-size: 16px; margin:0; }` +
     `.hd .sub { font-size: 12px; color:#5b7280; }` +
-    `.wrap { width:100%; }` +
+    `.hd .pno { margin-left:auto; font-size: 12px; color:#5b7280; white-space:nowrap; }` +
     `.wrap svg { width:100%; height:auto; display:block; }` +
-    `@media print { .noprint { display:none !important; } }` +
-    `.bar { position:fixed; top:10px; right:10px; display:flex; gap:8px; }` +
-    `.bar button { font:600 13px 'Segoe UI',sans-serif; padding:8px 14px; border-radius:8px; border:1px solid #cbd5e1; background:#fff; cursor:pointer; }` +
-    `.bar button.p { background:#3a7894; color:#fff; border-color:#3a7894; }` +
-    `</style></head><body>` +
-    `<div class="bar noprint"><button class="p" onclick="window.print()">PDF kimi yadda saxla / Çap et</button>` +
-    `<button onclick="window.close()">Bağla</button></div>` +
-    `<div class="hd"><h1>${esc(process.title || 'Diaqram')}</h1><span class="sub">${subtitle}</span></div>` +
-    `<div class="wrap">${svg}</div>` +
-    `<script>window.onload=function(){setTimeout(function(){try{window.focus();}catch(e){}},150);};<\/script>` +
-    `</body></html>`
-  );
-  win.document.close();
+    `.pg.ls .wrap svg { max-height: 165mm; } .pg.pt .wrap svg { max-height: 250mm; }` +
+    `</style></head><body>${sections}</body></html>`;
+}
+
+// One diagram's sections: "Bütöv" (split: false) = the whole diagram on one sheet,
+// "Səhifələrə böl" (split: true) = cut into A4 pages when it is too big to read on one.
+function diagramSections(process, { orientation, split }) {
+  const { pages, orientation: o } = buildPrintPages(process, { padding: 24, orientation, split });
+  const sub = process.subtitle ? `<span class="sub">· ${esc(process.subtitle)}</span>` : '';
+  return pages.map((svg, k) =>
+    `<section class="pg ${o === 'portrait' ? 'pt' : 'ls'}"><div class="hd"><h1>${esc(process.title || 'Diaqram')}</h1>${sub}` +
+    (pages.length > 1 ? `<span class="pno">Səhifə ${k + 1} / ${pages.length}</span>` : '') +
+    `</div><div class="wrap">${svg}</div></section>`).join('');
+}
+
+/**
+ * Çap et: straight to the print dialog. orientation: 'landscape' | 'portrait';
+ * split: false = whole diagram on one sheet ("Bütöv"), true = cut into pages ("Səhifələrə böl").
+ */
+export function exportDiagramToPdf(process, { orientation = 'landscape', split = false } = {}) {
+  const title = process.title || 'Diaqram';
+  printHtml(buildPrintHtml(process, { orientation, split }), safeName(title));
+}
+
+/** The Çap et page as HTML, without printing (also used by the self-check). */
+export function buildPrintHtml(process, { orientation = 'landscape', split = false } = {}) {
+  return printPageHtml({ title: process.title || 'Diaqram', orientation, sections: diagramSections(process, { orientation, split }) });
 }
 /* ============================ several diagrams ============================ */
 /** One JSON file holding several diagrams (e.g. a whole folder). */
@@ -327,42 +378,8 @@ export function exportDiagramsToJson(processes, { name = 'diaqramlar', group = '
   download(new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' }), `${safeName(name)}.json`);
 }
 
-/** One print window, one diagram per page -> "Save as PDF". */
-export function exportDiagramsToPdf(processes, { orientation = 'landscape', name = 'Diaqramlar', win: openedWin = null } = {}) {
-  const win = openedWin || window.open('', '_blank');
-  if (!win) {
-    alert('PDF pəncərəsi açıla bilmədi — brauzerin pop-up bloklamasını yoxlayın.');
-    return;
-  }
-  const pages = processes.map((p) => {
-    const { svg } = buildDiagramSvg(p, { padding: 24 });
-    const sub = p.subtitle ? `<span class="sub">${esc(p.subtitle)}</span>` : '';
-    return `<section class="pg"><div class="hd"><h1>${esc(p.title || 'Diaqram')}</h1>${sub}</div><div class="wrap">${svg}</div></section>`;
-  }).join('');
-  win.document.write(
-    `<!doctype html><html lang="az"><head><meta charset="utf-8"><title>${esc(name)}</title>` +
-    `<style>` +
-    `@page { size: A4 ${orientation}; margin: 12mm; }` +
-    `* { box-sizing: border-box; }` +
-    `body { margin: 0; font-family: 'Segoe UI', system-ui, sans-serif; color: #243f4f; }` +
-    `.pg { page-break-after: always; break-after: page; padding: 8px 0; }` +
-    `.pg:last-child { page-break-after: auto; break-after: auto; }` +
-    `.hd { display:flex; align-items:baseline; gap:8px; margin:0 0 10px; }` +
-    `.hd h1 { font-size: 16px; margin:0; }` +
-    `.hd .sub { font-size: 12px; color:#5b7280; }` +
-    `.wrap svg { width:100%; height:auto; max-height: ${orientation === 'portrait' ? '250mm' : '165mm'}; display:block; }` +
-    `@media print { .noprint { display:none !important; } }` +
-    `@media screen { .pg { border-bottom: 2px dashed #cbd5e1; margin: 0 16px 24px; } }` +
-    `.bar { position:sticky; top:0; display:flex; gap:8px; justify-content:flex-end; padding:10px 16px; background:#fff; z-index:2; }` +
-    `.bar span { margin-right:auto; font: 600 13px 'Segoe UI',sans-serif; color:#5b7280; align-self:center; }` +
-    `.bar button { font:600 13px 'Segoe UI',sans-serif; padding:8px 14px; border-radius:8px; border:1px solid #cbd5e1; background:#fff; cursor:pointer; }` +
-    `.bar button.p { background:#3a7894; color:#fff; border-color:#3a7894; }` +
-    `</style></head><body>` +
-    `<div class="bar noprint"><span>${esc(name)} · ${processes.length} diaqram</span><button class="p" onclick="window.print()">PDF kimi yadda saxla / Çap et</button>` +
-    `<button onclick="window.close()">Bağla</button></div>` +
-    pages +
-    `</body></html>`
-  );
-  win.document.close();
-  try { win.focus(); } catch { /* ignore */ }
+/** Several diagrams in one print dialog ("Save as PDF"), each like exportDiagramToPdf. */
+export function exportDiagramsToPdf(processes, { orientation = 'landscape', name = 'Diaqramlar', split = false } = {}) {
+  const sections = processes.map(p => diagramSections(p, { orientation, split })).join('');
+  printHtml(printPageHtml({ title: name, orientation, sections }), safeName(name));
 }

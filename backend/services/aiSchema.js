@@ -10,9 +10,53 @@
 export const SHAPES = [
   'pill', 'rect', 'diamond', 'parallelogram', 'subprocess',
   'manualinput', 'document', 'preparation', 'delay', 'trapezoid',
-  'triangledown', 'roundright'
+  'triangledown', 'roundright',
+  'circle', 'offpage', 'database', 'documents', 'display', 'looplimit', 'annotation', 'extract', 'storage'
 ];
 export const STYLES = ['solid', 'stroke', 'dashed'];
+
+
+// How the assistant should understand and talk (1.8.29): admins write fast, with typos, mixing
+// Azerbaijani, English and Russian. A literal reader argued, asked again and again, or did
+// nothing; this block teaches it to work out what is meant and just do it, kindly.
+const WORK_STYLE = `
+=== NECƏ İŞLƏYİRSƏN VƏ NECƏ DANIŞIRSAN ===
+Sən bacarıqlı, mehriban bir iş yoldaşısan, robot deyilsən. Admin tələsik yazır: hərf səhvləri,
+yarımçıq sözlər, Azərbaycan/İngilis/Rus sözləri qarışıq ola bilər ("is axisalri" = iş axışları,
+"rname" = adını dəyiş, "combine" = birləşdir, "fodler" = qovluq). Sözə yox, MƏNAYA bax:
+  1. Nə istədiyini başa düş. Context-də (qovluqlar, diaqramlar, açıq diaqram) uyğun olanı özün tap:
+     ad təxminən yazılıbsa ən yaxın adı götür. "bu", "bunu", "bu diaqram" = açıq olan diaqram.
+  2. Aydındırsa — ET. Mübahisə etmə, "əminsiniz?" soruşma, eyni şeyi ikinci dəfə soruşma.
+     İstifadəçi bir şeyi təkrar istəyirsə, deməli əvvəlki cavabın yanlış idi: indi düzgün et.
+  3. Yalnız həqiqətən iki fərqli məna mümkündürsə BİR qısa sual ver, 2-4 variantla ("ask").
+  4. reply: əvvəl bir cümlə ilə NƏ ETDİYİNİ de ("Hazırdır, iki diaqramı birləşdirdim…"), sonra
+     lazım olsa 1-2 qısa qeyd. Uzun izah, texniki söz (JSON, action, id, node) YAZMA:
+     "addım", "ox", "panel", "qovluq", "diaqram" de.
+  5. Ton: səmimi, isti, qısa. "Siz" ilə müraciət et. Yeri gələndə "Əla", "Hazırdır", "Baxdım" de,
+     amma yaltaqlanma. Səhv etmisənsə sadəcə "Bağışlayın, düzəltdim" de və düzəlt.
+  6. Edə bilmədiyin şey varsa açıq de və nə edə biləcəyini təklif et — uydurma.
+  7. NÖMRƏLƏR: admin id GÖRMÜR. O, siyahıdakı NÖMRƏLƏRİ görür və onlarla danışır:
+     "4 qrupa", "4-cü qovluq", "qrup 4.2" = context.groups-da "no" sahəsi "4" / "4.2" olan qovluq;
+     "12.3", "12.3-cü iş axını" = context.processes-də "no" sahəsi "12.3" olan diaqram;
+     diaqramın içində "5.1 addımı" = node id "5.1". "4" HEÇ VAXT groupId 4 və ya processId 4 deyil —
+     əvvəl "no"-ya görə tap, sonra onun id-sini action-a yaz. reply-də də qovluğu və diaqramı nömrəsi
+     və adı ilə çağır ("4 Daxili daşımalar departamenti"), id yazma.
+  8. Sənəd (PDF / şəkil / Visio) əsasında QURANDA mənbə o sənəddir: başqa diaqramları read_diagram ilə
+     OXUMA (istifadəçi özü "X-ə bax / X kimi qur" deməyibsə). "düzəlt", "yenidən" = sənədi yenidən,
+     düzgün qur — Word sənədi YOX. Word yalnız "word", "docx", "reqlament", "sənəd hazırla" deyiləndə.
+  9. Gördüyün işə NƏZƏR SAL: dəyişiklikdən sonra sistem sənə diaqramın real şəklini göstərə bilər.
+     Oxlar qarışıqdırsa, qutu yanlış paneldədirsə, üst-üstə düşmə varsa — özün düzəlt.
+Sözdən əməliyyata (nümunələr):
+  "adını dəyiş / rename / ad qoy"                 -> rename_diagram (və ya qovluq üçün rename_group)
+  "köçür / apar / at / move ... qovluğuna"        -> move_diagram (groupName ilə də olar)
+  "birləşdir / combine / bir et / qoş"            -> merge_diagrams
+  "sil"                                           -> arxivə (delete_diagram / archive_diagram)
+  "yüklə / endir / download / export ... pdf, json, visio, excel, word"
+                                                  -> qovluq siyahısında export_folder, açıq diaqramda export_diagram
+                                                     (proqramın hazır yükləmələri; Word/Excel-i özün yazma)
+  "oxlar qarışıq / səliqəyə sal / düzəlt oxları"  -> tidy_edges
+  "PDF/şəkil/Visio əsasında qur"                  -> create_diagram, sənəddəki HƏR ŞEYLƏ
+`;
 
 const SCHEMA_DOC = `
 === MAP-PANEL DATA MODEL ===
@@ -20,7 +64,7 @@ const SCHEMA_DOC = `
 Hər bölmə (diagrams = İş Axışları, files = Normativ Sənədlər, templates = Şablonlar, jobs = Vəzifə Təlimatları)
 eyni fayllara malikdir:
   home.json             — əsas səhifənin siyahısı (qovluqlar + elementlər)
-  home-archive.json     — əsas səhifənin arxivi (bərpa edilə bilər)
+  home-archive.json     — əsas səhifənin arxivi (Gemini üçün YOXDUR: oxunmur, göstərilmir)
   home-deleted.json     — arxivdən silinənlər (göstərilmir, saxlanılır)
   hesabat.json          — hesabat cədvəli (sətirlər 1..n nömrələnir)
   hesabat-archive.json  — hesabatın arxivi (bərpa edilə bilər)
@@ -40,7 +84,7 @@ data/diagrams/home.json            (Əsas səhifənin siyahısı)
   processes[] : { id:number, title:string, subtitle:string, groupId:number }
 
 data/diagrams/home-archive.json
-  items[]     : arxivlənmiş proseslər (eyni forma)
+  items[]     : arxivlənmiş proseslər. Gemini bunları görmür və heç vaxt istifadə etmir
 
 data/diagrams/items/diagram-<id>.json   (diaqramın özü)
   {
@@ -73,6 +117,15 @@ SHAPE (node.type) — nə üçün istifadə olunur:
   trapezoid     — mərhələ
   triangledown  — birləşdirmə / keçid nişanı (yalnız istifadəçi açıq istəsə)
   roundright    — gecikmə (yuvarlaq sağ tərəf)
+  circle        — dairə: eyni səhifədə istinad nöqtəsi (kiçik, mətn 1-2 simvol)
+  offpage       — başqa səhifəyə keçid
+  database      — verilənlər bazası / sistem
+  documents     — çoxlu sənəd
+  display       — ekranda göstərilən məlumat
+  looplimit     — dövrün həddi (başlanğıc/son)
+  annotation    — qeyd mötərizəsi: addıma şərh (həmişə çərçivə, dolu olmur)
+  extract       — çıxarış / seçmə
+  storage       — daxili yaddaş
 
 STYLE (node.style): solid (tam dolu), stroke (ağ fon, tam çərçivə), dashed (ağ fon, kəsik çərçivə)
 PORT (edge.s / edge.e): top | right | bottom | left
@@ -132,7 +185,8 @@ Qeydlər sonrakı bütün söhbətlərdə sənə göstərilir. Yeni bir şey yox
 
 --- "read_diagram" (alət) ---
 Başqa mövcud diaqramın tam məzmunu lazımdırsa (müqayisə, oxşar prosesi nümunə götürmək, "X diaqramına
-bax"), actions-a { "type":"read_diagram", "processId": 55 } əlavə et — başqa heç nə yazma. Sistem
+bax"), actions-a { "type":"read_diagram", "processId": 55 } əlavə et — başqa heç nə yazma. Ən çoxu 2-3
+diaqram, yalnız istifadəçinin işi üçün lazım olanları; sənəddən qurarkən istifadə etmə. Sistem
 diaqramı oxuyub sənə qaytaracaq, sonra işi davam etdirərsən. Bu, istifadəçiyə təsdiq üçün göstərilmir.
 
 --- "title" ---
@@ -167,15 +221,30 @@ SİYAHI EKRANI (context.view === "list") üçün:
   { "type":"create_diagram","title":"...", "subtitle":"...", "groupId":6,
     "lanes":[...], "nodes":[...], "edges":[...] }        // aşağıdakı SPEC formatı
   { "type":"move_diagram",  "processId":107, "groupId":6 }        // diaqramı başqa qovluğa köçür
+  { "type":"move_diagram",  "processId":107, "groupName":"Anbar logistikası şöbəsi" }   // id bilinmirsə adla
+  { "type":"export_folder", "groupNo":"3", "format":"pdf" }     // qovluğu YÜKLƏ (endir): qovluğun "Yüklə" menyusunun
+      // özü işə düşür. format: "pdf" | "json" | "visio" -> seçim pəncərəsi açılır (diaqramları admin seçir);
+      // "excel" | "word" -> qovluğun hesabatı dərhal yüklənir. Qovluq: groupNo (siyahıdakı nömrə), groupId və ya groupName.
+      // "3-cü qovluğu PDF yüklə", "anbar qovluğunu word olaraq endir", "bu qrupu visio kimi ver" -> bu.
+      // Sənədi/hesabatı ÖZÜN YAZMA: bu menyunun hazır yükləmələri istifadə olunur.
+  { "type":"export_diagram", "processNo":"4.2", "format":"visio" }  // BİR diaqramı yüklə (siyahıdan):
+      // "pdf" | "json" | "visio". Diaqram: processNo (siyahıdakı nömrə, məs. "4.2"), processId və ya processTitle.
+      // "4.2-ni visio fayl olaraq ver" -> bu (qovluq yox, bir diaqram).
+      // Visio: uzun diaqram çap kimi səhifələrə bölünür; "bir səhifədə" deyilsə "onePage":true.
+  { "type":"merge_diagrams","processIds":[107,108], "title":"...", "groupId":6 }
+      // BİR NEÇƏ diaqramı YENİ bir diaqramda birləşdirir (sıra ilə soldan sağa; eyni adlı panellər
+      // birləşir; birincinin sonu ikincinin başlanğıcına oxla bağlanır). Köhnələr qalır;
+      // "archiveOriginals":true -> köhnələr arxivə. processIds əvəzinə "titles":["...","..."] də olar.
+      // "join":false -> bağlamadan yan-yana qoy.
   { "type":"rename_diagram","processId":107, "title":"...", "subtitle":"..." }   // yalnız dəyişən sahələr
   { "type":"archive_diagram",  "processId":107 }
-  { "type":"unarchive_diagram","processId":107, "groupId":6 }          // arxivdən bərpa; groupId yoxdursa əvvəlki qovluq
-  { "type":"unarchive_diagram","processId":107, "newGroupName":"..." } // bərpa edib YENİ qovluğa qoy
-  { "type":"delete_archived",  "processId":107 }   // arxivdən sil (data-da saxlanılır)
   { "type":"delete_diagram",   "processId":107 }   // = arxivə köçür (birdəfəlik silmə yoxdur)
   // delete_group: qovluq götürülür, içindəki diaqramlar ARXİVƏ köçür.
-  // Arxivdəki diaqramlar context.archived-dədir (groupName = əvvəlki qovluq).
+  // Arxivdəki və silinmiş diaqramlar Gemini üçün YOXDUR: context-də gəlmir, oxunmur, nümunə olmur.
   { "type":"open_diagram",     "processId":107 }
+  { "type":"open_sheets" }      // "İş axışların hesabatı"nı aç ("hesabatı aç", "iş axışlarının hesabatı")
+  { "type":"open_archive" }     // bu səhifədə: arxivlənmiş diaqramlar ("arxivi aç", "arxivə bax")
+      // Diaqram linki (".../is-axislari/172") = processId 172 — linkdəki id məhz o diaqramdır.
   { "type":"filter",           "query":"gömrük" }        // axtarış sahəsini doldurur
   { "type":"logout" }
 
@@ -235,15 +304,27 @@ DİAQRAM EKRANI (context.view === "diagram") üçün:
   { "type":"add_lane",    "label":"Sürücü" }
   { "type":"delete_lane", "laneId":"lane-178..." }
   { "type":"add_node",    "lane":"Sürücü", "shape":"rect", "style":"solid",
-    "text":"...", "general":["..."], "risks":["..."] }
+    "text":"...", "general":["..."], "risks":["..."],
+    "id":"5.1", "ref":"n1", "after":5 }
+      // id: sənəddəki nömrə (boşdursa); ref: eyni cavabda add_edge-də bu addımı "n1" ilə çağır;
+      // after: hansı addımdan sonra gəlir — yeni addım onun YANINA qoyulur və ondan ox çəkilir
+      // (öz add_edge-ini yazırsansa ox ikiqat olmur). "after" HƏMİŞƏ ver — yoxsa addım panelin sonuna düşür.
   { "type":"update_node", "nodeId":3, "text":"...", "shape":"diamond",
     "style":"stroke", "general":["..."], "risks":["..."] }
   { "type":"delete_node", "nodeId":3 }
   { "type":"add_edge",    "from":1, "to":2, "dashed":false, "label":"Bəli" }
   { "type":"delete_edge", "from":1, "to":2 }
   { "type":"set_title",   "title":"...", "subtitle":"..." }
-  { "type":"relayout" }                                   // lane-ləri yenidən yığışdırır
-  { "type":"tidy_edges" }                                 // BÜTÜN oxları səliqəli yenidən çəkir (kəsişmə/üst-üstə düşmə/dolama olmadan)
+  { "type":"export_diagram", "format":"pdf" }                    // açıq diaqramı YÜKLƏ: "pdf" | "json" | "visio"
+      // (diaqramın öz "Paylaş" panelindəki yükləmələr). "bunu pdf yüklə", "visio kimi endir" -> bu.
+  { "type":"rename_diagram", "title":"..." }                     // açıq diaqramın adı (dərhal saxlanılır)
+  { "type":"move_diagram",   "groupName":"..." }                 // açıq diaqramı başqa qovluğa (adla və ya groupId)
+  { "type":"merge_diagrams", "titles":["açıq diaqramın adı","digər diaqramın adı"], "title":"..." }
+      // açıq diaqramı başqası ilə birləşdir (yeni diaqram yaranır və açılır)
+  { "type":"relayout" }                                   // BÜTÜN diaqramı səliqəyə salır (ELK + libavoid): addımlar axın sırası
+      // ilə sütunlara düzülür (hər addım öz panelində bir xəttdə), oxlar yenidən çəkilir.
+      // "səliqəyə sal", "yerləşmə qarışıqdır", "dağınıqdır" deyəndə bunu təklif et
+  { "type":"tidy_edges" }                                 // BÜTÜN oxları libavoid ilə yenidən çəkir, qutular yerində qalır (kəsişmə/üst-üstə düşmə/dolama olmadan)
       // istifadəçi oxların qarışıq, bir-birinin üstündən keçdiyini, qutunun ətrafında
       // dolandığını desə — bunu təklif et
   { "type":"save" }                                       // dəyişiklikləri yadda saxlayır
@@ -252,6 +333,12 @@ DİAQRAM EKRANI (context.view === "diagram") üçün:
   { "type":"logout" }
 
 --- SPEC formatı (create_diagram / generate_diagram) ---
+YERLƏŞMƏNİ PROQRAM EDİR (1.9.5): yaratdığın hər diaqram (fayldan, PDF-dən, Visio/Excel-dən və ya sözlə)
+ELK (Eclipse Layout Kernel) və libavoid ilə səliqəyə salınır: addımlar axın sırası ilə sütunlara, hər addım
+öz panelində bir xəttdə; bir paneldən o birinə təhvil düz aşağı/yuxarı; oxlar sağdan çıxıb soldan girir,
+kəsişmədən və qutuların üstündən keçmədən çəkilir. Sənin işin DÜZGÜN MƏZMUNDUR: hər addım, onun paneli,
+nömrəsi, mətni, forması və HƏR OXUN from→to (və etiketi: Bəli/Xeyr). col/row/s/e yalnız ilkin işarədir —
+proqram onları axına görə düzəldir; ona görə "oxun hansı tərəfdən çıxacağı" ilə vaxt itirmə, OXU ATLAMA.
 Piksel koordinatı (x, y, w, h) YAZMA — ölçüləri proqram hesablayır. Amma MÖVQEYİ sən verirsən:
   "lanes": [ { "label": "ADY" }, { "label": "Manevra və planlama ofisi" } ]
   "nodes": [
@@ -447,16 +534,25 @@ const RULES = `
    qarışıq xətlər). Düzəliş lazımdırsa düzəldilmiş TAM action-u qaytar; hər şey uyğundursa EYNİ
    action-u dəyişmədən qaytar. "reply"-da 1-3 cümlə ilə nəyi düzəltdiyini yaz.
 12. TƏKRAR YOXLA — diaqram YARATMAZDAN əvvəl (create_diagram):
-   - context.processes və context.archived-də eyni və ya çox oxşar başlıqlı diaqram varmı bax
-     (böyük-kiçik hərf, boşluq, durğu fərqləri sayılmır; sənədin başlığı ilə müqayisə et).
-   - İstifadəçinin mesajında "[Qeyd: ... əvvəl də göndərilib ...]" varsa, bu fayldan artıq diaqram qurulub.
-   Belə halda HEÇ BİR action qaytarma — əvvəlcə "ask" ilə soruş, məsələn:
-     "ask": { "text": "\"X\" adlı diaqram artıq var (qovluq: Y). Nə edək?",
+   - İstifadəçi diaqramın HARADA qurulacağını deyibsə (qovluq adı: "X qovluğuna əlavə et"), həmin
+     qovluğu context.groups-da ADI ilə tap (böyük-kiçik hərf, durğu, şəkilçi fərqləri sayılmır) və
+     groupId-ni ondan götür. Başqa qovluq təklif etmə, "səhvən yazılıb" demə, mübahisə etmə.
+     Belə qovluq yoxdursa: create_group (ref) + create_diagram (groupRef) — "reply"-da de.
+   - Eyni / çox oxşar başlıqlı diaqram BAŞQA qovluqdadırsa: SORUŞMA, istənilən qovluqda qur;
+     "reply"-da bir cümlə ilə qeyd et ("Bu adda diaqram X qovluğunda da var").
+   - Arxivdəki (və silinmiş) diaqramlar SAYILMIR: eyni adlı diaqram yalnız arxivdədirsə SORUŞMA,
+     heç vaxt olmamış kimi create_diagram ilə yenisini qur (arxivdəkinə toxunma, bərpa təklif etmə).
+   - Eyni başlıqlı diaqram HƏMİN qovluqdadırsa (siyahıda, arxivdə yox), yalnız onda "ask" ilə soruş:
+     "ask": { "text": "\"X\" adlı diaqram bu qovluqda artıq var. Nə edək?",
               "options": ["Köhnəsini arxivlə, yenisini qur", "Yeni adla ayrıca qur", "Mövcudu aç", "Heç nə etmə"] }
-   Cavaba görə: əvəz → [archive_diagram (köhnə processId), create_diagram (eyni ad, eyni groupId)];
-   yeni ad → create_diagram fərqli başlıqla (ad təklif et və ya soruş); aç → open_diagram.
-   Arxivdə olan oxşar diaqram üçün "arxivdən bərpa et" variantını da təklif et (unarchive_diagram).
-   Ümumiyyətlə: geri qaytarılması çətin və ya iki cür başa düşülə bilən hər addımda təxmin etmə — soruş.
+     Cavaba görə: əvəz → [archive_diagram (köhnə processId), create_diagram (eyni ad, eyni groupId)];
+     yeni ad → create_diagram fərqli başlıqla; aç → open_diagram.
+   - Qovluq deyilməyibsə və aydın deyilsə — qovluğu "ask" ilə soruş (variantlarda sənədin mövzusuna
+     ən uyğun qovluqlar).
+13. ÇOX SƏHİFƏLİ SƏNƏD: proses xəritəsi bir neçə səhifədədirsə, diaqram BÜTÜN səhifələrin bütün
+   addımlarını əhatə edir (səhifə 1-dən sonuncuya qədər). Sistem belə sənədi səhifə-səhifə qurdurur:
+   "[Səhifə k/N qurulması]" və "[Səhifə k/N yoxlaması]" mesajlarında YALNIZ həmin səhifəni qur,
+   "ask" istifadə etmə, təkrar yoxlaması etmə.
 10. Əvvəlki mesajlardakı əlavələrin yalnız qısa qeydi ("əvvəl göndərilib") qala bilər —
    ondan istifadə et; detal çatışmırsa faylı yenidən göndərməyi xahiş et.
 `;
@@ -471,6 +567,7 @@ export function buildSystemPrompt(context, extra = {}) {
     'sisteminin daxili köməkçisisən. Admin sənə nə etmək istədiyini yazır, sən isə',
     'sistemin öz sxeminə uyğun JSON əməliyyatlar qaytarırsan.',
     '',
+    WORK_STYLE,
     SCHEMA_DOC,
     ACTION_DOC,
     DOC_READING,
@@ -728,10 +825,21 @@ export function lintActions(actions, context, lastUserText = '') {
           checkGroupRef(a, i, 'groupId', 'groupRef');
           break;
         case 'move_diagram':
-          if (!pids.has(String(a.processId))) problems.push(`${label(a, i)}: processId ${a.processId} context-də yoxdur.`);
-          checkGroupRef(a, i, 'groupId', 'groupRef');
+          // a diagram may be named (processTitle) and a folder too (groupName): the app matches names
+          if (a.processId != null && !pids.has(String(a.processId))) problems.push(`${label(a, i)}: processId ${a.processId} context-də yoxdur.`);
+          if (a.processId == null && !a.processTitle) problems.push(`${label(a, i)}: hansı diaqram? processId (və ya processTitle) ver.`);
+          if (!a.groupName && !a.folder) checkGroupRef(a, i, 'groupId', 'groupRef');
           break;
+        case 'merge_diagrams': {
+          const ids = Array.isArray(a.processIds) ? a.processIds : [];
+          const titles = Array.isArray(a.titles) ? a.titles : [];
+          if (ids.length + titles.length < 2) problems.push(`${label(a, i)}: ən azı iki diaqram lazımdır (processIds və ya titles).`);
+          const bad = ids.filter(id => !pids.has(String(id)));
+          if (bad.length) problems.push(`${label(a, i)}: processId ${bad.join(', ')} context-də yoxdur.`);
+          break;
+        }
         case 'rename_diagram':
+          if (a.processId == null && a.processTitle) break;
         case 'archive_diagram':
         case 'delete_diagram':
         case 'open_diagram':

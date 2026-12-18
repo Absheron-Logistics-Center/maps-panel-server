@@ -68,7 +68,8 @@ function val(row, keys) {
 }
 
 /* ============================ EXPORT ============================ */
-export function exportDiagramToExcel(process) {
+// the workbook itself (also used by the self-check, which does not download it)
+export function buildDiagramWorkbook(process) {
   const wb = XLSX.utils.book_new();
 
   // Diaqram (meta)
@@ -132,8 +133,16 @@ export function exportDiagramToExcel(process) {
   const wsEdges = XLSX.utils.aoa_to_sheet(edgeRows);
   wsEdges['!cols'] = [{ wch: 8 }, { wch: 8 }, { wch: 10 }, { wch: 10 }, { wch: 8 }, { wch: 10 }];
   XLSX.utils.book_append_sheet(wb, wsEdges, 'Oxlar');
+  return wb;
+}
 
-  XLSX.writeFile(wb, `${safeName(process.title)}.xlsx`);
+export function exportDiagramToExcel(process) {
+  XLSX.writeFile(buildDiagramWorkbook(process), `${safeName(process.title)}.xlsx`);
+}
+
+/** bytes of the workbook (self-check) */
+export function diagramWorkbookBytes(process) {
+  return XLSX.write(buildDiagramWorkbook(process), { type: 'array', bookType: 'xlsx' });
 }
 
 function laneLabelOf(process, laneId) {

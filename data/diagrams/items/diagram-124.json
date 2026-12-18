@@ -100,7 +100,7 @@
       "laneId": "lane-1794660678628-0",
       "w": 240,
       "h": 80,
-      "text": "Xidmət növünü, yükü, marşrutu, həcmi və tələb olunan tarixi dəqiqləşdirir.",
+      "text": "Xidmət növünü, yükü, marşrutu, həcmi və tələb olunan tarixi dəqiqləşdirilməsi",
       "info": {
         "general": [
           ""
@@ -163,7 +163,7 @@
       "y": 605,
       "laneId": "lane-1794660678628-1",
       "w": 320,
-      "h": 70,
+      "h": 90,
       "text": "Xidmət mümkün deyilsə, müştəriyə məlumat verilir və sorğu bağlanılır",
       "info": {
         "general": [

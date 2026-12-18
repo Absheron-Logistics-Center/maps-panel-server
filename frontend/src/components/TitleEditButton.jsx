@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { createPortal } from 'react-dom';
 import { Pencil } from './icons.jsx';
 import NameModal from './NameModal.jsx';
 
@@ -26,7 +27,8 @@ export default function TitleEditButton({
       >
         <Pencil size={13} />
       </button>
-      {open && (
+      {/* drawn on the page itself, so the pencils of the tiles next to it stay under the window */}
+      {open && createPortal(
         <NameModal
           heading={heading}
           nameLabel={nameLabel}
@@ -36,7 +38,8 @@ export default function TitleEditButton({
           subtitle0={subtitle0}
           onClose={() => setOpen(false)}
           onSave={async (v) => { await onSave(v); setOpen(false); }}
-        />
+        />,
+        document.body
       )}
     </>
   );

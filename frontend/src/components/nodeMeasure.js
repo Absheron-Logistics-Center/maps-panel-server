@@ -15,7 +15,8 @@ function paddings(shape) {
 
 // SVG shapes (diamond, parallelogram, …) taper inward, so their usable
 // text width is narrower than the box.
-const SVG_INSET = { diamond: 0.45, parallelogram: 0.72, preparation: 0.55, manualinput: 0.9, document: 0.92 };
+const SVG_INSET = { diamond: 0.45, parallelogram: 0.68, trapezoid: 0.64, preparation: 0.56, manualinput: 0.9, document: 0.92,
+  circle: 0.62, offpage: 0.82, database: 0.9, documents: 0.78, display: 0.78, looplimit: 0.9, annotation: 0.8, extract: 0.5, storage: 0.82 };
 
 let measurer = null;
 function getMeasurer() {
@@ -24,7 +25,7 @@ function getMeasurer() {
   Object.assign(measurer.style, {
     position: 'fixed', left: '-9999px', top: '0', visibility: 'hidden',
     pointerEvents: 'none', whiteSpace: 'pre-wrap', wordBreak: 'break-word',
-    fontSize: '12.5px', lineHeight: '1.38', fontFamily: 'inherit'
+    fontSize: '12.5px', lineHeight: '1.38', fontFamily: 'var(--font-shape)'   // the font of shape text
   });
   document.body.appendChild(measurer);
   return measurer;

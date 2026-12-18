@@ -25,12 +25,16 @@ export function safeShape(s) {
   if (v === 'decision' || v === 'romb') return 'diamond';
   if (v === 'start' || v === 'end' || v === 'terminator') return 'pill';
   if (v === 'data' || v === 'io' || v === 'input' || v === 'output') return 'parallelogram';
-  if (v === 'circle' || v === 'stop' || v === 'finish') return 'pill';
+  if (v === 'stop' || v === 'finish') return 'pill';
   if (v === 'predefined' || v === 'predefined-process' || v === 'subroutine' || v === 'sub-process') return 'subprocess';
   if (v === 'manual' || v === 'manual-input') return 'manualinput';
-  if (v === 'doc' || v === 'documents') return 'document';
+  if (v === 'doc') return 'document';
+  if (v === 'db' || v === 'cylinder') return 'database';
+  if (v === 'reference' || v === 'on-page') return 'circle';
+  if (v === 'note' || v === 'comment') return 'annotation';
   if (v === 'wait') return 'delay';
-  if (v === 'connector' || v === 'offpage' || v === 'off-page' || v === 'pentagon' || v === 'merge') return 'triangledown';
+  if (v === 'off-page' || v === 'pentagon') return 'offpage';
+  if (v === 'connector' || v === 'merge') return 'triangledown';
   return 'rect';
 }
 export function safeStyle(s) {
@@ -129,6 +133,9 @@ function widthFor(shape, style, text) {
     case 'parallelogram': w = 280; break;
     case 'subprocess': w = 260; break;
     case 'triangledown': return 120;
+    case 'circle': return 110;
+    case 'offpage': return 150;
+    case 'extract': return 180;
     default: w = style === 'solid' ? 240 : 260;
   }
   if (len > 110) w += 40;
@@ -139,6 +146,7 @@ function widthFor(shape, style, text) {
 function measure(shape, style, w, text) {
   const def = nodeDefaults(shape);
   if (shape === 'triangledown') return { w: 120, h: 90 };
+  if (shape === 'circle') return { w: 110, h: 110 };
   let h = def.h;
   try { h = autoNodeHeight({ type: shape, style, w }, text); } catch { /* no DOM */ }
   if (shape === 'diamond') h = Math.max(h, 150);
@@ -161,6 +169,14 @@ export function buildFromSpec(spec) {
 }
 
 function buildFromSpecRaw(spec) {
+  // a ready diagram (a converted Visio file, a PDF built page by page) is used as it is
+  if (spec?.diagram?.nodes?.length) {
+    const d = spec.diagram;
+    return {
+      width: d.width, height: d.height,
+      lanes: (d.lanes || []).map(l => ({ ...l })), nodes: d.nodes.map(n => ({ ...n })), edges: (d.edges || []).map(e => ({ ...e }))
+    };
+  }
   const specLanes = Array.isArray(spec?.lanes) && spec.lanes.length
     ? spec.lanes
     : [{ label: 'Proses' }];
@@ -223,7 +239,10 @@ function buildFromSpecRaw(spec) {
     const shape = safeShape(n.shape ?? n.type);
     const style = safeStyle(n.style);
     const id = finalIds[i];
-    const text = stripNumber(n.text, wanted[i]) || 'Yeni addım';
+    // page-change markers, joints and start/end events carry no text in the document: keep them
+    // empty (an invented "Yeni addım" hid them from the page joining)
+    const bare = shape === 'offpage' || shape === 'circle' || (shape === 'pill' && String(n.text ?? '').trim() === '' && n.text != null);
+    const text = stripNumber(n.text, wanted[i]) || (bare ? '' : 'Yeni addım');
     const w = grid ? widthFor(shape, style, text) : nodeDefaults(shape).w;
     const { h } = grid ? measure(shape, style, w, text) : { h: (() => {
       try { return autoNodeHeight({ type: shape, style, w }, text); } catch { return nodeDefaults(shape).h; }

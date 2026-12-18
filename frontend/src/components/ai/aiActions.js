@@ -34,11 +34,16 @@ export function withRefs(ctx, actions) {
   }
   return { ...(ctx || {}), __refs: refs };
 }
-function procName(ctx, id) {
-  const all = [...(ctx?.processes || []), ...(ctx?.archived || [])];
+function procName(ctx, id, title) {
+  const all = [...(ctx?.processes || [])];      // archived diagrams do not exist for Gemini
   const p = all.find(x => Number(x.id) === Number(id));
-  return p ? `${p.no ? `${p.no} ` : ''}"${p.title}"` : 'diaqram tapılmadı';
+  if (p) return `${p.no ? `${p.no} ` : ''}"${p.title}"`;
+  // on a diagram page the open diagram, or a diagram given by its title
+  if (id == null && title) return `"${title}"`;
+  if (id == null && ctx?.diagram) return `"${ctx.diagram.title}" (açıq diaqram)`;
+  return 'diaqram tapılmadı';
 }
+const folderTo = (ctx, a) => groupTarget(ctx, a, 'groupId', 'groupRef') || (a.groupName || a.folder ? `"${a.groupName || a.folder}"` : '');
 function rowName(ctx, id) {
   const all = [...(ctx?.rows || []), ...(ctx?.archivedRows || [])];
   const r = all.find(x => Number(x.id) === Number(id));
@@ -62,6 +67,7 @@ function laneName(ctx, id) {
   return l ? `"${l.label}"` : `${id}`;
 }
 function specSummary(a) {
+  if (a.diagram?.nodes) a = a.diagram;   // a ready diagram (converted file, PDF built page by page)
   const lanes = a.lanes?.length || 0;
   const nodes = a.nodes?.length || 0;
   const edges = a.edges?.length || 0;
@@ -111,11 +117,33 @@ export function describeAction(a, ctx) {
         danger: true, icon: 'archive'
       };
     case 'move_diagram':
-      return { title: 'Diaqramı köçür', detail: `${procName(ctx, a.processId)} → ${groupTarget(ctx, a, 'groupId', 'groupRef')}`, icon: 'folder' };
+      return { title: 'Diaqramı köçür', detail: `${procName(ctx, a.processId, a.processTitle)} → ${folderTo(ctx, a)} qovluğu`, icon: 'folder' };
+    case 'open_sheets': return { title: 'Hesabatı aç', detail: 'İş axışlarının hesabatı açılacaq.', icon: 'folder' };
+    case 'export_folder': {
+      const fmt = String(a.format || 'pdf').toLowerCase();
+      const name = ({ pdf: 'PDF', json: 'JSON məlumat', visio: 'Visio', vsdx: 'Visio', excel: 'Excel hesabatı', xlsx: 'Excel hesabatı', word: 'Word hesabatı', docx: 'Word hesabatı' })[fmt] || a.format;
+      const where = folderTo(ctx, a) || (a.groupNo != null ? `${a.groupNo} nömrəli` : '');
+      return { title: 'Qovluğu yüklə', detail: `${where} qovluğu → ${name}`, icon: 'folder' };
+    }
+    case 'export_diagram': {
+      const fmt = String(a.format || 'pdf').toLowerCase();
+      const byNo = a.processNo != null ? (ctx?.processes || []).find(p => String(p.no) === String(a.processNo)) : null;
+      const who = byNo ? `${byNo.no} "${byNo.title}"` : procName(ctx, a.processId ?? null, a.processTitle);
+      return { title: 'Diaqramı yüklə', detail: `${who} → ${({ pdf: 'PDF', json: 'JSON', visio: 'Visio', vsdx: 'Visio' })[fmt] || a.format}`, icon: 'folder' };
+    }
+    case 'merge_diagrams': {
+      const names = (a.processIds || []).map(id => procName(ctx, id)).concat((a.titles || []).map(t => `"${t}"`));
+      return {
+        title: 'Diaqramları birləşdir',
+        detail: `${names.join(' + ')}\n→ yeni diaqram "${a.title || 'birləşdirilmiş'}"${folderTo(ctx, a) ? `, ${folderTo(ctx, a)} qovluğunda` : ''}. `
+          + (a.archiveOriginals ? 'Köhnələr arxivə köçürüləcək.' : 'Köhnələr yerində qalacaq.'),
+        icon: 'plus'
+      };
+    }
     case 'create_diagram':
       return {
         title: 'Yeni diaqram yarat',
-        detail: `"${a.title}"${a.subtitle ? ` (${a.subtitle})` : ''}, ${groupTarget(ctx, a, 'groupId', 'groupRef') || 'ilk qovluq'} qovluğunda.\n${specSummary(a)} qurulacaq və açılacaq.`,
+        detail: `"${a.title}"${a.subtitle ? ` (${a.subtitle})` : ''}, ${groupTarget(ctx, a, 'groupId', 'groupRef') || a.groupName || 'ilk qovluq'} qovluğunda.\n${specSummary(a)} qurulacaq və açılacaq.`,
         icon: 'plus'
       };
     case 'generate_diagram':
@@ -127,10 +155,10 @@ export function describeAction(a, ctx) {
     case 'rename_diagram':
       return {
         title: 'Diaqramı yenilə',
-        detail: `${procName(ctx, a.processId)}\n` + [
+        detail: `${procName(ctx, a.processId, a.processTitle)}\n` + [
           a.title != null ? `ad → "${a.title}"` : null,
           a.subtitle != null ? `alt ad → "${a.subtitle}"` : null,
-          a.groupId != null || a.groupRef != null ? `qovluq → ${groupTarget(ctx, a, 'groupId', 'groupRef')}` : null
+          a.groupId != null || a.groupRef != null || a.groupName ? `qovluq → ${folderTo(ctx, a)}` : null
         ].filter(Boolean).join('\n'),
         icon: 'edit'
       };

@@ -1,0 +1,348 @@
+{
+  "id": 157,
+  "title": "Beynəlxalq daşıma çərçivəsində idxal əməliyyatlarına dair daxil olmuş müştəri sorğularının emalı və icrasına dair iş axını",
+  "subtitle": "",
+  "width": 2195,
+  "height": 1023,
+  "lanes": [
+    {
+      "id": "lane-1",
+      "label": "Müştəri",
+      "y": 20,
+      "h": 160
+    },
+    {
+      "id": "lane-2",
+      "label": "MKD",
+      "y": 180,
+      "h": 160
+    },
+    {
+      "id": "lane-3",
+      "label": "BD",
+      "y": 340,
+      "h": 160
+    },
+    {
+      "id": "lane-4",
+      "label": "BDD İdxal-ixrac əməliyyatlar şöbəsinin Tarif-qiymətləndirmə bölməsi",
+      "y": 500,
+      "h": 463
+    }
+  ],
+  "nodes": [
+    {
+      "id": "1.1",
+      "type": "pill",
+      "style": "solid",
+      "x": 130,
+      "y": 51,
+      "w": 290,
+      "h": 90,
+      "laneId": "lane-1",
+      "text": "Sorğunun Cəmiyyətin rəsmi kommunikasiya vasitələr üzərindən yaradılması",
+      "info": {
+        "general": [
+          "Shape Number: 1",
+          "Shape Number Text: 1."
+        ]
+      }
+    },
+    {
+      "id": "1.2",
+      "type": "pill",
+      "style": "solid",
+      "x": 470,
+      "y": 61,
+      "w": 250,
+      "h": 70,
+      "laneId": "lane-1",
+      "text": "Sorğunun BD-yə müraciət edilməklə formalaşdırılması",
+      "info": {
+        "general": [
+          "Shape Number: 2",
+          "Shape Number Text: 1."
+        ]
+      }
+    },
+    {
+      "id": "1.3",
+      "type": "pill",
+      "style": "solid",
+      "x": 790,
+      "y": 51,
+      "w": 250,
+      "h": 90,
+      "laneId": "lane-1",
+      "text": "Sorğunun BDD-yə müraciət edilməklə formalaşdırılması",
+      "info": {
+        "general": [
+          "Shape Number: 3",
+          "Shape Number Text: 1."
+        ]
+      }
+    },
+    {
+      "id": "2.1",
+      "type": "rect",
+      "style": "solid",
+      "x": 120,
+      "y": 211,
+      "w": 310,
+      "h": 80,
+      "laneId": "lane-2",
+      "text": "Sorğunun emal edilməsi və əməliyyat zərurəti yarandıqda aidiyyəti üzrə ötürülməsi",
+      "info": {
+        "general": [
+          "Shape Number: 1",
+          "Shape Number Text: 2."
+        ]
+      }
+    },
+    {
+      "id": "2.2",
+      "type": "rect",
+      "style": "solid",
+      "x": 120,
+      "y": 371,
+      "w": 310,
+      "h": 80,
+      "laneId": "lane-3",
+      "text": "Sorğunun emal edilməsi və əməliyyat zərurəti yarandıqda aidiyyəti üzrə ötürülməsi",
+      "info": {
+        "general": [
+          "Shape Number: 2",
+          "Shape Number Text: 2."
+        ]
+      }
+    },
+    {
+      "id": 3,
+      "type": "rect",
+      "style": "solid",
+      "x": 170,
+      "y": 531,
+      "w": 210,
+      "h": 70,
+      "laneId": "lane-4",
+      "text": "Sorğunun qəbul edilməsi və emalı",
+      "info": {
+        "general": [
+          "Shape Number: 3"
+        ]
+      }
+    },
+    {
+      "id": "3.1",
+      "type": "subprocess",
+      "style": "solid",
+      "x": 110,
+      "y": 637,
+      "w": 330,
+      "h": 80,
+      "laneId": "lane-4",
+      "text": "Proqramda sorğunun qeydiyyata alınması və unikal identifikasiya kodun formalaşdırılması",
+      "info": {
+        "general": [
+          "Shape Number: 1",
+          "Shape Number Text: 3."
+        ]
+      }
+    },
+    {
+      "id": "3.2",
+      "type": "subprocess",
+      "style": "solid",
+      "x": 597,
+      "y": 637,
+      "w": 330,
+      "h": 80,
+      "laneId": "lane-4",
+      "text": "Unikal kodun müştəriyə təqdim edilməsi və yükə dair zəruri məlumatların tələb edilməsi",
+      "info": {
+        "general": [
+          "Shape Number: 2",
+          "Shape Number Text: 3."
+        ]
+      }
+    },
+    {
+      "id": 4,
+      "type": "rect",
+      "style": "solid",
+      "x": 1157,
+      "y": 61,
+      "w": 210,
+      "h": 70,
+      "laneId": "lane-1",
+      "text": "Zəruri məlumatların təqdim edilməsi",
+      "info": {
+        "general": [
+          "Shape Number: 4"
+        ]
+      }
+    },
+    {
+      "id": 5,
+      "type": "rect",
+      "style": "solid",
+      "x": 1142,
+      "y": 642,
+      "w": 240,
+      "h": 70,
+      "laneId": "lane-4",
+      "text": "Təqdim olunan məlumatların proqrama daxil edilməsi",
+      "info": {
+        "general": [
+          "Shape Number: 5"
+        ]
+      }
+    },
+    {
+      "id": 6,
+      "type": "rect",
+      "style": "solid",
+      "x": 1505,
+      "y": 642,
+      "w": 270,
+      "h": 70,
+      "laneId": "lane-4",
+      "text": "Müvafiq meyarlar əsasında uyğun subpodratçının bazadan seçilməsi",
+      "info": {
+        "general": [
+          "Shape Number: 6"
+        ]
+      }
+    },
+    {
+      "id": 7,
+      "type": "document",
+      "style": "solid",
+      "x": 597,
+      "y": 753,
+      "w": 330,
+      "h": 190,
+      "laneId": "lane-4",
+      "text": "Yükün çəkisi və ölçüsü Yükün qablaşdırma növü Yükün təsnifat kodu Yükün təhvil alınacağı ünvan Yükün təyinat ünvanı Incoterms şərti Yükün yüklənmə üçün nəzərdə tutulan tarixi Yükün təhlükəli hesab edilməsi və ya xüsusi rejimlə daşınması zərurəti barədə məlumat",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 8,
+      "type": "document",
+      "style": "solid",
+      "x": 1515,
+      "y": 767,
+      "w": 250,
+      "h": 85,
+      "laneId": "lane-4",
+      "text": "Nəqliyyat növü Ölkə və istiqamət Yükün xüsusiyyətləri",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 9,
+      "type": "pill",
+      "style": "solid",
+      "x": 1805,
+      "y": 612,
+      "w": 190,
+      "h": 130,
+      "laneId": "lane-4",
+      "text": "",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    }
+  ],
+  "edges": [
+    {
+      "from": "1.1",
+      "to": "2.1",
+      "s": "bottom",
+      "e": "top"
+    },
+    {
+      "from": "2.1",
+      "to": "2.2",
+      "s": "bottom",
+      "e": "top"
+    },
+    {
+      "from": "1.2",
+      "to": "2.2",
+      "s": "bottom",
+      "e": "right"
+    },
+    {
+      "from": "1.3",
+      "to": 3,
+      "s": "bottom",
+      "e": "right"
+    },
+    {
+      "from": "2.2",
+      "to": 3,
+      "s": "bottom",
+      "e": "top"
+    },
+    {
+      "from": 3,
+      "to": "3.1",
+      "s": "bottom",
+      "e": "top",
+      "dashed": true
+    },
+    {
+      "from": "3.1",
+      "to": "3.2",
+      "s": "right",
+      "e": "left",
+      "dashed": true
+    },
+    {
+      "from": "3.2",
+      "to": 4,
+      "s": "right",
+      "e": "left"
+    },
+    {
+      "from": "3.2",
+      "to": 7,
+      "s": "bottom",
+      "e": "top"
+    },
+    {
+      "from": 4,
+      "to": 5,
+      "s": "bottom",
+      "e": "top"
+    },
+    {
+      "from": 5,
+      "to": 6,
+      "s": "right",
+      "e": "left"
+    },
+    {
+      "from": 6,
+      "to": 8,
+      "s": "bottom",
+      "e": "top"
+    },
+    {
+      "from": 6,
+      "to": 9,
+      "s": "right",
+      "e": "left"
+    }
+  ]
+}
