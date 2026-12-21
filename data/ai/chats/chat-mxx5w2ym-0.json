@@ -1,0 +1,280 @@
+{
+  "id": "chat-mxx5w2ym-0",
+  "title": "Səsli söhbət",
+  "view": "İş axışları",
+  "createdAt": 1797807625174,
+  "createdBy": "developer",
+  "updatedAt": 1797811459073,
+  "updatedBy": "developer",
+  "tokensIn": 138365,
+  "tokensOut": 350,
+  "messages": [
+    {
+      "id": "u-mxx5xajs-1",
+      "role": "user",
+      "content": "Gemini",
+      "at": 1797850762408
+    },
+    {
+      "id": "a-mxx5xajt-2",
+      "role": "assistant",
+      "content": "Bəli, eşidirəm sizi. Buyurun, necə kömək edə bilərəm?",
+      "thought": "",
+      "failovers": [],
+      "at": 1797850762409,
+      "progress": {
+        "planDone": true
+      },
+      "ask": null,
+      "actions": [],
+      "actionsState": null,
+      "attachmentNotes": null,
+      "title": "Səsli söhbət",
+      "meta": {
+        "provider": "gemini",
+        "model": "gemini-4-helium",
+        "tokensIn": 45770,
+        "tokensOut": 120,
+        "truncated": false,
+        "attempts": [
+          {
+            "provider": "gemini",
+            "model": "gemini-3.5-flash",
+            "ok": false,
+            "error": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \n* Quota exceeded for metric: generativelanguage.goo",
+            "status": 429
+          },
+          {
+            "provider": "gemini",
+            "model": "gemini-4-argon",
+            "ok": false,
+            "error": "This model models/gemini-4-argon is no longer available to new users. Please update your code to use models/gemini-4-carbon for the latest features and improvements. We recommend you to use the Interactions API (https://aistudio.google.com/docs/get-started).",
+            "status": 404
+          },
+          {
+            "provider": "gemini",
+            "model": "gemini-4-carbon",
+            "ok": false,
+            "error": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \n* Quota exceeded for metric: generativelanguage.goo",
+            "status": 429
+          },
+          {
+            "provider": "gemini",
+            "model": "gemini-4-helium",
+            "ok": true
+          }
+        ],
+        "usage": {
+          "day": "2026-12-20",
+          "requestsToday": 4,
+          "requestsThisMinute": 0,
+          "tokensIn": 45770,
+          "tokensOut": 120,
+          "errors": 3,
+          "failovers": 3,
+          "byModel": {
+            "gemini:gemini-3.5-flash": 1,
+            "gemini:gemini-4-argon": 1,
+            "gemini:gemini-4-carbon": 1,
+            "gemini:gemini-4-helium": 1
+          },
+          "lastAt": 1797807551300,
+          "instanceStartedAt": 1797807482255
+        },
+        "limits": {
+          "rpm": 15,
+          "rpd": 1500,
+          "tpm": 1000000
+        },
+        "read": [],
+        "numbers": {},
+        "examples": [],
+        "lessonSaved": null,
+        "lint": null,
+        "selfChecks": 0
+      },
+      "lesson": null,
+      "isCheck": false,
+      "resultCheck": false
+    },
+    {
+      "id": "u-mxx6g4gx-0",
+      "role": "user",
+      "content": "METAVİSİYA",
+      "at": 1797851640993
+    },
+    {
+      "id": "a-mxx6g4gy-1",
+      "role": "assistant",
+      "content": "Bağışlayın, \"metavisiya\" sözünü tam başa düşmədim. Zəhmət olmasa, nə etmək istədiyinizi bir az aydın deyə bilərsiniz?",
+      "thought": "",
+      "failovers": [],
+      "at": 1797851640994,
+      "progress": {
+        "planDone": true
+      },
+      "ask": null,
+      "actions": [],
+      "actionsState": null,
+      "attachmentNotes": null,
+      "title": null,
+      "meta": {
+        "provider": "gemini",
+        "model": "gemini-4-helium",
+        "tokensIn": 45807,
+        "tokensOut": 98,
+        "truncated": false,
+        "attempts": [
+          {
+            "provider": "gemini",
+            "model": "gemini-3.5-flash",
+            "ok": false,
+            "error": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \n* Quota exceeded for metric: generativelanguage.goo",
+            "status": 429
+          },
+          {
+            "provider": "gemini",
+            "model": "gemini-4-argon",
+            "ok": false,
+            "error": "This model models/gemini-4-argon is no longer available to new users. Please update your code to use models/gemini-4-carbon for the latest features and improvements. We recommend you to use the Interactions API (https://aistudio.google.com/docs/get-started).",
+            "status": 404
+          },
+          {
+            "provider": "gemini",
+            "model": "gemini-4-carbon",
+            "ok": false,
+            "error": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \n* Quota exceeded for metric: generativelanguage.goo",
+            "status": 429
+          },
+          {
+            "provider": "gemini",
+            "model": "gemini-4-helium",
+            "ok": true
+          }
+        ],
+        "usage": {
+          "day": "2026-12-20",
+          "requestsToday": 4,
+          "requestsThisMinute": 4,
+          "tokensIn": 45807,
+          "tokensOut": 98,
+          "errors": 3,
+          "failovers": 3,
+          "byModel": {
+            "gemini:gemini-3.5-flash": 1,
+            "gemini:gemini-4-argon": 1,
+            "gemini:gemini-4-carbon": 1,
+            "gemini:gemini-4-helium": 1
+          },
+          "lastAt": 1797808433594,
+          "instanceStartedAt": 1797808337964
+        },
+        "limits": {
+          "rpm": 15,
+          "rpd": 1500,
+          "tpm": 1000000
+        },
+        "read": [],
+        "numbers": {},
+        "examples": [],
+        "lessonSaved": null,
+        "lint": null,
+        "selfChecks": 0
+      },
+      "lesson": null,
+      "isCheck": false,
+      "resultCheck": false
+    },
+    {
+      "id": "u-mxx6gsls-2",
+      "role": "user",
+      "content": "Necə yapa bilir?",
+      "at": 1797851672272
+    },
+    {
+      "id": "a-mxx6gsls-3",
+      "role": "assistant",
+      "content": "Mən sistemdə qovluq və iş axınlarını idarə edə, yeni diaqramlar qura, onları köçürə, adını dəyişə və ya Word sənədi kimi hazırlaya bilirəm. Konkret hansı işi görmək istəyirsinizsə, deyin, dərhal kömək edim.",
+      "thought": "",
+      "failovers": [],
+      "at": 1797851672272,
+      "progress": {
+        "planDone": true
+      },
+      "ask": null,
+      "actions": [],
+      "actionsState": null,
+      "attachmentNotes": null,
+      "title": null,
+      "meta": {
+        "provider": "gemini",
+        "model": "gemini-3.8-flash",
+        "tokensIn": 46788,
+        "tokensOut": 132,
+        "truncated": false,
+        "attempts": [
+          {
+            "provider": "gemini",
+            "model": "gemini-4-helium",
+            "ok": false,
+            "error": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \n* Quota exceeded for metric: generativelanguage.goo",
+            "status": 429
+          },
+          {
+            "provider": "gemini",
+            "model": "gemini-4-hydrogen",
+            "ok": false,
+            "error": "gemini-4-hydrogen: cavab gecikdi (timeout)",
+            "status": null
+          },
+          {
+            "provider": "gemini",
+            "model": "gemini-4-neon",
+            "ok": false,
+            "error": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \n* Quota exceeded for metric: generativelanguage.goo",
+            "status": 429
+          },
+          {
+            "provider": "gemini",
+            "model": "gemini-3.8-flash",
+            "ok": true
+          }
+        ],
+        "usage": {
+          "day": "2026-12-20",
+          "requestsToday": 8,
+          "requestsThisMinute": 4,
+          "tokensIn": 92595,
+          "tokensOut": 230,
+          "errors": 6,
+          "failovers": 6,
+          "byModel": {
+            "gemini:gemini-3.5-flash": 1,
+            "gemini:gemini-4-argon": 1,
+            "gemini:gemini-4-carbon": 1,
+            "gemini:gemini-4-helium": 2,
+            "gemini:gemini-4-hydrogen": 1,
+            "gemini:gemini-4-neon": 1,
+            "gemini:gemini-3.8-flash": 1
+          },
+          "lastAt": 1797808482748,
+          "instanceStartedAt": 1797808337964
+        },
+        "limits": {
+          "rpm": 15,
+          "rpd": 1500,
+          "tpm": 1000000
+        },
+        "read": [],
+        "numbers": {},
+        "examples": [],
+        "lessonSaved": null,
+        "lint": null,
+        "selfChecks": 0
+      },
+      "lesson": null,
+      "isCheck": false,
+      "resultCheck": false
+    }
+  ]
+}

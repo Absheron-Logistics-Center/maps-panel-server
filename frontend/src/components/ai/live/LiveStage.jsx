@@ -59,6 +59,17 @@ export default function LiveStage() {
       setSpec(r);
       return;
     }
+    // a diagram that came ready from an attached file (Excel, Visio, JSON): shown step by step
+    // in reading order, every box already in its final place (1.9.8)
+    if (type === 'ready') {
+      const d = data?.diagram;
+      if (!d?.nodes?.length) return;
+      const nodesInOrder = [...d.nodes].sort((a, b) => ((a.x || 0) - (b.x || 0)) || ((a.y || 0) - (b.y || 0)));
+      const r = { found: true, ready: d, title: data.title || d.title || '', groupId: data.groupId ?? null, lanes: d.lanes || [], nodes: nodesInOrder, edges: d.edges || [] };
+      if (!startedRef.current) { startedRef.current = true; begin(r); }
+      setSpec(r);
+      return;
+    }
     if (type === 'reset') { setSpec(null); setShown({ nodes: 0, edges: [] }); return; }
     if (type === 'page') {
       if (!startedRef.current) { startedRef.current = true; begin({ title: null }); }
@@ -161,6 +172,12 @@ export default function LiveStage() {
   const process = useMemo(() => {
     if (finalDiagram && ended) return { id: 'live', title: spec?.title || '', ...finalDiagram };
     if (!spec) return null;
+    if (spec.ready) {
+      return {
+        id: 'live', title: spec.title || '', width: spec.ready.width, height: spec.ready.height, lanes: spec.ready.lanes,
+        nodes: nodes.slice(0, shown.nodes), edges: shown.edges.map(i => edges[i]).filter(Boolean)
+      };
+    }
     const vis = { type: 'create_diagram', lanes: spec.lanes, nodes: nodes.slice(0, shown.nodes), edges: shown.edges.map(i => edges[i]).filter(Boolean) };
     try { return { id: 'live', title: spec.title || '', ...buildFromSpec(vis) }; } catch { return null; }
   }, [spec, shown, finalDiagram, ended, nodes, edges]);

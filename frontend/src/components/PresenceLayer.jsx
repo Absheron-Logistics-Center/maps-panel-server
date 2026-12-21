@@ -465,6 +465,8 @@ export default function PresenceLayer({ page, me }) {
     const es = new EventSource(url);
     es.addEventListener('hello', e => { try { const h = JSON.parse(e.data); if (h.color) window.__mpMyColor = h.color; setRoster(h.roster || []); sendCursor({ page: pageRef.current, title: pageLabel(pageRef.current) }); } catch { /* ignore */ } });
     // pinned comments of a page changed somewhere: CommentsLayer reloads them
+    // the developer changed Gemini's switches (1.9.21): AiHost asks for them again at once
+    es.addEventListener('ai-features', () => { window.dispatchEvent(new Event('mp-ai-features')); });
     es.addEventListener('comments', e => {
       try { window.dispatchEvent(new CustomEvent('mp-comments', { detail: JSON.parse(e.data) })); } catch { /* ignore */ }
     });

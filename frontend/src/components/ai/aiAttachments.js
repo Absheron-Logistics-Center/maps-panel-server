@@ -543,6 +543,7 @@ export function slimForStorage(att) {
   const keep = {
     id: att.id, kind: att.kind, name: att.name, mime: att.mime, size: att.size,
     source: att.source, pageCount: att.pageCount, width: att.width, height: att.height, hash: att.hash,
+    stored: att.stored || null, ext: att.ext,
     thumb: att.thumb && att.thumb.length < 40000 ? att.thumb : null
   };
   if (att.kind === 'pdf') keep.pages = (att.pages || []).map(p => ({ n: p.n, text: String(p.text || '').slice(0, 6000) }));

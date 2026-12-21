@@ -971,16 +971,53 @@
       "groupId": 20
     },
     {
-      "id": 168,
-      "title": "Beynəlxalq daşıma çərçivəsində idxal əməliyyatlarına dair daxil olmuş müştəri sorğularının emalı və icrasına dair iş axını",
-      "subtitle": "",
-      "groupId": 18
-    },
-    {
       "id": 170,
       "title": "3.5 Beynəlxalq daşıma çərçivəsində idxal əməliyyatlarına dair daxil olmuş müştəri sorğularının emalı və icrasına dair iş axını (yeni)",
       "subtitle": "BDD-01",
       "groupId": 3
+    },
+    {
+      "id": 179,
+      "title": "ALM Tender prosesi üzrə iş axışı",
+      "subtitle": "",
+      "groupId": 17
+    },
+    {
+      "id": 182,
+      "title": "Cari təmir işlərinin idarə edilməsi üzrə iş axını (yeni)",
+      "subtitle": "ALM-İMS-PRD-PROC-003",
+      "groupId": 20
+    },
+    {
+      "id": 184,
+      "title": "ALM-də FMV proseslərinin idarə edilməsi",
+      "subtitle": "ALC-IMS-PRD-QHSE-003/01-FC-01/01",
+      "groupId": 10,
+      "status": "Hazırlıq prosesindədir"
+    },
+    {
+      "id": 186,
+      "title": "Abşeron Biznes Parkda istehsalat yönümlü rezidentlik prosesinin idarə edilməsi",
+      "subtitle": "LİOD direktoru | 47 addım • 5 qərar nöqtəsi",
+      "groupId": 26
+    },
+    {
+      "id": 187,
+      "title": "Bədbəxt hadisələrin qeydiyyatı və araşdırılması",
+      "subtitle": "KN və SƏTƏM | 38 addım • 37 keçid • NK 27 nömrəli Qərar",
+      "groupId": 10
+    },
+    {
+      "id": 188,
+      "title": "Abşeron Biznes Parkda qeyri-istehsalat yönümlü (anbar) rezidentlik prosesinin idarə edilməsi (yeni)",
+      "subtitle": "LİOD direktoru | 42 addım • 5 qərar nöqtəsi",
+      "groupId": 26
+    },
+    {
+      "id": 189,
+      "title": "Araşdırma və təhlil yönümlü layihələrin icrası",
+      "subtitle": "LİOD | 32 addım • 4 qərar nöqtəsi",
+      "groupId": 11
     }
   ]
 }

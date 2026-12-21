@@ -483,6 +483,46 @@
       "groupName": "",
       "archivedAt": "2026-12-18T01:15:59.533Z",
       "note": "Datadan bərpa edildi"
+    },
+    {
+      "id": 180,
+      "title": "Ekspedisiya xidmətlərin göstərilməsi çərçivəsində ixrac əməliyyatlarına dair daxil olmuş müştəri sorğularının emalı və icrasına dair iş axını",
+      "subtitle": "",
+      "groupId": 17,
+      "groupName": "Təchizat şöbəsi",
+      "archivedAt": "2026-12-18T13:24:18.014Z"
+    },
+    {
+      "id": 168,
+      "title": "Beynəlxalq daşıma çərçivəsində idxal əməliyyatlarına dair daxil olmuş müştəri sorğularının emalı və icrasına dair iş axını",
+      "subtitle": "",
+      "groupId": 18,
+      "groupName": "Təhlükəsizlik şöbəsi",
+      "archivedAt": "2026-12-18T13:24:32.566Z"
+    },
+    {
+      "id": 181,
+      "title": "Əmək müqaviləsinə xitamın rəsmiləşdirilməsi üzrə iş axını (Yeni)",
+      "subtitle": "İRİD-PRC-001",
+      "groupId": 17,
+      "groupName": "Təchizat şöbəsi",
+      "archivedAt": "2026-12-18T13:39:49.887Z"
+    },
+    {
+      "id": 183,
+      "title": "ALM-də FMV proseslərinin idarə edilməsi",
+      "subtitle": "Prosedurun 5.4–5.13-cü bəndləri",
+      "groupId": 10,
+      "groupName": "Keyfiyyətə nəzarət və SƏTƏM şöbəsi",
+      "archivedAt": "2026-12-19T05:52:07.084Z"
+    },
+    {
+      "id": 185,
+      "title": "Bədbəxt hadisələrin qeydiyyatı və araşdırılması",
+      "subtitle": "ALC-IMS-PRD-QHSE-004",
+      "groupId": 10,
+      "groupName": "Keyfiyyətə nəzarət və SƏTƏM şöbəsi",
+      "archivedAt": "2026-12-21T07:57:23.467Z"
     }
   ]
 }

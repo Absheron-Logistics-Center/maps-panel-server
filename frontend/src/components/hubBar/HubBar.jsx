@@ -71,7 +71,7 @@ export default function HubBar({
       {onSwitch && hubs.length > 1 && (
         <nav className="hb-hubs" aria-label="Bölmələr">
           {hubs.map(h => (
-            <button key={h.kind} type="button"
+            <button key={h.kind} type="button" data-live={`hub-${h.kind}`}
               className={h.kind === current ? 'on' : ''}
               aria-current={h.kind === current ? 'page' : undefined}
               onClick={() => h.kind !== current && onSwitch(h.kind)}>

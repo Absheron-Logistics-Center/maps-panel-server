@@ -141,7 +141,7 @@ export default function SectionsHub({ onPick, onLogout }) {
         <div className="sections-grid">
           {canSection('diagrams') && (
           <div className="tile-wrap" data-pr="tile-diagrams">
-            <button className="section-tile" onClick={() => onPick('diagrams')}>
+            <button className="section-tile" data-live="hub-diagrams" onClick={() => onPick('diagrams')}>
               <div className="section-tile-icon"><img src={Welcome2Img} /></div>
               <div className="section-tile-title">{t('hub_diagrams_title', 'İş Axışları')}</div>
               <div className="section-tile-sub">{t('hub_diagrams_sub', 'Proses xəritələri')}</div>
@@ -165,7 +165,7 @@ export default function SectionsHub({ onPick, onLogout }) {
 
           {canSection('pdfs') && (
           <div className="tile-wrap" data-pr="tile-pdfs">
-            <button className="section-tile" onClick={() => onPick('pdfs')}>
+            <button className="section-tile" data-live="hub-pdfs" onClick={() => onPick('pdfs')}>
               <div className="section-tile-icon"><img src={Welcome1Img} /></div>
               <div className="section-tile-title">{t('hub_pdf_title', 'Normativ Sənədlər')}</div>
               <div className="section-tile-sub">{t('hub_pdf_sub', 'Prosedurlar, prosesler, əsəsnamələr')}</div>
@@ -188,7 +188,7 @@ export default function SectionsHub({ onPick, onLogout }) {
 
           {canSection('templates') && (
           <div className="tile-wrap" data-pr="tile-templates">
-            <button className="section-tile" onClick={() => onPick('templates')}>
+            <button className="section-tile" data-live="hub-templates" onClick={() => onPick('templates')}>
                <div className="section-tile-icon"><img src={Welcome3Img} /></div>
               <div className="section-tile-title">{t('hub_tmpl_title', 'Şablonlar')}</div>
               <div className="section-tile-sub">{t('hub_tmpl_sub', 'Sənəd şablonları')}</div>
@@ -211,7 +211,7 @@ export default function SectionsHub({ onPick, onLogout }) {
 
           {canSection('jobs') && (
           <div className="tile-wrap" data-pr="tile-jobs">
-            <button className="section-tile" onClick={() => onPick('jobs')}>
+            <button className="section-tile" data-live="hub-jobs" onClick={() => onPick('jobs')}>
               <div className="section-tile-icon"><img src={Welcome4Img} /></div>
               <div className="section-tile-title">{t('hub_jobs_title', 'Vəzifə Təlimatları')}</div>
               <div className="section-tile-sub">{t('hub_jobs_sub', 'Struktur bölmələri üzrə vəzifələr')}</div>

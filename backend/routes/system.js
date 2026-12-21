@@ -13,6 +13,10 @@ import {
 } from '../services/updater.js';
 import { forUser, switchUser, setAuto, listUi, setDraft, clearStaleDrafts, enabled as uiEnabled } from '../services/uiVersions.js';
 import { githubInfo, saveGithubConfig, pushToGithub } from '../services/githubPush.js';
+import { voiceSettings, saveVoiceSettings } from '../services/aiVoice.js';
+import { certificatePem } from '../services/tlsCert.js';
+import { readFeatures, saveFeatures } from '../services/aiFeatures.js';
+import { broadcastAll } from './presence.js';
 import { getFile, putFile } from '../services/store.js';
 
 const router = Router();
@@ -52,6 +56,33 @@ router.get('/github', wrap(async (_req, res) => {
 router.post('/github/config', express.json({ limit: '20kb' }), wrap(async (req, res) => {
   if (isVercel) return res.status(400).json({ error: 'Bu yalnız öz serverinizdə işləyir.' });
   res.json(saveGithubConfig(req.body || {}));
+}));
+// ElevenLabs (Gemini's spoken answers): the key is kept in .mp-secrets/, never sent back
+//   GET  /api/system/voice          { hasKey, last4, voiceId, usage }   ?fresh=1 reads the plan again
+//   POST /api/system/voice/config   developer: { key?, voiceId?, remove? }
+router.get('/voice', wrap(async (req, res) => {
+  res.setHeader('Cache-Control', 'no-store');
+  res.json(await voiceSettings({ fresh: req.query.fresh === '1' }));
+}));
+router.post('/voice/config', express.json({ limit: '10kb' }), wrap(async (req, res) => {
+  if (isVercel) return res.status(400).json({ error: 'Bu yalnız öz serverinizdə işləyir.' });
+  res.json(await saveVoiceSettings(req.body || {}));
+}));
+// 1.9.20: Gemini's features on / off for admins
+router.get('/ai-features', wrap(async (_req, res) => { res.setHeader('Cache-Control', 'no-store'); res.json(await readFeatures()); }));
+router.post('/ai-features', express.json({ limit: '10kb' }), wrap(async (req, res) => {
+  const saved = await saveFeatures(req.body || {});
+  // every open panel asks again right away (PresenceLayer -> AiHost), not only on focus / every 2 minutes
+  try { broadcastAll('ai-features', {}); } catch { /* the 2-minute check still comes */ }
+  res.json(saved);
+}));
+// the HTTPS certificate, to install on the PCs as trusted (no browser warning, microphone allowed)
+router.get('/tls/cert', wrap(async (_req, res) => {
+  const pem = certificatePem();
+  if (!pem) return res.status(404).json({ error: 'Sertifikat yoxdur (HTTPS bağlıdır).' });
+  res.setHeader('Content-Type', 'application/x-x509-ca-cert');
+  res.setHeader('Content-Disposition', 'attachment; filename="map-panel.crt"');
+  res.end(pem);
 }));
 router.post('/github/push', express.json({ limit: '20kb' }), wrap(async (req, res) => {
   if (isVercel) return res.status(400).json({ error: 'Bu yalnız öz serverinizdə işləyir (Vercel-də data faylları yoxdur).' });

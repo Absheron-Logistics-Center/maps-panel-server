@@ -1,5 +1,191 @@
 [
   {
+    "at": 1797813533233,
+    "type": "scan",
+    "message": "128 diaqram öyrənildi (52 nümunə), 12925 ms",
+    "reason": "server-start"
+  },
+  {
+    "at": 1797811478584,
+    "type": "scan",
+    "message": "128 diaqram öyrənildi (52 nümunə), 11441 ms",
+    "reason": "server-start"
+  },
+  {
+    "at": 1797854539501,
+    "type": "scan",
+    "message": "128 diaqram öyrənildi (52 nümunə), 18461 ms",
+    "reason": "schedule"
+  },
+  {
+    "at": 1797810440650,
+    "type": "scan",
+    "message": "128 diaqram öyrənildi (52 nümunə), 8678 ms",
+    "reason": "server-start"
+  },
+  {
+    "at": 1797809649979,
+    "type": "scan",
+    "message": "128 diaqram öyrənildi (52 nümunə), 13390 ms",
+    "reason": "server-start"
+  },
+  {
+    "at": 1797852471540,
+    "type": "scan",
+    "message": "128 diaqram öyrənildi (52 nümunə), 15041 ms",
+    "reason": "schedule"
+  },
+  {
+    "at": 1797808403121,
+    "type": "scan",
+    "message": "128 diaqram öyrənildi (52 nümunə), 33814 ms",
+    "reason": "server-start"
+  },
+  {
+    "at": 1797808111158,
+    "type": "scan",
+    "message": "128 diaqram öyrənildi (52 nümunə), 9150 ms",
+    "reason": "server-start"
+  },
+  {
+    "at": 1797807525254,
+    "type": "scan",
+    "message": "128 diaqram öyrənildi (52 nümunə), 11789 ms",
+    "reason": "server-start"
+  },
+  {
+    "at": 1797806947199,
+    "type": "scan",
+    "message": "128 diaqram öyrənildi (52 nümunə), 8587 ms",
+    "reason": "server-start"
+  },
+  {
+    "at": 1797843268948,
+    "type": "scan",
+    "message": "128 diaqram öyrənildi (52 nümunə), 11454 ms",
+    "reason": "diagrams-changed"
+  },
+  {
+    "at": 1797841470731,
+    "type": "scan",
+    "message": "127 diaqram öyrənildi (52 nümunə), 14270 ms",
+    "reason": "diagrams-changed"
+  },
+  {
+    "at": 1797840567131,
+    "type": "scan",
+    "message": "126 diaqram öyrənildi (52 nümunə), 10424 ms",
+    "reason": "schedule"
+  },
+  {
+    "at": 1797794680031,
+    "type": "scan",
+    "message": "125 diaqram öyrənildi (53 nümunə), 8785 ms",
+    "reason": "server-start"
+  },
+  {
+    "at": 1797793799791,
+    "type": "scan",
+    "message": "125 diaqram öyrənildi (53 nümunə), 8578 ms",
+    "reason": "server-start"
+  },
+  {
+    "at": 1797836484602,
+    "type": "scan",
+    "message": "125 diaqram öyrənildi (52 nümunə), 10896 ms",
+    "reason": "diagrams-changed"
+  },
+  {
+    "at": 1797834682178,
+    "type": "scan",
+    "message": "124 diaqram öyrənildi (52 nümunə), 9204 ms",
+    "reason": "schedule"
+  },
+  {
+    "at": 1797813081521,
+    "type": "scan",
+    "message": "124 diaqram öyrənildi (52 nümunə), 8029 ms",
+    "reason": "schedule"
+  },
+  {
+    "at": 1797791480593,
+    "type": "scan",
+    "message": "124 diaqram öyrənildi (52 nümunə), 8073 ms",
+    "reason": "schedule"
+  },
+  {
+    "at": 1797769880152,
+    "type": "scan",
+    "message": "124 diaqram öyrənildi (52 nümunə), 8031 ms",
+    "reason": "schedule"
+  },
+  {
+    "at": 1797748280154,
+    "type": "scan",
+    "message": "124 diaqram öyrənildi (52 nümunə), 8056 ms",
+    "reason": "schedule"
+  },
+  {
+    "at": 1797726679901,
+    "type": "scan",
+    "message": "124 diaqram öyrənildi (52 nümunə), 7929 ms",
+    "reason": "schedule"
+  },
+  {
+    "at": 1797705080617,
+    "type": "scan",
+    "message": "124 diaqram öyrənildi (52 nümunə), 8060 ms",
+    "reason": "schedule"
+  },
+  {
+    "at": 1797683479984,
+    "type": "scan",
+    "message": "124 diaqram öyrənildi (52 nümunə), 8404 ms",
+    "reason": "schedule"
+  },
+  {
+    "at": 1797661879712,
+    "type": "scan",
+    "message": "124 diaqram öyrənildi (52 nümunə), 8434 ms",
+    "reason": "diagrams-changed"
+  },
+  {
+    "at": 1797660980094,
+    "type": "scan",
+    "message": "124 diaqram öyrənildi (52 nümunə), 8601 ms",
+    "reason": "diagrams-changed"
+  },
+  {
+    "at": 1797660081134,
+    "type": "scan",
+    "message": "123 diaqram öyrənildi (51 nümunə), 8920 ms",
+    "reason": "diagrams-changed"
+  },
+  {
+    "at": 1797644780406,
+    "type": "scan",
+    "message": "123 diaqram öyrənildi (51 nümunə), 8514 ms",
+    "reason": "schedule"
+  },
+  {
+    "at": 1797623179871,
+    "type": "scan",
+    "message": "123 diaqram öyrənildi (51 nümunə), 8759 ms",
+    "reason": "schedule"
+  },
+  {
+    "at": 1797601579664,
+    "type": "scan",
+    "message": "123 diaqram öyrənildi (51 nümunə), 8062 ms",
+    "reason": "diagrams-changed"
+  },
+  {
+    "at": 1797600683114,
+    "type": "scan",
+    "message": "123 diaqram öyrənildi (50 nümunə), 11172 ms",
+    "reason": "schedule"
+  },
+  {
     "at": 1797556595881,
     "type": "scan",
     "message": "122 diaqram öyrənildi (51 nümunə), 8264 ms",
@@ -1611,192 +1797,6 @@
     "at": 1794493649711,
     "type": "scan",
     "message": "104 diaqram öyrənildi (71 nümunə), 7856 ms",
-    "reason": "diagrams-changed"
-  },
-  {
-    "at": 1794490949554,
-    "type": "scan",
-    "message": "103 diaqram öyrənildi (71 nümunə), 7452 ms",
-    "reason": "diagrams-changed"
-  },
-  {
-    "at": 1794476627124,
-    "type": "scan",
-    "message": "102 diaqram öyrənildi (71 nümunə), 53681 ms",
-    "reason": "server-start"
-  },
-  {
-    "at": 1794476088265,
-    "type": "scan",
-    "message": "102 diaqram öyrənildi (71 nümunə), 7161 ms",
-    "reason": "server-start"
-  },
-  {
-    "at": 1794476001512,
-    "type": "scan",
-    "message": "102 diaqram öyrənildi (71 nümunə), 7395 ms",
-    "reason": "diagrams-changed"
-  },
-  {
-    "at": 1794475132719,
-    "type": "scan",
-    "message": "102 diaqram öyrənildi (71 nümunə), 8847 ms",
-    "reason": "server-start"
-  },
-  {
-    "at": 1794474183486,
-    "type": "lesson",
-    "message": "Yeni qayda öyrənildi: Oxların kəsişməməsi üçün budaqlanan yollar (Bank/Kassa) fərqli sətirlərdə/sütunlarda yerləşdirilməlidir.",
-    "by": "admin_2"
-  },
-  {
-    "at": 1794473833998,
-    "type": "scan",
-    "message": "101 diaqram öyrənildi (71 nümunə), 9515 ms",
-    "reason": "server-start"
-  },
-  {
-    "at": 1794473423022,
-    "type": "scan",
-    "message": "101 diaqram öyrənildi (71 nümunə), 14494 ms",
-    "reason": "diagrams-changed"
-  },
-  {
-    "at": 1794472546110,
-    "type": "scan",
-    "message": "99 diaqram öyrənildi (71 nümunə), 7242 ms",
-    "reason": "server-start"
-  },
-  {
-    "at": 1794465560093,
-    "type": "scan",
-    "message": "99 diaqram öyrənildi (71 nümunə), 13969 ms",
-    "reason": "diagrams-changed"
-  },
-  {
-    "at": 1794464658263,
-    "type": "scan",
-    "message": "98 diaqram öyrənildi (71 nümunə), 13259 ms",
-    "reason": "schedule"
-  },
-  {
-    "at": 1794443050877,
-    "type": "scan",
-    "message": "97 diaqram öyrənildi (71 nümunə), 6590 ms",
-    "reason": "schedule"
-  },
-  {
-    "at": 1794421450593,
-    "type": "scan",
-    "message": "97 diaqram öyrənildi (71 nümunə), 6724 ms",
-    "reason": "schedule"
-  },
-  {
-    "at": 1794399850463,
-    "type": "scan",
-    "message": "97 diaqram öyrənildi (71 nümunə), 6916 ms",
-    "reason": "schedule"
-  },
-  {
-    "at": 1794378250988,
-    "type": "scan",
-    "message": "97 diaqram öyrənildi (71 nümunə), 7627 ms",
-    "reason": "schedule"
-  },
-  {
-    "at": 1794356649698,
-    "type": "scan",
-    "message": "97 diaqram öyrənildi (71 nümunə), 6766 ms",
-    "reason": "schedule"
-  },
-  {
-    "at": 1794335049188,
-    "type": "scan",
-    "message": "97 diaqram öyrənildi (71 nümunə), 6537 ms",
-    "reason": "schedule"
-  },
-  {
-    "at": 1794313448874,
-    "type": "scan",
-    "message": "97 diaqram öyrənildi (71 nümunə), 6761 ms",
-    "reason": "diagrams-changed"
-  },
-  {
-    "at": 1794312685669,
-    "type": "lesson",
-    "message": "Yeni qayda öyrənildi: Sənəddəki ID nömrələri dəyişdirilməməli və xüsusi sonluqlar (_alt) əvəzinə orijinal nömrələr istifadə edilməlidir.",
-    "by": "admin_2"
-  },
-  {
-    "at": 1794312548185,
-    "type": "scan",
-    "message": "93 diaqram öyrənildi (71 nümunə), 6337 ms",
-    "reason": "diagrams-changed"
-  },
-  {
-    "at": 1794309848510,
-    "type": "scan",
-    "message": "92 diaqram öyrənildi (70 nümunə), 6640 ms",
-    "reason": "diagrams-changed"
-  },
-  {
-    "at": 1794308947863,
-    "type": "scan",
-    "message": "90 diaqram öyrənildi (70 nümunə), 6065 ms",
-    "reason": "diagrams-changed"
-  },
-  {
-    "at": 1794308047799,
-    "type": "scan",
-    "message": "89 diaqram öyrənildi (70 nümunə), 5989 ms",
-    "reason": "diagrams-changed"
-  },
-  {
-    "at": 1794307149459,
-    "type": "scan",
-    "message": "87 diaqram öyrənildi (70 nümunə), 6338 ms",
-    "reason": "diagrams-changed"
-  },
-  {
-    "at": 1794306248772,
-    "type": "scan",
-    "message": "86 diaqram öyrənildi (70 nümunə), 6192 ms",
-    "reason": "diagrams-changed"
-  },
-  {
-    "at": 1794305793806,
-    "type": "lesson",
-    "message": "Yeni qayda öyrənildi: Çoxsəhifəli proseslərdə səhifələrarası keçidlər birbaşa uyğun addımlarla birləşdirilir.",
-    "by": "admin_2"
-  },
-  {
-    "at": 1794305347633,
-    "type": "scan",
-    "message": "84 diaqram öyrənildi (70 nümunə), 5739 ms",
-    "reason": "diagrams-changed"
-  },
-  {
-    "at": 1794304447399,
-    "type": "scan",
-    "message": "83 diaqram öyrənildi (70 nümunə), 5684 ms",
-    "reason": "diagrams-changed"
-  },
-  {
-    "at": 1794303547550,
-    "type": "scan",
-    "message": "82 diaqram öyrənildi (70 nümunə), 5794 ms",
-    "reason": "diagrams-changed"
-  },
-  {
-    "at": 1794303512531,
-    "type": "lesson",
-    "message": "Yeni qayda öyrənildi: Sənəddə nömrəsi olmayan romb və ya digər bloklar üçün id sahəsinə mətn yazılmır, id unikal nömrə (məs. 1.1) və ya boş saxlanılırsa proqram nömrə göstərmir.",
-    "by": "admin_2"
-  },
-  {
-    "at": 1794302647527,
-    "type": "scan",
-    "message": "81 diaqram öyrənildi (70 nümunə), 5588 ms",
     "reason": "diagrams-changed"
   }
 ]

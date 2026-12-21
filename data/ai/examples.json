@@ -12986,615 +12986,313 @@
       }
     ]
   },
-  "168": {
-    "title": "Beynəlxalq daşıma çərçivəsində idxal əməliyyatlarına dair daxil olmuş müştəri sorğularının emalı və icrasına dair iş axını",
+  "182": {
+    "title": "Cari təmir işlərinin idarə edilməsi üzrə iş axını (yeni)",
     "lanes": [
       {
-        "label": "Müştəri"
+        "label": "Sifarişçi struktur və Operator"
       },
       {
-        "label": "MKD"
+        "label": "Təmir və texnikaya nəzarət şöbəsi"
       },
       {
-        "label": "BD"
+        "label": "Daxili anbar bölməsi"
       },
       {
-        "label": "BDD İdxal-ixrac əməliyyatlar şöbəsinin Tarif-qiymətləndirmə bölməsi"
+        "label": "Təchizat şöbəsi"
       },
       {
-        "label": "Subpodratçı"
-      },
-      {
-        "label": "BDD İdxal-ixrac əməliyyatlar şöbəsinin Əməliyyatlar bölməsi"
-      },
-      {
-        "label": "BDD Təhlil və hesabatlıq şöbəsi"
-      },
-      {
-        "label": "HD"
-      },
-      {
-        "label": "MD"
+        "label": "Üçüncü tərəf podratçı"
       }
     ],
     "nodes": [
       {
-        "id": "1.1",
+        "id": "1",
         "lane": 1,
         "col": 0,
         "row": 0,
         "shape": "pill",
         "style": "solid",
-        "text": "Sorğunun Cəmiyyətin rəsmi kommunikasiya vasitələr üzərindən yaradılması"
+        "text": "Təmir sorğusunun daxil olması"
       },
       {
-        "id": "1.2",
-        "lane": 1,
-        "col": 1,
-        "row": 0,
-        "shape": "pill",
-        "style": "solid",
-        "text": "Sorğunun BD-yə müraciət edilməklə formalaşdırılması"
-      },
-      {
-        "id": "1.3",
+        "id": "3",
         "lane": 1,
         "col": 2,
         "row": 0,
-        "shape": "pill",
+        "shape": "rect",
         "style": "solid",
-        "text": "Sorğunun BDD-yə müraciət edilməklə formalaşdırılması"
+        "text": "Nasaz texnikanın istifadəsinin dayandırılması"
+      },
+      {
+        "id": "28",
+        "lane": 1,
+        "col": 11,
+        "row": 0,
+        "shape": "rect",
+        "style": "solid",
+        "text": "Sifarişçi strukturun məlumatlandırılması"
       },
       {
         "id": "4",
         "lane": 1,
-        "col": 3,
+        "col": 2,
+        "row": 1,
+        "shape": "rect",
+        "style": "solid",
+        "text": "Texnikanın təmir sahəsinə gətirilməsi"
+      },
+      {
+        "id": "29",
+        "lane": 1,
+        "col": 11,
+        "row": 1,
+        "shape": "rect",
+        "style": "solid",
+        "text": "Texnikanın operatora təhvil verilməsi"
+      },
+      {
+        "id": "2",
+        "lane": 2,
+        "col": 1,
         "row": 0,
         "shape": "rect",
         "style": "solid",
-        "text": "Zəruri məlumatların təqdim edilməsi"
+        "text": "Təmir sorğusunun qeydiyyatı"
       },
       {
-        "id": "33",
-        "lane": 1,
-        "col": 7,
+        "id": "5",
+        "lane": 2,
+        "col": 2,
         "row": 0,
-        "shape": "pill",
-        "style": "stroke",
-        "text": "End Event"
+        "shape": "rect",
+        "style": "solid",
+        "text": "Texnikaya ilkin texniki baxışın keçirilməsi"
       },
       {
-        "id": "13",
-        "lane": 1,
-        "col": 8,
+        "id": "7",
+        "lane": 2,
+        "col": 3,
         "row": 0,
         "shape": "diamond",
         "style": "solid",
-        "text": "Təklif üzrə qərar verir"
+        "text": "Təmir daxili resurslar hesabına mümkündür?"
+      },
+      {
+        "id": "8",
+        "lane": 2,
+        "col": 4,
+        "row": 0,
+        "shape": "rect",
+        "style": "solid",
+        "text": "Ehtiyat hissələri siyahısının hazırlanması"
+      },
+      {
+        "id": "12",
+        "lane": 2,
+        "col": 6,
+        "row": 0,
+        "shape": "rect",
+        "style": "solid",
+        "text": "Çatışmayan ehtiyat hissələrinin sifariş edilməsi"
+      },
+      {
+        "id": "15",
+        "lane": 2,
+        "col": 8,
+        "row": 0,
+        "shape": "rect",
+        "style": "solid",
+        "text": "Texnikanın təmir edilməsi"
       },
       {
         "id": "16",
-        "lane": 1,
+        "lane": 2,
+        "col": 9,
+        "row": 0,
+        "shape": "rect",
+        "style": "solid",
+        "text": "Təmir nəticəsinin yoxlanılması"
+      },
+      {
+        "id": "27",
+        "lane": 2,
         "col": 10,
         "row": 0,
         "shape": "rect",
         "style": "solid",
-        "text": "Zəruri məlumatların təqdim edilməsi"
+        "text": "Texnikanın istismara yararlılığının təsdiqlənməsi"
       },
       {
-        "id": "B.1.2.1",
-        "lane": 1,
-        "col": 14,
-        "row": 0,
-        "shape": "rect",
-        "style": "solid",
-        "text": "Qısa idxal bəyannaməsinin tərtib edilməsi"
-      },
-      {
-        "id": "C.2",
-        "lane": 1,
-        "col": 18,
-        "row": 0,
-        "shape": "rect",
-        "style": "solid",
-        "text": "Yol qayiməsinin imzalanması"
-      },
-      {
-        "id": "23",
-        "lane": 1,
-        "col": 19,
-        "row": 0,
-        "shape": "diamond",
-        "style": "solid",
-        "text": "Daşınma zamanı yük zərər görüb?"
-      },
-      {
-        "id": "27",
-        "lane": 1,
-        "col": 21,
-        "row": 0,
-        "shape": "rect",
-        "style": "solid",
-        "text": "Hesab-faktura əsasında ödənişin həyata keçirilməsi və ödəniş tapşırığının BDD-yə təqdim edilməsi"
-      },
-      {
-        "id": "2.1",
+        "id": "30",
         "lane": 2,
-        "col": 0,
-        "row": 0,
-        "shape": "rect",
-        "style": "solid",
-        "text": "Sorğunun emal edilməsi və əməliyyat zərurəti yarandıqda aidiyyəti üzrə ötürülməsi"
-      },
-      {
-        "id": "2.2",
-        "lane": 3,
-        "col": 0,
-        "row": 0,
-        "shape": "rect",
-        "style": "solid",
-        "text": "Sorğunun emal edilməsi və əməliyyat zərurəti yarandıqda aidiyyəti üzrə ötürülməsi"
-      },
-      {
-        "id": "13.1",
-        "lane": 3,
-        "col": 7,
-        "row": 0,
-        "shape": "subprocess",
-        "style": "solid",
-        "text": "İmtinanın səbəblərini müştəridən dəqiqləşdirilməsi"
-      },
-      {
-        "id": "3",
-        "lane": 4,
-        "col": 0,
-        "row": 0,
-        "shape": "rect",
-        "style": "solid",
-        "text": "Sorğunun qəbul edilməsi və emalı"
-      },
-      {
-        "id": "32",
-        "lane": 4,
-        "col": 5,
+        "col": 12,
         "row": 0,
         "shape": "pill",
-        "style": "stroke",
-        "text": "End Event"
-      },
-      {
-        "id": "11",
-        "lane": 4,
-        "col": 6,
-        "row": 0,
-        "shape": "rect",
         "style": "solid",
-        "text": "Təkliflərin müqayisəli cədvəlinin tərtibi və uyğun təklifin seçilməsi"
-      },
-      {
-        "id": "12",
-        "lane": 4,
-        "col": 7,
-        "row": 0,
-        "shape": "rect",
-        "style": "solid",
-        "text": "Müştəri tələbləri əsasında qiymət təklifinin formalaşdırılması və rəsmi şəkildə təqdim edilməsi"
-      },
-      {
-        "id": "3.1",
-        "lane": 4,
-        "col": 0,
-        "row": 1,
-        "shape": "subprocess",
-        "style": "solid",
-        "text": "Proqramda sorğunun qeydiyyata alınması və unikal identifikasiya kodun formalaşdırılması"
-      },
-      {
-        "id": "3.2",
-        "lane": 4,
-        "col": 1,
-        "row": 1,
-        "shape": "subprocess",
-        "style": "solid",
-        "text": "Unikal kodun müştəriyə təqdim edilməsi və yükə dair zəruri məlumatların tələb edilməsi"
-      },
-      {
-        "id": "5",
-        "lane": 4,
-        "col": 3,
-        "row": 1,
-        "shape": "rect",
-        "style": "solid",
-        "text": "Təqdim olunan məlumatların proqrama daxil edilməsi"
+        "text": "Təmir işinin uçotda bağlanması"
       },
       {
         "id": "6",
-        "lane": 4,
+        "lane": 2,
+        "col": 2,
+        "row": 1,
+        "shape": "rect",
+        "style": "solid",
+        "text": "Təmir ehtiyacının müəyyənləşdirilməsi"
+      },
+      {
+        "id": "19",
+        "lane": 2,
         "col": 4,
         "row": 1,
         "shape": "rect",
         "style": "solid",
-        "text": "Müvafiq meyarlar əsasında uyğun subpodratçının bazadan seçilməsi"
-      },
-      {
-        "id": "7",
-        "lane": 4,
-        "col": 5,
-        "row": 1,
-        "shape": "diamond",
-        "style": "solid",
-        "text": "Təklifin hazırlanması"
+        "text": "Xidmət satınalması üçün sifarişin hazırlanması"
       },
       {
         "id": "10",
-        "lane": 4,
+        "lane": 2,
         "col": 6,
-        "row": 1,
-        "shape": "diamond",
-        "style": "solid",
-        "text": "Təklifin hazırlanması"
-      },
-      {
-        "id": "10.1",
-        "lane": 4,
-        "col": 7,
         "row": 1,
         "shape": "rect",
         "style": "solid",
-        "text": "Müştəri sorğusu qüvvədə deyil"
+        "text": "Anbar sifarişinin hazırlanması"
       },
       {
-        "id": "14",
-        "lane": 4,
+        "id": "25",
+        "lane": 2,
+        "col": 8,
+        "row": 1,
+        "shape": "rect",
+        "style": "solid",
+        "text": "Təmir nəticəsinin qəbul edilməsi"
+      },
+      {
+        "id": "17",
+        "lane": 2,
         "col": 9,
         "row": 1,
         "shape": "rect",
         "style": "solid",
-        "text": "Sorğunun icra üçün Əməliyyatlar bölməsinə yönəldirilməsi"
+        "text": "İstifadə edilmiş ehtiyat hissələrinin sistemə işlənməsi"
       },
       {
-        "id": "30",
-        "lane": 4,
-        "col": 1,
-        "row": 2,
-        "shape": "parallelogram",
-        "style": "solid",
-        "text": "Yükün çəkisi və ölçüsü Yükün qablaşdırma növü Yükün təsnifat kodu Yükün təhvil alınacağı ünvan Yükün təyinat ünvanı Incoterms şərti Yükün yüklənmə üçün nəzərdə tutulan tarixi Yükün təhlükəli hesab edilməsi və ya xüsusi rejimlə daşınması zərurəti barədə məlumat"
-      },
-      {
-        "id": "31",
-        "lane": 4,
-        "col": 4,
-        "row": 2,
-        "shape": "parallelogram",
-        "style": "solid",
-        "text": "Nəqliyyat növü Ölkə və istiqamət Yükün xüsusiyyətləri"
-      },
-      {
-        "id": "8",
-        "lane": 4,
-        "col": 5,
+        "id": "23",
+        "lane": 2,
+        "col": 6,
         "row": 2,
         "shape": "rect",
         "style": "solid",
-        "text": "Subpodratçının seçilməsi və sorğunun göndərilməsi"
-      },
-      {
-        "id": "10.2",
-        "lane": 4,
-        "col": 7,
-        "row": 2,
-        "shape": "rect",
-        "style": "solid",
-        "text": "Təklif təqdim edilə bilmir"
-      },
-      {
-        "id": "34",
-        "lane": 4,
-        "col": 8,
-        "row": 2,
-        "shape": "pill",
-        "style": "stroke",
-        "text": "End Event"
-      },
-      {
-        "id": "A.1",
-        "lane": 4,
-        "col": 8,
-        "row": 2,
-        "shape": "subprocess",
-        "style": "solid",
-        "text": "Münasibətlərin rəsmiləşdirilməsi məqsədilə müraciətin edilməsi"
-      },
-      {
-        "id": "9",
-        "lane": 5,
-        "col": 5,
-        "row": 0,
-        "shape": "rect",
-        "style": "solid",
-        "text": "Təklifin hazırlanması və BDD-yə göndərilməsi"
+        "text": "Podratçının təmir işlərinə nəzarət"
       },
       {
         "id": "18",
-        "lane": 5,
-        "col": 11,
-        "row": 0,
+        "lane": 2,
+        "col": 9,
+        "row": 2,
         "shape": "rect",
         "style": "solid",
-        "text": "Yükün təhvil alma vaxtına dair məlumatın BDD-yə təqdim edilməsi"
+        "text": "Ehtiyat hissələrinin silinməsinin rəsmiləşdirilməsi"
       },
       {
-        "id": "19",
-        "lane": 5,
-        "col": 12,
+        "id": "9",
+        "lane": 3,
+        "col": 5,
         "row": 0,
+        "shape": "diamond",
+        "style": "solid",
+        "text": "Tələb olunan ehtiyat hissələri anbarda mövcuddur?"
+      },
+      {
+        "id": "11",
+        "lane": 3,
+        "col": 7,
+        "row": 1,
         "shape": "rect",
         "style": "solid",
-        "text": "Yükün faktiki təhvil alınması barədə BDD-nin məlumatlandırılması"
+        "text": "Ehtiyat hissələrinin anbardan alınması"
       },
       {
         "id": "20",
-        "lane": 5,
-        "col": 13,
+        "lane": 4,
+        "col": 5,
         "row": 0,
-        "shape": "rect",
-        "style": "solid",
-        "text": "Yükün təyinat məntəqəsinə yola düşməsi barədə BDD-nin məlumatlandırılması"
+        "shape": "subprocess",
+        "style": "stroke",
+        "text": "Təmir xidmətinin satın alınması"
       },
       {
-        "id": "37",
-        "lane": 5,
-        "col": 16,
+        "id": "13",
+        "lane": 4,
+        "col": 7,
         "row": 0,
-        "shape": "diamond",
-        "style": "solid",
-        "text": "İstisna hal?"
+        "shape": "subprocess",
+        "style": "stroke",
+        "text": "Ehtiyat hissələrinin satın alınması"
       },
       {
         "id": "21",
-        "lane": 5,
-        "col": 17,
-        "row": 0,
+        "lane": 4,
+        "col": 5,
+        "row": 1,
         "shape": "rect",
         "style": "solid",
-        "text": "Yükün təyinat məntəqəsinə çatmağı haqqında BDD-nin məlumatlandırılması"
+        "text": "Təmir şərtlərinin müqavilədə müəyyənləşdirilməsi"
       },
       {
-        "id": "C.1",
-        "lane": 5,
-        "col": 18,
-        "row": 0,
+        "id": "14",
+        "lane": 4,
+        "col": 7,
+        "row": 1,
         "shape": "rect",
         "style": "solid",
-        "text": "Nəqliyyat qayiməsinin imzalanması məqsədilə müştəriyə təqdim edilməsi və imzalanmış sənədin BDD-yə təqdim edilməsi"
-      },
-      {
-        "id": "15",
-        "lane": 6,
-        "col": 10,
-        "row": 0,
-        "shape": "rect",
-        "style": "solid",
-        "text": "Prosesin icrasına dair müştəriyə təsdiqedici məlumatların göndərilməsi və zəruri məlumatların tələb edilməsi"
-      },
-      {
-        "id": "17",
-        "lane": 6,
-        "col": 11,
-        "row": 0,
-        "shape": "rect",
-        "style": "solid",
-        "text": "Subpodratçıya zəruri məlumatların təqdim edilməsi / subpodratçı ilə müştəri arasında koordinasiyanın təşkil edilməsi"
-      },
-      {
-        "id": "B.1",
-        "lane": 6,
-        "col": 13,
-        "row": 0,
-        "shape": "diamond",
-        "style": "solid",
-        "text": "Gömrük rəsmiləşdirilməsi Cəmiyyət tərəfindən edilir?"
-      },
-      {
-        "id": "B.1.2",
-        "lane": 6,
-        "col": 14,
-        "row": 0,
-        "shape": "rect",
-        "style": "solid",
-        "text": "Qısa idxal bəyannaməsinin müştəridən tələb edilməsi (quru yolla gəldikdə)"
+        "text": "Satın alınmış ehtiyat hissələrinin yoxlanılması"
       },
       {
         "id": "22",
-        "lane": 6,
-        "col": 17,
+        "lane": 5,
+        "col": 5,
         "row": 0,
         "shape": "rect",
         "style": "solid",
-        "text": "Yükün təyinat məntəqəsinə çatması barədə müştərinin məlumatlandırılması"
-      },
-      {
-        "id": "23.1",
-        "lane": 6,
-        "col": 19,
-        "row": 0,
-        "shape": "subprocess",
-        "style": "solid",
-        "text": "İnsidentin aradan qaldırılmasına dair zəruri tədbirlərin həyata keçirilməsi"
-      },
-      {
-        "id": "38",
-        "lane": 6,
-        "col": 20,
-        "row": 0,
-        "shape": "subprocess",
-        "style": "solid",
-        "text": ""
-      },
-      {
-        "id": "35",
-        "lane": 6,
-        "col": 10,
-        "row": 1,
-        "shape": "parallelogram",
-        "style": "solid",
-        "text": "Yükü göndərən barədə məlumatlar Təhlükəli yük olduqda, təhlükəli yük bəyannaməsi Yükə dair əlavə məlumatlar"
-      },
-      {
-        "id": "B.1.1",
-        "lane": 6,
-        "col": 13,
-        "row": 1,
-        "shape": "rect",
-        "style": "solid",
-        "text": "Qısa idxal bəyannaməsinin hazırlanmasına nəzarət (quru yolla gəldikdə)"
-      },
-      {
-        "id": "B.1.1.1",
-        "lane": 7,
-        "col": 13,
-        "row": 0,
-        "shape": "rect",
-        "style": "solid",
-        "text": "Qısa idxal bəyannaməsinin hazırlanması"
-      },
-      {
-        "id": "B.1.1.2",
-        "lane": 7,
-        "col": 14,
-        "row": 0,
-        "shape": "rect",
-        "style": "solid",
-        "text": "Yük çatdıqdan sonra gömrük rəsmiləşdirilməsi"
-      },
-      {
-        "id": "36",
-        "lane": 7,
-        "col": 15,
-        "row": 0,
-        "shape": "subprocess",
-        "style": "solid",
-        "text": ""
+        "text": "Texnikanın podratçıya təhvil verilməsi"
       },
       {
         "id": "24",
-        "lane": 7,
-        "col": 18,
+        "lane": 5,
+        "col": 7,
         "row": 0,
         "shape": "rect",
         "style": "solid",
-        "text": "Müştəriyə zəruri sənədlərin tərtib edilməsi məqsədilə proqramda sorğunun formalaşdırılması"
+        "text": "Podratçı tərəfindən təmirin tamamlanması"
       },
       {
         "id": "26",
-        "lane": 7,
-        "col": 19,
+        "lane": 5,
+        "col": 9,
         "row": 0,
         "shape": "rect",
         "style": "solid",
-        "text": "Ödənişin həyata keçirilməsi üçün zəruri sənədlərin müştəriyə təqdim edilməsi"
-      },
-      {
-        "id": "28",
-        "lane": 7,
-        "col": 21,
-        "row": 0,
-        "shape": "rect",
-        "style": "solid",
-        "text": "Subpodratçıya müqavilə şərtlərinə uyğun olaraq ödənişin icra edilməsi məqsədilə «1C» proqramında sifarişin yaradılması"
-      },
-      {
-        "id": "A.2",
-        "lane": 8,
-        "col": 8,
-        "row": 0,
-        "shape": "subprocess",
-        "style": "solid",
-        "text": "Müştəri ilə münasibətlərin rəsmiləşdirdilməsi və bağlanmış müqavilənin MD-yə təqdim edilməsi"
-      },
-      {
-        "id": "A.3",
-        "lane": 9,
-        "col": 8,
-        "row": 0,
-        "shape": "subprocess",
-        "style": "solid",
-        "text": "Müqavilə əsasında proqramda müştəri profilinin formalaşdırılması"
-      },
-      {
-        "id": "25",
-        "lane": 9,
-        "col": 18,
-        "row": 0,
-        "shape": "rect",
-        "style": "solid",
-        "text": "Hesab-fakturanın və təhvil-təslim aktının proqramda tərtib edilməsi, zəruri hallarda isə elektron qaimə-fakturanın hazırlanması"
-      },
-      {
-        "id": "29",
-        "lane": 9,
-        "col": 21,
-        "row": 0,
-        "shape": "pill",
-        "style": "solid",
-        "text": "Subpodratçıya ödənişin edilməsi"
+        "text": "Texnikanın podratçıdan təhvil alınması"
       }
     ],
     "edges": [
       {
-        "from": "1.1",
-        "to": "2.1",
-        "s": "bottom",
-        "e": "top"
-      },
-      {
-        "from": "2.1",
-        "to": "2.2",
-        "s": "bottom",
-        "e": "top"
-      },
-      {
-        "from": "1.2",
-        "to": "2.2",
-        "s": "bottom",
-        "e": "right"
-      },
-      {
-        "from": "1.3",
-        "to": "3",
-        "s": "bottom",
-        "e": "right"
-      },
-      {
-        "from": "2.2",
-        "to": "3",
-        "s": "bottom",
-        "e": "top"
-      },
-      {
-        "from": "3",
-        "to": "3.1",
-        "s": "bottom",
-        "e": "top",
-        "dashed": true
-      },
-      {
-        "from": "3.1",
-        "to": "3.2",
-        "s": "right",
-        "e": "left",
-        "dashed": true
-      },
-      {
-        "from": "3.2",
-        "to": "4",
+        "from": "1",
+        "to": "2",
         "s": "right",
         "e": "left"
       },
       {
-        "from": "3.2",
-        "to": "30",
+        "from": "2",
+        "to": "3",
+        "s": "right",
+        "e": "left"
+      },
+      {
+        "from": "3",
+        "to": "4",
         "s": "bottom",
         "e": "top"
       },
@@ -13607,28 +13305,28 @@
       {
         "from": "5",
         "to": "6",
-        "s": "right",
-        "e": "left"
-      },
-      {
-        "from": "6",
-        "to": "31",
         "s": "bottom",
         "e": "top"
       },
       {
-        "from": "7",
-        "to": "32",
-        "s": "top",
-        "e": "bottom",
-        "label": "Mümkün deyil"
+        "from": "6",
+        "to": "7",
+        "s": "right",
+        "e": "left"
       },
       {
         "from": "7",
         "to": "8",
-        "s": "left",
-        "e": "top",
-        "label": "Mümkündür"
+        "s": "right",
+        "e": "left",
+        "label": "Bəli (Daxili təmir)"
+      },
+      {
+        "from": "7",
+        "to": "19",
+        "s": "right",
+        "e": "left",
+        "label": "Xeyr (Podratçı)"
       },
       {
         "from": "8",
@@ -13640,172 +13338,81 @@
         "from": "9",
         "to": "10",
         "s": "right",
-        "e": "bottom"
+        "e": "left",
+        "label": "Bəli"
       },
       {
         "from": "10",
         "to": "11",
-        "s": "top",
-        "e": "bottom",
-        "label": "Mümkündür"
+        "s": "right",
+        "e": "left"
       },
       {
         "from": "11",
+        "to": "15",
+        "s": "top",
+        "e": "bottom"
+      },
+      {
+        "from": "9",
         "to": "12",
-        "s": "right",
-        "e": "left"
+        "s": "top",
+        "e": "bottom",
+        "label": "Xeyr"
       },
       {
         "from": "12",
         "to": "13",
-        "s": "right",
-        "e": "bottom"
-      },
-      {
-        "from": "13",
-        "to": "33",
-        "s": "left",
-        "e": "right",
-        "label": "İmtina edir"
-      },
-      {
-        "from": "A.1",
-        "to": "A.2",
-        "s": "bottom",
-        "e": "top",
-        "dashed": true
-      },
-      {
-        "from": "A.2",
-        "to": "A.3",
-        "s": "bottom",
-        "e": "top",
-        "dashed": true
-      },
-      {
-        "from": "10",
-        "to": "10.1",
-        "s": "right",
-        "e": "left"
-      },
-      {
-        "from": "10",
-        "to": "10.2",
-        "s": "right",
-        "e": "left",
-        "label": "Mümkün deyil"
-      },
-      {
-        "from": "A.3",
-        "to": "14",
-        "s": "right",
-        "e": "left"
-      },
-      {
-        "from": "10.2",
-        "to": "34",
-        "s": "right",
-        "e": "left"
-      },
-      {
-        "from": "10.1",
-        "to": "34",
-        "s": "right",
-        "e": "left"
-      },
-      {
-        "from": "33",
-        "to": "13.1",
-        "s": "bottom",
-        "e": "top",
-        "dashed": true
-      },
-      {
-        "from": "15",
-        "to": "16",
-        "s": "top",
-        "e": "bottom"
-      },
-      {
-        "from": "17",
-        "to": "18",
-        "s": "top",
-        "e": "bottom"
-      },
-      {
-        "from": "18",
-        "to": "19",
-        "s": "right",
-        "e": "left"
-      },
-      {
-        "from": "15",
-        "to": "35",
         "s": "bottom",
         "e": "top"
       },
       {
-        "from": "16",
-        "to": "17",
+        "from": "13",
+        "to": "14",
+        "s": "bottom",
+        "e": "top"
+      },
+      {
+        "from": "14",
+        "to": "15",
+        "s": "top",
+        "e": "bottom"
+      },
+      {
+        "from": "15",
+        "to": "16",
         "s": "right",
         "e": "left"
       },
       {
-        "from": "20",
-        "to": "B.1",
+        "from": "16",
+        "to": "17",
         "s": "bottom",
-        "e": "top",
-        "dashed": true
+        "e": "top"
       },
       {
-        "from": "B.1",
-        "to": "B.1.1",
+        "from": "17",
+        "to": "18",
         "s": "bottom",
-        "e": "top",
-        "dashed": true,
-        "label": "Bəli"
+        "e": "top"
       },
       {
-        "from": "B.1",
-        "to": "B.1.2",
+        "from": "18",
+        "to": "27",
         "s": "right",
-        "e": "left",
-        "dashed": true,
-        "label": "Xeyr"
-      },
-      {
-        "from": "B.1.1",
-        "to": "B.1.1.1",
-        "s": "bottom",
-        "e": "top",
-        "dashed": true
-      },
-      {
-        "from": "B.1.1.1",
-        "to": "B.1.1.2",
-        "s": "right",
-        "e": "left",
-        "dashed": true
-      },
-      {
-        "from": "B.1.2",
-        "to": "B.1.2.1",
-        "s": "top",
-        "e": "bottom",
-        "dashed": true
-      },
-      {
-        "from": "B.1.1.2",
-        "to": "36",
-        "s": "right",
-        "e": "left",
-        "dashed": true
+        "e": "left"
       },
       {
         "from": "19",
         "to": "20",
-        "s": "right",
-        "e": "left"
+        "s": "bottom",
+        "e": "top"
+      },
+      {
+        "from": "20",
+        "to": "21",
+        "s": "bottom",
+        "e": "top"
       },
       {
         "from": "21",
@@ -13815,87 +13422,39 @@
       },
       {
         "from": "22",
-        "to": "C.1",
-        "s": "right",
-        "e": "bottom",
-        "dashed": true
-      },
-      {
-        "from": "C.1",
-        "to": "C.2",
+        "to": "23",
         "s": "top",
-        "e": "bottom",
-        "dashed": true
+        "e": "bottom"
       },
       {
-        "from": "37",
-        "to": "21",
-        "s": "right",
-        "e": "left",
-        "label": "Xeyr"
-      },
-      {
-        "from": "37",
-        "to": "24",
-        "s": "bottom",
-        "e": "left",
-        "label": "Bəli (FCL, Orta dəhliz olduqda)"
-      },
-      {
-        "from": "23.1",
-        "to": "38",
-        "s": "right",
-        "e": "left"
-      },
-      {
-        "from": "23.1",
+        "from": "23",
         "to": "24",
         "s": "bottom",
         "e": "top"
-      },
-      {
-        "from": "C.2",
-        "to": "23",
-        "s": "right",
-        "e": "left"
-      },
-      {
-        "from": "23",
-        "to": "24",
-        "s": "bottom",
-        "e": "top",
-        "label": "Xeyr"
-      },
-      {
-        "from": "23",
-        "to": "23.1",
-        "s": "bottom",
-        "e": "top",
-        "label": "Bəli"
       },
       {
         "from": "24",
         "to": "25",
-        "s": "bottom",
-        "e": "top"
+        "s": "top",
+        "e": "bottom"
       },
       {
         "from": "25",
         "to": "26",
-        "s": "right",
-        "e": "bottom"
+        "s": "bottom",
+        "e": "top"
       },
       {
         "from": "26",
         "to": "27",
         "s": "top",
-        "e": "left"
+        "e": "bottom"
       },
       {
         "from": "27",
         "to": "28",
-        "s": "bottom",
-        "e": "top"
+        "s": "right",
+        "e": "left"
       },
       {
         "from": "28",
@@ -13904,21 +13463,185 @@
         "e": "top"
       },
       {
+        "from": "29",
+        "to": "30",
+        "s": "right",
+        "e": "left"
+      }
+    ]
+  },
+  "184": {
+    "title": "ALM-də FMV proseslərinin idarə edilməsi",
+    "lanes": [
+      {
+        "label": "KN və SƏTƏM şöbəsi"
+      },
+      {
+        "label": "Təchizat şöbəsi"
+      },
+      {
+        "label": "Daxili anbar bölməsi (DAB)"
+      },
+      {
+        "label": "Aidiyyəti struktur vahidi"
+      },
+      {
+        "label": "İRİD"
+      }
+    ],
+    "nodes": [
+      {
+        "id": "1",
+        "lane": 1,
+        "col": 0,
+        "row": 0,
+        "shape": "pill",
+        "style": "solid",
+        "text": "Struktur rəhbərləri ilə illik FMV planını hazırlayır, İRİD və Maliyyə departamenti ilə razılaşdırıb İdarə Heyətinin sədrinə təsdiqə təqdim edir."
+      },
+      {
+        "id": "7",
+        "lane": 1,
+        "col": 1,
+        "row": 0,
+        "shape": "diamond",
+        "style": "solid",
+        "text": "Təhlükəsizlik şöbəsi ilə sahə yoxlaması aparır. FMV-dən istifadə qaydaları pozulubmu?"
+      },
+      {
+        "id": "2",
+        "lane": 1,
+        "col": 0,
+        "row": 1,
+        "shape": "rect",
+        "style": "solid",
+        "text": "Təsdiqli plan, işçi sayı, ölçülər və anbar qalığı əsasında apreldə və sentyabrda satınalma sifarişi verir."
+      },
+      {
+        "id": "8",
+        "lane": 1,
+        "col": 2,
+        "row": 1,
+        "shape": "rect",
+        "style": "solid",
+        "text": "Pozuntunu aktlaşdırır, aradan qaldırılmasını yoxlayır və aktı İRİD-ə göndərir."
+      },
+      {
+        "id": "10",
+        "lane": 1,
+        "col": 3,
+        "row": 1,
+        "shape": "pill",
+        "style": "solid",
+        "text": "Təminat, xərclər, yoxlama nəticələri və görülmüş tədbirlər üzrə illik hesabatı İdarə Heyətinə və İRİD-ə təqdim edir."
+      },
+      {
+        "id": "3",
+        "lane": 2,
+        "col": 0,
+        "row": 0,
+        "shape": "rect",
+        "style": "solid",
+        "text": "FMV-ni yay üçün mayda, qış üçün oktyabrda satın alır və DAB-a çatdırır."
+      },
+      {
+        "id": "4",
+        "lane": 3,
+        "col": 0,
+        "row": 0,
+        "shape": "rect",
+        "style": "solid",
+        "text": "KN və SƏTƏM şöbəsi ilə uyğunluğu yoxlayır, FMV-ni anbara qəbul edir və uçota alır."
+      },
+      {
+        "id": "5",
+        "lane": 3,
+        "col": 0,
+        "row": 1,
+        "shape": "rect",
+        "style": "solid",
+        "text": "SƏTƏM mühəndisinin təlimatından sonra FMV-ni KN və SƏTƏM şöbəsinin iştirakı ilə hər işçiyə imza qarşılığında verir."
+      },
+      {
+        "id": "6",
+        "lane": 4,
+        "col": 0,
+        "row": 0,
+        "shape": "rect",
+        "style": "solid",
+        "text": "İşçilər FMV-dən istifadə edir, struktur rəhbəri isə gündəlik nəzarət aparır."
+      },
+      {
+        "id": "9",
+        "lane": 5,
+        "col": 3,
+        "row": 0,
+        "shape": "rect",
+        "style": "solid",
+        "text": "İzahatları alır, işçinin və rəhbərin məsuliyyətini ayrıca araşdırır. Təqsir təsdiqləndikdə müvafiq intizam tədbirini rəsmiləşdirir."
+      }
+    ],
+    "edges": [
+      {
+        "from": "1",
+        "to": "2",
+        "s": "bottom",
+        "e": "top"
+      },
+      {
+        "from": "2",
+        "to": "3",
+        "s": "bottom",
+        "e": "top"
+      },
+      {
+        "from": "3",
+        "to": "4",
+        "s": "bottom",
+        "e": "top"
+      },
+      {
+        "from": "4",
+        "to": "5",
+        "s": "bottom",
+        "e": "top"
+      },
+      {
+        "from": "5",
+        "to": "6",
+        "s": "bottom",
+        "e": "top"
+      },
+      {
+        "from": "7",
+        "to": "8",
+        "s": "right",
+        "e": "left",
+        "label": "Bəli"
+      },
+      {
         "from": "6",
         "to": "7",
         "s": "right",
-        "e": "left"
+        "e": "bottom"
       },
       {
-        "from": "14",
-        "to": "15",
+        "from": "7",
+        "to": "10",
+        "s": "top",
+        "e": "top",
+        "label": "Xeyr"
+      },
+      {
+        "from": "9",
+        "to": "10",
+        "s": "top",
+        "e": "bottom"
+      },
+      {
+        "from": "8",
+        "to": "9",
         "s": "bottom",
-        "e": "left"
-      },
-      {
-        "from": "20",
-        "to": "37",
-        "s": "right",
         "e": "left"
       }
     ]

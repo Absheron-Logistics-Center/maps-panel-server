@@ -1,0 +1,1709 @@
+{
+  "id": 186,
+  "title": "Abşeron Biznes Parkda istehsalat yönümlü rezidentlik prosesinin idarə edilməsi",
+  "subtitle": "LİOD direktoru | 47 addım • 5 qərar nöqtəsi",
+  "width": 11499,
+  "height": 3120,
+  "lanes": [
+    {
+      "id": "lane-1797836843003-0",
+      "label": "Müştəri",
+      "y": 20,
+      "h": 390
+    },
+    {
+      "id": "lane-1797836843003-1",
+      "label": "Rezident",
+      "y": 410,
+      "h": 180
+    },
+    {
+      "id": "lane-1797836843003-2",
+      "label": "LİOD direktoru",
+      "y": 590,
+      "h": 390
+    },
+    {
+      "id": "lane-1797836843003-3",
+      "label": "LİOD-un inşaat mühəndisi",
+      "y": 980,
+      "h": 340
+    },
+    {
+      "id": "lane-1797836843003-4",
+      "label": "Təhlükəsizlik şöbəsinin müdiri",
+      "y": 1320,
+      "h": 180
+    },
+    {
+      "id": "lane-1797836843003-5",
+      "label": "SƏTƏM mühəndisi",
+      "y": 1500,
+      "h": 180
+    },
+    {
+      "id": "lane-1797836843003-6",
+      "label": "İdarə Heyətinin sədri",
+      "y": 1680,
+      "h": 290
+    },
+    {
+      "id": "lane-1797836843003-7",
+      "label": "Hüquq departamentinin məsul əməkdaşı",
+      "y": 1970,
+      "h": 160
+    },
+    {
+      "id": "lane-1797836843003-8",
+      "label": "Maliyyə departamentinin məsul əməkdaşı",
+      "y": 2130,
+      "h": 160
+    },
+    {
+      "id": "lane-1797836843003-9",
+      "label": "İZİA-nın səlahiyyətli nümayəndəsi",
+      "y": 2290,
+      "h": 290
+    },
+    {
+      "id": "lane-1797836843003-10",
+      "label": "Təchizat şöbəsinin məsul əməkdaşı",
+      "y": 2580,
+      "h": 180
+    },
+    {
+      "id": "lane-1797836843003-11",
+      "label": "Podratçının məsul nümayəndəsi",
+      "y": 2760,
+      "h": 160
+    },
+    {
+      "id": "lane-1797836843003-12",
+      "label": "İnfrastruktur şöbəsinin müdiri",
+      "y": 2920,
+      "h": 180
+    }
+  ],
+  "nodes": [
+    {
+      "id": 1,
+      "type": "pill",
+      "style": "solid",
+      "x": 85,
+      "y": 85,
+      "laneId": "lane-1797836843003-0",
+      "w": 260,
+      "h": 100,
+      "text": "İstehsalat sahəsi üzrə rezidentlik üçün müraciət edir və layihə konsepsiyasını təqdim edir.",
+      "info": {
+        "general": [
+          "Prosesin başlanğıcı: müştərinin müraciəti və layihə konsepsiyası."
+        ]
+      }
+    },
+    {
+      "id": 2,
+      "type": "rect",
+      "style": "solid",
+      "x": 95,
+      "y": 655,
+      "laneId": "lane-1797836843003-2",
+      "w": 240,
+      "h": 100,
+      "text": "Layihəni təhlil edir və istehsal fəaliyyətinin Biznes Parkın profilinə uyğunluğunu qiymətləndirir.",
+      "info": {
+        "general": [
+          "Proses sahibi: LİOD direktoru."
+        ]
+      }
+    },
+    {
+      "id": 3,
+      "type": "rect",
+      "style": "solid",
+      "x": 95,
+      "y": 850,
+      "laneId": "lane-1797836843003-2",
+      "w": 240,
+      "h": 80,
+      "text": "Biznes Parkın imkanlarını təqdim edir və müştəri ilə birlikdə sahəyə baxış keçirir.",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 4,
+      "type": "rect",
+      "style": "solid",
+      "x": 495,
+      "y": 95,
+      "laneId": "lane-1797836843003-0",
+      "w": 240,
+      "h": 80,
+      "text": "Sahə, avadanlıq və mühəndis-kommunikasiya xətləri üzrə tələblərini təqdim edir.",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 5,
+      "type": "rect",
+      "style": "solid",
+      "x": 857,
+      "y": 1100,
+      "laneId": "lane-1797836843003-3",
+      "w": 240,
+      "h": 100,
+      "text": "Texniki imkanları qiymətləndirir, tikinti və uyğunlaşdırma ehtiyaclarını müəyyən edir.",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 6,
+      "type": "rect",
+      "style": "solid",
+      "x": 857,
+      "y": 1360,
+      "laneId": "lane-1797836843003-4",
+      "w": 240,
+      "h": 100,
+      "text": "Yanğın təhlükəsizliyi tələblərini və dövlət qurumları ilə zəruri razılaşdırmaları müəyyən edir.",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 7,
+      "type": "rect",
+      "style": "solid",
+      "x": 857,
+      "y": 1540,
+      "laneId": "lane-1797836843003-5",
+      "w": 240,
+      "h": 100,
+      "text": "İstehsalın işçilərin sağlamlığına, təhlükəsizliyinə və ətraf mühitə təsirini qiymətləndirir.",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 8,
+      "type": "rect",
+      "style": "solid",
+      "x": 1219,
+      "y": 1115,
+      "laneId": "lane-1797836843003-3",
+      "w": 240,
+      "h": 70,
+      "text": "Tikinti işlərinin ilkin dəyərini və icra müddətini hesablayır.",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 9,
+      "type": "rect",
+      "style": "solid",
+      "x": 1567,
+      "y": 655,
+      "laneId": "lane-1797836843003-2",
+      "w": 280,
+      "h": 100,
+      "text": "Texniki rəyləri, iqtisadi əsaslandırmanı və kommersiya təklifini yekun təsdiq üçün İdarə Heyətinin sədrinə təqdim edir.",
+      "info": {
+        "general": [
+          "Müştəri dəyişiklik təklif etdikdə (14-cü addım) yenilənmiş şərtlər yenidən sədrə təqdim olunur."
+        ]
+      }
+    },
+    {
+      "id": 10,
+      "type": "diamond",
+      "style": "solid",
+      "x": 2005,
+      "y": 1720,
+      "laneId": "lane-1797836843003-6",
+      "w": 160,
+      "h": 210,
+      "text": "Layihənin icrasını və kommersiya şərtlərini təsdiq edirmi?",
+      "info": {
+        "general": [
+          "Bəli → 12; Xeyr → 11."
+        ]
+      }
+    },
+    {
+      "id": 11,
+      "type": "pill",
+      "style": "solid",
+      "x": 1955,
+      "y": 660,
+      "laneId": "lane-1797836843003-2",
+      "w": 260,
+      "h": 90,
+      "text": "Müştəriyə imtinanın səbəblərini göstərən rəsmi məktub göndərir.",
+      "info": {
+        "general": [
+          "Layihə təsdiqlənmədiyi halda proses bu addımda bitir."
+        ]
+      }
+    },
+    {
+      "id": 12,
+      "type": "rect",
+      "style": "solid",
+      "x": 2337,
+      "y": 670,
+      "laneId": "lane-1797836843003-2",
+      "w": 260,
+      "h": 70,
+      "text": "Təsdiqlənmiş kommersiya təklifini müştəriyə təqdim edir.",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 13,
+      "type": "rect",
+      "style": "solid",
+      "x": 2347,
+      "y": 840,
+      "laneId": "lane-1797836843003-2",
+      "w": 240,
+      "h": 100,
+      "text": "Müştəri ilə kommersiya şərtlərini, tikinti öhdəliklərini və təhvil qrafikini müzakirə edir.",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 14,
+      "type": "diamond",
+      "style": "solid",
+      "x": 2705,
+      "y": 60,
+      "laneId": "lane-1797836843003-0",
+      "w": 160,
+      "h": 150,
+      "text": "Təklif olunan şərtləri qəbul edirmi?",
+      "info": {
+        "general": [
+          "Bəli → 15; Dəyişiklik → 9 (yenilənmiş şərtlərin sədrə təqdimi); İmtina → Son (müştəri layihədən imtina edərsə proses bitir)."
+        ]
+      }
+    },
+    {
+      "id": 15,
+      "type": "rect",
+      "style": "solid",
+      "x": 2973,
+      "y": 2010,
+      "laneId": "lane-1797836843003-7",
+      "w": 240,
+      "h": 80,
+      "text": "Müştərinin hüquqi sənədlərini yoxlayır və müqavilə layihəsini hazırlayır.",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 16,
+      "type": "rect",
+      "style": "solid",
+      "x": 3307,
+      "y": 655,
+      "laneId": "lane-1797836843003-2",
+      "w": 240,
+      "h": 100,
+      "text": "Razılaşdırılmış müqavilə layihəsini yekun təsdiq üçün İdarə Heyətinin sədrinə təqdim edir.",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 17,
+      "type": "rect",
+      "style": "solid",
+      "x": 3655,
+      "y": 1790,
+      "laneId": "lane-1797836843003-6",
+      "w": 240,
+      "h": 70,
+      "text": "Mülki-hüquqi müqaviləni imzalayırlar.",
+      "info": {
+        "general": [
+          "İcraçılar: İdarə Heyətinin sədri və müştərinin səlahiyyətli nümayəndəsi."
+        ]
+      }
+    },
+    {
+      "id": 18,
+      "type": "rect",
+      "style": "solid",
+      "x": 3655,
+      "y": 2170,
+      "laneId": "lane-1797836843003-8",
+      "w": 240,
+      "h": 80,
+      "text": "Müqavilədə nəzərdə tutulan ilkin ödənişlərin daxil olmasına nəzarət edir.",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 19,
+      "type": "rect",
+      "style": "solid",
+      "x": 4017,
+      "y": 655,
+      "laneId": "lane-1797836843003-2",
+      "w": 240,
+      "h": 100,
+      "text": "Müştəriyə biznes-planı və rezidentlik üçün tələb olunan sənədləri hazırlamaqda kömək edir.",
+      "info": {
+        "general": [
+          "Təkrar müraciət mümkün olduqda (22-ci addım) bu mərhələyə qayıdılır."
+        ]
+      }
+    },
+    {
+      "id": 20,
+      "type": "rect",
+      "style": "solid",
+      "x": 4351,
+      "y": 85,
+      "laneId": "lane-1797836843003-0",
+      "w": 240,
+      "h": 100,
+      "text": "Rezident statusu almaq üçün İqtisadi Zonaların İnkişafı Agentliyinə (İZİA) müraciət edir.",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 21,
+      "type": "rect",
+      "style": "solid",
+      "x": 4685,
+      "y": 2385,
+      "laneId": "lane-1797836843003-9",
+      "w": 240,
+      "h": 100,
+      "text": "Layihəni və sənədləri qiymətləndirir. Çatışmazlıq varsa, müştəriyə bildirir və düzəlişləri yoxlayır.",
+      "info": {
+        "general": [
+          "Çatışmazlıqlar LİOD direktorunun dəstəyi ilə aradan qaldırılır."
+        ]
+      }
+    },
+    {
+      "id": 22,
+      "type": "diamond",
+      "style": "solid",
+      "x": 5005,
+      "y": 2330,
+      "laneId": "lane-1797836843003-9",
+      "w": 160,
+      "h": 210,
+      "text": "Müştərinin rezident kimi qeydiyyata alınmasına dair müsbət qərar verirmi?",
+      "info": {
+        "general": [
+          "Bəli → 23; Təkrar müraciət → 19; Yekun imtina → Son (tərəflər prosesi müqavilə şərtlərinə uyğun bağlayırlar)."
+        ]
+      }
+    },
+    {
+      "id": 23,
+      "type": "rect",
+      "style": "solid",
+      "x": 5301,
+      "y": 95,
+      "laneId": "lane-1797836843003-0",
+      "w": 240,
+      "h": 80,
+      "text": "Dövlət rüsumunu ödəyir və ödəniş sənədini İZİA-ya təqdim edir.",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 24,
+      "type": "rect",
+      "style": "solid",
+      "x": 5301,
+      "y": 270,
+      "laneId": "lane-1797836843003-0",
+      "w": 240,
+      "h": 100,
+      "text": "Rezidentin qeydiyyat şəhadətnaməsini alır və surətini LİOD direktoruna təqdim edir.",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 25,
+      "type": "rect",
+      "style": "solid",
+      "x": 5301,
+      "y": 2010,
+      "laneId": "lane-1797836843003-7",
+      "w": 240,
+      "h": 80,
+      "text": "Sahibkarlıq fəaliyyəti və icarə üzrə müqavilələri rəsmiləşdirir.",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 26,
+      "type": "rect",
+      "style": "solid",
+      "x": 5677,
+      "y": 665,
+      "laneId": "lane-1797836843003-2",
+      "w": 240,
+      "h": 80,
+      "text": "Müqavilələrin surətlərini müəyyən edilmiş müddətdə İZİA-ya təqdim edir.",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 27,
+      "type": "rect",
+      "style": "solid",
+      "x": 5677,
+      "y": 840,
+      "laneId": "lane-1797836843003-2",
+      "w": 240,
+      "h": 100,
+      "text": "Rezidentə investisiya təşviqi sənədini almaq üçün müraciətin hazırlanmasında dəstək göstərir.",
+      "info": {
+        "general": [
+          "Layihələndirmə işləri təşviq sənədinin nəticəsini gözləmədən davam edə bilər."
+        ]
+      }
+    },
+    {
+      "id": 28,
+      "type": "rect",
+      "style": "solid",
+      "x": 6025,
+      "y": 450,
+      "laneId": "lane-1797836843003-1",
+      "w": 280,
+      "h": 100,
+      "text": "Texnoloji planı, avadanlıqların yerləşmə sxemini və yekun texniki tələbləri LİOD-un inşaat mühəndisinə təqdim edir.",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 29,
+      "type": "diamond",
+      "style": "solid",
+      "x": 6399,
+      "y": 1020,
+      "laneId": "lane-1797836843003-3",
+      "w": 160,
+      "h": 260,
+      "text": "Sahəni rezidentin tələblərinə uyğunlaşdırmaq üçün əlavə tikinti və ya digər işlər lazımdırmı?",
+      "info": {
+        "general": [
+          "Bəli → 30; Xeyr → 38 (sahə hazırdırsa obyektin texniki hazırlığı yoxlanılır)."
+        ]
+      }
+    },
+    {
+      "id": 30,
+      "type": "rect",
+      "style": "solid",
+      "x": 6639,
+      "y": 1110,
+      "laneId": "lane-1797836843003-3",
+      "w": 240,
+      "h": 80,
+      "text": "Rezidentin texniki tələblərinə uyğun layihələndirmə və tikinti tapşırığını hazırlayır.",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 31,
+      "type": "rect",
+      "style": "solid",
+      "x": 6973,
+      "y": 665,
+      "laneId": "lane-1797836843003-2",
+      "w": 240,
+      "h": 80,
+      "text": "Layihələndirmə və tikinti xidmətlərinin alınması üçün Təchizat şöbəsinə sifariş verir.",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 32,
+      "type": "rect",
+      "style": "solid",
+      "x": 7307,
+      "y": 2620,
+      "laneId": "lane-1797836843003-10",
+      "w": 240,
+      "h": 100,
+      "text": "Satınalma proseduruna uyğun olaraq podratçı seçimini və xidmətlərin alınmasını təşkil edir.",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 33,
+      "type": "rect",
+      "style": "solid",
+      "x": 7641,
+      "y": 1110,
+      "laneId": "lane-1797836843003-3",
+      "w": 240,
+      "h": 80,
+      "text": "Podratçının hazırladığı layihəni texniki tapşırıqla tutuşdurur və rezidentlə razılaşdırır.",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 34,
+      "type": "rect",
+      "style": "solid",
+      "x": 7989,
+      "y": 1360,
+      "laneId": "lane-1797836843003-4",
+      "w": 240,
+      "h": 100,
+      "text": "Yanğın təhlükəsizliyi üzrə layihə həllərini yoxlayır və dövlət qurumları ilə zəruri razılaşdırmaları aparır.",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 35,
+      "type": "rect",
+      "style": "solid",
+      "x": 7989,
+      "y": 2800,
+      "laneId": "lane-1797836843003-11",
+      "w": 240,
+      "h": 80,
+      "text": "Təsdiqlənmiş layihəyə və iş qrafikinə uyğun tikinti işlərini təşkil edir.",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 36,
+      "type": "rect",
+      "style": "solid",
+      "x": 8337,
+      "y": 1100,
+      "laneId": "lane-1797836843003-3",
+      "w": 240,
+      "h": 100,
+      "text": "Podratçının iş keyfiyyətinə, qrafikə və rezidentin texniki tələblərinə əməl etməsinə nəzarət edir.",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 37,
+      "type": "rect",
+      "style": "solid",
+      "x": 8671,
+      "y": 645,
+      "laneId": "lane-1797836843003-2",
+      "w": 280,
+      "h": 120,
+      "text": "Rezidenti tikintinin gedişi barədə məlumatlandırır. Əlavə xərc yaradan dəyişiklikləri icradan əvvəl İdarə Heyətinin sədrinə təsdiqə təqdim edir.",
+      "info": {
+        "general": [
+          "Əlavə xərclər icradan əvvəl təsdiqə təqdim olunur."
+        ]
+      }
+    },
+    {
+      "id": 38,
+      "type": "rect",
+      "style": "solid",
+      "x": 9073,
+      "y": 1100,
+      "laneId": "lane-1797836843003-3",
+      "w": 240,
+      "h": 100,
+      "text": "Obyektin texniki hazırlığını yoxlayır və aşkar edilmiş çatışmazlıqların aradan qaldırılmasını təşkil edir.",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 39,
+      "type": "rect",
+      "style": "solid",
+      "x": 9073,
+      "y": 1360,
+      "laneId": "lane-1797836843003-4",
+      "w": 240,
+      "h": 100,
+      "text": "Yanğın təhlükəsizliyi vasitələrinin işləkliyini və tələb olunan icazələrin mövcudluğunu yoxlayır.",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 40,
+      "type": "rect",
+      "style": "solid",
+      "x": 9073,
+      "y": 1550,
+      "laneId": "lane-1797836843003-5",
+      "w": 240,
+      "h": 80,
+      "text": "Obyektdə əməyin və ətraf mühitin mühafizəsi tələblərinə əməl olunmasını yoxlayır.",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 41,
+      "type": "diamond",
+      "style": "solid",
+      "x": 9435,
+      "y": 630,
+      "laneId": "lane-1797836843003-2",
+      "w": 160,
+      "h": 150,
+      "text": "Rezidentlə razılaşdırılmış təhvil forması hansıdır?",
+      "info": {
+        "general": [
+          "Qismən → 42; Tam → 44."
+        ]
+      }
+    },
+    {
+      "id": 42,
+      "type": "rect",
+      "style": "solid",
+      "x": 9709,
+      "y": 655,
+      "laneId": "lane-1797836843003-2",
+      "w": 240,
+      "h": 100,
+      "text": "Avadanlıqların quraşdırılması və sazlanması üçün obyektin rezidentə qismən təhvilini təşkil edir.",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 43,
+      "type": "rect",
+      "style": "solid",
+      "x": 9689,
+      "y": 1100,
+      "laneId": "lane-1797836843003-3",
+      "w": 280,
+      "h": 100,
+      "text": "Avadanlıqların quraşdırılması zamanı texniki məsələləri həll edir və qalan tikinti işlərinin tamamlanmasına nəzarət edir.",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 44,
+      "type": "rect",
+      "style": "solid",
+      "x": 10077,
+      "y": 1110,
+      "laneId": "lane-1797836843003-3",
+      "w": 240,
+      "h": 80,
+      "text": "Obyektə yekun baxış keçirir. Podratçı iş görmüşsə, həmin işləri aktla qəbul edir.",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 45,
+      "type": "rect",
+      "style": "solid",
+      "x": 10411,
+      "y": 665,
+      "laneId": "lane-1797836843003-2",
+      "w": 240,
+      "h": 80,
+      "text": "Obyektin yekun təhvil-təslim aktı ilə rezidentə verilməsini təşkil edir.",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 46,
+      "type": "rect",
+      "style": "solid",
+      "x": 10745,
+      "y": 2960,
+      "laneId": "lane-1797836843003-12",
+      "w": 280,
+      "h": 100,
+      "text": "Texniki sənədləri qəbul edir. Mərkəzin öhdəliyində olan cari və planlı təmir işlərinə nəzarəti üzərinə götürür.",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 47,
+      "type": "pill",
+      "style": "solid",
+      "x": 11119,
+      "y": 655,
+      "laneId": "lane-1797836843003-2",
+      "w": 300,
+      "h": 100,
+      "text": "Rezidentin məlumatlarını reyestrə daxil edir və fəaliyyətə başlanması barədə aidiyyəti struktur rəhbərlərinə məlumat verir.",
+      "info": {
+        "general": [
+          "Prosesin sonu: obyekt təhvil verilib və rezident reyestrə daxil edilib."
+        ]
+      }
+    }
+  ],
+  "edges": [
+    {
+      "from": 1,
+      "to": 2,
+      "s": "bottom",
+      "e": "top",
+      "dashed": false,
+      "so": 0,
+      "eo": 0,
+      "offFor": "85,85,260,100|95,655,240,100|bottom|top"
+    },
+    {
+      "from": 2,
+      "to": 3,
+      "s": "bottom",
+      "e": "top",
+      "dashed": false,
+      "so": 0,
+      "eo": 0,
+      "offFor": "95,655,240,100|95,850,240,80|bottom|top"
+    },
+    {
+      "from": 3,
+      "to": 4,
+      "s": "right",
+      "e": "left",
+      "dashed": false,
+      "so": 0,
+      "eo": 0,
+      "offFor": "95,850,240,80|495,95,240,80|right|left",
+      "via": [
+        {
+          "x": 420,
+          "y": 890
+        },
+        {
+          "x": 420,
+          "y": 135
+        }
+      ],
+      "viaFor": "95,850,240,80|495,95,240,80|right|left"
+    },
+    {
+      "from": 4,
+      "to": 5,
+      "s": "right",
+      "e": "left",
+      "dashed": false,
+      "so": 0,
+      "eo": 0,
+      "offFor": "495,95,240,80|857,1100,240,100|right|left",
+      "via": [
+        {
+          "x": 796,
+          "y": 135
+        },
+        {
+          "x": 796,
+          "y": 1150
+        }
+      ],
+      "viaFor": "495,95,240,80|857,1100,240,100|right|left"
+    },
+    {
+      "from": 5,
+      "to": 6,
+      "s": "bottom",
+      "e": "top",
+      "dashed": false,
+      "so": 0,
+      "eo": 0,
+      "offFor": "857,1100,240,100|857,1360,240,100|bottom|top"
+    },
+    {
+      "from": 6,
+      "to": 7,
+      "s": "bottom",
+      "e": "top",
+      "dashed": false,
+      "so": 0,
+      "eo": 0,
+      "offFor": "857,1360,240,100|857,1540,240,100|bottom|top"
+    },
+    {
+      "from": 7,
+      "to": 8,
+      "s": "right",
+      "e": "left",
+      "dashed": false,
+      "so": 0,
+      "eo": 0,
+      "offFor": "857,1540,240,100|1219,1115,240,70|right|left",
+      "via": [
+        {
+          "x": 1158,
+          "y": 1590
+        },
+        {
+          "x": 1158,
+          "y": 1150
+        }
+      ],
+      "viaFor": "857,1540,240,100|1219,1115,240,70|right|left"
+    },
+    {
+      "from": 8,
+      "to": 9,
+      "s": "right",
+      "e": "left",
+      "dashed": false,
+      "so": 0,
+      "eo": 0,
+      "offFor": "1219,1115,240,70|1567,655,280,100|right|left",
+      "via": [
+        {
+          "x": 1513,
+          "y": 1150
+        },
+        {
+          "x": 1513,
+          "y": 705
+        }
+      ],
+      "viaFor": "1219,1115,240,70|1567,655,280,100|right|left"
+    },
+    {
+      "from": 9,
+      "to": 10,
+      "s": "right",
+      "e": "left",
+      "dashed": false,
+      "so": 0,
+      "eo": 0,
+      "offFor": "1567,655,280,100|2005,1720,160,210|right|left",
+      "via": [
+        {
+          "x": 1901,
+          "y": 705
+        },
+        {
+          "x": 1901,
+          "y": 1825
+        }
+      ],
+      "viaFor": "1567,655,280,100|2005,1720,160,210|right|left"
+    },
+    {
+      "from": 10,
+      "to": 11,
+      "s": "top",
+      "e": "bottom",
+      "dashed": false,
+      "label": "Xeyr",
+      "so": 0,
+      "eo": 0,
+      "offFor": "2005,1720,160,210|1955,660,260,90|top|bottom"
+    },
+    {
+      "from": 10,
+      "to": 12,
+      "s": "right",
+      "e": "left",
+      "dashed": false,
+      "label": "Bəli",
+      "so": 0,
+      "eo": 0,
+      "offFor": "2005,1720,160,210|2337,670,260,70|right|left",
+      "via": [
+        {
+          "x": 2276,
+          "y": 1825
+        },
+        {
+          "x": 2276,
+          "y": 705
+        }
+      ],
+      "viaFor": "2005,1720,160,210|2337,670,260,70|right|left"
+    },
+    {
+      "from": 12,
+      "to": 13,
+      "s": "bottom",
+      "e": "top",
+      "dashed": false,
+      "so": 0,
+      "eo": 0,
+      "offFor": "2337,670,260,70|2347,840,240,100|bottom|top"
+    },
+    {
+      "from": 13,
+      "to": 14,
+      "s": "right",
+      "e": "left",
+      "dashed": false,
+      "so": 0,
+      "eo": 0,
+      "offFor": "2347,840,240,100|2705,60,160,150|right|left",
+      "via": [
+        {
+          "x": 2651,
+          "y": 890
+        },
+        {
+          "x": 2651,
+          "y": 135
+        }
+      ],
+      "viaFor": "2347,840,240,100|2705,60,160,150|right|left"
+    },
+    {
+      "from": 14,
+      "to": 15,
+      "s": "bottom",
+      "e": "left",
+      "dashed": false,
+      "label": "Bəli",
+      "so": 7,
+      "eo": 0,
+      "offFor": "2705,60,160,150|2973,2010,240,80|bottom|left",
+      "via": [
+        {
+          "x": 2792,
+          "y": 2050
+        }
+      ],
+      "viaFor": "2705,60,160,150|2973,2010,240,80|bottom|left"
+    },
+    {
+      "from": 14,
+      "to": 9,
+      "s": "bottom",
+      "e": "top",
+      "dashed": false,
+      "label": "Dəyişiklik",
+      "so": -7,
+      "eo": 0,
+      "offFor": "2705,60,160,150|1567,655,280,100|bottom|top",
+      "via": [
+        {
+          "x": 2778,
+          "y": 432.5
+        },
+        {
+          "x": 1707,
+          "y": 432.5
+        }
+      ],
+      "viaFor": "2705,60,160,150|1567,655,280,100|bottom|top"
+    },
+    {
+      "from": 15,
+      "to": 16,
+      "s": "right",
+      "e": "left",
+      "dashed": false,
+      "so": 0,
+      "eo": 0,
+      "offFor": "2973,2010,240,80|3307,655,240,100|right|left",
+      "via": [
+        {
+          "x": 3260,
+          "y": 2050
+        },
+        {
+          "x": 3260,
+          "y": 705
+        }
+      ],
+      "viaFor": "2973,2010,240,80|3307,655,240,100|right|left"
+    },
+    {
+      "from": 16,
+      "to": 17,
+      "s": "right",
+      "e": "left",
+      "dashed": false,
+      "so": 0,
+      "eo": 0,
+      "offFor": "3307,655,240,100|3655,1790,240,70|right|left",
+      "via": [
+        {
+          "x": 3601,
+          "y": 705
+        },
+        {
+          "x": 3601,
+          "y": 1825
+        }
+      ],
+      "viaFor": "3307,655,240,100|3655,1790,240,70|right|left"
+    },
+    {
+      "from": 17,
+      "to": 18,
+      "s": "bottom",
+      "e": "top",
+      "dashed": false,
+      "so": 0,
+      "eo": 0,
+      "offFor": "3655,1790,240,70|3655,2170,240,80|bottom|top"
+    },
+    {
+      "from": 18,
+      "to": 19,
+      "s": "right",
+      "e": "left",
+      "dashed": false,
+      "so": 0,
+      "eo": 0,
+      "offFor": "3655,2170,240,80|4017,655,240,100|right|left",
+      "via": [
+        {
+          "x": 3956,
+          "y": 2210
+        },
+        {
+          "x": 3956,
+          "y": 705
+        }
+      ],
+      "viaFor": "3655,2170,240,80|4017,655,240,100|right|left"
+    },
+    {
+      "from": 19,
+      "to": 20,
+      "s": "right",
+      "e": "left",
+      "dashed": false,
+      "so": 0,
+      "eo": 0,
+      "offFor": "4017,655,240,100|4351,85,240,100|right|left",
+      "via": [
+        {
+          "x": 4304,
+          "y": 705
+        },
+        {
+          "x": 4304,
+          "y": 135
+        }
+      ],
+      "viaFor": "4017,655,240,100|4351,85,240,100|right|left"
+    },
+    {
+      "from": 20,
+      "to": 21,
+      "s": "right",
+      "e": "left",
+      "dashed": false,
+      "so": 0,
+      "eo": 0,
+      "offFor": "4351,85,240,100|4685,2385,240,100|right|left",
+      "via": [
+        {
+          "x": 4638,
+          "y": 135
+        },
+        {
+          "x": 4638,
+          "y": 2435
+        }
+      ],
+      "viaFor": "4351,85,240,100|4685,2385,240,100|right|left"
+    },
+    {
+      "from": 21,
+      "to": 22,
+      "s": "right",
+      "e": "left",
+      "dashed": false,
+      "so": 0,
+      "eo": 0,
+      "offFor": "4685,2385,240,100|5005,2330,160,210|right|left"
+    },
+    {
+      "from": 22,
+      "to": 23,
+      "s": "right",
+      "e": "left",
+      "dashed": false,
+      "label": "Bəli",
+      "so": 0,
+      "eo": 0,
+      "offFor": "5005,2330,160,210|5301,95,240,80|right|left",
+      "via": [
+        {
+          "x": 5233,
+          "y": 2435
+        },
+        {
+          "x": 5233,
+          "y": 135
+        }
+      ],
+      "viaFor": "5005,2330,160,210|5301,95,240,80|right|left"
+    },
+    {
+      "from": 22,
+      "to": 19,
+      "s": "top",
+      "e": "bottom",
+      "dashed": false,
+      "label": "Təkrar müraciət",
+      "so": 0,
+      "eo": 0,
+      "offFor": "5005,2330,160,210|4017,655,240,100|top|bottom",
+      "via": [
+        {
+          "x": 5085,
+          "y": 1542.5
+        },
+        {
+          "x": 4137,
+          "y": 1542.5
+        }
+      ],
+      "viaFor": "5005,2330,160,210|4017,655,240,100|top|bottom"
+    },
+    {
+      "from": 23,
+      "to": 24,
+      "s": "bottom",
+      "e": "top",
+      "dashed": false,
+      "so": 0,
+      "eo": 0,
+      "offFor": "5301,95,240,80|5301,270,240,100|bottom|top"
+    },
+    {
+      "from": 24,
+      "to": 25,
+      "s": "bottom",
+      "e": "top",
+      "dashed": false,
+      "so": 0,
+      "eo": 0,
+      "offFor": "5301,270,240,100|5301,2010,240,80|bottom|top"
+    },
+    {
+      "from": 25,
+      "to": 26,
+      "s": "right",
+      "e": "left",
+      "dashed": false,
+      "so": 0,
+      "eo": 0,
+      "offFor": "5301,2010,240,80|5677,665,240,80|right|left",
+      "via": [
+        {
+          "x": 5609,
+          "y": 2050
+        },
+        {
+          "x": 5609,
+          "y": 705
+        }
+      ],
+      "viaFor": "5301,2010,240,80|5677,665,240,80|right|left"
+    },
+    {
+      "from": 26,
+      "to": 27,
+      "s": "bottom",
+      "e": "top",
+      "dashed": false,
+      "so": 0,
+      "eo": 0,
+      "offFor": "5677,665,240,80|5677,840,240,100|bottom|top"
+    },
+    {
+      "from": 27,
+      "to": 28,
+      "s": "right",
+      "e": "left",
+      "dashed": false,
+      "so": 0,
+      "eo": 0,
+      "offFor": "5677,840,240,100|6025,450,280,100|right|left",
+      "via": [
+        {
+          "x": 5971,
+          "y": 890
+        },
+        {
+          "x": 5971,
+          "y": 500
+        }
+      ],
+      "viaFor": "5677,840,240,100|6025,450,280,100|right|left"
+    },
+    {
+      "from": 28,
+      "to": 29,
+      "s": "right",
+      "e": "left",
+      "dashed": false,
+      "so": 0,
+      "eo": 0,
+      "offFor": "6025,450,280,100|6399,1020,160,260|right|left",
+      "via": [
+        {
+          "x": 6352,
+          "y": 500
+        },
+        {
+          "x": 6352,
+          "y": 1150
+        }
+      ],
+      "viaFor": "6025,450,280,100|6399,1020,160,260|right|left"
+    },
+    {
+      "from": 29,
+      "to": 30,
+      "s": "right",
+      "e": "left",
+      "dashed": false,
+      "label": "Bəli",
+      "so": 0,
+      "eo": 0,
+      "offFor": "6399,1020,160,260|6639,1110,240,80|right|left"
+    },
+    {
+      "from": 29,
+      "to": 38,
+      "s": "top",
+      "e": "left",
+      "dashed": false,
+      "label": "Xeyr",
+      "so": 0,
+      "eo": -7,
+      "offFor": "6399,1020,160,260|9073,1100,240,100|top|left",
+      "via": [
+        {
+          "x": 6479,
+          "y": 623
+        },
+        {
+          "x": 9019,
+          "y": 623
+        },
+        {
+          "x": 9019,
+          "y": 1143
+        }
+      ],
+      "viaFor": "6399,1020,160,260|9073,1100,240,100|top|left"
+    },
+    {
+      "from": 30,
+      "to": 31,
+      "s": "right",
+      "e": "left",
+      "dashed": false,
+      "so": 0,
+      "eo": 0,
+      "offFor": "6639,1110,240,80|6973,665,240,80|right|left",
+      "via": [
+        {
+          "x": 6926,
+          "y": 1150
+        },
+        {
+          "x": 6926,
+          "y": 705
+        }
+      ],
+      "viaFor": "6639,1110,240,80|6973,665,240,80|right|left"
+    },
+    {
+      "from": 31,
+      "to": 32,
+      "s": "right",
+      "e": "left",
+      "dashed": false,
+      "so": 0,
+      "eo": 0,
+      "offFor": "6973,665,240,80|7307,2620,240,100|right|left",
+      "via": [
+        {
+          "x": 7260,
+          "y": 705
+        },
+        {
+          "x": 7260,
+          "y": 2670
+        }
+      ],
+      "viaFor": "6973,665,240,80|7307,2620,240,100|right|left"
+    },
+    {
+      "from": 32,
+      "to": 33,
+      "s": "right",
+      "e": "left",
+      "dashed": false,
+      "so": 0,
+      "eo": 0,
+      "offFor": "7307,2620,240,100|7641,1110,240,80|right|left",
+      "via": [
+        {
+          "x": 7594,
+          "y": 2670
+        },
+        {
+          "x": 7594,
+          "y": 1150
+        }
+      ],
+      "viaFor": "7307,2620,240,100|7641,1110,240,80|right|left"
+    },
+    {
+      "from": 33,
+      "to": 34,
+      "s": "right",
+      "e": "left",
+      "dashed": false,
+      "so": 0,
+      "eo": 0,
+      "offFor": "7641,1110,240,80|7989,1360,240,100|right|left",
+      "via": [
+        {
+          "x": 7935,
+          "y": 1150
+        },
+        {
+          "x": 7935,
+          "y": 1410
+        }
+      ],
+      "viaFor": "7641,1110,240,80|7989,1360,240,100|right|left"
+    },
+    {
+      "from": 34,
+      "to": 35,
+      "s": "bottom",
+      "e": "top",
+      "dashed": false,
+      "so": 0,
+      "eo": 0,
+      "offFor": "7989,1360,240,100|7989,2800,240,80|bottom|top"
+    },
+    {
+      "from": 35,
+      "to": 36,
+      "s": "right",
+      "e": "left",
+      "dashed": false,
+      "so": 0,
+      "eo": 0,
+      "offFor": "7989,2800,240,80|8337,1100,240,100|right|left",
+      "via": [
+        {
+          "x": 8283,
+          "y": 2840
+        },
+        {
+          "x": 8283,
+          "y": 1150
+        }
+      ],
+      "viaFor": "7989,2800,240,80|8337,1100,240,100|right|left"
+    },
+    {
+      "from": 36,
+      "to": 37,
+      "s": "right",
+      "e": "left",
+      "dashed": false,
+      "so": 0,
+      "eo": 0,
+      "offFor": "8337,1100,240,100|8671,645,280,120|right|left",
+      "via": [
+        {
+          "x": 8624,
+          "y": 1150
+        },
+        {
+          "x": 8624,
+          "y": 705
+        }
+      ],
+      "viaFor": "8337,1100,240,100|8671,645,280,120|right|left"
+    },
+    {
+      "from": 37,
+      "to": 38,
+      "s": "right",
+      "e": "left",
+      "dashed": false,
+      "so": 0,
+      "eo": 7,
+      "offFor": "8671,645,280,120|9073,1100,240,100|right|left",
+      "via": [
+        {
+          "x": 9005,
+          "y": 705
+        },
+        {
+          "x": 9005,
+          "y": 1157
+        }
+      ],
+      "viaFor": "8671,645,280,120|9073,1100,240,100|right|left"
+    },
+    {
+      "from": 38,
+      "to": 39,
+      "s": "bottom",
+      "e": "top",
+      "dashed": false,
+      "so": 0,
+      "eo": 0,
+      "offFor": "9073,1100,240,100|9073,1360,240,100|bottom|top"
+    },
+    {
+      "from": 39,
+      "to": 40,
+      "s": "bottom",
+      "e": "top",
+      "dashed": false,
+      "so": 0,
+      "eo": 0,
+      "offFor": "9073,1360,240,100|9073,1550,240,80|bottom|top"
+    },
+    {
+      "from": 40,
+      "to": 41,
+      "s": "right",
+      "e": "left",
+      "dashed": false,
+      "so": 0,
+      "eo": 0,
+      "offFor": "9073,1550,240,80|9435,630,160,150|right|left",
+      "via": [
+        {
+          "x": 9374,
+          "y": 1590
+        },
+        {
+          "x": 9374,
+          "y": 705
+        }
+      ],
+      "viaFor": "9073,1550,240,80|9435,630,160,150|right|left"
+    },
+    {
+      "from": 41,
+      "to": 42,
+      "s": "right",
+      "e": "left",
+      "dashed": false,
+      "label": "Qismən",
+      "so": 0,
+      "eo": 0,
+      "offFor": "9435,630,160,150|9709,655,240,100|right|left"
+    },
+    {
+      "from": 41,
+      "to": 44,
+      "s": "bottom",
+      "e": "left",
+      "dashed": false,
+      "label": "Tam",
+      "so": 0,
+      "eo": 14,
+      "offFor": "9435,630,160,150|10077,1110,240,80|bottom|left",
+      "via": [
+        {
+          "x": 9515,
+          "y": 1222
+        },
+        {
+          "x": 10023,
+          "y": 1222
+        },
+        {
+          "x": 10023,
+          "y": 1164
+        }
+      ],
+      "viaFor": "9435,630,160,150|10077,1110,240,80|bottom|left"
+    },
+    {
+      "from": 42,
+      "to": 43,
+      "s": "bottom",
+      "e": "top",
+      "dashed": false,
+      "so": 0,
+      "eo": 0,
+      "offFor": "9709,655,240,100|9689,1100,280,100|bottom|top"
+    },
+    {
+      "from": 43,
+      "to": 44,
+      "s": "right",
+      "e": "left",
+      "dashed": false,
+      "so": 0,
+      "eo": 0,
+      "offFor": "9689,1100,280,100|10077,1110,240,80|right|left"
+    },
+    {
+      "from": 44,
+      "to": 45,
+      "s": "right",
+      "e": "left",
+      "dashed": false,
+      "so": 0,
+      "eo": 0,
+      "offFor": "10077,1110,240,80|10411,665,240,80|right|left",
+      "via": [
+        {
+          "x": 10364,
+          "y": 1150
+        },
+        {
+          "x": 10364,
+          "y": 705
+        }
+      ],
+      "viaFor": "10077,1110,240,80|10411,665,240,80|right|left"
+    },
+    {
+      "from": 45,
+      "to": 46,
+      "s": "right",
+      "e": "left",
+      "dashed": false,
+      "so": 0,
+      "eo": 0,
+      "offFor": "10411,665,240,80|10745,2960,280,100|right|left",
+      "via": [
+        {
+          "x": 10698,
+          "y": 705
+        },
+        {
+          "x": 10698,
+          "y": 3010
+        }
+      ],
+      "viaFor": "10411,665,240,80|10745,2960,280,100|right|left"
+    },
+    {
+      "from": 46,
+      "to": 47,
+      "s": "right",
+      "e": "left",
+      "dashed": false,
+      "so": 0,
+      "eo": 0,
+      "offFor": "10745,2960,280,100|11119,655,300,100|right|left",
+      "via": [
+        {
+          "x": 11072,
+          "y": 3010
+        },
+        {
+          "x": 11072,
+          "y": 705
+        }
+      ],
+      "viaFor": "10745,2960,280,100|11119,655,300,100|right|left"
+    }
+  ]
+}

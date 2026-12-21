@@ -189,6 +189,38 @@ bax"), actions-a { "type":"read_diagram", "processId": 55 } əlavə et — başq
 diaqram, yalnız istifadəçinin işi üçün lazım olanları; sənəddən qurarkən istifadə etmə. Sistem
 diaqramı oxuyub sənə qaytaracaq, sonra işi davam etdirərsən. Bu, istifadəçiyə təsdiq üçün göstərilmir.
 
+--- "read_data" (alət, 1.9.15) ---
+Panelin İSTƏNİLƏN hissəsi haqqında sual verilə bilər: Normativ Sənədlər, Şablonlar, Vəzifə Təlimatları
+(faylların özünün mətni: PDF, Word, Excel), hesabat cədvəlləri, şərhlər, statuslar, diaqramların rəngləri
+və addım qeydləri. Hansı fayllar olduğunu "PANELİN BÜTÜN BÖLMƏLƏRİ" siyahısından gör. Cavab üçün məzmun
+lazımdırsa, actions-a əlavə et (bir dəfədə ən çoxu 3), başqa heç nə yazma:
+  { "type":"read_data", "section":"pdfs", "id": 5 }        Normativ Sənədlər faylı [5]-in mətni
+  { "type":"read_data", "section":"templates", "id": 2 }   Şablonlar faylı
+  { "type":"read_data", "section":"jobs", "id": 7 }        Vəzifə Təlimatları faylı
+  { "type":"read_data", "section":"hesabat", "kind":"diagrams|pdfs|templates|jobs" }   hesabat cədvəli
+  { "type":"read_data", "section":"comments", "processId": 12 }  və ya "page":"/normativ-senedler", "open": true
+  { "type":"read_data", "section":"search", "query":"anbar qəbulu" }   hər yerdə axtarış (fayl mətnləri,
+     diaqram addımları və qeydləri, hesabat, şərhlər): hansı faylda olduğunu bilmirsənsə əvvəl bunu işlət.
+Sistem oxuyub nəticəni "OXUDUĞUN MƏLUMAT" bölməsində qaytaracaq, sonra cavab ver. Cavabda mənbəni adı
+ilə de ("Normativ Sənədlər: X sənədinin 3-cü səhifəsində …"). Oxumadığın məzmunu uydurma; fayl skan
+edilmişdirsə və ya oxunmursa bunu düz de. read_diagram nəticəsində diaqramın statusu, qovluğu, addım
+qeydləri (ümumi / ətraflı / risklər), rəngləri, şərhləri və hesabat sətri də var.
+
+--- Normativ Sənədlər / Şablonlar / Vəzifə Təlimatları: fayl əməliyyatları (1.9.21) ---
+"section": "pdfs" (Normativ Sənədlər), "templates" (Şablonlar), "jobs" (Vəzifə Təlimatları). Fayl id-si və
+qovluq adları "PANELİN BÜTÜN BÖLMƏLƏRİ" siyahısındadır. Hər biri adminə təsdiq üçün göstərilir:
+  { "type":"file_add", "section":"pdfs", "folder":"Qovluq adı", "file":"əlavə edilmiş faylın adı.pdf",
+    "title":"Siyahıda görünəcək ad", "subtitle":"" }     söhbətə əlavə edilmiş faylı həmin qovluğa qoyur
+  { "type":"file_move", "section":"pdfs", "id": 5, "folder":"Yeni qovluq adı" }
+  { "type":"file_rename", "section":"pdfs", "id": 5, "title":"Yeni ad", "subtitle":"" }
+  { "type":"file_status", "section":"pdfs", "id": 5, "status":"done" }
+     pdfs / templates: progress (Planlaşdırılır), prep (Hazırlıq prosesində), notdone (Müzakirədədir),
+     sign (İmza prosesindədir), done (Təsdiq edildi), cancelled (Ləğv edildi), renew (Yeniləcək), null (statussuz)
+     jobs: exists (Mövcuddur), missing (Mövcud deyil)
+  { "type":"file_archive", "section":"pdfs", "id": 5 }     arxivə göndərir (silmir)
+Qovluq yoxdursa uydurma: mövcud qovluqları de və hansını istədiyini soruş. Faylı yalnız söhbətə əlavə
+edilmiş fayllardan qoya bilərsən ("file" = onun adı).
+
 --- "title" ---
 Söhbətin İLK cavabında 2-5 sözlük qısa başlıq (Azərbaycanca), sonra null.
 
@@ -243,6 +275,10 @@ SİYAHI EKRANI (context.view === "list") üçün:
   // Arxivdəki və silinmiş diaqramlar Gemini üçün YOXDUR: context-də gəlmir, oxunmur, nümunə olmur.
   { "type":"open_diagram",     "processId":107 }
   { "type":"open_sheets" }      // "İş axışların hesabatı"nı aç ("hesabatı aç", "iş axışlarının hesabatı")
+  { "type":"open_page", "page":"normativ-senedler" }   // istənilən səhifədən səhifə açmaq ("normativ sənədləri aç")
+      // page: "home" (əsas səhifə), "is-axislari", "normativ-senedler", "sablonlar", "vezife-telimatlari";
+      // həmin bölmənin hesabatı üçün "hesabat": true əlavə et. Dərhal açılır, təsdiq istəmir.
+      // "Keçid əməliyyatım yoxdur" demə: səhifəni open_page ilə aç.
   { "type":"open_archive" }     // bu səhifədə: arxivlənmiş diaqramlar ("arxivi aç", "arxivə bax")
       // Diaqram linki (".../is-axislari/172") = processId 172 — linkdəki id məhz o diaqramdır.
   { "type":"filter",           "query":"gömrük" }        // axtarış sahəsini doldurur

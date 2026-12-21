@@ -914,3 +914,71 @@ body.aip-resizing-win, body.aip-resizing-win * { user-select: none !important; }
 .aip-drawer.tab .aip-learn-brain { padding-left: 12px; }
 .aip-drawer.tab .aip-learn-h { margin: 6px 0 0; }
 .aip-drawer.tab .aip-learn-log { background: var(--surface); border: 1px solid #e6ecf0; border-radius: 8px; padding: 8px 10px; max-height: 220px; }
+
+/* 1.9.8: the original of an attached file downloads again from the chat card */
+.aip-chip-dl {
+  flex: none; margin-left: 4px; width: 26px; height: 26px; border-radius: 8px;
+  display: grid; place-items: center; color: var(--primary); background: var(--primary-soft);
+  transition: background .15s, color .15s;
+}
+.aip-chip-dl:hover { background: var(--primary); color: #fff; }
+/* 1.9.8: "Diaqramı aç" under a line that made a diagram */
+.aip-opens { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+.aip-open-btn {
+  display: inline-flex; align-items: center; gap: 6px; max-width: 100%;
+  padding: 6px 11px; border-radius: 8px; border: 1px solid var(--primary-light, #9fb6c9);
+  background: var(--surface); color: var(--primary-dark, var(--primary)); font-size: 12.5px; font-weight: 600; cursor: pointer;
+  transition: background .15s, color .15s;
+}
+.aip-open-btn span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.aip-open-btn:hover { background: var(--primary); color: #fff; border-color: var(--primary); }
+
+/* 1.9.9: voice chat button beside Send */
+.aip-voice {
+  flex: none; width: 34px; height: 34px; border-radius: 50%; margin-right: 6px;
+  display: grid; place-items: center; cursor: pointer;
+  background: var(--bg-soft, #f2f5f8); color: var(--text-secondary); border: 0;
+  transition: background .15s, color .15s;
+}
+.aip-voice:hover { color: var(--primary); }
+.aip-voice.on { background: var(--primary); color: #fff; }
+
+/* ---------- 1.9.14: input box, design A the user picked ----------
+   Same layout; Canlı / Dərin / model are bordered chips that turn teal when on;
+   attach and mic are round icons; send is grey until there is something to send, then teal. */
+.aip-box { border-radius: 18px; border-color: #d6e0e6; }
+.aip-box textarea { padding: 12px 16px 4px !important; }
+.aip-box-bar { padding: 4px 10px 10px 8px; }
+.aip-box-left { gap: 6px; }
+.aip-box-left > .aip-tool:not(.toggle):not(.model) {
+  width: 32px; height: 32px; min-width: 32px; padding: 0; border-radius: 50%; color: #5b6b77;
+}
+.aip-box-left > .aip-tool:not(.toggle):not(.model):hover { background: #eef3f6; color: var(--text-primary); }
+.aip-tool.toggle, .aip-tool.model {
+  height: 28px; padding: 0 10px; border-radius: 14px;
+  border: 1px solid #dfe6ea; background: var(--surface, #fff); color: #4d5d69; font-weight: 500;
+}
+.aip-tool.toggle:hover, .aip-tool.model:hover { background: #f4f7f9; border-color: #cfd9df; color: var(--text-primary); }
+.aip-tool.toggle.on, .aip-tool.toggle.on:hover { background: #e2f3f5; border-color: #a8d9df; color: #0f5f6e; font-weight: 600; }
+.aip-tool.model.on { background: #f4f7f9; border-color: #cfd9df; }
+.aip-voice { width: 32px; height: 32px; margin-right: 4px; background: transparent; color: #5b6b77; }
+.aip-voice:hover { background: #eef3f6; color: var(--text-primary); }
+.aip-voice.on { background: #1F6F8B; color: #fff; }
+.aip-send { background: #1F6F8B; }
+.aip-send:hover:not(:disabled) { background: #185a71; }
+.aip-send:disabled { opacity: 1; background: #e3e9ed; color: #9aa9b4; }
+/* 1.9.15: everything fits the ~400 px panel; the chips never reach the mic button */
+.aip-box-bar { gap: 6px; }
+.aip-box-left { min-width: 0; flex: 1 1 auto; gap: 4px; }
+.aip-tool.toggle, .aip-tool.model { padding: 0 8px; flex-shrink: 0; }
+.aip-tool.model { flex-shrink: 1; min-width: 0; max-width: 132px; }
+.aip-tool.model > span, .aip-tool.model .aip-model-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
+.aip-voice, .aip-send { flex-shrink: 0; }
+/* 1.9.15: one icon size in the input bar */
+.aip-box-bar .aip-tool.toggle > svg, .aip-box-bar .aip-tool.model > svg:first-child { width: 16px !important; height: 16px !important; flex: 0 0 16px; stroke-width: 2; }
+.aip-box-bar .aip-tool.model > svg:last-child { width: 13px !important; height: 13px !important; flex: 0 0 13px; }
+.aip-box-left > .aip-tool:not(.toggle):not(.model) > svg, .aip-voice > svg { width: 18px !important; height: 18px !important; stroke-width: 2; }
+/* 1.9.20: the model menu opens over the whole input box, so it is never cut off on the right */
+.aip-box { position: relative; }
+.aip-box .aip-model-wrap { position: static; }
+.aip-box .aip-menu { left: 0; right: 0; width: auto; max-width: none; }

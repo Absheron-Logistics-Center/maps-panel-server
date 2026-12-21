@@ -1,0 +1,797 @@
+{
+  "id": 185,
+  "title": "Bədbəxt hadisələrin qeydiyyatı və araşdırılması",
+  "subtitle": "ALC-IMS-PRD-QHSE-004",
+  "width": 6929,
+  "height": 2716,
+  "lanes": [
+    {
+      "id": "lane-1797836350379-0",
+      "label": "Hadisə şahidi və ya zərərçəkən əməkdaş",
+      "y": 20,
+      "h": 160
+    },
+    {
+      "id": "lane-1797836350379-1",
+      "label": "SƏTƏM Mühəndisi",
+      "y": 180,
+      "h": 510
+    },
+    {
+      "id": "lane-1797836350379-2",
+      "label": "Tibb bacısı",
+      "y": 690,
+      "h": 270
+    },
+    {
+      "id": "lane-1797836350379-3",
+      "label": "Aidiyyəti struktur rəhbəri",
+      "y": 960,
+      "h": 160
+    },
+    {
+      "id": "lane-1797836350379-4",
+      "label": "Təhlükəsizlik şöbəsinin növbə rəisi",
+      "y": 1120,
+      "h": 300
+    },
+    {
+      "id": "lane-1797836350379-5",
+      "label": "İRİD-in şöbə müdiri",
+      "y": 1420,
+      "h": 180
+    },
+    {
+      "id": "lane-1797836350379-6",
+      "label": "İRİD direktoru",
+      "y": 1600,
+      "h": 340
+    },
+    {
+      "id": "lane-1797836350379-7",
+      "label": "Dövlət Əmək Müfəttişliyi Xidməti (DƏMX)",
+      "y": 1940,
+      "h": 200
+    },
+    {
+      "id": "lane-1797836350379-8",
+      "label": "Təhqiqat komissiyası",
+      "y": 2140,
+      "h": 440
+    }
+  ],
+  "nodes": [
+    {
+      "id": 1,
+      "type": "pill",
+      "style": "solid",
+      "x": 85,
+      "y": 60,
+      "laneId": "lane-1797836350379-0",
+      "w": 260,
+      "h": 100,
+      "text": "İş sahəsində göstərilən əlaqə nömrəsi ilə hadisə barədə dərhal SƏTƏM Mühəndisinə məlumat verir.",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 2,
+      "type": "rect",
+      "style": "solid",
+      "x": 467,
+      "y": 255,
+      "laneId": "lane-1797836350379-1",
+      "w": 240,
+      "h": 80,
+      "text": "Hadisənin yerini və xarakterini dəqiqləşdirir, tibb bacısını hadisə yerinə yönləndirir.",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 3,
+      "type": "rect",
+      "style": "solid",
+      "x": 843,
+      "y": 800,
+      "laneId": "lane-1797836350379-2",
+      "w": 280,
+      "h": 80,
+      "text": "Zərərçəkənə dərhal ilkin tibbi yardım göstərir və vəziyyətini qiymətləndirir.",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 4,
+      "type": "rect",
+      "style": "solid",
+      "x": 863,
+      "y": 245,
+      "laneId": "lane-1797836350379-1",
+      "w": 240,
+      "h": 100,
+      "text": "Təhlükəsizlik şöbəsinin növbə rəisinə, İRİD-in şöbə müdirinə və İRİD direktoruna dərhal məlumat verir.",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 5,
+      "type": "rect",
+      "style": "solid",
+      "x": 467,
+      "y": 1000,
+      "laneId": "lane-1797836350379-3",
+      "w": 240,
+      "h": 80,
+      "text": "Təhlükəli işi dayandırır və digər əməkdaşların təhlükəsizliyini təmin edir.",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 6,
+      "type": "rect",
+      "style": "solid",
+      "x": 1675,
+      "y": 1160,
+      "laneId": "lane-1797836350379-4",
+      "w": 280,
+      "h": 120,
+      "text": "Əraziyə kənar şəxslərin girişini məhdudlaşdırır. Təhlükə yaratmırsa, hadisə yerinin ilkin vəziyyətini qoruyur.",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 7,
+      "type": "diamond",
+      "style": "solid",
+      "x": 507,
+      "y": 730,
+      "laneId": "lane-1797836350379-2",
+      "w": 160,
+      "h": 210,
+      "text": "Təcili tibbi yardım briqadasının çağırılmasına ehtiyac varmı?",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 8,
+      "type": "rect",
+      "style": "solid",
+      "x": 843,
+      "y": 1170,
+      "laneId": "lane-1797836350379-4",
+      "w": 280,
+      "h": 100,
+      "text": "Dərhal 103-ə zəng edir və təcili tibbi yardım briqadasının hadisə yerinə girişini təşkil edir.",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 9,
+      "type": "rect",
+      "style": "solid",
+      "x": 1259,
+      "y": 795,
+      "laneId": "lane-1797836350379-2",
+      "w": 280,
+      "h": 80,
+      "text": "Zərərçəkəni briqadaya təhvil verir və göstərilmiş ilkin tibbi yardım barədə məlumat verir.",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 10,
+      "type": "rect",
+      "style": "solid",
+      "x": 1695,
+      "y": 785,
+      "laneId": "lane-1797836350379-2",
+      "w": 240,
+      "h": 100,
+      "text": "Zərərçəkən, xəsarət və göstərilmiş tibbi yardım barədə məlumatları jurnala yazır.",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 11,
+      "type": "rect",
+      "style": "solid",
+      "x": 1259,
+      "y": 1470,
+      "laneId": "lane-1797836350379-5",
+      "w": 280,
+      "h": 80,
+      "text": "İlkin məlumatları ümumiləşdirir və Mərkəzdə araşdırma işlərini əlaqələndirir.",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 12,
+      "type": "rect",
+      "style": "solid",
+      "x": 2495,
+      "y": 1655,
+      "laneId": "lane-1797836350379-6",
+      "w": 280,
+      "h": 70,
+      "text": "Hadisə barədə İdarə Heyətinin sədrinə məlumat verir.",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 13,
+      "type": "rect",
+      "style": "solid",
+      "x": 1259,
+      "y": 1640,
+      "laneId": "lane-1797836350379-6",
+      "w": 280,
+      "h": 120,
+      "text": "Xəsarətin ağırlığından asılı olmayaraq hadisə barədə dərhal, həmin gün Dövlət Əmək Müfəttişliyi Xidmətinə (DƏMX) məlumat verir.",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 14,
+      "type": "rect",
+      "style": "solid",
+      "x": 2869,
+      "y": 1650,
+      "laneId": "lane-1797836350379-6",
+      "w": 280,
+      "h": 100,
+      "text": "Hadisənin xarakterinə uyğun olaraq digər aidiyyəti dövlət qurumlarına məlumat verilməsini təmin edir.",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 15,
+      "type": "rect",
+      "style": "solid",
+      "x": 1675,
+      "y": 255,
+      "laneId": "lane-1797836350379-1",
+      "w": 280,
+      "h": 80,
+      "text": "Hadisəni Mərkəzin daxili bədbəxt hadisələr reyestrində ilkin olaraq qeydə alır.",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 16,
+      "type": "rect",
+      "style": "solid",
+      "x": 843,
+      "y": 430,
+      "laneId": "lane-1797836350379-1",
+      "w": 280,
+      "h": 100,
+      "text": "Hadisə yerinə baxış keçirir, fotoşəkillər çəkir və hadisənin baş verdiyi şəraiti sənədləşdirir.",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 17,
+      "type": "rect",
+      "style": "solid",
+      "x": 1675,
+      "y": 1320,
+      "laneId": "lane-1797836350379-4",
+      "w": 280,
+      "h": 80,
+      "text": "Hadisəyə aid videomüşahidə görüntülərini saxlayır və araşdırma üçün təqdim edir.",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 18,
+      "type": "rect",
+      "style": "solid",
+      "x": 2091,
+      "y": 430,
+      "laneId": "lane-1797836350379-1",
+      "w": 240,
+      "h": 80,
+      "text": "Şahidləri müəyyənləşdirir və zəruri hallarda onlardan yazılı izahat alır.",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 19,
+      "type": "rect",
+      "style": "solid",
+      "x": 2091,
+      "y": 255,
+      "laneId": "lane-1797836350379-1",
+      "w": 240,
+      "h": 80,
+      "text": "Zərərçəkənin səhhəti imkan verdikdə ondan yazılı izahat alır.",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 20,
+      "type": "rect",
+      "style": "solid",
+      "x": 2091,
+      "y": 570,
+      "laneId": "lane-1797836350379-1",
+      "w": 240,
+      "h": 100,
+      "text": "İşçinin təlimatlandırılması, fərdi mühafizə vasitələri ilə təminatı və gördüyü iş barədə sənədləri toplayır.",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 21,
+      "type": "rect",
+      "style": "solid",
+      "x": 2515,
+      "y": 245,
+      "laneId": "lane-1797836350379-1",
+      "w": 240,
+      "h": 100,
+      "text": "Hadisə günü və ya ən geci növbəti gün mövcud məlumatlar əsasında ilkin daxili aktı hazırlayır.",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 22,
+      "type": "rect",
+      "style": "solid",
+      "x": 2889,
+      "y": 255,
+      "laneId": "lane-1797836350379-1",
+      "w": 240,
+      "h": 80,
+      "text": "İlkin aktı aidiyyəti struktur rəhbərlərinə imzaladır və İRİD-in şöbə müdirinə təqdim edir.",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 23,
+      "type": "rect",
+      "style": "solid",
+      "x": 3285,
+      "y": 1470,
+      "laneId": "lane-1797836350379-5",
+      "w": 240,
+      "h": 80,
+      "text": "İlkin aktı və toplanmış materialları yoxlayaraq İRİD direktoruna təqdim edir.",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 24,
+      "type": "rect",
+      "style": "solid",
+      "x": 1259,
+      "y": 1980,
+      "laneId": "lane-1797836350379-7",
+      "w": 280,
+      "h": 140,
+      "text": "Təhqiqat komissiyasının yaradılması və Mərkəzin nümayəndələrinin müəyyənləşdirilməsi barədə Mərkəzə rəsmi məktub göndərir.",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 25,
+      "type": "rect",
+      "style": "solid",
+      "x": 2515,
+      "y": 1800,
+      "laneId": "lane-1797836350379-6",
+      "w": 240,
+      "h": 120,
+      "text": "DƏMX-in məktubuna cavab olaraq Mərkəzin nümayəndələri barədə rəsmi məlumat göndərir. Müddət üzrə qeydə baxın.",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 26,
+      "type": "rect",
+      "style": "solid",
+      "x": 3285,
+      "y": 1990,
+      "laneId": "lane-1797836350379-7",
+      "w": 240,
+      "h": 80,
+      "text": "Təhqiqat komissiyasının yaradılmasını və araşdırmanın aparılmasını təşkil edir.",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 27,
+      "type": "rect",
+      "style": "solid",
+      "x": 3661,
+      "y": 245,
+      "laneId": "lane-1797836350379-1",
+      "w": 240,
+      "h": 100,
+      "text": "Materialları komissiyaya təqdim edir. Araşdırma boyunca texniki məsələləri DƏMX ilə əlaqələndirir.",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 28,
+      "type": "rect",
+      "style": "solid",
+      "x": 3661,
+      "y": 2250,
+      "laneId": "lane-1797836350379-8",
+      "w": 240,
+      "h": 100,
+      "text": "Hadisənin şəraitini, səbəblərini, yol verilmiş pozuntuları və məsul şəxsləri müəyyən edir.",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 29,
+      "type": "rect",
+      "style": "solid",
+      "x": 3661,
+      "y": 2480,
+      "laneId": "lane-1797836350379-8",
+      "w": 240,
+      "h": 80,
+      "text": "Təhqiqat aktını tərtib edir və görülməli tədbirləri müəyyənləşdirir.",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 30,
+      "type": "diamond",
+      "style": "solid",
+      "x": 4023,
+      "y": 2180,
+      "laneId": "lane-1797836350379-8",
+      "w": 160,
+      "h": 240,
+      "text": "Təhqiqatın nəticəsinə əsasən hadisə İZ formalı aktla rəsmiləşdirilməlidirmi?",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 31,
+      "type": "rect",
+      "style": "solid",
+      "x": 4277,
+      "y": 245,
+      "laneId": "lane-1797836350379-1",
+      "w": 240,
+      "h": 100,
+      "text": "Təhqiqat başa çatdıqdan sonra bir gündən gec olmayaraq İZ formalı aktı hazırlayır.",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 32,
+      "type": "rect",
+      "style": "solid",
+      "x": 4611,
+      "y": 1640,
+      "laneId": "lane-1797836350379-6",
+      "w": 240,
+      "h": 100,
+      "text": "İZ formalı aktın imzalanmasını, təsdiqini və bir nüsxəsinin zərərçəkənə verilməsini təmin edir.",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 33,
+      "type": "rect",
+      "style": "solid",
+      "x": 4945,
+      "y": 255,
+      "laneId": "lane-1797836350379-1",
+      "w": 240,
+      "h": 80,
+      "text": "Hadisəni istehsalatda bədbəxt hadisələrin uçot jurnalında qeyd edir.",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 34,
+      "type": "rect",
+      "style": "solid",
+      "x": 5293,
+      "y": 1650,
+      "laneId": "lane-1797836350379-6",
+      "w": 240,
+      "h": 80,
+      "text": "Təhqiqatın nəticələrini və DƏMX-in tələblərini İdarə Heyətinin sədrinə təqdim edir.",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 35,
+      "type": "rect",
+      "style": "solid",
+      "x": 5627,
+      "y": 1460,
+      "laneId": "lane-1797836350379-5",
+      "w": 280,
+      "h": 120,
+      "text": "SƏTƏM Mühəndisi ilə birlikdə düzəldici tədbirləri, icraçıları və müddətləri müəyyən edir. Əmrin rəsmiləşdirilməsini təşkil edir.",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 36,
+      "type": "rect",
+      "style": "solid",
+      "x": 6015,
+      "y": 245,
+      "laneId": "lane-1797836350379-1",
+      "w": 240,
+      "h": 100,
+      "text": "Aidiyyəti struktur rəhbərləri ilə birlikdə tədbirlərin icrasını təşkil edir və nəticələri yerində yoxlayır.",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 37,
+      "type": "diamond",
+      "style": "solid",
+      "x": 6335,
+      "y": 220,
+      "laneId": "lane-1797836350379-1",
+      "w": 160,
+      "h": 150,
+      "text": "Düzəldici tədbirlər tam icra edilibmi?",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 38,
+      "type": "pill",
+      "style": "solid",
+      "x": 6589,
+      "y": 245,
+      "laneId": "lane-1797836350379-1",
+      "w": 260,
+      "h": 100,
+      "text": "Tədbirlərin nəticələrini reyestrə daxil edir və araşdırma sənədlərini arxivləşdirir.",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": "1.",
+      "type": "pill",
+      "style": "solid",
+      "x": 480,
+      "y": 60,
+      "laneId": "lane-1797836350379-0",
+      "w": 200,
+      "h": 50,
+      "text": "Yeni başlanğıc/son",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    }
+  ],
+  "edges": [
+    {
+      "from": 7,
+      "to": 8,
+      "s": "bottom",
+      "e": "left",
+      "dashed": false,
+      "label": "Bəli",
+      "so": 0,
+      "eo": 0,
+      "offFor": "507,786,160,210|843,1246,280,80|bottom|left"
+    },
+    {
+      "from": 7,
+      "to": 10,
+      "s": "right",
+      "e": "left",
+      "dashed": false,
+      "label": "Xeyr",
+      "so": 0,
+      "eo": -28,
+      "offFor": "507,786,160,210|1695,841,240,100|right|left"
+    },
+    {
+      "from": 21,
+      "to": 22,
+      "s": "right",
+      "e": "left",
+      "dashed": false,
+      "so": 0,
+      "eo": 0,
+      "offFor": "2515,265,240,100|2889,275,240,80|right|left"
+    },
+    {
+      "from": 28,
+      "to": 29,
+      "s": "bottom",
+      "e": "top",
+      "dashed": false,
+      "so": 0,
+      "eo": 0,
+      "offFor": "3661,2346,240,100|3661,2576,240,80|bottom|top"
+    },
+    {
+      "from": 29,
+      "to": 30,
+      "s": "right",
+      "e": "left",
+      "dashed": false,
+      "so": 0,
+      "eo": 0,
+      "offFor": "3661,2576,240,80|4023,2276,160,240|right|left"
+    },
+    {
+      "from": 30,
+      "to": 31,
+      "s": "top",
+      "e": "left",
+      "dashed": false,
+      "label": "Bəli",
+      "so": 0,
+      "eo": 0,
+      "offFor": "4023,2276,160,240|4277,265,240,100|top|left"
+    },
+    {
+      "from": 30,
+      "to": 34,
+      "s": "right",
+      "e": "left",
+      "dashed": false,
+      "label": "Xeyr",
+      "so": 0,
+      "eo": 7,
+      "offFor": "4023,2276,160,240|5293,1746,240,80|right|left"
+    },
+    {
+      "from": 36,
+      "to": 37,
+      "s": "right",
+      "e": "left",
+      "dashed": false,
+      "so": 0,
+      "eo": 0,
+      "offFor": "6015,265,240,100|6335,240,160,150|right|left"
+    },
+    {
+      "from": 37,
+      "to": 38,
+      "s": "right",
+      "e": "left",
+      "dashed": false,
+      "label": "Bəli",
+      "so": 0,
+      "eo": 0,
+      "offFor": "6335,240,160,150|6589,265,260,100|right|left"
+    },
+    {
+      "from": 37,
+      "to": 36,
+      "s": "bottom",
+      "e": "bottom",
+      "dashed": false,
+      "label": "Xeyr",
+      "so": 0,
+      "eo": 0,
+      "offFor": "6335,240,160,150|6015,265,240,100|bottom|bottom"
+    }
+  ]
+}

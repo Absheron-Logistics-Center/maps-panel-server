@@ -106,6 +106,8 @@ export function parseModelId(id) {
  * ------------------------------------------------------------------ */
 
 const catalogue = new Map(); // provider -> { at, models }
+/** a key was added / removed on the developer page: list that provider's models again (1.9.19) */
+export function forgetCatalogue(name) { if (name) catalogue.delete(name); else catalogue.clear(); }
 const CATALOGUE_TTL = 15 * 60 * 1000;
 
 const GEMINI_SKIP = /embedding|aqa|tts|image-generation|-image|imagen|veo|live|native-audio|learnlm|gemma|robotics|computer-use|nano-banana/i;
@@ -132,7 +134,7 @@ function versionScore(id) {
 async function listGemini() {
   const key = process.env.GEMINI_API_KEY;
   const data = await fetchJson(
-    `https://generativelanguage.googleapis.com/v1beta/models?pageSize=200&key=${encodeURIComponent(key)}`
+    `${process.env.GEMINI_API_BASE || 'https://generativelanguage.googleapis.com'}/v1beta/models?pageSize=200&key=${encodeURIComponent(key)}`
   );
   return (data.models || [])
     .filter(m => (m.supportedGenerationMethods || []).includes('generateContent'))
@@ -418,6 +420,16 @@ function geminiThinking(model, level) {
   return { thinkingLevel: high ? 'high' : 'low', includeThoughts: true };
 }
 
+// models the provider has shut down: remembered until the server restarts, so every message
+// does not first wait for the same refusal (1.9.15)
+const retired = new Set();
+function markRetired(id) { if (!retired.has(id)) { retired.add(id); console.warn(`[ai] ${id} is no longer available: skipped from now on`); } }
+export const isRetired = id => retired.has(id);
+// models at their request limit rest for a minute: the next message starts with another model (1.9.18)
+const restingUntil = new Map();
+function markResting(id, ms) { restingUntil.set(id, Date.now() + ms); }
+export const isResting = id => (restingUntil.get(id) || 0) > Date.now();
+
 async function callGemini({ system, messages, model, apiKey, thinking, json, onDelta, onThought, signal, noThinking }) {
   const body = {
     systemInstruction: { parts: [{ text: system }] },
@@ -432,7 +444,7 @@ async function callGemini({ system, messages, model, apiKey, thinking, json, onD
     }
   };
   const stream = !!onDelta;
-  const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:` +
+  const url = `${process.env.GEMINI_API_BASE || 'https://generativelanguage.googleapis.com'}/v1beta/models/${encodeURIComponent(model)}:` +
     (stream ? 'streamGenerateContent?alt=sse&' : 'generateContent?') + `key=${encodeURIComponent(apiKey)}`;
 
   const res = await fetch(url, {
@@ -691,16 +703,26 @@ const ATTEMPT_MS = IS_VERCEL ? Math.min(75000, DEADLINE_MS - 5000) : 180000;
  *         onDelta, onThought, onReset, onStatus, signal, failover:true }
  * Returns { text, provider, model, tokensIn, tokensOut, truncated, attempts:[...] }.
  */
-export async function askLLM({ system, messages, model, thinking = 'low', json = true,
+export async function askLLM({ system, messages, model, thinking = 'low', json = true, deadlineMs = null, attemptMs = null,
   onDelta, onThought, onReset, onStatus, signal, failover = true }) {
   const first = parseModelId(model);
   if (!first) {
     throw httpError('AI açarı təyin edilməyib. Server mühitinə GEMINI_API_KEY (və ya GROQ_API_KEY / OPENROUTER_API_KEY) əlavə edin.', 503);
   }
   const needsVision = messages.some(m => m.attachments?.some(a => a.kind === 'image' || a.kind === 'pdf'));
-  const chain = !failover ? [first]
+  let chain = !failover ? [first]
     : first.auto ? await buildAutoChain(needsVision)
     : await buildChain(first, needsVision);
+  // models Google has retired ("no longer available", 404) are skipped from then on (1.9.15);
+  // models at their limit (429) go to the end of the list until they have rested (1.9.18)
+  if (chain.length > 1) {
+    const live = chain.filter(c => !isRetired(`${c.provider}:${c.model}`));
+    if (live.length) chain = live;
+    const awake = chain.filter(c => !isResting(`${c.provider}:${c.model}`));
+    chain = [...awake, ...chain.filter(c => isResting(`${c.provider}:${c.model}`))];
+  }
+  const DEADLINE = deadlineMs || DEADLINE_MS;
+  const ATTEMPT = attemptMs || ATTEMPT_MS;
   const attempts = [];
   const started = Date.now();
 
@@ -710,8 +732,8 @@ export async function askLLM({ system, messages, model, thinking = 'low', json =
     noteRequest(`${provider}:${m}`);
     let emitted = false;
     const delta = onDelta ? t => { emitted = true; onDelta(t); } : undefined;
-    const left = DEADLINE_MS - (Date.now() - started);
-    const timeout = timeoutSignal(Math.max(5000, Math.min(ATTEMPT_MS, left)));
+    const left = DEADLINE - (Date.now() - started);
+    const timeout = timeoutSignal(Math.max(5000, Math.min(ATTEMPT, left)));
     const attemptSignal = signal ? anySignal([signal, timeout]) : timeout;
     try {
       const args = { system, messages, model: m, apiKey, thinking, json, onDelta: delta, onThought, signal: attemptSignal };
@@ -726,11 +748,14 @@ export async function askLLM({ system, messages, model, thinking = 'low', json =
       let e = err;
       usage.errors += 1;
       attempts.push({ provider, model: m, ok: false, error: String(e.message || e).slice(0, 300), status: e.status || null });
+      if (e.status === 404 || /no longer available|is not found for API version|not supported for generateContent|has been (shut ?down|deprecated|retired)/i.test(String(e.message || ''))) markRetired(`${provider}:${m}`);
+      else if (e.status === 429 || /quota|rate.?limit|exhaust/i.test(String(e.message || ''))) markResting(`${provider}:${m}`, 60000);
       if (timeout.aborted && !signal?.aborted) {
         e = Object.assign(new Error(`${m}: cavab gecikdi (timeout)`), { status: 504 });
         attempts[attempts.length - 1].error = e.message;
+        markResting(`${provider}:${m}`, 120000);   // a model that hangs is not the first one next time (1.9.18)
       }
-      const outOfTime = Date.now() - started > DEADLINE_MS - 8000;
+      const outOfTime = Date.now() - started > DEADLINE - (deadlineMs ? 3000 : 8000);
       const last = i === chain.length - 1 || outOfTime;
       // In auto mode anything except the admin pressing "stop" moves on.
       const moveOn = first.auto ? true : retryable(e);

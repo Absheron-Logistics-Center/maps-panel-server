@@ -1,0 +1,1513 @@
+{
+  "id": 181,
+  "title": "Əmək müqaviləsinə xitamın rəsmiləşdirilməsi üzrə iş axını (Yeni)",
+  "subtitle": "İRİD-PRC-001",
+  "width": 8081,
+  "height": 1190,
+  "lanes": [
+    {
+      "id": "lane-1797600537003-0",
+      "label": "Rəsmiləşdirmə üzrə mütəxəssis",
+      "y": 20,
+      "h": 540
+    },
+    {
+      "id": "lane-1797600537003-1",
+      "label": "Mühasibatlıq şöbəsi",
+      "y": 560,
+      "h": 160
+    },
+    {
+      "id": "lane-1797600537003-2",
+      "label": "İRİD rəhbərliyi / səlahiyyətli rəhbər",
+      "y": 720,
+      "h": 150
+    },
+    {
+      "id": "lane-1797600537003-3",
+      "label": "Giriş-çıxış kartları üzrə məsul əməkdaş",
+      "y": 870,
+      "h": 150
+    },
+    {
+      "id": "lane-1797600537003-4",
+      "label": "Təhlükəsizlik şöbəsi / İT şöbəsi",
+      "y": 1020,
+      "h": 150
+    }
+  ],
+  "nodes": [
+    {
+      "id": 1,
+      "type": "pill",
+      "style": "solid",
+      "x": 85,
+      "y": 115,
+      "laneId": "lane-1797600537003-0",
+      "w": 260,
+      "h": 70,
+      "text": "İşçinin xitam müraciətini qəbul edir.",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 2,
+      "type": "rect",
+      "style": "solid",
+      "x": 95,
+      "y": 300,
+      "laneId": "lane-1797600537003-0",
+      "w": 240,
+      "h": 80,
+      "text": "Birbaşa rəhbərin işdən ayrılma barədə məlumatlılığını dəqiqləşdirir.",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 3,
+      "type": "rect",
+      "style": "stroke",
+      "x": 85,
+      "y": 445,
+      "laneId": "lane-1797600537003-0",
+      "w": 260,
+      "h": 70,
+      "text": "1C-də işçinin məzuniyyət və xəstəlik statusunu yoxlayır.",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 4,
+      "type": "rect",
+      "style": "solid",
+      "x": 495,
+      "y": 110,
+      "laneId": "lane-1797600537003-0",
+      "w": 240,
+      "h": 80,
+      "text": "Xitam əsasını, tələb olunan bildirişi və planlaşdırılan tarixi yoxlayır.",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 5,
+      "type": "diamond",
+      "style": "solid",
+      "x": 879,
+      "y": 60,
+      "laneId": "lane-1797600537003-0",
+      "w": 160,
+      "h": 180,
+      "text": "Xitamın rəsmiləşdirilməsi üçün əsas və sənədlər uyğundurmu?",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 6,
+      "type": "pill",
+      "style": "stroke",
+      "x": 829,
+      "y": 305,
+      "laneId": "lane-1797600537003-0",
+      "w": 260,
+      "h": 70,
+      "text": "Uyğunsuzluğu qeyd edir və prosesi saxlayır.",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 7,
+      "type": "rect",
+      "style": "solid",
+      "x": 1221,
+      "y": 115,
+      "laneId": "lane-1797600537003-0",
+      "w": 240,
+      "h": 70,
+      "text": "İşdən ayrılma səbəbini və son iş gününü dəqiqləşdirir.",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 8,
+      "type": "rect",
+      "style": "solid",
+      "x": 1221,
+      "y": 305,
+      "laneId": "lane-1797600537003-0",
+      "w": 240,
+      "h": 70,
+      "text": "Xitam ərizəsini və ya digər sənədi qəbul edir.",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 9,
+      "type": "rect",
+      "style": "stroke",
+      "x": 1211,
+      "y": 445,
+      "laneId": "lane-1797600537003-0",
+      "w": 260,
+      "h": 70,
+      "text": "İşçinin şəxsi işini və əmək kitabçasını əldə edir.",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 10,
+      "type": "rect",
+      "style": "solid",
+      "x": 1621,
+      "y": 115,
+      "laneId": "lane-1797600537003-0",
+      "w": 240,
+      "h": 70,
+      "text": "İşçiyə verilmiş kart və əmlak siyahısını dəqiqləşdirir.",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 11,
+      "type": "rect",
+      "style": "solid",
+      "x": 1621,
+      "y": 305,
+      "laneId": "lane-1797600537003-0",
+      "w": 240,
+      "h": 70,
+      "text": "Giriş-çıxış kartını işçidən təhvil alır.",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 12,
+      "type": "rect",
+      "style": "solid",
+      "x": 1621,
+      "y": 445,
+      "laneId": "lane-1797600537003-0",
+      "w": 240,
+      "h": 70,
+      "text": "İşçinin istifadəsində olan digər şirkət əmlakını təhvil alır.",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 13,
+      "type": "document",
+      "style": "solid",
+      "x": 2021,
+      "y": 105,
+      "laneId": "lane-1797600537003-0",
+      "w": 240,
+      "h": 90,
+      "text": "Təhvil-təslim aktını tərtib edir və imzaladır.",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 14,
+      "type": "rect",
+      "style": "stroke",
+      "x": 2011,
+      "y": 305,
+      "laneId": "lane-1797600537003-0",
+      "w": 260,
+      "h": 70,
+      "text": "Xitam reyestrindəki əmr nümunəsini açır.",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 15,
+      "type": "rect",
+      "style": "solid",
+      "x": 2021,
+      "y": 440,
+      "laneId": "lane-1797600537003-0",
+      "w": 240,
+      "h": 80,
+      "text": "Yeni xitam əmrinin nömrəsini, tarixini və işçi məlumatlarını yazır.",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 16,
+      "type": "rect",
+      "style": "solid",
+      "x": 2431,
+      "y": 115,
+      "laneId": "lane-1797600537003-0",
+      "w": 240,
+      "h": 70,
+      "text": "Əmrdəki xitam maddəsinin uyğunluğunu yoxlayır.",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 17,
+      "type": "rect",
+      "style": "stroke",
+      "x": 2421,
+      "y": 305,
+      "laneId": "lane-1797600537003-0",
+      "w": 260,
+      "h": 70,
+      "text": "1C-də işçinin «İstoriya» bölməsini açır.",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 18,
+      "type": "rect",
+      "style": "stroke",
+      "x": 2421,
+      "y": 445,
+      "laneId": "lane-1797600537003-0",
+      "w": 260,
+      "h": 70,
+      "text": "1C-də «Sozdat → Uvolnenie» əməliyyatını seçir.",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 19,
+      "type": "rect",
+      "style": "stroke",
+      "x": 2831,
+      "y": 115,
+      "laneId": "lane-1797600537003-0",
+      "w": 260,
+      "h": 70,
+      "text": "1C-də ərizə və xitam tarixlərini qeyd edir.",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 20,
+      "type": "rect",
+      "style": "stroke",
+      "x": 2831,
+      "y": 305,
+      "laneId": "lane-1797600537003-0",
+      "w": 260,
+      "h": 70,
+      "text": "İstifadə edilməmiş məzuniyyət günlərini yoxlayır.",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 21,
+      "type": "rect",
+      "style": "stroke",
+      "x": 2831,
+      "y": 445,
+      "laneId": "lane-1797600537003-0",
+      "w": 260,
+      "h": 70,
+      "text": "1C-də «İşdən azad olma haqqında» əmr mətnini seçir.",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 22,
+      "type": "rect",
+      "style": "stroke",
+      "x": 3241,
+      "y": 115,
+      "laneId": "lane-1797600537003-0",
+      "w": 260,
+      "h": 70,
+      "text": "1C-də yekun hesablaşmanı hesabladır.",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 23,
+      "type": "rect",
+      "style": "stroke",
+      "x": 3241,
+      "y": 305,
+      "laneId": "lane-1797600537003-0",
+      "w": 260,
+      "h": 70,
+      "text": "1C-də xitam məlumatlarını yadda saxlayır.",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 24,
+      "type": "rect",
+      "style": "stroke",
+      "x": 3241,
+      "y": 445,
+      "laneId": "lane-1797600537003-0",
+      "w": 260,
+      "h": 70,
+      "text": "1C-də badge sahəsini «Xitam» kimi qeyd edir.",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 25,
+      "type": "rect",
+      "style": "stroke",
+      "x": 3651,
+      "y": 115,
+      "laneId": "lane-1797600537003-0",
+      "w": 260,
+      "h": 70,
+      "text": "1C-də davamiyyət cədvəlini (tabeli) yeniləyir.",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 26,
+      "type": "rect",
+      "style": "stroke",
+      "x": 3651,
+      "y": 305,
+      "laneId": "lane-1797600537003-0",
+      "w": 260,
+      "h": 70,
+      "text": "ƏMAS-da qüvvədə olan əmək müqavilələri reyestrini açır.",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 27,
+      "type": "rect",
+      "style": "stroke",
+      "x": 3651,
+      "y": 445,
+      "laneId": "lane-1797600537003-0",
+      "w": 260,
+      "h": 70,
+      "text": "İşçini seçib «Xitam əmri yarat» əməliyyatını açır.",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 28,
+      "type": "rect",
+      "style": "stroke",
+      "x": 4047,
+      "y": 115,
+      "laneId": "lane-1797600537003-0",
+      "w": 260,
+      "h": 70,
+      "text": "Xitam əsasını və əmr məlumatlarını sistemə daxil edir.",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 29,
+      "type": "rect",
+      "style": "stroke",
+      "x": 4047,
+      "y": 305,
+      "laneId": "lane-1797600537003-0",
+      "w": 260,
+      "h": 70,
+      "text": "Əmri ƏMAS-da qeydiyyata alır və e-imza ilə təsdiqləyir.",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 30,
+      "type": "diamond",
+      "style": "solid",
+      "x": 4479,
+      "y": 60,
+      "laneId": "lane-1797600537003-0",
+      "w": 160,
+      "h": 180,
+      "text": "ƏMAS-da xitamın təsdiqi tamamlanıbmı?",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 31,
+      "type": "pill",
+      "style": "stroke",
+      "x": 4429,
+      "y": 305,
+      "laneId": "lane-1797600537003-0",
+      "w": 260,
+      "h": 70,
+      "text": "Təsdiq gözlənilir (proses dayandırılır).",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 32,
+      "type": "document",
+      "style": "stroke",
+      "x": 4811,
+      "y": 105,
+      "laneId": "lane-1797600537003-0",
+      "w": 260,
+      "h": 90,
+      "text": "Təsdiqlənmiş əmri ƏMAS-dan PDF kimi saxlayır.",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 33,
+      "type": "rect",
+      "style": "solid",
+      "x": 4821,
+      "y": 305,
+      "laneId": "lane-1797600537003-0",
+      "w": 240,
+      "h": 70,
+      "text": "ƏMAS əmrini e-poçtla Maliyyəyə göndərir.",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 34,
+      "type": "rect",
+      "style": "solid",
+      "x": 4821,
+      "y": 600,
+      "laneId": "lane-1797600537003-1",
+      "w": 240,
+      "h": 80,
+      "text": "Son haqq-hesabı və məzuniyyət ödənişini rəsmiləşdirir.",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 35,
+      "type": "rect",
+      "style": "solid",
+      "x": 5221,
+      "y": 115,
+      "laneId": "lane-1797600537003-0",
+      "w": 240,
+      "h": 70,
+      "text": "Xitam əmrini və sistem çıxarışını çap edir.",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 36,
+      "type": "rect",
+      "style": "solid",
+      "x": 5221,
+      "y": 305,
+      "laneId": "lane-1797600537003-0",
+      "w": 240,
+      "h": 70,
+      "text": "Sənəd dəstini (ərizə, 1C çıxarışı) hazırlayır.",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 37,
+      "type": "rect",
+      "style": "solid",
+      "x": 5221,
+      "y": 760,
+      "laneId": "lane-1797600537003-2",
+      "w": 240,
+      "h": 70,
+      "text": "Kağız sənəd dəstini imzalayır.",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 38,
+      "type": "rect",
+      "style": "solid",
+      "x": 5611,
+      "y": 115,
+      "laneId": "lane-1797600537003-0",
+      "w": 240,
+      "h": 70,
+      "text": "Əmək kitabçasına qeyd yazır, təsdiqləyir və möhürləyir.",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 39,
+      "type": "rect",
+      "style": "solid",
+      "x": 5611,
+      "y": 305,
+      "laneId": "lane-1797600537003-0",
+      "w": 240,
+      "h": 70,
+      "text": "Əmək kitabçasının təhvil vərəqində işçinin imzasını alır.",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 40,
+      "type": "rect",
+      "style": "solid",
+      "x": 5611,
+      "y": 445,
+      "laneId": "lane-1797600537003-0",
+      "w": 240,
+      "h": 70,
+      "text": "Əmək kitabçası jurnalında təhvil tarixini qeyd edir.",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 41,
+      "type": "rect",
+      "style": "solid",
+      "x": 6001,
+      "y": 115,
+      "laneId": "lane-1797600537003-0",
+      "w": 240,
+      "h": 70,
+      "text": "Əmək kitabçasını işçiyə təhvil verir.",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 42,
+      "type": "rect",
+      "style": "solid",
+      "x": 6001,
+      "y": 305,
+      "laneId": "lane-1797600537003-0",
+      "w": 240,
+      "h": 70,
+      "text": "Xitam çıxarışını şəxsi işə əlavə edir.",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 43,
+      "type": "rect",
+      "style": "solid",
+      "x": 6001,
+      "y": 910,
+      "laneId": "lane-1797600537003-3",
+      "w": 240,
+      "h": 70,
+      "text": "Giriş-çıxış kartını və təhvil-təslim aktını qəbul edir.",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 44,
+      "type": "rect",
+      "style": "solid",
+      "x": 6363,
+      "y": 760,
+      "laneId": "lane-1797600537003-2",
+      "w": 240,
+      "h": 70,
+      "text": "Digər təhvil verilmiş vasitələr üzrə məlumatı qəbul edir.",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 45,
+      "type": "rect",
+      "style": "solid",
+      "x": 6697,
+      "y": 1060,
+      "laneId": "lane-1797600537003-4",
+      "w": 240,
+      "h": 70,
+      "text": "Fiziki və sistem girişlərini bağlayır.",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 46,
+      "type": "rect",
+      "style": "solid",
+      "x": 7059,
+      "y": 115,
+      "laneId": "lane-1797600537003-0",
+      "w": 240,
+      "h": 70,
+      "text": "Şəxsi işi xitam qovluğuna yerləşdirir.",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 47,
+      "type": "rect",
+      "style": "solid",
+      "x": 7059,
+      "y": 305,
+      "laneId": "lane-1797600537003-0",
+      "w": 240,
+      "h": 70,
+      "text": "İşçinin xitam məlumatlarını xitam reyestrinə daxil edir.",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 48,
+      "type": "rect",
+      "style": "solid",
+      "x": 7059,
+      "y": 445,
+      "laneId": "lane-1797600537003-0",
+      "w": 240,
+      "h": 70,
+      "text": "İmzalanmış sənədləri skan edib serverə yerləşdirir.",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 49,
+      "type": "rect",
+      "style": "solid",
+      "x": 7421,
+      "y": 115,
+      "laneId": "lane-1797600537003-0",
+      "w": 240,
+      "h": 70,
+      "text": "Skan edilmiş əmri xitam əmrləri qovluğuna əlavə edir.",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 50,
+      "type": "pill",
+      "style": "solid",
+      "x": 7741,
+      "y": 115,
+      "laneId": "lane-1797600537003-0",
+      "w": 260,
+      "h": 70,
+      "text": "Yekun uyğunluğu yoxlayır və prosesi tamamlayır.",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    }
+  ],
+  "edges": [
+    {
+      "from": 1,
+      "to": 2,
+      "s": "bottom",
+      "e": "top",
+      "dashed": false,
+      "so": 0,
+      "eo": 0,
+      "offFor": "85,115,260,70|95,300,240,80|bottom|top"
+    },
+    {
+      "from": 2,
+      "to": 3,
+      "s": "bottom",
+      "e": "top",
+      "dashed": false,
+      "so": 0,
+      "eo": 0,
+      "offFor": "95,300,240,80|85,445,260,70|bottom|top"
+    },
+    {
+      "from": 3,
+      "to": 4,
+      "s": "right",
+      "e": "left",
+      "dashed": false,
+      "so": 0,
+      "eo": 0,
+      "offFor": "85,445,260,70|495,110,240,80|right|left",
+      "via": [
+        {
+          "x": 420,
+          "y": 480
+        },
+        {
+          "x": 420,
+          "y": 150
+        }
+      ],
+      "viaFor": "85,445,260,70|495,110,240,80|right|left"
+    },
+    {
+      "from": 4,
+      "to": 5,
+      "s": "right",
+      "e": "left",
+      "dashed": false,
+      "so": 0,
+      "eo": 0,
+      "offFor": "495,110,240,80|879,60,160,180|right|left"
+    },
+    {
+      "from": 5,
+      "to": 7,
+      "s": "right",
+      "e": "left",
+      "dashed": false,
+      "label": "Bəli",
+      "so": 0,
+      "eo": 0,
+      "offFor": "879,60,160,180|1221,115,240,70|right|left"
+    },
+    {
+      "from": 5,
+      "to": 6,
+      "s": "bottom",
+      "e": "top",
+      "dashed": false,
+      "label": "Xeyr",
+      "so": 0,
+      "eo": 0,
+      "offFor": "879,60,160,180|829,305,260,70|bottom|top"
+    },
+    {
+      "from": 7,
+      "to": 8,
+      "s": "bottom",
+      "e": "top",
+      "dashed": false,
+      "so": 0,
+      "eo": 0,
+      "offFor": "1221,115,240,70|1221,305,240,70|bottom|top"
+    },
+    {
+      "from": 8,
+      "to": 9,
+      "s": "bottom",
+      "e": "top",
+      "dashed": false,
+      "so": 0,
+      "eo": 0,
+      "offFor": "1221,305,240,70|1211,445,260,70|bottom|top"
+    },
+    {
+      "from": 9,
+      "to": 10,
+      "s": "right",
+      "e": "left",
+      "dashed": false,
+      "so": 0,
+      "eo": 0,
+      "offFor": "1211,445,260,70|1621,115,240,70|right|left",
+      "via": [
+        {
+          "x": 1546,
+          "y": 480
+        },
+        {
+          "x": 1546,
+          "y": 150
+        }
+      ],
+      "viaFor": "1211,445,260,70|1621,115,240,70|right|left"
+    },
+    {
+      "from": 10,
+      "to": 11,
+      "s": "bottom",
+      "e": "top",
+      "dashed": false,
+      "so": 0,
+      "eo": 0,
+      "offFor": "1621,115,240,70|1621,305,240,70|bottom|top"
+    },
+    {
+      "from": 11,
+      "to": 12,
+      "s": "bottom",
+      "e": "top",
+      "dashed": false,
+      "so": 0,
+      "eo": 0,
+      "offFor": "1621,305,240,70|1621,445,240,70|bottom|top"
+    },
+    {
+      "from": 12,
+      "to": 13,
+      "s": "right",
+      "e": "left",
+      "dashed": false,
+      "so": 0,
+      "eo": 0,
+      "offFor": "1621,445,240,70|2021,105,240,90|right|left",
+      "via": [
+        {
+          "x": 1936,
+          "y": 480
+        },
+        {
+          "x": 1936,
+          "y": 150
+        }
+      ],
+      "viaFor": "1621,445,240,70|2021,105,240,90|right|left"
+    },
+    {
+      "from": 13,
+      "to": 14,
+      "s": "bottom",
+      "e": "top",
+      "dashed": false,
+      "so": 0,
+      "eo": 0,
+      "offFor": "2021,105,240,90|2011,305,260,70|bottom|top"
+    },
+    {
+      "from": 14,
+      "to": 15,
+      "s": "bottom",
+      "e": "top",
+      "dashed": false,
+      "so": 0,
+      "eo": 0,
+      "offFor": "2011,305,260,70|2021,440,240,80|bottom|top"
+    },
+    {
+      "from": 15,
+      "to": 16,
+      "s": "right",
+      "e": "left",
+      "dashed": false,
+      "so": 0,
+      "eo": 0,
+      "offFor": "2021,440,240,80|2431,115,240,70|right|left",
+      "via": [
+        {
+          "x": 2346,
+          "y": 480
+        },
+        {
+          "x": 2346,
+          "y": 150
+        }
+      ],
+      "viaFor": "2021,440,240,80|2431,115,240,70|right|left"
+    },
+    {
+      "from": 16,
+      "to": 17,
+      "s": "bottom",
+      "e": "top",
+      "dashed": false,
+      "so": 0,
+      "eo": 0,
+      "offFor": "2431,115,240,70|2421,305,260,70|bottom|top"
+    },
+    {
+      "from": 17,
+      "to": 18,
+      "s": "bottom",
+      "e": "top",
+      "dashed": false,
+      "so": 0,
+      "eo": 0,
+      "offFor": "2421,305,260,70|2421,445,260,70|bottom|top"
+    },
+    {
+      "from": 18,
+      "to": 19,
+      "s": "right",
+      "e": "left",
+      "dashed": false,
+      "so": 0,
+      "eo": 0,
+      "offFor": "2421,445,260,70|2831,115,260,70|right|left",
+      "via": [
+        {
+          "x": 2756,
+          "y": 480
+        },
+        {
+          "x": 2756,
+          "y": 150
+        }
+      ],
+      "viaFor": "2421,445,260,70|2831,115,260,70|right|left"
+    },
+    {
+      "from": 19,
+      "to": 20,
+      "s": "bottom",
+      "e": "top",
+      "dashed": false,
+      "so": 0,
+      "eo": 0,
+      "offFor": "2831,115,260,70|2831,305,260,70|bottom|top"
+    },
+    {
+      "from": 20,
+      "to": 21,
+      "s": "bottom",
+      "e": "top",
+      "dashed": false,
+      "so": 0,
+      "eo": 0,
+      "offFor": "2831,305,260,70|2831,445,260,70|bottom|top"
+    },
+    {
+      "from": 21,
+      "to": 22,
+      "s": "right",
+      "e": "left",
+      "dashed": false,
+      "so": 0,
+      "eo": 0,
+      "offFor": "2831,445,260,70|3241,115,260,70|right|left",
+      "via": [
+        {
+          "x": 3166,
+          "y": 480
+        },
+        {
+          "x": 3166,
+          "y": 150
+        }
+      ],
+      "viaFor": "2831,445,260,70|3241,115,260,70|right|left"
+    },
+    {
+      "from": 22,
+      "to": 23,
+      "s": "bottom",
+      "e": "top",
+      "dashed": false,
+      "so": 0,
+      "eo": 0,
+      "offFor": "3241,115,260,70|3241,305,260,70|bottom|top"
+    },
+    {
+      "from": 23,
+      "to": 24,
+      "s": "bottom",
+      "e": "top",
+      "dashed": false,
+      "so": 0,
+      "eo": 0,
+      "offFor": "3241,305,260,70|3241,445,260,70|bottom|top"
+    },
+    {
+      "from": 24,
+      "to": 25,
+      "s": "right",
+      "e": "left",
+      "dashed": false,
+      "so": 0,
+      "eo": 0,
+      "offFor": "3241,445,260,70|3651,115,260,70|right|left",
+      "via": [
+        {
+          "x": 3576,
+          "y": 480
+        },
+        {
+          "x": 3576,
+          "y": 150
+        }
+      ],
+      "viaFor": "3241,445,260,70|3651,115,260,70|right|left"
+    },
+    {
+      "from": 25,
+      "to": 26,
+      "s": "bottom",
+      "e": "top",
+      "dashed": false,
+      "so": 0,
+      "eo": 0,
+      "offFor": "3651,115,260,70|3651,305,260,70|bottom|top"
+    },
+    {
+      "from": 26,
+      "to": 27,
+      "s": "bottom",
+      "e": "top",
+      "dashed": false,
+      "so": 0,
+      "eo": 0,
+      "offFor": "3651,305,260,70|3651,445,260,70|bottom|top"
+    },
+    {
+      "from": 27,
+      "to": 28,
+      "s": "right",
+      "e": "left",
+      "dashed": false,
+      "so": 0,
+      "eo": 0,
+      "offFor": "3651,445,260,70|4047,115,260,70|right|left",
+      "via": [
+        {
+          "x": 3979,
+          "y": 480
+        },
+        {
+          "x": 3979,
+          "y": 150
+        }
+      ],
+      "viaFor": "3651,445,260,70|4047,115,260,70|right|left"
+    },
+    {
+      "from": 28,
+      "to": 29,
+      "s": "bottom",
+      "e": "top",
+      "dashed": false,
+      "so": 0,
+      "eo": 0,
+      "offFor": "4047,115,260,70|4047,305,260,70|bottom|top"
+    },
+    {
+      "from": 29,
+      "to": 30,
+      "s": "right",
+      "e": "left",
+      "dashed": false,
+      "so": 0,
+      "eo": 0,
+      "offFor": "4047,305,260,70|4479,60,160,180|right|left",
+      "via": [
+        {
+          "x": 4368,
+          "y": 340
+        },
+        {
+          "x": 4368,
+          "y": 150
+        }
+      ],
+      "viaFor": "4047,305,260,70|4479,60,160,180|right|left"
+    },
+    {
+      "from": 30,
+      "to": 32,
+      "s": "right",
+      "e": "left",
+      "dashed": false,
+      "label": "Bəli",
+      "so": 0,
+      "eo": 0,
+      "offFor": "4479,60,160,180|4811,105,260,90|right|left"
+    },
+    {
+      "from": 30,
+      "to": 31,
+      "s": "bottom",
+      "e": "top",
+      "dashed": false,
+      "label": "Xeyr",
+      "so": 0,
+      "eo": 0,
+      "offFor": "4479,60,160,180|4429,305,260,70|bottom|top"
+    },
+    {
+      "from": 32,
+      "to": 33,
+      "s": "bottom",
+      "e": "top",
+      "dashed": false,
+      "so": 0,
+      "eo": 0,
+      "offFor": "4811,105,260,90|4821,305,240,70|bottom|top"
+    },
+    {
+      "from": 33,
+      "to": 34,
+      "s": "bottom",
+      "e": "top",
+      "dashed": false,
+      "so": 0,
+      "eo": 0,
+      "offFor": "4821,305,240,70|4821,600,240,80|bottom|top"
+    },
+    {
+      "from": 34,
+      "to": 35,
+      "s": "right",
+      "e": "left",
+      "dashed": false,
+      "so": 0,
+      "eo": 0,
+      "offFor": "4821,600,240,80|5221,115,240,70|right|left",
+      "via": [
+        {
+          "x": 5146,
+          "y": 640
+        },
+        {
+          "x": 5146,
+          "y": 150
+        }
+      ],
+      "viaFor": "4821,600,240,80|5221,115,240,70|right|left"
+    },
+    {
+      "from": 35,
+      "to": 36,
+      "s": "bottom",
+      "e": "top",
+      "dashed": false,
+      "so": 0,
+      "eo": 0,
+      "offFor": "5221,115,240,70|5221,305,240,70|bottom|top"
+    },
+    {
+      "from": 36,
+      "to": 37,
+      "s": "bottom",
+      "e": "top",
+      "dashed": false,
+      "so": 0,
+      "eo": 0,
+      "offFor": "5221,305,240,70|5221,760,240,70|bottom|top"
+    },
+    {
+      "from": 37,
+      "to": 38,
+      "s": "right",
+      "e": "left",
+      "dashed": false,
+      "so": 0,
+      "eo": 0,
+      "offFor": "5221,760,240,70|5611,115,240,70|right|left",
+      "via": [
+        {
+          "x": 5536,
+          "y": 795
+        },
+        {
+          "x": 5536,
+          "y": 150
+        }
+      ],
+      "viaFor": "5221,760,240,70|5611,115,240,70|right|left"
+    },
+    {
+      "from": 38,
+      "to": 39,
+      "s": "bottom",
+      "e": "top",
+      "dashed": false,
+      "so": 0,
+      "eo": 0,
+      "offFor": "5611,115,240,70|5611,305,240,70|bottom|top"
+    },
+    {
+      "from": 39,
+      "to": 40,
+      "s": "bottom",
+      "e": "top",
+      "dashed": false,
+      "so": 0,
+      "eo": 0,
+      "offFor": "5611,305,240,70|5611,445,240,70|bottom|top"
+    },
+    {
+      "from": 40,
+      "to": 41,
+      "s": "right",
+      "e": "left",
+      "dashed": false,
+      "so": 0,
+      "eo": 0,
+      "offFor": "5611,445,240,70|6001,115,240,70|right|left",
+      "via": [
+        {
+          "x": 5926,
+          "y": 480
+        },
+        {
+          "x": 5926,
+          "y": 150
+        }
+      ],
+      "viaFor": "5611,445,240,70|6001,115,240,70|right|left"
+    },
+    {
+      "from": 41,
+      "to": 42,
+      "s": "bottom",
+      "e": "top",
+      "dashed": false,
+      "so": 0,
+      "eo": 0,
+      "offFor": "6001,115,240,70|6001,305,240,70|bottom|top"
+    },
+    {
+      "from": 42,
+      "to": 43,
+      "s": "bottom",
+      "e": "top",
+      "dashed": false,
+      "so": 0,
+      "eo": 0,
+      "offFor": "6001,305,240,70|6001,910,240,70|bottom|top"
+    },
+    {
+      "from": 43,
+      "to": 44,
+      "s": "right",
+      "e": "left",
+      "dashed": false,
+      "so": 0,
+      "eo": 0,
+      "offFor": "6001,910,240,70|6363,760,240,70|right|left",
+      "via": [
+        {
+          "x": 6302,
+          "y": 945
+        },
+        {
+          "x": 6302,
+          "y": 795
+        }
+      ],
+      "viaFor": "6001,910,240,70|6363,760,240,70|right|left"
+    },
+    {
+      "from": 44,
+      "to": 45,
+      "s": "right",
+      "e": "left",
+      "dashed": false,
+      "so": 0,
+      "eo": 0,
+      "offFor": "6363,760,240,70|6697,1060,240,70|right|left",
+      "via": [
+        {
+          "x": 6650,
+          "y": 795
+        },
+        {
+          "x": 6650,
+          "y": 1095
+        }
+      ],
+      "viaFor": "6363,760,240,70|6697,1060,240,70|right|left"
+    },
+    {
+      "from": 45,
+      "to": 46,
+      "s": "right",
+      "e": "left",
+      "dashed": false,
+      "so": 0,
+      "eo": 0,
+      "offFor": "6697,1060,240,70|7059,115,240,70|right|left",
+      "via": [
+        {
+          "x": 6998,
+          "y": 1095
+        },
+        {
+          "x": 6998,
+          "y": 150
+        }
+      ],
+      "viaFor": "6697,1060,240,70|7059,115,240,70|right|left"
+    },
+    {
+      "from": 46,
+      "to": 47,
+      "s": "bottom",
+      "e": "top",
+      "dashed": false,
+      "so": 0,
+      "eo": 0,
+      "offFor": "7059,115,240,70|7059,305,240,70|bottom|top"
+    },
+    {
+      "from": 47,
+      "to": 48,
+      "s": "bottom",
+      "e": "top",
+      "dashed": false,
+      "so": 0,
+      "eo": 0,
+      "offFor": "7059,305,240,70|7059,445,240,70|bottom|top"
+    },
+    {
+      "from": 48,
+      "to": 49,
+      "s": "right",
+      "e": "left",
+      "dashed": false,
+      "so": 0,
+      "eo": 0,
+      "offFor": "7059,445,240,70|7421,115,240,70|right|left",
+      "via": [
+        {
+          "x": 7360,
+          "y": 480
+        },
+        {
+          "x": 7360,
+          "y": 150
+        }
+      ],
+      "viaFor": "7059,445,240,70|7421,115,240,70|right|left"
+    },
+    {
+      "from": 49,
+      "to": 50,
+      "s": "right",
+      "e": "left",
+      "dashed": false,
+      "so": 0,
+      "eo": 0,
+      "offFor": "7421,115,240,70|7741,115,260,70|right|left"
+    }
+  ]
+}

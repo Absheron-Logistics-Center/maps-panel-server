@@ -1,9 +1,9 @@
 {
   "date": "2026-12-18",
   "username": "kenan",
-  "minutes": 6,
+  "minutes": 27,
   "pages": {
-    "diagrams": 5,
+    "diagrams": 26,
     "hub": 1
   },
   "sessions": [
@@ -18,6 +18,14 @@
     {
       "start": "2026-12-18T06:40:00.540Z",
       "end": "2026-12-18T06:42:52.570Z"
+    },
+    {
+      "start": "2026-12-18T13:16:47.866Z",
+      "end": "2026-12-18T13:36:39.877Z"
+    },
+    {
+      "start": "2026-12-18T13:42:39.866Z",
+      "end": "2026-12-18T13:45:39.879Z"
     }
   ],
   "events": [
@@ -62,9 +70,27 @@
       "type": "close",
       "ip": "172.25.51.230",
       "device": "Chrome, Windows"
+    },
+    {
+      "t": "2026-12-18T13:17:39.234Z",
+      "type": "login",
+      "ip": "172.25.51.230",
+      "device": "Chrome, Windows"
+    },
+    {
+      "t": "2026-12-18T13:17:40.461Z",
+      "type": "open",
+      "ip": "172.25.51.230",
+      "device": "Chrome, Windows"
+    },
+    {
+      "t": "2026-12-18T13:47:52.329Z",
+      "type": "close",
+      "ip": "172.25.51.230",
+      "device": "Chrome, Windows"
     }
   ],
-  "lastMinute": 29959602,
+  "lastMinute": 29960025,
   "name": "Kenan Musali",
   "role": "admin"
 }

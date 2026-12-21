@@ -10,9 +10,10 @@ import { createPortal } from 'react-dom';
 import {
   X, UploadCloud, Check, Loader2, AlertTriangle, RotateCcw, ChevronDown, FileCode2,
   MonitorCog, Server, PackageCheck, CircleDot, History, RefreshCw, Sparkles, Bell, Send,
-  GitCommitHorizontal, ExternalLink, FlaskConical, ListChecks, Eye
+  GitCommitHorizontal, ExternalLink, FlaskConical, ListChecks, Eye, AudioLines
 } from 'lucide-react';
 import { systemApi } from '../api/systemClient.js';
+import AiFeaturesSection from './aiFeatures/AiFeaturesSection.jsx';
 
 function fmtDate(s) {
   if (!s) return '';
@@ -340,6 +341,8 @@ export default function UpdateCenter({ initial, onClose }) {
           </div>
         )}
         <GithubSection />
+        <VoiceKeySection />
+        <AiFeaturesSection />
         {(info.history || []).length > 0 && (
           <div className="upd-section">
             <h4 className="upd-h"><History size={14} /> Tarixçə</h4>
@@ -507,6 +510,146 @@ function GithubSection() {
             </p>
           )}
           {gh.lastError && !gh.running && <p className="upd-note bad"><AlertTriangle size={14} /> {gh.lastError.error}</p>}
+        </div>
+      )}
+      {err && <p className="upd-note bad"><AlertTriangle size={14} /> {err}</p>}
+    </div>
+  );
+}
+
+/* ElevenLabs: the key for Gemini's spoken answers (voice chat). Kept only on this server
+   (.mp-secrets/), never shown again: only its last 4 characters. backend/services/aiVoice.js */
+function VoiceKeySection() {
+  const [v, setV] = useState(null);
+  const [edit, setEdit] = useState(false);
+  const [form, setForm] = useState({ key: '', voiceId: '' });
+  const [err, setErr] = useState('');
+  const [saving, setSaving] = useState(false);
+  const [groqEdit, setGroqEdit] = useState(false);
+  const [groqForm, setGroqForm] = useState('');
+
+  async function load(fresh) {
+    try { setV(await systemApi.voice(fresh)); } catch (e) { setErr(e.message); }
+  }
+  async function saveGroq(body) {
+    setSaving(true); setErr('');
+    try { setV(await systemApi.voiceConfig(body)); setGroqEdit(false); setGroqForm(''); }
+    catch (e) { setErr(e.message); }
+    finally { setSaving(false); }
+  }
+  useEffect(() => { load(); }, []);
+  if (!v) return null;
+  const showForm = edit || !v.hasKey;
+
+  async function save(extra = {}) {
+    setSaving(true); setErr('');
+    try {
+      const body = { ...extra };
+      if (form.key.trim()) body.key = form.key.trim();
+      if (form.voiceId.trim() !== (v.voiceId === v.voiceDefault ? '' : v.voiceId)) body.voiceId = form.voiceId.trim();
+      setV(await systemApi.voiceConfig(body));
+      setEdit(false); setForm({ key: '', voiceId: '' });
+    } catch (e) { setErr(e.message); }
+    finally { setSaving(false); }
+  }
+
+  async function downloadCert() {
+    try {
+      const blob = await systemApi.tlsCert();
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url; a.download = 'map-panel.crt'; a.click();
+      setTimeout(() => URL.revokeObjectURL(url), 2000);
+    } catch (e) { setErr(e.message); }
+  }
+
+  const u = v.usage;
+  const left = u && u.limit != null && u.used != null ? Math.max(0, u.limit - u.used) : null;
+  return (
+    <div className="upd-section gh-section">
+      <h4 className="upd-h"><AudioLines size={14} /> Gemini səsi (ElevenLabs, Groq)</h4>
+      {showForm ? (
+        <div className="gh-form">
+          <p className="upd-muted">Səsli söhbətdə Gemini cavabları bu açarla səslə deyir. Açar yalnız bu serverdə saxlanılır, yenidən göstərilmir, yeniləmə paketinə və GitHub-a düşmür.</p>
+          <label><span>Açar</span>
+            <input type="password" autoComplete="off" value={form.key} placeholder={v.hasKey ? `Saxlanılıb (…${v.last4}), dəyişmək üçün yenisini yazın` : 'sk_...'}
+              onChange={e => setForm(f => ({ ...f, key: e.target.value }))} />
+          </label>
+          <label><span>Səs ID</span>
+            <input value={form.voiceId} placeholder={`İstəyə görə (indiki: ${v.voiceId})`} onChange={e => setForm(f => ({ ...f, voiceId: e.target.value }))} />
+          </label>
+          <p className="upd-muted gh-hint">Açar: elevenlabs.io, Developers, API Keys, Create Key. "Text to Speech" icazəsi kifayətdir; "User: Read" də versəniz, aşağıda qalan limit görünür.</p>
+          <div className="gh-row">
+            {v.hasKey && <button type="button" className="upd-btn ghost" onClick={() => { setEdit(false); setErr(''); setForm({ key: '', voiceId: '' }); }}>Ləğv et</button>}
+            <button type="button" className="upd-btn primary" disabled={saving || (!v.hasKey && !form.key.trim())} onClick={() => save()}>
+              {saving ? <Loader2 size={14} className="upd-spin" /> : <Check size={14} />} Yadda saxla
+            </button>
+          </div>
+        </div>
+      ) : (
+        <div className="gh-ready">
+          <div className="gh-repo">
+            <b>Açar: …{v.last4}</b>
+            <span className="upd-tag">{v.from === 'env' ? '.env faylından' : 'paneldə'}</span>
+            <button type="button" className="gh-link" onClick={() => { setEdit(true); setForm({ key: '', voiceId: v.voiceId === v.voiceDefault ? '' : v.voiceId }); }}>Dəyiş</button>
+            {v.from === 'panel' && <button type="button" className="gh-link" onClick={() => { if (window.confirm('ElevenLabs açarı silinsin? Gemini cavabları yalnız yazı ilə olacaq.')) save({ remove: true }); }}>Sil</button>}
+          </div>
+          {u?.bad && <p className="upd-note bad"><AlertTriangle size={14} /> ElevenLabs bu açarı qəbul etmir: yenisini yazın.</p>}
+          {u?.error && <p className="upd-muted gh-last">{u.error}</p>}
+          {u?.noRead && <p className="upd-muted gh-last">Açar işləyir. Qalan limiti görmək üçün açara "User: Read" icazəsi verin.</p>}
+          {left != null && (
+            <p className="upd-muted gh-last">
+              Bu ay: {u.used.toLocaleString('az')} / {u.limit.toLocaleString('az')} simvol işlənib, {left.toLocaleString('az')} qalıb
+              {u.resetAt ? `, ${fmtDate(u.resetAt)} yenilənir` : ''}.{' '}
+              <button type="button" className="gh-link" onClick={() => load(true)}>Yenilə</button>
+            </p>
+          )}
+          {!v.hear && <p className="upd-note bad"><AlertTriangle size={14} /> Səsin tanınması üçün aşağıda Groq açarı və ya serverdə GEMINI_API_KEY lazımdır.</p>}
+        </div>
+      )}
+      {/* 1.9.19: Groq Whisper writes the admin's speech down first (free); Gemini is the backup */}
+      {v.groq && (
+        <div className="gh-groq">
+          <h5 className="upd-h sub">Səsi mətnə çevirmək (Groq Whisper, pulsuz)</h5>
+          {(groqEdit || !v.groq.hasKey) ? (
+            <div className="gh-form">
+              <p className="upd-muted">Danışdığınızı Groq-un Whisper modeli yazır (Azərbaycan dilini bilir, sürətlidir, Gemini limitinə toxunmur). Groq olmasa və ya məşğul olsa, Gemini yazır.</p>
+              <label><span>Açar</span>
+                <input type="password" autoComplete="off" value={groqForm}
+                  placeholder={v.groq.hasKey ? `Saxlanılıb (…${v.groq.last4}), dəyişmək üçün yenisini yazın` : 'gsk_...'}
+                  onChange={e => setGroqForm(e.target.value)} />
+              </label>
+              <p className="upd-muted gh-hint">Açar: console.groq.com, qeydiyyat (kart lazım deyil), API Keys, Create API Key.</p>
+              <div className="gh-row">
+                {v.groq.hasKey && <button type="button" className="upd-btn ghost" onClick={() => { setGroqEdit(false); setGroqForm(''); setErr(''); }}>Ləğv et</button>}
+                <button type="button" className="upd-btn primary" disabled={saving || !groqForm.trim()} onClick={() => saveGroq({ groqKey: groqForm.trim() })}>
+                  {saving ? <Loader2 size={14} className="upd-spin" /> : <Check size={14} />} Yadda saxla
+                </button>
+              </div>
+            </div>
+          ) : (
+            <div className="gh-repo">
+              <b>Açar: …{v.groq.last4}</b>
+              <span className="upd-tag">{v.groq.from === 'env' ? '.env faylından' : 'paneldə'}</span>
+              <span className="upd-muted">{v.groq.model}</span>
+              <button type="button" className="gh-link" onClick={() => { setGroqEdit(true); setGroqForm(''); }}>Dəyiş</button>
+              {v.groq.from === 'panel' && <button type="button" className="gh-link" onClick={() => { if (window.confirm('Groq açarı silinsin? Səsi yenə Gemini yazacaq.')) saveGroq({ groqRemove: true }); }}>Sil</button>}
+            </div>
+          )}
+        </div>
+      )}
+      {v.https && (
+        <div className="gh-https">
+          {v.https.running ? (
+            <p className="upd-muted gh-last">
+              Mikrofon yalnız https ünvanında işləyir:{' '}
+              <a href={`https://${window.location.hostname}:${v.https.port}${window.location.pathname}`}>https://{window.location.hostname}:{v.https.port}</a>.{' '}
+              {v.https.selfMade && <>Brauzer xəbərdarlığı olmasın deyə sertifikatı kompüterlərə "etibarlı kök sertifikat" kimi quraşdırın:{' '}</>}
+              <button type="button" className="gh-link" onClick={downloadCert}>Sertifikatı yüklə (.crt)</button>
+            </p>
+          ) : (
+            <p className="upd-note bad"><AlertTriangle size={14} /> HTTPS işləmir{v.https.error ? `: ${v.https.error}` : ''}. Mikrofon http ünvanında açılmır.</p>
+          )}
         </div>
       )}
       {err && <p className="upd-note bad"><AlertTriangle size={14} /> {err}</p>}

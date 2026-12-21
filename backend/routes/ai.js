@@ -11,9 +11,12 @@ import {
   promptKnowledge, findExamples, readDiagramCompact, addLesson, listLessons, removeLesson,
   getKnowledge, learnAll, readLog, findSources, resolveWordTargets, sourcesForTargets
 } from '../services/aiLearn.js';
+import { featuresFor, offNote, allowedActions, canRead } from '../services/aiFeatures.js';
+import { catalogText, readOne, diagramDetails } from '../services/aiRead/index.js';
 import { fillWordSections } from '../services/aiWordWriter.js';
 import * as brain from '../services/aiBrain.js';
 import { checkImport } from '../services/aiImport.js';
+import { voiceInfo, transcribe, speak } from '../services/aiVoice.js';
 
 const router = Router();
 const isVercel = !!(process.env.VERCEL || process.env.VERCEL_ENV || process.env.NOW_REGION);
@@ -26,6 +29,26 @@ function requireAdmin(req, res, next) {
 }
 
 router.use(requireAdmin);
+
+// 1.9.20: the developer's switches (services/aiFeatures.js). The panel asks what is on; a feature
+// switched off is refused here too, not only hidden.
+router.get('/features', async (req, res) => {
+  res.setHeader('Cache-Control', 'no-store');
+  res.json(await featuresFor(req.user));
+});
+const OFF = { error: 'Bu funksiya developer tərəfindən söndürülüb.', code: 'feature-off' };
+router.use(async (req, res, next) => {
+  const f = await featuresFor(req.user);
+  req.aiFeatures = f;
+  if (!f.gemini) return res.status(403).json({ error: 'Gemini developer tərəfindən söndürülüb.', code: 'feature-off' });
+  const p = req.path, m = req.method;
+  if (p === '/limits' && !f.usage) return res.status(403).json(OFF);
+  if (p === '/chats' && m === 'GET' && !f.history) return res.status(403).json(OFF);
+  if (p === '/voice/hear' && !f.voice && !f.wake) return res.status(403).json(OFF);
+  if (p === '/voice/speak' && !f.speak) return res.status(403).json(OFF);
+  if ((p === '/learn' || p.startsWith('/lessons')) && !f.learn) return res.status(403).json(OFF);
+  next();
+});
 
 /**
  * GET /api/ai/limits
@@ -87,6 +110,22 @@ router.get('/files/:hash', async (req, res, next) => {
     res.setHeader('Cache-Control', 'private, max-age=86400');
     res.end(buf);
   } catch (e) { next(e); }
+});
+
+/* ---------------- voice chat (1.9.9): Gemini hears, ElevenLabs speaks ---------------- */
+router.get('/voice', (req, res) => res.json(voiceInfo()));
+router.post('/voice/hear', express.raw({ type: () => true, limit: '15mb' }), async (req, res) => {
+  try { res.json(await transcribe(req.body, req.headers['content-type'])); }
+  catch (e) { res.status(e.status || 502).json({ error: e.message }); }
+});
+router.post('/voice/speak', async (req, res) => {
+  try {
+    const { audio, chars } = await speak(req.body?.text);
+    res.setHeader('Content-Type', 'audio/mpeg');
+    res.setHeader('X-Spoken-Chars', String(chars));
+    res.setHeader('Cache-Control', 'no-store');
+    res.end(audio);
+  } catch (e) { res.status(e.status || 502).json({ error: e.message, code: e.code || null }); }
 });
 
 /* ---------------- Word files ALM-AI made: kept on the server, downloadable again ---------------- */
@@ -247,7 +286,15 @@ function cleanMessages(messages) {
  */
 router.post('/chat', async (req, res, next) => {
   const startedAt = Date.now();
-  const { messages, context, model, thinking, stream, chatId } = req.body || {};
+  const feat = req.aiFeatures || {};
+  let { messages, context, model, thinking, stream, chatId } = req.body || {};
+  // switched off by the developer: Dərin, model choice, attachments
+  if (!feat.deep) thinking = 'low';
+  else if (feat.show && feat.show.deep === false) thinking = 'high';     // hidden but working: always Dərin
+  if (!feat.model || (feat.show && feat.show.model === false)) model = 'auto';
+  if (!feat.attach && !feat.snapshot && Array.isArray(messages)) messages = messages.map(m => (m && m.attachments ? { ...m, attachments: undefined } : m));
+  // İş Axışları not readable for Gemini: the page's diagram data is not sent to it either (1.9.21)
+  if (feat.diagramsRead === false && context && typeof context === 'object') context = { view: context.view, note: 'İş Axışlarını oxumaq developer tərəfindən söndürülüb.' };
   if (!Array.isArray(messages) || messages.length === 0) {
     return res.status(400).json({ error: 'messages tələb olunur' });
   }
@@ -320,6 +367,13 @@ router.post('/chat', async (req, res, next) => {
   });
   // own server: the folder map and the AI's own notes from ai-brain/
   try { const b = brain.promptText(); if (b) knowledge = [knowledge, b].filter(Boolean).join('\n\n'); } catch { /* optional */ }
+  // 1.9.15: everything else in the panel (Normativ Sənədlər, Şablonlar, Vəzifə Təlimatları, hesabat tables,
+  // comments, statuses), with the asking user's rights: Gemini reads them with read_data to answer questions
+  try {
+    const cat = await catalogText(req.user, { feat });
+    if (cat) knowledge = [knowledge, `=== PANELİN BÜTÜN BÖLMƏLƏRİ (sual üçün "read_data" ilə oxu) ===\n${cat}`].filter(Boolean).join('\n\n');
+  } catch (e) { console.warn('[ai] catalog:', e.message); }
+  { const note = offNote(feat); if (note) knowledge = [knowledge, note].filter(Boolean).join('\n\n'); }
   // worked examples only when a diagram is being built / converted — not for small talk
   const building = (last.attachments || []).some(a => a.kind === 'pdf' || a.kind === 'image')
     || /(qur|yarat|köçür|çevir)(?!ma|mə)|bənzər diaqram|oxşar diaqram|nümunə götür|build|create|generate|convert/i.test(last.content || "");
@@ -384,8 +438,11 @@ router.post('/chat', async (req, res, next) => {
     }
   }
 
+  // a spoken question gets a quick answer: no long thinking, and no model may hold it up for minutes
+  // (1.9.18: "what can you do" took 2 minutes while busy models were tried one after another)
+  const quick = context?.voice ? { thinking: 'low', deadlineMs: 45000, attemptMs: 20000 } : { thinking: level };
   const ask = (system, msgs) => askLLM({
-    system, messages: msgs, model, thinking: level, signal: ctl.signal,
+    system, messages: msgs, model, ...quick, signal: ctl.signal,
     ...(stream ? {
       onDelta: t => send('delta', { t }),
       onThought: t => send('thought', { t }),
@@ -402,10 +459,18 @@ router.post('/chat', async (req, res, next) => {
     let tokensIn = 0, tokensOut = 0;
     const attempts = [];
     const readIds = new Set();
+    const dataReads = new Set();      // read_data already answered this turn
     let lintProblems = [], lintRounds = 0;
 
     for (let round = 0; round < 4; round++) {
-      const system = buildSystemPrompt(context, { knowledge, examples, toolResults, sources: sourcesText });
+      let system = buildSystemPrompt(context, { knowledge, examples, toolResults, sources: sourcesText });
+      // voice chat: the "reply" is read aloud, so it is short and spoken, the actions stay as always
+      if (context?.voice) {
+        system += '\n\nSƏSLİ SÖHBƏT: admin səslə danışır və "reply" ona səslə oxunacaq. "reply"-i qısa (1-3 cümlə), '
+          + 'danışıq dilində yaz: siyahı, cədvəl, markdown, ulduz, nömrələnmiş sətirlər YAZMA, rəqəmləri sözlə oxunacaq kimi sadə yaz. '
+          + 'Əməliyyat təklif edirsənsə, sonda "Təsdiq edirsiniz?" de: admin "bəli" deyəndə əməliyyat icra olunur. '
+          + 'Danışılan mətn səsdən tanınıb: kiçik tanınma səhvlərini mənasına görə düzəlt (diaqram, qovluq adlarını siyahıdakı ən yaxın adla tut).';
+      }
       out = await ask(system, msgs);
       tokensIn += out.tokensIn || 0; tokensOut += out.tokensOut || 0;
       attempts.push(...(out.attempts || []));
@@ -430,20 +495,37 @@ router.post('/chat', async (req, res, next) => {
         continue;
       }
 
+      if (feat.diagramsRead === false && parsed.actions) parsed.actions = parsed.actions.filter(a => a.type !== 'read_diagram');
       // read_diagram tool: open the requested diagrams and continue
-      const reads = (parsed.actions || []).filter(a => a.type === 'read_diagram' && a.processId != null && !readIds.has(String(a.processId))).slice(0, 3);
+      let reads = (parsed.actions || []).filter(a => a.type === 'read_diagram' && a.processId != null && !readIds.has(String(a.processId))).slice(0, 3);
+      // read_data tool (1.9.15): a file of another section, a hesabat table, comments, a search
+      const dataAsks = (parsed.actions || []).filter(a => a.type === 'read_data' && !dataReads.has(JSON.stringify([a.section, a.id, a.kind, a.page, a.processId, a.query]))).slice(0, 3);
       // building from a document: the document is the source, other diagrams are not read
       if (reads.length && docInPlay) {
         parsed.actions = (parsed.actions || []).filter(a => a.type !== 'read_diagram');
-      } else if (reads.length && round < 3) {
+        reads = [];
+      }
+      if ((reads.length || dataAsks.length) && round < 3) {
         const got = [];
         for (const r of reads) {
           readIds.add(String(r.processId));
           const d = await readDiagramCompact(r.processId).catch(() => null);
-          got.push(d ? `#${r.processId} "${d.title}":\n${JSON.stringify(d).slice(0, 12000)}` : `#${r.processId}: tapılmadı`);
+          let more = '';
+          if (d) { try { more = await diagramDetails(r.processId, req.user, { comments: canRead(feat, 'comments'), hesabat: canRead(feat, 'hesabat') }); } catch { /* optional */ } }
+          got.push(d ? `#${r.processId} "${d.title}":\n${JSON.stringify(d).slice(0, 12000)}${more ? `\n${more.slice(0, 8000)}` : ''}` : `#${r.processId}: tapılmadı`);
           send('status', { type: 'read', id: r.processId, title: d?.title || null });
         }
-        toolResults += `\n=== OXUDUĞUN DİAQRAMLAR (read_diagram nəticəsi) ===\n${got.join('\n\n')}\n`;
+        if (got.length) toolResults += `\n=== OXUDUĞUN DİAQRAMLAR (read_diagram nəticəsi) ===\n${got.join('\n\n')}\n`;
+        const data = [];
+        for (const a of dataAsks) {
+          dataReads.add(JSON.stringify([a.section, a.id, a.kind, a.page, a.processId, a.query]));
+          send('status', { type: 'read', kind: String(a.section || ''), id: `data:${dataReads.size}`, title: a.section === 'search' ? `Axtarış: ${a.query || ''}` : null });
+          let r;
+          try { r = await readOne(req.user, a, { feat }); } catch (e) { r = { title: String(a.section || ''), text: `Oxuna bilmədi: ${e.message}` }; }
+          send('status', { type: 'read', kind: r.kind || String(a.section || ''), id: `data:${dataReads.size}`, title: r.title });
+          data.push(`--- ${r.title} ---\n${r.text}`);
+        }
+        if (data.length) toolResults += `\n=== OXUDUĞUN MƏLUMAT (read_data nəticəsi) ===\n${data.join('\n\n')}\n`;
         send('reset', {});
         msgs = clean;
         continue;
@@ -452,7 +534,7 @@ router.post('/chat', async (req, res, next) => {
       // Self-check: invented folder ids, refs used before they exist, wrong
       // counts ("20 qovluq" but 12 made)… go back to the model once or twice
       // instead of letting a folder land in the wrong place.
-      lintProblems = lintActions((parsed.actions || []).filter(a => a.type !== 'read_diagram'), context, last.content);
+      lintProblems = lintActions((parsed.actions || []).filter(a => a.type !== 'read_diagram' && a.type !== 'read_data'), context, last.content);
       if (lintProblems.length && lintRounds < 2 && round < 3) {
         lintRounds++;
         send('reset', {});
@@ -466,7 +548,16 @@ router.post('/chat', async (req, res, next) => {
       break;
     }
 
-    parsed.actions = (parsed.actions || []).filter(a => a.type !== 'read_diagram');
+    parsed.actions = (parsed.actions || []).filter(a => a.type !== 'read_diagram' && a.type !== 'read_data');
+    // switched off by the developer (per section, 1.9.21): such actions are dropped and the answer says why
+    {
+      const { kept, dropped } = allowedActions(parsed.actions, feat);
+      parsed.actions = kept;
+      if (dropped.length) {
+        const note = 'Bunu edə bilmirəm: bu əməliyyat üçün icazə yoxdur (developer söndürüb).';
+        parsed.reply = parsed.reply ? `${parsed.reply}\n\n${note}` : note;
+      }
+    }
     if (stream) send('status', { type: 'phase', phase: 'plan-done' });
 
     // Word documents: every diagram of the asked folder/group goes in (the model may

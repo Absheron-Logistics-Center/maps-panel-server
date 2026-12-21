@@ -1,0 +1,234 @@
+{
+  "id": "chat-mxx8q0zs-0",
+  "title": "Normativ Sənədlərin Açılması",
+  "view": "İş axışları",
+  "createdAt": 1797812356274,
+  "createdBy": "kenan",
+  "updatedAt": 1797813691678,
+  "updatedBy": "kenan",
+  "tokensIn": 77397,
+  "tokensOut": 337,
+  "messages": [
+    {
+      "id": "u-mxx8q75b-1",
+      "role": "user",
+      "content": "normativ senedleri ac",
+      "at": 1797855470255
+    },
+    {
+      "id": "a-mxx8q75c-2",
+      "role": "assistant",
+      "content": "Normativ Sənədlər bölməsini açdım.",
+      "thought": "",
+      "failovers": [],
+      "at": 1797855470256,
+      "progress": {
+        "planDone": true
+      },
+      "ask": null,
+      "actions": [
+        {
+          "type": "open_page",
+          "page": "normativ-senedler"
+        }
+      ],
+      "actionsState": "done",
+      "attachmentNotes": null,
+      "title": "Normativ Sənədlərin Açılması",
+      "meta": {
+        "provider": "gemini",
+        "model": "gemini-4-hydrogen",
+        "tokensIn": 46153,
+        "tokensOut": 160,
+        "truncated": false,
+        "attempts": [
+          {
+            "provider": "gemini",
+            "model": "gemini-3.5-flash",
+            "ok": false,
+            "error": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.",
+            "status": 503
+          },
+          {
+            "provider": "gemini",
+            "model": "gemini-4-carbon",
+            "ok": false,
+            "error": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \n* Quota exceeded for metric: generativelanguage.goo",
+            "status": 429
+          },
+          {
+            "provider": "gemini",
+            "model": "gemini-4-helium",
+            "ok": false,
+            "error": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \n* Quota exceeded for metric: generativelanguage.goo",
+            "status": 429
+          },
+          {
+            "provider": "gemini",
+            "model": "gemini-4-hydrogen",
+            "ok": true
+          }
+        ],
+        "usage": {
+          "day": "2026-12-21",
+          "requestsToday": 17,
+          "requestsThisMinute": 0,
+          "tokensIn": 123932,
+          "tokensOut": 582,
+          "errors": 14,
+          "failovers": 13,
+          "byModel": {
+            "gemini:gemini-3.5-flash": 3,
+            "gemini:gemini-4-argon": 1,
+            "gemini:gemini-4-carbon": 3,
+            "gemini:gemini-4-helium": 4,
+            "gemini:gemini-4-hydrogen": 3,
+            "gemini:gemini-4-neon": 1,
+            "gemini:gemini-3.8-flash": 1,
+            "gemini:gemini-3.7-flash": 1
+          },
+          "lastAt": 1797812274297,
+          "instanceStartedAt": 1797811434683
+        },
+        "limits": {
+          "rpm": 15,
+          "rpd": 1500,
+          "tpm": 1000000
+        },
+        "read": [],
+        "numbers": {},
+        "examples": [],
+        "lessonSaved": null,
+        "lint": null,
+        "selfChecks": 0
+      },
+      "lesson": null,
+      "isCheck": false,
+      "resultCheck": false,
+      "actionsRan": 1
+    },
+    {
+      "id": "s-mxx8se9t-3",
+      "role": "system",
+      "at": 1797855572801,
+      "content": "Açıldı: Normativ Sənədlər."
+    },
+    {
+      "id": "u-mxx8sx7o-4",
+      "role": "user",
+      "content": "is axislarini ac",
+      "at": 1797855597348
+    },
+    {
+      "id": "a-mxx8sx7o-5",
+      "role": "assistant",
+      "content": "İş axışları bölməsini açdım.",
+      "thought": "",
+      "failovers": [],
+      "at": 1797855597348,
+      "progress": {
+        "planDone": true
+      },
+      "ask": null,
+      "actions": [
+        {
+          "type": "open_page",
+          "page": "is-axislari"
+        }
+      ],
+      "actionsState": "done",
+      "attachmentNotes": null,
+      "title": null,
+      "meta": {
+        "provider": "gemini",
+        "model": "gemini-4-hydrogen",
+        "tokensIn": 31244,
+        "tokensOut": 177,
+        "truncated": false,
+        "attempts": [
+          {
+            "provider": "gemini",
+            "model": "gemini-3.5-flash",
+            "ok": false,
+            "error": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \n* Quota exceeded for metric: generativelanguage.goo",
+            "status": 429
+          },
+          {
+            "provider": "gemini",
+            "model": "gemini-4-carbon",
+            "ok": false,
+            "error": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \n* Quota exceeded for metric: generativelanguage.goo",
+            "status": 429
+          },
+          {
+            "provider": "gemini",
+            "model": "gemini-4-helium",
+            "ok": false,
+            "error": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \n* Quota exceeded for metric: generativelanguage.goo",
+            "status": 429
+          },
+          {
+            "provider": "gemini",
+            "model": "gemini-4-hydrogen",
+            "ok": true
+          }
+        ],
+        "usage": {
+          "day": "2026-12-21",
+          "requestsToday": 21,
+          "requestsThisMinute": 4,
+          "tokensIn": 155176,
+          "tokensOut": 759,
+          "errors": 17,
+          "failovers": 16,
+          "byModel": {
+            "gemini:gemini-3.5-flash": 4,
+            "gemini:gemini-4-argon": 1,
+            "gemini:gemini-4-carbon": 4,
+            "gemini:gemini-4-helium": 5,
+            "gemini:gemini-4-hydrogen": 4,
+            "gemini:gemini-4-neon": 1,
+            "gemini:gemini-3.8-flash": 1,
+            "gemini:gemini-3.7-flash": 1
+          },
+          "lastAt": 1797812402141,
+          "instanceStartedAt": 1797811434683
+        },
+        "limits": {
+          "rpm": 15,
+          "rpd": 1500,
+          "tpm": 1000000
+        },
+        "read": [],
+        "numbers": {},
+        "examples": [],
+        "lessonSaved": null,
+        "lint": null,
+        "selfChecks": 0
+      },
+      "lesson": null,
+      "isCheck": false,
+      "resultCheck": false,
+      "actionsRan": 1
+    },
+    {
+      "id": "s-mxx8thb0-6",
+      "role": "system",
+      "at": 1797855623388,
+      "content": "Açıldı: İş Axışları."
+    },
+    {
+      "id": "u-mxx9kz40-0",
+      "role": "user",
+      "content": "is axislarini ac",
+      "at": 1797856906176
+    },
+    {
+      "id": "a-mxx9kz49-1",
+      "role": "assistant",
+      "content": "İş Axışları açılır.",
+      "quick": true,
+      "at": 1797856906185
+    }
+  ]
+}

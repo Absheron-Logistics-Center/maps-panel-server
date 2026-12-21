@@ -79,50 +79,34 @@ export function saveGithubConfig({ token, repo, branch }) {
 }
 
 /* ---------- GitHub API ---------- */
-const sleep = ms => new Promise(resolve => setTimeout(resolve, ms));
-
 async function gh(c, method, url, body) {
   if (typeof fetch !== 'function') throw new Error('Bu Node versiyasında fetch yoxdur (Node 18+ lazımdır).');
-
-  // GitHub can return a secondary rate-limit response even while the primary
-  // API quota remains available. Honour Retry-After and back off before retrying.
-  for (let attempt = 0; ; attempt++) {
-    const r = await fetch(API + url, {
-      method,
-      headers: {
-        Authorization: `Bearer ${c.token}`,
-        Accept: 'application/vnd.github+json',
-        'X-GitHub-Api-Version': '2022-11-28',
-        'User-Agent': 'map-panel',
-        ...(body ? { 'Content-Type': 'application/json' } : {})
-      },
-      body: body ? JSON.stringify(body) : undefined
-    });
-    const text = await r.text();
-    let j = null;
-    try { j = text ? JSON.parse(text) : null; } catch { /* not json */ }
-
-    if (r.ok) return j;
-
+  const r = await fetch(API + url, {
+    method,
+    headers: {
+      Authorization: `Bearer ${c.token}`,
+      Accept: 'application/vnd.github+json',
+      'X-GitHub-Api-Version': '2022-11-28',
+      'User-Agent': 'map-panel',
+      ...(body ? { 'Content-Type': 'application/json' } : {})
+    },
+    body: body ? JSON.stringify(body) : undefined
+  });
+  const text = await r.text();
+  let j = null;
+  try { j = text ? JSON.parse(text) : null; } catch { /* not json */ }
+  if (!r.ok) {
     const msg = j?.message || text || r.statusText;
-    const lower = String(msg).toLowerCase();
-    const retryAfter = Number(r.headers.get('retry-after'));
-    const resetAt = Number(r.headers.get('x-ratelimit-reset'));
-    const primaryLimited = r.headers.get('x-ratelimit-remaining') === '0';
-    const secondaryLimited = lower.includes('secondary rate limit') ||
-      lower.includes('abuse detection') || lower.includes('rate limit');
-    const retryableLimit = r.status === 429 || (r.status === 403 && (primaryLimited || secondaryLimited));
-
-    if (retryableLimit && attempt < 5) {
-      let waitMs = Number.isFinite(retryAfter) && retryAfter > 0
-        ? retryAfter * 1000
-        : primaryLimited && resetAt > 0
-          ? Math.max(1000, resetAt * 1000 - Date.now() + 1000)
-          : Math.min(60_000, 5000 * (2 ** attempt));
-      await sleep(Math.min(waitMs, 120_000));
-      continue;
+    // GitHub's "secondary rate limit" (too many writes too fast) is not a permission problem:
+    // wait as long as GitHub says and go on (ghRetry)
+    if ((r.status === 403 || r.status === 429) && /rate limit/i.test(msg)) {
+      const ra = Number(r.headers.get('retry-after'));
+      const reset = Number(r.headers.get('x-ratelimit-reset'));
+      const wait = ra > 0 ? ra : reset > 0 ? Math.max(1, reset - Math.floor(Date.now() / 1000)) : 60;
+      const e = new Error(`GitHub çox sorğu limiti: ${wait} saniyə sonra yenidən cəhd edin.`);
+      e.rateLimited = true; e.wait = wait; e.status = 429; e.gh = r.status;
+      throw e;
     }
-
     const e = new Error(
       r.status === 401 ? 'GitHub tokeni qəbul olunmadı (köhnəlib və ya səhvdir).'
         : r.status === 403 ? `GitHub icazə vermədi: ${msg}. Tokenin bu repoya "Contents: Read and write" icazəsi olmalıdır.`
@@ -133,6 +117,7 @@ async function gh(c, method, url, body) {
     e.gh = r.status;
     throw e;
   }
+  return j;
 }
 
 /* ---------- local files ---------- */
@@ -151,22 +136,40 @@ function walk(dir = ROOT, rel = '', out = []) {
   return out;
 }
 const blobSha = buf => crypto.createHash('sha1').update(`blob ${buf.length}\0`).update(buf).digest('hex');
+const sleep = ms => new Promise(r => setTimeout(r, ms));
 
-async function pool(items, n, fn) {
-  let i = 0;
-  const workers = Array.from({ length: Math.min(n, items.length) }, async () => {
-    while (i < items.length) { const k = i++; await fn(items[k], k); }
-  });
-  await Promise.all(workers);
+/** A GitHub call that waits out a rate limit (as long as GitHub asks, 30 s - 10 min) and tries again. */
+async function ghRetry(c, method, url, body) {
+  for (let attempt = 0; ; attempt++) {
+    try { return await gh(c, method, url, body); }
+    catch (e) {
+      if (!e.rateLimited || attempt >= 5) throw e;
+      const secs = Math.min(600, Math.max(30, e.wait || 60));
+      const before = progress;
+      for (let left = secs; left > 0; left -= 5) {
+        progress = { ...(before || {}), step: `GitHub limiti: ${left} saniyə gözlənilir, sonra davam edir` };
+        await sleep(Math.min(5, left) * 1000);
+      }
+      progress = before;
+    }
+  }
 }
+
+/** Text that can go straight into the tree request (no separate blob write): UTF-8 without NULs. */
+function asText(buf) {
+  if (buf.includes(0)) return null;
+  const t = buf.toString('utf8');
+  return Buffer.byteLength(t, 'utf8') === buf.length && !t.includes('\uFFFD') ? t : null;
+}
+
 
 /* ---------- the push ---------- */
 async function pushOnce(c, message, who) {
   progress = { step: 'GitHub oxunur', done: 0, total: 0 };
-  const ref = await gh(c, 'GET', `/repos/${c.repo}/git/ref/heads/${encodeURIComponent(c.branch)}`);
+  const ref = await ghRetry(c, 'GET', `/repos/${c.repo}/git/ref/heads/${encodeURIComponent(c.branch)}`);
   const parent = ref.object.sha;
-  const commit = await gh(c, 'GET', `/repos/${c.repo}/git/commits/${parent}`);
-  const tree = await gh(c, 'GET', `/repos/${c.repo}/git/trees/${commit.tree.sha}?recursive=1`);
+  const commit = await ghRetry(c, 'GET', `/repos/${c.repo}/git/commits/${parent}`);
+  const tree = await ghRetry(c, 'GET', `/repos/${c.repo}/git/trees/${commit.tree.sha}?recursive=1`);
   const remote = new Map((tree.tree || []).filter(t => t.type === 'blob').map(t => [t.path, t.sha]));
 
   progress = { step: 'Fayllar müqayisə olunur', done: 0, total: 0 };
@@ -181,45 +184,40 @@ async function pushOnce(c, message, who) {
   }
   if (!changed.length) return { nothing: true, files: files.length, skipped };
 
-  progress = { step: 'Fayllar hazırlanır', done: 0, total: changed.length };
-  // Text files can be included directly in a Git Trees API request. This
-  // avoids one POST /git/blobs request per source file. Binary files still
-  // need blobs; send those one at a time to avoid GitHub abuse-rate limits.
+  // GitHub limits how many writes come in a short time ("secondary rate limit"): text files go
+  // INSIDE the tree requests (no write per file); only binary files are written one by one, slowly
+  progress = { step: 'Fayllar göndərilir', done: 0, total: changed.length };
   const entries = [];
-  const binary = [];
   for (const f of changed) {
-    const text = f.buf.toString('utf8');
-    const isText = !f.buf.includes(0) && Buffer.from(text, 'utf8').equals(f.buf);
-    if (isText) {
-      entries.push({ path: f.path, mode: f.mode, type: 'blob', content: text });
-    } else {
-      binary.push(f);
-    }
+    const t = asText(f.buf);
+    if (t != null) { entries.push({ path: f.path, mode: f.mode, type: 'blob', content: t, size: f.buf.length }); continue; }
+    const blob = await ghRetry(c, 'POST', `/repos/${c.repo}/git/blobs`, { content: f.buf.toString('base64'), encoding: 'base64' });
+    entries.push({ path: f.path, mode: f.mode, type: 'blob', sha: blob.sha, size: 0 });
     progress = { ...progress, done: progress.done + 1 };
-  }
-
-  progress = { step: 'Fayllar göndərilir', done: 0, total: binary.length };
-  for (const f of binary) {
-    const blob = await gh(c, 'POST', `/repos/${c.repo}/git/blobs`, { content: f.buf.toString('base64'), encoding: 'base64' });
-    entries.push({ path: f.path, mode: f.mode, type: 'blob', sha: blob.sha });
-    progress = { ...progress, done: progress.done + 1 };
-    // A small gap between content-creation requests reduces secondary limits.
     await sleep(1000);
   }
 
   progress = { step: 'Commit yaradılır', done: changed.length, total: changed.length };
   let base = commit.tree.sha;
-  for (let k = 0; k < entries.length; k += 100) {
-    const t = await gh(c, 'POST', `/repos/${c.repo}/git/trees`, { base_tree: base, tree: entries.slice(k, k + 100) });
+  // a few large tree requests (about 3 MB of text each) instead of one write per file
+  for (let k = 0; k < entries.length;) {
+    const part = [];
+    let bytes = 0;
+    while (k < entries.length && (part.length === 0 || (bytes + entries[k].size < 3e6 && part.length < 400))) {
+      const { size, ...ent } = entries[k++];
+      bytes += size; part.push(ent);
+    }
+    const t = await ghRetry(c, 'POST', `/repos/${c.repo}/git/trees`, { base_tree: base, tree: part });
     base = t.sha;
+    progress = { ...progress, step: `Commit yaradılır (${k} / ${entries.length})` };
   }
   const msg = (message && String(message).trim()) || `Paneldən göndərildi: ${changed.length} fayl`;
-  const made = await gh(c, 'POST', `/repos/${c.repo}/git/commits`, {
+  const made = await ghRetry(c, 'POST', `/repos/${c.repo}/git/commits`, {
     message: `${msg}\n\nMap-Panel server (${who || 'developer'}), ${new Date().toISOString()}`,
     tree: base,
     parents: [parent]
   });
-  await gh(c, 'PATCH', `/repos/${c.repo}/git/refs/heads/${encodeURIComponent(c.branch)}`, { sha: made.sha, force: false });
+  await ghRetry(c, 'PATCH', `/repos/${c.repo}/git/refs/heads/${encodeURIComponent(c.branch)}`, { sha: made.sha, force: false });
   return { commit: made.sha, url: `https://github.com/${c.repo}/commit/${made.sha}`, changed: changed.length, files: files.length, skipped };
 }
 

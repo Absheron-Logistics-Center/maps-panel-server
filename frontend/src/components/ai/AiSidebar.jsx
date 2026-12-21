@@ -23,10 +23,17 @@ import {
   RotateCcw, History, SquarePen, Maximize2, Minimize2, FileText, FileSpreadsheet,
   X, Gauge, Trash2, AlertCircle, Loader2, ChevronRight, Pencil, Search, RefreshCw,
   Eye, ListTree, Zap, ImagePlus, Cpu, ScanEye, GraduationCap, BookOpen, Plus, Stethoscope,
-  PanelRight, AppWindow, ArrowDownToLine, MessageSquare, FileInput, Route, Combine, FolderInput, Circle
+  PanelRight, AppWindow, ArrowDownToLine, ExternalLink, Mic, AudioLines, MessageSquare, FileInput, Route, Combine, FolderInput, Circle
 } from 'lucide-react';
 import { aiApi, peekReply } from '../../api/aiClient.js';
 import AiActionPopup from './AiActionPopup.jsx';
+import VoiceMode from './voice/VoiceMode.jsx';
+import { startWake, wakeEnabled, setWakeEnabled, onWakeSetting, wakeSupported } from './voice/wakeWord.js';
+import { earcon } from './voice/earcons.js';
+import { FILE_ACTIONS, runFileActions } from './fileActions.js';
+import { openPage } from './pageNav.js';
+import { matchQuick } from './quick/quickCommands.js';
+import { canList, canHesabat } from '../../access.js';
 import AiMarkdown from './AiMarkdown.jsx';
 import { describeAction } from './aiActions.js';
 import { buildFromSpec } from './aiBuild.js';
@@ -220,7 +227,12 @@ function actionsSummary(m) {
 
 /* ================================================================== */
 
-export default function AiSidebar({ open, onClose, context, runActions, suggestions = [], snapshot, pageKey, onBusyChange }) {
+export default function AiSidebar({ open, onClose, context, runActions, suggestions = [], snapshot, pageKey, onBusyChange, features }) {
+  // 1.9.20: the developer's switches. works(k): the feature runs; shown(k): admins see its button.
+  // A hidden but working feature runs in the background (Canlı / Dərin on, model Avtomatik …).
+  const F = features || {};
+  const works = k => F[k] !== false;
+  const shown = k => works(k) && F.show?.[k] !== false;
   const [chats, setChats] = useState(loadChats);
   const [chatId, setChatId] = useState(() => {
     const id = lsGet(LS.active);
@@ -245,6 +257,32 @@ export default function AiSidebar({ open, onClose, context, runActions, suggesti
   const [live, setLive] = useState(() => liveOn());
   useEffect(() => { try { localStorage.setItem(LIVE_KEY, live ? '1' : '0'); } catch { /* private mode */ } if (!live) liveBus.emit('close'); }, [live]);
   const liveRef = useRef(live);
+  // "Səs": hands-free voice chat (voice/VoiceMode.jsx); Gemini answers short and spoken while it is on
+  // false | 'panel' (the mic button) | 'popup' (opened by "Hey Gemini" over the page)
+  const [voice, setVoice] = useState(false);
+  const voiceRef = useRef(false);
+  voiceRef.current = voice;
+  // "Hey Gemini" (voice/wakeWord.js): on by default, can be switched off per browser
+  const [wakeOn, setWakeOn] = useState(() => wakeEnabled());
+  useEffect(() => onWakeSetting(() => setWakeOn(wakeEnabled())), []);
+  // the Gemini button pressed while the "Hey Gemini" ring is showing: the ring closes (1.9.16)
+  const openSeen = useRef(open);
+  useEffect(() => {
+    if (openSeen.current === open) return;
+    openSeen.current = open;
+    if (voiceRef.current === 'popup') { earcon('end'); wakeRest.current = null; setVoice(false); }
+  }, [open]);
+  const wakeRest = useRef(null);       // what was said after "Hey Gemini"
+  useEffect(() => {
+    if (!wakeOn || voice || !wakeSupported() || F.wake === false || F.gemini === false) return undefined;
+    return startWake(
+      (rest) => {
+        wakeRest.current = rest;
+        setVoice('popup');
+      },
+      () => {}                           // refused microphone: wakeWord.js listens again after the next click
+    );
+  }, [wakeOn, voice, F.wake, F.gemini]); // eslint-disable-line react-hooks/exhaustive-deps
   liveRef.current = live;
   const msgsRef = useRef(null);
   const [autoCheck, setAutoCheck] = useState(() => lsGet(LS.check, '1') === '1');
@@ -512,6 +550,13 @@ export default function AiSidebar({ open, onClose, context, runActions, suggesti
 
   useEffect(() => { if (model) lsSet(LS.model, model); }, [model]);
   useEffect(() => { lsSet(LS.deep, deep ? '1' : '0'); }, [deep]);
+  // switched off: off; hidden but working: always on
+  useEffect(() => {
+    if (!features) return;
+    if (panel && !shown(panel)) setPanel(null);          // a hidden section that was open closes
+    if (!works('live')) setLive(false); else if (!shown('live')) setLive(true);
+    if (!works('deep')) setDeep(false); else if (!shown('deep')) setDeep(true);
+  }, [features, panel]); // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => { lsSet(LS.check, autoCheck ? '1' : '0'); }, [autoCheck]);
   useEffect(() => { msgsRef.current = messages; }, [messages]);
 
@@ -538,6 +583,11 @@ export default function AiSidebar({ open, onClose, context, runActions, suggesti
           pasted,
           onProgress: p => setDraft(d => d.map(x => (x.id === tempId ? { ...x, progress: p } : x)))
         });
+        // the original file is kept on the server: the chat card downloads it again any time
+        if (!pasted) {
+          setDraft(d => d.map(x => (x.id === tempId ? { ...x, progress: 'Serverdə saxlanılır…' } : x)));
+          try { const saved = await aiApi.saveOutput(file, file.name, null); if (saved?.hash) att.stored = saved.hash; } catch { /* the file still works in this chat */ }
+        }
         setDraft(d => d.map(x => (x.id === tempId ? att : x)));
       } catch (e) {
         setDraft(d => d.filter(x => x.id !== tempId));
@@ -561,6 +611,7 @@ export default function AiSidebar({ open, onClose, context, runActions, suggesti
   }
 
   function onPaste(e) {
+    if (!works('attach')) return;
     const files = Array.from(e.clipboardData?.files || []);
     if (files.length) {
       e.preventDefault();
@@ -581,6 +632,7 @@ export default function AiSidebar({ open, onClose, context, runActions, suggesti
     if (dragDepth.current <= 0) { dragDepth.current = 0; setDragOver(false); }
   }
   function onDrop(e) {
+    if (!works('attach')) { e.preventDefault(); return; }
     if (!e.dataTransfer?.files?.length) return;
     e.preventDefault();
     dragDepth.current = 0;
@@ -651,6 +703,21 @@ export default function AiSidebar({ open, onClose, context, runActions, suggesti
 
   function offerActions(actions, ctx, msgId) {
     if (!actions?.length) return;
+    // opening a page is just moving the screen: done at once, the rest is offered as before (1.9.22)
+    const opens = actions.filter(a => a.type === 'open_page');
+    if (opens.length) {
+      const rest = actions.filter(a => a.type !== 'open_page');
+      (async () => {
+        // "Canlı": the cursor goes to the section's button in the top menu and clicks it first
+        if (liveRef.current) { try { await livePoint(opens.flatMap(a => pointSteps(a, ctx))); } catch { /* opens anyway */ } }
+        const names = opens.map(a => openPage(a)).filter(Boolean);
+        setMessages(m => [...m, { id: uid('s'), role: 'system', at: Date.now(),
+          content: names.length ? `Açıldı: ${names.join(', ')}.` : 'Belə səhifə yoxdur.' }]);
+        if (!rest.length) patch(msgId, { actionsState: 'done', actionsRan: opens.length });
+      })();
+      if (!rest.length) return;
+      actions = rest;
+    }
     const dupes = findDuplicates(actions, ctx);
     if (dupes.length) {
       patch(msgId, { dupes, actionsState: 'dupe' });
@@ -706,6 +773,7 @@ export default function AiSidebar({ open, onClose, context, runActions, suggesti
 
     try {
       ctx = context();
+      if (voiceRef.current && ctx) ctx = { ...ctx, voice: true };
       const wire = buildWire(history);
       if (liveRef.current && !opts.isCheck && !opts.resultCheck) {
         // the folder the admin named (by name or list number): the live cursor goes there first
@@ -714,7 +782,7 @@ export default function AiSidebar({ open, onClose, context, runActions, suggesti
         liveBus.emit('turn', { folder: f ? { id: f.id, name: f.name } : null });
       }
       const res = await aiApi.chatStream(wire, ctx, {
-        model: model || 'auto',
+        model: shown('model') ? (model || 'auto') : 'auto',
         thinking: deep ? 'high' : 'low',
         signal: ctl.signal,
         onDelta: t => { raw += t; patch(asstId, { content: peekReply(raw) }); if (liveRef.current && !opts.isCheck && !opts.resultCheck) liveBus.emit('raw', raw); },
@@ -725,8 +793,11 @@ export default function AiSidebar({ open, onClose, context, runActions, suggesti
           if (s.type === 'failover') patch(asstId, m => ({ failovers: [...(m.failovers || []), s] }));
           // everything the progress card shows (AiProgress): which diagrams were read, which parts are written
           if (s.type === 'read') patch(asstId, m => ({
-            status: `Diaqram oxunur: ${s.no ? `${s.no} ` : ''}${s.title || ''}`.trim(),
-            reads: (m.reads || []).some(r => String(r.id) === String(s.id)) ? m.reads : [...(m.reads || []), { id: s.id, no: s.no || null, title: s.title }],
+            status: `${s.kind ? 'Oxunur' : 'Diaqram oxunur'}: ${s.no ? `${s.no} ` : ''}${s.title || ''}`.trim(),
+            // read_data (1.9.15) sends the same id twice: first without a title, then with it
+            reads: (m.reads || []).some(r => String(r.id) === String(s.id))
+              ? (s.title ? m.reads.map(r => (String(r.id) === String(s.id) ? { ...r, title: s.title } : r)) : m.reads)
+              : [...(m.reads || []), { id: s.id, no: s.no || null, title: s.title, kind: s.kind || null }],
             progress: { ...(m.progress || {}), phase: 'read' }
           }));
           if (s.type === 'phase' && s.phase === 'plan-done') patch(asstId, m => ({ progress: { ...(m.progress || {}), planDone: true } }));
@@ -758,6 +829,8 @@ export default function AiSidebar({ open, onClose, context, runActions, suggesti
         // the live view also gets the final answer, so nothing written at the very end is missed
         const fin = (res.actions || []).find(a => a.type === 'create_diagram' || a.type === 'generate_diagram');
         if (fin && !fin.diagram) liveBus.emit('raw', JSON.stringify({ actions: [fin] }));
+        // built from an attached file: the diagram is ready, the live view draws it step by step
+        else if (fin?.diagram?.nodes?.length) liveBus.emit('ready', { diagram: fin.diagram, title: fin.title, groupId: fin.groupId });
         liveBus.emit('end');
       }
       const reply = res.reply || (res.actions?.length ? 'Aşağıdakı əməliyyatları təklif edirəm.' : (res.ask ? '' : '…'));
@@ -800,7 +873,7 @@ export default function AiSidebar({ open, onClose, context, runActions, suggesti
         let joined = null;
         try {
           joined = await buildByPages({
-            pdf, first: diagram, ctx, model: model || 'auto', thinking: deep ? 'high' : 'low',
+            pdf, first: diagram, ctx, model: shown('model') ? (model || 'auto') : 'auto', thinking: deep ? 'high' : 'low',
             signal: ctl.signal, chatId, maxBytes: catalog?.maxRequestBytes,
             onStatus: t => patch(asstId, { pageStatus: t }),
             onPage: ev => patch(asstId, m => {
@@ -876,6 +949,12 @@ export default function AiSidebar({ open, onClose, context, runActions, suggesti
     if (!content && !ready.length) return;
     const userMsg = { id: uid('u'), role: 'user', content, attachments: ready.length ? ready : undefined, at: Date.now() };
     if (fromComposer) { setInput(''); setDraft([]); }
+    // 1.9.24: a simple command ("normativ sənədləri aç", typos and English too) is done here at once,
+    // without Gemini (quick/quickCommands.js); anything else goes on to Gemini below
+    if (!ready.length && works('quick')) {
+      const q = matchQuick(content, { here: sectionHere() });
+      if (q) { feel.play('send'); runQuick(q, userMsg); return; }
+    }
     // "the arrows are a mess": the model gets the picture of the open diagram with the message
     if (snapshot && LOOK_WORDS.test(content) && !ready.some(a => a.kind === 'image')) {
       feel.play('send');
@@ -895,6 +974,34 @@ export default function AiSidebar({ open, onClose, context, runActions, suggesti
       if (g) { offerImport([...messages, userMsg], waitingImport.current, g, ctx); waitingImport.current = null; return; }
     }
     runTurn([...messages, userMsg]);
+  }
+
+  /* ---------- quick commands (1.9.24) ---------- */
+  function sectionHere() {
+    const first = String(window.location.pathname || '').replace(APP_BASE_PATH, '').split('/').filter(Boolean)[0] || '';
+    return { 'is-axislari': 'diagrams', 'normativ-senedler': 'pdfs', sablonlar: 'templates', 'vezife-telimatlari': 'jobs' }[first] || 'home';
+  }
+  function runQuick(q, userMsg) {
+    let reply = q.reply || '';
+    let run = null;
+    if (q.kind === 'page') {
+      const allowed = q.section === 'home' || (q.hesabat ? canHesabat(q.section) : canList(q.section));
+      reply = allowed ? `${q.label} açılır.` : `${q.label}: bu bölməyə icazəniz yoxdur.`;
+      if (allowed) {
+        run = async () => {
+          const a = { type: 'open_page', page: q.page, hesabat: q.hesabat };
+          if (liveRef.current) { try { await livePoint(pointSteps(a, null)); } catch { /* opens anyway */ } }
+          openPage(a);
+        };
+      }
+    } else if (q.id === 'newChat') { newChat(); return; }
+    else if (q.id === 'liveOn' || q.id === 'liveOff') {
+      if (!shown('live')) reply = 'Canlı düyməsi söndürülüb.'; else run = () => setLive(q.id === 'liveOn');
+    } else if (q.id === 'deepOn' || q.id === 'deepOff') {
+      if (!shown('deep')) reply = 'Dərin düyməsi söndürülüb.'; else run = () => setDeep(q.id === 'deepOn');
+    } else if (q.id === 'close') run = () => setTimeout(() => onClose(), 600);
+    setMessages(m => [...m, userMsg, { id: uid('a'), role: 'assistant', content: reply, quick: true, at: Date.now() }]);
+    run?.();
   }
 
   /* ---------- Visio / diagram files: built straight from the converter ---------- */
@@ -928,6 +1035,12 @@ export default function AiSidebar({ open, onClose, context, runActions, suggesti
       diagram: p.diagram
     })));
     const parts = files.flatMap(f => f.pages.map(p => `• ${p.title}: ${p.stats.nodes} addım, ${p.stats.edges} ox, ${p.stats.lanes} panel${p.merged > 1 ? ` (${p.merged} Visio səhifəsi birləşdirildi)` : ''}`));
+    // "Canlı": the converted diagram is drawn step by step before the confirm window (1.9.8)
+    if (liveRef.current && actions[0]?.diagram?.nodes?.length) {
+      liveBus.emit('turn', { folder: folder?.id != null ? { id: folder.id, name: folder.name || '' } : null });
+      liveBus.emit('ready', { diagram: actions[0].diagram, title: actions[0].title, groupId: actions[0].groupId });
+      liveBus.emit('end');
+    }
     const id = uid('a');
     setMessages([...history, {
       id, role: 'assistant', at: Date.now(),
@@ -1010,7 +1123,8 @@ export default function AiSidebar({ open, onClose, context, runActions, suggesti
     try { here = context(); } catch { /* ignore */ }
     const from = pending?.ctx;
     // Word documents are built in the browser from the template, they do not touch the screen
-    const onlyWord = actions.length > 0 && actions.every(a => a.type === 'create_word_doc');
+    // Word documents and file actions (Normativ Sənədlər, Şablonlar, Vəzifə Təlimatları) do not touch the screen
+    const onlyWord = actions.length > 0 && actions.every(a => a.type === 'create_word_doc' || FILE_ACTIONS.has(a.type));
     if (!onlyWord && from?.view && here && (from.view !== here.view
       || (from.view === 'diagram' && String(from.diagram?.id) !== String(here.diagram?.id))
       || (from.view === 'hesabat' && from.kind !== here.kind))) {
@@ -1027,13 +1141,19 @@ export default function AiSidebar({ open, onClose, context, runActions, suggesti
     try {
       const madeFiles = [];
       const wordActs = actions.filter(a => a.type === 'create_word_doc');
-      const restActs = actions.filter(a => a.type !== 'create_word_doc');
+      const fileActs = actions.filter(a => FILE_ACTIONS.has(a.type));
+      const restActs = actions.filter(a => a.type !== 'create_word_doc' && !FILE_ACTIONS.has(a.type));
       // "Canlı": the cursor first goes to what a person would click, clicks it, then the action runs
       if (liveRef.current && restActs.length) {
         try { await livePoint(restActs.flatMap(a => pointSteps(a, here))); } catch { /* the action still runs */ }
       }
       let results = restActs.length ? await runActions(restActs) : [];
       results = Array.isArray(results) ? results : [results];
+      if (fileActs.length) {
+        // the chat's attached files, newest first (file_add takes one of them)
+        const atts = [...(msgsRef.current || messages)].reverse().flatMap(x => (x.role === 'user' ? x.attachments || [] : []));
+        results = [...results, ...(await runFileActions(fileActs, { features: F, attachments: atts }))];
+      }
       if (wordActs.length) {
         const { runWordActions } = await import('./aiWord.js');
         results = [...results, ...(await runWordActions(wordActs, {
@@ -1050,7 +1170,10 @@ export default function AiSidebar({ open, onClose, context, runActions, suggesti
           }
         }))];
       }
-      const lines = (Array.isArray(results) ? results : [results]).filter(Boolean);
+      // a line may carry the diagram it made: { text, open: { id, title } } -> an "open" button
+      const raw = (Array.isArray(results) ? results : [results]).filter(Boolean);
+      const opens = raw.filter(r => r && typeof r === 'object' && r.open?.id != null).map(r => r.open);
+      const lines = raw.map(r => (r && typeof r === 'object' ? r.text : r)).filter(Boolean);
       if (msgId) patch(msgId, { actionsState: 'done', actionsRan: actions.length });
       // remember which files built which diagram, so sending one again is noticed
       const built = actions.filter(a => DIAGRAM_ACTIONS.has(a.type));
@@ -1062,7 +1185,7 @@ export default function AiSidebar({ open, onClose, context, runActions, suggesti
         if (!title) { try { title = context()?.diagram?.title; } catch { /* ignore */ } }
         (src?.attachments || []).forEach(a => recordSourceUse(a, title || 'diaqram'));
       }
-      const sysMsg = { id: uid('s'), role: 'system', content: lines.length ? lines.join('\n') : 'Əməliyyat tamamlandı.', at: Date.now(), ...(madeFiles.length ? { files: madeFiles } : {}) };
+      const sysMsg = { id: uid('s'), role: 'system', content: lines.length ? lines.join('\n') : 'Əməliyyat tamamlandı.', at: Date.now(), ...(madeFiles.length ? { files: madeFiles } : {}), ...(opens.length ? { opens } : {}) };
       setMessages(m => [...m, sysMsg]);
       // edits on the open diagram: look at what they really drew (once; not after a look-back's own fixes)
       const src = (msgsRef.current || []).find(x => x.id === msgId);
@@ -1121,7 +1244,22 @@ export default function AiSidebar({ open, onClose, context, runActions, suggesti
     window.addEventListener('pointerup', up);
   }
 
-  if (!open) return null;
+  // "Hey Gemini" card: lives outside the panel, so it works with the panel closed (voice/VoiceMode.jsx)
+  const popupEl = voice === 'popup' ? (
+    <VoiceMode
+      key="voice-pop"
+      popup
+      messages={messages} busy={busy} pending={pending}
+      onSend={text => send(text)}
+      onConfirm={() => { if (pending) confirmActions(pending.actions); }}
+      onCancel={cancelActions}
+      onClose={() => { wakeRest.current = null; setVoice(false); }}
+      firstText={wakeRest.current}
+      speakOn={works('speak')}
+    />
+  ) : null;
+
+  if (!open) return <>{popupEl}</>;
 
   const empty = messages.length === 0;
   const lastAssistantIdx = (() => { let k = -1; messages.forEach((m, i) => { if (m.role === 'assistant') k = i; }); return k; })();
@@ -1136,6 +1274,7 @@ export default function AiSidebar({ open, onClose, context, runActions, suggesti
 
   return (
     <>
+      {popupEl}
       <aside
         className={`aip ${expanded ? 'expanded' : ''} aip-${mode}`}
         style={panelStyle}
@@ -1164,7 +1303,7 @@ export default function AiSidebar({ open, onClose, context, runActions, suggesti
             <SquarePen size={17} />
           </button>
           <i className="aip-rail-sep" aria-hidden="true" />
-          {[[null, 'Söhbət', MessageSquare], ['history', 'Tarixçə', History], ['learn', 'Öyrəndikləri', GraduationCap], ['usage', 'Model və istifadə', Gauge]].map(([k, label, Icon]) => (
+          {[[null, 'Söhbət', MessageSquare], ['history', 'Tarixçə', History], ['learn', 'Öyrəndikləri', GraduationCap], ['usage', 'Model və istifadə', Gauge]].filter(([k]) => !k || shown(k)).map(([k, label, Icon]) => (
             <button key={label} className={`aip-rail-btn ${panel === k ? 'on' : ''}`} title={label} aria-label={label}
               onClick={() => { setPanel(k); if (k === 'usage') refreshLimits(); }}>
               <Icon size={17} />
@@ -1190,6 +1329,21 @@ export default function AiSidebar({ open, onClose, context, runActions, suggesti
           </div>
         </nav>
         <div className="aip-main">
+          {/* "Səs": the voice chat covers the chat column (voice/VoiceMode.jsx) */}
+          {voice === 'panel' && (
+            <VoiceMode
+              messages={messages} busy={busy} pending={pending}
+              onSend={text => send(text)}
+              onConfirm={() => { if (pending) confirmActions(pending.actions); }}
+              onCancel={cancelActions}
+              onClose={() => setVoice(false)}
+              wakeOn={wakeOn}
+              onWakeToggle={shown('wake') ? setWakeEnabled : undefined}
+              speakOn={works('speak')}
+              showMute={shown('speak')}
+            />
+          )}
+
         <header
           className="aip-head"
           onPointerDown={startWindowMove}
@@ -1267,8 +1421,8 @@ export default function AiSidebar({ open, onClose, context, runActions, suggesti
             <Welcome
               suggestions={suggestions}
               onPick={s => send(s)}
-              canSnapshot={!!snapshot}
-              onAttach={() => fileRef.current?.click()}
+              canSnapshot={!!snapshot && shown('snapshot')}
+              onAttach={shown('attach') ? () => fileRef.current?.click() : null}
               onPrefill={t => { setInput(t); setTimeout(() => { const el = inputRef.current; if (el) { el.focus(); el.setSelectionRange(0, 1); } }, 0); }}
               onSnapshot={addSnapshot}
               notConfigured={notConfigured}
@@ -1279,7 +1433,7 @@ export default function AiSidebar({ open, onClose, context, runActions, suggesti
               {messages.map((m, i) => <div key={m.id} className="aip-cm" data-cm={`ai:${m.id}`}>{((m, i) => {
                 if (m.role === 'user') {
                   return (
-                    <UserMessage key={m.id} m={m} canEdit={!busy && i === lastUserIdx}
+                    <UserMessage key={m.id} m={m} onToast={setToast} canEdit={!busy && i === lastUserIdx}
                       onEdit={() => editMessage(m.id)} onPreview={setPreview} onCopy={() => copyText(m.content)} />
                   );
                 }
@@ -1292,6 +1446,15 @@ export default function AiSidebar({ open, onClose, context, runActions, suggesti
                         {m.files?.length > 0 && (
                           <div className="aip-files">
                             {m.files.map((f, k) => <MadeFile key={f.hash || k} f={f} onToast={setToast} />)}
+                          </div>
+                        )}
+                        {m.opens?.length > 0 && (
+                          <div className="aip-opens">
+                            {m.opens.map(o => (
+                              <button key={o.id} className="aip-open-btn" onClick={() => openDiagramPage(o.id)} title={o.title || ''}>
+                                <ExternalLink size={13} /><span>Diaqramı aç{m.opens.length > 1 && o.title ? `: ${o.title}` : ''}</span>
+                              </button>
+                            ))}
                           </div>
                         )}
                       </div>
@@ -1345,23 +1508,29 @@ export default function AiSidebar({ open, onClose, context, runActions, suggesti
             />
             <div className="aip-box-bar">
               <div className="aip-box-left">
-                <button className="aip-tool" title="Fayl əlavə et (PDF, şəkil, Word, Excel…)" onClick={() => fileRef.current?.click()}>
-                  <Paperclip size={16} />
-                </button>
-                {snapshot && (
+                {shown('attach') && (
+                  <button className="aip-tool" title="Fayl əlavə et (PDF, şəkil, Word, Excel…)" onClick={() => fileRef.current?.click()}>
+                    <Paperclip size={16} />
+                  </button>
+                )}
+                {snapshot && shown('snapshot') && (
                   <button className="aip-tool" title="Açıq diaqramın şəklini əlavə et — AI onu görsün" onClick={addSnapshot}>
                     <Camera size={16} />
                   </button>
                 )}
+                {shown('live') && (
                 <button className={`aip-tool toggle ${live ? 'on' : ''}`} onClick={() => setLive(v => !v)}
                   title="Canlı: Gemini diaqramı qurarkən onun kursorunu ekranda görün, addım-addım">
                   <Eye size={15} /><span>Canlı</span>
                 </button>
+                )}
+                {shown('deep') && (
                 <button className={`aip-tool toggle ${deep ? 'on' : ''}`} onClick={() => setDeep(v => !v)}
                   title="Dərin düşünmə: mürəkkəb sənədlər və böyük diaqramlar üçün daha diqqətli, bir az yavaş">
                   <Brain size={15} /><span>Dərin</span>
                 </button>
-                <div className="aip-model-wrap">
+                )}
+                {shown('model') && <div className="aip-model-wrap">
                   <button className={`aip-tool model ${modelMenu ? 'on' : ''}`} onClick={() => setModelMenu(v => !v)}
                     title="Modeli dəyiş">
                     <Cpu size={14} />
@@ -1378,8 +1547,12 @@ export default function AiSidebar({ open, onClose, context, runActions, suggesti
                       onClose={() => setModelMenu(false)}
                     />
                   )}
-                </div>
+                </div>}
               </div>
+              {shown('voice') && <button className={`aip-voice ${voice ? 'on' : ''}`} onClick={() => setVoice(v => (v ? false : 'panel'))} aria-pressed={!!voice}
+                title={voice ? 'Səsli söhbəti bitir' : 'Səsli söhbət: danışın, Gemini səslə cavab versin'}>
+                {voice ? <AudioLines size={16} /> : <Mic size={16} />}
+              </button>}
               {busy && !pending ? (
                 <button className="aip-send stop" onClick={stop} title="Dayandır (Esc)"><Square size={13} fill="currentColor" /></button>
               ) : (
@@ -1440,8 +1613,10 @@ export default function AiSidebar({ open, onClose, context, runActions, suggesti
 function Welcome({ suggestions, onPick, onPrefill, canSnapshot, onAttach, onSnapshot, notConfigured }) {
   // design B: big quick-work cards; the page's own suggestions stay below them
   const tiles = [
-    { icon: FileText, title: 'PDF-dən qur', sub: 'hər səhifə yoxlanılır', run: onAttach },
-    { icon: FileInput, title: 'Visio faylı', sub: 'dəqiq çevrilir', run: onAttach },
+    ...(onAttach ? [
+      { icon: FileText, title: 'PDF-dən qur', sub: 'hər səhifə yoxlanılır', run: onAttach },
+      { icon: FileInput, title: 'Visio faylı', sub: 'dəqiq çevrilir', run: onAttach }
+    ] : []),
     ...(canSnapshot
       ? [
         { icon: Eye, title: 'Diaqramı göstər', sub: 'AI açıq diaqramı görsün', run: onSnapshot },
@@ -1486,7 +1661,7 @@ function Welcome({ suggestions, onPick, onPrefill, canSnapshot, onAttach, onSnap
   );
 }
 
-function AttachmentChip({ a, onRemove, onPreview, compact }) {
+function AttachmentChip({ a, onRemove, onPreview, compact, onToast }) {
   if (a.kind === 'loading') {
     return (
       <div className="aip-chip loading">
@@ -1517,6 +1692,11 @@ function AttachmentChip({ a, onRemove, onPreview, compact }) {
           </i>
         )}
       </span>
+      {a.stored && !onRemove && (
+        <button className="aip-chip-dl" onClick={e => { e.stopPropagation(); downloadStored(a, onToast); }} title="Faylı yüklə">
+          <ArrowDownToLine size={13} />
+        </button>
+      )}
       {onRemove && (
         <button className="aip-chip-x" onClick={e => { e.stopPropagation(); onRemove(); }} title="Götür"><X size={12} /></button>
       )}
@@ -1524,7 +1704,7 @@ function AttachmentChip({ a, onRemove, onPreview, compact }) {
   );
 }
 
-function UserMessage({ m, canEdit, onEdit, onPreview, onCopy }) {
+function UserMessage({ m, canEdit, onEdit, onPreview, onCopy, onToast }) {
   if (m.auto) {
     const shot = m.attachments?.[0];
     return (
@@ -1550,7 +1730,7 @@ function UserMessage({ m, canEdit, onEdit, onPreview, onCopy }) {
     <div className="aip-user">
       {m.attachments?.length > 0 && (
         <div className="aip-user-atts">
-          {m.attachments.map(a => <AttachmentChip key={a.id} a={a} compact onPreview={() => onPreview(a)} />)}
+          {m.attachments.map(a => <AttachmentChip key={a.id} a={a} compact onPreview={() => onPreview(a)} onToast={onToast} />)}
         </div>
       )}
       {m.content && <div className="aip-user-bubble">{m.content}</div>}
@@ -1560,6 +1740,25 @@ function UserMessage({ m, canEdit, onEdit, onPreview, onCopy }) {
       </div>
     </div>
   );
+}
+
+/* Opens a diagram the way the address bar does (App listens to popstate and reads the URL). */
+const APP_BASE = (import.meta.env.BASE_URL || '/').replace(/\/ui\/[^/]+\/?$/, '').replace(/\/+$/, '');
+const APP_BASE_PATH = APP_BASE.replace(/^https?:\/\/[^/]+/, '');
+function openDiagramPage(id) {
+  try {
+    window.history.pushState({}, '', `${APP_BASE}/is-axislari/${encodeURIComponent(id)}${window.location.search}`);
+    window.dispatchEvent(new PopStateEvent('popstate'));
+  } catch { window.location.href = `${APP_BASE}/is-axislari/${encodeURIComponent(id)}`; }
+}
+
+/* A file the admin attached: the original is kept on the server, so it downloads again later. */
+async function downloadStored(a, onToast) {
+  try {
+    const blob = await aiApi.output(a.stored);
+    const { downloadBlob } = await import('./aiWord.js');
+    downloadBlob(blob, a.name);
+  } catch (e) { onToast?.(e.message || 'Fayl yüklənmədi'); }
 }
 
 /* A Word file ALM-AI made: kept on the server, so it downloads again from any PC, any time. */
@@ -1600,7 +1799,8 @@ function AiProgress({ m, streaming, elapsed, thoughtOpen, setThoughtOpen }) {
   const wordJob = items.length > 0 || pr.frame;
   const label = x => `${x.no ? `${x.no} ` : ''}${x.title || ''}`.trim() || 'İş axını';
   const steps = [];
-  steps.push({ key: 'read', title: reads.length ? `Diaqramlar oxundu (${reads.length})` : 'Diaqramlar oxunur', state: reads.length ? (pr.phase === 'read' && !pr.planDone && streaming ? 'active' : 'done') : (streaming ? 'active' : 'done'), show: reads.length > 0 || wordJob });
+  const readWord = reads.some(r => r.kind) ? (reads.length ? 'Oxundu' : 'Oxunur') : (reads.length ? 'Diaqramlar oxundu' : 'Diaqramlar oxunur');
+  steps.push({ key: 'read', title: reads.length ? `${readWord} (${reads.length})` : readWord, state: reads.length ? (pr.phase === 'read' && !pr.planDone && streaming ? 'active' : 'done') : (streaming ? 'active' : 'done'), show: reads.length > 0 || wordJob });
   // the document plan is a Word step only: reading a diagram or two for another job is not a document
   steps.push({ key: 'plan', title: 'Sənədin planı (başlıq, cədvəllər)', state: pr.planDone || !streaming ? 'done' : (reads.length ? 'active' : 'wait'), show: !!wordJob });
   if (wordJob || (streaming && pr.planDone)) {
@@ -1782,7 +1982,8 @@ function AssistantMessage({ m, isLast, busy, elapsed, hadAttachments, onCopy, on
         {!streaming && !m.error && (m.content || m.ask) && (
           <div className="aip-msg-tools">
             <button className="aip-ib xs" title="Kopyala" onClick={onCopy}><Copy size={13} /></button>
-            {isLast && !busy && <button className="aip-ib xs" title="Yenidən yarat" onClick={onRegenerate}><RotateCcw size={13} /></button>}
+            {isLast && !busy && !m.quick && <button className="aip-ib xs" title="Yenidən yarat" onClick={onRegenerate}><RotateCcw size={13} /></button>}
+            {m.quick && <span className="aip-meta" title="Bu əmri panel özü başa düşdü: Gemini çağırılmadı">sürətli əmr · AI işlədilmədi · 0 token</span>}
             {m.meta?.model && (
               <span className="aip-meta" title={(m.meta.attempts || []).map(a => `${a.provider}:${a.model} ${a.ok ? '✓' : '✗ ' + (a.error || '')}`).join('\n')}>
                 {shortModel(`${m.meta.provider}:${m.meta.model}`)}

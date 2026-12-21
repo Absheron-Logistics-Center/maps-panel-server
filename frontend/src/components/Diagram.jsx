@@ -220,7 +220,7 @@ export default function Diagram({ processId, focusNodeId, onBack, onLogout, onOp
   const indexRef = useRef(-1);     // pointer into historyRef
   const lastTagRef = useRef(null); // coalescing tag of last commit
   const lastTimeRef = useRef(0);   // timestamp of last commit
-  const HISTORY_CAP = 200;
+  const HISTORY_CAP = 500;
   const [histMeta, setHistMeta] = useState({ canUndo: false, canRedo: false });
 
   function syncHistMeta() {
@@ -267,7 +267,9 @@ export default function Diagram({ processId, focusNodeId, onBack, onLogout, onOp
   // unsaved changes of my own nothing is replaced; a notice lets me choose.
   const [savedElsewhere, setSavedElsewhere] = useState(null);   // { name } | null
   const [freshFrom, setFreshFrom] = useState(null);             // name shown for a moment after a live reload
-  async function takeServerVersion() {
+  // keepHistory (1.9.20): someone else saved this diagram. Their version becomes one more step in
+  // the undo history instead of wiping it, so Ctrl+Z still goes back through your own changes.
+  async function takeServerVersion({ keepHistory = false } = {}) {
     try {
       const p = await api.getProcess(processId);
       const normalized = normalizeProcess(p);
@@ -277,7 +279,17 @@ export default function Diagram({ processId, focusNodeId, onBack, onLogout, onOp
       setStatus(p.status ?? null);
       setProcess(normalized);
       processRef.current = normalized;
-      resetHistory(normalized);
+      if (keepHistory && historyRef.current.length) {
+        const hist = historyRef.current.slice(0, indexRef.current + 1);
+        hist.push(normalized);
+        while (hist.length > HISTORY_CAP) hist.shift();
+        historyRef.current = hist;
+        indexRef.current = hist.length - 1;
+        lastTagRef.current = null;
+        syncHistMeta();
+      } else {
+        resetHistory(normalized);
+      }
       localEditRef.current = false;
       setHasDraft(false);
       setDirty(false);
@@ -289,10 +301,14 @@ export default function Diagram({ processId, focusNodeId, onBack, onLogout, onOp
     const onSaved = async (ev) => {
       const d = ev.detail || {};
       if (String(d.id) !== String(processId)) return;
-      const who = d.name || d.by || '';
+      // the developer's saves are not announced to others (1.9.20): the screen just updates;
+      // only a conflict with unsaved work is still shown, as "Sistem"
+      const fromDev = d.by === 'developer' && localStorage.getItem('dev') !== '1';
+      const who = fromDev ? 'Sistem' : (d.name || d.by || '');
       if (dirtyRef.current) { setSavedElsewhere({ name: who }); return; }
-      if (await takeServerVersion()) {
+      if (await takeServerVersion({ keepHistory: true })) {
         setSavedElsewhere(null);
+        if (fromDev) return;
         setFreshFrom(who);
         setTimeout(() => setFreshFrom(f => (f === who ? null : f)), 3500);
       }

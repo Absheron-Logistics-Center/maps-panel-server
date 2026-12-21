@@ -1,14 +1,14 @@
 {
   "results": {
-    "1.9.0": {
-      "version": "1.9.0",
-      "at": "2026-12-18T07:09:43.000Z",
-      "ms": 178791,
-      "total": 6807,
-      "ok": 6789,
-      "warn": 18,
+    "1.9.21": {
+      "version": "1.9.21",
+      "at": "2026-12-21T11:49:06.924Z",
+      "ms": 58737,
+      "total": 7106,
+      "ok": 7091,
+      "warn": 15,
       "fail": 0,
-      "groups": 124,
+      "groups": 129,
       "by": "developer",
       "problems": [
         {
@@ -90,46 +90,28 @@
           "detail": "xəttdə 5 px-lik kiçik pillə var (3047,970 → 3230,970 → 3230,975 → 3260,975)"
         },
         {
-          "group": "Beynəlxalq daşıma çərçivəsində idxal əməliyyatlarına dair daxil olmuş müştəri sorğularının emalı və icrasına dair iş axını",
-          "name": "Fiqur 36",
+          "group": "Cari təmir işlərinin idarə edilməsi üzrə iş axını (yeni)",
+          "name": "Ox 12 → 13",
           "status": "warn",
-          "detail": "mətni boşdur"
+          "detail": "fiqur 11-in üstündən keçir"
         },
         {
-          "group": "Beynəlxalq daşıma çərçivəsində idxal əməliyyatlarına dair daxil olmuş müştəri sorğularının emalı və icrasına dair iş axını",
-          "name": "Fiqur 38",
+          "group": "Cari təmir işlərinin idarə edilməsi üzrə iş axını (yeni)",
+          "name": "Ox 19 → 20",
           "status": "warn",
-          "detail": "mətni boşdur"
-        },
-        {
-          "group": "Beynəlxalq daşıma çərçivəsində idxal əməliyyatlarına dair daxil olmuş müştəri sorğularının emalı və icrasına dair iş axını (yeni)",
-          "name": "Fiqur 32",
-          "status": "warn",
-          "detail": "mətni boşdur"
-        },
-        {
-          "group": "Beynəlxalq daşıma çərçivəsində idxal əməliyyatlarına dair daxil olmuş müştəri sorğularının emalı və icrasına dair iş axını (yeni)",
-          "name": "Fiqur 33",
-          "status": "warn",
-          "detail": "mətni boşdur"
-        },
-        {
-          "group": "Beynəlxalq daşıma çərçivəsində idxal əməliyyatlarına dair daxil olmuş müştəri sorğularının emalı və icrasına dair iş axını (yeni)",
-          "name": "Fiqur 34",
-          "status": "warn",
-          "detail": "mətni boşdur"
+          "detail": "fiqur 9-in üstündən keçir"
         }
       ]
     },
-    "1.8.50": {
-      "version": "1.8.50",
-      "at": "2026-12-18T06:38:21.965Z",
-      "ms": 39720,
-      "total": 6807,
-      "ok": 6789,
-      "warn": 18,
+    "1.9.14": {
+      "version": "1.9.14",
+      "at": "2026-12-21T08:30:04.487Z",
+      "ms": 156422,
+      "total": 7025,
+      "ok": 7010,
+      "warn": 15,
       "fail": 0,
-      "groups": 124,
+      "groups": 128,
       "by": "developer",
       "problems": [
         {
@@ -211,41 +193,1265 @@
           "detail": "xəttdə 5 px-lik kiçik pillə var (3047,970 → 3230,970 → 3230,975 → 3260,975)"
         },
         {
-          "group": "Beynəlxalq daşıma çərçivəsində idxal əməliyyatlarına dair daxil olmuş müştəri sorğularının emalı və icrasına dair iş axını",
-          "name": "Fiqur 36",
+          "group": "Cari təmir işlərinin idarə edilməsi üzrə iş axını (yeni)",
+          "name": "Ox 12 → 13",
           "status": "warn",
-          "detail": "mətni boşdur"
+          "detail": "fiqur 11-in üstündən keçir"
         },
         {
-          "group": "Beynəlxalq daşıma çərçivəsində idxal əməliyyatlarına dair daxil olmuş müştəri sorğularının emalı və icrasına dair iş axını",
-          "name": "Fiqur 38",
+          "group": "Cari təmir işlərinin idarə edilməsi üzrə iş axını (yeni)",
+          "name": "Ox 19 → 20",
           "status": "warn",
-          "detail": "mətni boşdur"
-        },
-        {
-          "group": "Beynəlxalq daşıma çərçivəsində idxal əməliyyatlarına dair daxil olmuş müştəri sorğularının emalı və icrasına dair iş axını (yeni)",
-          "name": "Fiqur 32",
-          "status": "warn",
-          "detail": "mətni boşdur"
-        },
-        {
-          "group": "Beynəlxalq daşıma çərçivəsində idxal əməliyyatlarına dair daxil olmuş müştəri sorğularının emalı və icrasına dair iş axını (yeni)",
-          "name": "Fiqur 33",
-          "status": "warn",
-          "detail": "mətni boşdur"
-        },
-        {
-          "group": "Beynəlxalq daşıma çərçivəsində idxal əməliyyatlarına dair daxil olmuş müştəri sorğularının emalı və icrasına dair iş axını (yeni)",
-          "name": "Fiqur 34",
-          "status": "warn",
-          "detail": "mətni boşdur"
+          "detail": "fiqur 9-in üstündən keçir"
         }
       ]
     },
-    "1.9.7": {
-      "version": "1.9.7",
-      "at": "2026-12-17T23:31:50.006Z",
-      "ms": 40181,
+    "1.9.13": {
+      "version": "1.9.13",
+      "at": "2026-12-21T08:22:03.547Z",
+      "ms": 74832,
+      "total": 7025,
+      "ok": 7010,
+      "warn": 15,
+      "fail": 0,
+      "groups": 128,
+      "by": "developer",
+      "problems": [
+        {
+          "group": "Abşeron Özəl Sənaye Məhəlləsində rezidentlik prosesinin idarəedilməsinə dair iş axını",
+          "name": "Fiqur (nömrəsiz)",
+          "status": "warn",
+          "detail": "mətni boşdur"
+        },
+        {
+          "group": "MÜŞTƏRİ SORĞUSUNUN QƏBULU (Qeyri-tranzit əməliyyatlar)",
+          "name": "Fiqur (nömrəsiz)",
+          "status": "warn",
+          "detail": "mətni boşdur"
+        },
+        {
+          "group": "MÜŞTƏRİ SORĞUSUNUN QƏBULU (Qeyri-tranzit əməliyyatlar)",
+          "name": "Fiqur (nömrəsiz)",
+          "status": "warn",
+          "detail": "mətni boşdur"
+        },
+        {
+          "group": "BƏYANETMƏ FƏALİYYƏTİ (Qeyri-tranzit əməliyyatları)",
+          "name": "Fiqur 12",
+          "status": "warn",
+          "detail": "mətni boşdur"
+        },
+        {
+          "group": "BROKER FƏALİYYƏTİ (Qeyri-tranzit/İdxal_Abşeron terminalı)",
+          "name": "Fiqur .",
+          "status": "warn",
+          "detail": "mətni boşdur"
+        },
+        {
+          "group": "BROKER FƏALİYYƏTİ (Qeyri-tranzit/Tır idxalı_İpək Yolu Terminalı, BBGİ)",
+          "name": "Fiqur (nömrəsiz)",
+          "status": "warn",
+          "detail": "mətni boşdur"
+        },
+        {
+          "group": "BROKER FƏALİYYƏTİ (Qeyri-tranzit/İdxal_Hava yolu)",
+          "name": "Fiqur (nömrəsiz)",
+          "status": "warn",
+          "detail": "mətni boşdur"
+        },
+        {
+          "group": "BROKER FƏALİYYƏTİ (İxrac əməliyyatları)",
+          "name": "Fiqur (nömrəsiz)",
+          "status": "warn",
+          "detail": "mətni boşdur"
+        },
+        {
+          "group": "BROKER FƏALİYYƏTİ (Tranzit əməliyyatları)",
+          "name": "Fiqur (nömrəsiz)",
+          "status": "warn",
+          "detail": "mətni boşdur"
+        },
+        {
+          "group": "XƏRCLƏRİN TANINMASI",
+          "name": "Fiqur (nömrəsiz)",
+          "status": "warn",
+          "detail": "mətni boşdur"
+        },
+        {
+          "group": "XƏRCLƏRİN TANINMASI",
+          "name": "Fiqur .",
+          "status": "warn",
+          "detail": "mətni boşdur"
+        },
+        {
+          "group": "XİAN Absheron Xərclərin tanınması prosesi",
+          "name": "Fiqur (nömrəsiz)",
+          "status": "warn",
+          "detail": "mətni boşdur"
+        },
+        {
+          "group": "Dəmir yolu ilə idxal olunan konteyner yüklərinin \"qapıdan-qapıya\" xidməti çərçivəsində birbaşa müştərinin təyin etdiyi ünvana çatdırılmasına dair iş axını",
+          "name": "Ox 16.1 → 16.1.1",
+          "status": "warn",
+          "detail": "xəttdə 5 px-lik kiçik pillə var (3047,970 → 3230,970 → 3230,975 → 3260,975)"
+        },
+        {
+          "group": "Cari təmir işlərinin idarə edilməsi üzrə iş axını (yeni)",
+          "name": "Ox 12 → 13",
+          "status": "warn",
+          "detail": "fiqur 11-in üstündən keçir"
+        },
+        {
+          "group": "Cari təmir işlərinin idarə edilməsi üzrə iş axını (yeni)",
+          "name": "Ox 19 → 20",
+          "status": "warn",
+          "detail": "fiqur 9-in üstündən keçir"
+        }
+      ]
+    },
+    "1.9.12": {
+      "version": "1.9.12",
+      "at": "2026-12-21T08:19:13.404Z",
+      "ms": 57380,
+      "total": 7025,
+      "ok": 7010,
+      "warn": 15,
+      "fail": 0,
+      "groups": 128,
+      "by": "developer",
+      "problems": [
+        {
+          "group": "Abşeron Özəl Sənaye Məhəlləsində rezidentlik prosesinin idarəedilməsinə dair iş axını",
+          "name": "Fiqur (nömrəsiz)",
+          "status": "warn",
+          "detail": "mətni boşdur"
+        },
+        {
+          "group": "MÜŞTƏRİ SORĞUSUNUN QƏBULU (Qeyri-tranzit əməliyyatlar)",
+          "name": "Fiqur (nömrəsiz)",
+          "status": "warn",
+          "detail": "mətni boşdur"
+        },
+        {
+          "group": "MÜŞTƏRİ SORĞUSUNUN QƏBULU (Qeyri-tranzit əməliyyatlar)",
+          "name": "Fiqur (nömrəsiz)",
+          "status": "warn",
+          "detail": "mətni boşdur"
+        },
+        {
+          "group": "BƏYANETMƏ FƏALİYYƏTİ (Qeyri-tranzit əməliyyatları)",
+          "name": "Fiqur 12",
+          "status": "warn",
+          "detail": "mətni boşdur"
+        },
+        {
+          "group": "BROKER FƏALİYYƏTİ (Qeyri-tranzit/İdxal_Abşeron terminalı)",
+          "name": "Fiqur .",
+          "status": "warn",
+          "detail": "mətni boşdur"
+        },
+        {
+          "group": "BROKER FƏALİYYƏTİ (Qeyri-tranzit/Tır idxalı_İpək Yolu Terminalı, BBGİ)",
+          "name": "Fiqur (nömrəsiz)",
+          "status": "warn",
+          "detail": "mətni boşdur"
+        },
+        {
+          "group": "BROKER FƏALİYYƏTİ (Qeyri-tranzit/İdxal_Hava yolu)",
+          "name": "Fiqur (nömrəsiz)",
+          "status": "warn",
+          "detail": "mətni boşdur"
+        },
+        {
+          "group": "BROKER FƏALİYYƏTİ (İxrac əməliyyatları)",
+          "name": "Fiqur (nömrəsiz)",
+          "status": "warn",
+          "detail": "mətni boşdur"
+        },
+        {
+          "group": "BROKER FƏALİYYƏTİ (Tranzit əməliyyatları)",
+          "name": "Fiqur (nömrəsiz)",
+          "status": "warn",
+          "detail": "mətni boşdur"
+        },
+        {
+          "group": "XƏRCLƏRİN TANINMASI",
+          "name": "Fiqur (nömrəsiz)",
+          "status": "warn",
+          "detail": "mətni boşdur"
+        },
+        {
+          "group": "XƏRCLƏRİN TANINMASI",
+          "name": "Fiqur .",
+          "status": "warn",
+          "detail": "mətni boşdur"
+        },
+        {
+          "group": "XİAN Absheron Xərclərin tanınması prosesi",
+          "name": "Fiqur (nömrəsiz)",
+          "status": "warn",
+          "detail": "mətni boşdur"
+        },
+        {
+          "group": "Dəmir yolu ilə idxal olunan konteyner yüklərinin \"qapıdan-qapıya\" xidməti çərçivəsində birbaşa müştərinin təyin etdiyi ünvana çatdırılmasına dair iş axını",
+          "name": "Ox 16.1 → 16.1.1",
+          "status": "warn",
+          "detail": "xəttdə 5 px-lik kiçik pillə var (3047,970 → 3230,970 → 3230,975 → 3260,975)"
+        },
+        {
+          "group": "Cari təmir işlərinin idarə edilməsi üzrə iş axını (yeni)",
+          "name": "Ox 12 → 13",
+          "status": "warn",
+          "detail": "fiqur 11-in üstündən keçir"
+        },
+        {
+          "group": "Cari təmir işlərinin idarə edilməsi üzrə iş axını (yeni)",
+          "name": "Ox 19 → 20",
+          "status": "warn",
+          "detail": "fiqur 9-in üstündən keçir"
+        }
+      ]
+    },
+    "1.9.24": {
+      "version": "1.9.24",
+      "at": "2026-12-21T00:43:18.307Z",
+      "ms": 65935,
+      "total": 7106,
+      "ok": 7091,
+      "warn": 15,
+      "fail": 0,
+      "groups": 129,
+      "by": "developer",
+      "problems": [
+        {
+          "group": "Abşeron Özəl Sənaye Məhəlləsində rezidentlik prosesinin idarəedilməsinə dair iş axını",
+          "name": "Fiqur (nömrəsiz)",
+          "status": "warn",
+          "detail": "mətni boşdur"
+        },
+        {
+          "group": "MÜŞTƏRİ SORĞUSUNUN QƏBULU (Qeyri-tranzit əməliyyatlar)",
+          "name": "Fiqur (nömrəsiz)",
+          "status": "warn",
+          "detail": "mətni boşdur"
+        },
+        {
+          "group": "MÜŞTƏRİ SORĞUSUNUN QƏBULU (Qeyri-tranzit əməliyyatlar)",
+          "name": "Fiqur (nömrəsiz)",
+          "status": "warn",
+          "detail": "mətni boşdur"
+        },
+        {
+          "group": "BƏYANETMƏ FƏALİYYƏTİ (Qeyri-tranzit əməliyyatları)",
+          "name": "Fiqur 12",
+          "status": "warn",
+          "detail": "mətni boşdur"
+        },
+        {
+          "group": "BROKER FƏALİYYƏTİ (Qeyri-tranzit/İdxal_Abşeron terminalı)",
+          "name": "Fiqur .",
+          "status": "warn",
+          "detail": "mətni boşdur"
+        },
+        {
+          "group": "BROKER FƏALİYYƏTİ (Qeyri-tranzit/Tır idxalı_İpək Yolu Terminalı, BBGİ)",
+          "name": "Fiqur (nömrəsiz)",
+          "status": "warn",
+          "detail": "mətni boşdur"
+        },
+        {
+          "group": "BROKER FƏALİYYƏTİ (Qeyri-tranzit/İdxal_Hava yolu)",
+          "name": "Fiqur (nömrəsiz)",
+          "status": "warn",
+          "detail": "mətni boşdur"
+        },
+        {
+          "group": "BROKER FƏALİYYƏTİ (İxrac əməliyyatları)",
+          "name": "Fiqur (nömrəsiz)",
+          "status": "warn",
+          "detail": "mətni boşdur"
+        },
+        {
+          "group": "BROKER FƏALİYYƏTİ (Tranzit əməliyyatları)",
+          "name": "Fiqur (nömrəsiz)",
+          "status": "warn",
+          "detail": "mətni boşdur"
+        },
+        {
+          "group": "XƏRCLƏRİN TANINMASI",
+          "name": "Fiqur (nömrəsiz)",
+          "status": "warn",
+          "detail": "mətni boşdur"
+        },
+        {
+          "group": "XƏRCLƏRİN TANINMASI",
+          "name": "Fiqur .",
+          "status": "warn",
+          "detail": "mətni boşdur"
+        },
+        {
+          "group": "XİAN Absheron Xərclərin tanınması prosesi",
+          "name": "Fiqur (nömrəsiz)",
+          "status": "warn",
+          "detail": "mətni boşdur"
+        },
+        {
+          "group": "Dəmir yolu ilə idxal olunan konteyner yüklərinin \"qapıdan-qapıya\" xidməti çərçivəsində birbaşa müştərinin təyin etdiyi ünvana çatdırılmasına dair iş axını",
+          "name": "Ox 16.1 → 16.1.1",
+          "status": "warn",
+          "detail": "xəttdə 5 px-lik kiçik pillə var (3047,970 → 3230,970 → 3230,975 → 3260,975)"
+        },
+        {
+          "group": "Cari təmir işlərinin idarə edilməsi üzrə iş axını (yeni)",
+          "name": "Ox 12 → 13",
+          "status": "warn",
+          "detail": "fiqur 11-in üstündən keçir"
+        },
+        {
+          "group": "Cari təmir işlərinin idarə edilməsi üzrə iş axını (yeni)",
+          "name": "Ox 19 → 20",
+          "status": "warn",
+          "detail": "fiqur 9-in üstündən keçir"
+        }
+      ]
+    },
+    "1.9.23": {
+      "version": "1.9.23",
+      "at": "2026-12-21T00:15:15.384Z",
+      "ms": 71249,
+      "total": 7106,
+      "ok": 7091,
+      "warn": 15,
+      "fail": 0,
+      "groups": 129,
+      "by": "developer",
+      "problems": [
+        {
+          "group": "Abşeron Özəl Sənaye Məhəlləsində rezidentlik prosesinin idarəedilməsinə dair iş axını",
+          "name": "Fiqur (nömrəsiz)",
+          "status": "warn",
+          "detail": "mətni boşdur"
+        },
+        {
+          "group": "MÜŞTƏRİ SORĞUSUNUN QƏBULU (Qeyri-tranzit əməliyyatlar)",
+          "name": "Fiqur (nömrəsiz)",
+          "status": "warn",
+          "detail": "mətni boşdur"
+        },
+        {
+          "group": "MÜŞTƏRİ SORĞUSUNUN QƏBULU (Qeyri-tranzit əməliyyatlar)",
+          "name": "Fiqur (nömrəsiz)",
+          "status": "warn",
+          "detail": "mətni boşdur"
+        },
+        {
+          "group": "BƏYANETMƏ FƏALİYYƏTİ (Qeyri-tranzit əməliyyatları)",
+          "name": "Fiqur 12",
+          "status": "warn",
+          "detail": "mətni boşdur"
+        },
+        {
+          "group": "BROKER FƏALİYYƏTİ (Qeyri-tranzit/İdxal_Abşeron terminalı)",
+          "name": "Fiqur .",
+          "status": "warn",
+          "detail": "mətni boşdur"
+        },
+        {
+          "group": "BROKER FƏALİYYƏTİ (Qeyri-tranzit/Tır idxalı_İpək Yolu Terminalı, BBGİ)",
+          "name": "Fiqur (nömrəsiz)",
+          "status": "warn",
+          "detail": "mətni boşdur"
+        },
+        {
+          "group": "BROKER FƏALİYYƏTİ (Qeyri-tranzit/İdxal_Hava yolu)",
+          "name": "Fiqur (nömrəsiz)",
+          "status": "warn",
+          "detail": "mətni boşdur"
+        },
+        {
+          "group": "BROKER FƏALİYYƏTİ (İxrac əməliyyatları)",
+          "name": "Fiqur (nömrəsiz)",
+          "status": "warn",
+          "detail": "mətni boşdur"
+        },
+        {
+          "group": "BROKER FƏALİYYƏTİ (Tranzit əməliyyatları)",
+          "name": "Fiqur (nömrəsiz)",
+          "status": "warn",
+          "detail": "mətni boşdur"
+        },
+        {
+          "group": "XƏRCLƏRİN TANINMASI",
+          "name": "Fiqur (nömrəsiz)",
+          "status": "warn",
+          "detail": "mətni boşdur"
+        },
+        {
+          "group": "XƏRCLƏRİN TANINMASI",
+          "name": "Fiqur .",
+          "status": "warn",
+          "detail": "mətni boşdur"
+        },
+        {
+          "group": "XİAN Absheron Xərclərin tanınması prosesi",
+          "name": "Fiqur (nömrəsiz)",
+          "status": "warn",
+          "detail": "mətni boşdur"
+        },
+        {
+          "group": "Dəmir yolu ilə idxal olunan konteyner yüklərinin \"qapıdan-qapıya\" xidməti çərçivəsində birbaşa müştərinin təyin etdiyi ünvana çatdırılmasına dair iş axını",
+          "name": "Ox 16.1 → 16.1.1",
+          "status": "warn",
+          "detail": "xəttdə 5 px-lik kiçik pillə var (3047,970 → 3230,970 → 3230,975 → 3260,975)"
+        },
+        {
+          "group": "Cari təmir işlərinin idarə edilməsi üzrə iş axını (yeni)",
+          "name": "Ox 12 → 13",
+          "status": "warn",
+          "detail": "fiqur 11-in üstündən keçir"
+        },
+        {
+          "group": "Cari təmir işlərinin idarə edilməsi üzrə iş axını (yeni)",
+          "name": "Ox 19 → 20",
+          "status": "warn",
+          "detail": "fiqur 9-in üstündən keçir"
+        }
+      ]
+    },
+    "1.9.22": {
+      "version": "1.9.22",
+      "at": "2026-12-21T00:05:14.412Z",
+      "ms": 52133,
+      "total": 7106,
+      "ok": 7091,
+      "warn": 15,
+      "fail": 0,
+      "groups": 129,
+      "by": "developer",
+      "problems": [
+        {
+          "group": "Abşeron Özəl Sənaye Məhəlləsində rezidentlik prosesinin idarəedilməsinə dair iş axını",
+          "name": "Fiqur (nömrəsiz)",
+          "status": "warn",
+          "detail": "mətni boşdur"
+        },
+        {
+          "group": "MÜŞTƏRİ SORĞUSUNUN QƏBULU (Qeyri-tranzit əməliyyatlar)",
+          "name": "Fiqur (nömrəsiz)",
+          "status": "warn",
+          "detail": "mətni boşdur"
+        },
+        {
+          "group": "MÜŞTƏRİ SORĞUSUNUN QƏBULU (Qeyri-tranzit əməliyyatlar)",
+          "name": "Fiqur (nömrəsiz)",
+          "status": "warn",
+          "detail": "mətni boşdur"
+        },
+        {
+          "group": "BƏYANETMƏ FƏALİYYƏTİ (Qeyri-tranzit əməliyyatları)",
+          "name": "Fiqur 12",
+          "status": "warn",
+          "detail": "mətni boşdur"
+        },
+        {
+          "group": "BROKER FƏALİYYƏTİ (Qeyri-tranzit/İdxal_Abşeron terminalı)",
+          "name": "Fiqur .",
+          "status": "warn",
+          "detail": "mətni boşdur"
+        },
+        {
+          "group": "BROKER FƏALİYYƏTİ (Qeyri-tranzit/Tır idxalı_İpək Yolu Terminalı, BBGİ)",
+          "name": "Fiqur (nömrəsiz)",
+          "status": "warn",
+          "detail": "mətni boşdur"
+        },
+        {
+          "group": "BROKER FƏALİYYƏTİ (Qeyri-tranzit/İdxal_Hava yolu)",
+          "name": "Fiqur (nömrəsiz)",
+          "status": "warn",
+          "detail": "mətni boşdur"
+        },
+        {
+          "group": "BROKER FƏALİYYƏTİ (İxrac əməliyyatları)",
+          "name": "Fiqur (nömrəsiz)",
+          "status": "warn",
+          "detail": "mətni boşdur"
+        },
+        {
+          "group": "BROKER FƏALİYYƏTİ (Tranzit əməliyyatları)",
+          "name": "Fiqur (nömrəsiz)",
+          "status": "warn",
+          "detail": "mətni boşdur"
+        },
+        {
+          "group": "XƏRCLƏRİN TANINMASI",
+          "name": "Fiqur (nömrəsiz)",
+          "status": "warn",
+          "detail": "mətni boşdur"
+        },
+        {
+          "group": "XƏRCLƏRİN TANINMASI",
+          "name": "Fiqur .",
+          "status": "warn",
+          "detail": "mətni boşdur"
+        },
+        {
+          "group": "XİAN Absheron Xərclərin tanınması prosesi",
+          "name": "Fiqur (nömrəsiz)",
+          "status": "warn",
+          "detail": "mətni boşdur"
+        },
+        {
+          "group": "Dəmir yolu ilə idxal olunan konteyner yüklərinin \"qapıdan-qapıya\" xidməti çərçivəsində birbaşa müştərinin təyin etdiyi ünvana çatdırılmasına dair iş axını",
+          "name": "Ox 16.1 → 16.1.1",
+          "status": "warn",
+          "detail": "xəttdə 5 px-lik kiçik pillə var (3047,970 → 3230,970 → 3230,975 → 3260,975)"
+        },
+        {
+          "group": "Cari təmir işlərinin idarə edilməsi üzrə iş axını (yeni)",
+          "name": "Ox 12 → 13",
+          "status": "warn",
+          "detail": "fiqur 11-in üstündən keçir"
+        },
+        {
+          "group": "Cari təmir işlərinin idarə edilməsi üzrə iş axını (yeni)",
+          "name": "Ox 19 → 20",
+          "status": "warn",
+          "detail": "fiqur 9-in üstündən keçir"
+        }
+      ]
+    },
+    "1.9.20": {
+      "version": "1.9.20",
+      "at": "2026-12-20T23:36:11.844Z",
+      "ms": 56658,
+      "total": 7106,
+      "ok": 7091,
+      "warn": 15,
+      "fail": 0,
+      "groups": 129,
+      "by": "developer",
+      "problems": [
+        {
+          "group": "Abşeron Özəl Sənaye Məhəlləsində rezidentlik prosesinin idarəedilməsinə dair iş axını",
+          "name": "Fiqur (nömrəsiz)",
+          "status": "warn",
+          "detail": "mətni boşdur"
+        },
+        {
+          "group": "MÜŞTƏRİ SORĞUSUNUN QƏBULU (Qeyri-tranzit əməliyyatlar)",
+          "name": "Fiqur (nömrəsiz)",
+          "status": "warn",
+          "detail": "mətni boşdur"
+        },
+        {
+          "group": "MÜŞTƏRİ SORĞUSUNUN QƏBULU (Qeyri-tranzit əməliyyatlar)",
+          "name": "Fiqur (nömrəsiz)",
+          "status": "warn",
+          "detail": "mətni boşdur"
+        },
+        {
+          "group": "BƏYANETMƏ FƏALİYYƏTİ (Qeyri-tranzit əməliyyatları)",
+          "name": "Fiqur 12",
+          "status": "warn",
+          "detail": "mətni boşdur"
+        },
+        {
+          "group": "BROKER FƏALİYYƏTİ (Qeyri-tranzit/İdxal_Abşeron terminalı)",
+          "name": "Fiqur .",
+          "status": "warn",
+          "detail": "mətni boşdur"
+        },
+        {
+          "group": "BROKER FƏALİYYƏTİ (Qeyri-tranzit/Tır idxalı_İpək Yolu Terminalı, BBGİ)",
+          "name": "Fiqur (nömrəsiz)",
+          "status": "warn",
+          "detail": "mətni boşdur"
+        },
+        {
+          "group": "BROKER FƏALİYYƏTİ (Qeyri-tranzit/İdxal_Hava yolu)",
+          "name": "Fiqur (nömrəsiz)",
+          "status": "warn",
+          "detail": "mətni boşdur"
+        },
+        {
+          "group": "BROKER FƏALİYYƏTİ (İxrac əməliyyatları)",
+          "name": "Fiqur (nömrəsiz)",
+          "status": "warn",
+          "detail": "mətni boşdur"
+        },
+        {
+          "group": "BROKER FƏALİYYƏTİ (Tranzit əməliyyatları)",
+          "name": "Fiqur (nömrəsiz)",
+          "status": "warn",
+          "detail": "mətni boşdur"
+        },
+        {
+          "group": "XƏRCLƏRİN TANINMASI",
+          "name": "Fiqur (nömrəsiz)",
+          "status": "warn",
+          "detail": "mətni boşdur"
+        },
+        {
+          "group": "XƏRCLƏRİN TANINMASI",
+          "name": "Fiqur .",
+          "status": "warn",
+          "detail": "mətni boşdur"
+        },
+        {
+          "group": "XİAN Absheron Xərclərin tanınması prosesi",
+          "name": "Fiqur (nömrəsiz)",
+          "status": "warn",
+          "detail": "mətni boşdur"
+        },
+        {
+          "group": "Dəmir yolu ilə idxal olunan konteyner yüklərinin \"qapıdan-qapıya\" xidməti çərçivəsində birbaşa müştərinin təyin etdiyi ünvana çatdırılmasına dair iş axını",
+          "name": "Ox 16.1 → 16.1.1",
+          "status": "warn",
+          "detail": "xəttdə 5 px-lik kiçik pillə var (3047,970 → 3230,970 → 3230,975 → 3260,975)"
+        },
+        {
+          "group": "Cari təmir işlərinin idarə edilməsi üzrə iş axını (yeni)",
+          "name": "Ox 12 → 13",
+          "status": "warn",
+          "detail": "fiqur 11-in üstündən keçir"
+        },
+        {
+          "group": "Cari təmir işlərinin idarə edilməsi üzrə iş axını (yeni)",
+          "name": "Ox 19 → 20",
+          "status": "warn",
+          "detail": "fiqur 9-in üstündən keçir"
+        }
+      ]
+    },
+    "1.9.19": {
+      "version": "1.9.19",
+      "at": "2026-12-20T23:14:07.141Z",
+      "ms": 89326,
+      "total": 7106,
+      "ok": 7091,
+      "warn": 15,
+      "fail": 0,
+      "groups": 129,
+      "by": "developer",
+      "problems": [
+        {
+          "group": "Abşeron Özəl Sənaye Məhəlləsində rezidentlik prosesinin idarəedilməsinə dair iş axını",
+          "name": "Fiqur (nömrəsiz)",
+          "status": "warn",
+          "detail": "mətni boşdur"
+        },
+        {
+          "group": "MÜŞTƏRİ SORĞUSUNUN QƏBULU (Qeyri-tranzit əməliyyatlar)",
+          "name": "Fiqur (nömrəsiz)",
+          "status": "warn",
+          "detail": "mətni boşdur"
+        },
+        {
+          "group": "MÜŞTƏRİ SORĞUSUNUN QƏBULU (Qeyri-tranzit əməliyyatlar)",
+          "name": "Fiqur (nömrəsiz)",
+          "status": "warn",
+          "detail": "mətni boşdur"
+        },
+        {
+          "group": "BƏYANETMƏ FƏALİYYƏTİ (Qeyri-tranzit əməliyyatları)",
+          "name": "Fiqur 12",
+          "status": "warn",
+          "detail": "mətni boşdur"
+        },
+        {
+          "group": "BROKER FƏALİYYƏTİ (Qeyri-tranzit/İdxal_Abşeron terminalı)",
+          "name": "Fiqur .",
+          "status": "warn",
+          "detail": "mətni boşdur"
+        },
+        {
+          "group": "BROKER FƏALİYYƏTİ (Qeyri-tranzit/Tır idxalı_İpək Yolu Terminalı, BBGİ)",
+          "name": "Fiqur (nömrəsiz)",
+          "status": "warn",
+          "detail": "mətni boşdur"
+        },
+        {
+          "group": "BROKER FƏALİYYƏTİ (Qeyri-tranzit/İdxal_Hava yolu)",
+          "name": "Fiqur (nömrəsiz)",
+          "status": "warn",
+          "detail": "mətni boşdur"
+        },
+        {
+          "group": "BROKER FƏALİYYƏTİ (İxrac əməliyyatları)",
+          "name": "Fiqur (nömrəsiz)",
+          "status": "warn",
+          "detail": "mətni boşdur"
+        },
+        {
+          "group": "BROKER FƏALİYYƏTİ (Tranzit əməliyyatları)",
+          "name": "Fiqur (nömrəsiz)",
+          "status": "warn",
+          "detail": "mətni boşdur"
+        },
+        {
+          "group": "XƏRCLƏRİN TANINMASI",
+          "name": "Fiqur (nömrəsiz)",
+          "status": "warn",
+          "detail": "mətni boşdur"
+        },
+        {
+          "group": "XƏRCLƏRİN TANINMASI",
+          "name": "Fiqur .",
+          "status": "warn",
+          "detail": "mətni boşdur"
+        },
+        {
+          "group": "XİAN Absheron Xərclərin tanınması prosesi",
+          "name": "Fiqur (nömrəsiz)",
+          "status": "warn",
+          "detail": "mətni boşdur"
+        },
+        {
+          "group": "Dəmir yolu ilə idxal olunan konteyner yüklərinin \"qapıdan-qapıya\" xidməti çərçivəsində birbaşa müştərinin təyin etdiyi ünvana çatdırılmasına dair iş axını",
+          "name": "Ox 16.1 → 16.1.1",
+          "status": "warn",
+          "detail": "xəttdə 5 px-lik kiçik pillə var (3047,970 → 3230,970 → 3230,975 → 3260,975)"
+        },
+        {
+          "group": "Cari təmir işlərinin idarə edilməsi üzrə iş axını (yeni)",
+          "name": "Ox 12 → 13",
+          "status": "warn",
+          "detail": "fiqur 11-in üstündən keçir"
+        },
+        {
+          "group": "Cari təmir işlərinin idarə edilməsi üzrə iş axını (yeni)",
+          "name": "Ox 19 → 20",
+          "status": "warn",
+          "detail": "fiqur 9-in üstündən keçir"
+        }
+      ]
+    },
+    "1.9.18": {
+      "version": "1.9.18",
+      "at": "2026-12-20T23:09:28.744Z",
+      "ms": 56468,
+      "total": 7106,
+      "ok": 7091,
+      "warn": 15,
+      "fail": 0,
+      "groups": 129,
+      "by": "developer",
+      "problems": [
+        {
+          "group": "Abşeron Özəl Sənaye Məhəlləsində rezidentlik prosesinin idarəedilməsinə dair iş axını",
+          "name": "Fiqur (nömrəsiz)",
+          "status": "warn",
+          "detail": "mətni boşdur"
+        },
+        {
+          "group": "MÜŞTƏRİ SORĞUSUNUN QƏBULU (Qeyri-tranzit əməliyyatlar)",
+          "name": "Fiqur (nömrəsiz)",
+          "status": "warn",
+          "detail": "mətni boşdur"
+        },
+        {
+          "group": "MÜŞTƏRİ SORĞUSUNUN QƏBULU (Qeyri-tranzit əməliyyatlar)",
+          "name": "Fiqur (nömrəsiz)",
+          "status": "warn",
+          "detail": "mətni boşdur"
+        },
+        {
+          "group": "BƏYANETMƏ FƏALİYYƏTİ (Qeyri-tranzit əməliyyatları)",
+          "name": "Fiqur 12",
+          "status": "warn",
+          "detail": "mətni boşdur"
+        },
+        {
+          "group": "BROKER FƏALİYYƏTİ (Qeyri-tranzit/İdxal_Abşeron terminalı)",
+          "name": "Fiqur .",
+          "status": "warn",
+          "detail": "mətni boşdur"
+        },
+        {
+          "group": "BROKER FƏALİYYƏTİ (Qeyri-tranzit/Tır idxalı_İpək Yolu Terminalı, BBGİ)",
+          "name": "Fiqur (nömrəsiz)",
+          "status": "warn",
+          "detail": "mətni boşdur"
+        },
+        {
+          "group": "BROKER FƏALİYYƏTİ (Qeyri-tranzit/İdxal_Hava yolu)",
+          "name": "Fiqur (nömrəsiz)",
+          "status": "warn",
+          "detail": "mətni boşdur"
+        },
+        {
+          "group": "BROKER FƏALİYYƏTİ (İxrac əməliyyatları)",
+          "name": "Fiqur (nömrəsiz)",
+          "status": "warn",
+          "detail": "mətni boşdur"
+        },
+        {
+          "group": "BROKER FƏALİYYƏTİ (Tranzit əməliyyatları)",
+          "name": "Fiqur (nömrəsiz)",
+          "status": "warn",
+          "detail": "mətni boşdur"
+        },
+        {
+          "group": "XƏRCLƏRİN TANINMASI",
+          "name": "Fiqur (nömrəsiz)",
+          "status": "warn",
+          "detail": "mətni boşdur"
+        },
+        {
+          "group": "XƏRCLƏRİN TANINMASI",
+          "name": "Fiqur .",
+          "status": "warn",
+          "detail": "mətni boşdur"
+        },
+        {
+          "group": "XİAN Absheron Xərclərin tanınması prosesi",
+          "name": "Fiqur (nömrəsiz)",
+          "status": "warn",
+          "detail": "mətni boşdur"
+        },
+        {
+          "group": "Dəmir yolu ilə idxal olunan konteyner yüklərinin \"qapıdan-qapıya\" xidməti çərçivəsində birbaşa müştərinin təyin etdiyi ünvana çatdırılmasına dair iş axını",
+          "name": "Ox 16.1 → 16.1.1",
+          "status": "warn",
+          "detail": "xəttdə 5 px-lik kiçik pillə var (3047,970 → 3230,970 → 3230,975 → 3260,975)"
+        },
+        {
+          "group": "Cari təmir işlərinin idarə edilməsi üzrə iş axını (yeni)",
+          "name": "Ox 12 → 13",
+          "status": "warn",
+          "detail": "fiqur 11-in üstündən keçir"
+        },
+        {
+          "group": "Cari təmir işlərinin idarə edilməsi üzrə iş axını (yeni)",
+          "name": "Ox 19 → 20",
+          "status": "warn",
+          "detail": "fiqur 9-in üstündən keçir"
+        }
+      ]
+    },
+    "1.9.17": {
+      "version": "1.9.17",
+      "at": "2026-12-20T22:59:04.610Z",
+      "ms": 49361,
+      "total": 7106,
+      "ok": 7091,
+      "warn": 15,
+      "fail": 0,
+      "groups": 129,
+      "by": "developer",
+      "problems": [
+        {
+          "group": "Abşeron Özəl Sənaye Məhəlləsində rezidentlik prosesinin idarəedilməsinə dair iş axını",
+          "name": "Fiqur (nömrəsiz)",
+          "status": "warn",
+          "detail": "mətni boşdur"
+        },
+        {
+          "group": "MÜŞTƏRİ SORĞUSUNUN QƏBULU (Qeyri-tranzit əməliyyatlar)",
+          "name": "Fiqur (nömrəsiz)",
+          "status": "warn",
+          "detail": "mətni boşdur"
+        },
+        {
+          "group": "MÜŞTƏRİ SORĞUSUNUN QƏBULU (Qeyri-tranzit əməliyyatlar)",
+          "name": "Fiqur (nömrəsiz)",
+          "status": "warn",
+          "detail": "mətni boşdur"
+        },
+        {
+          "group": "BƏYANETMƏ FƏALİYYƏTİ (Qeyri-tranzit əməliyyatları)",
+          "name": "Fiqur 12",
+          "status": "warn",
+          "detail": "mətni boşdur"
+        },
+        {
+          "group": "BROKER FƏALİYYƏTİ (Qeyri-tranzit/İdxal_Abşeron terminalı)",
+          "name": "Fiqur .",
+          "status": "warn",
+          "detail": "mətni boşdur"
+        },
+        {
+          "group": "BROKER FƏALİYYƏTİ (Qeyri-tranzit/Tır idxalı_İpək Yolu Terminalı, BBGİ)",
+          "name": "Fiqur (nömrəsiz)",
+          "status": "warn",
+          "detail": "mətni boşdur"
+        },
+        {
+          "group": "BROKER FƏALİYYƏTİ (Qeyri-tranzit/İdxal_Hava yolu)",
+          "name": "Fiqur (nömrəsiz)",
+          "status": "warn",
+          "detail": "mətni boşdur"
+        },
+        {
+          "group": "BROKER FƏALİYYƏTİ (İxrac əməliyyatları)",
+          "name": "Fiqur (nömrəsiz)",
+          "status": "warn",
+          "detail": "mətni boşdur"
+        },
+        {
+          "group": "BROKER FƏALİYYƏTİ (Tranzit əməliyyatları)",
+          "name": "Fiqur (nömrəsiz)",
+          "status": "warn",
+          "detail": "mətni boşdur"
+        },
+        {
+          "group": "XƏRCLƏRİN TANINMASI",
+          "name": "Fiqur (nömrəsiz)",
+          "status": "warn",
+          "detail": "mətni boşdur"
+        },
+        {
+          "group": "XƏRCLƏRİN TANINMASI",
+          "name": "Fiqur .",
+          "status": "warn",
+          "detail": "mətni boşdur"
+        },
+        {
+          "group": "XİAN Absheron Xərclərin tanınması prosesi",
+          "name": "Fiqur (nömrəsiz)",
+          "status": "warn",
+          "detail": "mətni boşdur"
+        },
+        {
+          "group": "Dəmir yolu ilə idxal olunan konteyner yüklərinin \"qapıdan-qapıya\" xidməti çərçivəsində birbaşa müştərinin təyin etdiyi ünvana çatdırılmasına dair iş axını",
+          "name": "Ox 16.1 → 16.1.1",
+          "status": "warn",
+          "detail": "xəttdə 5 px-lik kiçik pillə var (3047,970 → 3230,970 → 3230,975 → 3260,975)"
+        },
+        {
+          "group": "Cari təmir işlərinin idarə edilməsi üzrə iş axını (yeni)",
+          "name": "Ox 12 → 13",
+          "status": "warn",
+          "detail": "fiqur 11-in üstündən keçir"
+        },
+        {
+          "group": "Cari təmir işlərinin idarə edilməsi üzrə iş axını (yeni)",
+          "name": "Ox 19 → 20",
+          "status": "warn",
+          "detail": "fiqur 9-in üstündən keçir"
+        }
+      ]
+    },
+    "1.9.15": {
+      "version": "1.9.15",
+      "at": "2026-12-20T22:49:34.596Z",
+      "ms": 47961,
+      "total": 7106,
+      "ok": 7091,
+      "warn": 15,
+      "fail": 0,
+      "groups": 129,
+      "by": "developer",
+      "problems": [
+        {
+          "group": "Abşeron Özəl Sənaye Məhəlləsində rezidentlik prosesinin idarəedilməsinə dair iş axını",
+          "name": "Fiqur (nömrəsiz)",
+          "status": "warn",
+          "detail": "mətni boşdur"
+        },
+        {
+          "group": "MÜŞTƏRİ SORĞUSUNUN QƏBULU (Qeyri-tranzit əməliyyatlar)",
+          "name": "Fiqur (nömrəsiz)",
+          "status": "warn",
+          "detail": "mətni boşdur"
+        },
+        {
+          "group": "MÜŞTƏRİ SORĞUSUNUN QƏBULU (Qeyri-tranzit əməliyyatlar)",
+          "name": "Fiqur (nömrəsiz)",
+          "status": "warn",
+          "detail": "mətni boşdur"
+        },
+        {
+          "group": "BƏYANETMƏ FƏALİYYƏTİ (Qeyri-tranzit əməliyyatları)",
+          "name": "Fiqur 12",
+          "status": "warn",
+          "detail": "mətni boşdur"
+        },
+        {
+          "group": "BROKER FƏALİYYƏTİ (Qeyri-tranzit/İdxal_Abşeron terminalı)",
+          "name": "Fiqur .",
+          "status": "warn",
+          "detail": "mətni boşdur"
+        },
+        {
+          "group": "BROKER FƏALİYYƏTİ (Qeyri-tranzit/Tır idxalı_İpək Yolu Terminalı, BBGİ)",
+          "name": "Fiqur (nömrəsiz)",
+          "status": "warn",
+          "detail": "mətni boşdur"
+        },
+        {
+          "group": "BROKER FƏALİYYƏTİ (Qeyri-tranzit/İdxal_Hava yolu)",
+          "name": "Fiqur (nömrəsiz)",
+          "status": "warn",
+          "detail": "mətni boşdur"
+        },
+        {
+          "group": "BROKER FƏALİYYƏTİ (İxrac əməliyyatları)",
+          "name": "Fiqur (nömrəsiz)",
+          "status": "warn",
+          "detail": "mətni boşdur"
+        },
+        {
+          "group": "BROKER FƏALİYYƏTİ (Tranzit əməliyyatları)",
+          "name": "Fiqur (nömrəsiz)",
+          "status": "warn",
+          "detail": "mətni boşdur"
+        },
+        {
+          "group": "XƏRCLƏRİN TANINMASI",
+          "name": "Fiqur (nömrəsiz)",
+          "status": "warn",
+          "detail": "mətni boşdur"
+        },
+        {
+          "group": "XƏRCLƏRİN TANINMASI",
+          "name": "Fiqur .",
+          "status": "warn",
+          "detail": "mətni boşdur"
+        },
+        {
+          "group": "XİAN Absheron Xərclərin tanınması prosesi",
+          "name": "Fiqur (nömrəsiz)",
+          "status": "warn",
+          "detail": "mətni boşdur"
+        },
+        {
+          "group": "Dəmir yolu ilə idxal olunan konteyner yüklərinin \"qapıdan-qapıya\" xidməti çərçivəsində birbaşa müştərinin təyin etdiyi ünvana çatdırılmasına dair iş axını",
+          "name": "Ox 16.1 → 16.1.1",
+          "status": "warn",
+          "detail": "xəttdə 5 px-lik kiçik pillə var (3047,970 → 3230,970 → 3230,975 → 3260,975)"
+        },
+        {
+          "group": "Cari təmir işlərinin idarə edilməsi üzrə iş axını (yeni)",
+          "name": "Ox 12 → 13",
+          "status": "warn",
+          "detail": "fiqur 11-in üstündən keçir"
+        },
+        {
+          "group": "Cari təmir işlərinin idarə edilməsi üzrə iş axını (yeni)",
+          "name": "Ox 19 → 20",
+          "status": "warn",
+          "detail": "fiqur 9-in üstündən keçir"
+        }
+      ]
+    },
+    "1.9.11": {
+      "version": "1.9.11",
+      "at": "2026-12-20T19:25:48.922Z",
+      "ms": 38901,
+      "total": 6777,
+      "ok": 6762,
+      "warn": 15,
+      "fail": 0,
+      "groups": 126,
+      "by": "developer",
+      "problems": [
+        {
+          "group": "Abşeron Özəl Sənaye Məhəlləsində rezidentlik prosesinin idarəedilməsinə dair iş axını",
+          "name": "Fiqur (nömrəsiz)",
+          "status": "warn",
+          "detail": "mətni boşdur"
+        },
+        {
+          "group": "MÜŞTƏRİ SORĞUSUNUN QƏBULU (Qeyri-tranzit əməliyyatlar)",
+          "name": "Fiqur (nömrəsiz)",
+          "status": "warn",
+          "detail": "mətni boşdur"
+        },
+        {
+          "group": "MÜŞTƏRİ SORĞUSUNUN QƏBULU (Qeyri-tranzit əməliyyatlar)",
+          "name": "Fiqur (nömrəsiz)",
+          "status": "warn",
+          "detail": "mətni boşdur"
+        },
+        {
+          "group": "BƏYANETMƏ FƏALİYYƏTİ (Qeyri-tranzit əməliyyatları)",
+          "name": "Fiqur 12",
+          "status": "warn",
+          "detail": "mətni boşdur"
+        },
+        {
+          "group": "BROKER FƏALİYYƏTİ (Qeyri-tranzit/İdxal_Abşeron terminalı)",
+          "name": "Fiqur .",
+          "status": "warn",
+          "detail": "mətni boşdur"
+        },
+        {
+          "group": "BROKER FƏALİYYƏTİ (Qeyri-tranzit/Tır idxalı_İpək Yolu Terminalı, BBGİ)",
+          "name": "Fiqur (nömrəsiz)",
+          "status": "warn",
+          "detail": "mətni boşdur"
+        },
+        {
+          "group": "BROKER FƏALİYYƏTİ (Qeyri-tranzit/İdxal_Hava yolu)",
+          "name": "Fiqur (nömrəsiz)",
+          "status": "warn",
+          "detail": "mətni boşdur"
+        },
+        {
+          "group": "BROKER FƏALİYYƏTİ (İxrac əməliyyatları)",
+          "name": "Fiqur (nömrəsiz)",
+          "status": "warn",
+          "detail": "mətni boşdur"
+        },
+        {
+          "group": "BROKER FƏALİYYƏTİ (Tranzit əməliyyatları)",
+          "name": "Fiqur (nömrəsiz)",
+          "status": "warn",
+          "detail": "mətni boşdur"
+        },
+        {
+          "group": "XƏRCLƏRİN TANINMASI",
+          "name": "Fiqur (nömrəsiz)",
+          "status": "warn",
+          "detail": "mətni boşdur"
+        },
+        {
+          "group": "XƏRCLƏRİN TANINMASI",
+          "name": "Fiqur .",
+          "status": "warn",
+          "detail": "mətni boşdur"
+        },
+        {
+          "group": "XİAN Absheron Xərclərin tanınması prosesi",
+          "name": "Fiqur (nömrəsiz)",
+          "status": "warn",
+          "detail": "mətni boşdur"
+        },
+        {
+          "group": "Dəmir yolu ilə idxal olunan konteyner yüklərinin \"qapıdan-qapıya\" xidməti çərçivəsində birbaşa müştərinin təyin etdiyi ünvana çatdırılmasına dair iş axını",
+          "name": "Ox 16.1 → 16.1.1",
+          "status": "warn",
+          "detail": "xəttdə 5 px-lik kiçik pillə var (3047,970 → 3230,970 → 3230,975 → 3260,975)"
+        },
+        {
+          "group": "Cari təmir işlərinin idarə edilməsi üzrə iş axını (yeni)",
+          "name": "Ox 12 → 13",
+          "status": "warn",
+          "detail": "fiqur 11-in üstündən keçir"
+        },
+        {
+          "group": "Cari təmir işlərinin idarə edilməsi üzrə iş axını (yeni)",
+          "name": "Ox 19 → 20",
+          "status": "warn",
+          "detail": "fiqur 9-in üstündən keçir"
+        }
+      ]
+    },
+    "1.9.10": {
+      "version": "1.9.10",
+      "at": "2026-12-20T19:10:28.058Z",
+      "ms": 54745,
+      "total": 6778,
+      "ok": 6762,
+      "warn": 16,
+      "fail": 0,
+      "groups": 126,
+      "by": "developer",
+      "problems": [
+        {
+          "group": "Abşeron Özəl Sənaye Məhəlləsində rezidentlik prosesinin idarəedilməsinə dair iş axını",
+          "name": "Fiqur (nömrəsiz)",
+          "status": "warn",
+          "detail": "mətni boşdur"
+        },
+        {
+          "group": "MÜŞTƏRİ SORĞUSUNUN QƏBULU (Qeyri-tranzit əməliyyatlar)",
+          "name": "Fiqur (nömrəsiz)",
+          "status": "warn",
+          "detail": "mətni boşdur"
+        },
+        {
+          "group": "MÜŞTƏRİ SORĞUSUNUN QƏBULU (Qeyri-tranzit əməliyyatlar)",
+          "name": "Fiqur (nömrəsiz)",
+          "status": "warn",
+          "detail": "mətni boşdur"
+        },
+        {
+          "group": "BƏYANETMƏ FƏALİYYƏTİ (Qeyri-tranzit əməliyyatları)",
+          "name": "Fiqur 12",
+          "status": "warn",
+          "detail": "mətni boşdur"
+        },
+        {
+          "group": "BROKER FƏALİYYƏTİ (Qeyri-tranzit/İdxal_Abşeron terminalı)",
+          "name": "Fiqur .",
+          "status": "warn",
+          "detail": "mətni boşdur"
+        },
+        {
+          "group": "BROKER FƏALİYYƏTİ (Qeyri-tranzit/Tır idxalı_İpək Yolu Terminalı, BBGİ)",
+          "name": "Fiqur (nömrəsiz)",
+          "status": "warn",
+          "detail": "mətni boşdur"
+        },
+        {
+          "group": "BROKER FƏALİYYƏTİ (Qeyri-tranzit/İdxal_Hava yolu)",
+          "name": "Fiqur (nömrəsiz)",
+          "status": "warn",
+          "detail": "mətni boşdur"
+        },
+        {
+          "group": "BROKER FƏALİYYƏTİ (İxrac əməliyyatları)",
+          "name": "Fiqur (nömrəsiz)",
+          "status": "warn",
+          "detail": "mətni boşdur"
+        },
+        {
+          "group": "BROKER FƏALİYYƏTİ (Tranzit əməliyyatları)",
+          "name": "Fiqur (nömrəsiz)",
+          "status": "warn",
+          "detail": "mətni boşdur"
+        },
+        {
+          "group": "XƏRCLƏRİN TANINMASI",
+          "name": "Fiqur (nömrəsiz)",
+          "status": "warn",
+          "detail": "mətni boşdur"
+        },
+        {
+          "group": "XƏRCLƏRİN TANINMASI",
+          "name": "Fiqur .",
+          "status": "warn",
+          "detail": "mətni boşdur"
+        },
+        {
+          "group": "XİAN Absheron Xərclərin tanınması prosesi",
+          "name": "Fiqur (nömrəsiz)",
+          "status": "warn",
+          "detail": "mətni boşdur"
+        },
+        {
+          "group": "Dəmir yolu ilə idxal olunan konteyner yüklərinin \"qapıdan-qapıya\" xidməti çərçivəsində birbaşa müştərinin təyin etdiyi ünvana çatdırılmasına dair iş axını",
+          "name": "Ox 16.1 → 16.1.1",
+          "status": "warn",
+          "detail": "xəttdə 5 px-lik kiçik pillə var (3047,970 → 3230,970 → 3230,975 → 3260,975)"
+        },
+        {
+          "group": "Cari təmir işlərinin idarə edilməsi üzrə iş axını (yeni)",
+          "name": "Ox 12 → 13",
+          "status": "warn",
+          "detail": "fiqur 11-in üstündən keçir"
+        },
+        {
+          "group": "Cari təmir işlərinin idarə edilməsi üzrə iş axını (yeni)",
+          "name": "Ox 19 → 20",
+          "status": "warn",
+          "detail": "fiqur 9-in üstündən keçir"
+        },
+        {
+          "group": "Bədbəxt hadisələrin qeydiyyatı və araşdırılması",
+          "name": "Ox 30 → 34",
+          "status": "warn",
+          "detail": "fiqur 32-in üstündən keçir"
+        }
+      ]
+    },
+    "1.9.8": {
+      "version": "1.9.8",
+      "at": "2026-12-18T13:19:01.392Z",
+      "ms": 124521,
       "total": 6672,
       "ok": 6657,
       "warn": 15,
@@ -340,1427 +1546,11 @@
         {
           "group": "Beynəlxalq daşıma çərçivəsində idxal əməliyyatlarına dair daxil olmuş müştəri sorğularının emalı və icrasına dair iş axını",
           "name": "Fiqur 38",
-          "status": "warn",
-          "detail": "mətni boşdur"
-        }
-      ]
-    },
-    "1.9.6": {
-      "version": "1.9.6",
-      "at": "2026-12-17T23:21:04.890Z",
-      "ms": 39519,
-      "total": 6672,
-      "ok": 6657,
-      "warn": 15,
-      "fail": 0,
-      "groups": 123,
-      "by": "developer",
-      "problems": [
-        {
-          "group": "Abşeron Özəl Sənaye Məhəlləsində rezidentlik prosesinin idarəedilməsinə dair iş axını",
-          "name": "Fiqur (nömrəsiz)",
-          "status": "warn",
-          "detail": "mətni boşdur"
-        },
-        {
-          "group": "MÜŞTƏRİ SORĞUSUNUN QƏBULU (Qeyri-tranzit əməliyyatlar)",
-          "name": "Fiqur (nömrəsiz)",
-          "status": "warn",
-          "detail": "mətni boşdur"
-        },
-        {
-          "group": "MÜŞTƏRİ SORĞUSUNUN QƏBULU (Qeyri-tranzit əməliyyatlar)",
-          "name": "Fiqur (nömrəsiz)",
-          "status": "warn",
-          "detail": "mətni boşdur"
-        },
-        {
-          "group": "BƏYANETMƏ FƏALİYYƏTİ (Qeyri-tranzit əməliyyatları)",
-          "name": "Fiqur 12",
-          "status": "warn",
-          "detail": "mətni boşdur"
-        },
-        {
-          "group": "BROKER FƏALİYYƏTİ (Qeyri-tranzit/İdxal_Abşeron terminalı)",
-          "name": "Fiqur .",
-          "status": "warn",
-          "detail": "mətni boşdur"
-        },
-        {
-          "group": "BROKER FƏALİYYƏTİ (Qeyri-tranzit/Tır idxalı_İpək Yolu Terminalı, BBGİ)",
-          "name": "Fiqur (nömrəsiz)",
-          "status": "warn",
-          "detail": "mətni boşdur"
-        },
-        {
-          "group": "BROKER FƏALİYYƏTİ (Qeyri-tranzit/İdxal_Hava yolu)",
-          "name": "Fiqur (nömrəsiz)",
-          "status": "warn",
-          "detail": "mətni boşdur"
-        },
-        {
-          "group": "BROKER FƏALİYYƏTİ (İxrac əməliyyatları)",
-          "name": "Fiqur (nömrəsiz)",
-          "status": "warn",
-          "detail": "mətni boşdur"
-        },
-        {
-          "group": "BROKER FƏALİYYƏTİ (Tranzit əməliyyatları)",
-          "name": "Fiqur (nömrəsiz)",
-          "status": "warn",
-          "detail": "mətni boşdur"
-        },
-        {
-          "group": "XƏRCLƏRİN TANINMASI",
-          "name": "Fiqur (nömrəsiz)",
-          "status": "warn",
-          "detail": "mətni boşdur"
-        },
-        {
-          "group": "XƏRCLƏRİN TANINMASI",
-          "name": "Fiqur .",
-          "status": "warn",
-          "detail": "mətni boşdur"
-        },
-        {
-          "group": "XİAN Absheron Xərclərin tanınması prosesi",
-          "name": "Fiqur (nömrəsiz)",
-          "status": "warn",
-          "detail": "mətni boşdur"
-        },
-        {
-          "group": "Dəmir yolu ilə idxal olunan konteyner yüklərinin \"qapıdan-qapıya\" xidməti çərçivəsində birbaşa müştərinin təyin etdiyi ünvana çatdırılmasına dair iş axını",
-          "name": "Ox 16.1 → 16.1.1",
-          "status": "warn",
-          "detail": "xəttdə 5 px-lik kiçik pillə var (3047,970 → 3230,970 → 3230,975 → 3260,975)"
-        },
-        {
-          "group": "Beynəlxalq daşıma çərçivəsində idxal əməliyyatlarına dair daxil olmuş müştəri sorğularının emalı və icrasına dair iş axını",
-          "name": "Fiqur 36",
-          "status": "warn",
-          "detail": "mətni boşdur"
-        },
-        {
-          "group": "Beynəlxalq daşıma çərçivəsində idxal əməliyyatlarına dair daxil olmuş müştəri sorğularının emalı və icrasına dair iş axını",
-          "name": "Fiqur 38",
-          "status": "warn",
-          "detail": "mətni boşdur"
-        }
-      ]
-    },
-    "1.9.5": {
-      "version": "1.9.5",
-      "at": "2026-12-17T23:13:01.918Z",
-      "ms": 48835,
-      "total": 6672,
-      "ok": 6657,
-      "warn": 15,
-      "fail": 0,
-      "groups": 123,
-      "by": "developer",
-      "problems": [
-        {
-          "group": "Abşeron Özəl Sənaye Məhəlləsində rezidentlik prosesinin idarəedilməsinə dair iş axını",
-          "name": "Fiqur (nömrəsiz)",
-          "status": "warn",
-          "detail": "mətni boşdur"
-        },
-        {
-          "group": "MÜŞTƏRİ SORĞUSUNUN QƏBULU (Qeyri-tranzit əməliyyatlar)",
-          "name": "Fiqur (nömrəsiz)",
-          "status": "warn",
-          "detail": "mətni boşdur"
-        },
-        {
-          "group": "MÜŞTƏRİ SORĞUSUNUN QƏBULU (Qeyri-tranzit əməliyyatlar)",
-          "name": "Fiqur (nömrəsiz)",
-          "status": "warn",
-          "detail": "mətni boşdur"
-        },
-        {
-          "group": "BƏYANETMƏ FƏALİYYƏTİ (Qeyri-tranzit əməliyyatları)",
-          "name": "Fiqur 12",
-          "status": "warn",
-          "detail": "mətni boşdur"
-        },
-        {
-          "group": "BROKER FƏALİYYƏTİ (Qeyri-tranzit/İdxal_Abşeron terminalı)",
-          "name": "Fiqur .",
-          "status": "warn",
-          "detail": "mətni boşdur"
-        },
-        {
-          "group": "BROKER FƏALİYYƏTİ (Qeyri-tranzit/Tır idxalı_İpək Yolu Terminalı, BBGİ)",
-          "name": "Fiqur (nömrəsiz)",
-          "status": "warn",
-          "detail": "mətni boşdur"
-        },
-        {
-          "group": "BROKER FƏALİYYƏTİ (Qeyri-tranzit/İdxal_Hava yolu)",
-          "name": "Fiqur (nömrəsiz)",
-          "status": "warn",
-          "detail": "mətni boşdur"
-        },
-        {
-          "group": "BROKER FƏALİYYƏTİ (İxrac əməliyyatları)",
-          "name": "Fiqur (nömrəsiz)",
-          "status": "warn",
-          "detail": "mətni boşdur"
-        },
-        {
-          "group": "BROKER FƏALİYYƏTİ (Tranzit əməliyyatları)",
-          "name": "Fiqur (nömrəsiz)",
-          "status": "warn",
-          "detail": "mətni boşdur"
-        },
-        {
-          "group": "XƏRCLƏRİN TANINMASI",
-          "name": "Fiqur (nömrəsiz)",
-          "status": "warn",
-          "detail": "mətni boşdur"
-        },
-        {
-          "group": "XƏRCLƏRİN TANINMASI",
-          "name": "Fiqur .",
-          "status": "warn",
-          "detail": "mətni boşdur"
-        },
-        {
-          "group": "XİAN Absheron Xərclərin tanınması prosesi",
-          "name": "Fiqur (nömrəsiz)",
-          "status": "warn",
-          "detail": "mətni boşdur"
-        },
-        {
-          "group": "Dəmir yolu ilə idxal olunan konteyner yüklərinin \"qapıdan-qapıya\" xidməti çərçivəsində birbaşa müştərinin təyin etdiyi ünvana çatdırılmasına dair iş axını",
-          "name": "Ox 16.1 → 16.1.1",
-          "status": "warn",
-          "detail": "xəttdə 5 px-lik kiçik pillə var (3047,970 → 3230,970 → 3230,975 → 3260,975)"
-        },
-        {
-          "group": "Beynəlxalq daşıma çərçivəsində idxal əməliyyatlarına dair daxil olmuş müştəri sorğularının emalı və icrasına dair iş axını",
-          "name": "Fiqur 36",
-          "status": "warn",
-          "detail": "mətni boşdur"
-        },
-        {
-          "group": "Beynəlxalq daşıma çərçivəsində idxal əməliyyatlarına dair daxil olmuş müştəri sorğularının emalı və icrasına dair iş axını",
-          "name": "Fiqur 38",
-          "status": "warn",
-          "detail": "mətni boşdur"
-        }
-      ]
-    },
-    "1.9.4": {
-      "version": "1.9.4",
-      "at": "2026-12-17T20:20:54.004Z",
-      "ms": 63731,
-      "total": 6807,
-      "ok": 6789,
-      "warn": 18,
-      "fail": 0,
-      "groups": 124,
-      "by": "developer",
-      "problems": [
-        {
-          "group": "Abşeron Özəl Sənaye Məhəlləsində rezidentlik prosesinin idarəedilməsinə dair iş axını",
-          "name": "Fiqur (nömrəsiz)",
-          "status": "warn",
-          "detail": "mətni boşdur"
-        },
-        {
-          "group": "MÜŞTƏRİ SORĞUSUNUN QƏBULU (Qeyri-tranzit əməliyyatlar)",
-          "name": "Fiqur (nömrəsiz)",
-          "status": "warn",
-          "detail": "mətni boşdur"
-        },
-        {
-          "group": "MÜŞTƏRİ SORĞUSUNUN QƏBULU (Qeyri-tranzit əməliyyatlar)",
-          "name": "Fiqur (nömrəsiz)",
-          "status": "warn",
-          "detail": "mətni boşdur"
-        },
-        {
-          "group": "BƏYANETMƏ FƏALİYYƏTİ (Qeyri-tranzit əməliyyatları)",
-          "name": "Fiqur 12",
-          "status": "warn",
-          "detail": "mətni boşdur"
-        },
-        {
-          "group": "BROKER FƏALİYYƏTİ (Qeyri-tranzit/İdxal_Abşeron terminalı)",
-          "name": "Fiqur .",
-          "status": "warn",
-          "detail": "mətni boşdur"
-        },
-        {
-          "group": "BROKER FƏALİYYƏTİ (Qeyri-tranzit/Tır idxalı_İpək Yolu Terminalı, BBGİ)",
-          "name": "Fiqur (nömrəsiz)",
-          "status": "warn",
-          "detail": "mətni boşdur"
-        },
-        {
-          "group": "BROKER FƏALİYYƏTİ (Qeyri-tranzit/İdxal_Hava yolu)",
-          "name": "Fiqur (nömrəsiz)",
-          "status": "warn",
-          "detail": "mətni boşdur"
-        },
-        {
-          "group": "BROKER FƏALİYYƏTİ (İxrac əməliyyatları)",
-          "name": "Fiqur (nömrəsiz)",
-          "status": "warn",
-          "detail": "mətni boşdur"
-        },
-        {
-          "group": "BROKER FƏALİYYƏTİ (Tranzit əməliyyatları)",
-          "name": "Fiqur (nömrəsiz)",
-          "status": "warn",
-          "detail": "mətni boşdur"
-        },
-        {
-          "group": "XƏRCLƏRİN TANINMASI",
-          "name": "Fiqur (nömrəsiz)",
-          "status": "warn",
-          "detail": "mətni boşdur"
-        },
-        {
-          "group": "XƏRCLƏRİN TANINMASI",
-          "name": "Fiqur .",
-          "status": "warn",
-          "detail": "mətni boşdur"
-        },
-        {
-          "group": "XİAN Absheron Xərclərin tanınması prosesi",
-          "name": "Fiqur (nömrəsiz)",
-          "status": "warn",
-          "detail": "mətni boşdur"
-        },
-        {
-          "group": "Dəmir yolu ilə idxal olunan konteyner yüklərinin \"qapıdan-qapıya\" xidməti çərçivəsində birbaşa müştərinin təyin etdiyi ünvana çatdırılmasına dair iş axını",
-          "name": "Ox 16.1 → 16.1.1",
-          "status": "warn",
-          "detail": "xəttdə 5 px-lik kiçik pillə var (3047,970 → 3230,970 → 3230,975 → 3260,975)"
-        },
-        {
-          "group": "Beynəlxalq daşıma çərçivəsində idxal əməliyyatlarına dair daxil olmuş müştəri sorğularının emalı və icrasına dair iş axını",
-          "name": "Fiqur 36",
-          "status": "warn",
-          "detail": "mətni boşdur"
-        },
-        {
-          "group": "Beynəlxalq daşıma çərçivəsində idxal əməliyyatlarına dair daxil olmuş müştəri sorğularının emalı və icrasına dair iş axını",
-          "name": "Fiqur 38",
-          "status": "warn",
-          "detail": "mətni boşdur"
-        },
-        {
-          "group": "Beynəlxalq daşıma çərçivəsində idxal əməliyyatlarına dair daxil olmuş müştəri sorğularının emalı və icrasına dair iş axını (yeni)",
-          "name": "Fiqur 32",
-          "status": "warn",
-          "detail": "mətni boşdur"
-        },
-        {
-          "group": "Beynəlxalq daşıma çərçivəsində idxal əməliyyatlarına dair daxil olmuş müştəri sorğularının emalı və icrasına dair iş axını (yeni)",
-          "name": "Fiqur 33",
-          "status": "warn",
-          "detail": "mətni boşdur"
-        },
-        {
-          "group": "Beynəlxalq daşıma çərçivəsində idxal əməliyyatlarına dair daxil olmuş müştəri sorğularının emalı və icrasına dair iş axını (yeni)",
-          "name": "Fiqur 34",
-          "status": "warn",
-          "detail": "mətni boşdur"
-        }
-      ]
-    },
-    "1.9.3": {
-      "version": "1.9.3",
-      "at": "2026-12-17T19:58:55.860Z",
-      "ms": 38566,
-      "total": 6807,
-      "ok": 6789,
-      "warn": 18,
-      "fail": 0,
-      "groups": 124,
-      "by": "developer",
-      "problems": [
-        {
-          "group": "Abşeron Özəl Sənaye Məhəlləsində rezidentlik prosesinin idarəedilməsinə dair iş axını",
-          "name": "Fiqur (nömrəsiz)",
-          "status": "warn",
-          "detail": "mətni boşdur"
-        },
-        {
-          "group": "MÜŞTƏRİ SORĞUSUNUN QƏBULU (Qeyri-tranzit əməliyyatlar)",
-          "name": "Fiqur (nömrəsiz)",
-          "status": "warn",
-          "detail": "mətni boşdur"
-        },
-        {
-          "group": "MÜŞTƏRİ SORĞUSUNUN QƏBULU (Qeyri-tranzit əməliyyatlar)",
-          "name": "Fiqur (nömrəsiz)",
-          "status": "warn",
-          "detail": "mətni boşdur"
-        },
-        {
-          "group": "BƏYANETMƏ FƏALİYYƏTİ (Qeyri-tranzit əməliyyatları)",
-          "name": "Fiqur 12",
-          "status": "warn",
-          "detail": "mətni boşdur"
-        },
-        {
-          "group": "BROKER FƏALİYYƏTİ (Qeyri-tranzit/İdxal_Abşeron terminalı)",
-          "name": "Fiqur .",
-          "status": "warn",
-          "detail": "mətni boşdur"
-        },
-        {
-          "group": "BROKER FƏALİYYƏTİ (Qeyri-tranzit/Tır idxalı_İpək Yolu Terminalı, BBGİ)",
-          "name": "Fiqur (nömrəsiz)",
-          "status": "warn",
-          "detail": "mətni boşdur"
-        },
-        {
-          "group": "BROKER FƏALİYYƏTİ (Qeyri-tranzit/İdxal_Hava yolu)",
-          "name": "Fiqur (nömrəsiz)",
-          "status": "warn",
-          "detail": "mətni boşdur"
-        },
-        {
-          "group": "BROKER FƏALİYYƏTİ (İxrac əməliyyatları)",
-          "name": "Fiqur (nömrəsiz)",
-          "status": "warn",
-          "detail": "mətni boşdur"
-        },
-        {
-          "group": "BROKER FƏALİYYƏTİ (Tranzit əməliyyatları)",
-          "name": "Fiqur (nömrəsiz)",
-          "status": "warn",
-          "detail": "mətni boşdur"
-        },
-        {
-          "group": "XƏRCLƏRİN TANINMASI",
-          "name": "Fiqur (nömrəsiz)",
-          "status": "warn",
-          "detail": "mətni boşdur"
-        },
-        {
-          "group": "XƏRCLƏRİN TANINMASI",
-          "name": "Fiqur .",
-          "status": "warn",
-          "detail": "mətni boşdur"
-        },
-        {
-          "group": "XİAN Absheron Xərclərin tanınması prosesi",
-          "name": "Fiqur (nömrəsiz)",
-          "status": "warn",
-          "detail": "mətni boşdur"
-        },
-        {
-          "group": "Dəmir yolu ilə idxal olunan konteyner yüklərinin \"qapıdan-qapıya\" xidməti çərçivəsində birbaşa müştərinin təyin etdiyi ünvana çatdırılmasına dair iş axını",
-          "name": "Ox 16.1 → 16.1.1",
-          "status": "warn",
-          "detail": "xəttdə 5 px-lik kiçik pillə var (3047,970 → 3230,970 → 3230,975 → 3260,975)"
-        },
-        {
-          "group": "Beynəlxalq daşıma çərçivəsində idxal əməliyyatlarına dair daxil olmuş müştəri sorğularının emalı və icrasına dair iş axını",
-          "name": "Fiqur 36",
-          "status": "warn",
-          "detail": "mətni boşdur"
-        },
-        {
-          "group": "Beynəlxalq daşıma çərçivəsində idxal əməliyyatlarına dair daxil olmuş müştəri sorğularının emalı və icrasına dair iş axını",
-          "name": "Fiqur 38",
-          "status": "warn",
-          "detail": "mətni boşdur"
-        },
-        {
-          "group": "Beynəlxalq daşıma çərçivəsində idxal əməliyyatlarına dair daxil olmuş müştəri sorğularının emalı və icrasına dair iş axını (yeni)",
-          "name": "Fiqur 32",
-          "status": "warn",
-          "detail": "mətni boşdur"
-        },
-        {
-          "group": "Beynəlxalq daşıma çərçivəsində idxal əməliyyatlarına dair daxil olmuş müştəri sorğularının emalı və icrasına dair iş axını (yeni)",
-          "name": "Fiqur 33",
-          "status": "warn",
-          "detail": "mətni boşdur"
-        },
-        {
-          "group": "Beynəlxalq daşıma çərçivəsində idxal əməliyyatlarına dair daxil olmuş müştəri sorğularının emalı və icrasına dair iş axını (yeni)",
-          "name": "Fiqur 34",
-          "status": "warn",
-          "detail": "mətni boşdur"
-        }
-      ]
-    },
-    "1.9.2": {
-      "version": "1.9.2",
-      "at": "2026-12-17T19:20:10.853Z",
-      "ms": 74448,
-      "total": 6807,
-      "ok": 6789,
-      "warn": 18,
-      "fail": 0,
-      "groups": 124,
-      "by": "developer",
-      "problems": [
-        {
-          "group": "Abşeron Özəl Sənaye Məhəlləsində rezidentlik prosesinin idarəedilməsinə dair iş axını",
-          "name": "Fiqur (nömrəsiz)",
-          "status": "warn",
-          "detail": "mətni boşdur"
-        },
-        {
-          "group": "MÜŞTƏRİ SORĞUSUNUN QƏBULU (Qeyri-tranzit əməliyyatlar)",
-          "name": "Fiqur (nömrəsiz)",
-          "status": "warn",
-          "detail": "mətni boşdur"
-        },
-        {
-          "group": "MÜŞTƏRİ SORĞUSUNUN QƏBULU (Qeyri-tranzit əməliyyatlar)",
-          "name": "Fiqur (nömrəsiz)",
-          "status": "warn",
-          "detail": "mətni boşdur"
-        },
-        {
-          "group": "BƏYANETMƏ FƏALİYYƏTİ (Qeyri-tranzit əməliyyatları)",
-          "name": "Fiqur 12",
-          "status": "warn",
-          "detail": "mətni boşdur"
-        },
-        {
-          "group": "BROKER FƏALİYYƏTİ (Qeyri-tranzit/İdxal_Abşeron terminalı)",
-          "name": "Fiqur .",
-          "status": "warn",
-          "detail": "mətni boşdur"
-        },
-        {
-          "group": "BROKER FƏALİYYƏTİ (Qeyri-tranzit/Tır idxalı_İpək Yolu Terminalı, BBGİ)",
-          "name": "Fiqur (nömrəsiz)",
-          "status": "warn",
-          "detail": "mətni boşdur"
-        },
-        {
-          "group": "BROKER FƏALİYYƏTİ (Qeyri-tranzit/İdxal_Hava yolu)",
-          "name": "Fiqur (nömrəsiz)",
-          "status": "warn",
-          "detail": "mətni boşdur"
-        },
-        {
-          "group": "BROKER FƏALİYYƏTİ (İxrac əməliyyatları)",
-          "name": "Fiqur (nömrəsiz)",
-          "status": "warn",
-          "detail": "mətni boşdur"
-        },
-        {
-          "group": "BROKER FƏALİYYƏTİ (Tranzit əməliyyatları)",
-          "name": "Fiqur (nömrəsiz)",
-          "status": "warn",
-          "detail": "mətni boşdur"
-        },
-        {
-          "group": "XƏRCLƏRİN TANINMASI",
-          "name": "Fiqur (nömrəsiz)",
-          "status": "warn",
-          "detail": "mətni boşdur"
-        },
-        {
-          "group": "XƏRCLƏRİN TANINMASI",
-          "name": "Fiqur .",
-          "status": "warn",
-          "detail": "mətni boşdur"
-        },
-        {
-          "group": "XİAN Absheron Xərclərin tanınması prosesi",
-          "name": "Fiqur (nömrəsiz)",
-          "status": "warn",
-          "detail": "mətni boşdur"
-        },
-        {
-          "group": "Dəmir yolu ilə idxal olunan konteyner yüklərinin \"qapıdan-qapıya\" xidməti çərçivəsində birbaşa müştərinin təyin etdiyi ünvana çatdırılmasına dair iş axını",
-          "name": "Ox 16.1 → 16.1.1",
-          "status": "warn",
-          "detail": "xəttdə 5 px-lik kiçik pillə var (3047,970 → 3230,970 → 3230,975 → 3260,975)"
-        },
-        {
-          "group": "Beynəlxalq daşıma çərçivəsində idxal əməliyyatlarına dair daxil olmuş müştəri sorğularının emalı və icrasına dair iş axını",
-          "name": "Fiqur 36",
-          "status": "warn",
-          "detail": "mətni boşdur"
-        },
-        {
-          "group": "Beynəlxalq daşıma çərçivəsində idxal əməliyyatlarına dair daxil olmuş müştəri sorğularının emalı və icrasına dair iş axını",
-          "name": "Fiqur 38",
-          "status": "warn",
-          "detail": "mətni boşdur"
-        },
-        {
-          "group": "Beynəlxalq daşıma çərçivəsində idxal əməliyyatlarına dair daxil olmuş müştəri sorğularının emalı və icrasına dair iş axını (yeni)",
-          "name": "Fiqur 32",
-          "status": "warn",
-          "detail": "mətni boşdur"
-        },
-        {
-          "group": "Beynəlxalq daşıma çərçivəsində idxal əməliyyatlarına dair daxil olmuş müştəri sorğularının emalı və icrasına dair iş axını (yeni)",
-          "name": "Fiqur 33",
-          "status": "warn",
-          "detail": "mətni boşdur"
-        },
-        {
-          "group": "Beynəlxalq daşıma çərçivəsində idxal əməliyyatlarına dair daxil olmuş müştəri sorğularının emalı və icrasına dair iş axını (yeni)",
-          "name": "Fiqur 34",
-          "status": "warn",
-          "detail": "mətni boşdur"
-        }
-      ]
-    },
-    "1.9.1": {
-      "version": "1.9.1",
-      "at": "2026-12-17T19:17:36.229Z",
-      "ms": 152834,
-      "total": 6807,
-      "ok": 6789,
-      "warn": 18,
-      "fail": 0,
-      "groups": 124,
-      "by": "developer",
-      "problems": [
-        {
-          "group": "Abşeron Özəl Sənaye Məhəlləsində rezidentlik prosesinin idarəedilməsinə dair iş axını",
-          "name": "Fiqur (nömrəsiz)",
-          "status": "warn",
-          "detail": "mətni boşdur"
-        },
-        {
-          "group": "MÜŞTƏRİ SORĞUSUNUN QƏBULU (Qeyri-tranzit əməliyyatlar)",
-          "name": "Fiqur (nömrəsiz)",
-          "status": "warn",
-          "detail": "mətni boşdur"
-        },
-        {
-          "group": "MÜŞTƏRİ SORĞUSUNUN QƏBULU (Qeyri-tranzit əməliyyatlar)",
-          "name": "Fiqur (nömrəsiz)",
-          "status": "warn",
-          "detail": "mətni boşdur"
-        },
-        {
-          "group": "BƏYANETMƏ FƏALİYYƏTİ (Qeyri-tranzit əməliyyatları)",
-          "name": "Fiqur 12",
-          "status": "warn",
-          "detail": "mətni boşdur"
-        },
-        {
-          "group": "BROKER FƏALİYYƏTİ (Qeyri-tranzit/İdxal_Abşeron terminalı)",
-          "name": "Fiqur .",
-          "status": "warn",
-          "detail": "mətni boşdur"
-        },
-        {
-          "group": "BROKER FƏALİYYƏTİ (Qeyri-tranzit/Tır idxalı_İpək Yolu Terminalı, BBGİ)",
-          "name": "Fiqur (nömrəsiz)",
-          "status": "warn",
-          "detail": "mətni boşdur"
-        },
-        {
-          "group": "BROKER FƏALİYYƏTİ (Qeyri-tranzit/İdxal_Hava yolu)",
-          "name": "Fiqur (nömrəsiz)",
-          "status": "warn",
-          "detail": "mətni boşdur"
-        },
-        {
-          "group": "BROKER FƏALİYYƏTİ (İxrac əməliyyatları)",
-          "name": "Fiqur (nömrəsiz)",
-          "status": "warn",
-          "detail": "mətni boşdur"
-        },
-        {
-          "group": "BROKER FƏALİYYƏTİ (Tranzit əməliyyatları)",
-          "name": "Fiqur (nömrəsiz)",
-          "status": "warn",
-          "detail": "mətni boşdur"
-        },
-        {
-          "group": "XƏRCLƏRİN TANINMASI",
-          "name": "Fiqur (nömrəsiz)",
-          "status": "warn",
-          "detail": "mətni boşdur"
-        },
-        {
-          "group": "XƏRCLƏRİN TANINMASI",
-          "name": "Fiqur .",
-          "status": "warn",
-          "detail": "mətni boşdur"
-        },
-        {
-          "group": "XİAN Absheron Xərclərin tanınması prosesi",
-          "name": "Fiqur (nömrəsiz)",
-          "status": "warn",
-          "detail": "mətni boşdur"
-        },
-        {
-          "group": "Dəmir yolu ilə idxal olunan konteyner yüklərinin \"qapıdan-qapıya\" xidməti çərçivəsində birbaşa müştərinin təyin etdiyi ünvana çatdırılmasına dair iş axını",
-          "name": "Ox 16.1 → 16.1.1",
-          "status": "warn",
-          "detail": "xəttdə 5 px-lik kiçik pillə var (3047,970 → 3230,970 → 3230,975 → 3260,975)"
-        },
-        {
-          "group": "Beynəlxalq daşıma çərçivəsində idxal əməliyyatlarına dair daxil olmuş müştəri sorğularının emalı və icrasına dair iş axını",
-          "name": "Fiqur 36",
-          "status": "warn",
-          "detail": "mətni boşdur"
-        },
-        {
-          "group": "Beynəlxalq daşıma çərçivəsində idxal əməliyyatlarına dair daxil olmuş müştəri sorğularının emalı və icrasına dair iş axını",
-          "name": "Fiqur 38",
-          "status": "warn",
-          "detail": "mətni boşdur"
-        },
-        {
-          "group": "Beynəlxalq daşıma çərçivəsində idxal əməliyyatlarına dair daxil olmuş müştəri sorğularının emalı və icrasına dair iş axını (yeni)",
-          "name": "Fiqur 32",
-          "status": "warn",
-          "detail": "mətni boşdur"
-        },
-        {
-          "group": "Beynəlxalq daşıma çərçivəsində idxal əməliyyatlarına dair daxil olmuş müştəri sorğularının emalı və icrasına dair iş axını (yeni)",
-          "name": "Fiqur 33",
-          "status": "warn",
-          "detail": "mətni boşdur"
-        },
-        {
-          "group": "Beynəlxalq daşıma çərçivəsində idxal əməliyyatlarına dair daxil olmuş müştəri sorğularının emalı və icrasına dair iş axını (yeni)",
-          "name": "Fiqur 34",
-          "status": "warn",
-          "detail": "mətni boşdur"
-        }
-      ]
-    },
-    "1.8.40": {
-      "version": "1.8.40",
-      "at": "2026-12-17T18:11:52.123Z",
-      "ms": 63322,
-      "total": 6807,
-      "ok": 6789,
-      "warn": 18,
-      "fail": 0,
-      "groups": 124,
-      "by": "developer",
-      "problems": [
-        {
-          "group": "Abşeron Özəl Sənaye Məhəlləsində rezidentlik prosesinin idarəedilməsinə dair iş axını",
-          "name": "Fiqur (nömrəsiz)",
-          "status": "warn",
-          "detail": "mətni boşdur"
-        },
-        {
-          "group": "MÜŞTƏRİ SORĞUSUNUN QƏBULU (Qeyri-tranzit əməliyyatlar)",
-          "name": "Fiqur (nömrəsiz)",
-          "status": "warn",
-          "detail": "mətni boşdur"
-        },
-        {
-          "group": "MÜŞTƏRİ SORĞUSUNUN QƏBULU (Qeyri-tranzit əməliyyatlar)",
-          "name": "Fiqur (nömrəsiz)",
-          "status": "warn",
-          "detail": "mətni boşdur"
-        },
-        {
-          "group": "BƏYANETMƏ FƏALİYYƏTİ (Qeyri-tranzit əməliyyatları)",
-          "name": "Fiqur 12",
-          "status": "warn",
-          "detail": "mətni boşdur"
-        },
-        {
-          "group": "BROKER FƏALİYYƏTİ (Qeyri-tranzit/İdxal_Abşeron terminalı)",
-          "name": "Fiqur .",
-          "status": "warn",
-          "detail": "mətni boşdur"
-        },
-        {
-          "group": "BROKER FƏALİYYƏTİ (Qeyri-tranzit/Tır idxalı_İpək Yolu Terminalı, BBGİ)",
-          "name": "Fiqur (nömrəsiz)",
-          "status": "warn",
-          "detail": "mətni boşdur"
-        },
-        {
-          "group": "BROKER FƏALİYYƏTİ (Qeyri-tranzit/İdxal_Hava yolu)",
-          "name": "Fiqur (nömrəsiz)",
-          "status": "warn",
-          "detail": "mətni boşdur"
-        },
-        {
-          "group": "BROKER FƏALİYYƏTİ (İxrac əməliyyatları)",
-          "name": "Fiqur (nömrəsiz)",
-          "status": "warn",
-          "detail": "mətni boşdur"
-        },
-        {
-          "group": "BROKER FƏALİYYƏTİ (Tranzit əməliyyatları)",
-          "name": "Fiqur (nömrəsiz)",
-          "status": "warn",
-          "detail": "mətni boşdur"
-        },
-        {
-          "group": "XƏRCLƏRİN TANINMASI",
-          "name": "Fiqur (nömrəsiz)",
-          "status": "warn",
-          "detail": "mətni boşdur"
-        },
-        {
-          "group": "XƏRCLƏRİN TANINMASI",
-          "name": "Fiqur .",
-          "status": "warn",
-          "detail": "mətni boşdur"
-        },
-        {
-          "group": "XİAN Absheron Xərclərin tanınması prosesi",
-          "name": "Fiqur (nömrəsiz)",
-          "status": "warn",
-          "detail": "mətni boşdur"
-        },
-        {
-          "group": "Dəmir yolu ilə idxal olunan konteyner yüklərinin \"qapıdan-qapıya\" xidməti çərçivəsində birbaşa müştərinin təyin etdiyi ünvana çatdırılmasına dair iş axını",
-          "name": "Ox 16.1 → 16.1.1",
-          "status": "warn",
-          "detail": "xəttdə 5 px-lik kiçik pillə var (3047,970 → 3230,970 → 3230,975 → 3260,975)"
-        },
-        {
-          "group": "Beynəlxalq daşıma çərçivəsində idxal əməliyyatlarına dair daxil olmuş müştəri sorğularının emalı və icrasına dair iş axını",
-          "name": "Fiqur 36",
-          "status": "warn",
-          "detail": "mətni boşdur"
-        },
-        {
-          "group": "Beynəlxalq daşıma çərçivəsində idxal əməliyyatlarına dair daxil olmuş müştəri sorğularının emalı və icrasına dair iş axını",
-          "name": "Fiqur 38",
-          "status": "warn",
-          "detail": "mətni boşdur"
-        },
-        {
-          "group": "Beynəlxalq daşıma çərçivəsində idxal əməliyyatlarına dair daxil olmuş müştəri sorğularının emalı və icrasına dair iş axını (yeni)",
-          "name": "Fiqur 32",
-          "status": "warn",
-          "detail": "mətni boşdur"
-        },
-        {
-          "group": "Beynəlxalq daşıma çərçivəsində idxal əməliyyatlarına dair daxil olmuş müştəri sorğularının emalı və icrasına dair iş axını (yeni)",
-          "name": "Fiqur 33",
-          "status": "warn",
-          "detail": "mətni boşdur"
-        },
-        {
-          "group": "Beynəlxalq daşıma çərçivəsində idxal əməliyyatlarına dair daxil olmuş müştəri sorğularının emalı və icrasına dair iş axını (yeni)",
-          "name": "Fiqur 34",
-          "status": "warn",
-          "detail": "mətni boşdur"
-        }
-      ]
-    },
-    "1.8.39": {
-      "version": "1.8.39",
-      "at": "2026-12-17T17:57:37.834Z",
-      "ms": 48829,
-      "total": 6807,
-      "ok": 6789,
-      "warn": 18,
-      "fail": 0,
-      "groups": 124,
-      "by": "developer",
-      "problems": [
-        {
-          "group": "Abşeron Özəl Sənaye Məhəlləsində rezidentlik prosesinin idarəedilməsinə dair iş axını",
-          "name": "Fiqur (nömrəsiz)",
-          "status": "warn",
-          "detail": "mətni boşdur"
-        },
-        {
-          "group": "MÜŞTƏRİ SORĞUSUNUN QƏBULU (Qeyri-tranzit əməliyyatlar)",
-          "name": "Fiqur (nömrəsiz)",
-          "status": "warn",
-          "detail": "mətni boşdur"
-        },
-        {
-          "group": "MÜŞTƏRİ SORĞUSUNUN QƏBULU (Qeyri-tranzit əməliyyatlar)",
-          "name": "Fiqur (nömrəsiz)",
-          "status": "warn",
-          "detail": "mətni boşdur"
-        },
-        {
-          "group": "BƏYANETMƏ FƏALİYYƏTİ (Qeyri-tranzit əməliyyatları)",
-          "name": "Fiqur 12",
-          "status": "warn",
-          "detail": "mətni boşdur"
-        },
-        {
-          "group": "BROKER FƏALİYYƏTİ (Qeyri-tranzit/İdxal_Abşeron terminalı)",
-          "name": "Fiqur .",
-          "status": "warn",
-          "detail": "mətni boşdur"
-        },
-        {
-          "group": "BROKER FƏALİYYƏTİ (Qeyri-tranzit/Tır idxalı_İpək Yolu Terminalı, BBGİ)",
-          "name": "Fiqur (nömrəsiz)",
-          "status": "warn",
-          "detail": "mətni boşdur"
-        },
-        {
-          "group": "BROKER FƏALİYYƏTİ (Qeyri-tranzit/İdxal_Hava yolu)",
-          "name": "Fiqur (nömrəsiz)",
-          "status": "warn",
-          "detail": "mətni boşdur"
-        },
-        {
-          "group": "BROKER FƏALİYYƏTİ (İxrac əməliyyatları)",
-          "name": "Fiqur (nömrəsiz)",
-          "status": "warn",
-          "detail": "mətni boşdur"
-        },
-        {
-          "group": "BROKER FƏALİYYƏTİ (Tranzit əməliyyatları)",
-          "name": "Fiqur (nömrəsiz)",
-          "status": "warn",
-          "detail": "mətni boşdur"
-        },
-        {
-          "group": "XƏRCLƏRİN TANINMASI",
-          "name": "Fiqur (nömrəsiz)",
-          "status": "warn",
-          "detail": "mətni boşdur"
-        },
-        {
-          "group": "XƏRCLƏRİN TANINMASI",
-          "name": "Fiqur .",
-          "status": "warn",
-          "detail": "mətni boşdur"
-        },
-        {
-          "group": "XİAN Absheron Xərclərin tanınması prosesi",
-          "name": "Fiqur (nömrəsiz)",
-          "status": "warn",
-          "detail": "mətni boşdur"
-        },
-        {
-          "group": "Dəmir yolu ilə idxal olunan konteyner yüklərinin \"qapıdan-qapıya\" xidməti çərçivəsində birbaşa müştərinin təyin etdiyi ünvana çatdırılmasına dair iş axını",
-          "name": "Ox 16.1 → 16.1.1",
-          "status": "warn",
-          "detail": "xəttdə 5 px-lik kiçik pillə var (3047,970 → 3230,970 → 3230,975 → 3260,975)"
-        },
-        {
-          "group": "Beynəlxalq daşıma çərçivəsində idxal əməliyyatlarına dair daxil olmuş müştəri sorğularının emalı və icrasına dair iş axını",
-          "name": "Fiqur 36",
-          "status": "warn",
-          "detail": "mətni boşdur"
-        },
-        {
-          "group": "Beynəlxalq daşıma çərçivəsində idxal əməliyyatlarına dair daxil olmuş müştəri sorğularının emalı və icrasına dair iş axını",
-          "name": "Fiqur 38",
-          "status": "warn",
-          "detail": "mətni boşdur"
-        },
-        {
-          "group": "Beynəlxalq daşıma çərçivəsində idxal əməliyyatlarına dair daxil olmuş müştəri sorğularının emalı və icrasına dair iş axını (yeni)",
-          "name": "Fiqur 32",
-          "status": "warn",
-          "detail": "mətni boşdur"
-        },
-        {
-          "group": "Beynəlxalq daşıma çərçivəsində idxal əməliyyatlarına dair daxil olmuş müştəri sorğularının emalı və icrasına dair iş axını (yeni)",
-          "name": "Fiqur 33",
-          "status": "warn",
-          "detail": "mətni boşdur"
-        },
-        {
-          "group": "Beynəlxalq daşıma çərçivəsində idxal əməliyyatlarına dair daxil olmuş müştəri sorğularının emalı və icrasına dair iş axını (yeni)",
-          "name": "Fiqur 34",
-          "status": "warn",
-          "detail": "mətni boşdur"
-        }
-      ]
-    },
-    "1.8.37": {
-      "version": "1.8.37",
-      "at": "2026-12-17T00:44:43.655Z",
-      "ms": 33493,
-      "total": 6810,
-      "ok": 6792,
-      "warn": 18,
-      "fail": 0,
-      "groups": 124,
-      "by": "developer",
-      "problems": [
-        {
-          "group": "Abşeron Özəl Sənaye Məhəlləsində rezidentlik prosesinin idarəedilməsinə dair iş axını",
-          "name": "Fiqur (nömrəsiz)",
-          "status": "warn",
-          "detail": "mətni boşdur"
-        },
-        {
-          "group": "MÜŞTƏRİ SORĞUSUNUN QƏBULU (Qeyri-tranzit əməliyyatlar)",
-          "name": "Fiqur (nömrəsiz)",
-          "status": "warn",
-          "detail": "mətni boşdur"
-        },
-        {
-          "group": "MÜŞTƏRİ SORĞUSUNUN QƏBULU (Qeyri-tranzit əməliyyatlar)",
-          "name": "Fiqur (nömrəsiz)",
-          "status": "warn",
-          "detail": "mətni boşdur"
-        },
-        {
-          "group": "BƏYANETMƏ FƏALİYYƏTİ (Qeyri-tranzit əməliyyatları)",
-          "name": "Fiqur 12",
-          "status": "warn",
-          "detail": "mətni boşdur"
-        },
-        {
-          "group": "BROKER FƏALİYYƏTİ (Qeyri-tranzit/İdxal_Abşeron terminalı)",
-          "name": "Fiqur .",
-          "status": "warn",
-          "detail": "mətni boşdur"
-        },
-        {
-          "group": "BROKER FƏALİYYƏTİ (Qeyri-tranzit/Tır idxalı_İpək Yolu Terminalı, BBGİ)",
-          "name": "Fiqur (nömrəsiz)",
-          "status": "warn",
-          "detail": "mətni boşdur"
-        },
-        {
-          "group": "BROKER FƏALİYYƏTİ (Qeyri-tranzit/İdxal_Hava yolu)",
-          "name": "Fiqur (nömrəsiz)",
-          "status": "warn",
-          "detail": "mətni boşdur"
-        },
-        {
-          "group": "BROKER FƏALİYYƏTİ (İxrac əməliyyatları)",
-          "name": "Fiqur (nömrəsiz)",
-          "status": "warn",
-          "detail": "mətni boşdur"
-        },
-        {
-          "group": "BROKER FƏALİYYƏTİ (Tranzit əməliyyatları)",
-          "name": "Fiqur (nömrəsiz)",
-          "status": "warn",
-          "detail": "mətni boşdur"
-        },
-        {
-          "group": "XƏRCLƏRİN TANINMASI",
-          "name": "Fiqur (nömrəsiz)",
-          "status": "warn",
-          "detail": "mətni boşdur"
-        },
-        {
-          "group": "XƏRCLƏRİN TANINMASI",
-          "name": "Fiqur .",
-          "status": "warn",
-          "detail": "mətni boşdur"
-        },
-        {
-          "group": "XİAN Absheron Xərclərin tanınması prosesi",
-          "name": "Fiqur (nömrəsiz)",
-          "status": "warn",
-          "detail": "mətni boşdur"
-        },
-        {
-          "group": "Dəmir yolu ilə idxal olunan konteyner yüklərinin \"qapıdan-qapıya\" xidməti çərçivəsində birbaşa müştərinin təyin etdiyi ünvana çatdırılmasına dair iş axını",
-          "name": "Ox 16.1 → 16.1.1",
-          "status": "warn",
-          "detail": "xəttdə 5 px-lik kiçik pillə var (3047,970 → 3230,970 → 3230,975 → 3260,975)"
-        },
-        {
-          "group": "Beynəlxalq daşıma çərçivəsində idxal əməliyyatlarına dair daxil olmuş müştəri sorğularının emalı və icrasına dair iş axını",
-          "name": "Fiqur 36",
-          "status": "warn",
-          "detail": "mətni boşdur"
-        },
-        {
-          "group": "Beynəlxalq daşıma çərçivəsində idxal əməliyyatlarına dair daxil olmuş müştəri sorğularının emalı və icrasına dair iş axını",
-          "name": "Fiqur 38",
-          "status": "warn",
-          "detail": "mətni boşdur"
-        },
-        {
-          "group": "Beynəlxalq daşıma çərçivəsində idxal əməliyyatlarına dair daxil olmuş müştəri sorğularının emalı və icrasına dair iş axını (yeni)",
-          "name": "Fiqur 32",
-          "status": "warn",
-          "detail": "mətni boşdur"
-        },
-        {
-          "group": "Beynəlxalq daşıma çərçivəsində idxal əməliyyatlarına dair daxil olmuş müştəri sorğularının emalı və icrasına dair iş axını (yeni)",
-          "name": "Fiqur 33",
-          "status": "warn",
-          "detail": "mətni boşdur"
-        },
-        {
-          "group": "Beynəlxalq daşıma çərçivəsində idxal əməliyyatlarına dair daxil olmuş müştəri sorğularının emalı və icrasına dair iş axını (yeni)",
-          "name": "Fiqur 34",
-          "status": "warn",
-          "detail": "mətni boşdur"
-        }
-      ]
-    },
-    "1.8.36": {
-      "version": "1.8.36",
-      "at": "2026-12-17T00:34:54.654Z",
-      "ms": 37187,
-      "total": 6810,
-      "ok": 6792,
-      "warn": 18,
-      "fail": 0,
-      "groups": 124,
-      "by": "developer",
-      "problems": [
-        {
-          "group": "Abşeron Özəl Sənaye Məhəlləsində rezidentlik prosesinin idarəedilməsinə dair iş axını",
-          "name": "Fiqur (nömrəsiz)",
-          "status": "warn",
-          "detail": "mətni boşdur"
-        },
-        {
-          "group": "MÜŞTƏRİ SORĞUSUNUN QƏBULU (Qeyri-tranzit əməliyyatlar)",
-          "name": "Fiqur (nömrəsiz)",
-          "status": "warn",
-          "detail": "mətni boşdur"
-        },
-        {
-          "group": "MÜŞTƏRİ SORĞUSUNUN QƏBULU (Qeyri-tranzit əməliyyatlar)",
-          "name": "Fiqur (nömrəsiz)",
-          "status": "warn",
-          "detail": "mətni boşdur"
-        },
-        {
-          "group": "BƏYANETMƏ FƏALİYYƏTİ (Qeyri-tranzit əməliyyatları)",
-          "name": "Fiqur 12",
-          "status": "warn",
-          "detail": "mətni boşdur"
-        },
-        {
-          "group": "BROKER FƏALİYYƏTİ (Qeyri-tranzit/İdxal_Abşeron terminalı)",
-          "name": "Fiqur .",
-          "status": "warn",
-          "detail": "mətni boşdur"
-        },
-        {
-          "group": "BROKER FƏALİYYƏTİ (Qeyri-tranzit/Tır idxalı_İpək Yolu Terminalı, BBGİ)",
-          "name": "Fiqur (nömrəsiz)",
-          "status": "warn",
-          "detail": "mətni boşdur"
-        },
-        {
-          "group": "BROKER FƏALİYYƏTİ (Qeyri-tranzit/İdxal_Hava yolu)",
-          "name": "Fiqur (nömrəsiz)",
-          "status": "warn",
-          "detail": "mətni boşdur"
-        },
-        {
-          "group": "BROKER FƏALİYYƏTİ (İxrac əməliyyatları)",
-          "name": "Fiqur (nömrəsiz)",
-          "status": "warn",
-          "detail": "mətni boşdur"
-        },
-        {
-          "group": "BROKER FƏALİYYƏTİ (Tranzit əməliyyatları)",
-          "name": "Fiqur (nömrəsiz)",
-          "status": "warn",
-          "detail": "mətni boşdur"
-        },
-        {
-          "group": "XƏRCLƏRİN TANINMASI",
-          "name": "Fiqur (nömrəsiz)",
-          "status": "warn",
-          "detail": "mətni boşdur"
-        },
-        {
-          "group": "XƏRCLƏRİN TANINMASI",
-          "name": "Fiqur .",
-          "status": "warn",
-          "detail": "mətni boşdur"
-        },
-        {
-          "group": "XİAN Absheron Xərclərin tanınması prosesi",
-          "name": "Fiqur (nömrəsiz)",
-          "status": "warn",
-          "detail": "mətni boşdur"
-        },
-        {
-          "group": "Dəmir yolu ilə idxal olunan konteyner yüklərinin \"qapıdan-qapıya\" xidməti çərçivəsində birbaşa müştərinin təyin etdiyi ünvana çatdırılmasına dair iş axını",
-          "name": "Ox 16.1 → 16.1.1",
-          "status": "warn",
-          "detail": "xəttdə 5 px-lik kiçik pillə var (3047,970 → 3230,970 → 3230,975 → 3260,975)"
-        },
-        {
-          "group": "Beynəlxalq daşıma çərçivəsində idxal əməliyyatlarına dair daxil olmuş müştəri sorğularının emalı və icrasına dair iş axını",
-          "name": "Fiqur 36",
-          "status": "warn",
-          "detail": "mətni boşdur"
-        },
-        {
-          "group": "Beynəlxalq daşıma çərçivəsində idxal əməliyyatlarına dair daxil olmuş müştəri sorğularının emalı və icrasına dair iş axını",
-          "name": "Fiqur 38",
-          "status": "warn",
-          "detail": "mətni boşdur"
-        },
-        {
-          "group": "Beynəlxalq daşıma çərçivəsində idxal əməliyyatlarına dair daxil olmuş müştəri sorğularının emalı və icrasına dair iş axını (yeni)",
-          "name": "Fiqur 32",
-          "status": "warn",
-          "detail": "mətni boşdur"
-        },
-        {
-          "group": "Beynəlxalq daşıma çərçivəsində idxal əməliyyatlarına dair daxil olmuş müştəri sorğularının emalı və icrasına dair iş axını (yeni)",
-          "name": "Fiqur 33",
-          "status": "warn",
-          "detail": "mətni boşdur"
-        },
-        {
-          "group": "Beynəlxalq daşıma çərçivəsində idxal əməliyyatlarına dair daxil olmuş müştəri sorğularının emalı və icrasına dair iş axını (yeni)",
-          "name": "Fiqur 34",
-          "status": "warn",
-          "detail": "mətni boşdur"
-        }
-      ]
-    },
-    "1.8.35": {
-      "version": "1.8.35",
-      "at": "2026-12-17T00:11:42.286Z",
-      "ms": 33666,
-      "total": 6810,
-      "ok": 6792,
-      "warn": 18,
-      "fail": 0,
-      "groups": 124,
-      "by": "developer",
-      "problems": [
-        {
-          "group": "Abşeron Özəl Sənaye Məhəlləsində rezidentlik prosesinin idarəedilməsinə dair iş axını",
-          "name": "Fiqur (nömrəsiz)",
-          "status": "warn",
-          "detail": "mətni boşdur"
-        },
-        {
-          "group": "MÜŞTƏRİ SORĞUSUNUN QƏBULU (Qeyri-tranzit əməliyyatlar)",
-          "name": "Fiqur (nömrəsiz)",
-          "status": "warn",
-          "detail": "mətni boşdur"
-        },
-        {
-          "group": "MÜŞTƏRİ SORĞUSUNUN QƏBULU (Qeyri-tranzit əməliyyatlar)",
-          "name": "Fiqur (nömrəsiz)",
-          "status": "warn",
-          "detail": "mətni boşdur"
-        },
-        {
-          "group": "BƏYANETMƏ FƏALİYYƏTİ (Qeyri-tranzit əməliyyatları)",
-          "name": "Fiqur 12",
-          "status": "warn",
-          "detail": "mətni boşdur"
-        },
-        {
-          "group": "BROKER FƏALİYYƏTİ (Qeyri-tranzit/İdxal_Abşeron terminalı)",
-          "name": "Fiqur .",
-          "status": "warn",
-          "detail": "mətni boşdur"
-        },
-        {
-          "group": "BROKER FƏALİYYƏTİ (Qeyri-tranzit/Tır idxalı_İpək Yolu Terminalı, BBGİ)",
-          "name": "Fiqur (nömrəsiz)",
-          "status": "warn",
-          "detail": "mətni boşdur"
-        },
-        {
-          "group": "BROKER FƏALİYYƏTİ (Qeyri-tranzit/İdxal_Hava yolu)",
-          "name": "Fiqur (nömrəsiz)",
-          "status": "warn",
-          "detail": "mətni boşdur"
-        },
-        {
-          "group": "BROKER FƏALİYYƏTİ (İxrac əməliyyatları)",
-          "name": "Fiqur (nömrəsiz)",
-          "status": "warn",
-          "detail": "mətni boşdur"
-        },
-        {
-          "group": "BROKER FƏALİYYƏTİ (Tranzit əməliyyatları)",
-          "name": "Fiqur (nömrəsiz)",
-          "status": "warn",
-          "detail": "mətni boşdur"
-        },
-        {
-          "group": "XƏRCLƏRİN TANINMASI",
-          "name": "Fiqur (nömrəsiz)",
-          "status": "warn",
-          "detail": "mətni boşdur"
-        },
-        {
-          "group": "XƏRCLƏRİN TANINMASI",
-          "name": "Fiqur .",
-          "status": "warn",
-          "detail": "mətni boşdur"
-        },
-        {
-          "group": "XİAN Absheron Xərclərin tanınması prosesi",
-          "name": "Fiqur (nömrəsiz)",
-          "status": "warn",
-          "detail": "mətni boşdur"
-        },
-        {
-          "group": "Dəmir yolu ilə idxal olunan konteyner yüklərinin \"qapıdan-qapıya\" xidməti çərçivəsində birbaşa müştərinin təyin etdiyi ünvana çatdırılmasına dair iş axını",
-          "name": "Ox 16.1 → 16.1.1",
-          "status": "warn",
-          "detail": "xəttdə 5 px-lik kiçik pillə var (3047,970 → 3169,970 → 3169,975 → 3260,975)"
-        },
-        {
-          "group": "Beynəlxalq daşıma çərçivəsində idxal əməliyyatlarına dair daxil olmuş müştəri sorğularının emalı və icrasına dair iş axını",
-          "name": "Fiqur 36",
-          "status": "warn",
-          "detail": "mətni boşdur"
-        },
-        {
-          "group": "Beynəlxalq daşıma çərçivəsində idxal əməliyyatlarına dair daxil olmuş müştəri sorğularının emalı və icrasına dair iş axını",
-          "name": "Fiqur 38",
-          "status": "warn",
-          "detail": "mətni boşdur"
-        },
-        {
-          "group": "Beynəlxalq daşıma çərçivəsində idxal əməliyyatlarına dair daxil olmuş müştəri sorğularının emalı və icrasına dair iş axını (yeni)",
-          "name": "Fiqur 32",
-          "status": "warn",
-          "detail": "mətni boşdur"
-        },
-        {
-          "group": "Beynəlxalq daşıma çərçivəsində idxal əməliyyatlarına dair daxil olmuş müştəri sorğularının emalı və icrasına dair iş axını (yeni)",
-          "name": "Fiqur 33",
-          "status": "warn",
-          "detail": "mətni boşdur"
-        },
-        {
-          "group": "Beynəlxalq daşıma çərçivəsində idxal əməliyyatlarına dair daxil olmuş müştəri sorğularının emalı və icrasına dair iş axını (yeni)",
-          "name": "Fiqur 34",
-          "status": "warn",
-          "detail": "mətni boşdur"
-        }
-      ]
-    },
-    "1.8.34": {
-      "version": "1.8.34",
-      "at": "2026-12-17T00:06:33.261Z",
-      "ms": 44720,
-      "total": 6810,
-      "ok": 6792,
-      "warn": 18,
-      "fail": 0,
-      "groups": 124,
-      "by": "developer",
-      "problems": [
-        {
-          "group": "Abşeron Özəl Sənaye Məhəlləsində rezidentlik prosesinin idarəedilməsinə dair iş axını",
-          "name": "Fiqur (nömrəsiz)",
-          "status": "warn",
-          "detail": "mətni boşdur"
-        },
-        {
-          "group": "MÜŞTƏRİ SORĞUSUNUN QƏBULU (Qeyri-tranzit əməliyyatlar)",
-          "name": "Fiqur (nömrəsiz)",
-          "status": "warn",
-          "detail": "mətni boşdur"
-        },
-        {
-          "group": "MÜŞTƏRİ SORĞUSUNUN QƏBULU (Qeyri-tranzit əməliyyatlar)",
-          "name": "Fiqur (nömrəsiz)",
-          "status": "warn",
-          "detail": "mətni boşdur"
-        },
-        {
-          "group": "BƏYANETMƏ FƏALİYYƏTİ (Qeyri-tranzit əməliyyatları)",
-          "name": "Fiqur 12",
-          "status": "warn",
-          "detail": "mətni boşdur"
-        },
-        {
-          "group": "BROKER FƏALİYYƏTİ (Qeyri-tranzit/İdxal_Abşeron terminalı)",
-          "name": "Fiqur .",
-          "status": "warn",
-          "detail": "mətni boşdur"
-        },
-        {
-          "group": "BROKER FƏALİYYƏTİ (Qeyri-tranzit/Tır idxalı_İpək Yolu Terminalı, BBGİ)",
-          "name": "Fiqur (nömrəsiz)",
-          "status": "warn",
-          "detail": "mətni boşdur"
-        },
-        {
-          "group": "BROKER FƏALİYYƏTİ (Qeyri-tranzit/İdxal_Hava yolu)",
-          "name": "Fiqur (nömrəsiz)",
-          "status": "warn",
-          "detail": "mətni boşdur"
-        },
-        {
-          "group": "BROKER FƏALİYYƏTİ (İxrac əməliyyatları)",
-          "name": "Fiqur (nömrəsiz)",
-          "status": "warn",
-          "detail": "mətni boşdur"
-        },
-        {
-          "group": "BROKER FƏALİYYƏTİ (Tranzit əməliyyatları)",
-          "name": "Fiqur (nömrəsiz)",
-          "status": "warn",
-          "detail": "mətni boşdur"
-        },
-        {
-          "group": "XƏRCLƏRİN TANINMASI",
-          "name": "Fiqur (nömrəsiz)",
-          "status": "warn",
-          "detail": "mətni boşdur"
-        },
-        {
-          "group": "XƏRCLƏRİN TANINMASI",
-          "name": "Fiqur .",
-          "status": "warn",
-          "detail": "mətni boşdur"
-        },
-        {
-          "group": "XİAN Absheron Xərclərin tanınması prosesi",
-          "name": "Fiqur (nömrəsiz)",
-          "status": "warn",
-          "detail": "mətni boşdur"
-        },
-        {
-          "group": "Dəmir yolu ilə idxal olunan konteyner yüklərinin \"qapıdan-qapıya\" xidməti çərçivəsində birbaşa müştərinin təyin etdiyi ünvana çatdırılmasına dair iş axını",
-          "name": "Ox 16.1 → 16.1.1",
-          "status": "warn",
-          "detail": "xəttdə 5 px-lik kiçik pillə var (3047,970 → 3169,970 → 3169,975 → 3260,975)"
-        },
-        {
-          "group": "Beynəlxalq daşıma çərçivəsində idxal əməliyyatlarına dair daxil olmuş müştəri sorğularının emalı və icrasına dair iş axını",
-          "name": "Fiqur 36",
-          "status": "warn",
-          "detail": "mətni boşdur"
-        },
-        {
-          "group": "Beynəlxalq daşıma çərçivəsində idxal əməliyyatlarına dair daxil olmuş müştəri sorğularının emalı və icrasına dair iş axını",
-          "name": "Fiqur 38",
-          "status": "warn",
-          "detail": "mətni boşdur"
-        },
-        {
-          "group": "Beynəlxalq daşıma çərçivəsində idxal əməliyyatlarına dair daxil olmuş müştəri sorğularının emalı və icrasına dair iş axını (yeni)",
-          "name": "Fiqur 32",
-          "status": "warn",
-          "detail": "mətni boşdur"
-        },
-        {
-          "group": "Beynəlxalq daşıma çərçivəsində idxal əməliyyatlarına dair daxil olmuş müştəri sorğularının emalı və icrasına dair iş axını (yeni)",
-          "name": "Fiqur 33",
-          "status": "warn",
-          "detail": "mətni boşdur"
-        },
-        {
-          "group": "Beynəlxalq daşıma çərçivəsində idxal əməliyyatlarına dair daxil olmuş müştəri sorğularının emalı və icrasına dair iş axını (yeni)",
-          "name": "Fiqur 34",
           "status": "warn",
           "detail": "mətni boşdur"
         }
       ]
     }
   },
-  "updatedAt": "2026-12-17T23:31:50.204Z"
+  "updatedAt": "2026-12-21T00:43:18.776Z"
 }

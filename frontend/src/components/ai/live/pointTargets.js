@@ -12,6 +12,13 @@ export function pointSteps(a, ctx) {
   const name = title ? `${title.no || ''} ${title.title || ''}`.trim() : '';
   switch (a.type) {
     case 'open_sheets': return [{ sel: '.sheets-open-btn', label: 'İş axışların hesabatını açır' }];
+    // 1.9.22: the section's button in the top menu (or its tile on the home page)
+    case 'open_page': {
+      const kind = { 'is-axislari': 'diagrams', 'normativ-senedler': 'pdfs', sablonlar: 'templates', 'vezife-telimatlari': 'jobs',
+        diagrams: 'diagrams', pdfs: 'pdfs', templates: 'templates', jobs: 'jobs' }[a.page];
+      const name = { diagrams: 'İş Axışları', pdfs: 'Normativ Sənədlər', templates: 'Şablonlar', jobs: 'Vəzifə Təlimatları' }[kind];
+      return kind ? [{ sel: `[data-live="hub-${kind}"]`, label: `${name}${a.hesabat ? ' hesabatını' : ''} açır` }] : [];
+    }
     case 'open_diagram': return [{ sel: row(pid), label: `${name || 'diaqramı'} açır` }];
     case 'open_archive': return [{ sel: '[data-live="archive"]', label: 'arxivi açır' }];
     case 'archive_diagram':

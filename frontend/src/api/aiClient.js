@@ -198,6 +198,34 @@ export const aiApi = {
     if (!res.ok) throw new Error('Fayl tapılmadı');
     return res.blob();
   },
+  // voice chat (1.9.9): Gemini hears the admin, ElevenLabs reads the answer aloud
+  voiceInfo: () => request('GET', '/api/ai/voice'),
+  // 1.9.20: which Gemini features the developer switched on / shows to admins
+  features: async () => {
+    const res = await fetch(`${API_URL}/api/ai/features`, { headers: authHeaders() });
+    if (!res.ok) throw new Error('features');
+    return res.json();
+  },
+  hear: async (blob, { signal } = {}) => {
+    const res = await fetch(`${API_URL}/api/ai/voice/hear`, {
+      method: 'POST', headers: authHeaders({ 'Content-Type': blob.type || 'audio/webm' }), body: blob, signal
+    });
+    const j = await res.json().catch(() => ({}));
+    if (!res.ok) throw new Error(j.error || 'Səs tanınmadı');
+    return j;
+  },
+  speak: async (text, { signal } = {}) => {
+    const res = await fetch(`${API_URL}/api/ai/voice/speak`, {
+      method: 'POST', headers: authHeaders(), body: JSON.stringify({ text }), signal
+    });
+    if (!res.ok) {
+      const j = await res.json().catch(() => ({}));
+      const e = new Error(j.error || 'Səsli cavab alınmadı');
+      e.code = j.code || null;
+      throw e;
+    }
+    return res.blob();
+  },
   // original file of an earlier chat attachment -> Blob
   file: async (hash, kind, mime) => {
     const res = await fetch(`${API_URL}/api/ai/files/${encodeURIComponent(hash)}?kind=${kind}&mime=${encodeURIComponent(mime || '')}`, {

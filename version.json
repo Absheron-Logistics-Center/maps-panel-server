@@ -1,10 +1,10 @@
 {
-  "version": "1.9.8",
-  "date": "2026-12-18",
+  "version": "1.9.24",
+  "date": "2026-12-21",
   "title": null,
   "notes": [
-    "GitHub göndərişində secondary rate limit problemi aradan qaldırıldı"
+    "Sürətli əmrlər: sadə əmrlər AI-sız, səhvlərə dözümlü"
   ],
-  "installedAt": "2026-12-18T01:15:20.562Z",
+  "installedAt": "2026-12-21T00:37:29.728Z",
   "installedBy": "Developer"
 }

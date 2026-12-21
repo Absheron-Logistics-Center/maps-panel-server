@@ -16,8 +16,9 @@ export function GeminiMark({ size = 15 }) {
 import { useAi } from './AiHost.jsx';
 
 export default function AiButton({ active, onClick, withLabel = false }) {
-  const { busy } = useAi();
+  const { busy, features } = useAi();
   if (localStorage.getItem('role') !== 'admin') return null;
+  if (features && features.gemini === false) return null;     // switched off by the developer (1.9.20)
   return (
     <button
       className={`icon-btn ai-trigger ${withLabel ? 'with-label' : ''} ${active ? 'active' : ''} ${busy && !active ? 'working' : ''}`}

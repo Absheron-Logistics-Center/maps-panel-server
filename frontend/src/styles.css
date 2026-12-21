@@ -4412,3 +4412,7 @@ h1, h2, .home-title, .wn-title { font-family: var(--font-display); }
 .node .resize-handle.se { left: calc(100% + 4px); top: calc(100% + 4px); }
 .node .resize-handle.ne { left: calc(100% + 4px); top: -4px; }
 .node .resize-handle.sw { left: -4px; top: calc(100% + 4px); }
+
+/* 1.9.19: the Groq Whisper key under the ElevenLabs key */
+.gh-groq { margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--border); display: flex; flex-direction: column; gap: 8px; }
+.upd-h.sub { font-size: 12.5px; margin: 0; }

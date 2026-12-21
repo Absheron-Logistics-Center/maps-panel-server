@@ -12,6 +12,7 @@
 // wrong screen).
 import { createContext, useCallback, useContext, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import AiSidebar from './AiSidebar.jsx';
+import { aiApi } from '../../api/aiClient.js';
 import LiveStage from './live/LiveStage.jsx';
 
 const AiCtx = createContext(null);
@@ -21,6 +22,20 @@ export function AiProvider({ enabled, children }) {
   const [open, setOpen] = useState(false);
   const [busy, setBusy] = useState(false);
   const [rev, setRev] = useState(0);              // a page arrived / left → re-render the sidebar
+  // 1.9.20: the developer's switches (what works, what admins see); asked again on focus, every
+  // 2 minutes and right after the developer saves them
+  const [features, setFeatures] = useState(null);
+  useEffect(() => {
+    if (!enabled) return undefined;
+    let gone = false;
+    const load = () => aiApi.features().then(f => { if (!gone) setFeatures(f); }).catch(() => {});
+    load();
+    const t = setInterval(load, 120000);
+    window.addEventListener('focus', load);
+    window.addEventListener('mp-ai-features', load);
+    return () => { gone = true; clearInterval(t); window.removeEventListener('focus', load); window.removeEventListener('mp-ai-features', load); };
+  }, [enabled]);
+  const on = enabled && features?.gemini !== false;
   const binding = useRef(null);
 
   const register = useCallback((token, props) => { binding.current = { token, ...props }; }, []);
@@ -30,7 +45,7 @@ export function AiProvider({ enabled, children }) {
   const bump = useCallback(() => setRev(r => r + 1), []);
   const toggle = useCallback(() => setOpen(o => !o), []);
 
-  const value = useMemo(() => ({ open, setOpen, toggle, busy, register, unregister, bump }), [open, toggle, busy, register, unregister, bump]);
+  const value = useMemo(() => ({ open, setOpen, toggle, busy, register, unregister, bump, features }), [open, toggle, busy, register, unregister, bump, features]);
 
   const b = binding.current;
   const context = useCallback(() => {
@@ -48,11 +63,12 @@ export function AiProvider({ enabled, children }) {
   return (
     <AiCtx.Provider value={value}>
       {children}
-      {enabled && <LiveStage />}
-      {enabled && (
+      {on && <LiveStage />}
+      {on && (
         <AiSidebar
           open={open}
           onClose={() => setOpen(false)}
+          features={features}
           context={context}
           runActions={runActions}
           snapshot={b?.snapshot ? snapshot : undefined}

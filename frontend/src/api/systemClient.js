@@ -58,6 +58,17 @@ export const systemApi = {
   github: () => call('GET', '/api/system/github'),
   githubConfig: (cfg) => call('POST', '/api/system/github/config', cfg),
   githubPush: (message) => call('POST', '/api/system/github/push', { message }),
+  // ElevenLabs key for Gemini's spoken answers (developer); the key itself never comes back
+  voice: (fresh) => call('GET', `/api/system/voice${fresh ? '?fresh=1' : ''}`),
+  voiceConfig: (cfg) => call('POST', '/api/system/voice/config', cfg),
+  aiFeatures: () => call('GET', '/api/system/ai-features'),
+  saveAiFeatures: (patch) => call('POST', '/api/system/ai-features', patch),
+  tlsCert: async () => {
+    const { getToken } = await import('./client.js');
+    const res = await fetch(`${import.meta.env.VITE_API_URL || ''}/api/system/tls/cert`, { headers: { Authorization: `Bearer ${getToken()}` } });
+    if (!res.ok) throw new Error('Sertifikat alınmadı');
+    return res.blob();
+  },
   // my own interface version (every user)
   myUi: () => call('GET', '/api/ui'),
   setMyUi: (version, preview = false) => call('POST', '/api/ui', preview ? { version, preview: true } : { version }),

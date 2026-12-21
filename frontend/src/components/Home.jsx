@@ -1067,7 +1067,8 @@ export default function Home({ onOpen, onLogout, onBack, onOpenSheets, focusProc
             if (Number.isNaN(gid)) gid = undefined;
             const r = await createDiagramAction({ ...a, groupId: gid ?? null }, { groups: gs, fallbackGroupId: a.groupName || a.folder ? null : gs[0]?.id ?? null });
             touched.add(r.groupId);
-            log.push(`Diaqram yaradıldı: "${r.process.title}", "${r.groupName}" qovluğunda, ${r.nodes} node, ${r.edges} əlaqə`);
+            // the chat shows an "open" button under this line (AiSidebar: opens)
+            log.push({ text: `Diaqram yaradıldı: "${r.process.title}", "${r.groupName}" qovluğunda, ${r.nodes} node, ${r.edges} əlaqə`, open: { id: r.process.id, title: r.process.title } });
             needsReload = true;
             openAfter = r.process.id;
             break;
@@ -1092,7 +1093,7 @@ export default function Home({ onOpen, onLogout, onBack, onOpenSheets, focusProc
           }
           case 'merge_diagrams': {
             const r = await mergeDiagramsAction(a);
-            log.push(r.line);
+            log.push({ text: r.line, open: { id: r.process.id, title: r.process.title } });
             needsReload = true;
             openAfter = r.process.id;
             break;

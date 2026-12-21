@@ -3,6 +3,9 @@
 // before approving it. Nothing here executes — Home.jsx / Diagram.jsx own the
 // actual mutations, this only decides what the confirm popup says.
 
+import { FILE_ACTIONS, describeFileAction } from './fileActions.js';
+import { pageFor } from './pageNav.js';
+
 function groupName(ctx, id) {
   const g = (ctx?.groups || []).find(x => Number(x.id) === Number(id));
   if (!g) return `#${id} (tapılmadı)`;
@@ -79,6 +82,8 @@ function specSummary(a) {
  * `danger: true` makes the popup red and forces a deliberate confirm.
  */
 export function describeAction(a, ctx) {
+  // Normativ Sənədlər, Şablonlar, Vəzifə Təlimatları (1.9.21)
+  if (FILE_ACTIONS.has(a.type)) return describeFileAction(a, ctx?.fileLists);
   switch (a.type) {
     case 'create_group': {
       const parent = groupTarget(ctx, a, 'parentId', 'parentRef');
@@ -119,6 +124,10 @@ export function describeAction(a, ctx) {
     case 'move_diagram':
       return { title: 'Diaqramı köçür', detail: `${procName(ctx, a.processId, a.processTitle)} → ${folderTo(ctx, a)} qovluğu`, icon: 'folder' };
     case 'open_sheets': return { title: 'Hesabatı aç', detail: 'İş axışlarının hesabatı açılacaq.', icon: 'folder' };
+    case 'open_page': {
+      const t = pageFor(a);
+      return { title: t ? `Səhifəni aç: ${t.label}` : 'Səhifəni aç', detail: t ? `${t.label} açılır.` : '', icon: 'open' };
+    }
     case 'export_folder': {
       const fmt = String(a.format || 'pdf').toLowerCase();
       const name = ({ pdf: 'PDF', json: 'JSON məlumat', visio: 'Visio', vsdx: 'Visio', excel: 'Excel hesabatı', xlsx: 'Excel hesabatı', word: 'Word hesabatı', docx: 'Word hesabatı' })[fmt] || a.format;

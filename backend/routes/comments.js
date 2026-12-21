@@ -84,7 +84,8 @@ async function mentionsIn(text, viewer) {
 // a comment with @names is private: only its writer and the people named see it
 // (and the developer, who sees every comment, @names or not)
 // an İstifadəçi (viewer) only ever sees comments that name them
-const sees = (user, t) => {
+// exported for Gemini (services/aiRead): it reads only the comments the asking user may see
+export const sees = (user, t) => {
   if (!canOpen(user, t.page)) return false;
   if (user.dev) return true;
   if (user.role === 'viewer') return !!(t.to && t.to.includes(user.username));

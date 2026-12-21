@@ -28,6 +28,8 @@ import { diagnose as diagnoseMongo, status as storeStatus, startBackgroundSync }
 import { ensureLayout } from './services/migrate.js';
 import { startBackgroundLearning } from './services/aiLearn.js';
 import { startBrain } from './services/aiBrain.js';
+import https from 'node:https';
+import { tlsFiles, httpsState } from './services/tlsCert.js';
 
 const app = express();
 // each browser's clock is one sample for services/clock.js
@@ -244,6 +246,27 @@ if (!isVercel) {
     if (e.code === 'EADDRINUSE') setTimeout(() => process.exit(1), 1500);
   });
   app.locals.httpServer = httpServer;
+
+  // HTTPS on a second port (1.9.11): the microphone (voice chat) works only on secure pages, and
+  // the PCs open the panel as http://<server IP>. Same app, same data; http:// keeps working.
+  const HTTPS_PORT = Number(process.env.HTTPS_PORT ?? 4443);
+  if (HTTPS_PORT > 0) {
+    try {
+      const httpsServer = https.createServer(tlsFiles(), app);
+      httpsServer.on('error', (e) => {
+        httpsState.error = e.code === 'EADDRINUSE' ? `${HTTPS_PORT} portu məşğuldur` : (e.code || e.message);
+        console.error('[https]', e.code || e.message);
+      });
+      httpsServer.listen(HTTPS_PORT, '0.0.0.0', () => {
+        httpsState.port = HTTPS_PORT; httpsState.running = true; httpsState.error = null;
+        console.log(`HTTPS on port ${HTTPS_PORT} (mikrofon / səsli söhbət üçün)`);
+      });
+      app.locals.httpsServer = httpsServer;
+    } catch (e) {
+      httpsState.error = e.message;
+      console.error('[https] not started:', e.message);
+    }
+  }
 }
 
 // VERCEL EXPORT (api/index.js imports this file)

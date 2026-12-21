@@ -1,0 +1,837 @@
+{
+  "id": 182,
+  "title": "Cari təmir işlərinin idarə edilməsi üzrə iş axını (yeni)",
+  "subtitle": "ALM-İMS-PRD-PROC-003",
+  "width": 4777,
+  "height": 1500,
+  "lanes": [
+    {
+      "id": "lane-1797601103698-0",
+      "label": "Sifarişçi struktur və Operator",
+      "y": 20,
+      "h": 280
+    },
+    {
+      "id": "lane-1797601103698-1",
+      "label": "Təmir və texnikaya nəzarət şöbəsi",
+      "y": 300,
+      "h": 490
+    },
+    {
+      "id": "lane-1797601103698-2",
+      "label": "Daxili anbar bölməsi",
+      "y": 790,
+      "h": 260
+    },
+    {
+      "id": "lane-1797601103698-3",
+      "label": "Təchizat şöbəsi",
+      "y": 1050,
+      "h": 280
+    },
+    {
+      "id": "lane-1797601103698-4",
+      "label": "Üçüncü tərəf podratçı",
+      "y": 1330,
+      "h": 150
+    }
+  ],
+  "nodes": [
+    {
+      "id": 1,
+      "type": "pill",
+      "style": "solid",
+      "x": 85,
+      "y": 70,
+      "laneId": "lane-1797601103698-0",
+      "w": 260,
+      "h": 50,
+      "text": "Təmir sorğusunun daxil olması",
+      "info": {
+        "general": [
+          "Aidiyyəti struktur rəhbəri texnikada yaranmış nasazlıq barədə Təmir və texnikaya nəzarət şöbəsinə müraciət edir (e-mail, telefon və ya WhatsApp)."
+        ]
+      }
+    },
+    {
+      "id": 2,
+      "type": "rect",
+      "style": "solid",
+      "x": 439,
+      "y": 380,
+      "laneId": "lane-1797601103698-1",
+      "w": 240,
+      "h": 70,
+      "text": "Təmir sorğusunun qeydiyyatı",
+      "info": {
+        "general": [
+          "Daxil olan müraciət təmir işlərinin uçot cədvəlində qeydə alınır və sorğuya unikal qeydiyyat nömrəsi verilir."
+        ]
+      }
+    },
+    {
+      "id": 3,
+      "type": "rect",
+      "style": "solid",
+      "x": 815,
+      "y": 60,
+      "laneId": "lane-1797601103698-0",
+      "w": 240,
+      "h": 70,
+      "text": "Nasaz texnikanın istifadəsinin dayandırılması",
+      "info": {
+        "general": [
+          "Təhlükəsiz istismara mane olan nasazlıq aşkarlandıqda texnikanın istifadəsi dayandırılır."
+        ]
+      }
+    },
+    {
+      "id": 4,
+      "type": "rect",
+      "style": "solid",
+      "x": 815,
+      "y": 190,
+      "laneId": "lane-1797601103698-0",
+      "w": 240,
+      "h": 70,
+      "text": "Texnikanın təmir sahəsinə gətirilməsi",
+      "info": {
+        "general": [
+          "Operator texnikanı təmir sahəsinə gətirir. Texnikanın təhlükəsiz hərəkəti mümkün olmadıqda baxış yerində aparılır."
+        ]
+      }
+    },
+    {
+      "id": 5,
+      "type": "rect",
+      "style": "solid",
+      "x": 815,
+      "y": 380,
+      "laneId": "lane-1797601103698-1",
+      "w": 240,
+      "h": 70,
+      "text": "Texnikaya ilkin texniki baxışın keçirilməsi",
+      "info": {
+        "general": [
+          "Təmir sahəsinin ustaları texnikanı yoxlayır və nasazlığı müəyyən edirlər."
+        ]
+      }
+    },
+    {
+      "id": 6,
+      "type": "rect",
+      "style": "solid",
+      "x": 815,
+      "y": 550,
+      "laneId": "lane-1797601103698-1",
+      "w": 240,
+      "h": 70,
+      "text": "Təmir ehtiyacının müəyyənləşdirilməsi",
+      "info": {
+        "general": [
+          "Ustalar görüləcək işləri və tələb olunan ehtiyat hissələrini müəyyənləşdirirlər."
+        ]
+      }
+    },
+    {
+      "id": 7,
+      "type": "diamond",
+      "style": "solid",
+      "x": 1191,
+      "y": 340,
+      "laneId": "lane-1797601103698-1",
+      "w": 160,
+      "h": 150,
+      "text": "Təmir daxili resurslar hesabına mümkündür?",
+      "info": {
+        "general": [
+          "Təmir və texnikaya nəzarət şöbəsinin müdiri texniki baxışın nəticəsinə əsasən təmirin daxili resurslarla, yoxsa kənar podratçı vasitəsilə aparılacağına qərar verir."
+        ]
+      }
+    },
+    {
+      "id": 8,
+      "type": "rect",
+      "style": "solid",
+      "x": 1445,
+      "y": 380,
+      "laneId": "lane-1797601103698-1",
+      "w": 240,
+      "h": 70,
+      "text": "Ehtiyat hissələri siyahısının hazırlanması",
+      "info": {
+        "general": [
+          "Ustalar təmir üçün lazım olan ehtiyat hissələrinin siyahısını hazırlayırlar."
+        ]
+      }
+    },
+    {
+      "id": 9,
+      "type": "diamond",
+      "style": "solid",
+      "x": 1871,
+      "y": 830,
+      "laneId": "lane-1797601103698-2",
+      "w": 160,
+      "h": 180,
+      "text": "Tələb olunan ehtiyat hissələri anbarda mövcuddur?",
+      "info": {
+        "general": [
+          "Tələb olunan ehtiyat hissələrinin mövcudluğu Təchizat şöbəsinin Daxili anbar bölməsi ilə dəqiqləşdirilir."
+        ]
+      }
+    },
+    {
+      "id": 10,
+      "type": "rect",
+      "style": "solid",
+      "x": 2231,
+      "y": 550,
+      "laneId": "lane-1797601103698-1",
+      "w": 240,
+      "h": 70,
+      "text": "Anbar sifarişinin hazırlanması",
+      "info": {
+        "general": [
+          "Anbarda mövcud olan ehtiyat hissələri üçün anbar sifariş blankı doldurulur."
+        ]
+      }
+    },
+    {
+      "id": 11,
+      "type": "rect",
+      "style": "solid",
+      "x": 2607,
+      "y": 885,
+      "laneId": "lane-1797601103698-2",
+      "w": 260,
+      "h": 70,
+      "text": "Ehtiyat hissələrinin anbardan alınması",
+      "info": {
+        "general": [
+          "Sifariş blankına əsasən ehtiyat hissələri Daxili anbar bölməsindən təhvil alınır."
+        ]
+      }
+    },
+    {
+      "id": 12,
+      "type": "rect",
+      "style": "solid",
+      "x": 2231,
+      "y": 380,
+      "laneId": "lane-1797601103698-1",
+      "w": 240,
+      "h": 70,
+      "text": "Çatışmayan ehtiyat hissələrinin sifariş edilməsi",
+      "info": {
+        "general": [
+          "Anbarda olmayan ehtiyat hissələri üçün şöbə müdiri satınalma sifarişi hazırlayaraq Təchizat şöbəsinə göndərir."
+        ]
+      }
+    },
+    {
+      "id": 13,
+      "type": "subprocess",
+      "style": "stroke",
+      "x": 2607,
+      "y": 1090,
+      "laneId": "lane-1797601103698-3",
+      "w": 260,
+      "h": 70,
+      "text": "Ehtiyat hissələrinin satın alınması",
+      "info": {
+        "general": [
+          "Təchizat şöbəsi sifariş edilən ehtiyat hissələrinin alışını Satınalma proseduruna uyğun təşkil edir."
+        ]
+      }
+    },
+    {
+      "id": 14,
+      "type": "rect",
+      "style": "solid",
+      "x": 2617,
+      "y": 1220,
+      "laneId": "lane-1797601103698-3",
+      "w": 240,
+      "h": 70,
+      "text": "Satın alınmış ehtiyat hissələrinin yoxlanılması",
+      "info": {
+        "general": [
+          "Alınan ehtiyat hissələrinin sifarişə və texnikanın tələblərinə uyğunluğu yoxlanılır."
+        ]
+      }
+    },
+    {
+      "id": 15,
+      "type": "rect",
+      "style": "solid",
+      "x": 3003,
+      "y": 380,
+      "laneId": "lane-1797601103698-1",
+      "w": 240,
+      "h": 70,
+      "text": "Texnikanın təmir edilməsi",
+      "info": {
+        "general": [
+          "Lazımi ehtiyat hissələri təmin edildikdən sonra ustalar təmir işlərini icra edirlər."
+        ]
+      }
+    },
+    {
+      "id": 16,
+      "type": "rect",
+      "style": "solid",
+      "x": 3365,
+      "y": 380,
+      "laneId": "lane-1797601103698-1",
+      "w": 240,
+      "h": 70,
+      "text": "Təmir nəticəsinin yoxlanılması",
+      "info": {
+        "general": [
+          "Təmir tamamlandıqdan sonra texnikanın işlək vəziyyəti sınaqdan keçirilir."
+        ]
+      }
+    },
+    {
+      "id": 17,
+      "type": "rect",
+      "style": "solid",
+      "x": 3365,
+      "y": 550,
+      "laneId": "lane-1797601103698-1",
+      "w": 240,
+      "h": 70,
+      "text": "İstifadə edilmiş ehtiyat hissələrinin sistemə işlənməsi",
+      "info": {
+        "general": [
+          "Təmir zamanı istifadə olunan ehtiyat hissələri UDEPAS proqramında müvafiq təmir işi üzrə qeydə alınır."
+        ]
+      }
+    },
+    {
+      "id": 18,
+      "type": "rect",
+      "style": "solid",
+      "x": 3365,
+      "y": 680,
+      "laneId": "lane-1797601103698-1",
+      "w": 240,
+      "h": 70,
+      "text": "Ehtiyat hissələrinin silinməsinin rəsmiləşdirilməsi",
+      "info": {
+        "general": [
+          "İstifadə olunan ehtiyat hissələrinin silinməsi operator, Təmir və texnikaya nəzarət şöbəsinin müdiri, Daxili anbar bölməsinin müdiri və Baş mexanikin imzaları ilə təsdiqlənir."
+        ]
+      }
+    },
+    {
+      "id": 19,
+      "type": "rect",
+      "style": "solid",
+      "x": 1445,
+      "y": 550,
+      "laneId": "lane-1797601103698-1",
+      "w": 240,
+      "h": 70,
+      "text": "Xidmət satınalması üçün sifarişin hazırlanması",
+      "info": {
+        "general": [
+          "Şöbə müdiri texnikanın kənar podratçı tərəfindən təmir edilməsi üçün xidmət sifarişi hazırlayır və Təchizat şöbəsinə təqdim edir."
+        ]
+      }
+    },
+    {
+      "id": 20,
+      "type": "subprocess",
+      "style": "stroke",
+      "x": 1821,
+      "y": 1090,
+      "laneId": "lane-1797601103698-3",
+      "w": 260,
+      "h": 70,
+      "text": "Təmir xidmətinin satın alınması",
+      "info": {
+        "general": [
+          "Təchizat şöbəsi Satınalma proseduruna uyğun podratçının seçilməsini və xidmətin alınmasını təşkil edir."
+        ]
+      }
+    },
+    {
+      "id": 21,
+      "type": "rect",
+      "style": "solid",
+      "x": 1831,
+      "y": 1220,
+      "laneId": "lane-1797601103698-3",
+      "w": 240,
+      "h": 70,
+      "text": "Təmir şərtlərinin müqavilədə müəyyənləşdirilməsi",
+      "info": {
+        "general": [
+          "Podratçı ilə bağlanan müqavilədə təmir xidməti, ehtiyat hissələri, icra müddəti və qəbul şərtləri müəyyən edilir."
+        ]
+      }
+    },
+    {
+      "id": 22,
+      "type": "rect",
+      "style": "solid",
+      "x": 1821,
+      "y": 1370,
+      "laneId": "lane-1797601103698-4",
+      "w": 260,
+      "h": 70,
+      "text": "Texnikanın podratçıya təhvil verilməsi",
+      "info": {
+        "general": [
+          "Texnika podratçıya təqdim edilir və zəruri hallarda yazılı təhvil-təslim sənədi tərtib olunur."
+        ]
+      }
+    },
+    {
+      "id": 23,
+      "type": "rect",
+      "style": "solid",
+      "x": 2231,
+      "y": 680,
+      "laneId": "lane-1797601103698-1",
+      "w": 240,
+      "h": 70,
+      "text": "Podratçının təmir işlərinə nəzarət",
+      "info": {
+        "general": [
+          "Təmir və texnikaya nəzarət şöbəsinin müdiri podratçının təmir işlərinin gedişinə və keyfiyyətinə nəzarət edir."
+        ]
+      }
+    },
+    {
+      "id": 24,
+      "type": "rect",
+      "style": "solid",
+      "x": 2617,
+      "y": 1370,
+      "laneId": "lane-1797601103698-4",
+      "w": 240,
+      "h": 70,
+      "text": "Podratçı tərəfindən təmirin tamamlanması",
+      "info": {
+        "general": [
+          "Podratçı təmir işlərini başa çatdırır və nəticəni şöbə müdirinə təqdim edir."
+        ]
+      }
+    },
+    {
+      "id": 25,
+      "type": "rect",
+      "style": "solid",
+      "x": 3003,
+      "y": 550,
+      "laneId": "lane-1797601103698-1",
+      "w": 240,
+      "h": 70,
+      "text": "Təmir nəticəsinin qəbul edilməsi",
+      "info": {
+        "general": [
+          "Şöbə müdiri texnikanın işlək vəziyyətini yoxlayır və təmirin nəticəsini qiymətləndirir."
+        ]
+      }
+    },
+    {
+      "id": 26,
+      "type": "rect",
+      "style": "solid",
+      "x": 3365,
+      "y": 1370,
+      "laneId": "lane-1797601103698-4",
+      "w": 240,
+      "h": 70,
+      "text": "Texnikanın podratçıdan təhvil alınması",
+      "info": {
+        "general": [
+          "Təmir işləri qənaətbəxş olduqda texnika yazılı təhvil-təslim sənədi əsasında qəbul edilir."
+        ]
+      }
+    },
+    {
+      "id": 27,
+      "type": "rect",
+      "style": "solid",
+      "x": 3741,
+      "y": 380,
+      "laneId": "lane-1797601103698-1",
+      "w": 240,
+      "h": 70,
+      "text": "Texnikanın istismara yararlılığının təsdiqlənməsi",
+      "info": {
+        "general": [
+          "Təmir və texnikaya nəzarət şöbəsi texnikanın istismara hazır olduğunu təsdiqləyir."
+        ]
+      }
+    },
+    {
+      "id": 28,
+      "type": "rect",
+      "style": "solid",
+      "x": 4089,
+      "y": 60,
+      "laneId": "lane-1797601103698-0",
+      "w": 240,
+      "h": 70,
+      "text": "Sifarişçi strukturun məlumatlandırılması",
+      "info": {
+        "general": [
+          "Təmirin başa çatması barədə müraciət etmiş struktur rəhbərinə məlumat verilir."
+        ]
+      }
+    },
+    {
+      "id": 29,
+      "type": "rect",
+      "style": "solid",
+      "x": 4089,
+      "y": 190,
+      "laneId": "lane-1797601103698-0",
+      "w": 240,
+      "h": 70,
+      "text": "Texnikanın operatora təhvil verilməsi",
+      "info": {
+        "general": [
+          "Texnika operatora təhvil verilir və istismara qaytarılır."
+        ]
+      }
+    },
+    {
+      "id": 30,
+      "type": "pill",
+      "style": "solid",
+      "x": 4437,
+      "y": 390,
+      "laneId": "lane-1797601103698-1",
+      "w": 260,
+      "h": 50,
+      "text": "Təmir işinin uçotda bağlanması",
+      "info": {
+        "general": [
+          "Təmirə dair məlumatlar, istifadə edilmiş ehtiyat hissələri və təhvil-təslim sənədləri tamamlanaraq təmir işi uçotda bağlanır."
+        ]
+      }
+    }
+  ],
+  "edges": [
+    {
+      "from": 1,
+      "to": 2,
+      "s": "right",
+      "e": "left",
+      "dashed": false,
+      "so": 0,
+      "eo": 0,
+      "offFor": "85,70,260,50|439,380,240,70|right|left"
+    },
+    {
+      "from": 2,
+      "to": 3,
+      "s": "right",
+      "e": "left",
+      "dashed": false,
+      "so": 0,
+      "eo": 0,
+      "offFor": "439,380,240,70|815,60,240,70|right|left"
+    },
+    {
+      "from": 3,
+      "to": 4,
+      "s": "bottom",
+      "e": "top",
+      "dashed": false,
+      "so": 0,
+      "eo": 0,
+      "offFor": "815,60,240,70|815,190,240,70|bottom|top"
+    },
+    {
+      "from": 4,
+      "to": 5,
+      "s": "bottom",
+      "e": "top",
+      "dashed": false,
+      "so": 0,
+      "eo": 0,
+      "offFor": "815,190,240,70|815,380,240,70|bottom|top"
+    },
+    {
+      "from": 5,
+      "to": 6,
+      "s": "bottom",
+      "e": "top",
+      "dashed": false,
+      "so": 0,
+      "eo": 0,
+      "offFor": "815,380,240,70|815,550,240,70|bottom|top"
+    },
+    {
+      "from": 6,
+      "to": 7,
+      "s": "right",
+      "e": "left",
+      "dashed": false,
+      "so": 0,
+      "eo": 0,
+      "offFor": "815,550,240,70|1191,340,160,150|right|left"
+    },
+    {
+      "from": 7,
+      "to": 8,
+      "s": "right",
+      "e": "left",
+      "dashed": false,
+      "label": "Bəli (Daxili təmir)",
+      "so": 0,
+      "eo": 0,
+      "offFor": "1191,340,160,150|1445,380,240,70|right|left"
+    },
+    {
+      "from": 7,
+      "to": 19,
+      "s": "right",
+      "e": "left",
+      "dashed": false,
+      "label": "Xeyr (Podratçı)",
+      "so": 14,
+      "eo": 0,
+      "offFor": "1191,340,160,150|1445,550,240,70|right|left"
+    },
+    {
+      "from": 8,
+      "to": 9,
+      "s": "bottom",
+      "e": "top",
+      "dashed": false,
+      "so": 0,
+      "eo": -7,
+      "offFor": "1445,380,240,70|1871,830,160,180|bottom|top"
+    },
+    {
+      "from": 9,
+      "to": 10,
+      "s": "right",
+      "e": "left",
+      "dashed": false,
+      "label": "Bəli",
+      "so": 0,
+      "eo": 0,
+      "offFor": "1871,830,160,180|2231,550,240,70|right|left"
+    },
+    {
+      "from": 10,
+      "to": 11,
+      "s": "right",
+      "e": "left",
+      "dashed": false,
+      "so": 0,
+      "eo": 0,
+      "offFor": "2231,550,240,70|2607,885,260,70|right|left"
+    },
+    {
+      "from": 11,
+      "to": 15,
+      "s": "top",
+      "e": "bottom",
+      "dashed": false,
+      "so": 0,
+      "eo": -7,
+      "offFor": "2607,885,260,70|3003,380,240,70|top|bottom"
+    },
+    {
+      "from": 9,
+      "to": 12,
+      "s": "top",
+      "e": "bottom",
+      "dashed": false,
+      "label": "Xeyr",
+      "so": 7,
+      "eo": -7,
+      "offFor": "1871,830,160,180|2231,380,240,70|top|bottom"
+    },
+    {
+      "from": 12,
+      "to": 13,
+      "s": "bottom",
+      "e": "top",
+      "dashed": false,
+      "so": 7,
+      "eo": 0,
+      "offFor": "2231,380,240,70|2607,1090,260,70|bottom|top"
+    },
+    {
+      "from": 13,
+      "to": 14,
+      "s": "bottom",
+      "e": "top",
+      "dashed": false,
+      "so": 0,
+      "eo": 0,
+      "offFor": "2607,1090,260,70|2617,1220,240,70|bottom|top"
+    },
+    {
+      "from": 14,
+      "to": 15,
+      "s": "top",
+      "e": "bottom",
+      "dashed": false,
+      "so": 14,
+      "eo": 7,
+      "offFor": "2617,1220,240,70|3003,380,240,70|top|bottom"
+    },
+    {
+      "from": 15,
+      "to": 16,
+      "s": "right",
+      "e": "left",
+      "dashed": false,
+      "so": 0,
+      "eo": 0,
+      "offFor": "3003,380,240,70|3365,380,240,70|right|left"
+    },
+    {
+      "from": 16,
+      "to": 17,
+      "s": "bottom",
+      "e": "top",
+      "dashed": false,
+      "so": 0,
+      "eo": 0,
+      "offFor": "3365,380,240,70|3365,550,240,70|bottom|top"
+    },
+    {
+      "from": 17,
+      "to": 18,
+      "s": "bottom",
+      "e": "top",
+      "dashed": false,
+      "so": 0,
+      "eo": 0,
+      "offFor": "3365,550,240,70|3365,680,240,70|bottom|top"
+    },
+    {
+      "from": 18,
+      "to": 27,
+      "s": "right",
+      "e": "left",
+      "dashed": false,
+      "so": 0,
+      "eo": 0,
+      "offFor": "3365,680,240,70|3741,380,240,70|right|left"
+    },
+    {
+      "from": 19,
+      "to": 20,
+      "s": "bottom",
+      "e": "top",
+      "dashed": false,
+      "so": 0,
+      "eo": 0,
+      "offFor": "1445,550,240,70|1821,1090,260,70|bottom|top"
+    },
+    {
+      "from": 20,
+      "to": 21,
+      "s": "bottom",
+      "e": "top",
+      "dashed": false,
+      "so": 0,
+      "eo": 0,
+      "offFor": "1821,1090,260,70|1831,1220,240,70|bottom|top"
+    },
+    {
+      "from": 21,
+      "to": 22,
+      "s": "bottom",
+      "e": "top",
+      "dashed": false,
+      "so": 0,
+      "eo": 0,
+      "offFor": "1831,1220,240,70|1821,1370,260,70|bottom|top"
+    },
+    {
+      "from": 22,
+      "to": 23,
+      "s": "top",
+      "e": "bottom",
+      "dashed": false,
+      "so": 14,
+      "eo": -7,
+      "offFor": "1821,1370,260,70|2231,680,240,70|top|bottom"
+    },
+    {
+      "from": 23,
+      "to": 24,
+      "s": "bottom",
+      "e": "top",
+      "dashed": false,
+      "so": 7,
+      "eo": -7,
+      "offFor": "2231,680,240,70|2617,1370,240,70|bottom|top"
+    },
+    {
+      "from": 24,
+      "to": 25,
+      "s": "top",
+      "e": "bottom",
+      "dashed": false,
+      "so": 7,
+      "eo": -7,
+      "offFor": "2617,1370,240,70|3003,550,240,70|top|bottom"
+    },
+    {
+      "from": 25,
+      "to": 26,
+      "s": "bottom",
+      "e": "top",
+      "dashed": false,
+      "so": 7,
+      "eo": -7,
+      "offFor": "3003,550,240,70|3365,1370,240,70|bottom|top"
+    },
+    {
+      "from": 26,
+      "to": 27,
+      "s": "top",
+      "e": "bottom",
+      "dashed": false,
+      "so": 7,
+      "eo": 0,
+      "offFor": "3365,1370,240,70|3741,380,240,70|top|bottom"
+    },
+    {
+      "from": 27,
+      "to": 28,
+      "s": "right",
+      "e": "left",
+      "dashed": false,
+      "so": 0,
+      "eo": 0,
+      "offFor": "3741,380,240,70|4089,60,240,70|right|left"
+    },
+    {
+      "from": 28,
+      "to": 29,
+      "s": "bottom",
+      "e": "top",
+      "dashed": false,
+      "so": 0,
+      "eo": 0,
+      "offFor": "4089,60,240,70|4089,190,240,70|bottom|top"
+    },
+    {
+      "from": 29,
+      "to": 30,
+      "s": "right",
+      "e": "left",
+      "dashed": false,
+      "so": 0,
+      "eo": 0,
+      "offFor": "4089,190,240,70|4437,390,260,50|right|left"
+    }
+  ]
+}
