@@ -30,9 +30,12 @@ import AiActionPopup from './AiActionPopup.jsx';
 import VoiceMode from './voice/VoiceMode.jsx';
 import { startWake, wakeEnabled, setWakeEnabled, onWakeSetting, wakeSupported } from './voice/wakeWord.js';
 import { earcon } from './voice/earcons.js';
-import { FILE_ACTIONS, runFileActions } from './fileActions.js';
+import { FILE_ACTIONS, runFileActions, listSection } from './fileActions.js';
 import { openPage } from './pageNav.js';
-import { matchQuick } from './quick/quickCommands.js';
+import { matchQuick, matchPhrase, setQuickExtras } from './quick/quickCommands.js';
+import { matchAction, answerAsk } from './quick/quickActions.js';
+import { matchUi } from './quick/quickUi.js';
+import { matchInfo } from './quick/quickInfo.js';
 import { canList, canHesabat } from '../../access.js';
 import AiMarkdown from './AiMarkdown.jsx';
 import { describeAction } from './aiActions.js';
@@ -938,7 +941,7 @@ export default function AiSidebar({ open, onClose, context, runActions, suggesti
     return null;
   }
 
-  function send(textArg) {
+  function send(textArg, opts = {}) {
     if (busy) return;
     // Clicking a suggestion / answer option sends just that text; whatever is
     // in the composer stays there for the next message.
@@ -949,11 +952,10 @@ export default function AiSidebar({ open, onClose, context, runActions, suggesti
     if (!content && !ready.length) return;
     const userMsg = { id: uid('u'), role: 'user', content, attachments: ready.length ? ready : undefined, at: Date.now() };
     if (fromComposer) { setInput(''); setDraft([]); }
-    // 1.9.24: a simple command ("normativ sənədləri aç", typos and English too) is done here at once,
-    // without Gemini (quick/quickCommands.js); anything else goes on to Gemini below
-    if (!ready.length && works('quick')) {
-      const q = matchQuick(content, { here: sectionHere() });
-      if (q) { feel.play('send'); runQuick(q, userMsg); return; }
+    // 1.9.24 / 1.9.25: commands are done here at once, without Gemini (quick/): pages, the panel, folders and
+    // diagrams, statuses, the open window, the page's buttons, the search box … anything else goes on to Gemini
+    if (!ready.length && works('quick') && !waitingImport.current) {
+      if (quickRoute(content, userMsg, !!opts.voice)) { feel.play('send'); return; }
     }
     // "the arrows are a mess": the model gets the picture of the open diagram with the message
     if (snapshot && LOOK_WORDS.test(content) && !ready.some(a => a.kind === 'image')) {
@@ -976,12 +978,126 @@ export default function AiSidebar({ open, onClose, context, runActions, suggesti
     runTurn([...messages, userMsg]);
   }
 
-  /* ---------- quick commands (1.9.24) ---------- */
+  /* ---------- quick commands (1.9.24, 1.9.25) ---------- */
+  const quickAsk = useRef(null);            // a question the quick layer asked ("Adı nə olsun?"): the next message answers it
+  const sectionData = useRef({ sec: null, data: null, at: 0 });
+  const SECTION_OF = { pdfs: 'pdfs', templates: 'templates', jobs: 'jobs' };
+  function refreshSection(force = false) {
+    const sec = SECTION_OF[sectionHere()];
+    if (!sec) return;
+    const c = sectionData.current;
+    if (!force && c.sec === sec && Date.now() - c.at < 15000) return;
+    listSection(sec).then(data => { sectionData.current = { sec, data, at: Date.now() }; }).catch(() => { /* Gemini still works */ });
+  }
+  // the section page's folders and files are kept ready, so a command needs no waiting
+  useEffect(() => {
+    if (!open) return undefined;
+    refreshSection(true);
+    const again = () => setTimeout(() => refreshSection(true), 400);
+    window.addEventListener('mp-files-changed', again);
+    window.addEventListener('popstate', again);
+    return () => { window.removeEventListener('mp-files-changed', again); window.removeEventListener('popstate', again); };
+  }, [open]);
+  // the developer's own words and sentences (developer page, "Sürətli əmrlər")
+  useEffect(() => {
+    if (!open) return undefined;
+    const load = () => aiApi.quickWords?.().then(x => setQuickExtras(x || {})).catch(() => { /* the built-in words still work */ });
+    load();
+    // the developer saved new words (this browser at once; others when the switches broadcast comes)
+    window.addEventListener('mp-quick-words', load);
+    window.addEventListener('mp-ai-features', load);
+    return () => { window.removeEventListener('mp-quick-words', load); window.removeEventListener('mp-ai-features', load); };
+  }, [open]);
+
+  function quickEnv() {
+    let ctx = null;
+    try { ctx = context(); } catch { /* no page context */ }
+    const sec = SECTION_OF[sectionHere()] || null;
+    const c = sectionData.current;
+    refreshSection();
+    return { ctx, section: sec, sectionData: c.sec === sec ? c.data : null, isAdmin: ctx?.role ? ctx.role === 'admin' : true };
+  }
+  /** true when the message was a quick command (done, asked or answered here) */
+  function quickRoute(content, userMsg, voice) {
+    let text = content;
+    const env = quickEnv();
+    if (quickMemo.current.lastGroup && Date.now() - quickMemo.current.at < 5 * 60000) env.lastGroup = quickMemo.current.lastGroup;
+    // localStorage "mp-quick-debug" = "1": the console shows which layer took the message (or why none did)
+    const dbg = (() => { try { return localStorage.getItem('mp-quick-debug') === '1'; } catch { return false; } })();
+    const log = (stage, r) => { if (dbg) console.info('[Sürətli əmr]', stage, JSON.stringify(text), r ? r : '-'); return r; };
+    if (dbg) console.info('[Sürətli əmr] səhifə:', env.ctx?.view, '| bölmə:', env.section, '| bölmə datası:', !!env.sectionData, '| admin:', env.isAdmin);
+    // 1. the answer to the quick layer's own question; a whole new command wins over being an answer
+    if (quickAsk.current) {
+      const a = quickAsk.current;
+      quickAsk.current = null;
+      const fresh = matchQuick(content, { here: sectionHere() }) || matchUi(content, { stage: 'buttons' }) || matchInfo(content, { ...env, rawText: content })
+        || (() => { const r = matchAction(content, env); return r && !r.ask ? r : null; })();
+      const full = fresh ? null : answerAsk(a, content);
+      if (full) text = full;
+    }
+    // 2. a sentence the developer tied to a command
+    const ph = matchPhrase(text);
+    if (ph) text = ph;
+    // 2b. several commands in one sentence: "1-ci qovluğu aç, sonra 4-cü iş axışını aç"
+    const parts = splitChain(text);
+    if (parts.length > 1) {
+      const plan = planChain(parts, env);
+      log('bir neçə əmr', plan ? plan.steps.map(s2 => s2.reply) : null);
+      if (plan) { runChain(plan, userMsg, env); return true; }
+    }
+    // 3. the open window (rename, a comment …)
+    let u = log('pəncərə', matchUi(text, { stage: 'dialog' }));
+    if (u) { quickUiReply(u, userMsg); return true; }
+    // 4. the page's own buttons by their words ("baxış", "təqdimat", "oxlar") before page names
+    u = log('düymələr', matchUi(text, { stage: 'buttons' }));
+    if (u) { quickUiReply(u, userMsg); return true; }
+    // 5. questions answered from the page's own data ("neçə diaqram var", "saat neçədir", "salam"), before page names
+    const inf = log('cavab', matchInfo(text, { ...env, rawText: text }));
+    if (inf) { quickUiReply(inf, userMsg); return true; }
+    // 6. pages and the panel itself
+    const q = log('səhifə / panel', matchQuick(text, { here: sectionHere() }));
+    if (q) { runQuick(q, userMsg); return true; }
+    // 6b. folders, diagrams, files, statuses, steps, arrows …
+    const act = log('əməliyyat', matchAction(text, env));
+    if (act) { remember(lastGroupFrom(act.actions, env)); runQuickAction(act, userMsg, env); return true; }
+    // 7. the search box, anything visible by its name
+    u = log('ekran', matchUi(text, { stage: 'page' }));
+    if (u) { quickUiReply(u, userMsg); return true; }
+    // 7. voice only does quick commands (developer switch): no waiting for Gemini
+    if (voice && works('voiceQuick')) {
+      setMessages(m => [...m, userMsg, { id: uid('a'), role: 'assistant', quick: true, at: Date.now(),
+        content: 'Bunu sürətli əmr kimi başa düşmədim. Məsələn: "normativ sənədləri aç", "hüquq qovluğunu aç", "3.2-ni təsdiqlənmiş et".' }]);
+      return true;
+    }
+    return false;
+  }
+  function quickUiReply(u, userMsg) {
+    if (u.ask) quickAsk.current = u.ask;
+    setMessages(m => [...m, userMsg, { id: uid('a'), role: 'assistant', content: u.reply, quick: true, at: Date.now() }]);
+    if (u.run) Promise.resolve().then(() => u.run()).catch(e => setToast(`Alınmadı: ${e.message || e}`));
+  }
+  function runQuickAction(r, userMsg, env) {
+    const id = uid('a');
+    if (r.ask) quickAsk.current = r.ask;
+    const msg = { id, role: 'assistant', content: r.reply, quick: true, at: Date.now() };
+    if (r.actions?.length) Object.assign(msg, { actions: r.actions, actionsState: r.confirm ? 'pending' : 'running' });
+    setMessages(m => [...m, userMsg, msg]);
+    if (!r.actions?.length) return;
+    if (r.confirm) { setPending({ actions: r.actions, ctx: env.ctx, msgId: id }); return; }
+    setTimeout(() => confirmActions(r.actions, { msgId: id, ctx: env.ctx }), 0);
+  }
   function sectionHere() {
     const first = String(window.location.pathname || '').replace(APP_BASE_PATH, '').split('/').filter(Boolean)[0] || '';
     return { 'is-axislari': 'diagrams', 'normativ-senedler': 'pdfs', sablonlar: 'templates', 'vezife-telimatlari': 'jobs' }[first] || 'home';
   }
   function runQuick(q, userMsg) {
+    if (q.id === 'newChat') { newChat(); return; }
+    const { reply, run } = quickPlan(q);
+    setMessages(m => [...m, userMsg, { id: uid('a'), role: 'assistant', content: reply, quick: true, at: Date.now() }]);
+    run?.();
+  }
+  /** what a page / panel command says and does (without adding it to the chat) */
+  function quickPlan(q) {
     let reply = q.reply || '';
     let run = null;
     if (q.kind === 'page') {
@@ -994,14 +1110,81 @@ export default function AiSidebar({ open, onClose, context, runActions, suggesti
           openPage(a);
         };
       }
-    } else if (q.id === 'newChat') { newChat(); return; }
+    } else if (q.id === 'newChat') run = () => newChat();
     else if (q.id === 'liveOn' || q.id === 'liveOff') {
       if (!shown('live')) reply = 'Canlı düyməsi söndürülüb.'; else run = () => setLive(q.id === 'liveOn');
     } else if (q.id === 'deepOn' || q.id === 'deepOff') {
       if (!shown('deep')) reply = 'Dərin düyməsi söndürülüb.'; else run = () => setDeep(q.id === 'deepOn');
     } else if (q.id === 'close') run = () => setTimeout(() => onClose(), 600);
-    setMessages(m => [...m, userMsg, { id: uid('a'), role: 'assistant', content: reply, quick: true, at: Date.now() }]);
-    run?.();
+    // 1.9.27: the panel's own sections, stop, voice, "Hey Gemini"
+    else if (q.id === 'history' || q.id === 'learn' || q.id === 'usage') {
+      if (!shown(q.id)) reply = 'Bu bölmə söndürülüb.'; else run = () => setPanel(q.id);
+    } else if (q.id === 'chat') run = () => setPanel(null);
+    else if (q.id === 'stop') run = () => stop();
+    else if (q.id === 'voice') { if (!works('voice')) reply = 'Səsli söhbət söndürülüb.'; else run = () => setVoice('panel'); }
+    else if (q.id === 'wakeOn' || q.id === 'wakeOff') {
+      if (!works('wake') || !wakeSupported()) reply = '"Hey Gemini" bu brauzerdə və ya ayarlarda söndürülüb.'; else run = () => setWakeEnabled(q.id === 'wakeOn');
+    }
+    return { reply, run };
+  }
+
+  /* ---------- several commands in one sentence (1.9.28): "1-ci qovluğu aç, sonra 1.4-ü aç" ---------- */
+  const quickMemo = useRef({ lastGroup: null, at: 0 });     // the folder the last command was about ("4-cü iş axışı" = in it)
+  function lastGroupFrom(actions, env) {
+    const gs = env.ctx?.groups || [], ps = env.ctx?.processes || [];
+    for (const a of [...(actions || [])].reverse()) {
+      if (a.groupId != null) { const g = gs.find(x => String(x.id) === String(a.groupId)); if (g) return String(g.no); }
+      if (a.processId != null) { const p = ps.find(x => String(x.id) === String(a.processId)); if (p?.groupNo) return String(p.groupNo); }
+      if (a.processNo) return String(a.processNo).split('.').slice(0, -1).join('.') || null;
+    }
+    return null;
+  }
+  function remember(no) { if (no) quickMemo.current = { lastGroup: no, at: Date.now() }; }
+  function splitChain(text) {
+    const t = String(text || '');
+    if (/"[^"]*[,;][^"]*"/.test(t)) return [t];
+    const SEP = /\s*(?:[,;]|\.\s+|\b(?:sonra|ondan sonra|daha sonra|və sonra|sonrada|ardınca|ardından|sonra da|then|and then|after that|после этого|потом|затем)\b)\s*/i;
+    let parts = t.split(SEP).map(x => x.trim()).filter(Boolean);
+    if (parts.length < 2) parts = t.split(/\s+(?:və|həm də|and|и)\s+/i).map(x => x.trim()).filter(Boolean);
+    return parts.length >= 2 && parts.length <= 6 ? parts : [t];
+  }
+  /** every part must be a quick command; otherwise the sentence is understood whole (or by Gemini) */
+  function planChain(parts, env) {
+    const steps = [];
+    let last = env.lastGroup;
+    for (let i = 0; i < parts.length; i++) {
+      const p = parts[i];
+      const e = { ...env, lastGroup: last };
+      const q = matchQuick(p, { here: sectionHere() });
+      if (q) { steps.push({ q, reply: quickPlan(q).reply }); continue; }
+      const a = matchAction(p, e);
+      if (a?.actions?.length && !a.ask) {
+        if (a.confirm && i < parts.length - 1) return null;            // a confirm card only as the last step
+        steps.push({ a, reply: a.reply }); last = lastGroupFrom(a.actions, env) || last; continue;
+      }
+      const u = matchUi(p, { stage: 'buttons' }) || matchUi(p, { stage: 'page' });
+      if (u?.run) { steps.push({ u, reply: u.reply }); continue; }
+      return null;
+    }
+    return { steps, last };
+  }
+  async function runChain(plan, userMsg, env) {
+    const id = uid('a');
+    setMessages(m => [...m, userMsg, { id, role: 'assistant', quick: true, at: Date.now(), content: plan.steps.map((s2, i) => `${i + 1}. ${s2.reply}`).join('\n') }]);
+    remember(plan.last);
+    for (const st of plan.steps) {
+      try {
+        if (st.q) { const { run } = quickPlan(st.q); await run?.(); }
+        else if (st.u) await st.u.run();
+        else if (st.a.confirm) {
+          const sid = uid('a');
+          setMessages(m => [...m, { id: sid, role: 'assistant', quick: true, at: Date.now(), content: st.a.reply, actions: st.a.actions, actionsState: 'pending' }]);
+          setPending({ actions: st.a.actions, ctx: env.ctx, msgId: sid });
+          return;
+        } else await confirmActions(st.a.actions, { msgId: null, ctx: env.ctx });
+      } catch (e) { setToast(`Alınmadı: ${e.message || e}`); return; }
+      await new Promise(r => setTimeout(r, 350));                       // let the page draw the step first
+    }
   }
 
   /* ---------- Visio / diagram files: built straight from the converter ---------- */
@@ -1115,13 +1298,13 @@ export default function AiSidebar({ open, onClose, context, runActions, suggesti
   }
 
   /* ---------- actions ---------- */
-  async function confirmActions(actions) {
+  async function confirmActions(actions, forced = null) {
     liveBus.emit('close');
-    const msgId = pending?.msgId;
+    const msgId = forced ? forced.msgId : pending?.msgId;
     // proposed on another screen? run them only there, never on this one
     let here = null;
     try { here = context(); } catch { /* ignore */ }
-    const from = pending?.ctx;
+    const from = forced ? forced.ctx : pending?.ctx;
     // Word documents are built in the browser from the template, they do not touch the screen
     // Word documents and file actions (Normativ Sənədlər, Şablonlar, Vəzifə Təlimatları) do not touch the screen
     const onlyWord = actions.length > 0 && actions.every(a => a.type === 'create_word_doc' || FILE_ACTIONS.has(a.type));
@@ -1189,7 +1372,7 @@ export default function AiSidebar({ open, onClose, context, runActions, suggesti
       setMessages(m => [...m, sysMsg]);
       // edits on the open diagram: look at what they really drew (once; not after a look-back's own fixes)
       const src = (msgsRef.current || []).find(x => x.id === msgId);
-      if (snapshot && autoCheck && here?.view === 'diagram' && !src?.resultCheck && restActs.some(a => EDIT_ACTIONS.has(a.type))) {
+      if (snapshot && autoCheck && here?.view === 'diagram' && !src?.resultCheck && !src?.quick && restActs.some(a => EDIT_ACTIONS.has(a.type))) {
         lookBack = { sysMsg, msgId, ran: actions.length };
       }
     } catch (e) {
@@ -1250,7 +1433,7 @@ export default function AiSidebar({ open, onClose, context, runActions, suggesti
       key="voice-pop"
       popup
       messages={messages} busy={busy} pending={pending}
-      onSend={text => send(text)}
+      onSend={text => send(text, { voice: true })}
       onConfirm={() => { if (pending) confirmActions(pending.actions); }}
       onCancel={cancelActions}
       onClose={() => { wakeRest.current = null; setVoice(false); }}
@@ -1333,7 +1516,7 @@ export default function AiSidebar({ open, onClose, context, runActions, suggesti
           {voice === 'panel' && (
             <VoiceMode
               messages={messages} busy={busy} pending={pending}
-              onSend={text => send(text)}
+              onSend={text => send(text, { voice: true })}
               onConfirm={() => { if (pending) confirmActions(pending.actions); }}
               onCancel={cancelActions}
               onClose={() => setVoice(false)}

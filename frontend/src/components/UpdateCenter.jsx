@@ -14,6 +14,7 @@ import {
 } from 'lucide-react';
 import { systemApi } from '../api/systemClient.js';
 import AiFeaturesSection from './aiFeatures/AiFeaturesSection.jsx';
+import QuickCommandsSection from './quickCommands/QuickCommandsSection.jsx';
 
 function fmtDate(s) {
   if (!s) return '';
@@ -343,6 +344,7 @@ export default function UpdateCenter({ initial, onClose }) {
         <GithubSection />
         <VoiceKeySection />
         <AiFeaturesSection />
+        <QuickCommandsSection />
         {(info.history || []).length > 0 && (
           <div className="upd-section">
             <h4 className="upd-h"><History size={14} /> Tarixçə</h4>

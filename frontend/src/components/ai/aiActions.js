@@ -124,6 +124,16 @@ export function describeAction(a, ctx) {
     case 'move_diagram':
       return { title: 'Diaqramı köçür', detail: `${procName(ctx, a.processId, a.processTitle)} → ${folderTo(ctx, a)} qovluğu`, icon: 'folder' };
     case 'open_sheets': return { title: 'Hesabatı aç', detail: 'İş axışlarının hesabatı açılacaq.', icon: 'folder' };
+    case 'set_status': {
+      const st = { progress: 'Planlaşdırılır', prep: 'Hazırlıq prosesindədir', notdone: 'Müzakirədədir', done: 'Təsdiqlənmiş', cancelled: 'Ləğv edilmiş' }[a.status] || a.status;
+      const p = (ctx?.processes || []).find(x => String(x.id) === String(a.processId));
+      return { title: 'Statusu dəyiş', detail: `${p ? `${p.no} ${p.title}` : a.processNo || a.processId} → ${st}`, icon: 'edit' };
+    }
+    case 'open_group':
+    case 'close_group': {
+      const g = (ctx?.groups || []).find(x => String(x.id) === String(a.groupId));
+      return { title: a.type === 'open_group' ? 'Qovluğu aç' : 'Qovluğu bağla', detail: g ? `${g.no} ${g.name}` : '', icon: 'folder' };
+    }
     case 'open_page': {
       const t = pageFor(a);
       return { title: t ? `Səhifəni aç: ${t.label}` : 'Səhifəni aç', detail: t ? `${t.label} açılır.` : '', icon: 'open' };

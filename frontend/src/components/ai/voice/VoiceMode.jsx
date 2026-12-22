@@ -9,7 +9,7 @@ import { useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { Mic, MicOff, X, Check, Volume2, VolumeX, Ear } from 'lucide-react';
 import { aiApi } from '../../../api/aiClient.js';
-import { listenOnce, closeMic, yesNo, isDone } from './micListener.js';
+import { listenOnce, closeMic, yesNo, isDone, watchVoice } from './micListener.js';
 import { createRing } from './voiceRing.js';
 import { earcon } from './earcons.js';
 import { wakeSupported } from './wakeWord.js';
@@ -86,6 +86,7 @@ export default function VoiceMode({ messages, busy, pending, onSend, onConfirm, 
   const stopRef = useRef(null);      // AbortController of the whole voice chat
   const wakeRef = useRef(null);      // resolves the "sleep" wait
   const audioRef = useRef(null);     // the answer being read aloud
+  const bargeRef = useRef(null);     // 1.9.27: the admin talked over the answer: listen at once
   const canSpeak = useRef(true);
 
   /* ---------- waiting for the chat ---------- */
@@ -137,6 +138,8 @@ export default function VoiceMode({ messages, busy, pending, onSend, onConfirm, 
     const audio = new Audio(url);
     audioRef.current = audio;
     meterRef.current = speakingMeter(audio);
+    // 1.9.27: talking over the answer stops it, and the listening starts at once (no sound, no room check)
+    const barge = await watchVoice({ onSpeech: () => { bargeRef.current = { floor: barge?.floor }; audio.pause(); } });
     await new Promise(resolve => {
       const end = () => { audio.onended = null; resolve(); };
       audio.onended = end;
@@ -145,6 +148,8 @@ export default function VoiceMode({ messages, busy, pending, onSend, onConfirm, 
       signal.addEventListener('abort', () => { audio.pause(); end(); }, { once: true });
       audio.play().catch(end);
     });
+    barge.stop();
+    if (bargeRef.current) bargeRef.current.floor = barge.floor;
     audioRef.current = null;
     meterRef.current = null;
     URL.revokeObjectURL(url);
@@ -185,14 +190,16 @@ export default function VoiceMode({ messages, busy, pending, onSend, onConfirm, 
         continue;
       }
       setPhase('listen');
-      await earcon('listen');                          // played before recording, so it is not heard as speech
+      const interrupted = bargeRef.current;
+      bargeRef.current = null;
+      if (!interrupted) await earcon('listen');        // played before recording, so it is not heard as speech
       if (signal.aborted) return;
       let rec = null;
       const lc = new AbortController();
       listenCtl.current = lc;
       const stopBoth = () => lc.abort();
       signal.addEventListener('abort', stopBoth, { once: true });
-      try { rec = await listenOnce({ onLevel: v => { levelRef.current = v; }, signal: lc.signal, idleMs: popup ? 30000 : undefined }); }
+      try { rec = await listenOnce({ onLevel: v => { levelRef.current = v; }, signal: lc.signal, idleMs: popup ? 30000 : undefined, already: !!interrupted, floor0: interrupted?.floor }); }
       catch (e) { setNotice(e.message); setPhase('error'); return; }
       finally { signal.removeEventListener('abort', stopBoth); listenCtl.current = null; levelRef.current = 0; }
       if (signal.aborted) return;

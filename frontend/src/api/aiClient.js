@@ -200,6 +200,8 @@ export const aiApi = {
   },
   // voice chat (1.9.9): Gemini hears the admin, ElevenLabs reads the answer aloud
   voiceInfo: () => request('GET', '/api/ai/voice'),
+  // 1.9.25: the developer's own words for the quick commands
+  quickWords: () => request('GET', '/api/ai/quick-words'),
   // 1.9.20: which Gemini features the developer switched on / shows to admins
   features: async () => {
     const res = await fetch(`${API_URL}/api/ai/features`, { headers: authHeaders() });

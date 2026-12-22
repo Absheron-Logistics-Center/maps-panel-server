@@ -14,7 +14,7 @@ export const FEATURES = [
   'gemini',                                   // all of Gemini
   'attach', 'snapshot', 'live', 'deep', 'model',        // input box
   'voice', 'wake', 'speak',                              // voice
-  'actions', 'word', 'readAll', 'quick',                 // what Gemini may do (actions = İş Axışları: dəyişir; quick = 1.9.24)
+  'actions', 'word', 'readAll', 'quick', 'voiceQuick',   // what Gemini may do (quick = 1.9.24; voiceQuick = voice does only quick commands, 1.9.25)
   'history', 'learn', 'usage',                           // the panel's sections
   // 1.9.21: per section, what Gemini may read (…Read) and change (…Write)
   'diagramsRead', 'pdfsRead', 'pdfsWrite', 'templatesRead', 'templatesWrite',
@@ -24,7 +24,7 @@ const DEFAULTS = Object.fromEntries(FEATURES.map(k => [k, true]));
 const file = () => `${dataDir()}/system/ai-features.json`;
 
 // features that have no button of their own: only "İşləyir"
-export const NO_BUTTON = ['actions', 'word', 'readAll', 'quick'];
+export const NO_BUTTON = ['actions', 'word', 'readAll', 'quick', 'voiceQuick'];
 
 let cache = null, cacheAt = 0;
 

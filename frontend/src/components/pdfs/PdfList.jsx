@@ -246,6 +246,14 @@ export default function PdfList({
   }, []);
 
   useEffect(() => { load(); }, []);
+  // 1.9.25: Gemini's file actions and quick commands changed this list: read it again (not over unsaved edits)
+  const dirtyRef = useRef(false);
+  dirtyRef.current = dirty;
+  useEffect(() => {
+    const again = () => { if (!dirtyRef.current) load(); };
+    window.addEventListener('mp-files-changed', again);
+    return () => window.removeEventListener('mp-files-changed', again);
+  }, []);
   useEffect(() => { api.getSettings().then(setSettings).catch(() => setSettings({})); }, []);
 
   // Restore position for the item opened from a Sheets row: open its

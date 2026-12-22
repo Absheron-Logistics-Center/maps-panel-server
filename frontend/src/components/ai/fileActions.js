@@ -13,7 +13,8 @@ import { getToken } from '../../api/client.js';
 import { aiApi } from '../../api/aiClient.js';
 
 const API_URL = import.meta.env.VITE_API_URL || '';
-export const FILE_ACTIONS = new Set(['file_add', 'file_move', 'file_rename', 'file_status', 'file_archive']);
+export const FILE_ACTIONS = new Set(['file_add', 'file_move', 'file_rename', 'file_status', 'file_archive',
+  'folder_add', 'folder_rename', 'folder_move', 'folder_delete']);   // folders: 1.9.25
 export const SECTION_LABEL = { pdfs: 'Normativ Sənədlər', templates: 'Şablonlar', jobs: 'Vəzifə Təlimatları' };
 const STATUS = {
   doc: { progress: 'Planlaşdırılır', prep: 'Hazırlıq prosesində', notdone: 'Müzakirədədir', sign: 'İmza prosesindədir', done: 'Təsdiq edildi', cancelled: 'Ləğv edildi', renew: 'Yeniləcək' },
@@ -67,6 +68,10 @@ export function describeFileAction(a, lists = {}) {
       return { title: `${sec}: statusu dəyiş`, detail: `${name} → ${code ? map[code] : 'statussuz'}`, icon: 'edit' };
     }
     case 'file_archive': return { title: `${sec}: arxivə göndər`, detail: `${name} (silinmir, arxivdən qaytarmaq olar)`, icon: 'archive' };
+    case 'folder_add': return { title: `${sec}: qovluq yarat`, detail: `"${a.name}"${a.parentName ? ` → "${a.parentName}" qovluğunun içində` : ' (ən üst səviyyədə)'}`, icon: 'folder' };
+    case 'folder_rename': return { title: `${sec}: qovluğun adı`, detail: `"${a.oldName || a.groupId}" → "${a.name}"`, icon: 'edit' };
+    case 'folder_move': return { title: `${sec}: qovluğu köçür`, detail: `"${a.oldName || a.groupId}" → ${a.parentId == null ? 'ən üst səviyyə' : `"${a.parentName || a.parentId}" qovluğunun içi`}`, icon: 'arrow' };
+    case 'folder_delete': return { title: `${sec}: qovluğu sil`, detail: `"${a.oldName || a.groupId}" (içindəki fayllar arxivə köçür)`, icon: 'archive' };
     default: return { title: a.type, detail: '', icon: 'sparkles' };
   }
 }
@@ -86,6 +91,26 @@ export async function runFileActions(actions, { features = {}, attachments = [] 
       if (!label) throw new Error(`naməlum bölmə "${sec}"`);
       if (features[`${sec}Write`] === false || features[`${sec}Read`] === false) throw new Error('bu bölmədə dəyişiklik üçün Gemini-nin icazəsi yoxdur (developer söndürüb)');
       const data = await list(sec);
+      // folders (1.9.25): the same calls as the page's own "+ Qovluq", rename and archive buttons
+      if (a.type.startsWith('folder_')) {
+        const g = a.groupId != null ? (data.groups || []).find(x => String(x.id) === String(a.groupId)) : null;
+        if (a.type !== 'folder_add' && !g) throw new Error('qovluq tapılmadı');
+        if (a.type === 'folder_add') {
+          const made = await req('POST', `/api/${sec}/group`, { name: String(a.name || 'Yeni qovluq'), parentId: a.parentId ?? null });
+          lines.push(`${label}: "${made.name}" qovluğu yaradıldı${a.parentName ? `, "${a.parentName}" qovluğunun içində` : ''}.`);
+        } else if (a.type === 'folder_rename') {
+          await req('PUT', `/api/${sec}/group/${g.id}`, { name: String(a.name) });
+          lines.push(`${label}: "${g.name}" qovluğunun adı "${a.name}" oldu.`);
+        } else if (a.type === 'folder_move') {
+          await req('PUT', `/api/${sec}/group/${g.id}`, { parentId: a.parentId ?? null });
+          lines.push(`${label}: "${g.name}" qovluğu ${a.parentId == null ? 'ən üst səviyyəyə' : `"${a.parentName || ''}" qovluğunun içinə`} köçürüldü.`);
+        } else {
+          const r = await req('DELETE', `/api/${sec}/group/${g.id}`);
+          lines.push(`${label}: "${g.name}" qovluğu silindi${r?.deletedPdfs ? `, ${r.deletedPdfs} fayl arxivə köçdü` : ''}.`);
+        }
+        lists[sec] = null;
+        continue;
+      }
       const item = a.id != null ? (data.pdfs || []).find(p => String(p.id) === String(a.id)) : null;
       if (a.type !== 'file_add' && !item) throw new Error(`#${a.id} faylı tapılmadı (arxivdə ola bilər)`);
       if (a.type === 'file_add') {
@@ -130,3 +155,6 @@ export async function runFileActions(actions, { features = {}, attachments = [] 
   try { window.dispatchEvent(new CustomEvent('mp-files-changed', { detail: { sections: [...new Set(actions.map(a => a.section))] } })); } catch { /* ignore */ }
   return lines;
 }
+
+/** a section's folders and files, as its page reads them (quick commands keep a copy: quick/quickActions.js) */
+export const listSection = sec => req('GET', `/api/${sec}`);

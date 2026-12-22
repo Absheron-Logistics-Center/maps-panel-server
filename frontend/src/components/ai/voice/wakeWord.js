@@ -47,7 +47,19 @@ function close(a, b) {                 // edit distance <= 1
 }
 const NAMES = ['gemini', 'geminay', 'geminai', 'gemmini'];
 const isName = w => w.length >= 5 && w.length <= 8 && NAMES.some(n => close(w, n));
-const GREET = new Set(['hey', 'hei', 'hay', 'hi', 'ey', 'ei', 'hə', 'salam', 'okay', 'ok', 'he']);
+const GREET = new Set(['hey', 'hei', 'hay', 'hi', 'ey', 'ei', 'hə', 'salam', 'okay', 'ok', 'he', 'ay', 'eye', 'aye', 'a', 'i', 'hello', 'hallo', 'alo', 'allo',
+  'ehey', 'heyy', 'hej', 'привет', 'эй', 'эи', 'salamgemini']);
+// 1.9.25: how Chrome's English recogniser writes an Azerbaijani "Hey Cemini" (after c/j -> g): "hey Jimmy",
+// "hey Jamie", "hey Germany", "hey Gemma", "a Gemini" … Taken only right after a greeting word.
+const MISHEARD = ['gimmy', 'gamie', 'germany', 'gemma', 'gemima', 'giminy', 'gimini', 'geminy', 'gamini', 'gemeni', 'gimeni',
+  'gimme', 'gimmie', 'gemine', 'gemany', 'geminis', 'gemin', 'gemni', 'gimni', 'gamany', 'gemeny', 'gimany', 'gemmy', 'gimini', 'gemimi'];
+function lev(a, b) {
+  const d = Array.from({ length: a.length + 1 }, (_, i) => [i]);
+  for (let j = 1; j <= b.length; j++) d[0][j] = j;
+  for (let i = 1; i <= a.length; i++) for (let j = 1; j <= b.length; j++) d[i][j] = Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+  return d[a.length][b.length];
+}
+const isLoose = w => w.length >= 4 && w.length <= 9 && w[0] === 'g' && (lev(w, 'gemini') <= 2 || MISHEARD.some(m => (m.length <= 5 ? w === m : close(w, m))));
 
 /** null, or { rest } with what was said after the wake word */
 export function findWake(text) {
@@ -55,8 +67,13 @@ export function findWake(text) {
   for (let i = 0; i < words.length; i++) {
     const w = plain(words[i]);
     let end = -1;
+    const greeted = i > 0 && (GREET.has(plain(words[i - 1])) || GREET.has(words[i - 1].toLocaleLowerCase('az')));
     if (isName(w)) end = i;
     else if (i + 1 < words.length && isName(w + plain(words[i + 1]))) end = i + 1;     // "ge mini", "cem ini"
+    // after "hey" / "ay" / "salam": the looser forms Chrome writes ("hey Jimmy", "gem in i")
+    else if (greeted && isLoose(w)) end = i;
+    else if (greeted && i + 1 < words.length && isLoose(w + plain(words[i + 1]))) end = i + 1;
+    else if (greeted && i + 2 < words.length && isLoose(w + plain(words[i + 1]) + plain(words[i + 2]))) end = i + 2;
     if (end < 0) continue;
     // a bare "gemini" inside a long sentence about Gemini is not a call: it must start the sentence
     // or follow a greeting ("hey gemini", "salam gemini")
@@ -111,6 +128,14 @@ export function startWake(onWake, onError) {
         const r = e.results[i];
         let hit = null;
         for (let k = 0; k < r.length && !hit; k++) hit = findWake(r[k].transcript);
+        if (debug() && r.isFinal) console.info('[Hey Gemini] eşitdi:', JSON.stringify(r[0].transcript), hit ? '→ oyandı' : '');
+        // 1.9.25: Chrome finished the sentence and nothing came after the name: greet and listen at once
+        // (no 3 s recording and no writing-down call in between)
+        if (catching && r.isFinal && hit && !String(hit.rest || '').replace(/[^\p{L}\p{N}]/gu, '')) {
+          if (debug()) console.info('[Hey Gemini] yalnız "Hey Gemini" deyildi: dərhal salamlayıb dinləyir');
+          finishCatch('');
+          return;
+        }
         if (!hit) continue;
         if (!catching) {
           let resolve;
@@ -122,7 +147,7 @@ export function startWake(onWake, onError) {
           if (ring?.running) {
             // what was said with the wake word, written down by Gemini (Azerbaijani)
             // you may pause after "Hey Gemini": the recording waits up to ~3 s for the request to start
-            ring.captureFrom(at - BEFORE_MS, { minMs: 3000, silenceMs: 1500 })
+            ring.captureFrom(at - BEFORE_MS, { minMs: 2000, silenceMs: 1100 })
               .then(blob => (blob ? aiApi.hear(blob) : { text: '' }))
               .then(({ text }) => {
                 // drop the wake word, also when it was said twice ("Gemini. Gemini.")
@@ -145,7 +170,8 @@ export function startWake(onWake, onError) {
     rec.onerror = (e) => {
       const code = e.error;
       if (code === 'language-not-supported' && lang < LANGS.length - 1) { lang += 1; return; }
-      if (debug()) console.info('[Hey Gemini] xəta:', code);
+      // "no-speech" / "aborted": Chrome stops after a few silent seconds and starts again by itself, not a fault
+      if (debug()) console.info(code === 'no-speech' || code === 'aborted' ? `[Hey Gemini] sükut (normaldır, yenidən dinləyir): ${code}` : `[Hey Gemini] xəta: ${code}`);
       // Chrome may refuse before anyone clicked on the page: listen again after the next click / key
       if (code === 'not-allowed' || code === 'service-not-allowed') { waitGesture = true; onError?.(code); return; }
       if (code !== 'no-speech' && code !== 'aborted') fails += 1;
@@ -161,7 +187,7 @@ export function startWake(onWake, onError) {
         return;
       }
       // Chrome ends a recognition now and then: start again (slower after repeated failures)
-      timer = setTimeout(start, fails ? Math.min(30000, 1000 * 2 ** Math.min(fails, 5)) : 250);
+      timer = setTimeout(start, fails ? Math.min(30000, 1000 * 2 ** Math.min(fails, 5)) : 60);
     };
     try { rec.start(); if (debug()) console.info('[Hey Gemini] dinləyir:', rec.lang); } catch { timer = setTimeout(start, 1000); }
   };

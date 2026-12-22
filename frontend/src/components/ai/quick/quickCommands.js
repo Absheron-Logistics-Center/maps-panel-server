@@ -54,12 +54,14 @@ function wordDist(w, stem) {
   if (!w || !stem) return Infinity;
   if (w === stem) return 0;
   if (stem.length <= 3) return w.startsWith(stem) && w.length - stem.length <= 5 ? 0.1 : Infinity;   // short words: no slips
-  const tol = stem.length >= 7 ? 2 : 1;
-  if (w.length < stem.length) { if (w.length < 3) return Infinity; const d = dist(w, stem); return d <= 1 ? d : Infinity; }  // a letter left out
+  const tol = stem.length >= 8 ? 2 : 1;          // two slips only in long words ("təqdimatdan" is not "təlimat")
+  if (w.length < stem.length) { if (w.length < 3 || (stem.length <= 5 && w[0] !== stem[0])) return Infinity; const d = dist(w, stem); return d <= 1 ? d : Infinity; }  // a letter left out ("top" is not "stop")
   let best = Infinity;
   for (const cut of [stem.length, stem.length - 1, stem.length + 1]) {
     if (cut < 3 || cut > w.length || w.length - cut > 8) continue;
     const d = dist(w.slice(0, cut), stem);
+    // short words: the first letter is never the slip ("baxış" is not "axış")
+    if (d > 0 && stem.length <= 5 && w[0] !== stem[0]) continue;
     // short words (4-5 letters): a slip OR an ending, not both ("kömək" is not "home")
     if (d > 0 && stem.length <= 5 && w.length > cut) continue;
     if (d <= tol) best = Math.min(best, d + (w.length > cut ? 0.1 : 0));
@@ -69,19 +71,46 @@ function wordDist(w, stem) {
 const wordIs = (w, stem) => wordDist(w, stem) < Infinity;
 // a short word with one slip ("ca" / "sc" for "ac", "si" / "us" for "iş"): only next to a section name
 const shortClose = (w, list) => w.length >= 2 && w.length <= 3 && list.some(s => s.length <= 3 && dist(w, s) <= 1);
-const anyIs = (w, stems) => stems.some(s => wordIs(w, s));
-const split = s => s.split(' ').filter(Boolean);
+export const anyIs = (w, stems) => stems.some(s => wordIs(w, s));
+export const split = s => s.split(' ').filter(Boolean);
+export { wordDist, wordIs, dist, clean };
 
-// the word lists in the same clean form as what is typed
+// the word lists in the same clean form as what is typed; the developer's own words (developer
+// page, "Sürətli əmrlər") are added by setQuickExtras() and the lists are built again
 const uniq = a => [...new Set(a)];
-const SECTION_PH = Object.fromEntries(Object.entries(SECTIONS).map(([k, list]) => [k, uniq(list.map(clean)).filter(Boolean).map(split)]));
-const OPEN_W = uniq(OPEN.map(clean)).filter(Boolean);
-const REPORT_W = uniq(REPORT.map(clean)).filter(Boolean);
-const FILLER_W = new Set(FILLER.flatMap(f => split(clean(f))));
-const FILLER_LONG = [...FILLER_W].filter(f => f.length >= 5);
-const PANEL_PH = PANEL.map(c => ({ ...c, phrases: uniq(c.say.map(clean)).map(split) }));
+let SECTION_PH, OPEN_W, REPORT_W, FILLER_W, FILLER_LONG, PANEL_PH, PHRASES = [];
+let extras = {};
+export function setQuickExtras(x) { extras = x && typeof x === 'object' ? x : {}; build(); }
+export const quickExtras = () => extras;
+const more = path => { const v = path.split('.').reduce((o, k) => (o && o[k]) || null, extras); return Array.isArray(v) ? v.map(String) : []; };
+function build() {
+  SECTION_PH = Object.fromEntries(Object.entries(SECTIONS).map(([k, list]) => [k, uniq([...list, ...more(`sections.${k}`)].map(clean)).filter(Boolean).map(split)]));
+  // two-word ones ("pull up", "gösterir misin") count word by word
+  OPEN_W = uniq([...OPEN, ...more('open')].flatMap(o => split(clean(o)))).filter(w => w.length > 1);
+  REPORT_W = uniq([...REPORT, ...more('report')].map(clean)).filter(Boolean);
+  FILLER_W = new Set([...FILLER, ...more('filler')].flatMap(f => split(clean(f))));
+  FILLER_LONG = [...FILLER_W].filter(f => f.length >= 5);
+  PANEL_PH = PANEL.map(c => ({ ...c, phrases: uniq([...c.say, ...more(`panel.${c.id}`)].map(clean)).filter(Boolean).map(split) }));
+  // whole sentences the developer tied to one command: { say, run }
+  PHRASES = (Array.isArray(extras.phrases) ? extras.phrases : []).filter(x => x && x.say && x.run).map(x => ({ words: split(clean(x.say)), run: String(x.run) }));
+}
+build();
 // filler: the exact word, or a long filler word with an ending / slip ("zehmet", "olmasa" …)
-const isFiller = w => w.length <= 1 || FILLER_W.has(w) || FILLER_LONG.some(f => wordIs(w, f));
+export const isFiller = w => w.length <= 1 && !/\d/.test(w) || FILLER_W.has(w) || FILLER_LONG.some(f => wordIs(w, f));
+export const sectionPhrases = () => SECTION_PH;
+export const openWords = () => OPEN_W;
+
+/** a sentence the developer added on the developer page, said (nearly) word for word -> its "run" */
+export function matchPhrase(text) {
+  const words = split(fold(plain(text)));
+  if (!words.length) return null;
+  for (const ph of PHRASES) {
+    if (ph.words.length !== words.filter(w => !isFiller(w)).length && ph.words.length !== words.length) continue;
+    const rest = ph.words.length === words.length ? words : words.filter(w => !isFiller(w));
+    if (ph.words.every((w, i) => wordIs(rest[i], w))) return ph.run;
+  }
+  return null;
+}
 
 // does the phrase occur in the words? -> { used: the indexes it took, cost } or null
 function findPhrase(words, phrase) {
@@ -153,17 +182,72 @@ function pageCommand(words, best, here) {
   words.forEach((w, i) => { if (!taken.has(i) && anyIs(w, OPEN_W)) { verbs.push(i); taken.add(i); } });
   const rep = words.findIndex((w, i) => !taken.has(i) && anyIs(w, REPORT_W));
   if (rep >= 0) taken.add(rep);
+  const stray = [];
   for (let i = 0; i < words.length; i++) {
     if (taken.has(i) || isFiller(words[i])) continue;
     // next to a section name, a short word with one slip is the verb ("ca") or the section's short word ("si" for "iş")
     if (best && shortClose(words[i], OPEN_W)) { verbs.push(i); continue; }
     if (best && shortClose(words[i], SECTION_PH[best.kind].map(ph => ph[0]))) continue;
-    return null;   // a word that means something more: Gemini answers it
+    stray.push(i);
   }
+  // one stray short word (speech adds one: "iş normativ sənədlərin hesabatını aç") is let go when the
+  // section and "aç" / "hesabat" were both said; a number or a longer word means something more: Gemini
+  if (stray.length > 1 || (stray.length && (!best || (!verbs.length && rep < 0) || words[stray[0]].length > 3 || /\d/.test(words[stray[0]]) || words.length < 3))) return null;
   let kind = best?.kind || null;
   if (!kind && rep >= 0 && verbs.length) kind = here && here !== 'home' ? here : 'diagrams';
   if (!kind) return null;
   const hesabat = rep >= 0 && kind !== 'home';
   // a section's name alone ("normativ sənədlər", "templates") opens it too, like a menu click
   return { cost: best?.cost || 0, result: { kind: 'page', section: kind, page: PAGE[kind], hesabat, label: hesabat ? `${LABEL[kind]}: hesabat` : LABEL[kind] } };
+}
+
+/* ---------- names on screen (1.9.25): "hüquq dep" → "Hüquq departamenti", "İT" → "İnformasiya texnologiyaları şöbəsi" ----------
+   Every word that was said must be found in the name: the same word with an ending or a slip, its beginning
+   ("dep" → "departamenti", 2+ letters), or initials of words in a row ("it", "hr", "setem"). The score is how
+   much of the name was said (1.5 = all of it), so "Biznes" picks "Biznes departamenti" over "Biznes analitika şöbəsi"
+   only when said in full. 0 = not this name. */
+const GENERIC = new Set(['departament', 'departamenti', 'sobe', 'sobesi', 'bolme', 'bolmesi', 'idare', 'idaresi', 'xidmet', 'xidmeti', 'merkez', 'merkezi']);
+export function nameScore(said, name) {
+  const q = (Array.isArray(said) ? said : split(clean(said))).filter(Boolean);
+  const c = split(clean(name));
+  if (!q.length || !c.length) return 0;
+  const used = new Set();
+  let hit = 0, exact = 0;
+  for (const w of q) {
+    let at = -1;
+    for (let j = 0; j < c.length && at < 0; j++) {
+      if (used.has(j)) continue;
+      const n = c[j];
+      if (n === w) { at = j; exact++; } else if (wordIs(w, n) || wordIs(n, w) || (w.length >= 2 && n.startsWith(w)) || (n.length >= 3 && w.startsWith(n) && w.length - n.length <= 6)) at = j;
+    }
+    // initials: "it" = informasiya texnologiyalari, "setem" = s.e.t.e.m (written as one word in the name too)
+    if (at < 0 && w.length >= 2 && w.length <= 6) {
+      for (let j = 0; j + w.length <= c.length && at < 0; j++) {
+        if (c.slice(j, j + w.length).every((x, k) => !used.has(j + k) && x[0] === w[k])) { at = j; for (let k = 1; k < w.length; k++) used.add(j + k); hit += w.length - 1; }
+      }
+    }
+    if (at < 0) return 0;
+    used.add(at); hit++;
+  }
+  // generic words of the name ("departamenti", "şöbəsi") that were not said do not lower the score much
+  const left = c.filter((x, j) => !used.has(j));
+  const missing = left.filter(x => !GENERIC.has(x)).length + left.filter(x => GENERIC.has(x)).length * 0.25;
+  return Math.min(1, hit / (hit + missing)) + (missing === 0 ? 0.5 : 0) + exact * 0.01;
+}
+/** the best of the names for what was said: { item, score } or { many: [...] } when two fit equally, or null */
+import { ACT as _ACT } from './quickWords.js';
+const aliasMap = () => {
+  const m = new Map();
+  for (const [k, v] of Object.entries({ ..._ACT.aliases, ...(extras.aliases || {}) })) m.set(clean(k), split(clean(v)));
+  return m;
+};
+export function bestName(said, items, nameOf = x => x.name || x.title || '') {
+  const q = (Array.isArray(said) ? said : split(clean(said))).filter(Boolean);
+  const al = aliasMap();
+  const alt = q.flatMap(w => al.get(w) || [w]);
+  const score = item => Math.max(nameScore(q, nameOf(item)), alt.join(' ') !== q.join(' ') ? nameScore(alt, nameOf(item)) : 0);
+  const scored = items.map(item => ({ item, score: score(item) })).filter(x => x.score > 0).sort((a, b) => b.score - a.score);
+  if (!scored.length) return null;
+  if (scored.length > 1 && scored[1].score >= scored[0].score - 0.02) return { many: scored.filter(x => x.score >= scored[0].score - 0.02).slice(0, 6).map(x => x.item) };
+  return scored[0];
 }

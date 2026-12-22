@@ -12,6 +12,7 @@ import {
   getKnowledge, learnAll, readLog, findSources, resolveWordTargets, sourcesForTargets
 } from '../services/aiLearn.js';
 import { featuresFor, offNote, allowedActions, canRead } from '../services/aiFeatures.js';
+import { readQuickWords } from '../services/quickWords.js';
 import { catalogText, readOne, diagramDetails } from '../services/aiRead/index.js';
 import { fillWordSections } from '../services/aiWordWriter.js';
 import * as brain from '../services/aiBrain.js';
@@ -35,6 +36,11 @@ router.use(requireAdmin);
 router.get('/features', async (req, res) => {
   res.setHeader('Cache-Control', 'no-store');
   res.json(await featuresFor(req.user));
+});
+// 1.9.25: the developer's own words for the quick commands (services/quickWords.js)
+router.get('/quick-words', async (_req, res) => {
+  res.setHeader('Cache-Control', 'no-store');
+  res.json(await readQuickWords());
 });
 const OFF = { error: 'Bu funksiya developer tərəfindən söndürülüb.', code: 'feature-off' };
 router.use(async (req, res, next) => {

@@ -1018,6 +1018,24 @@
       "title": "Araşdırma və təhlil yönümlü layihələrin icrası",
       "subtitle": "LİOD | 32 addım • 4 qərar nöqtəsi",
       "groupId": 11
+    },
+    {
+      "id": 190,
+      "title": "Müştəri sifarişlərinin və anbar əməliyyatlarının idarə edilməsi",
+      "subtitle": "ƏKTD | 35 addım • 34 keçid",
+      "groupId": 31
+    },
+    {
+      "id": 191,
+      "title": "Arxiv işinin təşkili üzrə iş axını",
+      "subtitle": "İRİD | 35 addım • 34 keçid",
+      "groupId": 9
+    },
+    {
+      "id": 192,
+      "title": "Fövqəladə hallar zamanı davranış qaydaları",
+      "subtitle": "20 addım • 19 keçid • ALM Tədbirlər Planı",
+      "groupId": 10
     }
   ]
 }

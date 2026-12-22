@@ -32,7 +32,8 @@ const GROUPS = [
   ] },
   { title: 'Gemini nə edə bilər', rows: [
     ['word', FileText, 'Word sənədi yazmaq', 'İş axınlarından sənəd'],
-    ['quick', Zap, 'Sürətli əmrlər', '"Normativ sənədləri aç" kimi sadə əmrlər AI-sız, dərhal, 0 token']
+    ['quick', Zap, 'Sürətli əmrlər', '"Normativ sənədləri aç" kimi sadə əmrlər AI-sız, dərhal, 0 token'],
+    ['voiceQuick', Zap, 'Səs yalnız sürətli əmrlərlə', 'Səslə deyilən və əmr olmayan söz Gemini-yə getmir (gözləmə yoxdur). Söndürsəniz səs Gemini ilə danışır']
   ] },
   { title: 'Panelin bölmələri', rows: [
     ['history', History, 'Tarixçə', 'Köhnə söhbətlər'],
@@ -41,7 +42,7 @@ const GROUPS = [
   ] }
 ];
 // no button of their own: only "İşləyir"
-const NO_BUTTON = new Set(['actions', 'word', 'readAll', 'quick']);
+const NO_BUTTON = new Set(['actions', 'word', 'readAll', 'quick', 'voiceQuick']);
 
 // 1.9.21: per section, what Gemini may read and change: [title, icon, note, readKey, writeKey | null]
 const SECTIONS = [

@@ -1,5 +1,47 @@
 [
   {
+    "at": 1797919320704,
+    "type": "scan",
+    "message": "131 diaqram öyrənildi (52 nümunə), 8803 ms",
+    "reason": "schedule"
+  },
+  {
+    "at": 1797875234914,
+    "type": "scan",
+    "message": "131 diaqram öyrənildi (52 nümunə), 8838 ms",
+    "reason": "server-start"
+  },
+  {
+    "at": 1797905312802,
+    "type": "scan",
+    "message": "131 diaqram öyrənildi (52 nümunə), 8486 ms",
+    "reason": "schedule"
+  },
+  {
+    "at": 1797883712938,
+    "type": "scan",
+    "message": "131 diaqram öyrənildi (52 nümunə), 8646 ms",
+    "reason": "schedule"
+  },
+  {
+    "at": 1797862112721,
+    "type": "scan",
+    "message": "131 diaqram öyrənildi (52 nümunə), 9261 ms",
+    "reason": "diagrams-changed"
+  },
+  {
+    "at": 1797861212516,
+    "type": "scan",
+    "message": "130 diaqram öyrənildi (52 nümunə), 9039 ms",
+    "reason": "diagrams-changed"
+  },
+  {
+    "at": 1797860350333,
+    "type": "scan",
+    "message": "128 diaqram öyrənildi (52 nümunə), 43933 ms",
+    "reason": "schedule"
+  },
+  {
     "at": 1797813533233,
     "type": "scan",
     "message": "128 diaqram öyrənildi (52 nümunə), 12925 ms",
@@ -1756,47 +1798,5 @@
     "type": "scan",
     "message": "108 diaqram öyrənildi (71 nümunə), 8528 ms",
     "reason": "manual"
-  },
-  {
-    "at": 1794558825282,
-    "type": "scan",
-    "message": "108 diaqram öyrənildi (71 nümunə), 13322 ms",
-    "reason": "manual"
-  },
-  {
-    "at": 1794538651771,
-    "type": "scan",
-    "message": "108 diaqram öyrənildi (71 nümunə), 9423 ms",
-    "reason": "schedule"
-  },
-  {
-    "at": 1794517050194,
-    "type": "scan",
-    "message": "108 diaqram öyrənildi (71 nümunə), 7405 ms",
-    "reason": "schedule"
-  },
-  {
-    "at": 1794495450209,
-    "type": "scan",
-    "message": "108 diaqram öyrənildi (71 nümunə), 8334 ms",
-    "reason": "diagrams-changed"
-  },
-  {
-    "at": 1794494714176,
-    "type": "lesson",
-    "message": "Yeni qayda öyrənildi: Paralel qollarda ox kəsişməsinin qarşısını almaq üçün qolların row və col koordinatları arasında boşluq buraxılmalıdır.",
-    "by": "namig"
-  },
-  {
-    "at": 1794494549191,
-    "type": "scan",
-    "message": "106 diaqram öyrənildi (71 nümunə), 7482 ms",
-    "reason": "diagrams-changed"
-  },
-  {
-    "at": 1794493649711,
-    "type": "scan",
-    "message": "104 diaqram öyrənildi (71 nümunə), 7856 ms",
-    "reason": "diagrams-changed"
   }
 ]

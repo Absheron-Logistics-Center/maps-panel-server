@@ -910,7 +910,7 @@ export default function Home({ onOpen, onLogout, onBack, onOpenSheets, focusProc
         const gno = noOf.get(Number(p.groupId)) || null;
         const idx = gno ? itemsOfGroup(p.groupId).indexOf(p) : -1;
         // "no" = the number the admin sees on the row (2.1, 2.2 ...): talk about diagrams by it, never by id
-        return { id: p.id, no: idx >= 0 ? `${gno}.${idx + 1}` : null, title: p.title, subtitle: p.subtitle, groupId: p.groupId, groupNo: gno };
+        return { id: p.id, no: idx >= 0 ? `${gno}.${idx + 1}` : null, title: p.title, subtitle: p.subtitle, groupId: p.groupId, groupNo: gno, status: p.status || null };
       }),
       // archived diagrams are not sent: for Gemini they do not exist (1.9.6)
       selection,
@@ -1188,6 +1188,33 @@ export default function Home({ onOpen, onLogout, onBack, onOpenSheets, focusProc
             setTimeout(() => document.querySelector('[data-live="archive"]')?.scrollIntoView({ block: 'start', behavior: 'smooth' }), 50);
             log.push('Diaqram arxivi açıldı.');
             break;
+          case 'open_group':
+          case 'close_group': {
+            // 1.9.25: open (expand) a folder, its parent folders too, and bring it into view
+            const g = groups.find(x => String(x.id) === String(a.groupId));
+            if (!g) { log.push('Qovluq tapılmadı.'); break; }
+            const open = a.type === 'open_group';
+            setExpanded(prev => {
+              const o = { ...prev, [g.id]: open };
+              if (open) { let pid = normPid(g); const seen = new Set(); while (pid != null && !seen.has(pid)) { seen.add(pid); o[pid] = true; const pg = groups.find(x => Number(x.id) === pid); pid = pg ? normPid(pg) : null; } }
+              return o;
+            });
+            if (open) setTimeout(() => document.querySelector(`[data-sel="g:${g.id}"]`)?.scrollIntoView({ block: 'center', behavior: 'smooth' }), 80);
+            log.push(`${groupNumber(g)} ${g.name}: ${open ? 'açıldı' : 'bağlandı'}.`);
+            break;
+          }
+          case 'set_status': {
+            // 1.9.25: the row's status menu (Planlaşdırılır … Təsdiqlənmiş, Ləğv edilmiş)
+            const wantNo = a.processNo != null ? String(a.processNo) : null;
+            const all = processes.filter(Boolean);
+            const p = all.find(x => String(x.id) === String(a.processId))
+              || (wantNo ? all.find(x => { const g = groups.find(y => Number(y.id) === Number(x.groupId)); return g && `${groupNumber(g)}.${itemsOfGroup(x.groupId).indexOf(x) + 1}` === wantNo; }) : null);
+            if (!p) { log.push(`Diaqram tapılmadı: ${wantNo || a.processId}`); break; }
+            if (!PROCESS_STATUS_META[a.status]) { log.push(`Belə status yoxdur: "${a.status}"`); break; }
+            await changeStatus(p, a.status);
+            log.push(`"${p.title}" statusu: ${PROCESS_STATUS_META[a.status].default}.`);
+            break;
+          }
           case 'filter':
             setQuery(a.query || '');
             log.push(`Filtr tətbiq olundu: "${a.query}"`);

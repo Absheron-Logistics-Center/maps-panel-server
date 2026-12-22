@@ -16,6 +16,7 @@ import { githubInfo, saveGithubConfig, pushToGithub } from '../services/githubPu
 import { voiceSettings, saveVoiceSettings } from '../services/aiVoice.js';
 import { certificatePem } from '../services/tlsCert.js';
 import { readFeatures, saveFeatures } from '../services/aiFeatures.js';
+import { readQuickWords, saveQuickWords } from '../services/quickWords.js';
 import { broadcastAll } from './presence.js';
 import { getFile, putFile } from '../services/store.js';
 
@@ -74,6 +75,13 @@ router.post('/ai-features', express.json({ limit: '10kb' }), wrap(async (req, re
   const saved = await saveFeatures(req.body || {});
   // every open panel asks again right away (PresenceLayer -> AiHost), not only on focus / every 2 minutes
   try { broadcastAll('ai-features', {}); } catch { /* the 2-minute check still comes */ }
+  res.json(saved);
+}));
+// 1.9.25: the developer's own words for Gemini's quick commands (developer page, "Sürətli əmrlər")
+router.get('/quick-words', wrap(async (_req, res) => { res.setHeader('Cache-Control', 'no-store'); res.json(await readQuickWords()); }));
+router.post('/quick-words', express.json({ limit: '400kb' }), wrap(async (req, res) => {
+  const saved = await saveQuickWords(req.body || {});
+  try { broadcastAll('ai-features', {}); } catch { /* panels read it again when opened */ }
   res.json(saved);
 }));
 // the HTTPS certificate, to install on the PCs as trusted (no browser warning, microphone allowed)

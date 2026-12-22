@@ -1,0 +1,764 @@
+{
+  "id": "chat-mxxa01xc-b",
+  "title": "Salamlaşma",
+  "view": "İş axışları",
+  "createdAt": 1797815964292,
+  "createdBy": "developer",
+  "updatedAt": 1797927621400,
+  "updatedBy": "developer",
+  "tokensIn": 157308,
+  "tokensOut": 1444,
+  "messages": [
+    {
+      "id": "u-mxxaw7qv-c",
+      "role": "user",
+      "content": "hey",
+      "at": 1797859110199
+    },
+    {
+      "id": "a-mxxaw7qx-d",
+      "role": "assistant",
+      "content": "Salam! Necəsiniz? Sizə necə kömək edə bilərəm? \n\nİş axışları, qovluqlar və ya normativ sənədlər üzərində nəsə etmək istəyirsinizsə, mənə deməyiniz kifayətdir.",
+      "thought": "",
+      "failovers": [],
+      "at": 1797859110201,
+      "progress": {
+        "planDone": true
+      },
+      "ask": null,
+      "actions": [],
+      "actionsState": null,
+      "attachmentNotes": null,
+      "title": "Salamlaşma",
+      "meta": {
+        "provider": "gemini",
+        "model": "gemini-3-flash-preview",
+        "tokensIn": 47097,
+        "tokensOut": 127,
+        "truncated": false,
+        "attempts": [
+          {
+            "provider": "gemini",
+            "model": "gemini-3.5-flash",
+            "ok": false,
+            "error": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \n* Quota exceeded for metric: generativelanguage.goo",
+            "status": 429
+          },
+          {
+            "provider": "gemini",
+            "model": "gemini-4-carbon",
+            "ok": false,
+            "error": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \n* Quota exceeded for metric: generativelanguage.goo",
+            "status": 429
+          },
+          {
+            "provider": "gemini",
+            "model": "gemini-4-helium",
+            "ok": false,
+            "error": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \n* Quota exceeded for metric: generativelanguage.goo",
+            "status": 429
+          },
+          {
+            "provider": "gemini",
+            "model": "gemini-4-hydrogen",
+            "ok": false,
+            "error": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.",
+            "status": 503
+          },
+          {
+            "provider": "gemini",
+            "model": "gemini-4-neon",
+            "ok": false,
+            "error": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \n* Quota exceeded for metric: generativelanguage.goo",
+            "status": 429
+          },
+          {
+            "provider": "gemini",
+            "model": "gemini-3.8-flash",
+            "ok": false,
+            "error": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.",
+            "status": 503
+          },
+          {
+            "provider": "gemini",
+            "model": "gemini-3.7-flash",
+            "ok": false,
+            "error": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.",
+            "status": 503
+          },
+          {
+            "provider": "gemini",
+            "model": "gemini-3.6-flash",
+            "ok": false,
+            "error": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \n* Quota exceeded for metric: generativelanguage.goo",
+            "status": 429
+          },
+          {
+            "provider": "gemini",
+            "model": "gemini-3.5-transcribe",
+            "ok": false,
+            "error": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \n* Quota exceeded for metric: generativelanguage.goo",
+            "status": 429
+          },
+          {
+            "provider": "gemini",
+            "model": "gemini-3-flash-preview",
+            "ok": true
+          }
+        ],
+        "usage": {
+          "day": "2026-12-21",
+          "requestsToday": 19,
+          "requestsThisMinute": 4,
+          "tokensIn": 47097,
+          "tokensOut": 127,
+          "errors": 18,
+          "failovers": 16,
+          "byModel": {
+            "gemini:gemini-3.5-flash": 3,
+            "gemini:gemini-4-argon": 1,
+            "gemini:gemini-4-carbon": 3,
+            "gemini:gemini-4-helium": 3,
+            "gemini:gemini-4-hydrogen": 3,
+            "gemini:gemini-4-neon": 1,
+            "gemini:gemini-3.8-flash": 1,
+            "gemini:gemini-3.7-flash": 1,
+            "gemini:gemini-3.6-flash": 1,
+            "gemini:gemini-3.5-transcribe": 1,
+            "gemini:gemini-3-flash-preview": 1
+          },
+          "lastAt": 1797815961533,
+          "instanceStartedAt": 1797813487218
+        },
+        "limits": {
+          "rpm": 15,
+          "rpd": 1500,
+          "tpm": 1000000
+        },
+        "read": [],
+        "numbers": {},
+        "examples": [],
+        "lessonSaved": null,
+        "lint": null,
+        "selfChecks": 0
+      },
+      "lesson": null,
+      "isCheck": false,
+      "resultCheck": false
+    },
+    {
+      "id": "u-mxxay01h-e",
+      "role": "user",
+      "content": "normativ sened ac",
+      "at": 1797859193525
+    },
+    {
+      "id": "a-mxxay01o-f",
+      "role": "assistant",
+      "content": "Normativ Sənədlər açılır.",
+      "quick": true,
+      "at": 1797859193532
+    },
+    {
+      "id": "u-mxxaybqd-g",
+      "role": "user",
+      "content": "gvie list of your sürətli əmr · AI işlədilmədi · 0 token\nhow much list do you have",
+      "at": 1797859208677
+    },
+    {
+      "id": "a-mxxaybqd-h",
+      "role": "assistant",
+      "content": "…",
+      "thought": "",
+      "failovers": [],
+      "at": 1797859208677,
+      "progress": {
+        "planDone": true
+      },
+      "ask": null,
+      "actions": [],
+      "actionsState": null,
+      "attachmentNotes": null,
+      "title": null,
+      "meta": {
+        "provider": "gemini",
+        "model": "gemini-3-flash-preview",
+        "tokensIn": 32035,
+        "tokensOut": 279,
+        "truncated": false,
+        "attempts": [
+          {
+            "provider": "gemini",
+            "model": "gemini-3.5-flash",
+            "ok": false,
+            "error": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \n* Quota exceeded for metric: generativelanguage.goo",
+            "status": 429
+          },
+          {
+            "provider": "gemini",
+            "model": "gemini-4-carbon",
+            "ok": false,
+            "error": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \n* Quota exceeded for metric: generativelanguage.goo",
+            "status": 429
+          },
+          {
+            "provider": "gemini",
+            "model": "gemini-4-helium",
+            "ok": false,
+            "error": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \n* Quota exceeded for metric: generativelanguage.goo",
+            "status": 429
+          },
+          {
+            "provider": "gemini",
+            "model": "gemini-4-hydrogen",
+            "ok": false,
+            "error": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.",
+            "status": 503
+          },
+          {
+            "provider": "gemini",
+            "model": "gemini-4-neon",
+            "ok": false,
+            "error": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \n* Quota exceeded for metric: generativelanguage.goo",
+            "status": 429
+          },
+          {
+            "provider": "gemini",
+            "model": "gemini-3.8-flash",
+            "ok": false,
+            "error": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.",
+            "status": 503
+          },
+          {
+            "provider": "gemini",
+            "model": "gemini-3.7-flash",
+            "ok": false,
+            "error": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.",
+            "status": 503
+          },
+          {
+            "provider": "gemini",
+            "model": "gemini-3-flash-preview",
+            "ok": true
+          }
+        ],
+        "usage": {
+          "day": "2026-12-21",
+          "requestsToday": 27,
+          "requestsThisMinute": 4,
+          "tokensIn": 79132,
+          "tokensOut": 406,
+          "errors": 25,
+          "failovers": 23,
+          "byModel": {
+            "gemini:gemini-3.5-flash": 4,
+            "gemini:gemini-4-argon": 1,
+            "gemini:gemini-4-carbon": 4,
+            "gemini:gemini-4-helium": 4,
+            "gemini:gemini-4-hydrogen": 4,
+            "gemini:gemini-4-neon": 2,
+            "gemini:gemini-3.8-flash": 2,
+            "gemini:gemini-3.7-flash": 2,
+            "gemini:gemini-3.6-flash": 1,
+            "gemini:gemini-3.5-transcribe": 1,
+            "gemini:gemini-3-flash-preview": 2
+          },
+          "lastAt": 1797816005421,
+          "instanceStartedAt": 1797813487218
+        },
+        "limits": {
+          "rpm": 15,
+          "rpd": 1500,
+          "tpm": 1000000
+        },
+        "read": [],
+        "numbers": {},
+        "examples": [],
+        "lessonSaved": null,
+        "lint": null,
+        "selfChecks": 0
+      },
+      "lesson": null,
+      "isCheck": false,
+      "resultCheck": false
+    },
+    {
+      "id": "u-mxxaz0dx-i",
+      "role": "user",
+      "content": "gvie list of your sürətli əmr · AI işlədilmədi · 0 token\nhow much list do you have",
+      "at": 1797859240629
+    },
+    {
+      "id": "a-mxxaz0dx-j",
+      "role": "assistant",
+      "content": "Sistemin AI işlətmədən (0 tokenlə) birbaşa icra etdiyi daxili **sürətli əmrlərin** dəqiq siyahısı və sayı məndə yoxdur — çünki onlar proqramın özündə, mənə gəlmədən işləyir (məsələn, bəzi səhifələri açmaq kimi sadə keçidlər).\n\nAmma mənə yazsanız, aşağıdakı əmrlərin hamısını sizin üçün icra edə bilərəm:\n- **Səhifələri açmaq:** Əsas səhifə, İş axışları, Normativ sənədlər, Şablonlar, Vəzifə təlimatları və onların hesabatları\n- **Arxiv və axtarış:** Arxivi açmaq, siyahıda axtarış/filtrasiya etmək\n- **Qovluq və diaqramlar:** Yaratmaq, adını dəyişmək, köçürmək, birləşdirmək, yükləmək (PDF, Visio, JSON, Word, Excel), arxivə göndərmək\n- **Hesabat cədvəlləri:** Sətir əlavə etmək, yeniləmək, status dəyişmək, Excel-ə çıxarmaq\n\nHansı əməliyyatı etmək istəyirsiniz?",
+      "thought": "**Pinpointing internal routing metrics**\n\nI am analyzing the specific internal system metrics to determine the exact volume and details of commands executed without utilizing AI tokens. I will soon compile and present this targeted list to address the user's inquiry accurately.\n\n",
+      "failovers": [],
+      "at": 1797859240629,
+      "progress": {
+        "planDone": true
+      },
+      "ask": null,
+      "actions": [],
+      "actionsState": null,
+      "attachmentNotes": null,
+      "title": "Sürətli əmrlər haqqında məlumat",
+      "meta": {
+        "provider": "gemini",
+        "model": "gemini-4-hydrogen",
+        "tokensIn": 31335,
+        "tokensOut": 756,
+        "truncated": false,
+        "attempts": [
+          {
+            "provider": "gemini",
+            "model": "gemini-4-hydrogen",
+            "ok": true
+          }
+        ],
+        "usage": {
+          "day": "2026-12-21",
+          "requestsToday": 28,
+          "requestsThisMinute": 0,
+          "tokensIn": 110467,
+          "tokensOut": 1162,
+          "errors": 25,
+          "failovers": 23,
+          "byModel": {
+            "gemini:gemini-3.5-flash": 4,
+            "gemini:gemini-4-argon": 1,
+            "gemini:gemini-4-carbon": 4,
+            "gemini:gemini-4-helium": 4,
+            "gemini:gemini-4-hydrogen": 5,
+            "gemini:gemini-4-neon": 2,
+            "gemini:gemini-3.8-flash": 2,
+            "gemini:gemini-3.7-flash": 2,
+            "gemini:gemini-3.6-flash": 1,
+            "gemini:gemini-3.5-transcribe": 1,
+            "gemini:gemini-3-flash-preview": 2
+          },
+          "lastAt": 1797816026617,
+          "instanceStartedAt": 1797813487218
+        },
+        "limits": {
+          "rpm": 15,
+          "rpd": 1500,
+          "tpm": 1000000
+        },
+        "read": [],
+        "numbers": {},
+        "examples": [],
+        "lessonSaved": null,
+        "lint": null,
+        "selfChecks": 0
+      },
+      "lesson": null,
+      "isCheck": false,
+      "resultCheck": false
+    },
+    {
+      "id": "u-mxxbe3zy-k",
+      "role": "user",
+      "content": "Geminəl, apen, əl.",
+      "at": 1797859945150
+    },
+    {
+      "id": "a-mxxbe403-l",
+      "role": "assistant",
+      "content": "Bağışlayın, səsli əmrinizi tam başa düşmədim. Nəyi açmaq və ya hansı əməliyyatı etmək istədiyinizi bir daha deyə bilərsiniz?",
+      "thought": "**Decoding Garbled Voice Input**\n\nI am analyzing the phonetic transcription of your voice input, suspecting a speech-to-text error. I am comparing terms like \"Geminəl\" and \"apen\" to plausible intents, considering \"Gemini\" and \"open\" as likely corrections to better understand your command.\n\n",
+      "failovers": [],
+      "at": 1797859945155,
+      "progress": {
+        "planDone": true
+      },
+      "ask": null,
+      "actions": [],
+      "actionsState": null,
+      "attachmentNotes": null,
+      "title": null,
+      "meta": {
+        "provider": "gemini",
+        "model": "gemini-4-hydrogen",
+        "tokensIn": 46841,
+        "tokensOut": 282,
+        "truncated": false,
+        "attempts": [
+          {
+            "provider": "gemini",
+            "model": "gemini-3.5-flash",
+            "ok": false,
+            "error": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \n* Quota exceeded for metric: generativelanguage.goo",
+            "status": 429
+          },
+          {
+            "provider": "gemini",
+            "model": "gemini-4-carbon",
+            "ok": false,
+            "error": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \n* Quota exceeded for metric: generativelanguage.goo",
+            "status": 429
+          },
+          {
+            "provider": "gemini",
+            "model": "gemini-4-helium",
+            "ok": false,
+            "error": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \n* Quota exceeded for metric: generativelanguage.goo",
+            "status": 429
+          },
+          {
+            "provider": "gemini",
+            "model": "gemini-4-hydrogen",
+            "ok": true
+          }
+        ],
+        "usage": {
+          "day": "2026-12-21",
+          "requestsToday": 32,
+          "requestsThisMinute": 4,
+          "tokensIn": 157308,
+          "tokensOut": 1444,
+          "errors": 28,
+          "failovers": 26,
+          "byModel": {
+            "gemini:gemini-3.5-flash": 5,
+            "gemini:gemini-4-argon": 1,
+            "gemini:gemini-4-carbon": 5,
+            "gemini:gemini-4-helium": 5,
+            "gemini:gemini-4-hydrogen": 6,
+            "gemini:gemini-4-neon": 2,
+            "gemini:gemini-3.8-flash": 2,
+            "gemini:gemini-3.7-flash": 2,
+            "gemini:gemini-3.6-flash": 1,
+            "gemini:gemini-3.5-transcribe": 1,
+            "gemini:gemini-3-flash-preview": 2
+          },
+          "lastAt": 1797816738778,
+          "instanceStartedAt": 1797813487218
+        },
+        "limits": {
+          "rpm": 15,
+          "rpd": 1500,
+          "tpm": 1000000
+        },
+        "read": [],
+        "numbers": {},
+        "examples": [],
+        "lessonSaved": null,
+        "lint": null,
+        "selfChecks": 0
+      },
+      "lesson": null,
+      "isCheck": false,
+      "resultCheck": false
+    },
+    {
+      "id": "u-mxxbevph-m",
+      "role": "user",
+      "content": "Apen hesabat",
+      "at": 1797859981061
+    },
+    {
+      "id": "a-mxxbevpo-n",
+      "role": "assistant",
+      "content": "İş Axışları: hesabat açılır.",
+      "quick": true,
+      "at": 1797859981068
+    },
+    {
+      "id": "u-mxxbf4wa-o",
+      "role": "user",
+      "content": "Əlso, kənyəm bəxtə hominyə?",
+      "at": 1797859992970
+    },
+    {
+      "id": "a-mxxbf4wa-p",
+      "role": "assistant",
+      "content": "",
+      "thought": "",
+      "failovers": [
+        {
+          "type": "failover",
+          "from": "gemini:gemini-4-hydrogen",
+          "to": "gemini:gemini-4-neon",
+          "reason": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later."
+        },
+        {
+          "type": "failover",
+          "from": "gemini:gemini-4-neon",
+          "to": "gemini:gemini-3.8-flash",
+          "reason": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-"
+        }
+      ],
+      "at": 1797859992970,
+      "error": "Heç bir model cavab vermədi (3 model sınandı). Son xəta: gemini-3.8-flash: cavab gecikdi (timeout)"
+    },
+    {
+      "id": "u-mxxbfzpm-q",
+      "role": "user",
+      "content": "ay O P Şaxışları",
+      "at": 1797860032906
+    },
+    {
+      "id": "a-mxxbfzr7-r",
+      "role": "assistant",
+      "content": "İş Axışları açılır.",
+      "quick": true,
+      "at": 1797860032963
+    },
+    {
+      "id": "u-mxxbg6vo-s",
+      "role": "user",
+      "content": "Normativ Sənədlər açıq.",
+      "at": 1797860042196
+    },
+    {
+      "id": "a-mxxbg6w1-t",
+      "role": "assistant",
+      "content": "Normativ Sənədlər açılır.",
+      "quick": true,
+      "at": 1797860042209
+    },
+    {
+      "id": "u-mxxbgc6w-u",
+      "role": "user",
+      "content": "Şablonlar az.",
+      "at": 1797860049080
+    },
+    {
+      "id": "a-mxxbgc6z-v",
+      "role": "assistant",
+      "content": "Şablonlar açılır.",
+      "quick": true,
+      "at": 1797860049083
+    },
+    {
+      "id": "u-mxxbgiku-w",
+      "role": "user",
+      "content": "Normativ sənədlərinin hesabatını aç.",
+      "at": 1797860057358
+    },
+    {
+      "id": "a-mxxbgil3-x",
+      "role": "assistant",
+      "content": "Normativ Sənədlər: hesabat açılır.",
+      "quick": true,
+      "at": 1797860057367
+    },
+    {
+      "id": "u-mxxbhb46-y",
+      "role": "user",
+      "content": "iş normativ sənədlərin hesabatını aç",
+      "at": 1797860094342
+    },
+    {
+      "id": "a-mxxbhb50-z",
+      "role": "assistant",
+      "content": "",
+      "thought": "",
+      "failovers": [
+        {
+          "type": "failover",
+          "from": "gemini:gemini-3.5-flash",
+          "to": "gemini:gemini-4-carbon",
+          "reason": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-"
+        },
+        {
+          "type": "failover",
+          "from": "gemini:gemini-4-carbon",
+          "to": "gemini:gemini-4-helium",
+          "reason": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-"
+        },
+        {
+          "type": "failover",
+          "from": "gemini:gemini-4-helium",
+          "to": "gemini:gemini-4-hydrogen",
+          "reason": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-"
+        }
+      ],
+      "at": 1797860094372,
+      "stopped": true
+    },
+    {
+      "id": "u-mxyd9eb2-0",
+      "role": "user",
+      "content": "Hesabatat.",
+      "at": 1797923550638
+    },
+    {
+      "id": "a-mxyd9ebe-1",
+      "role": "assistant",
+      "quick": true,
+      "at": 1797923550650,
+      "content": "Bunu sürətli əmr kimi başa düşmədim. Məsələn: \"normativ sənədləri aç\", \"hüquq qovluğunu aç\", \"3.2-ni təsdiqlənmiş et\"."
+    },
+    {
+      "id": "u-mxyd9rph-2",
+      "role": "user",
+      "content": "Normativ Sənədlər açıq.",
+      "at": 1797923568005
+    },
+    {
+      "id": "a-mxyd9rpv-3",
+      "role": "assistant",
+      "content": "Normativ Sənədlər açılır.",
+      "quick": true,
+      "at": 1797923568019
+    },
+    {
+      "id": "u-mxyda8xj-4",
+      "role": "user",
+      "content": "Sən özün nədir? Sənədlər, bu konsola yazır sözləri. Məsələn, bu yazın götürür, axtarış da var, ondan baxır. Eynisi pramo yaxşı. Pramo geminə yaxşıdır ki, o da düşünsün, o da vaxt götmə. Geminə yaxşı ea istifadə eləmir də, bunun üçün.",
+      "at": 1797923590327
+    },
+    {
+      "id": "a-mxyda8y4-5",
+      "role": "assistant",
+      "quick": true,
+      "at": 1797923590348,
+      "content": "Bunu sürətli əmr kimi başa düşmədim. Məsələn: \"normativ sənədləri aç\", \"hüquq qovluğunu aç\", \"3.2-ni təsdiqlənmiş et\"."
+    },
+    {
+      "id": "u-mxydgwm0-0",
+      "role": "user",
+      "content": "Vəzifə Təlimatları nə açıq",
+      "at": 1797923900952
+    },
+    {
+      "id": "a-mxydgwmf-1",
+      "role": "assistant",
+      "content": "Vəzifə Təlimatları açılır.",
+      "quick": true,
+      "at": 1797923900967
+    },
+    {
+      "id": "u-mxydh1lj-2",
+      "role": "user",
+      "content": "Vəzifə Təlimatları, hesabat, Gemini.",
+      "at": 1797923907415
+    },
+    {
+      "id": "a-mxydh1lu-3",
+      "role": "assistant",
+      "content": "Vəzifə Təlimatları: hesabat açılır.",
+      "quick": true,
+      "at": 1797923907426
+    },
+    {
+      "id": "u-mxydhajm-4",
+      "role": "user",
+      "content": "Çəriqayt",
+      "at": 1797923919010
+    },
+    {
+      "id": "a-mxydhaju-5",
+      "role": "assistant",
+      "quick": true,
+      "at": 1797923919018,
+      "content": "Bunu sürətli əmr kimi başa düşmədim. Məsələn: \"normativ sənədləri aç\", \"hüquq qovluğunu aç\", \"3.2-ni təsdiqlənmiş et\"."
+    },
+    {
+      "id": "u-mxydho3r-6",
+      "role": "user",
+      "content": "İş axışlarına atın.",
+      "at": 1797923936583
+    },
+    {
+      "id": "a-mxydho3y-7",
+      "role": "assistant",
+      "content": "İş Axışları açılır.",
+      "quick": true,
+      "at": 1797923936590
+    },
+    {
+      "id": "u-mxydht5e-8",
+      "role": "user",
+      "content": "Vəzifə Təlimatları, hesabat, Gemini.",
+      "at": 1797923943122
+    },
+    {
+      "id": "a-mxydht5r-9",
+      "role": "assistant",
+      "content": "Vəzifə Təlimatları: hesabat açılır.",
+      "quick": true,
+      "at": 1797923943136
+    },
+    {
+      "id": "u-mxydi0fo-a",
+      "role": "user",
+      "content": "BİTTI",
+      "at": 1797923952564
+    },
+    {
+      "id": "a-mxydi0fu-b",
+      "role": "assistant",
+      "quick": true,
+      "at": 1797923952570,
+      "content": "Bunu sürətli əmr kimi başa düşmədim. Məsələn: \"normativ sənədləri aç\", \"hüquq qovluğunu aç\", \"3.2-ni təsdiqlənmiş et\"."
+    },
+    {
+      "id": "u-mxydze8v-0",
+      "role": "user",
+      "content": "Şablonlarat. Şablonlarat.",
+      "at": 1797924763615
+    },
+    {
+      "id": "a-mxydze95-1",
+      "role": "assistant",
+      "content": "Şablonlar açılır.",
+      "quick": true,
+      "at": 1797924763625
+    },
+    {
+      "id": "u-mxydzjgl-2",
+      "role": "user",
+      "content": "Kərik həyatı.",
+      "at": 1797924770373
+    },
+    {
+      "id": "a-mxydzjh6-3",
+      "role": "assistant",
+      "quick": true,
+      "at": 1797924770394,
+      "content": "Bunu sürətli əmr kimi başa düşmədim. Məsələn: \"normativ sənədləri aç\", \"hüquq qovluğunu aç\", \"3.2-ni təsdiqlənmiş et\"."
+    },
+    {
+      "id": "u-mxydzw9p-4",
+      "role": "user",
+      "content": "Geri qayıt!",
+      "at": 1797924786973
+    },
+    {
+      "id": "a-mxydzw9q-5",
+      "role": "assistant",
+      "content": "Əvvəlki səhifə.",
+      "quick": true,
+      "at": 1797924786974
+    },
+    {
+      "id": "u-mxye12c1-6",
+      "role": "user",
+      "content": "Birinci qrupu açıq.",
+      "at": 1797924841489
+    },
+    {
+      "id": "a-mxye12ck-7",
+      "role": "assistant",
+      "quick": true,
+      "at": 1797924841508,
+      "content": "Bunu sürətli əmr kimi başa düşmədim. Məsələn: \"normativ sənədləri aç\", \"hüquq qovluğunu aç\", \"3.2-ni təsdiqlənmiş et\"."
+    },
+    {
+      "id": "u-mxye1ch7-8",
+      "role": "user",
+      "content": "İş axışına oxusun.",
+      "at": 1797924854635
+    },
+    {
+      "id": "a-mxye1chi-9",
+      "role": "assistant",
+      "quick": true,
+      "at": 1797924854646,
+      "content": "Bunu sürətli əmr kimi başa düşmədim. Məsələn: \"normativ sənədləri aç\", \"hüquq qovluğunu aç\", \"3.2-ni təsdiqlənmiş et\"."
+    }
+  ]
+}

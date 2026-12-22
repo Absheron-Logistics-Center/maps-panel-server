@@ -1,0 +1,30 @@
+{
+  "date": "2026-12-22",
+  "username": "namig",
+  "minutes": 11,
+  "pages": {
+    "diagrams": 1,
+    "diagram": 10
+  },
+  "sessions": [
+    {
+      "start": "2026-12-22T05:56:30.525Z",
+      "end": "2026-12-22T06:05:15.050Z"
+    },
+    {
+      "start": "2026-12-22T06:10:15.054Z",
+      "end": "2026-12-22T06:12:15.197Z"
+    }
+  ],
+  "events": [
+    {
+      "t": "2026-12-22T05:57:24.271Z",
+      "type": "open",
+      "ip": "172.25.51.3",
+      "device": "Chrome, Windows"
+    }
+  ],
+  "lastMinute": 29965332,
+  "name": "Namig Naghiyev",
+  "role": "admin"
+}

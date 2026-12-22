@@ -4442,7 +4442,7 @@
         "label": "Dispetçer"
       },
       {
-        "label": "Data baza admini"
+        "label": "Logistika üzrə mütəxəssis"
       },
       {
         "label": "Nəqliyyatçı"
@@ -4559,8 +4559,8 @@
         "lane": 3,
         "col": 8,
         "row": 0,
-        "shape": "rect",
-        "style": "solid",
+        "shape": "subprocess",
+        "style": "stroke",
         "text": "Daşımaların müştəri ilə üzləşdirmə"
       },
       {
@@ -4586,8 +4586,8 @@
         "lane": 3,
         "col": 8,
         "row": 1,
-        "shape": "rect",
-        "style": "solid",
+        "shape": "subprocess",
+        "style": "stroke",
         "text": "Daşımaların nəqliyyatçı ilə üzləşdirmə"
       },
       {
@@ -4647,7 +4647,7 @@
       {
         "id": "15",
         "lane": 6,
-        "col": 7,
+        "col": 9,
         "row": 0,
         "shape": "pill",
         "style": "solid",
@@ -4703,7 +4703,8 @@
         "from": "14",
         "to": "14.2",
         "s": "right",
-        "e": "left"
+        "e": "left",
+        "dashed": true
       },
       {
         "from": "14.1",
@@ -4715,7 +4716,8 @@
         "from": "14.2",
         "to": "14.2.1",
         "s": "bottom",
-        "e": "top"
+        "e": "top",
+        "dashed": true
       },
       {
         "from": "1",
@@ -4761,12 +4763,6 @@
         "e": "left"
       },
       {
-        "from": "14",
-        "to": "15",
-        "s": "bottom",
-        "e": "top"
-      },
-      {
         "from": "9",
         "to": "10",
         "s": "left",
@@ -4778,6 +4774,25 @@
         "s": "top",
         "e": "bottom",
         "dashed": true
+      },
+      {
+        "from": "14",
+        "to": "14.1",
+        "s": "top",
+        "e": "left",
+        "dashed": true
+      },
+      {
+        "from": "14.2.1",
+        "to": "15",
+        "s": "bottom",
+        "e": "left"
+      },
+      {
+        "from": "14.1.1",
+        "to": "15",
+        "s": "right",
+        "e": "top"
       }
     ]
   },

@@ -15,13 +15,13 @@
       "id": "lane-1785483043034",
       "label": "Dispetçer",
       "y": 210,
-      "h": 160
+      "h": 170
     },
     {
       "id": "lane-1785483057442",
-      "label": "Data baza admini",
-      "y": 370,
-      "h": 200
+      "label": "Logistika üzrə mütəxəssis",
+      "y": 380,
+      "h": 190
     },
     {
       "id": "lane-1785483069738",
@@ -64,7 +64,7 @@
       "type": "rect",
       "style": "solid",
       "x": 100,
-      "y": 240,
+      "y": 280,
       "laneId": "lane-1785483043034",
       "w": 200,
       "h": 70,
@@ -96,11 +96,11 @@
       "type": "rect",
       "style": "solid",
       "x": 380,
-      "y": 240,
+      "y": 280,
       "laneId": "lane-1785483043034",
       "w": 200,
       "h": 80,
-      "text": "Məlumatların Data baza admininə ötürülməsi",
+      "text": "Məlumatların Logistika üzrə mütəxsisə ötürülməsi",
       "info": {
         "general": [
           ""
@@ -112,7 +112,7 @@
       "type": "rect",
       "style": "solid",
       "x": 680,
-      "y": 240,
+      "y": 280,
       "laneId": "lane-1785483043034",
       "w": 200,
       "h": 80,
@@ -128,11 +128,11 @@
       "type": "subprocess",
       "style": "stroke",
       "x": 345,
-      "y": 400,
+      "y": 410,
       "laneId": "lane-1785483057442",
       "w": 270,
-      "h": 140,
-      "text": "Sənədlərin arxivləşdirilməsi, müştəri adı, daşıma marşurutu, tarif, yük qrupu. (Müştəri və daşıyıcı yeni olarsa)",
+      "h": 100,
+      "text": "Sənədlərin qeydiyyata alınması, müştəri adı, daşıma marşurutu, tarif, yük qrupu. (Müştəri və daşıyıcı yeni olarsa)",
       "info": {
         "general": [
           ""
@@ -160,7 +160,7 @@
       "type": "rect",
       "style": "solid",
       "x": 1000,
-      "y": 240,
+      "y": 280,
       "laneId": "lane-1785483043034",
       "w": 260,
       "h": 80,
@@ -256,9 +256,9 @@
       "type": "rect",
       "style": "solid",
       "x": 1810,
-      "y": 240,
+      "y": 280,
       "laneId": "lane-1785483043034",
-      "w": 360,
+      "w": 280,
       "h": 80,
       "text": "Qaimənin toplanması və Data baza adminə təhvili",
       "info": {
@@ -271,11 +271,11 @@
       "id": 13,
       "type": "rect",
       "style": "solid",
-      "x": 1805,
-      "y": 460,
+      "x": 1810,
+      "y": 470,
       "laneId": "lane-1785483057442",
-      "w": 370,
-      "h": 90,
+      "w": 280,
+      "h": 80,
       "text": "Müştəri və sürücü təhvili üzrə qaimələrin arxivləşdirmə.Təhvil-təslim üzləşmə aktının hazırlanması",
       "info": {
         "general": [
@@ -287,11 +287,11 @@
       "id": 14,
       "type": "rect",
       "style": "solid",
-      "x": 2240,
-      "y": 460,
+      "x": 2190,
+      "y": 470,
       "laneId": "lane-1785483057442",
-      "w": 210,
-      "h": 90,
+      "w": 260,
+      "h": 70,
       "text": "Təhvil-təslim üzləşmə aktının hazırlanması",
       "info": {
         "general": [
@@ -301,10 +301,10 @@
     },
     {
       "id": "14.1",
-      "type": "rect",
-      "style": "solid",
+      "type": "subprocess",
+      "style": "stroke",
       "x": 2530,
-      "y": 380,
+      "y": 390,
       "laneId": "lane-1785483057442",
       "w": 250,
       "h": 70,
@@ -317,13 +317,13 @@
     },
     {
       "id": "14.2",
-      "type": "rect",
-      "style": "solid",
+      "type": "subprocess",
+      "style": "stroke",
       "x": 2530,
-      "y": 465,
+      "y": 475,
       "laneId": "lane-1785483057442",
       "w": 250,
-      "h": 80,
+      "h": 70,
       "text": "Daşımaların nəqliyyatçı ilə üzləşdirmə",
       "info": {
         "general": [
@@ -351,12 +351,12 @@
       "id": 15,
       "type": "pill",
       "style": "solid",
-      "x": 2240,
-      "y": 945,
+      "x": 2810,
+      "y": 930,
       "laneId": "lane-1785483119730",
-      "w": 210,
+      "w": 260,
       "h": 70,
-      "text": "Üzləşmə aktının\ntəsdqilənməsi\n",
+      "text": "Üzləşmə aktının yekun\ntəsdqilənməsi\n",
       "info": {
         "general": [
           ""
@@ -383,8 +383,8 @@
       "id": "9.1",
       "type": "subprocess",
       "style": "stroke",
-      "x": 1330,
-      "y": 240,
+      "x": 1345,
+      "y": 280,
       "laneId": "lane-1785483043034",
       "w": 190,
       "h": 70,
@@ -445,19 +445,22 @@
       "from": 14,
       "to": "14.2",
       "s": "right",
-      "e": "left"
+      "e": "left",
+      "dashed": true
     },
     {
       "from": "14.1",
       "to": "14.1.1",
       "s": "top",
-      "e": "bottom"
+      "e": "bottom",
+      "dashed": true
     },
     {
       "from": "14.2",
       "to": "14.2.1",
       "s": "bottom",
-      "e": "top"
+      "e": "top",
+      "dashed": true
     },
     {
       "from": 1,
@@ -485,12 +488,6 @@
       "dashed": true
     },
     {
-      "from": 4,
-      "to": 5,
-      "s": "right",
-      "e": "left"
-    },
-    {
       "from": 5,
       "to": 6,
       "s": "bottom",
@@ -504,15 +501,29 @@
     },
     {
       "from": 14,
+      "to": "14.1",
+      "s": "top",
+      "e": "left",
+      "dashed": true
+    },
+    {
+      "from": "14.2.1",
       "to": 15,
       "s": "bottom",
+      "e": "left"
+    },
+    {
+      "from": "14.1.1",
+      "to": 15,
+      "s": "right",
       "e": "top"
     },
     {
-      "from": 9,
+      "from": "9.1",
       "to": 10,
-      "s": "left",
-      "e": "left"
+      "s": "top",
+      "e": "bottom",
+      "dashed": true
     },
     {
       "from": 9,
@@ -520,6 +531,12 @@
       "s": "top",
       "e": "bottom",
       "dashed": true
+    },
+    {
+      "from": "4.1",
+      "to": 5,
+      "s": "right",
+      "e": "left"
     }
   ]
 }
