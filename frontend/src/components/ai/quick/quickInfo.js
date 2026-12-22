@@ -74,7 +74,9 @@ function countAnswer(ws, env) {
   // which status ("təsdiqlənmiş", "müzakirədə")
   let status = null;
   for (const [k, list] of Object.entries(STATUS_WORDS[M.set] || {})) {
-    if (list.some(x => { const ph = split(clean(x)); if (ph.length === 1 && ['var', 'yox', 'yoxdur'].includes(ph[0])) return false; return ws.some((w, i) => ph.every((p, j) => ws[i + j] && (ws[i + j] === p || wordIs(ws[i + j], p)))); })) { status = k; break; }
+    // a status word as itself or with an ending; a slip only in long ones ("dənə" is not "done")
+    const isSt = (w, p) => w === p || (p.length >= 4 && w.startsWith(p) && w.length - p.length <= 6) || (p.length > 5 && w[0] === p[0] && wordIs(w, p));
+    if (list.some(x => { const ph = split(clean(x)); if (ph.length === 1 && ['var', 'yox', 'yoxdur'].includes(ph[0])) return false; return ws.some((w, i) => ph.every((p, j) => ws[i + j] && isSt(ws[i + j], p))); })) { status = k; break; }
   }
   // which folder: "3-cü qovluqda", "3 nömrəli qovluqda", "hüquq qovluğunda"
   let folder = null;

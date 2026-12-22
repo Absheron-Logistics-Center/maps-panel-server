@@ -68,7 +68,7 @@ export function buildTemplates(env) {
       ([x, k], f, s, v) => ({ text: `${x.no}-${k === 'g' ? 'ü' : 'ni'} ${f}${s}${v}`.replace(/\s+/g, ' '), expect: k === 'g' ? 'export_folder' : 'export_diagram', does: `${x.no}: ${f.toUpperCase()}` })),
     T('panel', 'Panel əmrləri', [PANEL.flatMap(p => words(p.say, `panel.${p.id}`).map(w => [p, w]))], ([p, w]) => ({ text: w, expect: `panel:${p.id}`, does: p.reply })),
     T('ui', 'Ekran düymələri', [ACT.ui.filter(u => u.scope === 'page').flatMap(u => words(u.say, `ui.${u.id}`).map(w => [u, w])), ['', ' aç']],
-      ([u, w], a) => ({ text: `${w}${u.find && a ? a : ''}`, expect: `ui:${u.id}`, does: u.reply })),
+      ([u, w], a) => ({ text: `${w}${u.find && a && !/\s(aç|open)$/.test(w) ? a : ''}`, expect: `ui:${u.id}`, does: u.reply })),
     T('info', 'Dərhal cavablar', [Object.entries(ACT.info).filter(([k]) => k !== 'count').flatMap(([k, l]) => words(l, `info.${k}`).map(w => [k, w]))],
       ([k, w]) => ({ text: w, expect: 'info', does: k })),
     T('count', 'Say sualları', [['neçə', 'neçə dənə', 'cəmi neçə', 'how many'], ['diaqram', 'qovluq', 'iş axışı', 'təsdiqlənmiş diaqram'], ['var', '', 'mövcuddur'], ['', ...G.slice(0, 12).map(g => `${g.no}-ci qovluqda `)]],
@@ -91,6 +91,7 @@ export function fits(got, s) {
   if (got === s.expect) return true;
   if (s.soft && got === 'ask') return true;                    // a name that fits two folders: asking is right
   if (s.expect.startsWith('ui:') && got.startsWith('ui:')) return true;
+  if (s.expect.startsWith('ui:') && got.startsWith('page:')) return true;   // "proseslər": the tab where it is on screen, the page elsewhere
   if (s.expect.startsWith('page:') && got.startsWith(s.expect)) return true;
   return false;
 }

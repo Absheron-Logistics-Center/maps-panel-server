@@ -33,21 +33,30 @@ function uiList(extras) {
   const list = [];
   for (const u of ACT.ui.filter(x => x.scope !== 'dialog')) {
     for (const s of [...u.say, ...((extras.ui || {})[u.id] || [])]) {
-      const ph = split(clean(s)).filter(w => !isFiller(w));
-      if (ph.length) list.push({ u, ph });
+      list.push({ u, ph: dropOpen(split(clean(s))) });
     }
   }
   uiCache = { key: extras, list };
   return list;
 }
+// both sides the same way: filler words out (unless nothing is left: "əvvəlki səhifə"), a last open word out
+// ("həll olunanları göstər" = "həll olunanları")
+const dropOpen = ws => (ws.length > 1 && openWords().includes(ws[ws.length - 1]) ? ws.slice(0, -1) : ws);
+function norm(ws) {
+  const kept = ws.filter(w => !isFiller(w));
+  const base = kept.length ? kept : ws;
+  return base.length > 1 && openWords().includes(base[base.length - 1]) ? base.slice(0, -1) : base;
+}
 const sameWord = (w, p) => w === p || (w.startsWith(p) && w.length - p.length <= 4) || (w[0] === p[0] && p.length > 3 && Math.abs(w.length - p.length) <= 1 && dist(w, p) <= 1);
 export function uiWords(text, extras = {}) {
   // "oxlar aç", "tam ekran aç": the open word after a button's name is allowed, as in the panel
-  const all = split(clean(text)).filter(w => !isFiller(w));
-  const ow = openWords();
-  const words = all.length > 1 && ow.includes(all[all.length - 1]) ? all.slice(0, -1) : all;
-  if (!words.length || words.length > 5) return null;
-  for (const { u, ph } of uiList(extras)) if (ph.length === words.length && ph.every((p, i) => sameWord(words[i], p))) return u;
+  // the text with filler words out, and as said (the button names stay whole: "geri get" is not "get")
+  const raw = split(clean(text));
+  const tries = [norm(raw), dropOpen(raw)];
+  for (const words of tries) {
+    if (!words.length || words.length > 5) continue;
+    for (const { u, ph } of uiList(extras)) if (ph.length === words.length && ph.every((p, i) => sameWord(words[i], p))) return u;
+  }
   return null;
 }
 
@@ -58,7 +67,7 @@ export function classify(text, env, extras = {}) {
   const u = uiWords(t, extras);
   const q = matchQuick(t, {});
   // a page button ("Proseslər" tab) is pressed only where it is on screen; on the list the page name wins
-  if (u && !(u.find && q)) return `ui:${u.id}`;
+  if (u && !(u.find && q?.kind === 'page')) return `ui:${u.id}`;
   if (matchInfo(t, { ...env, rawText: t })) return 'info';
   if (q) return q.kind === 'page' ? `page:${q.section}${q.hesabat ? '+h' : ''}` : `panel:${q.id}`;
   const a = matchAction(t, env);

@@ -146,12 +146,13 @@ export function matchQuick(text, { here = null } = {}) {
   const words = split(fold(p));
   if (words.length > 9) return null;
 
-  // the Gemini panel's own commands: the whole message is the command (+ filler)
+  // the Gemini panel's own commands: the whole message is the command (+ filler); the longest one said wins
+  // ("hey gemini bağla" is "Hey Gemini" off, not "gemini bağla")
   let panel = null;
   for (const c of PANEL_PH) {
     for (const ph of c.phrases) {
       const f = findPhrase(words, ph);
-      if (f && words.every((w, i) => f.used.includes(i) || isFiller(w)) && (!panel || f.cost < panel.cost)) panel = { c, cost: f.cost };
+      if (f && words.every((w, i) => f.used.includes(i) || isFiller(w)) && (!panel || f.used.length > panel.len || (f.used.length === panel.len && f.cost < panel.cost))) panel = { c, cost: f.cost, len: f.used.length };
     }
   }
 

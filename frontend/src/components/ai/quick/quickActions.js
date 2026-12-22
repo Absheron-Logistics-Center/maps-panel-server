@@ -33,7 +33,8 @@ function isW(w, stem, how = 'word') {
   }
   return wordIs(w, stem);
 }
-const HOW = { verb: 'verb', mark: 'strict', order: 'strict', helper: 'strict', close: 'verb' };
+// formats exactly ("visit" is not "visio"); statuses like verbs ("dön" is not "done")
+const HOW = { verb: 'verb', mark: 'strict', order: 'strict', helper: 'strict', close: 'verb', format: 'strict' };
 let cache = { key: null };
 function lists() {
   const ex = quickExtras();
@@ -155,7 +156,7 @@ function annotate(toks, L) {
     for (const [cat, key, phs] of cats) {
       for (const ph of phs) {
         // "arxiv" only as itself ("açıver" is not "arxiv")
-        if (!phraseAt(list, i, ph, cat === 'noun' && key === 'archiveView' ? 'strict' : HOW[cat] || 'word')) continue;
+        if (!phraseAt(list, i, ph, cat === 'noun' && key === 'archiveView' ? 'strict' : cat.startsWith('status:') ? 'verb' : HOW[cat] || 'word')) continue;
         for (let k = 0; k < ph.length; k++) {
           const tk = list[i + k];
           const stem = ph[k];
@@ -190,10 +191,13 @@ function numberRefs(toks, L) {
     const n = toks[j] && objNoun(toks[j]);
     if (n) { ref.kind = n.key; ref.case = n.case; ref.idxs.push(j); j++; }
     else if (toks[i - 1] && objNoun(toks[i - 1]) && !toks[i - 1].used) { ref.kind = objNoun(toks[i - 1]).key; ref.idxs.push(i - 1); toks[i - 1].used = true; }
-    if (toks[j] && role(toks[j], 'mark', 'inside')) { ref.inside = true; ref.idxs.push(j); }
+    // "2-nin içinə": the place word after a number names that number; English "into 2" names the number after it
+    if (toks[j] && role(toks[j], 'mark', 'inside') && !/^(into|in|inside|within|under)$/.test(toks[j].w)) { ref.inside = true; ref.idxs.push(j); }
     if (toks[j] && role(toks[j], 'order', 'after')) ref.after = true;
     if (toks[j] && role(toks[j], 'order', 'before')) ref.before = true;
-    if (i > 0 && role(toks[i - 1], 'mark', 'inside')) ref.inside = true;     // "into 5", "in folder 3"
+    // "into 5", "in folder 2" (not "2-nin içinə 3-ü")
+    const pm = i > 0 && role(toks[i - 1], 'mark', 'inside') ? i - 1 : (i > 1 && objNoun(toks[i - 1]) && role(toks[i - 2], 'mark', 'inside') ? i - 2 : -1);
+    if (pm >= 0 && !toks[pm].used) { ref.inside = true; ref.idxs.push(pm); }
     ref.idxs.forEach(x => { toks[x].used = true; });
     refs.push(ref);
   });
@@ -206,6 +210,8 @@ function nameBefore(toks, k, stopNouns = true) {
   for (let j = k - 1; j >= 0; j--) {
     const t = toks[j];
     if (t.inName) { got.unshift(j); continue; }
+    // "və" / "and" inside a name ("Təmir və bərpa", said as "Təmir və qovluğu")
+    if (t.roles.length && t.roles.every(r => r.cat === 'mark' && r.key === 'to') && !t.used) { got.unshift(j); continue; }
     if (t.used || structural(t) || t.quoted || (stopNouns && objNoun(t))) break;
     got.unshift(j);
   }
@@ -276,7 +282,7 @@ export function matchAction(text, env = {}) {
   const view0 = ['list', 'diagram', 'hesabat'].includes(env.ctx?.view) ? env.ctx.view : null;
   const V = new Set(toks.flatMap(t => t.roles.filter(r => r.cat === 'verb').map(r => r.key)));
   // the page words for "open / go" ("keç", "gedək", "зайти") open a folder or diagram too, when no other verb was said
-  if (!V.size && toks.some(t => !t.num && !t.quoted && openWords().some(w => w.length > 1 && (t.w === w || (w.length > 3 && wordIs(t.w, w)))))) V.add('open');
+  if ((!V.size || [...V].every(k => k === 'restore')) && toks.some(t => !t.num && !t.quoted && openWords().some(w => w.length > 1 && (t.w === w || (w.length > 3 && wordIs(t.w, w)))))) V.add('open');
   if (!V.size && !toks.some(t => t.roles.some(r => r.cat.startsWith('status:') || r.cat === 'order')) && !has('noun', 'text') && !(view0 === 'hesabat' && toks.some(t => /^(statusuz|temizle)/.test(t.w)))) return null;
 
   // log out (anywhere a page runs actions)
@@ -314,6 +320,13 @@ function collectionIntent(toks, L, M, V, has, text, env) {
     refs = refs.filter(r => !inName.has(r.i));
     inName.forEach(j => { toks[j].used = false; toks[j].inName = true; delete toks[j].case; });
   }
+  // "Arxiv 2025 folderini aç": a big number that is no folder / diagram number on the page is part of a name (a year)
+  refs = refs.filter(r => {
+    if (!/^\d{3,}$/.test(r.no) || M.containers.some(c => c.no === r.no) || M.items.some(i => i.no === r.no)) return true;
+    r.idxs.forEach(j => { toks[j].used = false; });
+    toks[r.i].inName = true;
+    return false;
+  });
   // 1.9.28: diagrams / files are numbered inside their folder: "birinci qovluqdakı 4-cü iş axışı" = 1.4, and
   // "4-cü iş axışını aç" right after "1-ci qovluğu aç" = 1.4 (env.lastGroup)
   {
@@ -364,6 +377,13 @@ function collectionIntent(toks, L, M, V, has, text, env) {
   const bothAsk = r => info(`${r.no} həm qovluq, həm ${itemWord}dır: "${r.no} qovluğunu …" və ya "${r.no} ${itemWord}ını …" deyin.`);
 
   // the targets: number refs first, then names before nouns
+  // a status word inside a name before its noun ("Manevra və planlama ofisi qovluğunu aç") is part of the name
+  if (!refs.length) {
+    const sAt = toks.findIndex(tk => tk.roles.some(r => r.cat.startsWith('status:')));
+    const nAt = toks.findIndex((tk, k) => k > sAt && objNoun(tk));
+    if (sAt >= 0 && nAt > sAt && toks.slice(sAt, nAt).every(tk => !tk.num && !tk.roles.some(r => r.cat === 'verb' || r.cat === 'helper')))
+      toks.slice(sAt, nAt).forEach(tk => { tk.roles = tk.roles.filter(r => !r.cat.startsWith('status:')); });
+  }
   const nounRefs = [];
   toks.forEach((t, k) => {
     const n = objNoun(t);
@@ -454,7 +474,8 @@ function collectionIntent(toks, L, M, V, has, text, env) {
   if (isList && fmtEarly && V.has('export')) return exportIt(fmtEarly);
 
   /* 4. move / reorder: "4.1-i 3-cü qrupa at", "3-ü 5-in içinə köçür", "3-ü 4-dən sonra qoy", "3-ü yuxarı qaldır", "3-ü başa" */
-  const orderWord = ['first', 'last', 'up', 'down', 'after', 'before'].find(ord);
+  // "yuxarı / aşağı / başa" move something only when a number was said ("… open up" is opening)
+  const orderWord = refs.length ? ['first', 'last', 'up', 'down', 'after', 'before'].find(ord) : null;
   // "götür at", "aradan qaldır": a delete word with no place to go is deleting, not moving
   const hasPlace = refs.some(r => r.inside || ['dat', 'loc', 'abl'].includes(r.case)) || nounRefs.some(n => n.inside || ['dat', 'loc'].includes(n.case)) || anyRole(toks, 'mark', 'top') >= 0;
   const deleting = (V.has('delete') || V.has('archive')) && !hasPlace;

@@ -293,7 +293,7 @@ export const ACT = {
   },
   // "içinə / içində / altına", "ən üstə", "arasında", "dən … ə", "adlı"
   marks: {
-    inside: ['içinə', 'içində', 'içərisinə', 'içərisində', 'daxilinə', 'daxilində', 'altına', 'altında', 'alt', 'inside', 'into', 'in', 'under', 'within', 'внутри', 'в'],
+    inside: ['içinə', 'içində', 'içərisinə', 'içərisində', 'daxilinə', 'daxilində', 'altına', 'altında', 'alt', 'inside', 'into', 'in', 'under', 'within', 'внутри'],
     top: ['ən üst', 'ən üstə', 'yuxarı səviyyə', 'üst səviyyə', 'kök', 'ana səviyyə', 'top level', 'root', 'top', 'наверх'],
     named: ['adlı', 'adında', 'adlanan', 'deyilən', 'named', 'called', 'titled', 'под названием', 'с именем'],
     number: ['nömrəli', 'nömrə', 'saylı', 'sayılı', 'number', 'no', 'nr', 'номер', 'nomreli', 'nomreli'],
