@@ -1,5 +1,14 @@
 import { useEffect, useState } from 'react';
-import LogoSvg from '../header-logo.svg';
+import LogoLight from '../header-logo.svg';
+// dark look: the same logo with light lettering (theme/theme.js)
+import LogoDark from '../header-logo-dark.svg';
+import { shownTheme, subscribe } from '../theme/theme.js';
+
+export function useLogo() {
+  const [t, setT] = useState(shownTheme());
+  useEffect(() => subscribe(s => setT(s.theme)), []);
+  return t === 'dark' ? LogoDark : LogoLight;
+}
 
 export function LogoMark({ size = 44 }) {
   return (
@@ -8,6 +17,7 @@ export function LogoMark({ size = 44 }) {
 }
 
 export function LogoFull({ size = 'normal' }) {
+  const LogoSvg = useLogo();
   return (
     <div className="logo-row">
       <img 
@@ -24,6 +34,7 @@ export function LogoFull({ size = 'normal' }) {
  * (shown once less than half of the big logo is still visible below the bar).
  */
 export function DockLogo({ onDock } = {}) {
+  const LogoSvg = useLogo();
   const [on, setOn] = useState(false);
   useEffect(() => { if (onDock) onDock(on); }, [on, onDock]);
   useEffect(() => {

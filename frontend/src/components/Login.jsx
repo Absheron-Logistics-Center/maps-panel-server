@@ -1,12 +1,12 @@
 import { useState, useEffect } from 'react';
 import feel from '../feel/feel.js';
-import { LogoMark } from './Logo.jsx';
+import { LogoMark, useLogo } from './Logo.jsx';
 import { api, setToken } from '../api/client.js';
 import { Loader2 } from './icons.jsx';
 import BgLogin from '../assets/welcome/login.png';
-import Logo from '../assets/welcome/header-logo.svg';
 
 export default function Login({ onLogin }) {
+  const logo = useLogo();
 
   const [username, setUsername] = useState('');
 
@@ -84,7 +84,7 @@ export default function Login({ onLogin }) {
         onSubmit={submit}
       >
 
-     <img src={Logo}  />
+     <img src={logo}  />
 
         <h1>
           ABŞERON LOGİSTİKA MƏRKƏZİ

@@ -44,6 +44,12 @@ export function AiProvider({ enabled, children }) {
   }, []);
   const bump = useCallback(() => setRev(r => r + 1), []);
   const toggle = useCallback(() => setOpen(o => !o), []);
+  // 1.9.35: others can ask for the panel to open (the comments list, to show a comment on a chat message)
+  useEffect(() => {
+    const show = () => setOpen(true);
+    window.addEventListener('mp-ai-show', show);
+    return () => window.removeEventListener('mp-ai-show', show);
+  }, []);
 
   const value = useMemo(() => ({ open, setOpen, toggle, busy, register, unregister, bump, features }), [open, toggle, busy, register, unregister, bump, features]);
 

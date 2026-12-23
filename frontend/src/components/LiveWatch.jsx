@@ -6,7 +6,9 @@
 // watches at once and silently. Transport: backend/routes/presence.js (/watch, /rr).
 import { useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
-import { X, Loader2, MonitorPlay, UserX } from 'lucide-react';
+import { X, MonitorPlay, UserX } from 'lucide-react';
+// 1.9.36: the app's own loader in place of the spinning circle
+import Loader2 from './loader/MpLoader.jsx';
 import { getToken } from '../api/client.js';
 import 'rrweb/dist/style.css';
 

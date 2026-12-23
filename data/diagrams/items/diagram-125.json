@@ -1,6 +1,6 @@
 {
   "id": 125,
-  "title": "YIĞIM VƏ KONSOLİDASİYA ƏMƏLİYYATLARININ TƏŞKİLİ",
+  "title": "Yiğim və konsolidasiya əməliyyatlarinin təşkili",
   "subtitle": "ALM-İMS-BD-002",
   "width": 5540,
   "height": 900,
@@ -261,7 +261,7 @@
     },
     {
       "id": "10.2",
-      "type": "rect",
+      "type": "subprocess",
       "style": "stroke",
       "x": 2820,
       "y": 210,
@@ -277,7 +277,7 @@
     },
     {
       "id": "10.3",
-      "type": "rect",
+      "type": "subprocess",
       "style": "stroke",
       "x": 2820,
       "y": 340,
@@ -369,7 +369,7 @@
       "to": "8.2",
       "s": "right",
       "e": "left",
-      "dashed": false,
+      "dashed": true,
       "via": [
         {
           "x": 2368,
@@ -387,7 +387,7 @@
       "to": "8.6",
       "s": "right",
       "e": "bottom",
-      "dashed": false,
+      "dashed": true,
       "via": [
         {
           "x": 3688,
@@ -456,7 +456,8 @@
       "from": "8.4",
       "to": "8.5",
       "s": "bottom",
-      "e": "top"
+      "e": "top",
+      "dashed": true
     },
     {
       "from": 5,
@@ -468,25 +469,29 @@
       "from": "8.2",
       "to": "8.3",
       "s": "bottom",
-      "e": "top"
+      "e": "top",
+      "dashed": true
     },
     {
       "from": "8.3",
       "to": "8.4",
       "s": "right",
-      "e": "left"
+      "e": "left",
+      "dashed": true
     },
     {
       "from": "10.2",
       "to": "10.3",
       "s": "bottom",
-      "e": "top"
+      "e": "top",
+      "dashed": true
     },
     {
       "from": "10.1",
       "to": "10.2",
       "s": "right",
-      "e": "left"
+      "e": "left",
+      "dashed": true
     },
     {
       "from": 9,
@@ -506,7 +511,8 @@
       "to": 9,
       "s": "top",
       "e": "top",
-      "label": "Xeyr"
+      "label": "Xeyr",
+      "dashed": true
     }
   ]
 }

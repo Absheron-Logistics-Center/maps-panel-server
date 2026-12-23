@@ -5,6 +5,7 @@
 
 import { getFile, getBinary } from '../store.js';
 import { dataDir, homePath, hesabatPath, diagramPath } from '../paths.js';
+import { homeWithoutHidden, askerIsDev } from '../devOnly.js';
 import { sees } from '../../routes/comments.js';
 import { fileText } from './fileText.js';
 
@@ -41,7 +42,9 @@ async function json(p, fallback) {
 
 /** { groups, items } of a section (live only). diagrams: items = processes */
 export async function sectionList(kind) {
-  const idx = await json(homePath(kind), {});
+  // 1.9.43: the developer's test folders are read only when the developer is the one asking
+  const raw = await json(homePath(kind), {});
+  const idx = askerIsDev() ? raw : homeWithoutHidden(raw, kind === 'diagrams' ? 'processes' : 'pdfs');
   const items = kind === 'diagrams' ? (idx.processes || []) : (idx.pdfs || []);
   return { groups: Array.isArray(idx.groups) ? idx.groups : [], items: Array.isArray(items) ? items : [] };
 }

@@ -1,5 +1,7 @@
 import { useState } from 'react';
-import { Pencil, Eye, Save, Check, Loader2, LogOut } from 'lucide-react';
+import { Pencil, Eye, Save, Check, LogOut } from 'lucide-react';
+// 1.9.36: the app's own loader in place of the spinning circle
+import Loader2 from './loader/MpLoader.jsx';
 import { useLabels } from '../labels/LabelsContext.jsx';
 
 // The editor_2 navbar. It floats over the real app (which is the same UI admin

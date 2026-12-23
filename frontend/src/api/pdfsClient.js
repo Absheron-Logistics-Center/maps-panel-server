@@ -61,7 +61,7 @@ export const pdfsApi = {
   // Returns { groups, pdfs }
   list: () => jsonRequest('GET', '/api/pdfs'),
 
-  createGroup: (name, parentId) => jsonRequest('POST', '/api/pdfs/group', { name, parentId: parentId ?? null }),
+  createGroup: (name, parentId, devOnly = false) => jsonRequest('POST', '/api/pdfs/group', { name, parentId: parentId ?? null, ...(devOnly ? { devOnly: true } : {}) }),
   renameGroup: (gid, name) => jsonRequest('PUT', `/api/pdfs/group/${gid}`, { name }),
   moveGroup: (gid, parentId) => jsonRequest('PUT', `/api/pdfs/group/${gid}`, { parentId }),
   deleteGroup: (gid) => jsonRequest('DELETE', `/api/pdfs/group/${gid}`),

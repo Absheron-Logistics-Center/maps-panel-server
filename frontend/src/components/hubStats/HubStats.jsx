@@ -14,8 +14,9 @@ import { PROCESS_STATUS_META, PROCESS_STATUS_ORDER, DOC_STATUS_META, DOC_STATUS_
 import { canList } from '../../access.js';
 import { useLabels } from '../../labels/LabelsContext.jsx';
 import './hubStats.css';
+import { MpLoader } from '../loader/MpLoader.jsx';
 
-const SECTIONS = [
+export const SECTIONS = [
   { kind: 'diagrams', titleKey: 'hub_diagrams_title', title: 'İş Axışları', items: 'İş axışları', load: () => api.listProcesses(), list: r => r.processes, meta: PROCESS_STATUS_META, order: PROCESS_STATUS_ORDER },
   { kind: 'pdfs', titleKey: 'hub_pdf_title', title: 'Normativ Sənədlər', items: 'Sənəd sayı', load: () => pdfsApi.list(), list: r => r.pdfs, meta: DOC_STATUS_META, order: DOC_STATUS_ORDER },
   { kind: 'templates', titleKey: 'hub_tmpl_title', title: 'Şablonlar', items: 'Şablon sayı', load: () => templatesApi.list(), list: r => r.pdfs || r.templates, meta: DOC_STATUS_META, order: DOC_STATUS_ORDER },
@@ -31,7 +32,7 @@ const shownSections = (current) => {
   return mine.length ? mine : SECTIONS;
 };
 
-async function loadSections(list) {
+export async function loadSections(list) {
   const out = {};
   await Promise.all(list.filter(s => canList(s.kind)).map(async (s) => {
     const c = cache[s.kind];
@@ -88,7 +89,7 @@ export default function HubStats({ current }) {
     <div className="hub-stats">
       {open && (
         <div className="hs-text" role="tooltip">
-          {!blocks.length && <div className="hs-line">Yüklənir…</div>}
+          {!blocks.length && <div className="hs-line"><MpLoader size={13} label="Yüklənir…" /></div>}
           {blocks.map((b, bi) => (
             <div key={bi} className="hs-block">
               <div className="hs-title"><Mono text={`${b.title}:`} /></div>

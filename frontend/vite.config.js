@@ -3,6 +3,7 @@ import react from '@vitejs/plugin-react';
 import fs from 'fs';
 import path from 'path';
 import autoLabels from './build/autoLabels.js';
+import darkCss from './build/darkCss.js';
 
 // The version this interface was built from (../version.json). The server
 // keeps every installed interface and each user switches when they want, so
@@ -32,7 +33,9 @@ export default defineConfig(({ mode }) => {
     plugins: [
       // every fixed word on screen can be renamed by the Mətn redaktoru (see build/autoLabels.js)
       react({ babel: { plugins: [autoLabels({ importFrom: '/src/labels/AutoLabel.jsx' })] } }),
-      uiVersionFile(v)
+      uiVersionFile(v),
+      // the dark look: every fixed light colour in the app's CSS gets a dark twin (build/darkCss.js)
+      darkCss()
     ],
     server: {
       port: 5173,

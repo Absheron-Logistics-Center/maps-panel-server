@@ -1,0 +1,89 @@
+/* diagramTitle.css (1.9.42): the diagram page's title box and its list, design A of 23.12.2026.
+   Geri is its own 30px box; the title box holds folder › number badge + name and opens the list. */
+.topbar .dsw-back { width: 30px; height: 30px; padding: 0; justify-content: center; border-radius: 5px; border: 1px solid var(--border); background: var(--surface); }
+.topbar .dsw-back:hover { border-color: var(--primary); color: var(--primary); }
+
+.dsw-title-btn {
+  height: 30px; box-sizing: border-box; display: inline-flex; align-items: center; gap: 7px; max-width: min(52vw, 640px);
+  padding: 0 8px 0 9px; border: 1px solid var(--border); border-radius: 5px; background: var(--surface);
+  color: var(--text-primary); font-size: 13px; min-width: 0;
+  transition: border-color .15s var(--ease), background .15s var(--ease);
+}
+button.dsw-title-btn:hover, .dsw-title-btn.open { border-color: var(--primary); background: var(--surface-soft); }
+.dsw-title-btn.static { cursor: default; }
+.dsw-crumb { display: inline-flex; align-items: center; gap: 5px; color: var(--text-muted); font-weight: 600; font-size: 12.5px; min-width: 0; max-width: 34%; flex: 0 1 auto; }
+.dsw-crumb span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.dsw-crumb svg { flex: none; }
+.dsw-sep { flex: none; color: var(--text-muted); }
+.dsw-badge {
+  flex: none; min-width: 26px; height: 20px; padding: 0 5px; border-radius: 4px; display: inline-flex; align-items: center; justify-content: center;
+  background: var(--primary); color: var(--text-on-primary); font-size: 11.5px; font-weight: 700; font-family: var(--font-num); font-synthesis: none;
+}
+.dsw-name { font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; flex: 1 1 auto; }
+.dsw-caret { flex: none; color: var(--text-muted); transition: transform .2s var(--ease); }
+.dsw-title-btn.open .dsw-caret { transform: rotate(180deg); color: var(--primary); }
+
+/* the list */
+.dsw-a .dsw-pop { border-radius: 8px; border: 1px solid var(--border); background: var(--surface); box-shadow: var(--sh-lg); width: 400px; padding: 0; }
+/* 1.9.48: the search like the list page's (hub bar): roomier, icon inside, soft ring when focused */
+.dsw-a .dsw-search {
+  flex: none; margin: 10px 10px 8px; padding: 0 10px; height: 30px; box-sizing: border-box; gap: 7px;
+  border: 1px solid var(--border); border-radius: 5px; background: var(--surface); color: var(--text-muted);
+  transition: border-color .15s var(--ease), box-shadow .15s var(--ease);
+}
+.dsw-a .dsw-search:focus-within { border-color: var(--primary); box-shadow: var(--ring); color: var(--primary); }
+.dsw-a .dsw-search input { font-size: 12.5px; height: 100%; }
+.dsw-a .dsw-count { border-radius: 4px; font-family: var(--font-num); font-synthesis: none; padding: 1px 6px; font-size: 10.5px; background: var(--primary-soft); color: var(--primary-dark); }
+.dsw-a .dsw-list { padding: 0; gap: 0; border-top: 1px solid var(--border); }
+.dsw-a .dsw-item {
+  display: flex; align-items: center; gap: 9px; padding: 8px 12px; border-radius: 0; text-align: left;
+  border-bottom: 1px solid var(--border-soft); background: transparent; color: var(--text-primary);
+}
+.dsw-a .dsw-item:last-child { border-bottom: 0; }
+.dsw-a .dsw-item:hover { background: var(--bg-soft); }
+.dsw-a .dsw-item.current { background: var(--primary-soft); box-shadow: inset 3px 0 0 var(--primary); }
+.dsw-a .dsw-no { min-width: 30px; height: 20px; padding: 0 5px; border-radius: 4px; display: inline-flex; align-items: center; justify-content: center; font-size: 11.5px; font-family: var(--font-num); font-synthesis: none; background: var(--primary-soft); color: var(--primary-dark); }
+.dsw-a .dsw-item.current .dsw-no { background: var(--primary); color: var(--text-on-primary); }
+.dsw-a .dsw-t { flex: 1; min-width: 0; font-size: 13px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.dsw-a .dsw-st { flex: none; padding: 2px 7px; border-radius: 4px; background: var(--bg-soft); font-weight: 600; white-space: nowrap; }
+
+/* the four report pages (SheetsPage): Geri box, title box, and the action buttons as 30px boxes */
+.topbar .hs-back {
+  height: 30px; padding: 0 10px 0 7px; gap: 4px; border-radius: 5px; border: 1px solid var(--border); background: var(--surface);
+  font-size: 12.5px; font-weight: 600;
+}
+.topbar .hs-back:hover { border-color: var(--primary); color: var(--primary); }
+.topbar .dsw-title-btn.hs-top-title { margin-left: 0; font-size: 13px; }
+.topbar .hs-top-actions .hs-btn { height: 30px; padding: 0 10px; border-radius: 5px; font-size: 12.5px; gap: 6px; }
+.topbar .hs-top-actions .hs-btn svg { width: 15px; height: 15px; }
+.topbar .hs-top-actions .hs-btn:hover:not(:disabled) { border-color: var(--primary); background: var(--surface-soft); color: var(--primary); }
+.topbar .hs-top-actions .hs-btn.primary:hover:not(:disabled) { background: var(--primary-hover); color: var(--text-on-primary); }
+.topbar .hs-top-actions .hs-btn.danger:hover:not(:disabled) { border-color: var(--danger); background: var(--danger-soft); color: var(--danger); }
+
+/* 1.9.45: two halves in one box: folder name (opens the folders) | number + name (opens the diagrams) */
+.dsw-title-btn.dsw-two { padding: 0 3px; gap: 0; }
+.dsw-part {
+  height: 24px; display: inline-flex; align-items: center; gap: 7px; padding: 0 6px; border-radius: 3px;
+  background: transparent; color: inherit; min-width: 0; font: inherit;
+}
+.dsw-part:hover, .dsw-part.on { background: var(--bg-soft); }
+.dsw-part-folder { flex: 0 1 auto; max-width: 36%; }
+.dsw-part-folder .dsw-crumb { max-width: 100%; }
+.dsw-part-folder:hover .dsw-crumb, .dsw-part-folder.on .dsw-crumb { color: var(--primary); }
+.dsw-part-item { flex: 1 1 auto; }
+.dsw-two .dsw-sep { margin: 0 1px; }
+.dsw-part-item.on .dsw-caret { transform: rotate(180deg); color: var(--primary); }
+.dsw-title-btn.dsw-two:hover { border-color: var(--border); background: var(--surface); }
+.dsw-title-btn.dsw-two.open { border-color: var(--primary); }
+
+/* the folder list */
+.dsw-a .dsw-folder-row .dsw-fico { flex: none; color: var(--text-muted); }
+.dsw-a .dsw-fcount { flex: none; font-size: 11.5px; color: var(--text-muted); font-family: var(--font-num); }
+.dsw-a .dsw-fgo { flex: none; color: var(--text-muted); }
+.dsw-a .dsw-folder-row:hover .dsw-fgo { color: var(--primary); }
+.dsw-a .dsw-back-row {
+  width: 100%; display: flex; align-items: center; gap: 6px; padding: 8px 12px 0; background: transparent;
+  color: var(--text-muted); font-size: 12px; font-weight: 600; text-align: left;
+}
+.dsw-a .dsw-back-row:hover > span, .dsw-a .dsw-back-row:hover > svg { color: var(--primary); }
+.dsw-a .dsw-back-row b { margin-left: auto; display: inline-flex; align-items: center; gap: 6px; color: var(--text-primary); min-width: 0; max-width: 70%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }

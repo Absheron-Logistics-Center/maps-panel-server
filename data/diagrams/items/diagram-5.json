@@ -15,24 +15,24 @@
       "id": "lane-1784710770348",
       "label": "Billing",
       "y": 180,
-      "h": 280
+      "h": 300
     },
     {
       "id": "lane-1784710783628",
       "label": "Dağıtım",
-      "y": 460,
-      "h": 220
+      "y": 480,
+      "h": 180
     },
     {
       "id": "lane-1784710799203",
       "label": "WMS",
-      "y": 680,
+      "y": 660,
       "h": 160
     },
     {
       "id": "lane-1784710814652",
       "label": "ANBAR",
-      "y": 840,
+      "y": 820,
       "h": 160
     }
   ],
@@ -44,8 +44,8 @@
       "x": 100,
       "y": 50,
       "laneId": "lane-1784710757899",
-      "w": 250,
-      "h": 90,
+      "w": 280,
+      "h": 110,
       "text": "Müştəridən gözlənilən mal çıxışı sifarişinin qəbulu\n \n",
       "info": {
         "general": [
@@ -60,8 +60,8 @@
       "x": 500,
       "y": 50,
       "laneId": "lane-1784710757899",
-      "w": 330,
-      "h": 100,
+      "w": 420,
+      "h": 110,
       "text": "Sifarişin sistemə operator tərəfindən daxil edilməsi və sifarişin gözləmə rejimində saxlanılması ( Təyinat ünvanı qeyd etməklə) və TMS-dən maşın nömrəsinin alınması",
       "info": {
         "general": [
@@ -73,11 +73,11 @@
       "id": "2.1",
       "type": "subprocess",
       "style": "stroke",
-      "x": 120,
-      "y": 210,
+      "x": 80,
+      "y": 240,
       "laneId": "lane-1784710770348",
-      "w": 210,
-      "h": 70,
+      "w": 290,
+      "h": 90,
       "text": "Mal çıxışı xidmətinin sistemə yazılması",
       "info": {
         "general": [
@@ -90,7 +90,7 @@
       "type": "subprocess",
       "style": "stroke",
       "x": 80,
-      "y": 340,
+      "y": 360,
       "laneId": "lane-1784710770348",
       "w": 290,
       "h": 100,
@@ -105,11 +105,11 @@
       "id": " 3",
       "type": "rect",
       "style": "solid",
-      "x": 105,
-      "y": 560,
+      "x": 80,
+      "y": 530,
       "laneId": "lane-1784710783628",
-      "w": 240,
-      "h": 100,
+      "w": 300,
+      "h": 90,
       "text": "TMS sistemdə Dispetcherin istiqamətə görə maşın planlanması aparılması",
       "info": {
         "general": [
@@ -124,8 +124,8 @@
       "x": 600,
       "y": 350,
       "laneId": "lane-1784710770348",
-      "w": 210,
-      "h": 90,
+      "w": 270,
+      "h": 100,
       "text": "Daşınma xidmətinin hesablanıb sistemə yazılması",
       "info": {
         "general": [
@@ -138,11 +138,11 @@
       "type": "rect",
       "style": "solid",
       "x": 590,
-      "y": 570,
+      "y": 530,
       "laneId": "lane-1784710783628",
-      "w": 230,
-      "h": 80,
-      "text": "Nəqliyyat vasitəsinin təyini\n \n",
+      "w": 300,
+      "h": 100,
+      "text": "Nəqliyyat vasitəsinin təyini",
       "info": {
         "general": [
           ""
@@ -153,11 +153,11 @@
       "id": " 5",
       "type": "rect",
       "style": "solid",
-      "x": 100,
-      "y": 720,
+      "x": 580,
+      "y": 690,
       "laneId": "lane-1784710799203",
-      "w": 230,
-      "h": 80,
+      "w": 310,
+      "h": 90,
       "text": "Mal çıxışı ilə bağlı sifarişin inteqrasiyası (UDPAS - TMS – WMS)",
       "info": {
         "general": [
@@ -169,10 +169,10 @@
       "id": " 7",
       "type": "rect",
       "style": "solid",
-      "x": 95,
-      "y": 868,
+      "x": 1010,
+      "y": 850,
       "laneId": "lane-1784710814652",
-      "w": 200,
+      "w": 300,
       "h": 80,
       "text": "TSD də olan sifarişin yığılması\n \n",
       "info": {
@@ -185,11 +185,11 @@
       "id": " 6",
       "type": "rect",
       "style": "solid",
-      "x": 580,
-      "y": 705,
+      "x": 1010,
+      "y": 695,
       "laneId": "lane-1784710799203",
-      "w": 250,
-      "h": 110,
+      "w": 300,
+      "h": 100,
       "text": "Mal çıxışının stoka uyğunlaşdırılıb Əl terminalına ( TSD) istiqamət və maşın ardıcıllığı ilə ötürülməsi",
       "info": {
         "general": [
@@ -201,11 +201,11 @@
       "id": " 8",
       "type": "rect",
       "style": "solid",
-      "x": 450,
-      "y": 853,
+      "x": 1390,
+      "y": 840,
       "laneId": "lane-1784710814652",
-      "w": 260,
-      "h": 110,
+      "w": 380,
+      "h": 90,
       "text": "Yük operatorları tərəfindən yığılmış sifarişin paletləşdirilib toplama məntəqəsinə yerləşdirilməsi",
       "info": {
         "general": [
@@ -217,7 +217,7 @@
       "id": 11,
       "type": "rect",
       "style": "solid",
-      "x": 1180,
+      "x": 2260,
       "y": 530,
       "laneId": "lane-1784710783628",
       "w": 380,
@@ -233,11 +233,11 @@
       "id": " 9",
       "type": "rect",
       "style": "solid",
-      "x": 865,
-      "y": 858,
+      "x": 1830,
+      "y": 840,
       "laneId": "lane-1784710814652",
-      "w": 220,
-      "h": 100,
+      "w": 350,
+      "h": 90,
       "text": "Anbardar tərəfindən yığılmış sifarişlərin qaimə vasitəsiylə yoxlanılması",
       "info": {
         "general": [
@@ -249,7 +249,7 @@
       "id": 12,
       "type": "rect",
       "style": "solid",
-      "x": 1630,
+      "x": 2710,
       "y": 530,
       "laneId": "lane-1784710783628",
       "w": 330,
@@ -265,11 +265,11 @@
       "id": 13,
       "type": "rect",
       "style": "solid",
-      "x": 1920,
-      "y": 715,
+      "x": 3050,
+      "y": 705,
       "laneId": "lane-1784710799203",
       "w": 310,
-      "h": 100,
+      "h": 80,
       "text": "Scan edilmiş sifariş və təhvil-təslim sənədlərinin yoxlanılması və əsas müştəriyə göndərilməsi",
       "info": {
         "general": [
@@ -281,10 +281,10 @@
       "id": 14,
       "type": "pill",
       "style": "solid",
-      "x": 1955,
-      "y": 280,
+      "x": 3065,
+      "y": 260,
       "laneId": "lane-1784710770348",
-      "w": 240,
+      "w": 280,
       "h": 90,
       "text": "Müştərilər üzrə üzləşmələrin aparılması",
       "info": {
@@ -297,10 +297,10 @@
       "id": " 10",
       "type": "rect",
       "style": "solid",
-      "x": 1180,
-      "y": 858,
+      "x": 2240,
+      "y": 830,
       "laneId": "lane-1784710814652",
-      "w": 390,
+      "w": 410,
       "h": 100,
       "text": "Təhkim olunan maşına ekspeditor iştirakı ilə sifarişin ünvan ardıcıllığı ilə\nyüklənməsi və təyinat ünvanlarına görə təhvil-təslim sənədlərinin ekspeditora verilməsi\n",
       "info": {
@@ -375,40 +375,11 @@
       "e": "left"
     },
     {
-      "from": " 6",
-      "to": " 7",
-      "s": "bottom",
-      "e": "top"
-    },
-    {
       "from": "2.1",
       "to": "2.2",
       "s": "bottom",
       "e": "top",
       "dashed": true
-    },
-    {
-      "from": " 4",
-      "to": " 5",
-      "s": "bottom",
-      "e": "top",
-      "via": [
-        {
-          "x": 705,
-          "y": 672
-        },
-        {
-          "x": 215,
-          "y": 672
-        }
-      ],
-      "viaHand": true
-    },
-    {
-      "from": " 10",
-      "to": 11,
-      "s": "top",
-      "e": "bottom"
     },
     {
       "from": 12,
@@ -419,6 +390,24 @@
     {
       "from": 13,
       "to": 14,
+      "s": "top",
+      "e": "bottom"
+    },
+    {
+      "from": " 4",
+      "to": " 5",
+      "s": "bottom",
+      "e": "top"
+    },
+    {
+      "from": " 6",
+      "to": " 7",
+      "s": "bottom",
+      "e": "top"
+    },
+    {
+      "from": " 10",
+      "to": 11,
       "s": "top",
       "e": "bottom"
     }

@@ -1,0 +1,44 @@
+/* folderPicker.css (1.9.44): the folder button on each section row and the folder list under it */
+.fp-btn {
+  height: 28px; display: inline-flex; align-items: center; gap: 5px; padding: 0 8px; border-radius: 5px;
+  border: 1px solid var(--border); background: var(--surface); color: var(--text-secondary);
+  font-size: 12px; font-weight: 600; white-space: nowrap;
+}
+.fp-btn:hover:not(:disabled), .fp-btn.open { border-color: var(--primary); color: var(--primary); }
+.fp-btn.limited { background: var(--primary-soft); color: var(--primary-dark); border-color: var(--primary-light); }
+.fp-btn:disabled { opacity: .45; cursor: default; }
+
+.fp-list { background: var(--bg-soft); border-top: 1px solid var(--border-soft); padding: 4px 0 6px; max-height: 260px; overflow-y: auto; }
+.fp-row { display: flex; align-items: center; gap: 8px; padding: 5px 12px; cursor: pointer; font-size: 12.5px; color: var(--text-primary); }
+.fp-row:hover { background: var(--surface-soft); }
+.fp-row input { position: absolute; opacity: 0; pointer-events: none; width: 0; height: 0; }
+.fp-row.via { cursor: default; color: var(--text-muted); }
+.fp-box {
+  width: 15px; height: 15px; flex: none; border-radius: 4px; border: 1.5px solid var(--text-muted);
+  display: grid; place-items: center; color: var(--text-on-primary); box-sizing: border-box;
+}
+.fp-row input:checked + .fp-box { background: var(--primary); border-color: var(--primary); }
+.fp-row.via .fp-box { background: var(--primary-light); border-color: var(--primary-light); }
+.fp-row input:focus-visible + .fp-box { box-shadow: var(--ring); }
+.fp-all small { color: var(--text-muted); font-weight: 400; }
+.fp-no {
+  min-width: 22px; height: 17px; padding: 0 4px; border-radius: 4px; display: inline-flex; align-items: center; justify-content: center;
+  background: var(--primary-soft); color: var(--primary-dark); font-size: 10.5px; font-weight: 700; font-family: var(--font-num); font-synthesis: none;
+}
+.fp-name { min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.fp-search { display: flex; align-items: center; gap: 6px; margin: 4px 12px 6px; padding: 0 8px; height: 28px; border: 1px solid var(--border); border-radius: 5px; background: var(--surface); color: var(--text-muted); }
+.fp-search input { flex: 1; min-width: 0; border: 0 !important; outline: 0; background: transparent !important; box-shadow: none !important; padding: 0 !important; height: auto; font-size: 12.5px; color: var(--text-primary); }
+.fp-empty { padding: 10px 12px; font-size: 12px; color: var(--text-muted); }
+.fp-warn { margin: 4px 12px 2px; font-size: 12px; color: var(--warn-dark); }
+.acc-access-row.with-folders { flex-wrap: wrap; }
+.acc-access-row .fp-list { flex: 0 0 100%; margin: 6px -12px -8px; }
+
+/* the account form styles every label as a stacked field; the folder rows stay one line */
+.acc-access .fp-row {
+  display: flex !important; flex-direction: row !important; align-items: center !important; justify-content: flex-start !important;
+  gap: 8px !important; text-align: left; margin: 0 !important; font-weight: 400;
+}
+.acc-access .fp-row input[type="checkbox"] {
+  position: absolute !important; opacity: 0 !important; width: 0 !important; height: 0 !important; margin: 0 !important; padding: 0 !important; border: 0 !important;
+}
+.acc-access .fp-row > span:not(.fp-box):not(.fp-no) { flex: 1; min-width: 0; }

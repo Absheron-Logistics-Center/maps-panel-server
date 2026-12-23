@@ -28,7 +28,6 @@ export {
   GripVertical,
   Undo2,
   Redo2,
-  Loader2,
   CheckCircle2,
   AlertCircle,
   Archive,
@@ -68,3 +67,6 @@ export {
   ExternalLink,
   Minus
 } from 'lucide-react';
+
+// 1.9.36: the app's own loader (a tiny process map drawing itself) stands in for lucide's spinner
+export { default as Loader2 } from './loader/MpLoader.jsx';

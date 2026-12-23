@@ -26,6 +26,7 @@ import { canHesabat } from '../../access.js';
 import { leave, expectArrival } from '../../lib/motion.js';
 import { useMarquee, MarqueeLayer } from '../MarqueeSelect.jsx';
 import { liftDrag } from '../../dnd/dragLift.js';
+import { orderRoots, rootNumber, inTestFolder, meIsDev } from '../devTest/devTest.js';
 
 function fmtTime(d) {
   const h = d.getHours();
@@ -259,6 +260,30 @@ export default function PdfList({
   // Restore position for the item opened from a Sheets row: open its
   // folder chain, scroll it into view, and highlight it for a couple
   // seconds so it's easy to spot again.
+  // 1.9.33: for the comments list (comments/jump): name a row ("p:<id>" / "g:<id>") and open
+  // the folders around it so its pin can be shown
+  useEffect(() => {
+    const parse = sel => { const m = /^([pg]):(.+)$/.exec(String(sel || '')); return m ? { k: m[1], id: m[2] } : null; };
+    const chainOf = gid => { const out = []; const seen = new Set(); let cur = gid;
+      while (cur != null && !seen.has(Number(cur))) { seen.add(Number(cur)); const g = groups.find(x => Number(x.id) === Number(cur)); if (!g) break; out.push(g); cur = normPid(g); }
+      return out; };
+    window.__mpSel = {
+      label(sel) {
+        const s = parse(sel); if (!s) return '';
+        if (s.k === 'g') return chainOf(s.id).reverse().map(g => g.name).join(' › ');
+        const p = pdfs.find(x => String(x.id) === s.id); if (!p) return '';
+        return [...chainOf(p.groupId).reverse().map(g => g.name), p.title || p.name || ""].filter(Boolean).join(' › ');
+      },
+      reveal(sel) {
+        const s = parse(sel); if (!s) return false;
+        const gid = s.k === 'g' ? normPid(groups.find(x => String(x.id) === s.id) || {}) : pdfs.find(x => String(x.id) === s.id)?.groupId;
+        const chain = gid != null ? chainOf(gid) : [];
+        if (chain.length) setExpanded(prev => { const o = { ...prev }; chain.forEach(g => { o[g.id] = true; }); return o; });
+        return true;
+      }
+    };
+    return () => { delete window.__mpSel; };
+  }, [pdfs, groups]);
   useEffect(() => {
     if (loading || focusItemId == null) return;
     if (restoredForRef.current === focusItemId) return;
@@ -344,7 +369,9 @@ export default function PdfList({
   /* ---------- nested-group helpers ---------- */
   function childGroupsOf(parentId) {
     const p = parentId == null ? null : Number(parentId);
-    return groups.filter(g => normPid(g) === p);
+    const list = groups.filter(g => normPid(g) === p);
+    // 1.9.43: the developer's test folders come after the normal ones (devTest.js)
+    return p == null ? orderRoots(list) : list;
   }
   // Cancelled (Ləğv edildi) items are hidden from this list entirely — they
   // stay reachable/editable only from the Sheets page.
@@ -358,7 +385,9 @@ export default function PdfList({
       const pid = normPid(cur);
       const siblings = childGroupsOf(pid);
       const idx = siblings.findIndex(s => s.id === cur.id);
-      parts.unshift(idx + 1);
+      // top level: 1, 2 … for normal folders, T1, T2 … for test folders
+      // 1.9.44: a person limited to some folders gets each folder's real number from the server
+      parts.unshift(cur.realNo != null ? cur.realNo : pid == null ? rootNumber(cur, siblings) : idx + 1);
       cur = pid ? groups.find(x => Number(x.id) === pid) : null;
     }
     return parts.join('.');
@@ -608,10 +637,10 @@ export default function PdfList({
   }
 
   /* ---------- group actions (staged locally, sent on Save All) ---------- */
-  function saveGroupCreate({ name }) {
+  function saveGroupCreate({ name, devOnly }) {
     const parentId = gmodal?.parentId ?? null;
     const tempId = nextTempId();
-    setGroups(prev => [...prev, { id: tempId, name, parentId: parentId || null }]);
+    setGroups(prev => [...prev, { id: tempId, name, parentId: parentId || null, ...(devOnly && !parentId ? { devOnly: true } : {}) }]);
     setExpanded(prev => ({ ...prev, [tempId]: true }));
     setGmodal(null);
     setDirty(true);
@@ -656,7 +685,7 @@ export default function PdfList({
       if (!ready.length) break; // shouldn't happen, safety valve
       for (const g of ready) {
         const parentId = g.parentId == null ? null : resolve(g.parentId);
-        const created = await apiClient.createGroup(g.name, parentId);
+        const created = await apiClient.createGroup(g.name, parentId, g.devOnly === true);
         idMap.set(g.id, created.id);
       }
       remaining = remaining.filter(g => !idMap.has(g.id));
@@ -807,14 +836,14 @@ export default function PdfList({
               <GripVertical size={15} />
             </span>
           )}
-          <span className="folder-no">{folderNo}</span>
+          <span className={`folder-no ${inTestFolder(g, groups) ? 'test' : ''}`}>{folderNo}</span>
           <span className="group-chevron">
             <ChevronRight size={18} />
           </span>
           <span className="group-folder">
             {isOpen ? <FolderOpen size={18} /> : <Folder size={18} />}
           </span>
-          <span className="group-name">{g.name}</span>
+          <span className="group-name">{g.name}{g.devOnly && <span className="test-tag" title="Yalnız developer görür">Test</span>}</span>
           <span className="group-count" title={total !== directCount ? `${directCount} bu qovluqda, ${total - directCount} alt qovluqlarda` : undefined}>{total}</span>
 
           {isAdmin && (
@@ -1032,7 +1061,7 @@ export default function PdfList({
         </h2>
 
         <div className="process-list">
-          {loading && <div className="empty-state"><Loader2 size={20} className="spin" />Yüklənir...</div>}
+          {loading && <div className="empty-state"><Loader2 size="page" label="Yüklənir..." /></div>}
           {error && !loading && <div className="empty-state error">{error}</div>}
           {noResults && <div className="empty-state">Heç bir qrup yoxdur</div>}
       {(isAdmin || (role === 'viewer' && canHesabat(sheetsKind))) && !loading && onOpenSheets && (
@@ -1058,7 +1087,10 @@ export default function PdfList({
             </div>
           )}
 
-          {!loading && !error && childGroupsOf(null).map((g) => renderGroup(g, 0))}
+          {!loading && !error && childGroupsOf(null).flatMap((g, i, arr) => [
+            g.devOnly && !arr[i - 1]?.devOnly ? <div key="test-sep" className="test-sep">Test qovluqları</div> : null,
+            renderGroup(g, 0)
+          ])}
 
           {isAdmin && !loading && !error && archived.length > 0 && (() => {
             const items = archived.filter(Boolean).filter(matches);
@@ -1099,6 +1131,7 @@ export default function PdfList({
       {gmodal?.type === 'create' && (
         <NameModal heading={gmodal.parentId ? 'Yeni alt qrup' : 'Yeni qrup'} nameLabel="Qrup adı" namePlaceholder="Qrupun adı"
           saveLabel="Yarat" sheetOptions={sheetOptions} sheetPickAs="group" groups={groups}
+          withTestSwitch={meIsDev() && !gmodal.parentId}
           onClose={() => setGmodal(null)} onSave={saveGroupCreate} />
       )}
       {gmodal?.type === 'rename' && (

@@ -20,6 +20,7 @@
 import crypto from 'crypto';
 import { getFile, putFile, listJson } from './store.js';
 import { dataDir, homePath, diagramPath } from './paths.js';
+import { homeWithoutHidden } from './devOnly.js';
 
 const base = () => `${dataDir()}/ai`;
 const P = {
@@ -113,7 +114,7 @@ export function learnAll({ reason = 'manual' } = {}) {
   if (learning) return learning;
   learning = (async () => {
     const t0 = Date.now();
-    const home = await readJson(homePath('diagrams'), { groups: [], processes: [] });
+    const home = homeWithoutHidden(await readJson(homePath('diagrams'), { groups: [], processes: [] }));
     const groups = new Map((home.groups || []).map(g => [String(g.id), g.name]));
     const meta = new Map();
     (home.processes || []).forEach(p => meta.set(String(p.id), { ...p, archived: false, group: groups.get(String(p.groupId)) || '' }));
@@ -219,7 +220,7 @@ export function learnAll({ reason = 'manual' } = {}) {
 
 // cheap "did anything change" check: the diagram list + its size
 async function signature() {
-  const home = await readJson(homePath('diagrams'), { processes: [] });
+  const home = homeWithoutHidden(await readJson(homePath('diagrams'), { processes: [] }));
   const paths = await listJson(`${dataDir()}/diagrams/items/`).catch(() => []);
   return `${(home.processes || []).map(p => `${p.id}:${p.title}`).join('|').length}:${paths.length}:${(home.processes || []).length}`;
 }
@@ -233,7 +234,7 @@ export async function getKnowledge() {
 
 /** Ids of the diagrams in use (on the İş Axışları list). Archived / deleted ones are not there. */
 export async function liveDiagramIds() {
-  const home = await readJson(homePath('diagrams'), { processes: [] });
+  const home = homeWithoutHidden(await readJson(homePath('diagrams'), { processes: [] }));
   return new Set((home.processes || []).map(p => String(p.id)));
 }
 

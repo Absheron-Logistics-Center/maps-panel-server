@@ -4,14 +4,13 @@
 //
 //   <UpdateButton />   topbar chip for admins (shows the version)
 //   <UpdateWatcher />  for everyone: after an update, offers a page reload
+import { userColor, textOnColor } from '../theme/userColor.js';
 import { useEffect, useRef, useState } from 'react';
 import { AutoLabel } from '../labels/AutoLabel.jsx';
 import { createPortal } from 'react-dom';
-import {
-  X, UploadCloud, Check, Loader2, AlertTriangle, RotateCcw, ChevronDown, FileCode2,
-  MonitorCog, Server, PackageCheck, CircleDot, History, RefreshCw, Sparkles, Bell, Send,
-  GitCommitHorizontal, ExternalLink, FlaskConical, ListChecks, Eye, AudioLines
-} from 'lucide-react';
+import { X, UploadCloud, Check, AlertTriangle, RotateCcw, ChevronDown, FileCode2, MonitorCog, Server, PackageCheck, CircleDot, History, RefreshCw, Sparkles, Bell, Send, GitCommitHorizontal, ExternalLink, FlaskConical, ListChecks, Eye, AudioLines } from 'lucide-react';
+// 1.9.36: the app's own loader in place of the spinning circle
+import Loader2 from './loader/MpLoader.jsx';
 import { systemApi } from '../api/systemClient.js';
 import AiFeaturesSection from './aiFeatures/AiFeaturesSection.jsx';
 import QuickCommandsSection from './quickCommands/QuickCommandsSection.jsx';
@@ -870,13 +869,17 @@ export function HubAccount() {
 
 
   const dev = isDev();
+  const myColor = userColor((typeof localStorage !== 'undefined' && localStorage.getItem('username')) || name);
   const chip = (
     <span className="hub-me-chip" title={dev ? `${name}, versiya ${mine}` : name}>
-      <span className="hub-me-av">{initials(name)}</span>
+      {/* 1.9.32: the avatar wears the person's own colour, the same as their live cursor */}
+      <span className="hub-me-av" style={{ background: myColor, color: textOnColor(myColor) }}>{initials(name)}</span>
       <span className="hub-me-text"><b>{name}</b><RoleBadge /></span>
+      {/* 1.9.31: everyone sees which version they are on (only the developer gets the bell below) */}
+      {mine && <i className="hub-me-ver" title="Versiya">v{mine}</i>}
     </span>
   );
-  // admins and users never see versions: updates come by themselves (AutoUpdater)
+  // admins and users get no update bell: updates come by themselves (AutoUpdater)
   if (!dev) return <div className="hub-me">{chip}</div>;
 
   return (

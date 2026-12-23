@@ -121,14 +121,25 @@
       "parentId": null
     },
     {
+      "id": 27,
+      "name": "XİAN Absheron",
+      "parentId": null
+    },
+    {
       "id": 26,
       "name": "Abşeron Biznes Park",
       "parentId": null
     },
     {
-      "id": 27,
-      "name": "XİAN Absheron",
-      "parentId": null
+      "id": 33,
+      "name": "Diagram Responsive Testing",
+      "parentId": null,
+      "devOnly": true
+    },
+    {
+      "id": 34,
+      "name": "Sub Folder Test",
+      "parentId": 33
     }
   ],
   "processes": [
@@ -137,7 +148,7 @@
       "title": "Mal qəbulu əməliyyatlarının həyata keçirilməsi üzrə iş axını",
       "subtitle": "ALM-İMS-PRD-001",
       "groupId": 1,
-      "status": "Təsdiqlənmiş"
+      "status": "Planlaşdırılır"
     },
     {
       "id": 2,
@@ -294,10 +305,10 @@
       "status": "Təsdiqlənmiş"
     },
     {
-      "id": 26,
-      "title": "Vaqondan tıra tranzit prosesi",
-      "subtitle": "ALM-İMS-PRD-BDD/TRZ-001",
-      "groupId": 3,
+      "id": 89,
+      "title": "Dəmir yolu ilə idxal olunan konteyner yüklərinin \"qapıdan-qapıya\" xidməti çərçivəsində birbaşa müştərinin təyin etdiyi ünvana çatdırılmasına dair iş axını",
+      "subtitle": "ALM-IMS-PRD-TRMNL-001",
+      "groupId": 16,
       "status": "Təsdiqlənmiş"
     },
     {
@@ -315,10 +326,10 @@
       "status": "Təsdiqlənmiş"
     },
     {
-      "id": 30,
-      "title": "Tırdan vaqona tranzit prosesi",
-      "subtitle": "ALM-İMS-PRD-BDD/TRZ-002",
-      "groupId": 3,
+      "id": 90,
+      "title": "Dəmir yolu ilə idxal olunan konteyner yüklərinin gömrük anbarına boşaldılması və müştəriyə təhvil verilməsinə iş axını",
+      "subtitle": "ALM-IMS-PRD-TRMNL-002",
+      "groupId": 16,
       "status": "Təsdiqlənmiş"
     },
     {
@@ -336,17 +347,17 @@
       "status": "Təsdiqlənmiş"
     },
     {
-      "id": 33,
-      "title": "Vaqondan vaqona tranzit prosesi",
-      "subtitle": "ALM-İMS-PRD-BDD/TRZ-003",
-      "groupId": 3,
+      "id": 91,
+      "title": "Dəmir yolu ilə idxal olunan konteyner yüklərinin saxlanc anbarına boşaldılaraq müştəriyə təhvil verilməsinə dair iş axını",
+      "subtitle": "ALM-IMS-PRD-TRMNL-003",
+      "groupId": 16,
       "status": "Təsdiqlənmiş"
     },
     {
-      "id": 34,
-      "title": "Tırdan tıra tranzit prosesi",
-      "subtitle": "ALM-İMS-PRD-BDD/TRZ-004",
-      "groupId": 3,
+      "id": 92,
+      "title": "Dəmir yolu ilə idxal olunan konteyner yüklərinin yük avtomobilinə boşaldılması və müştəriyə təhvil verilməsinə dair iş axını",
+      "subtitle": "ALM-IMS-PRD-TRMNL-004",
+      "groupId": 16,
       "status": "Təsdiqlənmiş"
     },
     {
@@ -380,21 +391,21 @@
     {
       "id": 40,
       "title": "Beynəlxalq daşıma çərçivəsində idxal əməliyyatlarına dair  daxil olmuş müştəri sorğularının emalı və icrasına dair iş axını",
-      "subtitle": "",
+      "subtitle": "ALM-IMS-BDD-001",
       "groupId": 3,
       "status": "Təsdiqlənmiş"
     },
     {
       "id": 41,
       "title": "Beynəlxalq yükdaşıma çərçivəsində ixrac əməliyyatlarına dair daxil olmuş müştəri sorğularının emalı və icrasına dair iş axını",
-      "subtitle": "",
+      "subtitle": "ALM-IMS-BDD-002",
       "groupId": 3,
       "status": "Təsdiqlənmiş"
     },
     {
       "id": 42,
       "title": "Beynəlxalq daşıma çərçivəsində müştəri sorğularının emalı və tranzit əməliyyatlarının həyata keçirilməsi üzrə iş axın",
-      "subtitle": "",
+      "subtitle": "ALM-IMS-BDD-003",
       "groupId": 3,
       "status": "Təsdiqlənmiş"
     },
@@ -539,34 +550,6 @@
       "status": "Təsdiqlənmiş"
     },
     {
-      "id": 89,
-      "title": "Dəmir yolu ilə idxal olunan konteyner yüklərinin \"qapıdan-qapıya\" xidməti çərçivəsində birbaşa müştərinin təyin etdiyi ünvana çatdırılmasına dair iş axını",
-      "subtitle": "ALM-IMS-PRD-TRMNL-001",
-      "groupId": 16,
-      "status": "Təsdiqlənmiş"
-    },
-    {
-      "id": 90,
-      "title": "Dəmir yolu ilə idxal olunan konteyner yüklərinin gömrük anbarına boşaldılması və müştəriyə təhvil verilməsinə iş axını",
-      "subtitle": "ALM-IMS-PRD-TRMNL-002",
-      "groupId": 16,
-      "status": "Təsdiqlənmiş"
-    },
-    {
-      "id": 91,
-      "title": "Dəmir yolu ilə idxal olunan konteyner yüklərinin saxlanc anbarına boşaldılaraq müştəriyə təhvil verilməsinə dair iş axını",
-      "subtitle": "ALM-IMS-PRD-TRMNL-003",
-      "groupId": 16,
-      "status": "Təsdiqlənmiş"
-    },
-    {
-      "id": 92,
-      "title": "Dəmir yolu ilə idxal olunan konteyner yüklərinin yük avtomobilinə boşaldılması və müştəriyə təhvil verilməsinə dair iş axını",
-      "subtitle": "ALM-IMS-PRD-TRMNL-004",
-      "groupId": 16,
-      "status": "Təsdiqlənmiş"
-    },
-    {
       "id": 93,
       "title": "Boş konteynerlərin Mərkəzdə doldurulması və dəmir yolu ilə ixracı üzrə həyata keçirilən əməliyyatların iş axını",
       "subtitle": "ALM-IMS-PRD-TRMNL-005",
@@ -619,6 +602,34 @@
       "id": 101,
       "title": "Dəmir yolu ilə idxal olunan vaqon yüklərinin yük avtomobilinə boşaldılması və müştəriyə təhvil verilməsi iş axını",
       "subtitle": "ALM-IMS-PRD-TRMNL-012",
+      "groupId": 16,
+      "status": "Təsdiqlənmiş"
+    },
+    {
+      "id": 26,
+      "title": "Vaqondan tıra tranzit prosesi",
+      "subtitle": "ALM-İMS-PRD-BDD/TRZ-001",
+      "groupId": 16,
+      "status": "Təsdiqlənmiş"
+    },
+    {
+      "id": 30,
+      "title": "Tırdan vaqona tranzit prosesi",
+      "subtitle": "ALM-İMS-PRD-BDD/TRZ-002",
+      "groupId": 16,
+      "status": "Təsdiqlənmiş"
+    },
+    {
+      "id": 33,
+      "title": "Vaqondan vaqona tranzit prosesi",
+      "subtitle": "ALM-İMS-PRD-BDD/TRZ-003",
+      "groupId": 16,
+      "status": "Təsdiqlənmiş"
+    },
+    {
+      "id": 34,
+      "title": "Tırdan tıra tranzit prosesi",
+      "subtitle": "ALM-İMS-PRD-BDD/TRZ-004",
       "groupId": 16,
       "status": "Təsdiqlənmiş"
     },
@@ -739,35 +750,35 @@
       "title": "Xidmət satışının və müqavilə prosesinin idarə edilməsi",
       "subtitle": "ALM-İMS-BD-001",
       "groupId": 2,
-      "status": "Hazırlıq prosesindədir"
+      "status": "Müzakirədədir"
     },
     {
       "id": 125,
-      "title": "YIĞIM VƏ KONSOLİDASİYA ƏMƏLİYYATLARININ TƏŞKİLİ",
+      "title": "Yiğim və konsolidasiya əməliyyatlarinin təşkili",
       "subtitle": "ALM-İMS-BD-002",
       "groupId": 2,
-      "status": "Hazırlıq prosesindədir"
+      "status": "Müzakirədədir"
     },
     {
       "id": 126,
-      "title": "SATIŞ SONRASI XİDMƏT VƏ MÜŞTƏRİ MÜRACİƏTLƏRİNİN İDARƏ EDİLMƏSİ",
+      "title": "Satiş sonrasi xidmət və müştəri müraciətlərinin idarə edilməsi",
       "subtitle": "ALM-İMS-BD-003",
       "groupId": 2,
-      "status": "Hazırlıq prosesindədir"
+      "status": "Müzakirədədir"
     },
     {
       "id": 127,
-      "title": "MÜŞTƏRİ PORTFELİNİN VƏ SATIŞ NƏTİCƏLƏRİNİN MONİTORİNQİ",
+      "title": "Müştəri portfelinin və satiş nəticələrinin monitorinqi",
       "subtitle": "ALM-İMS-BD-004",
       "groupId": 2,
-      "status": "Hazırlıq prosesindədir"
+      "status": "Müzakirədədir"
     },
     {
       "id": 128,
-      "title": "MÖVCUD MÜŞTƏRİLƏRLƏ XİDMƏT VƏ MÜNASİBƏTLƏRİN İDARƏ EDİLMƏSİ",
+      "title": "Mövcud müştərilərlə xidmət və münasibətlərin idarə edilməsi",
       "subtitle": "ALM-İMS-BD-005",
       "groupId": 2,
-      "status": "Hazırlıq prosesindədir"
+      "status": "Müzakirədədir"
     },
     {
       "id": 129,
@@ -971,12 +982,6 @@
       "groupId": 20
     },
     {
-      "id": 170,
-      "title": "3.5 Beynəlxalq daşıma çərçivəsində idxal əməliyyatlarına dair daxil olmuş müştəri sorğularının emalı və icrasına dair iş axını (yeni)",
-      "subtitle": "BDD-01",
-      "groupId": 3
-    },
-    {
       "id": 179,
       "title": "ALM Tender prosesi üzrə iş axışı",
       "subtitle": "",
@@ -1036,6 +1041,12 @@
       "title": "Fövqəladə hallar zamanı davranış qaydaları",
       "subtitle": "20 addım • 19 keçid • ALM Tədbirlər Planı",
       "groupId": 10
+    },
+    {
+      "id": 193,
+      "title": "Diagrams",
+      "subtitle": "",
+      "groupId": 33
     }
   ]
 }

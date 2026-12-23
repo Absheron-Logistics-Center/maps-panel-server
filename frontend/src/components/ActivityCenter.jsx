@@ -4,7 +4,9 @@
 // Only the developer sees the button; the server refuses everyone else.
 import { useEffect, useMemo, useState } from 'react';
 import { createPortal } from 'react-dom';
-import { Activity, X, ArrowLeft, LogIn, LogOut, RefreshCw, Loader2, Clock, MonitorUp, MonitorOff, AlertTriangle } from 'lucide-react';
+import { Activity, X, ArrowLeft, LogIn, LogOut, RefreshCw, Clock, MonitorUp, MonitorOff, AlertTriangle } from 'lucide-react';
+// 1.9.36: the app's own loader in place of the spinning circle
+import Loader2 from './loader/MpLoader.jsx';
 import { api } from '../api/client.js';
 import './activity.css';
 

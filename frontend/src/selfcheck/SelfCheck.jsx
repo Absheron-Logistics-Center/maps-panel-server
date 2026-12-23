@@ -6,7 +6,9 @@
 //   window event 'mp-selfcheck-open' { version } opens the report; 'mp-selfcheck-run' runs again
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
-import { CheckCircle2, AlertTriangle, XCircle, Loader2, X, RotateCcw, ListChecks } from 'lucide-react';
+import { CheckCircle2, AlertTriangle, XCircle, X, RotateCcw, ListChecks } from 'lucide-react';
+// 1.9.36: the app's own loader in place of the spinning circle
+import Loader2 from '../components/loader/MpLoader.jsx';
 import { systemApi } from '../api/systemClient.js';
 import { runSelfCheck, myUiVersion } from './runner.js';
 import './selfcheck.css';

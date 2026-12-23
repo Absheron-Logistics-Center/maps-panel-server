@@ -1,6 +1,6 @@
 {
   "id": 127,
-  "title": "MÜŞTƏRİ PORTFELİNİN VƏ SATIŞ NƏTİCƏLƏRİNİN MONİTORİNQİ",
+  "title": "Müştəri portfelinin və satiş nəticələrinin monitorinqi",
   "subtitle": "ALM-İMS-BD-004",
   "width": 6780,
   "height": 900,
@@ -9,12 +9,12 @@
       "id": "lane-1794661398507-0",
       "label": "Ölkədaxili logistika şöbəsi",
       "y": 20,
-      "h": 390
+      "h": 385
     },
     {
       "id": "lane-1794661398507-1",
       "label": "Biznes departamentinin direktoru",
-      "y": 410,
+      "y": 405,
       "h": 160
     }
   ],
@@ -229,8 +229,8 @@
     },
     {
       "id": "14.1",
-      "type": "rect",
-      "style": "solid",
+      "type": "subprocess",
+      "style": "stroke",
       "x": 1380,
       "y": 310,
       "laneId": "lane-1794661398507-0",
@@ -245,8 +245,8 @@
     },
     {
       "id": "14.2",
-      "type": "rect",
-      "style": "solid",
+      "type": "subprocess",
+      "style": "stroke",
       "x": 1690,
       "y": 305,
       "laneId": "lane-1794661398507-0",
@@ -261,13 +261,13 @@
     },
     {
       "id": "14.3",
-      "type": "rect",
-      "style": "solid",
+      "type": "subprocess",
+      "style": "stroke",
       "x": 1990,
       "y": 300,
       "laneId": "lane-1794661398507-0",
       "w": 250,
-      "h": 90,
+      "h": 80,
       "text": "Kənarlaşmalar üzrə qısa təkliflər hazırlanır.",
       "info": {
         "general": [
@@ -312,7 +312,7 @@
       "type": "rect",
       "style": "solid",
       "x": 2770,
-      "y": 430,
+      "y": 425,
       "laneId": "lane-1794661398507-1",
       "w": 240,
       "h": 80,
@@ -388,7 +388,7 @@
       "to": "14.2",
       "s": "right",
       "e": "left",
-      "dashed": false,
+      "dashed": true,
       "via": [
         {
           "x": 4598,
@@ -406,7 +406,7 @@
       "to": "14.3",
       "s": "right",
       "e": "left",
-      "dashed": false,
+      "dashed": true,
       "via": [
         {
           "x": 4928,

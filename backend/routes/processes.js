@@ -4,6 +4,7 @@ import { homePath, homeArchivePath, diagramPath } from '../services/paths.js';
 import { linkRowToItem, autoLinkNewItem } from '../services/sheetsStore.js';
 import { keepHomeDeleted, homeDeletedIds } from '../services/homeTrash.js';
 import { announceSaved } from './presence.js';
+import { guardSection, devOnlyFlag } from '../services/devOnly.js';
 
 /*
   İş Axışları — Home page list (data/diagrams/home.json), its archive
@@ -13,6 +14,8 @@ import { announceSaved } from './presence.js';
   "delete" on a diagram or a folder moves the diagram(s) to the archive.
 */
 const router = Router();
+// 1.9.43: the developer's test folders exist only for the developer (services/devOnly.js)
+guardSection(router, { readIdx: () => readIndex(), listKey: 'processes', kind: 'diagrams' });
 // Reading is open to everyone logged in; every change (new, edit, status, archive,
 // reorder, delete) is admin only, so an İstifadəçi can never edit İş axışları.
 router.use((req, res, next) => (req.method === 'GET' ? next() : requireAdmin(req, res, next)));
@@ -97,7 +100,7 @@ router.post('/group', requireAdmin, async (req, res, next) => {
     if (parentId && !idx.groups.some(g => Number(g.id) === parentId)) {
       return res.status(400).json({ error: 'Valideyn qrup tapılmadı' });
     }
-    const group = { id: nextId(idx.groups), name, parentId: parentId || null };
+    const group = { id: nextId(idx.groups), name, parentId: parentId || null, ...devOnlyFlag(req, parentId) };
     idx.groups = [...idx.groups, group];
     await writeIndex(idx);
     res.status(201).json(group);

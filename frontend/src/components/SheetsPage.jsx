@@ -1,8 +1,9 @@
 import { useState, useEffect, useRef, useMemo, useCallback, useDeferredValue, startTransition } from 'react';
-import {
-  ChevronLeft, Download, Upload, Plus, Search, X, Archive, ArchiveRestore,
-  Link2, Unlink, ExternalLink, Loader2, Check, ArrowRight, ArrowLeft, FolderOpen, Trash2, AlertTriangle, Menu, Link2Off, MoreHorizontal, ListChecks
-} from 'lucide-react';
+import { ChevronLeft, Download, Upload, Plus, Search, X, Archive, ArchiveRestore, Link2, Unlink, ExternalLink, Check, ArrowRight, ArrowLeft, FolderOpen, Trash2, AlertTriangle, Menu, Link2Off, MoreHorizontal, ListChecks, FileSpreadsheet, ChevronRight } from 'lucide-react';
+// 1.9.36: the app's own loader in place of the spinning circle
+import Loader2 from './loader/MpLoader.jsx';
+// 1.9.42: the report header in the same box style as the diagram title
+import './diagramTitle/diagramTitle.css';
 import { api } from '../api/client.js';
 import {
   StatusControl, StatusBadge, PROCESS_STATUS_META, PROCESS_STATUS_ORDER, DOC_STATUS_META, DOC_STATUS_ORDER,
@@ -21,6 +22,7 @@ import FileTypePill from './FileTypePill.jsx';
 import { canList } from '../access.js';
 import { flushSync } from 'react-dom';
 import { leave, expectArrival, flip } from '../lib/motion.js';
+import ReportSwitch from './reportSwitch/ReportSwitch.jsx';
 
 /*
   Hesabat — a report table that lives SEPARATELY from the Home page.
@@ -578,7 +580,7 @@ function buildPosFiles(d) {
   return m;
 }
 
-export default function SheetsPage({ kind = 'diagrams', onBack, onLogout, onOpenItem, withStatus = true }) {
+export default function SheetsPage({ kind = 'diagrams', onBack, onLogout, onOpenItem, withStatus = true, reportKinds = [], onSwitchReport }) {
   const { t, tByText } = useLabels();
   const role = localStorage.getItem('role');
   const isAdmin = role === 'admin';
@@ -1196,11 +1198,13 @@ export default function SheetsPage({ kind = 'diagrams', onBack, onLogout, onOpen
     <div className="hs-page">
       <div className="topbar tb-list">
         <div className="top-left">
-          <button className="pill-chip back-chip" onClick={onBack}>
+          <button className="pill-chip back-chip hs-back" onClick={onBack}>
             <ChevronLeft size={16} /><span>{tByText('Geri')}</span>
           </button>
-          {/* the report's name in the top bar (no clock / date here) */}
-          <div className="hs-top-title">{tByText(meta.title)}</div>
+          {/* the report's name in the top bar (no clock / date here); 1.9.42: one box like the
+              diagram title: section › report name */}
+          {/* 1.9.50: the box opens the list of the hubs' reports (components/reportSwitch) */}
+          <ReportSwitch kind={kind} kinds={reportKinds} meta={KIND_META} label={tByText} onSwitch={onSwitchReport} />
         </div>
         <div className="top-right">
           {/* the report's actions live in the top bar (owner's wish); no Çıxış here */}

@@ -43,6 +43,27 @@ export async function accessOf(user) {
   if (user?.role !== 'viewer') return null;
   return accessFrom(await readAccounts(), user);
 }
+// 1.9.44: which folders of each section an İstifadəçi may see. Missing / null = every folder
+// (as before). { diagrams: [groupIds], pdfs: [...], templates: [...], jobs: [...] }; a chosen
+// folder includes its subfolders (backend/services/devOnly.js does the hiding).
+export const FOLDER_KINDS = ['diagrams', 'pdfs', 'templates', 'jobs'];
+export function cleanFolders(obj) {
+  if (!obj || typeof obj !== 'object') return null;
+  const out = {};
+  for (const k of FOLDER_KINDS) {
+    if (Array.isArray(obj[k])) out[k] = [...new Set(obj[k].map(Number).filter(Number.isFinite))];
+  }
+  return Object.keys(out).length ? out : null;
+}
+export function foldersFrom(acc, { username, role, builtin }) {
+  if (role !== 'viewer') return null;
+  const rec = builtin ? acc.builtins?.[username] : acc.users.find(u => u.username === username);
+  return cleanFolders(rec?.folders);
+}
+export async function foldersOf(user) {
+  if (user?.role !== 'viewer') return null;
+  return foldersFrom(await readAccounts(), user);
+}
 export const DEV_USERNAME = 'developer';
 // First login only: the developer must choose a new password right away.
 // (Set DEV_PASSWORD in .env to use your own from the start instead.)
@@ -112,6 +133,7 @@ export function publicUser(u) {
     createdAt: u.createdAt || null,
     createdBy: u.createdBy || null,
     mustChange: !!u.mustChange,
+    ...(u.role === 'viewer' ? { folders: cleanFolders(u.folders) } : {}),
     ...(u.role === 'viewer' ? { access: Array.isArray(u.access) ? cleanAccess(u.access) : [...SECTIONS] } : {})
   };
 }

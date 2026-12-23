@@ -2,7 +2,7 @@ import express from 'express';
 import jwt from 'jsonwebtoken';
 import { logActivity } from './activity.js';
 import {
-  readAccounts, updateAccounts, developerOf, checkPassword, hashPassword, isDisabled, accessOf, DEV_USERNAME
+  readAccounts, updateAccounts, developerOf, checkPassword, hashPassword, isDisabled, accessOf, foldersOf, DEV_USERNAME
 } from '../services/accounts.js';
 
 const router = express.Router();
@@ -75,6 +75,8 @@ export function requireAuth(req, res, next) {
     if (off) return res.status(401).json({ error: 'Hesab deaktiv edilib' });
     if (req.user.role === 'viewer') {
       try { req.user.access = await accessOf(req.user); } catch { req.user.access = []; }
+      // 1.9.44: and the folders it may see, also read live
+      try { req.user.folders = await foldersOf(req.user); } catch { req.user.folders = null; }
     }
     next();
   })();

@@ -50,6 +50,7 @@ export default function NameModal({
   onTemplate,
   sheetOptions = null,
   sheetPickAs = 'item',
+  withTestSwitch = false,   // 1.9.43: developer + new top-level folder: "Test qovluğu"
   onClose,
   onSave
 }) {
@@ -58,6 +59,7 @@ export default function NameModal({
   const [subtitle, setSubtitle] = useState(subtitle0);
   const [groupId, setGroupId] = useState(groupId0 ?? (groups[0]?.id ?? null));
   const [sheetId, setSheetId] = useState(null);
+  const [devOnly, setDevOnly] = useState(false);
   const [status, setStatus] = useState(null);
   const [sheetOpen, setSheetOpen] = useState(false);
   const [saving, setSaving] = useState(false);
@@ -186,6 +188,7 @@ export default function NameModal({
         subtitle: subtitle.trim(),
         groupId: withGroup ? Number(groupId) : undefined,
         sheetId: sheetId != null ? Number(sheetId) : undefined,
+        ...(withTestSwitch && devOnly ? { devOnly: true } : {}),
         status: status || undefined
       });
     } catch (err) {
@@ -272,6 +275,17 @@ export default function NameModal({
               )}
             </div>
           </div>
+
+          {withTestSwitch && (
+            <button type="button" className={`nm-test ${devOnly ? 'on' : ''}`} role="switch" aria-checked={devOnly}
+              onClick={() => setDevOnly(v => !v)}>
+              <span className="nm-test-sw" aria-hidden="true" />
+              <span className="nm-test-text">
+                <b>Test qovluğu</b>
+                <small>Yalnız developer görür. Hesabatda da gizlidir. Nömrəsi T1, T2 ... olur.</small>
+              </span>
+            </button>
+          )}
 
           {withSubtitle && (
             <div className="pdf-field">

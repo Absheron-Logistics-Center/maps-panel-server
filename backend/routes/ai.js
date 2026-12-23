@@ -18,8 +18,11 @@ import { fillWordSections } from '../services/aiWordWriter.js';
 import * as brain from '../services/aiBrain.js';
 import { checkImport } from '../services/aiImport.js';
 import { voiceInfo, transcribe, speak } from '../services/aiVoice.js';
+import { askerContext, isDev } from '../services/devOnly.js';
 
 const router = Router();
+// 1.9.43: Gemini's live reading knows whether the developer is asking (test folders)
+router.use((req, _res, next) => askerContext.run({ dev: isDev(req) }, next));
 const isVercel = !!(process.env.VERCEL || process.env.VERCEL_ENV || process.env.NOW_REGION);
 
 // Same guard style as processes.js / settings.js — requireAuth already ran in

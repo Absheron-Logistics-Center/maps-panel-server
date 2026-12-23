@@ -1,5 +1,47 @@
 [
   {
+    "at": 1797965826991,
+    "type": "scan",
+    "message": "130 diaqram öyrənildi (52 nümunə), 9292 ms",
+    "reason": "diagrams-changed"
+  },
+  {
+    "at": 1797964058106,
+    "type": "scan",
+    "message": "131 diaqram öyrənildi (52 nümunə), 10239 ms",
+    "reason": "server-start"
+  },
+  {
+    "at": 1797963462630,
+    "type": "scan",
+    "message": "131 diaqram öyrənildi (52 nümunə), 8490 ms",
+    "reason": "diagrams-changed"
+  },
+  {
+    "at": 1797962596473,
+    "type": "scan",
+    "message": "131 diaqram öyrənildi (52 nümunə), 12635 ms",
+    "reason": "server-start"
+  },
+  {
+    "at": 1797985022030,
+    "type": "scan",
+    "message": "131 diaqram öyrənildi (52 nümunə), 8961 ms",
+    "reason": "schedule"
+  },
+  {
+    "at": 1797963420969,
+    "type": "scan",
+    "message": "131 diaqram öyrənildi (52 nümunə), 8967 ms",
+    "reason": "schedule"
+  },
+  {
+    "at": 1797940934972,
+    "type": "scan",
+    "message": "131 diaqram öyrənildi (52 nümunə), 20469 ms",
+    "reason": "schedule"
+  },
+  {
     "at": 1797919320704,
     "type": "scan",
     "message": "131 diaqram öyrənildi (52 nümunə), 8803 ms",
@@ -1756,47 +1798,5 @@
     "type": "scan",
     "message": "108 diaqram öyrənildi (71 nümunə), 7717 ms",
     "reason": "schedule"
-  },
-  {
-    "at": 1794559458160,
-    "type": "scan",
-    "message": "108 diaqram öyrənildi (71 nümunə), 7720 ms",
-    "reason": "manual"
-  },
-  {
-    "at": 1794559318302,
-    "type": "lesson",
-    "message": "Yeni qayda öyrənildi: İstifadəçi 24-cü qovluqdan arxivlənmiş elementi sil deyəndə həmin qovluqdan arxivə getmiş konkret diaqram delete_archived action-u ilə arxivdən silinməlidir.",
-    "by": "kenan"
-  },
-  {
-    "at": 1794559261081,
-    "type": "lesson",
-    "message": "Yeni qayda öyrənildi: İstifadəçi 24-cü qovluqdan arxivlənmiş elementi sil deyəndə sistem onu arxivdən tam silməlidir (delete_archived).",
-    "by": "kenan"
-  },
-  {
-    "at": 1794559227906,
-    "type": "lesson",
-    "message": "Qayda silindi: men ona arxidven 24 cu yeni arxivledikini sill dyeenden o yanlisiqlar arxivda https://github.com/Absheron-Logistics-Center/maps-panel-server bu silir",
-    "by": "kenan"
-  },
-  {
-    "at": 1794559218996,
-    "type": "scan",
-    "message": "108 diaqram öyrənildi (71 nümunə), 7869 ms",
-    "reason": "manual"
-  },
-  {
-    "at": 1794559202705,
-    "type": "lesson",
-    "message": "Yeni qayda öyrənildi: men ona arxidven 24 cu yeni arxivledikini sill dyeenden o yanlisiqlar arxivda https://github.com/Absheron-Logistics-Center/maps-panel-server bu silir",
-    "by": "kenan"
-  },
-  {
-    "at": 1794558850586,
-    "type": "scan",
-    "message": "108 diaqram öyrənildi (71 nümunə), 8528 ms",
-    "reason": "manual"
   }
 ]

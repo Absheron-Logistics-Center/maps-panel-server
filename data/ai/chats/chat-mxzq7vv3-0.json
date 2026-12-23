@@ -1,0 +1,526 @@
+{
+  "id": "chat-mxzq7vv3-0",
+  "title": "http://172.25.60.81:4000/maps-panel/is-axislari/193\n\ncreate ",
+  "view": "Diaqram · Diagrams",
+  "createdAt": 1797963020845,
+  "createdBy": "developer",
+  "updatedAt": 1797967170899,
+  "updatedBy": "developer",
+  "tokensIn": 99862,
+  "tokensOut": 2015,
+  "messages": [
+    {
+      "id": "u-mxzqhahm-1",
+      "role": "user",
+      "content": "http://172.25.60.81:4000/maps-panel/is-axislari/193\n\ncreate her panels only 4 or 5",
+      "at": 1798006220122
+    },
+    {
+      "id": "a-mxzqhai4-2",
+      "role": "assistant",
+      "content": "Açıq olan diaqram üçün standart panellər (Müştəri, Şöbə müdiri, İcraçı mütəxəssis, Təchizat/Maliyyə şöbəsi) əsasında struktur yaradıldı.",
+      "thought": "",
+      "failovers": [],
+      "at": 1798006220140,
+      "progress": {
+        "planDone": true
+      },
+      "ask": null,
+      "actions": [
+        {
+          "type": "add_lane",
+          "label": "Müştəri / Sifarişçi"
+        },
+        {
+          "type": "add_lane",
+          "label": "Məsul Şöbə Müdiri"
+        },
+        {
+          "type": "add_lane",
+          "label": "İcraçı Mütəxəssis"
+        },
+        {
+          "type": "add_lane",
+          "label": "Maliyyə / Təchizat Şöbəsi"
+        }
+      ],
+      "actionsState": "done",
+      "attachmentNotes": null,
+      "title": null,
+      "meta": {
+        "provider": "gemini",
+        "model": "gemini-3.5-flash",
+        "tokensIn": 32505,
+        "tokensOut": 243,
+        "truncated": false,
+        "attempts": [
+          {
+            "provider": "gemini",
+            "model": "gemini-3.5-flash",
+            "ok": true
+          }
+        ],
+        "usage": {
+          "day": "2026-12-22",
+          "requestsToday": 1,
+          "requestsThisMinute": 1,
+          "tokensIn": 32505,
+          "tokensOut": 243,
+          "errors": 0,
+          "failovers": 0,
+          "byModel": {
+            "gemini:gemini-3.5-flash": 1
+          },
+          "lastAt": 1797963005703,
+          "instanceStartedAt": 1797962552981
+        },
+        "limits": {
+          "rpm": 15,
+          "rpd": 1500,
+          "tpm": 1000000
+        },
+        "read": [],
+        "numbers": {},
+        "examples": [],
+        "lessonSaved": null,
+        "lint": null,
+        "selfChecks": 0
+      },
+      "lesson": null,
+      "isCheck": false,
+      "resultCheck": false,
+      "actionsRan": 4
+    },
+    {
+      "id": "s-mxzqhp3r-3",
+      "role": "system",
+      "content": "Panel əlavə edildi: \"Müştəri / Sifarişçi\"\nPanel əlavə edildi: \"Məsul Şöbə Müdiri\"\nPanel əlavə edildi: \"İcraçı Mütəxəssis\"\nPanel əlavə edildi: \"Maliyyə / Təchizat Şöbəsi\"",
+      "at": 1798006239063
+    },
+    {
+      "id": "u-mxzqhpd3-4",
+      "role": "user",
+      "auto": true,
+      "content": "[Nəticə yoxlaması] Təsdiqlənən dəyişikliklər diaqrama tətbiq olundu. Əlavədəki şəkil diaqramın İNDİKİ real görünüşüdür (context də yenidir). İstifadəçinin istədiyi ilə müqayisə et: yeni və dəyişən addımlar düzgün paneldə və düzgün yerdədirmi, oxlar düzgün addımlara gedirmi, ox qutunun içindən keçirmi, oxlar üst-üstə düşürmü, dolaşıq yer varmı. Problem varsa YALNIZ düzəliş əməliyyatlarını ver (lazımsa tidy_edges) və bir cümlə ilə nəyi düzəltdiyini yaz. Hər şey qaydasındadırsa actions boş qalsın və qısa, mehriban bir cümlə ilə nə etdiyini təsdiqlə. \"ask\" istifadə etmə.",
+      "attachments": [
+        {
+          "id": "att-mxzqhpcz-0",
+          "kind": "image",
+          "name": "Diagrams.png",
+          "mime": "image/png",
+          "size": 57057,
+          "source": "preview",
+          "width": 848,
+          "height": 1368,
+          "stored": null,
+          "thumb": "data:image/jpeg;base64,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",
+          "stale": true
+        }
+      ],
+      "at": 1798006239399
+    },
+    {
+      "id": "a-mxzqhpd3-5",
+      "role": "assistant",
+      "content": "Hazırdır, diaqramda istədiyiniz 4 panel (\"Müştəri / Sifarişçi\", \"Məsul Şöbə Müdiri\", \"İcraçı Mütəxəssis\", \"Maliyyə / Təchizat Şöbəsi\") səliqəli şəkildə yaradılıb.",
+      "thought": "",
+      "failovers": [],
+      "at": 1798006239399,
+      "progress": {
+        "planDone": true
+      },
+      "ask": null,
+      "actions": [],
+      "actionsState": null,
+      "attachmentNotes": null,
+      "title": null,
+      "meta": {
+        "provider": "gemini",
+        "model": "gemini-4-helium",
+        "tokensIn": 33453,
+        "tokensOut": 224,
+        "truncated": false,
+        "attempts": [
+          {
+            "provider": "gemini",
+            "model": "gemini-3.5-flash",
+            "ok": false,
+            "error": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.",
+            "status": 503
+          },
+          {
+            "provider": "gemini",
+            "model": "gemini-4-argon",
+            "ok": false,
+            "error": "This model models/gemini-4-argon is no longer available to new users. Please update your code to use models/gemini-4-carbon for the latest features and improvements. We recommend you to use the Interactions API (https://aistudio.google.com/docs/get-started).",
+            "status": 404
+          },
+          {
+            "provider": "gemini",
+            "model": "gemini-4-carbon",
+            "ok": false,
+            "error": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \n* Quota exceeded for metric: generativelanguage.goo",
+            "status": 429
+          },
+          {
+            "provider": "gemini",
+            "model": "gemini-4-helium",
+            "ok": true
+          }
+        ],
+        "usage": {
+          "day": "2026-12-22",
+          "requestsToday": 5,
+          "requestsThisMinute": 0,
+          "tokensIn": 65958,
+          "tokensOut": 467,
+          "errors": 3,
+          "failovers": 3,
+          "byModel": {
+            "gemini:gemini-3.5-flash": 2,
+            "gemini:gemini-4-argon": 1,
+            "gemini:gemini-4-carbon": 1,
+            "gemini:gemini-4-helium": 1
+          },
+          "lastAt": 1797963026117,
+          "instanceStartedAt": 1797962552981
+        },
+        "limits": {
+          "rpm": 15,
+          "rpd": 1500,
+          "tpm": 1000000
+        },
+        "read": [],
+        "numbers": {},
+        "examples": [],
+        "lessonSaved": null,
+        "lint": null,
+        "selfChecks": 0
+      },
+      "lesson": null,
+      "isCheck": false,
+      "resultCheck": true
+    },
+    {
+      "id": "u-mxzqmdbd-6",
+      "role": "user",
+      "content": "u cartaet 4 panels iw ant you carteat 27  http://172.25.60.81:4000/maps-panel/is-axislari/193",
+      "at": 1798006457065
+    },
+    {
+      "id": "a-mxzqmdbr-7",
+      "role": "assistant",
+      "content": "Hazırdır, mövcud 4 panelin üzərinə daha 23 panel əlavə edirəm ki, diaqramda cəmi 27 panel olsun.",
+      "thought": "",
+      "failovers": [],
+      "at": 1798006457079,
+      "progress": {
+        "planDone": true
+      },
+      "ask": null,
+      "actions": [
+        {
+          "type": "add_lane",
+          "label": "Direktor"
+        },
+        {
+          "type": "add_lane",
+          "label": "Vahid Pəncərə Departamenti (VPD)"
+        },
+        {
+          "type": "add_lane",
+          "label": "Biznes Departamenti (BD)"
+        },
+        {
+          "type": "add_lane",
+          "label": "Beynəlxalq Daşımalar Departamenti (BDD)"
+        },
+        {
+          "type": "add_lane",
+          "label": "Daxili Daşımalar Departamenti"
+        },
+        {
+          "type": "add_lane",
+          "label": "Anbar Logistikası Şöbəsi"
+        },
+        {
+          "type": "add_lane",
+          "label": "Manevra və Planlama Ofisi"
+        },
+        {
+          "type": "add_lane",
+          "label": "Sahə Əməliyyatları Ofisi"
+        },
+        {
+          "type": "add_lane",
+          "label": "Gömrük Orqanı (DGK)"
+        },
+        {
+          "type": "add_lane",
+          "label": "Hüquq Departamenti (HD)"
+        },
+        {
+          "type": "add_lane",
+          "label": "Mühasibatlıq Şöbəsi"
+        },
+        {
+          "type": "add_lane",
+          "label": "Büdcə və Hesabatlılıq Şöbəsi"
+        },
+        {
+          "type": "add_lane",
+          "label": "İnsan Resursları və İnzibati Departament (İRİD)"
+        },
+        {
+          "type": "add_lane",
+          "label": "İnformasiya Texnologiyaları Şöbəsi (İTŞ)"
+        },
+        {
+          "type": "add_lane",
+          "label": "Keyfiyyətə Nəzarət və SƏTƏM Şöbəsi"
+        },
+        {
+          "type": "add_lane",
+          "label": "Layihələrin İdarə Olunması Departamenti"
+        },
+        {
+          "type": "add_lane",
+          "label": "Risklərə Nəzarət və Monitorinq Şöbəsi"
+        },
+        {
+          "type": "add_lane",
+          "label": "Təhlükəsizlik Şöbəsi"
+        },
+        {
+          "type": "add_lane",
+          "label": "İnfrastruktur Şöbəsi"
+        },
+        {
+          "type": "add_lane",
+          "label": "Təmir və Texnikaya Nəzarət Şöbəsi"
+        },
+        {
+          "type": "add_lane",
+          "label": "Tırpark və Dayanacaq Şöbəsi"
+        },
+        {
+          "type": "add_lane",
+          "label": "İctimaiyyətlə Əlaqələr və Marketinq Şöbəsi"
+        },
+        {
+          "type": "add_lane",
+          "label": "Subpodratçı / Kontragent"
+        }
+      ],
+      "actionsState": "done",
+      "attachmentNotes": null,
+      "title": null,
+      "meta": {
+        "provider": "gemini",
+        "model": "gemini-4-hydrogen",
+        "tokensIn": 33904,
+        "tokensOut": 1548,
+        "truncated": false,
+        "attempts": [
+          {
+            "provider": "gemini",
+            "model": "gemini-3.5-flash",
+            "ok": false,
+            "error": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.",
+            "status": 503
+          },
+          {
+            "provider": "gemini",
+            "model": "gemini-4-carbon",
+            "ok": false,
+            "error": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \n* Quota exceeded for metric: generativelanguage.goo",
+            "status": 429
+          },
+          {
+            "provider": "gemini",
+            "model": "gemini-4-helium",
+            "ok": false,
+            "error": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.",
+            "status": 503
+          },
+          {
+            "provider": "gemini",
+            "model": "gemini-4-hydrogen",
+            "ok": true
+          }
+        ],
+        "usage": {
+          "day": "2026-12-22",
+          "requestsToday": 9,
+          "requestsThisMinute": 0,
+          "tokensIn": 99862,
+          "tokensOut": 2015,
+          "errors": 6,
+          "failovers": 6,
+          "byModel": {
+            "gemini:gemini-3.5-flash": 3,
+            "gemini:gemini-4-argon": 1,
+            "gemini:gemini-4-carbon": 2,
+            "gemini:gemini-4-helium": 2,
+            "gemini:gemini-4-hydrogen": 1
+          },
+          "lastAt": 1797963277467,
+          "instanceStartedAt": 1797962552981
+        },
+        "limits": {
+          "rpm": 15,
+          "rpd": 1500,
+          "tpm": 1000000
+        },
+        "read": [],
+        "numbers": {},
+        "examples": [],
+        "lessonSaved": null,
+        "lint": null,
+        "selfChecks": 0
+      },
+      "lesson": null,
+      "isCheck": false,
+      "resultCheck": false,
+      "actionsRan": 23
+    },
+    {
+      "id": "s-mxzqs2qx-8",
+      "role": "system",
+      "content": "Panel əlavə edildi: \"Direktor\"\nPanel əlavə edildi: \"Vahid Pəncərə Departamenti (VPD)\"\nPanel əlavə edildi: \"Biznes Departamenti (BD)\"\nPanel əlavə edildi: \"Beynəlxalq Daşımalar Departamenti (BDD)\"\nPanel əlavə edildi: \"Daxili Daşımalar Departamenti\"\nPanel əlavə edildi: \"Anbar Logistikası Şöbəsi\"\nPanel əlavə edildi: \"Manevra və Planlama Ofisi\"\nPanel əlavə edildi: \"Sahə Əməliyyatları Ofisi\"\nPanel əlavə edildi: \"Gömrük Orqanı (DGK)\"\nPanel əlavə edildi: \"Hüquq Departamenti (HD)\"\nPanel əlavə edildi: \"Mühasibatlıq Şöbəsi\"\nPanel əlavə edildi: \"Büdcə və Hesabatlılıq Şöbəsi\"\nPanel əlavə edildi: \"İnsan Resursları və İnzibati Departament (İRİD)\"\nPanel əlavə edildi: \"İnformasiya Texnologiyaları Şöbəsi (İTŞ)\"\nPanel əlavə edildi: \"Keyfiyyətə Nəzarət və SƏTƏM Şöbəsi\"\nPanel əlavə edildi: \"Layihələrin İdarə Olunması Departamenti\"\nPanel əlavə edildi: \"Risklərə Nəzarət və Monitorinq Şöbəsi\"\nPanel əlavə edildi: \"Təhlükəsizlik Şöbəsi\"\nPanel əlavə edildi: \"İnfrastruktur Şöbəsi\"\nPanel əlavə edildi: \"Təmir və Texnikaya Nəzarət Şöbəsi\"\nPanel əlavə edildi: \"Tırpark və Dayanacaq Şöbəsi\"\nPanel əlavə edildi: \"İctimaiyyətlə Əlaqələr və Marketinq Şöbəsi\"\nPanel əlavə edildi: \"Subpodratçı / Kontragent\"",
+      "at": 1798006723305
+    },
+    {
+      "id": "u-mxzrneqz-0",
+      "role": "user",
+      "content": "5. QRUPAÇ",
+      "at": 1798008185195
+    },
+    {
+      "id": "a-mxzrnerj-1",
+      "role": "assistant",
+      "quick": true,
+      "at": 1798008185215,
+      "content": "Bunu sürətli əmr kimi başa düşmədim. Məsələn: \"normativ sənədləri aç\", \"hüquq qovluğunu aç\", \"3.2-ni təsdiqlənmiş et\"."
+    },
+    {
+      "id": "u-mxzrntng-2",
+      "role": "user",
+      "content": "Biznes Departament qovğunat.",
+      "at": 1798008204508
+    },
+    {
+      "id": "a-mxzrnto1-3",
+      "role": "assistant",
+      "quick": true,
+      "at": 1798008204529,
+      "content": "Bunu sürətli əmr kimi başa düşmədim. Məsələn: \"normativ sənədləri aç\", \"hüquq qovluğunu aç\", \"3.2-ni təsdiqlənmiş et\"."
+    },
+    {
+      "id": "u-mxzro6xq-4",
+      "role": "user",
+      "content": "Bizinəs qovluğunat",
+      "at": 1798008221726
+    },
+    {
+      "id": "a-mxzro6y2-5",
+      "role": "assistant",
+      "quick": true,
+      "at": 1798008221738,
+      "content": "Bunu sürətli əmr kimi başa düşmədim. Məsələn: \"normativ sənədləri aç\", \"hüquq qovluğunu aç\", \"3.2-ni təsdiqlənmiş et\"."
+    },
+    {
+      "id": "u-mxzrom6j-6",
+      "role": "user",
+      "content": "Anbar qovluğunu aç.",
+      "at": 1798008241483
+    },
+    {
+      "id": "a-mxzrom6u-7",
+      "role": "assistant",
+      "content": "1 Anbar logistikası şöbəsi: açılır.",
+      "quick": true,
+      "at": 1798008241494,
+      "actions": [
+        {
+          "type": "open_group",
+          "groupId": 1
+        }
+      ],
+      "actionsState": "done",
+      "actionsRan": 1
+    },
+    {
+      "id": "s-mxzromdm-8",
+      "role": "system",
+      "content": "1 Anbar logistikası şöbəsi: açıldı.",
+      "at": 1798008241738
+    },
+    {
+      "id": "u-mxzroulf-9",
+      "role": "user",
+      "content": "Birinci iş axışına gir.",
+      "at": 1798008252387
+    },
+    {
+      "id": "a-mxzrouls-a",
+      "role": "assistant",
+      "content": "İş Axışları açılır.",
+      "quick": true,
+      "at": 1798008252400
+    },
+    {
+      "id": "u-mxzrp22x-b",
+      "role": "user",
+      "content": "1.1 axışına gir.",
+      "at": 1798008262089
+    },
+    {
+      "id": "a-mxzrp236-c",
+      "role": "assistant",
+      "content": "1.1 Mal qəbulu əməliyyatlarının həyata keçirilməsi üzrə iş axını açılır.",
+      "quick": true,
+      "at": 1798008262098,
+      "actions": [
+        {
+          "type": "open_diagram",
+          "processId": 10
+        }
+      ],
+      "actionsState": "done",
+      "actionsRan": 1
+    },
+    {
+      "id": "s-mxzrp23h-d",
+      "role": "system",
+      "content": "Diaqram açılır...",
+      "at": 1798008262109
+    },
+    {
+      "id": "u-mxzrpaex-e",
+      "role": "user",
+      "content": "Geri qalın.",
+      "at": 1798008272889
+    },
+    {
+      "id": "a-mxzrpaf3-f",
+      "role": "assistant",
+      "quick": true,
+      "at": 1798008272895,
+      "content": "Bunu sürətli əmr kimi başa düşmədim. Məsələn: \"normativ sənədləri aç\", \"hüquq qovluğunu aç\", \"3.2-ni təsdiqlənmiş et\"."
+    },
+    {
+      "id": "u-mxzrpof0-g",
+      "role": "user",
+      "content": "Tehrikat.",
+      "at": 1798008291036
+    },
+    {
+      "id": "a-mxzrpof6-h",
+      "role": "assistant",
+      "quick": true,
+      "at": 1798008291042,
+      "content": "Bunu sürətli əmr kimi başa düşmədim. Məsələn: \"normativ sənədləri aç\", \"hüquq qovluğunu aç\", \"3.2-ni təsdiqlənmiş et\"."
+    }
+  ]
+}

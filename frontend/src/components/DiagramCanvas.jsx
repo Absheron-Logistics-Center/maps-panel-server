@@ -44,6 +44,7 @@ export default function DiagramCanvas({
   onEdgeVia,               // (edgeIndex, via, viaFor) => void — a line of an arrow was dragged to a new place
   onLaneRename,            // (laneIndex) => void — double click on a lane title
   onLaneResize,            // (laneIndex, height, done) => void — the lane's bottom edge dragged
+  onLaneAutoFit,           // 1.9.47: (laneIndex) => void, double click on that edge: fit the boxes
   onBackgroundClick,       // () => void — click on empty canvas area (deselect)
   onSelectedRectChange,    // (rect) => void — the selected node's screen rect moved (drag/resize)
   onNodeInteractionStart,  // () => void — user just started actually moving/resizing/editing a node
@@ -743,9 +744,9 @@ export default function DiagramCanvas({
             {editMode && onLaneResize && (
               <div
                 className="lane-resize"
-                title="Çəkin: panelin hündürlüyünü dəyişin"
+                title="Çəkin: panelin hündürlüyünü dəyişin. İki dəfə basın: içindəki şəkillərə görə avtomatik"
                 onClick={(e) => e.stopPropagation()}
-                onDoubleClick={(e) => e.stopPropagation()}
+                onDoubleClick={(e) => { e.stopPropagation(); onLaneAutoFit?.(idx); }}
                 onMouseDown={(e) => {
                   if (e.button !== 0) return;
                   e.stopPropagation();
@@ -923,6 +924,7 @@ export default function DiagramCanvas({
         // state (not just the base fill) follows the custom color consistently.
         const nodeStyle = { left: node.x, top: node.y, width: node.w, minHeight: node.h };
         // romb: keep the number and text inside its middle, away from the corners
+        if (shape === 'delay') { const r = Math.round((node.h || 60) / 2); nodeStyle.borderRadius = `var(--r-sm) ${r}px ${r}px var(--r-sm)`; }
         if (shape === 'diamond') nodeStyle.padding = `${Math.round((node.h || 150) * 0.2)}px ${Math.round((node.w || 150) * 0.24)}px`;
         if (node.color) {
           const vars = deriveAccentVars(node.color);
@@ -1012,6 +1014,7 @@ export default function DiagramCanvas({
               <div
                 key={side}
                 className={`link-handle ${side} ${shape === 'diamond' ? 'on-diamond' : ''}`}
+                style={dotAt(node, side)}
                 title={process.edges.some(ed => (String(ed.from) === String(node.id) && (ed.s || 'right') === side) || (String(ed.to) === String(node.id) && (ed.e || 'left') === side))
                   ? 'Sürükləyin: buradakı oxun ucunu başqa yerə aparın (Shift + sürükləmə: yeni ox)'
                   : 'Ox çəkmək üçün sürükləyin'}
@@ -1667,6 +1670,14 @@ function rectAnchor(node, side, offset = 0) {
   }
 }
 
+// 1.9.48: a connection dot sits where its arrow touches the shape (on the slanted / curved edge),
+// not on the box around it
+function dotAt(node, side) {
+  if (!node?.w || !node?.h) return undefined;
+  const p = anchor(node, side, 0);
+  return { left: +(p.x - node.x).toFixed(1), top: +(p.y - node.y).toFixed(1) };
+}
+
 export function anchor(node, side, offset = 0) {
   const base = rectAnchor(node, side, offset);
   const shape = node && node.type ? nodeView(node).shape : null;
@@ -1677,7 +1688,14 @@ export function anchor(node, side, offset = 0) {
   const { x, y, w, h } = node;
   const center = { x: x + w / 2, y: y + h / 2 };
   const abs = poly.map(([px, py]) => ({ x: x + (px / 100) * w, y: y + (py / 100) * h }));
-  return rayHitsPolygon(center, base, abs) || base;
+  // 1.9.48: come in from just outside the box, straight across (the way the arrow leaves), and take
+  // the first edge met: the point stays on the line of `offset`, so a moved point is still level
+  // with its arrow (the old ray from the middle slanted, which left small steps in the arrow)
+  const horiz = side === 'left' || side === 'right';
+  const out = { left: [-1, 0], right: [1, 0], top: [0, -1], bottom: [0, 1] }[side] || [0, 0];
+  const start = { x: base.x + out[0], y: base.y + out[1] };
+  const inner = horiz ? { x: center.x, y: base.y } : { x: base.x, y: center.y };
+  return rayHitsPolygon(start, inner, abs) || base;
 }
 
 /* Spread endpoints that share the same node + side so multiple arrows into (or
@@ -1789,17 +1807,24 @@ function straightened(pts, from, to, sSide, eSide) {
   const [fa, fb] = span(from), [ta, tb] = span(to);
   const lo = Math.max(fa, ta), hi = Math.min(fb, tb);
   if (lo > hi) return null;
-  // a diamond, parallelogram, ... has one attach point on its slanted edge: that point must not move
-  // (moved, the arrow would start / end in the air next to the shape)
+  // a diamond, parallelogram, document ... : its attach point lies on the slanted / curved edge.
+  // 1.9.48: such a point may slide along that edge too (anchor() finds it at the new height),
+  // so two documents a few px apart also get one straight arrow. A shape on only one end keeps
+  // its own point when the other box can meet it there.
   const slanted = n => !!SHAPE_POLY[nodeView(n).shape];
   const fixS = slanted(from), fixE = slanted(to);
+  const ok = q => q >= lo && q <= hi;
   let v;
-  if (fixS && fixE) { if (Math.abs(s[k] - e[k]) > 0.5) return null; v = s[k]; }
-  else if (fixS) { if (s[k] < lo || s[k] > hi) return null; v = s[k]; }
-  else if (fixE) { if (e[k] < lo || e[k] > hi) return null; v = e[k]; }
-  // keep the arrowhead where it was if it can, else the start, else the middle of what both share
-  else v = e[k] >= lo && e[k] <= hi ? e[k] : s[k] >= lo && s[k] <= hi ? s[k] : (lo + hi) / 2;
-  return [{ ...s, [k]: v }, { ...e, [k]: v }];
+  if (fixS && !fixE && ok(s[k])) v = s[k];
+  else if (fixE && !fixS && ok(e[k])) v = e[k];
+  // else keep the arrowhead where it was if it can, else the start, else the middle of what both share
+  else v = ok(e[k]) ? e[k] : ok(s[k]) ? s[k] : (lo + hi) / 2;
+  const mid = n => horiz ? (n.y || 0) + (n.h || 0) / 2 : (n.x || 0) + (n.w || 0) / 2;
+  const s2 = fixS ? anchor(from, sSide, v - mid(from)) : { ...s, [k]: v };
+  const e2 = fixE ? anchor(to, eSide, v - mid(to)) : { ...e, [k]: v };
+  if (Math.abs(s2[k] - v) > 0.5 || Math.abs(e2[k] - v) > 0.5) return null;
+  if (horiz ? (sSide === 'right' ? e2.x <= s2.x + 8 : e2.x >= s2.x - 8) : (sSide === 'bottom' ? e2.y <= s2.y + 8 : e2.y >= s2.y - 8)) return null;
+  return [{ ...s, ...s2, [k]: v }, { ...e, ...e2, [k]: v }];
 }
 
 // A tiny sideways piece (under JOG_PX) between two parallel pieces of a line looks like a glitch

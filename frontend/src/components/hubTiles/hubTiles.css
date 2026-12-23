@@ -1,0 +1,28 @@
+/* hubTiles.css (1.9.31): the hub's section tiles, design A (see HubTile.jsx) */
+.section-tile.hub-tile {
+  border: 1px solid var(--border); border-radius: 8px; padding: 26px 18px 20px; gap: 4px;
+  background: var(--surface); box-shadow: none; text-align: center;
+  transition: border-color .18s var(--ease), transform .18s var(--ease), box-shadow .18s var(--ease);
+}
+.section-tile.hub-tile:hover {
+  scale: none; transform: translateY(-2px); border-color: var(--primary); box-shadow: var(--sh-md);
+}
+.section-tile.hub-tile:focus-visible { border-color: var(--primary); box-shadow: var(--ring); }
+.hub-tile-icon {
+  width: 80px; height: 80px; border-radius: 8px; background: var(--primary-soft);
+  display: grid; place-items: center; margin-bottom: 14px; color: var(--primary);
+}
+html[data-theme="dark"] .hub-tile-icon { background: var(--bg-soft); color: var(--primary-dark); }
+/* 1.9.34: the animated icons have a white background: multiplied away in light mode;
+   in dark mode the picture is inverted (black lines turn white, the cyan stays cyan)
+   and its now black background is screened away */
+.hub-gif { width: 74px; height: 74px; display: block; mix-blend-mode: multiply; user-select: none; }
+html[data-theme="dark"] .hub-gif { filter: invert(1) hue-rotate(180deg); mix-blend-mode: screen; }
+.hub-tile .section-tile-title { font-size: 15.5px; font-weight: 700; line-height: 1.3; }
+.hub-tile .section-tile-sub { font-size: 12px; line-height: 1.45; }
+.hub-tile-count {
+  margin-top: 10px; font-size: 11.5px; font-weight: 600; line-height: 1; padding: 4px 8px;
+  border-radius: 4px; background: var(--primary-soft); color: var(--primary-dark);
+  font-variant-numeric: tabular-nums;
+}
+.hub-tile-wrap .tile-edit .title-edit-btn { border-radius: 5px; background: var(--surface); }

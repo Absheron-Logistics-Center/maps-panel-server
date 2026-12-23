@@ -1,5 +1,7 @@
 import { useState, useEffect, useMemo } from 'react';
-import { Download, FileText, FileJson, X, Loader2, Check, FileArchive, Files, Shapes } from 'lucide-react';
+import { Download, FileText, FileJson, X, Check, FileArchive, Files, Shapes } from 'lucide-react';
+// 1.9.36: the app's own loader in place of the spinning circle
+import Loader2 from './loader/MpLoader.jsx';
 import { api } from '../api/client.js';
 import { exportDiagramsToJson } from './diagramExport.js';
 import { diagramsToPdfBlob, diagramsToZip, downloadBlob, safeFileName } from './pdfFiles.js';

@@ -12,6 +12,9 @@ import { MessageCirclePlus, MessageCircle, Check, Trash2, X, Send, Eye, EyeOff, 
 import { anchorFromPoint, hostFor } from './anchors.js';
 import { listComments, addComment, replyComment, patchComment, deleteComment, deleteReply, listPeople } from './api.js';
 import MentionBox, { mentionsOf } from './MentionBox.jsx';
+// 1.9.33: "N açıq şərh" opens a list and jumps to the comment
+import OpenList from './jump/OpenList.jsx';
+import { jumpTo } from './jump/jumpTo.js';
 import './comments.css';
 
 const COLORS = ['#3a7894', '#D4537E', '#1D9E75', '#534AB7', '#BA7517', '#185FA5', '#993C1D', '#0F6E56'];
@@ -77,6 +80,9 @@ export default function CommentsLayer({ page, me }) {
   const [moving, setMoving] = useState(null);  // a pin being dragged to a new spot { id, x, y, color, label }
   const justMoved = useRef(false);
   const pinEls = useRef({});
+  const [listOpen, setListOpen] = useState(false);   // 1.9.33: the open comments popup
+  const [missingId, setMissingId] = useState(null);   // 1.9.35: a comment whose spot cannot be shown now
+  const countEl = useRef(null);
   const cardRef = useRef(null);
   const pageRef = useRef(page);
   pageRef.current = page;
@@ -265,6 +271,23 @@ export default function CommentsLayer({ page, me }) {
   /* ---------- draw ---------- */
   const onThisPage = threads.filter(t => t.page === page || t.page === '*ai');
   const openCount = onThisPage.filter(t => !t.solved).length;
+  // 1.9.33: click the count: one open comment, go to it; more, a list to pick from
+  const openOnes = onThisPage.filter(t => !t.solved);
+  const colorOfThread = t => t.color || colorFor(t.name);
+  function goTo(t) {
+    setListOpen(false);
+    if (hidden) { setHidden(false); saveHidden(false); }
+    setMissingId(null);
+    // its spot cannot be shown: the list opens with this comment and a note, instead of an empty jump
+    jumpTo(t, colorOfThread(t), () => pinEls.current[t.id], m => { setMissingId(m.id); setListOpen(true); });
+  }
+  function onCountClick(e) {
+    countEl.current = e.currentTarget;
+    if (!openOnes.length) return;
+    if (listOpen) { setListOpen(false); return; }
+    if (openOnes.length === 1) goTo(openOnes[0]);
+    else { setMissingId(null); setListOpen(true); }
+  }
   const toggleHidden = () => { const v = !hidden; setHidden(v); saveHidden(v); if (v) setOpenId(null); };
   const solvedCount = onThisPage.length - openCount;
   const shown = hidden ? [] : onThisPage.filter(t => !t.solved || showSolved || t.id === openId);
@@ -429,7 +452,7 @@ export default function CommentsLayer({ page, me }) {
           {onThisPage.length > 0 && !navHost && (
             <div className="cm-bar" role="group" aria-label="Şərhlər">
               <MessageCircle size={14} />
-              <span>{openCount} açıq şərh</span>
+              <button type="button" className="cm-nav-count" onClick={onCountClick} aria-expanded={listOpen}>{openCount} açıq şərh</button>
               <button type="button" onClick={toggleHidden}>
                 {hidden ? <><Eye size={13} />Göstər</> : <><EyeOff size={13} />Gizlət</>}
               </button>
@@ -440,6 +463,10 @@ export default function CommentsLayer({ page, me }) {
               )}
             </div>
           )}
+          {listOpen && openOnes.length > 0 && (
+            <OpenList threads={openOnes} colorOf={colorOfThread} textOn={textOn} initial={initial} when={when}
+              missingId={missingId} anchorEl={countEl.current} onPick={goTo} onClose={() => { setListOpen(false); setMissingId(null); }} />
+          )}
         </>,
         document.body
       )}
@@ -447,9 +474,10 @@ export default function CommentsLayer({ page, me }) {
       {onThisPage.length > 0 && navHost && createPortal(
         <div className="cm-nav" role="group" aria-label="Şərhlər">
           <span className="cm-nav-box">
-          <span className="cm-nav-count" title={`${openCount} açıq şərh${solvedCount ? `, ${solvedCount} həll olunub` : ''}`}>
+          <button type="button" className="cm-nav-count" data-live="comments-list" onClick={onCountClick} aria-expanded={listOpen}
+            title={`${openCount} açıq şərh${solvedCount ? `, ${solvedCount} həll olunub` : ''}. ${openCount > 1 ? 'Siyahını açmaq' : 'Şərhə keçmək'} üçün basın`}>
             <MessageCircle size={15} />{openCount} açıq şərh
-          </span>
+          </button>
           <button type="button" className={`cm-nav-btn ${hidden ? 'on' : ''}`} onClick={toggleHidden}
             title={hidden ? 'Şərhləri göstər' : 'Şərhləri gizlət'} aria-label={hidden ? 'Şərhləri göstər' : 'Şərhləri gizlət'}>
             {hidden ? <Eye size={15} /> : <EyeOff size={15} />}

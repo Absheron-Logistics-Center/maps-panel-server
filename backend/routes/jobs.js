@@ -7,8 +7,11 @@ import { linkRowToItem, readSheets, updateSheetRow, renameJobRows } from '../ser
 import { autoLinkOn } from '../services/flags.js';
 import { homePath, homeArchivePath } from '../services/paths.js';
 import { keepHomeDeleted, homeDeletedIds } from '../services/homeTrash.js';
+import { guardSection, devOnlyFlag } from '../services/devOnly.js';
 
 const router = Router();
+// 1.9.43: the developer's test folders exist only for the developer (services/devOnly.js)
+guardSection(router, { readIdx: () => readIndex(), listKey: 'pdfs', kind: 'jobs' });
 const dataPath = () => (process.env.DATA_PATH || 'data').replace(/^\/|\/$/g, '');
 
 // Same rule as pdfs.js — uploads work on Vercel too, but capped at 3MB there.
@@ -142,7 +145,7 @@ router.post('/group', requireAdmin, async (req, res, next) => {
       return res.status(400).json({ error: 'Valideyn qrup tapılmadı' });
     }
 
-    const group = { id: nextId(idx.groups), name, parentId: parentId || null };
+    const group = { id: nextId(idx.groups), name, parentId: parentId || null, ...devOnlyFlag(req, parentId) };
     idx.groups = [...idx.groups, group];
     await writeIndex(idx, `Create pdf group ${group.id}`, req.user);
     res.status(201).json(group);

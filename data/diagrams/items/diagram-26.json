@@ -146,22 +146,6 @@
       }
     },
     {
-      "id": "6.1",
-      "type": "subprocess",
-      "style": "stroke",
-      "x": 1610,
-      "y": 240,
-      "laneId": "lane-1785488230347",
-      "w": 200,
-      "h": 70,
-      "text": "Sifariş ərazi/anbarda saxlanc ",
-      "info": {
-        "general": [
-          ""
-        ]
-      }
-    },
-    {
       "id": 7,
       "type": "rect",
       "style": "solid",
@@ -372,12 +356,6 @@
       "to": "8.2",
       "s": "bottom",
       "e": "top"
-    },
-    {
-      "from": 6,
-      "to": "6.1",
-      "s": "right",
-      "e": "left"
     },
     {
       "from": 1,

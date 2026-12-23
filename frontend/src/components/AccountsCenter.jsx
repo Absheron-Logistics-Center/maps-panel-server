@@ -3,8 +3,12 @@
 //   <ChangePasswordModal />  own password (forced on the developer's first login)
 import { useEffect, useState } from 'react';
 import { createPortal } from 'react-dom';
-import { X, Users, UserPlus, Loader2, AlertTriangle, KeyRound, Power, Pencil, Check, Eye, EyeOff, ShieldCheck } from 'lucide-react';
+import { X, Users, UserPlus, AlertTriangle, KeyRound, Power, Pencil, Check, Eye, EyeOff, ShieldCheck } from 'lucide-react';
+// 1.9.36: the app's own loader in place of the spinning circle
+import Loader2 from './loader/MpLoader.jsx';
 import { api } from '../api/client.js';
+// 1.9.44: which folders of each section an İstifadəçi may see
+import { FolderButton, FolderList } from './accounts/FolderPicker.jsx';
 
 const ROLE_LABEL = {
   admin: 'Admin',
@@ -20,21 +24,30 @@ const SECTION_ROWS = [
   { kind: 'jobs', label: 'Vəzifə təlimatları' }
 ];
 const ALL_ACCESS = SECTION_ROWS.flatMap(r => [r.kind, `${r.kind}-hesabat`]);
-function accessSummary(list) {
+function accessSummary(list, folders) {
   const a = new Set(list || ALL_ACCESS);
-  if (ALL_ACCESS.every(k => a.has(k))) return 'bütün bölmələr';
+  // 1.9.44: a section limited to some folders says how many
+  const lim = k => (folders && Array.isArray(folders[k]) ? ` (${folders[k].length} qovluq)` : '');
+  if (ALL_ACCESS.every(k => a.has(k)) && !folders) return 'bütün bölmələr';
   const parts = SECTION_ROWS.map(r => {
     const page = a.has(r.kind), hes = a.has(`${r.kind}-hesabat`);
-    if (page && hes) return `${r.label} + hesabat`;
-    if (page) return r.label;
-    if (hes) return `${r.label} (hesabat)`;
+    if (page && hes) return `${r.label} + hesabat${lim(r.kind)}`;
+    if (page) return `${r.label}${lim(r.kind)}`;
+    if (hes) return `${r.label} (hesabat)${lim(r.kind)}`;
     return null;
   }).filter(Boolean);
   return parts.length ? parts.join(', ') : 'heç bir bölmə açıq deyil';
 }
 
-function AccessPicker({ value, onChange }) {
+function AccessPicker({ value, onChange, folders, onFolders }) {
   const on = new Set(value || []);
+  const [openKind, setOpenKind] = useState(null);
+  const fOf = k => (folders && Array.isArray(folders[k]) ? folders[k] : null);
+  const setF = (k, v) => {
+    const n = { ...(folders || {}) };
+    if (v == null) delete n[k]; else n[k] = v;
+    onFolders?.(Object.keys(n).length ? n : null);
+  };
   const all = ALL_ACCESS.every(k => on.has(k));
   const flip = (k) => {
     const n = new Set(on);
@@ -54,10 +67,16 @@ function AccessPicker({ value, onChange }) {
       </div>
       <div className="acc-access-list">
         {SECTION_ROWS.map(r => (
-          <div className="acc-access-row" key={r.kind}>
+          <div className={`acc-access-row ${onFolders ? 'with-folders' : ''}`} key={r.kind}>
             <span className="acc-access-name">{r.label}</span>
+            {onFolders && (
+              <FolderButton value={fOf(r.kind)} open={openKind === r.kind}
+                disabled={!on.has(r.kind) && !on.has(`${r.kind}-hesabat`)}
+                onToggle={() => setOpenKind(k => (k === r.kind ? null : r.kind))} />
+            )}
             <Chip k={r.kind}>Bölmə</Chip>
             <Chip k={`${r.kind}-hesabat`}>Hesabat</Chip>
+            {onFolders && openKind === r.kind && <FolderList kind={r.kind} value={fOf(r.kind)} onChange={v => setF(r.kind, v)} />}
           </div>
         ))}
       </div>
@@ -213,7 +232,7 @@ function AccountsCenter({ onClose, onPassword }) {
     setBusy(true);
     try {
       const patch = { name: edit.name };
-      if ((edit.builtin ? edit.role0 : edit.role) === 'viewer') patch.access = edit.access;
+      if ((edit.builtin ? edit.role0 : edit.role) === 'viewer') { patch.access = edit.access; patch.folders = edit.folders || null; }
       if (!edit.builtin) {
         patch.role = edit.role;
         if (edit.password) patch.password = edit.password;
@@ -272,7 +291,7 @@ function AccountsCenter({ onClose, onPassword }) {
               </select>
             </label>
             <label>Şifrə<PasswordField value={form.password} onChange={v => setForm(f => ({ ...f, password: v }))} onGenerate={() => setForm(f => ({ ...f, password: randomPassword() }))} /></label>
-            {form.role === 'viewer' && <AccessPicker value={form.access} onChange={v => setForm(f => ({ ...f, access: v }))} />}
+            {form.role === 'viewer' && <AccessPicker value={form.access} onChange={v => setForm(f => ({ ...f, access: v }))} folders={form.folders} onFolders={v => setForm(f => ({ ...f, folders: v }))} />}
           </div>
           <div className="acc-actions">
             <button type="button" className="upd-btn ghost" onClick={() => setForm(null)}>Ləğv et</button>
@@ -297,10 +316,10 @@ function AccountsCenter({ onClose, onPassword }) {
                   <span className="acc-who">
                     <b>{u.name}</b>
                     <span>{u.username}{u.builtin ? ', daxili hesab' : ''}{u.disabled ? ', deaktiv' : ''}</span>
-                    {u.role === 'viewer' && <span className="acc-sec-sum" title={accessSummary(u.access)}>{accessSummary(u.access)}</span>}
+                    {u.role === 'viewer' && <span className="acc-sec-sum" title={accessSummary(u.access, u.folders)}>{accessSummary(u.access, u.folders)}</span>}
                   </span>
                   <span className={`acc-role r-${u.role}`}>{ROLE_LABEL[u.role] || u.role}</span>
-                  <button type="button" className="acc-icon-btn" title="Redaktə et" onClick={() => setEdit(editing ? null : { username: u.username, name: u.name, role: u.role, role0: u.role, builtin: u.builtin, password: '', access: u.access || [...ALL_ACCESS] })}><Pencil size={14} /></button>
+                  <button type="button" className="acc-icon-btn" title="Redaktə et" onClick={() => setEdit(editing ? null : { username: u.username, name: u.name, role: u.role, role0: u.role, builtin: u.builtin, password: '', access: u.access || [...ALL_ACCESS], folders: u.folders || null })}><Pencil size={14} /></button>
                   <button type="button" className={`acc-icon-btn ${u.disabled ? 'on' : 'danger'}`} title={u.disabled ? 'Aktiv et' : 'Deaktiv et'} onClick={() => toggle(u)}><Power size={14} /></button>
                 </div>
                 {editing && (
@@ -315,7 +334,7 @@ function AccountsCenter({ onClose, onPassword }) {
                         </label>
                       )}
                       {(u.builtin ? u.role : edit.role) === 'viewer' && (
-                        <AccessPicker value={edit.access} onChange={v => setEdit(x => ({ ...x, access: v }))} />
+                        <AccessPicker value={edit.access} onChange={v => setEdit(x => ({ ...x, access: v }))} folders={edit.folders} onFolders={v => setEdit(x => ({ ...x, folders: v }))} />
                       )}
                       {!u.builtin && (
                         <label className="span2">Yeni şifrə (boş qalsa dəyişmir)<PasswordField value={edit.password} onChange={v => setEdit(x => ({ ...x, password: v }))} onGenerate={() => setEdit(x => ({ ...x, password: randomPassword() }))} /></label>

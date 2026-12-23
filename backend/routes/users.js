@@ -6,7 +6,7 @@
 // No hard delete: switching an account off (disabled) keeps it in the file.
 import { Router } from 'express';
 import {
-  readAccounts, updateAccounts, hashPassword, publicUser, validUsername, developerOf, ROLES, DEV_USERNAME, SECTIONS, cleanAccess
+  readAccounts, updateAccounts, hashPassword, publicUser, validUsername, developerOf, ROLES, DEV_USERNAME, SECTIONS, cleanAccess, cleanFolders
 } from '../services/accounts.js';
 import { BUILTIN_USERS } from './auth.js';
 
@@ -34,7 +34,7 @@ router.get('/', async (_req, res, next) => {
         name: acc.builtins?.[b.username]?.name || b.username,
         role: b.role,
         disabled: !!acc.builtins?.[b.username]?.disabled,
-        ...(b.role === 'viewer' ? { access: cleanAccess(acc.builtins?.[b.username]?.access) || [...SECTIONS] } : {}),
+        ...(b.role === 'viewer' ? { access: cleanAccess(acc.builtins?.[b.username]?.access) || [...SECTIONS], folders: cleanFolders(acc.builtins?.[b.username]?.folders) } : {}),
         builtin: true
       }))
     });
@@ -64,6 +64,7 @@ router.post('/', async (req, res, next) => {
         disabled: false, createdAt: new Date().toISOString(), createdBy: req.user.username
       };
       if (role === 'viewer') made.access = cleanAccess(req.body?.access) || [...SECTIONS];
+      if (role === 'viewer' && req.body?.folders) made.folders = cleanFolders(req.body.folders);
       acc.users.push(made);
       return acc;
     });
@@ -84,10 +85,11 @@ router.put('/:username', async (req, res, next) => {
         if (body.name !== undefined) cur.name = String(body.name).trim().slice(0, 60) || undefined;
         if (body.disabled !== undefined) cur.disabled = !!body.disabled;
         if (body.access !== undefined && b.role === 'viewer') cur.access = cleanAccess(body.access) || [];
+        if (body.folders !== undefined && b.role === 'viewer') cur.folders = cleanFolders(body.folders);
         acc.builtins[target] = cur;
         out = {
           username: target, name: cur.name || target, role: b.role, disabled: !!cur.disabled, builtin: true,
-          ...(b.role === 'viewer' ? { access: cleanAccess(cur.access) || [...SECTIONS] } : {})
+          ...(b.role === 'viewer' ? { access: cleanAccess(cur.access) || [...SECTIONS], folders: cleanFolders(cur.folders) } : {})
         };
         return acc;
       }
@@ -109,6 +111,7 @@ router.put('/:username', async (req, res, next) => {
       }
       if (body.disabled !== undefined) u.disabled = !!body.disabled;
       if (body.access !== undefined) u.access = cleanAccess(body.access) || [];
+      if (body.folders !== undefined) u.folders = cleanFolders(body.folders);
       u.updatedAt = new Date().toISOString();
       u.updatedBy = req.user.username;
       out = { ...publicUser(u), builtin: false };

@@ -15,25 +15,25 @@
       "id": "lane-1789725700764",
       "label": "MB Broker",
       "y": 180,
-      "h": 240
+      "h": 200
     },
     {
       "id": "lane-1789725720003",
       "label": "BDD",
-      "y": 420,
-      "h": 370
+      "y": 380,
+      "h": 280
     },
     {
       "id": "lane-1789725743387",
       "label": "Müştəri",
-      "y": 790,
-      "h": 190
+      "y": 660,
+      "h": 160
     },
     {
       "id": "lane-1789725759964",
       "label": "SƏO",
-      "y": 980,
-      "h": 220
+      "y": 820,
+      "h": 190
     }
   ],
   "nodes": [
@@ -42,9 +42,9 @@
       "type": "pill",
       "style": "solid",
       "x": 100,
-      "y": 25,
+      "y": 30,
       "laneId": "lane-1789725681533",
-      "w": 200,
+      "w": 270,
       "h": 120,
       "text": " Konteynerin terminala daxil \nolması və VPD-də qeydiyyata \ndüşməsi",
       "info": {
@@ -57,11 +57,11 @@
       "id": "1.1",
       "type": "subprocess",
       "style": "stroke",
-      "x": 420,
-      "y": 35,
+      "x": 430,
+      "y": 30,
       "laneId": "lane-1789725681533",
-      "w": 200,
-      "h": 100,
+      "w": 300,
+      "h": 110,
       "text": " VPD tərəfindən \ngündəlik hesabatın \ntərtibi və rəhbərliyə \ngöndərilməsi",
       "info": {
         "general": [
@@ -71,13 +71,13 @@
     },
     {
       "id": "6.1",
-      "type": "rect",
+      "type": "subprocess",
       "style": "stroke",
-      "x": 820,
-      "y": 50,
+      "x": 830,
+      "y": 30,
       "laneId": "lane-1789725681533",
-      "w": 200,
-      "h": 80,
+      "w": 270,
+      "h": 110,
       "text": " VPD tərəfindən \nİnvoyslamanın həyata \nkeçirilməsi ",
       "info": {
         "general": [
@@ -88,11 +88,11 @@
     {
       "id": 2,
       "type": "rect",
-      "style": "stroke",
+      "style": "solid",
       "x": 100,
       "y": 230,
       "laneId": "lane-1789725700764",
-      "w": 200,
+      "w": 260,
       "h": 100,
       "text": "Koordinator (Günay M.) tərəfindən \nsənədlərinn qəbulu və  emalı.",
       "info": {
@@ -104,12 +104,12 @@
     {
       "id": 3,
       "type": "rect",
-      "style": "stroke",
+      "style": "solid",
       "x": 100,
-      "y": 450,
+      "y": 410,
       "laneId": "lane-1789725720003",
-      "w": 200,
-      "h": 80,
+      "w": 260,
+      "h": 90,
       "text": "Sənədlərə baxış \n(ALŞ-R.Rza +BDD-Ə.Tural)",
       "info": {
         "general": [
@@ -118,14 +118,14 @@
       }
     },
     {
-      "id": "",
+      "id": "2.1",
       "type": "document",
-      "style": "stroke",
-      "x": 420,
-      "y": 205,
+      "style": "dashed",
+      "x": 430,
+      "y": 220,
       "laneId": "lane-1789725700764",
-      "w": 200,
-      "h": 150,
+      "w": 300,
+      "h": 100,
       "text": "BDD, MB Broker və ALŞ (Rza) ilə \nemal prosesinin sürətli təşkili ilə \nbağlı Whatsapp qrupunun \nyaradılması",
       "info": {
         "general": [
@@ -134,14 +134,14 @@
       }
     },
     {
-      "id": " ",
+      "id": " 3.1",
       "type": "document",
-      "style": "stroke",
+      "style": "dashed",
       "x": 100,
-      "y": 590,
+      "y": 550,
       "laneId": "lane-1789725720003",
-      "w": 200,
-      "h": 140,
+      "w": 250,
+      "h": 90,
       "text": "SƏO, Tırpark, MB Broker-lə işlərin \nkoordinasiyalı aparılması üçün \nWhatsapp qrupunun yaradılması",
       "info": {
         "general": [
@@ -152,12 +152,12 @@
     {
       "id": 4,
       "type": "rect",
-      "style": "stroke",
-      "x": 420,
-      "y": 440,
+      "style": "solid",
+      "x": 430,
+      "y": 410,
       "laneId": "lane-1789725720003",
-      "w": 200,
-      "h": 100,
+      "w": 290,
+      "h": 80,
       "text": "Müştəri ilə ilkin əlaqənin \nyaradılması üçün işin \nkoordinatora ötürülməsi",
       "info": {
         "general": [
@@ -168,11 +168,11 @@
     {
       "id": 5,
       "type": "rect",
-      "style": "stroke",
-      "x": 420,
-      "y": 850,
+      "style": "solid",
+      "x": 430,
+      "y": 720,
       "laneId": "lane-1789725743387",
-      "w": 200,
+      "w": 290,
       "h": 80,
       "text": "Koordinator tərəfindən \nyükün emalı prosesinin \nrazılaşdırılması",
       "info": {
@@ -184,12 +184,12 @@
     {
       "id": 9,
       "type": "rect",
-      "style": "stroke",
-      "x": 420,
-      "y": 1045,
+      "style": "solid",
+      "x": 320,
+      "y": 900,
       "laneId": "lane-1789725759964",
-      "w": 200,
-      "h": 120,
+      "w": 310,
+      "h": 90,
       "text": " Yükaşırma əməliyyatı üçün \nnəqliyyat vasitəsinin Tırparkdan \nçağrışa verilməsi",
       "info": {
         "general": [
@@ -200,12 +200,12 @@
     {
       "id": 6,
       "type": "rect",
-      "style": "stroke",
+      "style": "solid",
       "x": 820,
-      "y": 450,
+      "y": 410,
       "laneId": "lane-1789725720003",
-      "w": 200,
-      "h": 100,
+      "w": 270,
+      "h": 70,
       "text": "Tarif setkasının təqdim edilməsi \nvə müqavilənin bağlanılması",
       "info": {
         "general": [
@@ -216,12 +216,12 @@
     {
       "id": 7,
       "type": "rect",
-      "style": "stroke",
+      "style": "solid",
       "x": 820,
-      "y": 850,
+      "y": 720,
       "laneId": "lane-1789725743387",
-      "w": 200,
-      "h": 80,
+      "w": 280,
+      "h": 70,
       "text": "Müştəri tərəfindən \nödənişin həyata keçirilməsi",
       "info": {
         "general": [
@@ -232,12 +232,12 @@
     {
       "id": 10,
       "type": "rect",
-      "style": "stroke",
-      "x": 810,
-      "y": 1065,
+      "style": "solid",
+      "x": 740,
+      "y": 900,
       "laneId": "lane-1789725759964",
-      "w": 200,
-      "h": 80,
+      "w": 280,
+      "h": 90,
       "text": "Yükaşırma əməliyyatının icrası\n(D2D  və ya Reloading)",
       "info": {
         "general": [
@@ -248,12 +248,12 @@
     {
       "id": 8,
       "type": "rect",
-      "style": "stroke",
+      "style": "solid",
       "x": 1190,
-      "y": 820,
+      "y": 710,
       "laneId": "lane-1789725743387",
-      "w": 200,
-      "h": 140,
+      "w": 320,
+      "h": 80,
       "text": " Nəqliyyat vasitəsi barəsində \nməlumatların təqdim edilməsi \n(Whatsapp və ya e-mail üzərindən) ",
       "info": {
         "general": [
@@ -264,12 +264,12 @@
     {
       "id": 11,
       "type": "rect",
-      "style": "stroke",
-      "x": 1200,
-      "y": 1030,
+      "style": "solid",
+      "x": 1130,
+      "y": 890,
       "laneId": "lane-1789725759964",
-      "w": 200,
-      "h": 150,
+      "w": 380,
+      "h": 100,
       "text": "Tələb əsasında yükaşırma \nprosesi ilə bağlı foto və ya \nvideoların BDD-yə təqdim edilməsi \n(Whatsapp vasitəsi ilə)",
       "info": {
         "general": [
@@ -279,13 +279,13 @@
     },
     {
       "id": "12.1",
-      "type": "rect",
+      "type": "subprocess",
       "style": "stroke",
-      "x": 1530,
-      "y": 630,
+      "x": 1540,
+      "y": 530,
       "laneId": "lane-1789725720003",
-      "w": 200,
-      "h": 140,
+      "w": 340,
+      "h": 100,
       "text": " Koordinator tərəfindən \nyükaşırmanın yekunlaşması \nbarəsində müştəriyə məlumatın \nverilməsi. ",
       "info": {
         "general": [
@@ -295,13 +295,13 @@
     },
     {
       "id": "12.2",
-      "type": "rect",
+      "type": "subprocess",
       "style": "stroke",
-      "x": 1530,
-      "y": 480,
+      "x": 1550,
+      "y": 410,
       "laneId": "lane-1789725720003",
-      "w": 200,
-      "h": 100,
+      "w": 320,
+      "h": 70,
       "text": "Tələb edilərsə video və ya \nfotoların müştəriyə göndərilməsi",
       "info": {
         "general": [
@@ -316,8 +316,8 @@
       "x": 1530,
       "y": 240,
       "laneId": "lane-1789725700764",
-      "w": 200,
-      "h": 160,
+      "w": 350,
+      "h": 120,
       "text": "Yükün gömrük buraxılışının həyata \nkeçirilməsi üçün MB Broker və ya ALŞ \n(R.Rza) tərəfindən köməklik göstərilməsi",
       "info": {
         "general": [
@@ -329,7 +329,7 @@
   "edges": [
     {
       "from": 3,
-      "to": " ",
+      "to": " 3.1",
       "s": "bottom",
       "e": "top"
     },
@@ -353,7 +353,7 @@
     },
     {
       "from": 2,
-      "to": "",
+      "to": "2.1",
       "s": "right",
       "e": "left",
       "dashed": true
@@ -412,13 +412,15 @@
       "from": 11,
       "to": "12.1",
       "s": "right",
-      "e": "bottom"
+      "e": "bottom",
+      "dashed": true
     },
     {
       "from": "12.1",
       "to": "12.2",
       "s": "top",
-      "e": "bottom"
+      "e": "bottom",
+      "dashed": true
     },
     {
       "from": "12.2",

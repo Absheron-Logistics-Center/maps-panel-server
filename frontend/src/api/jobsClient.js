@@ -68,7 +68,7 @@ export const jobsApi = {
   // Returns { groups, pdfs }
   list: () => jsonRequest('GET', '/api/jobs'),
 
-  createGroup: (name, parentId) => jsonRequest('POST', '/api/jobs/group', { name, parentId: parentId ?? null }),
+  createGroup: (name, parentId, devOnly = false) => jsonRequest('POST', '/api/jobs/group', { name, parentId: parentId ?? null, ...(devOnly ? { devOnly: true } : {}) }),
   renameGroup: (gid, name) => jsonRequest('PUT', `/api/jobs/group/${gid}`, { name }),
   moveGroup: (gid, parentId) => jsonRequest('PUT', `/api/jobs/group/${gid}`, { parentId }),
   deleteGroup: (gid) => jsonRequest('DELETE', `/api/jobs/group/${gid}`),

@@ -63,7 +63,7 @@ export const templatesApi = {
   // Returns { groups, pdfs }
   list: () => jsonRequest('GET', '/api/templates'),
 
-  createGroup: (name, parentId) => jsonRequest('POST', '/api/templates/group', { name, parentId: parentId ?? null }),
+  createGroup: (name, parentId, devOnly = false) => jsonRequest('POST', '/api/templates/group', { name, parentId: parentId ?? null, ...(devOnly ? { devOnly: true } : {}) }),
   renameGroup: (gid, name) => jsonRequest('PUT', `/api/templates/group/${gid}`, { name }),
   moveGroup: (gid, parentId) => jsonRequest('PUT', `/api/templates/group/${gid}`, { parentId }),
   deleteGroup: (gid) => jsonRequest('DELETE', `/api/templates/group/${gid}`),

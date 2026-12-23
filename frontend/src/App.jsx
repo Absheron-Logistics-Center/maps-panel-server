@@ -23,6 +23,7 @@ import { ChangePasswordModal } from './components/AccountsCenter.jsx';
 import { LabelsProvider } from './labels/LabelsContext.jsx';
 import { PlaceholderPens } from './labels/AutoLabel.jsx';
 import { canView, canList, canHesabat } from './access.js';
+import { MpLoader } from './components/loader/MpLoader.jsx';
 
 // ---------------------------------------------------------------------
 // URL <-> view sync. The app has no router (views are just React state),
@@ -332,7 +333,7 @@ export default function App() {
 
   function renderView() {
     if (bootChecking) {
-      return <div className="boot-screen">Yüklənir...</div>;
+      return <div className="boot-screen"><MpLoader size="page" label="Yüklənir..." /></div>;
     }
 
     if (view === 'login') {
@@ -359,7 +360,10 @@ export default function App() {
     if (view === 'sheets') {
       return (
         <SheetsPage
+          key={sheetsKind}
           kind={sheetsKind}
+          reportKinds={['diagrams', 'pdfs', 'templates', 'jobs'].filter(k => canHesabat(k))}
+          onSwitchReport={openSheets}
           withStatus={sheetsKind !== 'templates'}
           onBack={backFromSheets}
           onLogout={onLogout}

@@ -118,6 +118,12 @@ export function diagramChecks(d, label) {
   // an arrow end is right when it is the editor's own attach point of that side (slanted shapes:
   // on the slanted edge), or anywhere on the box's edge (a nearly level line is drawn straight)
   const near = (p, q) => q && Math.hypot(p.x - q.x, p.y - q.y) <= 2.5;
+  // 1.9.48: a nearly level arrow is made straight by sliding its end along the shape's own
+  // (slanted / curved) edge: that end is right when it is the attach point at its own height
+  const slid = (p, n, side) => {
+    const across = side === 'left' || side === 'right' ? p.y - (n.y + n.h / 2) : p.x - (n.x + n.w / 2);
+    return near(p, anchor(n, side, across));
+  };
   edges.forEach((e, i) => {
     out.push({
       group: g, name: `Ox ${nm(e.from)} → ${nm(e.to)}`,
@@ -130,8 +136,8 @@ export function diagramChecks(d, label) {
         if (!p.every(q => finite(q.x, q.y))) return fail('xəttin nöqtəsi rəqəm deyil');
         const o = offs?.[i] || { fromOff: 0, toOff: 0 };
         const p0 = p[0], p1 = p[p.length - 1];
-        if (!near(p0, anchor(a, e.s || 'right', o.fromOff)) && !onBorder(p0, a)) return fail(`fiqur ${nm(a.id)}-in kənarından başlamır`);
-        if (!near(p1, anchor(b, e.e || 'left', o.toOff)) && !onBorder(p1, b)) return fail(`fiqur ${nm(b.id)}-in kənarında bitmir`);
+        if (!near(p0, anchor(a, e.s || 'right', o.fromOff)) && !slid(p0, a, e.s || 'right') && !onBorder(p0, a)) return fail(`fiqur ${nm(a.id)}-in kənarından başlamır`);
+        if (!near(p1, anchor(b, e.e || 'left', o.toOff)) && !slid(p1, b, e.e || 'left') && !onBorder(p1, b)) return fail(`fiqur ${nm(b.id)}-in kənarında bitmir`);
         // a tiny sideways step between two parallel pieces (looks like a glitch)
         for (let k = 1; k + 2 < p.length; k++) {
           const len = Math.hypot(p[k + 1].x - p[k].x, p[k + 1].y - p[k].y);

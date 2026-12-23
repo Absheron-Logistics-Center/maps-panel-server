@@ -1,6 +1,6 @@
 {
   "id": 126,
-  "title": "SATIŞ SONRASI XİDMƏT VƏ MÜŞTƏRİ MÜRACİƏTLƏRİNİN İDARƏ EDİLMƏSİ",
+  "title": "Satiş sonrasi xidmət və müştəri müraciətlərinin idarə edilməsi",
   "subtitle": "ALM-İMS-BD-003",
   "width": 6120,
   "height": 900,
@@ -59,7 +59,7 @@
       "y": 280,
       "laneId": "lane-1794661111580-0",
       "w": 260,
-      "h": 70,
+      "h": 80,
       "text": "Müştərinin məlumatları və müraciətin mövzusu qeyd edilir.",
       "info": {
         "general": [
@@ -133,13 +133,13 @@
     },
     {
       "id": "8.1",
-      "type": "rect",
-      "style": "solid",
+      "type": "subprocess",
+      "style": "stroke",
       "x": 830,
       "y": 280,
       "laneId": "lane-1794661111580-0",
       "w": 260,
-      "h": 80,
+      "h": 70,
       "text": "Araşdırmanı aparacaq aidiyyəti struktur bölmə müəyyən edilir.",
       "info": {
         "general": [
@@ -149,13 +149,13 @@
     },
     {
       "id": "8.2",
-      "type": "rect",
-      "style": "solid",
+      "type": "subprocess",
+      "style": "stroke",
       "x": 1200,
       "y": 280,
       "laneId": "lane-1794661111580-0",
       "w": 250,
-      "h": 80,
+      "h": 70,
       "text": "Müraciət araşdırılmaq üçün həmin bölməyə göndərilir.",
       "info": {
         "general": [
@@ -165,13 +165,13 @@
     },
     {
       "id": "8.3",
-      "type": "rect",
-      "style": "solid",
+      "type": "subprocess",
+      "style": "stroke",
       "x": 1470,
       "y": 450,
       "laneId": "lane-1794661111580-1",
       "w": 300,
-      "h": 80,
+      "h": 70,
       "text": "Müraciət araşdırılır və nəticə Ölkədaxili logistika şöbəsinə bildirilir.",
       "info": {
         "general": [
@@ -376,7 +376,7 @@
       "to": "8.2",
       "s": "right",
       "e": "left",
-      "dashed": false,
+      "dashed": true,
       "via": [
         {
           "x": 2618,
@@ -487,7 +487,8 @@
       "from": "8.2",
       "to": "8.3",
       "s": "bottom",
-      "e": "left"
+      "e": "left",
+      "dashed": true
     }
   ]
 }

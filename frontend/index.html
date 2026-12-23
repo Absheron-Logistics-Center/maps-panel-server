@@ -7,6 +7,8 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+    <!-- the chosen look (Light / Auto / Dark, src/theme/theme.js) before anything is drawn, so it never flashes white -->
+    <script>try{var m=localStorage.getItem('mp-theme'),d=m==='dark'||(m==='auto'&&matchMedia('(prefers-color-scheme: dark)').matches);document.documentElement.setAttribute('data-theme',d?'dark':'light');document.documentElement.style.colorScheme=d?'dark':'light';document.documentElement.setAttribute('data-canvas',d&&localStorage.getItem('mp-canvas')!=='light'?'dark':'light')}catch(e){}</script>
   </head>
   <body>
     <div id="root"></div>

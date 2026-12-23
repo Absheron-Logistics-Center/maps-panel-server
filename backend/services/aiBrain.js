@@ -39,6 +39,8 @@ import { flowOf, diagramHash } from './aiLearn.js';
 import { writeFlowSection, writeFrame, frameKey } from './aiWordWriter.js';
 import { askLLM } from './aiProvider.js';
 import { recordUsage } from './aiStore.js';
+// 1.9.43: Gemini's shared memory never holds the developer's test folders
+import { homeWithoutHidden } from './devOnly.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const isVercel = !!(process.env.VERCEL || process.env.VERCEL_ENV || process.env.NOW_REGION);
@@ -112,7 +114,7 @@ Bu qovluq yeniləmə paketinə və GitHub-a getmir. Silsəniz, AI hər şeyi yen
 const pidOf = g => (g?.parentId == null || g.parentId === '' ? null : Number(g.parentId));
 
 async function learnStructure() {
-  const home = (await getFile(homePath('diagrams')).catch(() => null))?.content || { groups: [], processes: [] };
+  const home = homeWithoutHidden((await getFile(homePath('diagrams')).catch(() => null))?.content || { groups: [], processes: [] });
   const groups = Array.isArray(home.groups) ? home.groups : [];
   const procs = (Array.isArray(home.processes) ? home.processes : []).filter(p => p && p.status !== 'cancelled');
   // archived / deleted diagrams leave the memory; one taken back out of the archive is read again
@@ -193,7 +195,7 @@ async function learnDiagram(id, why = 'dəyişiklik') {
   const key = String(id);
   // a diagram that is not on the list (archived / deleted) is gone for Gemini, even though its
   // file is kept for the Arxiv page
-  const home = (await getFile(homePath('diagrams')).catch(() => null))?.content || {};
+  const home = homeWithoutHidden((await getFile(homePath('diagrams')).catch(() => null))?.content || {});
   const isLive = (home.processes || []).some(p => String(p.id) === key);
   const raw = isLive ? (await getFile(diagramPath(id)).catch(() => null))?.content || null : null;
   const rec = index.get(key);
@@ -464,7 +466,7 @@ export async function startBrain() {
   setTimeout(async () => {
     try {
       await learnStructure();
-      const home = (await getFile(homePath('diagrams')).catch(() => null))?.content || {};
+      const home = homeWithoutHidden((await getFile(homePath('diagrams')).catch(() => null))?.content || {});
       for (const p of home.processes || []) await learnDiagram(p.id, index.has(String(p.id)) ? 'başlanğıc yoxlaması' : 'ilk oxunuş');
       state.lastPoll = Date.now(); saveState();
       log(`ilk yoxlama bitdi: ${index.size} diaqram`);
@@ -479,7 +481,7 @@ export async function startBrain() {
 export async function rescan() {
   if (!started) return null;
   await learnStructure();
-  const home = (await getFile(homePath('diagrams')).catch(() => null))?.content || {};
+  const home = homeWithoutHidden((await getFile(homePath('diagrams')).catch(() => null))?.content || {});
   for (const p of home.processes || []) await learnDiagram(p.id, 'əl ilə');
   return status();
 }

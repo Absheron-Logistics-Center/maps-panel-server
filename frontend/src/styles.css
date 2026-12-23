@@ -799,7 +799,9 @@ top: 50px;
 /* text room inside the tapered 1.8.25 shapes (max-width % is of the node, unlike padding %) */
 .node.extract { flex-direction: column; justify-content: flex-end; align-items: center; gap: 7px; padding-bottom: 12px; }
 .node.extract .num { min-width: 0; }
-.node.extract .text { max-width: 56%; }
+.node.extract .text { max-width: 56%; overflow-wrap: anywhere; flex: 0 1 auto; }
+/* 1.9.48: the number up in the narrow tip, the text in the wide bottom (both inside the triangle) */
+.node.extract .num { position: absolute; left: 50%; top: 36%; transform: translate(-50%, -50%); }
 .node.circle .text { max-width: 70%; }
 .node.offpage { align-items: flex-start; padding-top: 16px; }
 .node.offpage .text { max-width: 80%; }
@@ -841,8 +843,10 @@ top: 50px;
 
 /* triangledown (tərs üçbucaq) — SVG-bodied; keep the label in the wide upper
    half so it stays readable as the shape narrows toward the bottom point. */
-.node.triangledown { align-items: flex-start; padding-top: 12px; }
-.node.triangledown .text { flex: 0 1 auto; }
+.node.triangledown { align-items: flex-start; justify-content: center; padding-top: 12px; }
+.node.triangledown .text { flex: 0 1 auto; max-width: 66%; overflow-wrap: anywhere; text-align: center; }
+/* 1.9.48: the number down in the narrow tip (the mirror of the upward triangle) */
+.node.triangledown .num { position: absolute; left: 50%; top: 60%; transform: translate(-50%, -50%); min-width: 0; }
 
 /* connection handles — large hit area, small dot */
 .node .link-handle {
@@ -1208,8 +1212,11 @@ details[open] summary::before { transform: rotate(90deg); }
    ============================================================ */
 ::-webkit-scrollbar { height: 11px; width: 11px; }
 ::-webkit-scrollbar-track { background: transparent; }
-::-webkit-scrollbar-thumb { background: var(--primary-light); border-radius: 6px; border: 3px solid transparent; background-clip: padding-box; }
-::-webkit-scrollbar-thumb:hover { background: var(--primary); background-clip: padding-box; }
+/* 1.9.33: the same full, rounded thumb as in dark mode, in light gray (no blue) */
+::-webkit-scrollbar-thumb { background: #d4d4d4; border-radius: 6px; border: 3px solid transparent; }
+::-webkit-scrollbar-thumb:hover { background: #b8b8b8; }
+/* the square where the two scrollbars meet: no white box */
+::-webkit-scrollbar-corner { background: transparent; }
 
 @media (max-width: 1080px) {
   .pill-row { flex-wrap: nowrap; overflow-x: auto; }
@@ -1241,7 +1248,7 @@ border-radius: var(--r-lg) var(--r-lg) 25px 25px;
   padding: 14px 16px;
   cursor: pointer;
   user-select: none;
-  background: var(--surface-soft);
+  background: var(--surface);   /* 1.9.50: white, like the card (was #f8fafc) */
   transition: background 0.18s var(--ease);
     border-radius: var(--r-lg);
 }
@@ -3115,6 +3122,7 @@ textarea.sheets-cell-input:disabled { opacity: 0.6; cursor: default; }
   align-items: stretch;
   gap: 0;
   position: relative;
+  flex-wrap: wrap;   /* 1.9.42: the list opens on its own line under the name */
 }
 .nm-name-row input { flex: 1; min-width: 0; }
 .nm-name-row.with-sheet input {
@@ -3129,17 +3137,17 @@ textarea.sheets-cell-input:disabled { opacity: 0.6; cursor: default; }
   border: 1px solid var(--border);
   border-left: none;
   border-radius: 0 var(--r-sm) var(--r-sm) 0;
-  background: var(--bg-soft);
+  background: var(--surface);   /* 1.9.42: one piece with the name box */
   color: var(--text-secondary);
   cursor: pointer;
 }
-.nm-sheet-chevron:hover { color: var(--primary); background: var(--primary-soft); }
+.nm-sheet-chevron:hover, .nm-sheet-chevron[aria-expanded="true"] { color: var(--primary); background: var(--surface-soft); }
+.nm-name-row.with-sheet:focus-within input, .nm-name-row.with-sheet:focus-within .nm-sheet-chevron { border-color: var(--primary); }
+/* 1.9.42: the list opens inside the window (the window grows), so its rounded edge can no longer cut it off */
 .nm-sheet-menu {
-  position: absolute;
-  left: 0;
-  right: 0;
-  top: calc(100% + 4px);
-  z-index: 20;
+  position: static;
+  flex: 0 0 100%;
+  margin-top: 4px;
   max-height: 220px;
   overflow: auto;
   background: var(--surface);
@@ -4241,8 +4249,8 @@ body.canvas-space .diagram-canvas, body.canvas-space .diagram-canvas * { cursor:
    on one line, 10px between them, 16px from the card's right edge */
 .group-head { padding-right: 16px; gap: 10px; }
 .group-head .folder-no {
-  width: 30px; min-width: 30px; height: 30px; padding: 0; box-sizing: border-box;
-  border-radius: 5px; font-size: 15px; font-weight: 800; line-height: 1;
+  width: auto; min-width: 30px; height: 30px; padding: 0 7px; box-sizing: border-box;   /* 1.9.50: 24.1 gets room, 24 stays square */
+  border-radius: 5px; font-size: 15px; font-weight: 800; line-height: 1; white-space: nowrap; font-variant-numeric: tabular-nums;
 }
 .group-head .group-count {
   min-width: 30px; height: 30px; padding: 0 9px; box-sizing: border-box;
@@ -4272,6 +4280,9 @@ body.canvas-space .diagram-canvas, body.canvas-space .diagram-canvas * { cursor:
 /* fonts by role (see --font-text / --font-num / --font-shape) */
 .node, .node-text-edit { font-family: var(--font-shape); }
 .folder-no, .process-item .num, .group-head .group-count, .node .num { font-family: var(--font-num); font-synthesis: none; }
+/* 1.9.33: avatar letters and the name tags under live cursors, in the same rounded font as the numbers */
+.hub-me-av, .pr-tag, .pr-name, .pr-msg-av, .pr-ask-av, .cm-pin, .cmj-av,
+[class$="-av"], [class*="-av "] { font-family: var(--font-num); font-synthesis: none; }
 h1, h2, .home-title, .wn-title { font-family: var(--font-display); }
 /* diagram / document rows: status button, pencil and archive are one group, 4 px apart
    (the row's own gap is 14 px) */

@@ -4,7 +4,9 @@
 // the new diagram(s) go into.
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
-import { X, Loader2, Upload, FileUp, Sparkles, AlertTriangle, Check, Undo2, RotateCcw, Columns2 } from 'lucide-react';
+import { X, Upload, FileUp, Sparkles, AlertTriangle, Check, Undo2, RotateCcw, Columns2 } from 'lucide-react';
+// 1.9.36: the app's own loader in place of the spinning circle
+import Loader2 from '../components/loader/MpLoader.jsx';
 import { readImportFile, ACCEPT, FORMAT_HINT } from './importFile.js';
 import { askAiCheck, applyAiPatch } from './aiAssist.js';
 import { buildDiagramSvg } from '../components/diagramExport.js';

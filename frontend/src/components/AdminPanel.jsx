@@ -23,7 +23,7 @@ import { diagramToVsdx } from './export/vsdxWriter.js';
 import { downloadBlob, safeFileName } from './pdfFiles.js';
 import { asColorString } from './colorUtils.js';
 import { getToken } from '../api/client.js';
-import { repackLanes as repackLanesNodes } from './laneRepack.js';
+import { repackLanes as repackLanesNodes, newLaneId } from './laneRepack.js';
 import { autoNodeHeight } from './nodeMeasure.js';
 import ShapeTile from './shapes/ShapeTile.jsx';
 import './sidePanel/sidePanel.css';
@@ -31,6 +31,7 @@ import { useLabels } from '../labels/LabelsContext.jsx';
 import { tidyEdges } from './ai/aiRoute.js';
 import { tidyEdgesAvoid } from './ai/avoidRoute.js';
 import { portsFor } from './ai/aiBuild.js';
+import CanvasToggle from '../theme/CanvasToggle.jsx';
 
 /* ============ Pill: navbar tab button. Its content is NOT a dropdown —
    the AdminPanel renders the open pill's content in a right sidebar. ============ */
@@ -110,12 +111,16 @@ export default function AdminPanel({ process, selection, setSelection, updatePro
           </Fragment>
         ))}
         {onZoom && (
+          // 1.9.32: the dark-mode background switch sits in its own box left of the zoom box
+          <div className="zoom-group">
+          <CanvasToggle />
           <div className="pill-zoom" title="Miqyas: yalnız diaqramı böyüdür/kiçildir (Ctrl + təkər)">
             <button className="pill-zoom-btn" onClick={() => onZoom(zoom - 0.1)} aria-label="Kiçilt"><Minus size={15} /></button>
             <input className="pill-zoom-range" type="range" min={25} max={200} step={5}
               value={Math.round(zoom * 100)} onChange={e => onZoom(Number(e.target.value) / 100)} aria-label="Miqyas" />
             <button className="pill-zoom-btn" onClick={() => onZoom(zoom + 0.1)} aria-label="Böyüt"><Plus size={15} /></button>
             <button className="pill-zoom-pct" onClick={() => onZoom(1)} title="100%-ə qaytar">{Math.round(zoom * 100)}%</button>
+          </div>
           </div>
         )}
       </div>
@@ -343,7 +348,7 @@ function PanelsSection({ process, selection, setSelection, updateProcess }) {
 
   function addLane() {
     if (!newPanelName.trim()) return;
-    const newLane = { id: `lane-${Date.now()}`, label: newPanelName.trim(), y: 0, h: 180 };
+    const newLane = { id: newLaneId(process.lanes), label: newPanelName.trim(), y: 0, h: 180 };
     updateProcess(p => {
       const newLanes = [...p.lanes, newLane];
       const repacked = repackLanes(newLanes, p.nodes);

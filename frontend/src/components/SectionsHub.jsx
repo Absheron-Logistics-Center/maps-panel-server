@@ -1,18 +1,19 @@
 import { useState, useEffect } from 'react';
-import FeelToggle from '../feel/FeelToggle.jsx';
 import { LogoFull } from './Logo.jsx';
-import { LogOut } from './icons.jsx';
 import { api, setToken, logActivityLogout } from '../api/client.js';
-import { useLabels } from '../labels/LabelsContext.jsx';
 import TitleEditButton from './TitleEditButton.jsx';
-import { UpdateButton, HubAccount } from './UpdateCenter.jsx';
-import { AccountsButton } from './AccountsCenter.jsx';
-import { ActivityButton } from './ActivityCenter.jsx';
+import HubHeader from './hubHeader/HubHeader.jsx';
+import HubTile from './hubTiles/HubTile.jsx';
+import { useHubCounts } from './hubTiles/hubCounts.js';
 import { canSection, SECTION_KINDS } from '../access.js';
-import Welcome1Img from '../assets/welcome/1.png';
-import Welcome2Img from '../assets/welcome/2.png';
-import Welcome3Img from '../assets/welcome/3.png';
-import Welcome4Img from '../assets/welcome/4.png';
+
+// the four sections, in the hub's order; names and subtitles can be changed by admins (settings)
+const TILES = [
+  { kind: 'diagrams', titleKey: 'hub_diagrams_title', title: 'İş Axışları', subKey: 'hub_diagrams_sub', sub: 'Proses xəritələri' },
+  { kind: 'pdfs', titleKey: 'hub_pdf_title', title: 'Normativ Sənədlər', subKey: 'hub_pdf_sub', sub: 'Prosedurlar, prosesler, əsəsnamələr' },
+  { kind: 'templates', titleKey: 'hub_tmpl_title', title: 'Şablonlar', subKey: 'hub_tmpl_sub', sub: 'Sənəd şablonları' },
+  { kind: 'jobs', titleKey: 'hub_jobs_title', title: 'Vəzifə Təlimatları', subKey: 'hub_jobs_sub', sub: 'Struktur bölmələri üzrə vəzifələr' }
+];
 
 function fmtTime(d) {
   const h = d.getHours();
@@ -68,9 +69,9 @@ function TemplateTileIcon() {
 }
 
 export default function SectionsHub({ onPick, onLogout }) {
-  const { t: tLabel } = useLabels();
   const [now, setNow] = useState(new Date());
   const [settings, setSettings] = useState(null);
+  const counts = useHubCounts();
   const role = localStorage.getItem('role');
   const isAdmin = role === 'admin' || role === 'editor_2';
 
@@ -101,22 +102,8 @@ export default function SectionsHub({ onPick, onLogout }) {
 
   return (
     <>
-      <div className="topbar">
-        <div className="top-left">
-          <div className="pill-chip">{fmtTime(now)}</div>
-          <div className="pill-chip">{fmtDate(now)}</div>
-        </div>
-        <div className="top-right">
-          <HubAccount />
-          <AccountsButton />
-          <ActivityButton />
-          <UpdateButton />
-          <FeelToggle />
-          <button className="logout-btn" onClick={logout}>
-            <LogOut size={16} /><span>{tLabel('topbar.logout', 'Çıxış')}</span>
-          </button>
-        </div>
-      </div>
+      {/* 1.9.31: the new hub bar (design A) with Light / Auto / Dark */}
+      <HubHeader time={fmtTime(now)} date={fmtDate(now)} onLogout={logout} />
 <br />
       <div className="home-wrap hub-wrap">
         <LogoFull size="large" />
@@ -139,98 +126,13 @@ export default function SectionsHub({ onPick, onLogout }) {
           </div>
         )}
         <div className="sections-grid">
-          {canSection('diagrams') && (
-          <div className="tile-wrap" data-pr="tile-diagrams">
-            <button className="section-tile" data-live="hub-diagrams" onClick={() => onPick('diagrams')}>
-              <div className="section-tile-icon"><img src={Welcome2Img} /></div>
-              <div className="section-tile-title">{t('hub_diagrams_title', 'İş Axışları')}</div>
-              <div className="section-tile-sub">{t('hub_diagrams_sub', 'Proses xəritələri')}</div>
-            </button>
-            {isAdmin && settings && (
-              <div className="tile-edit">
-                <TitleEditButton
-                  heading="Bölmə adını dəyiş"
-                  nameLabel="Başlıq"
-                  name0={t('hub_diagrams_title', 'İş Axışları')}
-                  withSubtitle subtitleLabel="Alt yazı"
-                  subtitle0={t('hub_diagrams_sub', 'Proses xəritələri')}
-                  onSave={({ name, subtitle }) =>
-                    saveSettings({ hub_diagrams_title: name, hub_diagrams_sub: subtitle })}
-                />
-              </div>
-            )}
-          </div>
-          )}
-
-
-          {canSection('pdfs') && (
-          <div className="tile-wrap" data-pr="tile-pdfs">
-            <button className="section-tile" data-live="hub-pdfs" onClick={() => onPick('pdfs')}>
-              <div className="section-tile-icon"><img src={Welcome1Img} /></div>
-              <div className="section-tile-title">{t('hub_pdf_title', 'Normativ Sənədlər')}</div>
-              <div className="section-tile-sub">{t('hub_pdf_sub', 'Prosedurlar, prosesler, əsəsnamələr')}</div>
-            </button>
-            {isAdmin && settings && (
-              <div className="tile-edit">
-                <TitleEditButton
-                  heading="Bölmə adını dəyiş"
-                  nameLabel="Başlıq"
-                  name0={t('hub_pdf_title', 'Normativ Sənədlər')}
-                  withSubtitle subtitleLabel="Alt yazı"
-                  subtitle0={t('hub_pdf_sub', 'Prosedurlar, prosesler, əsəsnamələr')}
-                  onSave={({ name, subtitle }) =>
-                    saveSettings({ hub_pdf_title: name, hub_pdf_sub: subtitle })}
-                />
-              </div>
-            )}
-          </div>
-          )}
-
-          {canSection('templates') && (
-          <div className="tile-wrap" data-pr="tile-templates">
-            <button className="section-tile" data-live="hub-templates" onClick={() => onPick('templates')}>
-               <div className="section-tile-icon"><img src={Welcome3Img} /></div>
-              <div className="section-tile-title">{t('hub_tmpl_title', 'Şablonlar')}</div>
-              <div className="section-tile-sub">{t('hub_tmpl_sub', 'Sənəd şablonları')}</div>
-            </button>
-            {isAdmin && settings && (
-              <div className="tile-edit">
-                <TitleEditButton
-                  heading="Bölmə adını dəyiş"
-                  nameLabel="Başlıq"
-                  name0={t('hub_tmpl_title', 'Şablonlar')}
-                  withSubtitle subtitleLabel="Alt yazı"
-                  subtitle0={t('hub_tmpl_sub', 'Sənəd şablonları')}
-                  onSave={({ name, subtitle }) =>
-                    saveSettings({ hub_tmpl_title: name, hub_tmpl_sub: subtitle })}
-                />
-              </div>
-            )}
-          </div>
-          )}
-
-          {canSection('jobs') && (
-          <div className="tile-wrap" data-pr="tile-jobs">
-            <button className="section-tile" data-live="hub-jobs" onClick={() => onPick('jobs')}>
-              <div className="section-tile-icon"><img src={Welcome4Img} /></div>
-              <div className="section-tile-title">{t('hub_jobs_title', 'Vəzifə Təlimatları')}</div>
-              <div className="section-tile-sub">{t('hub_jobs_sub', 'Struktur bölmələri üzrə vəzifələr')}</div>
-            </button>
-            {isAdmin && settings && (
-              <div className="tile-edit">
-                <TitleEditButton
-                  heading="Bölmə adını dəyiş"
-                  nameLabel="Başlıq"
-                  name0={t('hub_jobs_title', 'Vəzifə Təlimatları')}
-                  withSubtitle subtitleLabel="Alt yazı"
-                  subtitle0={t('hub_jobs_sub', 'Struktur bölmələri üzrə vəzifələr')}
-                  onSave={({ name, subtitle }) =>
-                    saveSettings({ hub_jobs_title: name, hub_jobs_sub: subtitle })}
-                />
-              </div>
-            )}
-          </div>
-          )}
+          {TILES.filter(x => canSection(x.kind)).map(x => (
+            <HubTile key={x.kind} kind={x.kind}
+              title={t(x.titleKey, x.title)} sub={t(x.subKey, x.sub)}
+              count={counts[x.kind]} onPick={onPick}
+              canEdit={isAdmin && !!settings} titleKey={x.titleKey} subKey={x.subKey}
+              onSave={saveSettings} />
+          ))}
         </div>
       </div>
     </>

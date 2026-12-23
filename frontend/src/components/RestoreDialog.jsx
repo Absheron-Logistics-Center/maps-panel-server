@@ -1,5 +1,7 @@
 import { useState, useMemo, useEffect } from 'react';
-import { ArchiveRestore, FolderPlus, Folder, X, Loader2 } from 'lucide-react';
+import { ArchiveRestore, FolderPlus, Folder, X } from 'lucide-react';
+// 1.9.36: the app's own loader in place of the spinning circle
+import Loader2 from './loader/MpLoader.jsx';
 import './homeArchive.css';
 
 /*

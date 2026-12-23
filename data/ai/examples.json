@@ -274,7 +274,7 @@
         "lane": 3,
         "col": 1,
         "row": 0,
-        "shape": "rect",
+        "shape": "subprocess",
         "style": "stroke",
         "text": "Sorğunun qəbulu, emalı, müştəri ilə əməkdaşlıq münasibətlərin rəsmiləşdirilməsi və zəruri məlumatların ƏKTD-yə göndərilməsi"
       },
@@ -308,7 +308,7 @@
       {
         "id": "11",
         "lane": 4,
-        "col": 4,
+        "col": 5,
         "row": 0,
         "shape": "rect",
         "style": "solid",
@@ -317,7 +317,7 @@
       {
         "id": "12",
         "lane": 4,
-        "col": 5,
+        "col": 6,
         "row": 0,
         "shape": "pill",
         "style": "solid",
@@ -344,7 +344,7 @@
       {
         "id": "10",
         "lane": 4,
-        "col": 4,
+        "col": 5,
         "row": 1,
         "shape": "rect",
         "style": "solid",
@@ -353,7 +353,7 @@
       {
         "id": "8",
         "lane": 5,
-        "col": 3,
+        "col": 4,
         "row": 0,
         "shape": "rect",
         "style": "solid",
@@ -362,7 +362,7 @@
       {
         "id": "9",
         "lane": 5,
-        "col": 4,
+        "col": 5,
         "row": 0,
         "shape": "rect",
         "style": "solid",
@@ -435,19 +435,6 @@
         "e": "top"
       },
       {
-        "from": "7.1",
-        "to": "7.2",
-        "s": "left",
-        "e": "left",
-        "dashed": true
-      },
-      {
-        "from": "7.1",
-        "to": "8",
-        "s": "bottom",
-        "e": "top"
-      },
-      {
         "from": "4",
         "to": "5",
         "s": "bottom",
@@ -470,8 +457,20 @@
         "from": "3",
         "to": "4",
         "s": "right",
-        "e": "left",
+        "e": "left"
+      },
+      {
+        "from": "7.1",
+        "to": "7.2",
+        "s": "bottom",
+        "e": "top",
         "dashed": true
+      },
+      {
+        "from": "7.2",
+        "to": "8",
+        "s": "right",
+        "e": "bottom"
       }
     ]
   },
@@ -507,7 +506,7 @@
       {
         "id": "6",
         "lane": 1,
-        "col": 2,
+        "col": 3,
         "row": 0,
         "shape": "rect",
         "style": "solid",
@@ -534,7 +533,7 @@
       {
         "id": "10",
         "lane": 2,
-        "col": 6,
+        "col": 7,
         "row": 0,
         "shape": "rect",
         "style": "solid",
@@ -561,7 +560,7 @@
       {
         "id": "4",
         "lane": 3,
-        "col": 1,
+        "col": 2,
         "row": 0,
         "shape": "rect",
         "style": "solid",
@@ -570,7 +569,7 @@
       {
         "id": "5",
         "lane": 3,
-        "col": 2,
+        "col": 3,
         "row": 0,
         "shape": "rect",
         "style": "solid",
@@ -579,7 +578,7 @@
       {
         "id": "8",
         "lane": 3,
-        "col": 4,
+        "col": 5,
         "row": 0,
         "shape": "rect",
         "style": "solid",
@@ -588,7 +587,7 @@
       {
         "id": "9",
         "lane": 3,
-        "col": 5,
+        "col": 6,
         "row": 0,
         "shape": "rect",
         "style": "solid",
@@ -606,7 +605,7 @@
       {
         "id": "7",
         "lane": 5,
-        "col": 3,
+        "col": 4,
         "row": 0,
         "shape": "rect",
         "style": "solid",
@@ -615,7 +614,7 @@
       {
         "id": "11",
         "lane": 5,
-        "col": 6,
+        "col": 7,
         "row": 0,
         "shape": "pill",
         "style": "solid",
@@ -630,40 +629,18 @@
         "e": "top"
       },
       {
-        "from": "2",
-        "to": "3",
-        "s": "right",
-        "e": "left"
-      },
-      {
         "from": "3",
         "to": "3.1",
         "s": "bottom",
-        "e": "top"
+        "e": "top",
+        "dashed": true
       },
       {
         "from": "2",
         "to": "2.1",
         "s": "bottom",
-        "e": "top"
-      },
-      {
-        "from": "3.1",
-        "to": "3.2",
-        "s": "left",
-        "e": "left"
-      },
-      {
-        "from": "3.1",
-        "to": "4",
-        "s": "bottom",
-        "e": "top"
-      },
-      {
-        "from": "3.2",
-        "to": "5",
-        "s": "right",
-        "e": "left"
+        "e": "top",
+        "dashed": true
       },
       {
         "from": "5",
@@ -684,12 +661,6 @@
         "e": "left"
       },
       {
-        "from": "9",
-        "to": "10",
-        "s": "right",
-        "e": "left"
-      },
-      {
         "from": "7",
         "to": "8",
         "s": "right",
@@ -700,6 +671,37 @@
         "to": "11",
         "s": "bottom",
         "e": "top"
+      },
+      {
+        "from": "2.1",
+        "to": "3",
+        "s": "right",
+        "e": "left"
+      },
+      {
+        "from": "3.1",
+        "to": "3.2",
+        "s": "bottom",
+        "e": "top",
+        "dashed": true
+      },
+      {
+        "from": "3.2",
+        "to": "4",
+        "s": "right",
+        "e": "bottom"
+      },
+      {
+        "from": "4",
+        "to": "5",
+        "s": "right",
+        "e": "left"
+      },
+      {
+        "from": "9",
+        "to": "10",
+        "s": "top",
+        "e": "left"
       }
     ]
   },
@@ -753,8 +755,8 @@
       {
         "id": "14",
         "lane": 2,
-        "col": 5,
-        "row": 1,
+        "col": 7,
+        "row": 0,
         "shape": "pill",
         "style": "solid",
         "text": "Müştərilər üzrə üzləşmələrin aparılması"
@@ -763,7 +765,7 @@
         "id": "2.2",
         "lane": 2,
         "col": 0,
-        "row": 2,
+        "row": 1,
         "shape": "subprocess",
         "style": "stroke",
         "text": "Stok sıfırlandığı halda öncədən invoicelanma aparılır və mühasibatlıq səviyyəsində qaimə kəsilir"
@@ -772,7 +774,7 @@
         "id": "4.1",
         "lane": 2,
         "col": 1,
-        "row": 2,
+        "row": 1,
         "shape": "document",
         "style": "stroke",
         "text": "Daşınma xidmətinin hesablanıb sistemə yazılması"
@@ -798,7 +800,7 @@
       {
         "id": "11",
         "lane": 3,
-        "col": 3,
+        "col": 5,
         "row": 0,
         "shape": "rect",
         "style": "solid",
@@ -807,7 +809,7 @@
       {
         "id": "12",
         "lane": 3,
-        "col": 4,
+        "col": 6,
         "row": 0,
         "shape": "rect",
         "style": "solid",
@@ -816,7 +818,7 @@
       {
         "id": " 5",
         "lane": 4,
-        "col": 0,
+        "col": 1,
         "row": 0,
         "shape": "rect",
         "style": "solid",
@@ -825,7 +827,7 @@
       {
         "id": " 6",
         "lane": 4,
-        "col": 1,
+        "col": 2,
         "row": 0,
         "shape": "rect",
         "style": "solid",
@@ -834,7 +836,7 @@
       {
         "id": "13",
         "lane": 4,
-        "col": 5,
+        "col": 7,
         "row": 0,
         "shape": "rect",
         "style": "solid",
@@ -843,7 +845,7 @@
       {
         "id": " 7",
         "lane": 5,
-        "col": 0,
+        "col": 2,
         "row": 0,
         "shape": "rect",
         "style": "solid",
@@ -852,7 +854,7 @@
       {
         "id": " 8",
         "lane": 5,
-        "col": 1,
+        "col": 3,
         "row": 0,
         "shape": "rect",
         "style": "solid",
@@ -861,7 +863,7 @@
       {
         "id": " 9",
         "lane": 5,
-        "col": 2,
+        "col": 4,
         "row": 0,
         "shape": "rect",
         "style": "solid",
@@ -870,7 +872,7 @@
       {
         "id": " 10",
         "lane": 5,
-        "col": 3,
+        "col": 5,
         "row": 0,
         "shape": "rect",
         "style": "solid",
@@ -942,29 +944,11 @@
         "e": "left"
       },
       {
-        "from": " 6",
-        "to": " 7",
-        "s": "bottom",
-        "e": "top"
-      },
-      {
         "from": "2.1",
         "to": "2.2",
         "s": "bottom",
         "e": "top",
         "dashed": true
-      },
-      {
-        "from": " 4",
-        "to": " 5",
-        "s": "bottom",
-        "e": "top"
-      },
-      {
-        "from": " 10",
-        "to": "11",
-        "s": "top",
-        "e": "bottom"
       },
       {
         "from": "12",
@@ -975,6 +959,24 @@
       {
         "from": "13",
         "to": "14",
+        "s": "top",
+        "e": "bottom"
+      },
+      {
+        "from": " 4",
+        "to": " 5",
+        "s": "bottom",
+        "e": "top"
+      },
+      {
+        "from": " 6",
+        "to": " 7",
+        "s": "bottom",
+        "e": "top"
+      },
+      {
+        "from": " 10",
+        "to": "11",
         "s": "top",
         "e": "bottom"
       }
@@ -4507,7 +4509,7 @@
         "row": 0,
         "shape": "rect",
         "style": "solid",
-        "text": "Məlumatların Data baza admininə ötürülməsi"
+        "text": "Məlumatların Logistika üzrə mütəxsisə ötürülməsi"
       },
       {
         "id": "5",
@@ -4552,7 +4554,7 @@
         "row": 0,
         "shape": "subprocess",
         "style": "stroke",
-        "text": "Sənədlərin arxivləşdirilməsi, müştəri adı, daşıma marşurutu, tarif, yük qrupu. (Müştəri və daşıyıcı yeni olarsa)"
+        "text": "Sənədlərin qeydiyyata alınması, müştəri adı, daşıma marşurutu, tarif, yük qrupu. (Müştəri və daşıyıcı yeni olarsa)"
       },
       {
         "id": "14.1",
@@ -4651,7 +4653,7 @@
         "row": 0,
         "shape": "pill",
         "style": "solid",
-        "text": "Üzləşmə aktının təsdqilənməsi"
+        "text": "Üzləşmə aktının yekun təsdqilənməsi"
       }
     ],
     "edges": [
@@ -4710,7 +4712,8 @@
         "from": "14.1",
         "to": "14.1.1",
         "s": "top",
-        "e": "bottom"
+        "e": "bottom",
+        "dashed": true
       },
       {
         "from": "14.2",
@@ -4745,12 +4748,6 @@
         "dashed": true
       },
       {
-        "from": "4",
-        "to": "5",
-        "s": "right",
-        "e": "left"
-      },
-      {
         "from": "5",
         "to": "6",
         "s": "bottom",
@@ -4761,19 +4758,6 @@
         "to": "7",
         "s": "right",
         "e": "left"
-      },
-      {
-        "from": "9",
-        "to": "10",
-        "s": "left",
-        "e": "left"
-      },
-      {
-        "from": "9",
-        "to": "9.1",
-        "s": "top",
-        "e": "bottom",
-        "dashed": true
       },
       {
         "from": "14",
@@ -4793,6 +4777,26 @@
         "to": "15",
         "s": "right",
         "e": "top"
+      },
+      {
+        "from": "9.1",
+        "to": "10",
+        "s": "top",
+        "e": "bottom",
+        "dashed": true
+      },
+      {
+        "from": "9",
+        "to": "9.1",
+        "s": "top",
+        "e": "bottom",
+        "dashed": true
+      },
+      {
+        "from": "4.1",
+        "to": "5",
+        "s": "right",
+        "e": "left"
       }
     ]
   },
@@ -5706,15 +5710,6 @@
         "text": "Sifarişin  işlənməsi"
       },
       {
-        "id": "6.1",
-        "lane": 2,
-        "col": 5,
-        "row": 0,
-        "shape": "subprocess",
-        "style": "stroke",
-        "text": "Sifariş ərazi/anbarda saxlanc"
-      },
-      {
         "id": "9.5",
         "lane": 2,
         "col": 7,
@@ -5841,12 +5836,6 @@
         "to": "8.2",
         "s": "bottom",
         "e": "top"
-      },
-      {
-        "from": "6",
-        "to": "6.1",
-        "s": "right",
-        "e": "left"
       },
       {
         "from": "1",
@@ -10367,7 +10356,7 @@
         "lane": 1,
         "col": 2,
         "row": 0,
-        "shape": "rect",
+        "shape": "subprocess",
         "style": "stroke",
         "text": "VPD tərəfindən İnvoyslamanın həyata keçirilməsi"
       },
@@ -10377,11 +10366,11 @@
         "col": 0,
         "row": 0,
         "shape": "rect",
-        "style": "stroke",
+        "style": "solid",
         "text": "Koordinator (Günay M.) tərəfindən sənədlərinn qəbulu və  emalı."
       },
       {
-        "id": "",
+        "id": "2.1",
         "lane": 2,
         "col": 1,
         "row": 0,
@@ -10404,7 +10393,7 @@
         "col": 0,
         "row": 0,
         "shape": "rect",
-        "style": "stroke",
+        "style": "solid",
         "text": "Sənədlərə baxış (ALŞ-R.Rza +BDD-Ə.Tural)"
       },
       {
@@ -10413,7 +10402,7 @@
         "col": 1,
         "row": 0,
         "shape": "rect",
-        "style": "stroke",
+        "style": "solid",
         "text": "Müştəri ilə ilkin əlaqənin yaradılması üçün işin koordinatora ötürülməsi"
       },
       {
@@ -10422,7 +10411,7 @@
         "col": 2,
         "row": 0,
         "shape": "rect",
-        "style": "stroke",
+        "style": "solid",
         "text": "Tarif setkasının təqdim edilməsi və müqavilənin bağlanılması"
       },
       {
@@ -10430,12 +10419,12 @@
         "lane": 3,
         "col": 4,
         "row": 0,
-        "shape": "rect",
+        "shape": "subprocess",
         "style": "stroke",
         "text": "Tələb edilərsə video və ya fotoların müştəriyə göndərilməsi"
       },
       {
-        "id": " ",
+        "id": " 3.1",
         "lane": 3,
         "col": 0,
         "row": 1,
@@ -10448,7 +10437,7 @@
         "lane": 3,
         "col": 4,
         "row": 1,
-        "shape": "rect",
+        "shape": "subprocess",
         "style": "stroke",
         "text": "Koordinator tərəfindən yükaşırmanın yekunlaşması barəsində müştəriyə məlumatın verilməsi."
       },
@@ -10458,7 +10447,7 @@
         "col": 1,
         "row": 0,
         "shape": "rect",
-        "style": "stroke",
+        "style": "solid",
         "text": "Koordinator tərəfindən yükün emalı prosesinin razılaşdırılması"
       },
       {
@@ -10467,7 +10456,7 @@
         "col": 2,
         "row": 0,
         "shape": "rect",
-        "style": "stroke",
+        "style": "solid",
         "text": "Müştəri tərəfindən ödənişin həyata keçirilməsi"
       },
       {
@@ -10476,7 +10465,7 @@
         "col": 3,
         "row": 0,
         "shape": "rect",
-        "style": "stroke",
+        "style": "solid",
         "text": "Nəqliyyat vasitəsi barəsində məlumatların təqdim edilməsi (Whatsapp və ya e-mail üzərindən)"
       },
       {
@@ -10485,7 +10474,7 @@
         "col": 1,
         "row": 0,
         "shape": "rect",
-        "style": "stroke",
+        "style": "solid",
         "text": "Yükaşırma əməliyyatı üçün nəqliyyat vasitəsinin Tırparkdan çağrışa verilməsi"
       },
       {
@@ -10494,7 +10483,7 @@
         "col": 2,
         "row": 0,
         "shape": "rect",
-        "style": "stroke",
+        "style": "solid",
         "text": "Yükaşırma əməliyyatının icrası (D2D  və ya Reloading)"
       },
       {
@@ -10503,14 +10492,14 @@
         "col": 3,
         "row": 0,
         "shape": "rect",
-        "style": "stroke",
+        "style": "solid",
         "text": "Tələb əsasında yükaşırma prosesi ilə bağlı foto və ya videoların BDD-yə təqdim edilməsi (Whatsapp vasitəsi ilə)"
       }
     ],
     "edges": [
       {
         "from": "3",
-        "to": " ",
+        "to": " 3.1",
         "s": "bottom",
         "e": "top"
       },
@@ -10534,7 +10523,7 @@
       },
       {
         "from": "2",
-        "to": "",
+        "to": "2.1",
         "s": "right",
         "e": "left",
         "dashed": true

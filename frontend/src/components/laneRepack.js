@@ -23,8 +23,46 @@ export function laneLabelMinH(label) {
   return Math.ceil(perLine * 7.6) + 36;
 }
 
-export function repackLanes(lanes, nodes) {
-  if (!lanes || lanes.length === 0) return { lanes: lanes || [], nodes: nodes || [] };
+// 1.9.47: a new panel's id. Several panels added in the same moment (Gemini adds four at once)
+// used to get the same "lane-<time>" id; a box in one of them then counted as being in all of
+// them, and every panel above it stretched down to reach it.
+let laneSeq = 0;
+export function newLaneId(lanes = []) {
+  const taken = new Set((lanes || []).map(l => String(l.id)));
+  let id;
+  do { id = `lane-${Date.now().toString(36)}-${(laneSeq++).toString(36)}${Math.random().toString(36).slice(2, 5)}`; } while (taken.has(id));
+  return id;
+}
+
+// 1.9.47: diagrams saved with that bug have panels sharing one id. Give each its own id and put
+// every box in the panel it really sits in (by its middle), so the panels shrink back.
+function splitSharedLaneIds(lanes, nodes) {
+  const seen = new Map();
+  let dup = false;
+  for (const l of lanes) { const k = String(l.id); seen.set(k, (seen.get(k) || 0) + 1); if (seen.get(k) > 1) dup = true; }
+  if (!dup) return { lanes, nodes };
+  const used = new Set();
+  const outLanes = lanes.map(l => {
+    const k = String(l.id);
+    if (seen.get(k) > 1 && used.has(k)) return { ...l, id: newLaneId(lanes), _was: k };
+    used.add(k);
+    return seen.get(k) > 1 ? { ...l, _was: k } : l;
+  });
+  const outNodes = (nodes || []).map(n => {
+    const k = String(n.laneId);
+    if (!(seen.get(k) > 1)) return n;
+    const group = outLanes.filter(l => l._was === k);
+    const cy = (n.y || 0) + (n.h || 100) / 2;
+    const inside = group.find(l => cy >= l.y && cy < l.y + l.h);
+    const near = inside || group.reduce((b, l) => (Math.abs(cy - (l.y + l.h / 2)) < Math.abs(cy - (b.y + b.h / 2)) ? l : b), group[0]);
+    return { ...n, laneId: near.id };
+  });
+  return { lanes: outLanes.map(({ _was, ...l }) => l), nodes: outNodes };
+}
+
+export function repackLanes(lanes0, nodes0) {
+  if (!lanes0 || lanes0.length === 0) return { lanes: lanes0 || [], nodes: nodes0 || [] };
+  const { lanes, nodes } = splitSharedLaneIds(lanes0, nodes0);
 
   // 1. Ensure every node has a valid laneId (infer from current Y if missing).
   const tagged = (nodes || []).map(n => {

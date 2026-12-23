@@ -18,13 +18,9 @@
 
 import { useState, useEffect, useRef, useCallback, useMemo } from 'react';
 import feel from '../../feel/feel.js';
-import {
-  ArrowUp, Square, Paperclip, Camera, Brain, ChevronDown, Check, Copy,
-  RotateCcw, History, SquarePen, Maximize2, Minimize2, FileText, FileSpreadsheet,
-  X, Gauge, Trash2, AlertCircle, Loader2, ChevronRight, Pencil, Search, RefreshCw,
-  Eye, ListTree, Zap, ImagePlus, Cpu, ScanEye, GraduationCap, BookOpen, Plus, Stethoscope,
-  PanelRight, AppWindow, ArrowDownToLine, ExternalLink, Mic, AudioLines, MessageSquare, FileInput, Route, Combine, FolderInput, Circle
-} from 'lucide-react';
+import { ArrowUp, Square, Paperclip, Camera, Brain, ChevronDown, Check, Copy, RotateCcw, History, SquarePen, Maximize2, Minimize2, FileText, FileSpreadsheet, X, Gauge, Trash2, AlertCircle, ChevronRight, Pencil, Search, RefreshCw, Eye, ListTree, Zap, ImagePlus, Cpu, ScanEye, GraduationCap, BookOpen, Plus, Stethoscope, PanelRight, AppWindow, ArrowDownToLine, ExternalLink, Mic, AudioLines, MessageSquare, FileInput, Route, Combine, FolderInput, Circle } from 'lucide-react';
+// 1.9.36: the app's own loader in place of the spinning circle
+import Loader2 from '../loader/MpLoader.jsx';
 import { aiApi, peekReply } from '../../api/aiClient.js';
 import AiActionPopup from './AiActionPopup.jsx';
 import VoiceMode from './voice/VoiceMode.jsx';
@@ -73,6 +69,9 @@ const RESULT_PROMPT = '[Nəticə yoxlaması] Təsdiqlənən dəyişikliklər dia
   'Problem varsa YALNIZ düzəliş əməliyyatlarını ver (lazımsa tidy_edges) və bir cümlə ilə nəyi düzəltdiyini yaz. ' +
   'Hər şey qaydasındadırsa actions boş qalsın və qısa, mehriban bir cümlə ilə nə etdiyini təsdiqlə. "ask" istifadə etmə.';
 const EDIT_ACTIONS = new Set(['add_node', 'update_node', 'delete_node', 'add_edge', 'delete_edge', 'add_lane', 'delete_lane', 'generate_diagram', 'relayout']);
+// 1.9.46: the picture look-back after edits only when the drawing's steps, arrows or layout change;
+// panels added or removed and text edits need no picture (it took a minute for nothing)
+const LOOK_ACTIONS = new Set(['add_node', 'delete_node', 'add_edge', 'delete_edge', 'generate_diagram', 'relayout']);
 // words about the drawing itself: the model gets the picture with the message, not only the data
 const LOOK_WORDS = /\box(lar|u|un|a)?\b|qarış|dolaş|səliqə|yerləş|üst-üstə|arrow|mess|layout|görün|bax\b|yanlış yer|düzəlt/i;
 const CHECK_PROMPT = '[Avtomatik yoxlama] Əlavədəki şəkil sənin təklif etdiyin diaqramın proqramda REAL görünüşüdür. ' +
@@ -786,7 +785,8 @@ export default function AiSidebar({ open, onClose, context, runActions, suggesti
       }
       const res = await aiApi.chatStream(wire, ctx, {
         model: shown('model') ? (model || 'auto') : 'auto',
-        thinking: deep ? 'high' : 'low',
+        // 1.9.46: the result look-back is a quick glance, never deep thinking
+        thinking: deep && !opts.resultCheck ? 'high' : 'low',
         signal: ctl.signal,
         onDelta: t => { raw += t; patch(asstId, { content: peekReply(raw) }); if (liveRef.current && !opts.isCheck && !opts.resultCheck) liveBus.emit('raw', raw); },
         onThought: t => patch(asstId, m => ({ thought: (m.thought || '') + t })),
@@ -1372,7 +1372,7 @@ export default function AiSidebar({ open, onClose, context, runActions, suggesti
       setMessages(m => [...m, sysMsg]);
       // edits on the open diagram: look at what they really drew (once; not after a look-back's own fixes)
       const src = (msgsRef.current || []).find(x => x.id === msgId);
-      if (snapshot && autoCheck && here?.view === 'diagram' && !src?.resultCheck && !src?.quick && restActs.some(a => EDIT_ACTIONS.has(a.type))) {
+      if (snapshot && autoCheck && here?.view === 'diagram' && !src?.resultCheck && !src?.quick && restActs.some(a => LOOK_ACTIONS.has(a.type))) {
         lookBack = { sysMsg, msgId, ran: actions.length };
       }
     } catch (e) {
@@ -1651,7 +1651,8 @@ export default function AiSidebar({ open, onClose, context, runActions, suggesti
                     isLast={i === lastAssistantIdx}
                     busy={busy}
                     elapsed={elapsed}
-                    hadAttachments={!!messages[i - 1]?.attachments?.length}
+                    hadAttachments={!!messages[i - 1]?.attachments?.some(a => a.source !== 'preview')}
+                    lookingBack={!!messages[i - 1]?.auto && messages[i - 1]?.attachments?.some(a => a.source === 'preview')}
                     onCopy={() => copyText(m.content)}
                     onRegenerate={regenerate}
                     onAnswer={send}
@@ -1899,7 +1900,9 @@ function UserMessage({ m, canEdit, onEdit, onPreview, onCopy, onToast }) {
         )}
         <div className="aip-autocheck-text">
           <b><ScanEye size={13} /> Avtomatik yoxlama</b>
-          <span>Qurulacaq diaqramın real görünüşü AI-yə göstərildi — orijinal sənədlə müqayisə edir.</span>
+          <span>{shot?.source === 'preview' && String(m.content || '').startsWith('[Nəticə yoxlaması]')
+            ? 'Dəyişiklikdən sonra diaqramın görünüşü AI-yə göstərildi: düzgün çəkildiyini yoxlayır.'
+            : 'Qurulacaq diaqramın real görünüşü AI-yə göstərildi: orijinal sənədlə müqayisə edir.'}</span>
           {Array.isArray(m.missing) && (
             <span className={m.missing.length ? 'aip-autocheck-miss' : 'aip-autocheck-ok'}>
               {m.missing.length ? `${m.missing.length} sətir mətn diaqramda tapılmadı — AI-yə əlavə etməsi tapşırıldı` : 'Sənəddəki bütün mətn diaqramda var'}
@@ -2039,7 +2042,7 @@ function AiProgress({ m, streaming, elapsed, thoughtOpen, setThoughtOpen }) {
   );
 }
 
-function AssistantMessage({ m, isLast, busy, elapsed, hadAttachments, onCopy, onRegenerate, onAnswer, onReview, onDupe, context }) {
+function AssistantMessage({ m, isLast, busy, elapsed, hadAttachments, lookingBack, onCopy, onRegenerate, onAnswer, onReview, onDupe, context }) {
   const [thoughtOpen, setThoughtOpen] = useState(false);
   const [notesOpen, setNotesOpen] = useState(false);
   const [picked, setPicked] = useState([]);
@@ -2065,7 +2068,7 @@ function AssistantMessage({ m, isLast, busy, elapsed, hadAttachments, onCopy, on
               {streaming ? <Loader2 size={13} className="aip-spin" /> : <Brain size={13} />}
               <span className="aip-thought-label">
                 {waiting
-                  ? (m.status || lastThought || (hadAttachments ? 'Sənəd oxunur…' : 'Düşünürəm…'))
+                  ? (m.status || lastThought || (lookingBack ? 'Nəticə yoxlanılır…' : hadAttachments ? 'Sənəd oxunur…' : 'Düşünürəm…'))
                   : (streaming ? 'Yazır…' : 'Düşüncə prosesi')}
               </span>
               {streaming && <span className="aip-elapsed">{elapsed}s</span>}

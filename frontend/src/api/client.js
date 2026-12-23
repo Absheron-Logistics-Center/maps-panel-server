@@ -105,7 +105,7 @@ export const api = {
   setProcessStatus: (id, status) => request('PUT', `/api/processes/${id}/status`, { status }),
 
   // Diagram groups
-  createGroup: (name, parentId) => request('POST', '/api/processes/group', { name, parentId: parentId ?? null }),
+  createGroup: (name, parentId, devOnly = false) => request('POST', '/api/processes/group', { name, parentId: parentId ?? null, ...(devOnly ? { devOnly: true } : {}) }),
   renameGroup: (gid, name) => request('PUT', `/api/processes/group/${gid}`, { name }),
   moveGroup: (gid, parentId) => request('PUT', `/api/processes/group/${gid}`, { parentId }),
   deleteGroup: (gid) => request('DELETE', `/api/processes/group/${gid}`),

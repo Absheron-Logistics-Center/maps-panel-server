@@ -1,0 +1,23 @@
+{
+  "date": "2026-12-23",
+  "username": "namig",
+  "minutes": 41,
+  "pages": {
+    "diagram": 35,
+    "diagrams": 6
+  },
+  "sessions": [
+    {
+      "start": "2026-12-23T05:47:40.419Z",
+      "end": "2026-12-23T05:49:32.567Z"
+    },
+    {
+      "start": "2026-12-23T06:25:32.556Z",
+      "end": "2026-12-23T07:14:32.473Z"
+    }
+  ],
+  "events": [],
+  "lastMinute": 29966834,
+  "name": "Namig Naghiyev",
+  "role": "admin"
+}

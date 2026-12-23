@@ -3,7 +3,7 @@ import { useState, useEffect, useLayoutEffect, useCallback, useRef, useMemo } fr
 import {
   ChevronLeft, Edit3, Eye, EyeOff, Save, Loader2, CheckCircle2, AlertCircle, Undo2, Redo2,
   Maximize2, Minimize2, PanelRight, PanelRightOpen, X,
-  Play, Pause, SkipBack, SkipForward, RotateCcw, MonitorPlay, Clock, Minus, Plus
+  Play, Pause, SkipBack, SkipForward, RotateCcw, MonitorPlay, Clock, Minus, Plus, GripVertical
 } from './icons.jsx';
 import { LogoFull } from './Logo.jsx';
 import DiagramSwitcher from './DiagramSwitcher.jsx';
@@ -25,7 +25,8 @@ import { StatusControl } from './Status.jsx';
 import SaveReminder from './SaveReminder.jsx';
 import SaveStatus from './SaveStatus.jsx';
 import NameModal from './NameModal.jsx';
-import { repackLanes } from './laneRepack.js';
+import { repackLanes, newLaneId } from './laneRepack.js';
+import { copyBoxes, pasteBoxes, hasClip } from './clipboard/diagramClipboard.js';
 import { buildFromSpec, findLane, nextNodeId as nextFreeNodeId, portsFor, safeShape, safeStyle } from './ai/aiBuild.js';
 import { buildDiagramSvg } from './diagramExport.js';
 import { svgToAttachment } from './ai/aiAttachments.js';
@@ -33,6 +34,10 @@ import { tidyEdges, chooseSides } from './ai/aiRoute.js';
 import { tidyDiagram, laidOutForAction } from './ai/tidyLayout.js';
 import { tidyEdgesAvoid } from './ai/avoidRoute.js';
 import { exportDiagramToJson, exportDiagramToPdf } from './diagramExport.js';
+import CanvasToggle from '../theme/CanvasToggle.jsx';
+// 1.9.34: presentation bar, design A (square buttons)
+import './presentBar/presentBar.css';
+import { usePresentDock } from './presentBar/usePresentDock.js';
 import { downloadBlob, safeFileName } from './pdfFiles.js';
 import { diagramToVsdx } from './export/vsdxWriter.js';
 import { moveRenameAction, mergeDiagramsAction } from './ai/diagramOps.js';
@@ -183,6 +188,7 @@ export default function Diagram({ processId, focusNodeId, onBack, onLogout, onOp
   const [presentShowPopup, setPresentShowPopup] = useState(true);
   // Per-node dwell while auto-playing — user adjustable 1s…10s via the slider.
   const [presentDwell, setPresentDwell] = useState(4000); // ms
+  const presentDock = usePresentDock();   // 1.9.41: the bar's edge (bottom, top, left, right)
   // Inline "jump to node" editor for the presentation counter (null = not editing).
   const [presentJumpDraft, setPresentJumpDraft] = useState(null);
   // A new edge awaiting confirmation because it would cross existing arrow(s).
@@ -350,6 +356,24 @@ export default function Diagram({ processId, focusNodeId, onBack, onLogout, onOp
     return () => window.removeEventListener('beforeunload', onBeforeUnload);
   }, []);
 
+  // 1.9.47: where the pointer is on the drawing (for pasting there); null when it is off the drawing
+  const pointerRef = useRef(null);
+  useEffect(() => {
+    const move = e => { pointerRef.current = { cx: e.clientX, cy: e.clientY }; };
+    window.addEventListener('mousemove', move, { passive: true });
+    return () => window.removeEventListener('mousemove', move);
+  }, []);
+  function pointerOnCanvas() {
+    const p = pointerRef.current;
+    const canvas = containerRef.current?.querySelector('.diagram-canvas');
+    const box = containerRef.current?.getBoundingClientRect();
+    if (!p || !canvas || !box) return null;
+    if (p.cx < box.left || p.cx > box.right || p.cy < box.top || p.cy > box.bottom) return null;
+    const r = canvas.getBoundingClientRect();
+    const z = zoomRef.current || 1;
+    return { x: (p.cx - r.left) / z, y: (p.cy - r.top) / z };
+  }
+
   useEffect(() => {
     function onKeyDown(e) {
       if (!editMode) return;
@@ -392,6 +416,37 @@ export default function Diagram({ processId, focusNodeId, onBack, onLogout, onOp
       if (typing) return;
       // Ctrl/Cmd+A selects all nodes.
       if (key === 'a') { e.preventDefault(); selectAllNodes(); return; }
+      // 1.9.47: Ctrl/Cmd+C copies, +X cuts, +V pastes the selected boxes (diagramClipboard.js)
+      if (key === 'c' || key === 'x') {
+        const ids = selectedIdsRef.current.length ? selectedIdsRef.current
+          : (selectionRef.current?.kind === 'node' ? [selectionRef.current.id] : []);
+        if (!ids.length || window.getSelection?.()?.toString()) return;   // copying page text: leave it
+        e.preventDefault();
+        const n = copyBoxes(processRef.current, ids);
+        if (n && key === 'x') {
+          const idSet = new Set(ids.map(String));
+          updateProcess(p => {
+            const nodes = p.nodes.filter(nd => !idSet.has(String(nd.id)));
+            const edges = p.edges.filter(ed => !idSet.has(String(ed.from)) && !idSet.has(String(ed.to)));
+            const r = repackLanes(p.lanes, nodes);
+            return { ...p, nodes: r.nodes, lanes: r.lanes, edges };
+          });
+          setSelectedIds([]); setSelection(null); setModalAnchorRect(null);
+        }
+        return;
+      }
+      if (key === 'v' && hasClip()) {
+        e.preventDefault();
+        const out = pasteBoxes(processRef.current, pointerOnCanvas());
+        if (!out) return;
+        updateProcess(p => {
+          const r = repackLanes(p.lanes, [...p.nodes, ...out.nodes]);
+          return { ...p, nodes: r.nodes, lanes: r.lanes, edges: [...p.edges, ...out.edges] };
+        });
+        setSelection(null);
+        setSelectedIds(out.ids);
+        return;
+      }
       if (key === 'z' && !e.shiftKey) { e.preventDefault(); undo(); }
       else if ((key === 'z' && e.shiftKey) || key === 'y') { e.preventDefault(); redo(); }
     }
@@ -701,6 +756,23 @@ export default function Diagram({ processId, focusNodeId, onBack, onLogout, onOp
     };
     if (done) updateProcess(apply, `lane-${laneIndex}-height`);
     else updateProcessLive(apply);
+    /* eslint-disable-next-line */
+  }, []);
+  // 1.9.47: double click on the panel's bottom edge: the height fits its boxes snugly (never below
+  // its title); an empty panel goes back to the usual height
+  const onLaneAutoFit = useCallback((laneIndex) => {
+    updateProcess(p => {
+      const lane = p.lanes[laneIndex];
+      if (!lane) return p;
+      const has = p.nodes.some(n => n.laneId === lane.id);
+      const lanes = p.lanes.map((l, i) => {
+        if (i !== laneIndex) return l;
+        const { minH, ...rest } = l;
+        return has ? { ...rest, minH: 60 } : rest;
+      });
+      const r = repackLanes(lanes, p.nodes);
+      return { ...p, lanes: r.lanes, nodes: r.nodes };
+    }, `lane-${laneIndex}-height`);
     /* eslint-disable-next-line */
   }, []);
 
@@ -1421,7 +1493,7 @@ export default function Diagram({ processId, focusNodeId, onBack, onLogout, onOp
         }
         case 'add_lane': {
           updateProcess(p => {
-            const lane = { id: `lane-${Date.now()}`, label: a.label || 'Yeni panel', y: 0, h: LANE_MIN_H };
+            const lane = { id: newLaneId(p.lanes), label: a.label || 'Yeni panel', y: 0, h: LANE_MIN_H };
             const r = repackLanes([...p.lanes, lane], p.nodes);
             return { ...p, lanes: r.lanes, nodes: r.nodes };
           });
@@ -1705,13 +1777,15 @@ export default function Diagram({ processId, focusNodeId, onBack, onLogout, onOp
     <>
       <div className={`topbar tb-edit ${presenting ? 'is-hidden' : ''}`}>
         <div className="top-left">
-          <button className="pill-chip back-chip" onClick={onBack}>
+          {/* 1.9.42 (design A): Geri is its own box; the title box shows folder, number and name and opens the list */}
+          <button className="pill-chip back-chip dsw-back" onClick={onBack} title="Geri" aria-label="Geri">
             <ChevronLeft size={16} />
-            <span className="label">{process?.title || '...'}</span>
           </button>
+          {!onOpenProcess && <span className="dsw-title-btn static"><b className="dsw-name">{process?.title || '...'}</b></span>}
           {onOpenProcess && (
             <DiagramSwitcher
               processId={processId}
+              title={process?.title}
               onOpen={async id => {
                 // finish a pending save first (saving is instant, this only waits for one in flight)
                 if (!isViewer && dirty) { try { await save({ auto: true }); } catch { /* the draft stays in this browser */ } }
@@ -1909,7 +1983,7 @@ export default function Diagram({ processId, focusNodeId, onBack, onLogout, onOp
             style={!isViewer && editMode && panelOpen ? { paddingTop: navbarH - 60, marginRight: sidebarOpen ? 400 : undefined } : undefined}
           >
             {loading && (
-              <div className="empty-state"><Loader2 size={20} className="spin" />Yüklənir...</div>
+              <div className="empty-state"><Loader2 size="page" label="Yüklənir..." /></div>
             )}
             {error && !loading && (
               <div className="empty-state error">{error}</div>
@@ -1937,6 +2011,7 @@ export default function Diagram({ processId, focusNodeId, onBack, onLogout, onOp
                   onEdgeVia={onEdgeVia}
                   onLaneRename={onLaneRename}
                   onLaneResize={onLaneResize}
+                  onLaneAutoFit={onLaneAutoFit}
                   onBackgroundClick={closeModal}
                   onSelectedRectChange={setModalAnchorRect}
                   onNodeInteractionStart={() => setInteracting(true)}
@@ -1994,22 +2069,29 @@ export default function Diagram({ processId, focusNodeId, onBack, onLogout, onOp
         )}
       </div>
 
+      {presenting && presentDock.drag && <div className={`pb-zone pb-zone-${presentDock.drag.side}`} aria-hidden="true" />}
       {presenting && (
-        <div className="present-bar" onMouseDown={e => e.stopPropagation()}>
+        <div className={`present-bar pb-a pb-dock-${presentDock.dock} ${presentDock.drag ? 'pb-dragging' : ''}`}
+          style={presentDock.style} onMouseDown={e => e.stopPropagation()}>
+          {/* 1.9.41: drag by the grip to the bottom, top, left or right edge */}
+          <span className="present-grip drag-handle" onPointerDown={presentDock.onGripDown}
+            title="Sürüşdürün: aşağı, yuxarı, sola və ya sağa" aria-label="Zolağı yerindən tərpət" role="button" tabIndex={-1}>
+            <GripVertical size={15} />
+          </span>
           <button className="present-btn" onClick={presentRestart} title="Əvvələ qayıt">
-            <RotateCcw size={18} />
+            <RotateCcw size={16} />
           </button>
           <button className="present-btn" onClick={() => { setPresentPlaying(false); presentPrev(); }}
             disabled={presentIndex <= 0} title="Əvvəlki">
-            <SkipBack size={18} />
+            <SkipBack size={16} />
           </button>
           <button className="present-btn play" onClick={presentTogglePlay}
             title={presentPlaying ? 'Dayandır' : 'Oynat'}>
-            {presentPlaying ? <Pause size={20} /> : <Play size={20} />}
+            {presentPlaying ? <Pause size={16} /> : <Play size={16} />}
           </button>
           <button className="present-btn" onClick={() => { setPresentPlaying(false); presentNext(); }}
             disabled={presentIndex >= presentOrder.length - 1} title="Növbəti">
-            <SkipForward size={18} />
+            <SkipForward size={16} />
           </button>
 
           <div className="present-count" title="Nömrəyə keçmək üçün klikləyin">
@@ -2047,16 +2129,17 @@ export default function Diagram({ processId, focusNodeId, onBack, onLogout, onOp
             onClick={() => setPresentShowPopup(v => !v)}
             title={presentShowPopup ? 'Popup-u gizlət' : 'Popup-u göstər'}
           >
-            {presentShowPopup ? <Eye size={18} /> : <EyeOff size={18} />}
+            {presentShowPopup ? <Eye size={16} /> : <EyeOff size={16} />}
           </button>
 
           <label className="present-speed" title="Hər node üçün müddət">
-            <Clock size={20} />
+            <Clock size={15} />
             <input
               type="range"
               min={1}
               max={10}
               step={1}
+              className="zoom-range"
               value={Math.round(presentDwell / 1000)}
               onChange={e => setPresentDwell(Number(e.target.value) * 1000)}
             />
@@ -2065,7 +2148,7 @@ export default function Diagram({ processId, focusNodeId, onBack, onLogout, onOp
 
           <div className="present-sep" />
           <button className="present-btn exit" onClick={exitPresentation} title="Təqdimatdan çıx (Esc)">
-            <X size={18} />
+            <X size={16} />
           </button>
         </div>
       )}
@@ -2127,7 +2210,9 @@ function normalizeProcess(p) {
     id: l.id || `lane-${i + 1}`,
     label: l.label || '',
     y: l.y ?? 0,
-    h: l.h ?? LANE_MIN_H
+    h: l.h ?? LANE_MIN_H,
+    // 1.9.47: a height set by hand stays after reopening (it was dropped here)
+    ...(l.minH != null ? { minH: l.minH } : {})
   }));
   // Coerce any legacy colour-objects (theme / per-node / per-edge) into plain
   // strings so nothing downstream ever calls a string method on an object.
@@ -2139,13 +2224,17 @@ function normalizeProcess(p) {
   const edges = (p.edges || []).map(e =>
     (e.color != null && typeof e.color !== 'string') ? { ...e, color: asColorString(e.color) } : e
   );
+  // 1.9.47: a diagram saved with panels sharing one id (several added at once): each panel gets its
+  // own id and every box its real panel, so the stretched panels shrink back as soon as it opens
+  const shared = new Set(lanes.map(l => String(l.id))).size !== lanes.length;
+  const fixed = shared ? repackLanes(lanes, nodes) : { lanes, nodes };
   return {
     ...p,
     theme: normalizeTheme(p.theme),
     width: p.width || 1200,
     height: p.height || 600,
-    lanes,
-    nodes,
+    lanes: fixed.lanes,
+    nodes: fixed.nodes,
     edges
   };
 }
@@ -2155,7 +2244,10 @@ function normalizeProcess(p) {
 function ZoomSlider({ zoom, onZoom, shifted }) {
   const pct = Math.round(zoom * 100);
   return (
-    <div className={`zoom-slider ${shifted ? 'shifted' : ''}`} onMouseDown={e => e.stopPropagation()}>
+    // 1.9.32: a dock holds the dark-mode background switch (its own box) and the zoom box side by side
+    <div className={`zoom-dock ${shifted ? 'shifted' : ''}`} onMouseDown={e => e.stopPropagation()}>
+    <CanvasToggle />
+    <div className="zoom-slider">
       <button className="zoom-btn" onClick={() => onZoom(zoom - 0.1)} title="Kiçilt (Ctrl + təkər)" aria-label="Kiçilt"><Minus size={15} /></button>
       <input
         className="zoom-range"
@@ -2166,6 +2258,7 @@ function ZoomSlider({ zoom, onZoom, shifted }) {
       />
       <button className="zoom-btn" onClick={() => onZoom(zoom + 0.1)} title="Böyüt (Ctrl + təkər)" aria-label="Böyüt"><Plus size={15} /></button>
       <button className="zoom-pct" onClick={() => onZoom(1)} title="100%-ə qaytar">{pct}%</button>
+    </div>
     </div>
   );
 }

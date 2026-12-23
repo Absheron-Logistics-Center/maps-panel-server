@@ -235,10 +235,17 @@ html body .confirm-text { padding: 8px 20px 16px !important; margin: 0 !importan
 html body h2.home-title {
   font-family: var(--font-display); font-size: 24px; font-weight: 600; line-height: 1.61;
   letter-spacing: 0; color: #2f5266; text-align: center;
+  /* 1.9.32: the hover area reaches past the pen on both sides (the title stays centred), so moving
+     the mouse from the text to the pen no longer loses the hover and hides the pen */
+  padding-inline: 44px;
 }
 html body h2.home-title .title-edit-btn {
   width: 26px; height: 26px; margin-left: 8px; margin-right: -34px; vertical-align: middle;
-  border-radius: 5px; opacity: 0; pointer-events: none; transition: opacity .15s var(--ease);
+  border-radius: 5px; opacity: 0;
+  /* hidden (and not clickable) only after a short pause, so a quick or slightly off move still reaches it */
+  transition: opacity .15s var(--ease) .35s, visibility 0s linear .5s; visibility: hidden;
 }
 html body h2.home-title:hover .title-edit-btn,
-html body h2.home-title .title-edit-btn:focus-visible { opacity: 1; pointer-events: auto; }
+html body h2.home-title .title-edit-btn:focus-visible {
+  opacity: 1; visibility: visible; transition: opacity .15s var(--ease);
+}

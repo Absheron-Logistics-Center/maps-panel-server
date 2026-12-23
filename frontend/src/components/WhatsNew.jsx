@@ -8,10 +8,13 @@
 import { useEffect, useMemo, useState, useCallback } from 'react';
 import { createPortal } from 'react-dom';
 import { X, ChevronLeft, ChevronRight, Sparkles } from 'lucide-react';
-import shapesImg from '../assets/whatsnew/shapes.jpg';
-import hubbarImg from '../assets/whatsnew/hubbar.jpg';
+import darkmodeImg from '../assets/whatsnew/darkmode.jpg';
+import titleboxImg from '../assets/whatsnew/titlebox.jpg';
+import presentbarImg from '../assets/whatsnew/presentbar.jpg';
+import voiceImg from '../assets/whatsnew/voice.jpg';
+import reportswitchImg from '../assets/whatsnew/reportswitch.jpg';
 
-const TOUR_ID = 'v1.8.25';
+const TOUR_ID = 'v2.0';
 const KEY = u => `mp-whatsnew:${u || 'anon'}`;
 
 // who: 'all' | 'admin' (admins and the developer) | a function(role) => bool
@@ -19,18 +22,39 @@ const KEY = u => `mp-whatsnew:${u || 'anon'}`;
 // accounts never see it (the pictures show the admin screen they do not have).
 const PAGES = [
   {
-    id: 'shapes',
-    img: shapesImg,
+    id: 'darkmode',
+    img: darkmodeImg,
     who: 'admin',
-    title: 'Doqquz yeni forma və yeni yan panellər',
-    text: 'Proseslər panelində doqquz yeni forma var: Dairə (istinad), Başqa səhifəyə, Verilənlər bazası, Çoxlu sənəd, Ekran, Dövr həddi, Qeyd mötərizəsi, Çıxarış və Daxili yaddaş. Hamısı Tam, Stroke və Kəsik ola bilər. Redaktə rejimindəki yan panellər (Başlıq, Rəng seçimi, Sütunlar, Proseslər, Oxlar, Paylaş) də yeni görünüşdədir: hər şey əvvəlki kimi işləyir.'
+    title: 'Qaranlıq görünüş: Açıq, Avto və ya Qaranlıq',
+    text: 'Yuxarı sağdakı üç düymə ilə görünüşü seçin: Açıq, Avto (kompüterinizin rejiminə uyğun) və ya Qaranlıq. Qaranlıqda diaqramın fonunu da seçə bilərsiniz: miqyas zolağının yanındakı "Fon" düyməsi ilə ağ və ya qara. Bu yalnız ekrana təsir edir: çap, PDF və ixrac həmişə ağ qalır.'
   },
   {
-    id: 'hubbar',
-    img: hubbarImg,
+    id: 'titlebox',
+    img: titleboxImg,
     who: 'admin',
-    title: 'Bölmələr arasında birbaşa keçid',
-    text: 'Dörd bölmənin yuxarı zolağının ortasında İş Axışları, Normativ Sənədlər, Şablonlar və Vəzifə Təlimatları var: birinə basın, ana səhifəyə qayıtmadan o bölməyə keçin. Axtarış sahəsi həmişə açıqdır, yazmağa başlayın.'
+    title: 'Diaqramın başlığı: qovluq və diaqram',
+    text: 'Diaqramın başlığı iki hissədir. Soldakı qovluq adına basın: bütün qovluqlar açılır, birini seçib içindəki diaqrama keçin. Sağdakı diaqram adına basın: həmin qovluğun diaqramları açılır, axtarışla tez tapın.'
+  },
+  {
+    id: 'reportswitch',
+    img: reportswitchImg,
+    who: 'admin',
+    title: 'Hesabatlar arasında keçid',
+    text: 'Hesabat səhifəsində yuxarıdakı başlığa basın: bütün bölmələrin hesabatları açılır (İş axışları, Normativ sənədlər, Şablonlar, Vəzifə təlimatları). Birini seçin, dərhal həmin hesabata keçin.'
+  },
+  {
+    id: 'presentbar',
+    img: presentbarImg,
+    who: 'admin',
+    title: 'Təqdimat zolağı: istədiyiniz kənarda',
+    text: 'Təqdimat zolağını ⠿ tutacağından tutub ekranın istənilən kənarına sürükləyin: aşağı, yuxarı, sol və ya sağ. Yanlarda zolaq şaquli olur. Seçdiyiniz yer bu brauzerdə yadda qalır. Sürgü ilə hər addımın neçə saniyə göstəriləcəyini seçin.'
+  },
+  {
+    id: 'voice',
+    img: voiceImg,
+    who: 'admin',
+    title: '"Hey Gemini": səslə idarə',
+    text: 'Panel açıq olanda "Hey Gemini" deyin: sağ yuxarıda halqa görünür və Gemini sizi dinləyir. Azərbaycanca danışın, məsələn "Anbar qovluğunu aç". Gemini səslə cavab verir; təsdiq lazım olanda "bəli" və ya "xeyr" deyin. Halqaya basmaq Gemini-ni dayandırır. Chrome brauzerində, https ünvanında və mikrofon icazəsi ilə işləyir.'
   }
 ];
 

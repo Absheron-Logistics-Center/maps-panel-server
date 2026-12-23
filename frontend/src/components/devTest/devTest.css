@@ -1,0 +1,41 @@
+/* devTest.css (1.9.43): test folders: dashed amber number, a "Test" tag, the thin divider line,
+   and the switch in the "Yeni qrup" window */
+.folder-no.test, .dsw-badge.test, .dsw-no.test {
+  background: #fff7e6 !important; color: #8a5a00 !important;
+  border: 1.5px dashed #d9a23a; box-sizing: border-box;
+}
+html[data-theme="dark"] .folder-no.test, html[data-theme="dark"] .dsw-badge.test, html[data-theme="dark"] .dsw-no.test {
+  background: rgba(217, 162, 58, 0.14) !important; color: #f0c26b !important; border-color: #b8862f;
+}
+.test-tag {
+  flex: none; font-size: 10.5px; font-weight: 700; line-height: 1; padding: 3px 6px; border-radius: 4px;
+  background: #fff1d6; color: #8a5a00; margin-left: 6px;
+}
+html[data-theme="dark"] .test-tag { background: rgba(217, 162, 58, 0.16); color: #f0c26b; }
+.test-sep {
+  display: flex; align-items: center; gap: 10px; margin: 14px 0 8px; color: var(--text-muted);
+  font-size: 12px; font-weight: 600;
+}
+.test-sep::before, .test-sep::after { content: ''; flex: 1; height: 1px; background: var(--border); }
+
+/* the switch in the "Yeni qrup" window (1.9.45: a real switch, as in the design) */
+.nm-test {
+  display: flex; align-items: center; gap: 11px; padding: 10px 12px; border-radius: 6px; cursor: pointer;
+  border: 1px dashed #d9a23a; background: #fffaf0; text-align: left; width: 100%;
+  text-transform: none; letter-spacing: 0; font: inherit; color: var(--text-primary);
+}
+html[data-theme="dark"] .nm-test { background: rgba(217, 162, 58, 0.08); border-color: #8a6a2a; }
+.nm-test-sw {
+  position: relative; flex: none; width: 34px; height: 20px; border-radius: 10px;
+  background: var(--border); transition: background .18s var(--ease);
+}
+.nm-test-sw::after {
+  content: ''; position: absolute; left: 2px; top: 2px; width: 16px; height: 16px; border-radius: 50%;
+  background: #fff; box-shadow: 0 1px 3px rgba(0, 0, 0, .25); transition: transform .18s var(--ease);
+}
+.nm-test.on .nm-test-sw { background: #d9a23a; }
+.nm-test.on .nm-test-sw::after { transform: translateX(14px); }
+.nm-test:focus-visible { outline: 0; box-shadow: 0 0 0 3px rgba(217, 162, 58, .35); }
+.nm-test-text { min-width: 0; }
+.nm-test-text b { display: block; font-size: 13px; font-weight: 700; color: var(--text-primary); text-transform: none; letter-spacing: 0; }
+.nm-test-text small { display: block; font-size: 12px; font-weight: 400; color: var(--text-muted); margin-top: 2px; line-height: 1.4; text-transform: none; letter-spacing: 0; }

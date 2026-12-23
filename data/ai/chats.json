@@ -1,27 +1,15 @@
 [
   {
-    "id": "chat-mxxa01xc-b",
-    "title": "Salamlaşma",
-    "view": "İş axışları",
-    "createdAt": 1797815964292,
+    "id": "chat-mxzq7vv3-0",
+    "title": "http://172.25.60.81:4000/maps-panel/is-axislari/193\n\ncreate ",
+    "view": "Diaqram · Diagrams",
+    "createdAt": 1797963020845,
     "createdBy": "developer",
-    "updatedAt": 1797930098485,
+    "updatedAt": 1797967170899,
     "updatedBy": "developer",
-    "tokensIn": 157308,
-    "tokensOut": 1444,
-    "messageCount": 52
-  },
-  {
-    "id": "chat-mxtzshpl-0",
-    "title": "FMV prosesinin qurulması",
-    "view": "İş axışları",
-    "createdAt": 1797659247128,
-    "createdBy": "namig",
-    "updatedAt": 1797919041664,
-    "updatedBy": "namig",
-    "tokensIn": 967357,
-    "tokensOut": 145757,
-    "messageCount": 32
+    "tokensIn": 99862,
+    "tokensOut": 2015,
+    "messageCount": 26
   },
   {
     "id": "chat-mw0ct3vl-0",
@@ -29,11 +17,47 @@
     "view": "İş axışları",
     "createdAt": 1793699501596,
     "createdBy": "admin_2",
-    "updatedAt": 1797863744797,
+    "updatedAt": 1798004916486,
     "updatedBy": "namig",
     "tokensIn": 5003394,
     "tokensOut": 643133,
     "messageCount": 200
+  },
+  {
+    "id": "chat-mxyrsxfn-0",
+    "title": "salam",
+    "view": "İş axışları",
+    "createdAt": 1797947995007,
+    "createdBy": "developer",
+    "updatedAt": 1798003843801,
+    "updatedBy": "developer",
+    "tokensIn": 0,
+    "tokensOut": 0,
+    "messageCount": 2
+  },
+  {
+    "id": "chat-mxtzshpl-0",
+    "title": "FMV prosesinin qurulması",
+    "view": "İş axışları",
+    "createdAt": 1797659247128,
+    "createdBy": "namig",
+    "updatedAt": 1797947751793,
+    "updatedBy": "namig",
+    "tokensIn": 967357,
+    "tokensOut": 145757,
+    "messageCount": 32
+  },
+  {
+    "id": "chat-mxxa01xc-b",
+    "title": "Salamlaşma",
+    "view": "İş axışları",
+    "createdAt": 1797815964292,
+    "createdBy": "developer",
+    "updatedAt": 1797943513102,
+    "updatedBy": "developer",
+    "tokensIn": 157308,
+    "tokensOut": 1444,
+    "messageCount": 52
   },
   {
     "id": "chat-mxx8q0zs-0",
