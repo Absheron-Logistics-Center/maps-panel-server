@@ -125,6 +125,7 @@ export default function UpdateCenter({ initial, onClose }) {
   const [showLog, setShowLog] = useState(false);
   const [confirmRollback, setConfirmRollback] = useState(false);
   const [confirmTest, setConfirmTest] = useState(null);   // 'cancel' while asking
+  const [instantPub, setInstantPub] = useState(() => { try { return localStorage.getItem('mp-publish-instant') === '1'; } catch { return false; } });   // 2.2.2
   const fileRef = useRef(null);
   const bootRef = useRef(initial?.bootedAt || null);
 
@@ -236,7 +237,7 @@ export default function UpdateCenter({ initial, onClose }) {
   async function publishTest() {
     if (!testUi) return;
     setError('');
-    try { await systemApi.publish(testUi.version); setConfirmTest(null); await reload(); } catch (e) { setError(e.message); }
+    try { await systemApi.publish(testUi.version, instantPub); setConfirmTest(null); await reload(); } catch (e) { setError(e.message); }
   }
   async function cancelTest() {
     if (!testUi) return;
@@ -332,6 +333,14 @@ export default function UpdateCenter({ initial, onClose }) {
               <div className="upd-test-actions">
                 <button type="button" className="upd-btn ghost danger" onClick={() => setConfirmTest('cancel')}>
                   <RotateCcw size={14} /> Ləğv et
+                </button>
+                {/* 2.2.2: everyone's open page moves to it at once (no 60 s countdown, also while editing) */}
+                <button type="button" role="switch" aria-checked={instantPub}
+                  className={`upd-instant ${instantPub ? 'on' : ''}`}
+                  onClick={() => setInstantPub(v => { try { localStorage.setItem('mp-publish-instant', v ? '0' : '1'); } catch { /* ignore */ } return !v; })}
+                  title="Açıq: Yayımla basanda hamının açıq səhifəsi dərhal yeni versiyaya keçir (geri sayım olmadan, redaktə edərkən də)">
+                  <span className="upd-instant-track" aria-hidden="true"><span /></span>
+                  Hamını dərhal yenilə
                 </button>
                 <button type="button" className="upd-btn primary" onClick={publishTest}>
                   <Send size={14} /> Yayımla
@@ -802,10 +811,11 @@ const notice = (() => {
         refresh();
         timer = setInterval(refresh, 60000);
         window.addEventListener('focus', refresh);
+        window.addEventListener('mp-ui-published', refresh);   // 2.2.2: told at once when it is published
       }
       return () => {
         subs.delete(f);
-        if (!subs.size) { clearInterval(timer); window.removeEventListener('focus', refresh); }
+        if (!subs.size) { clearInterval(timer); window.removeEventListener('focus', refresh); window.removeEventListener('mp-ui-published', refresh); }
       };
     }
   };
@@ -992,12 +1002,18 @@ export function AutoUpdater() {
     return () => clearTimeout(t);
   }, [later]);
 
+  // 2.2.2: published with "Hamını dərhal yenilə": the page moves to it at once (also while editing;
+  // unsaved diagram changes stay as the draft, which the page offers back after the reload)
+  const instant = !dev && !!target && !!n?.newer?.[0]?.instant;
   useEffect(() => {
-    if (!active) { setLeft(null); return; }
+    if (instant) switchTo(target).catch(() => {});
+  }, [instant, target]);
+  useEffect(() => {
+    if (!active || instant) { setLeft(null); return; }
     setLeft(60);   // 60 s before the page reloads itself (owner's wish; was 10)
     const t = setInterval(() => setLeft(s => (s == null ? s : s - 1)), 1000);
     return () => clearInterval(t);
-  }, [active, target]);
+  }, [active, target, instant]);
   useEffect(() => {
     if (left === 0 && target) switchTo(target).catch(() => setLeft(null));
   }, [left, target]);

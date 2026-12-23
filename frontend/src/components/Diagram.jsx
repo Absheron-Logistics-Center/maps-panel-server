@@ -1,3 +1,5 @@
+import MobileBar from './mobile/MobileBar.jsx';
+import { MoreHorizontal, Sparkles } from 'lucide-react';
 // Diagram.jsx
 import { useState, useEffect, useLayoutEffect, useCallback, useRef, useMemo } from 'react';
 import {
@@ -1404,6 +1406,13 @@ export default function Diagram({ processId, focusNodeId, onBack, onLogout, onOp
   }, [presenting, exitPresentation, presentNext, presentPrev, presentTogglePlay]);
 
   const presentCurrent = presenting ? presentOrder[presentIndex] : null;
+  // 2.0: a diagram taller than it is wide gets the step track beside the bar when it stands on the right
+  const presentTall = useMemo(() => {
+    if (!presenting || !process) return false;
+    const w = Math.max(0, ...(process.nodes || []).map(n => (n.x || 0) + (n.w || 0)));
+    const h = Math.max(0, ...(process.lanes || []).map(l => (l.y || 0) + (l.h || 0)), ...(process.nodes || []).map(n => (n.y || 0) + (n.h || 0)));
+    return h > w;
+  }, [presenting, process]);
   const showModal = presenting
     ? (presentShowPopup && presentPopup && !!presentCurrent)
     : (!editMode && selection?.kind === 'node' && process);
@@ -2071,87 +2080,113 @@ export default function Diagram({ processId, focusNodeId, onBack, onLogout, onOp
 
       {presenting && presentDock.drag && <div className={`pb-zone pb-zone-${presentDock.drag.side}`} aria-hidden="true" />}
       {presenting && (
-        <div className={`present-bar pb-a pb-dock-${presentDock.dock} ${presentDock.drag ? 'pb-dragging' : ''}`}
+        <div className={`present-bar pb-a pb-b pb-dock-${presentDock.dock} ${presentTall ? 'pb-tall' : ''} ${presentDock.drag ? 'pb-dragging' : ''}`}
           style={presentDock.style} onMouseDown={e => e.stopPropagation()}>
-          {/* 1.9.41: drag by the grip to the bottom, top, left or right edge */}
-          <span className="present-grip drag-handle" onPointerDown={presentDock.onGripDown}
-            title="Sürüşdürün: aşağı, yuxarı, sola və ya sağa" aria-label="Zolağı yerindən tərpət" role="button" tabIndex={-1}>
-            <GripVertical size={15} />
-          </span>
-          <button className="present-btn" onClick={presentRestart} title="Əvvələ qayıt">
-            <RotateCcw size={16} />
-          </button>
-          <button className="present-btn" onClick={() => { setPresentPlaying(false); presentPrev(); }}
-            disabled={presentIndex <= 0} title="Əvvəlki">
-            <SkipBack size={16} />
-          </button>
-          <button className="present-btn play" onClick={presentTogglePlay}
-            title={presentPlaying ? 'Dayandır' : 'Oynat'}>
-            {presentPlaying ? <Pause size={16} /> : <Play size={16} />}
-          </button>
-          <button className="present-btn" onClick={() => { setPresentPlaying(false); presentNext(); }}
-            disabled={presentIndex >= presentOrder.length - 1} title="Növbəti">
-            <SkipForward size={16} />
-          </button>
+          {/* 2.0: design B1 Z of 23.12.2026: the controls, then a step track (row: top / bottom).
+              On the right it is a column: no track, no words, the speed shows only its number.
+              The look is in components/presentBar/presentBar.css (.pb-b). */}
+          <div className="pb-row">
+            <span className="present-grip drag-handle" onPointerDown={presentDock.onGripDown}
+              title="Sürüşdürün: aşağı, yuxarı və ya sağa" aria-label="Zolağı yerindən tərpət" role="button" tabIndex={-1}>
+              <GripVertical size={15} />
+            </span>
+            <button className="present-btn" onClick={presentRestart} title="Əvvələ qayıt">
+              <RotateCcw size={16} />
+            </button>
+            <button className="present-btn" onClick={() => { setPresentPlaying(false); presentPrev(); }}
+              disabled={presentIndex <= 0} title="Əvvəlki">
+              <SkipBack size={16} />
+            </button>
+            <button className="present-btn play" onClick={presentTogglePlay}
+              title={presentPlaying ? 'Dayandır' : 'Oynat'}>
+              {presentPlaying ? <Pause size={16} /> : <Play size={16} />}
+            </button>
+            <button className="present-btn" onClick={() => { setPresentPlaying(false); presentNext(); }}
+              disabled={presentIndex >= presentOrder.length - 1} title="Növbəti">
+              <SkipForward size={16} />
+            </button>
 
-          <div className="present-count" title="Nömrəyə keçmək üçün klikləyin">
-            {presentJumpDraft != null ? (
-              <input
-                className="present-jump-input"
-                type="number"
-                min={1}
-                max={presentOrder.length}
-                autoFocus
-                value={presentJumpDraft}
-                onChange={e => setPresentJumpDraft(e.target.value)}
-                onBlur={presentJumpCommit}
-                onKeyDown={e => {
-                  if (e.key === 'Enter') { e.preventDefault(); presentJumpCommit(); }
-                  else if (e.key === 'Escape') { e.preventDefault(); setPresentJumpDraft(null); }
-                }}
-              />
-            ) : (
-              <button
-                className="present-jump-btn"
-                onClick={() => setPresentJumpDraft(String(presentIndex + 1))}
-                title="Nömrəyə keçmək üçün klikləyin"
-              >
-                {presentIndex + 1}
-              </button>
-            )}
-            <span className="present-count-total"> / {presentOrder.length}</span>
+            <div className="present-sep" />
+
+            <div className="present-count">
+              <span className="pb-word">Addım</span>
+              {presentJumpDraft != null ? (
+                <input
+                  className="present-jump-input"
+                  type="number"
+                  min={1}
+                  max={presentOrder.length}
+                  autoFocus
+                  value={presentJumpDraft}
+                  onChange={e => setPresentJumpDraft(e.target.value)}
+                  onBlur={presentJumpCommit}
+                  onKeyDown={e => {
+                    if (e.key === 'Enter') { e.preventDefault(); presentJumpCommit(); }
+                    else if (e.key === 'Escape') { e.preventDefault(); setPresentJumpDraft(null); }
+                  }}
+                />
+              ) : (
+                <button
+                  className="present-jump-btn"
+                  onClick={() => setPresentJumpDraft(String(presentIndex + 1))}
+                  title="Nömrəyə keçmək üçün klikləyin"
+                >
+                  {presentIndex + 1}
+                </button>
+              )}
+              <span className="present-count-total">/ {presentOrder.length}</span>
+            </div>
+
+            <div className="present-sep" />
+
+            <button
+              className={`pb-info ${presentShowPopup ? 'on' : ''}`}
+              onClick={() => setPresentShowPopup(v => !v)}
+              aria-pressed={presentShowPopup}
+              title={presentShowPopup ? 'Addımın məlumat kartını gizlət' : 'Addımın məlumat kartını göstər'}
+            >
+              <span className="pb-card" aria-hidden="true"><i /><i /></span>
+              <span className="pb-word">Məlumat</span>
+            </button>
+
+            <div className="pb-speed" title="Hər addım neçə saniyə göstərilir">
+              <button type="button" onClick={() => setPresentDwell(d => Math.max(1000, d - 1000))}
+                disabled={presentDwell <= 1000} aria-label="Daha tez"><Minus size={14} /></button>
+              <span className="pb-speed-val">{Math.round(presentDwell / 1000)}<span className="pb-word"> san</span></span>
+              <button type="button" onClick={() => setPresentDwell(d => Math.min(10000, d + 1000))}
+                disabled={presentDwell >= 10000} aria-label="Daha yavaş"><Plus size={14} /></button>
+            </div>
+
+            <button className="pb-exit" onClick={exitPresentation} title="Təqdimatdan çıx (Esc)">
+              <X size={15} /><span className="pb-word">Bitir</span>
+            </button>
           </div>
 
-          <div className="present-sep" />
-
-          <button
-            className={`present-btn ${presentShowPopup ? 'on' : ''}`}
-            onClick={() => setPresentShowPopup(v => !v)}
-            title={presentShowPopup ? 'Popup-u gizlət' : 'Popup-u göstər'}
-          >
-            {presentShowPopup ? <Eye size={16} /> : <EyeOff size={16} />}
-          </button>
-
-          <label className="present-speed" title="Hər node üçün müddət">
-            <Clock size={15} />
-            <input
-              type="range"
-              min={1}
-              max={10}
-              step={1}
-              className="zoom-range"
-              value={Math.round(presentDwell / 1000)}
-              onChange={e => setPresentDwell(Number(e.target.value) * 1000)}
-            />
-            <span className="present-speed-val">{Math.round(presentDwell / 1000)}s</span>
-          </label>
-
-          <div className="present-sep" />
-          <button className="present-btn exit" onClick={exitPresentation} title="Təqdimatdan çıx (Esc)">
-            <X size={16} />
-          </button>
+          {/* the steps: done ones in colour; a click jumps to that step */}
+          <div className={`pb-track ${presentOrder.length > 40 ? 'smooth' : ''}`} aria-hidden="true">
+            {presentOrder.length > 40
+              ? <span className="pb-fill" style={{ width: `${((presentIndex + 1) / presentOrder.length) * 100}%`, '--pb-fill': `${((presentIndex + 1) / presentOrder.length) * 100}%` }} />
+              : presentOrder.map((_, k) => (
+                <span key={k} className={k <= presentIndex ? 'done' : ''}
+                  onClick={() => setPresentIndex(k)} />
+              ))}
+          </div>
         </div>
       )}
+
+      {/* 2.2: phone layout (components/mobile): view Təqdimat / Redaktə / Gemini / Daha,
+          edit Baxış / Geri al / İrəli / Daha; Daha = the top bar's right part as a sheet */}
+      <MobileBar hidden={presenting} items={editMode ? [
+        { key: 'view', icon: <Eye size={20} />, label: t('topbar.view', 'Baxış'), onClick: toggleEdit },
+        { key: 'undo', icon: <Undo2 size={20} />, label: 'Geri al', onClick: undo },
+        { key: 'redo', icon: <Redo2 size={20} />, label: 'İrəli', onClick: redo },
+        { key: 'more', icon: <MoreHorizontal size={20} />, label: 'Daha', kind: 'sheet' }
+      ] : [
+        { key: 'present', icon: <MonitorPlay size={20} />, label: 'Təqdimat', onClick: startPresentation },
+        !isViewer && { key: 'edit', icon: <Edit3 size={20} />, label: 'Redaktə', onClick: toggleEdit },
+        { key: 'ai', icon: <Sparkles size={20} />, label: 'Gemini', onClick: () => setAiOpen(v => !v), on: aiOpen },
+        { key: 'more', icon: <MoreHorizontal size={20} />, label: 'Daha', kind: 'sheet' }
+      ]} />
 
       {showModal && (
         <NodeModal
@@ -2254,6 +2289,7 @@ function ZoomSlider({ zoom, onZoom, shifted }) {
         type="range" min={25} max={200} step={5}
         value={pct}
         onChange={e => onZoom(Number(e.target.value) / 100)}
+        onDoubleClick={() => onZoom(1)}
         aria-label="Miqyas"
       />
       <button className="zoom-btn" onClick={() => onZoom(zoom + 0.1)} title="Böyüt (Ctrl + təkər)" aria-label="Böyüt"><Plus size={15} /></button>

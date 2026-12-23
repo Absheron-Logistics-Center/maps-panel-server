@@ -5,7 +5,8 @@
 import { useEffect, useRef, useState } from 'react';
 
 const KEY = 'mp-present-dock';
-const SIDES = ['bottom', 'top', 'left', 'right'];
+// 2.0: no left: the lane titles are there and the bar must not cover them (owner's wish)
+const SIDES = ['bottom', 'top', 'right'];
 
 function load() {
   try { const v = localStorage.getItem(KEY); return SIDES.includes(v) ? v : 'bottom'; } catch { return 'bottom'; }
@@ -14,7 +15,7 @@ function load() {
 // the nearest edge to the pointer, with the screen's shape taken into account
 function sideAt(x, y) {
   const w = window.innerWidth, h = window.innerHeight;
-  const d = { left: x / w, right: (w - x) / w, top: y / h, bottom: (h - y) / h };
+  const d = { right: (w - x) / w, top: y / h, bottom: (h - y) / h };
   return SIDES.reduce((best, s) => (d[s] < d[best] ? s : best), 'bottom');
 }
 

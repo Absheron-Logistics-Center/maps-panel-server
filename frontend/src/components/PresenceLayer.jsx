@@ -485,6 +485,8 @@ export default function PresenceLayer({ page, me }) {
     // my request to watch someone was answered
     es.addEventListener('watch-answer', e => { try { window.dispatchEvent(new CustomEvent('mp-watch-answer', { detail: JSON.parse(e.data) })); } catch { /* ignore */ } });
     es.addEventListener('rr', e => { try { window.dispatchEvent(new CustomEvent('mp-rr', { detail: JSON.parse(e.data) })); } catch { /* ignore */ } });
+    // 2.2.2: the developer published a new interface: the update checker looks at once
+    es.addEventListener('ui-published', e => { try { window.dispatchEvent(new CustomEvent('mp-ui-published', { detail: JSON.parse(e.data) })); } catch { /* ignore */ } });
     es.addEventListener('saved', e => { try { window.dispatchEvent(new CustomEvent('mp-saved', { detail: JSON.parse(e.data) })); } catch { /* ignore */ } });
     es.addEventListener('rr-end', e => { try { window.dispatchEvent(new CustomEvent('mp-rr-end', { detail: JSON.parse(e.data) })); } catch { /* ignore */ } });
     // a message someone wrote me next to their pointer

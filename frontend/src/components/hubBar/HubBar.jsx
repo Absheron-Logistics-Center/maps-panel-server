@@ -5,8 +5,9 @@
 //   right   the search field (always open), Gemini and open / close all
 // When the page's big logo scrolls up under the bar it docks in the middle (1.8.20); the
 // section switch steps aside for it and comes back when you scroll up again.
-import { useState } from 'react';
-import { ChevronLeft, Search } from 'lucide-react';
+import { useState, useEffect } from 'react';
+import { ChevronLeft, Search, Home as HomeIcon, FileSpreadsheet, Plus } from 'lucide-react';
+import MobileBar, { openPhoneSearch } from '../mobile/MobileBar.jsx';
 import { DockLogo } from '../Logo.jsx';
 import HubStats from '../hubStats/HubStats.jsx';
 
@@ -42,10 +43,18 @@ export default function HubBar({
   current, onBack, onSwitch, time, date,
   query, setQuery, searchRef,
   aiOpen, setAiOpen,
-  showCollapse, allOpen, onToggleCollapse
+  showCollapse, allOpen, onToggleCollapse,
+  onReport, onNew
 }) {
   const { tByText, rawByText, LabelPen } = useLabels();
   const [docked, setDocked] = useState(false);
+  // 2.2: the hub's "Axtar" (phone) brings you here with the search open
+  useEffect(() => {
+    let go = false;
+    try { go = sessionStorage.getItem('mp-phone-search') === '1'; sessionStorage.removeItem('mp-phone-search'); } catch { /* private */ }
+    if (go && searchRef) openPhoneSearch(searchRef);
+    return () => document.body.classList.remove('mb-search-open');
+  }, []); // eslint-disable-line react-hooks/exhaustive-deps
   const hubs = HUBS.filter(h => h.kind === current || canList(h.kind));
 
   return (
@@ -66,7 +75,16 @@ export default function HubBar({
         </div>
         {/* the comments control docks here (CommentsLayer) */}
         <span className="hb-comments" />
+        {/* 2.2: on a phone the section's name stands here (the section switch and clock step aside) */}
+        <b className="hb-title-m">{tByText((HUBS.find(h => h.kind === current) || {}).label || '')}</b>
       </div>
+      {/* 2.2: phone layout: Hub, Axtar, Hesabat, Yeni (components/mobile) */}
+      <MobileBar items={[
+        onBack && { key: 'hub', icon: <HomeIcon size={20} />, label: 'Hub', onClick: onBack },
+        searchRef && { key: 'search', icon: <Search size={20} />, label: 'Axtar', onClick: () => openPhoneSearch(searchRef) },
+        onReport && { key: 'report', icon: <FileSpreadsheet size={20} />, label: 'Hesabat', onClick: onReport },
+        onNew && { key: 'new', icon: <Plus size={20} />, label: 'Yeni', onClick: onNew }
+      ]} />
 
       {onSwitch && hubs.length > 1 && (
         <nav className="hb-hubs" aria-label="Bölmələr">
@@ -91,6 +109,7 @@ export default function HubBar({
             value={query}
             onChange={e => setQuery(e.target.value)}
             onKeyDown={e => { if (e.key === 'Escape') { setQuery(''); e.currentTarget.blur(); } }}
+            onBlur={e => { if (!e.currentTarget.value) document.body.classList.remove('mb-search-open'); }}
           />
         </label>
         <LabelPen text="Ad və ya nömrə ilə axtar" />

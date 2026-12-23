@@ -10,6 +10,7 @@
 // print window needs no CSS variables.
 import { nodeView, SVG_SHAPES } from './nodeStyle.js';
 import { NEW_SHAPES, newShapeMarkup } from './shapes/newShapes.js';
+import { polyPx, roundedPolygonD, roundedPathD } from './shapes/roundedShape.js';
 import { edgeGeometry, endpointOffsets, effectiveVia, stalePaths } from './DiagramCanvas.jsx';
 import { asColorString, contrastTextColor } from './colorUtils.js';
 import { buildPrintPages } from './printDiagramSvg.js';
@@ -120,24 +121,13 @@ function shapeMarkup(node, c) {
 
   if (NEW_SHAPES[shape]) return newShapeMarkup(shape, c, x, y, w, h, nodeView(node).style === 'solid');
   if (POLY[shape]) {
-    const pts = POLY[shape].split(' ').map(p => {
-      const [px, py] = p.split(',').map(Number);
-      return `${sx(px)},${sy(py)}`;
-    }).join(' ');
-    return `<polygon points="${pts}" ${common} />`;
+    // 2.2: rounded corners like the editor (shapes/roundedShape.js)
+    return `<path transform="translate(${+x.toFixed(2)},${+y.toFixed(2)})" d="${roundedPolygonD(polyPx(POLY[shape], w, h))}" ${common} />`;
   }
   if (shape === 'document') {
-    const d = `M ${sx(0)} ${sy(0)} L ${sx(100)} ${sy(0)} L ${sx(100)} ${sy(86)} ` +
-      `C ${sx(78)} ${sy(99)} ${sx(64)} ${sy(99)} ${sx(50)} ${sy(88)} ` +
-      `C ${sx(36)} ${sy(77)} ${sx(22)} ${sy(77)} ${sx(0)} ${sy(86)} Z`;
-    return `<path d="${d}" ${common} />`;
+    return `<path transform="translate(${+x.toFixed(2)},${+y.toFixed(2)})" d="${roundedPathD('M0,0 H100 V86 C78,99 64,99 50,88 C36,77 22,77 0,86 Z', w, h)}" ${common} />`;
   }
   if (shape === 'delay') {
-    const r = h / 2;
-    const d = `M ${x} ${y} L ${x + w - r} ${y} A ${r} ${r} 0 0 1 ${x + w - r} ${y + h} L ${x} ${y + h} Z`;
-    return `<path d="${d}" ${common} />`;
-  }
-  if (shape === 'roundright') {
     const r = h / 2;
     const d = `M ${x} ${y} L ${x + w - r} ${y} A ${r} ${r} 0 0 1 ${x + w - r} ${y + h} L ${x} ${y + h} Z`;
     return `<path d="${d}" ${common} />`;

@@ -306,7 +306,7 @@ export async function findSources(queryText, { limit = 3, include = [] } = {}) {
 const SHAPE_AZ = {
   pill: 'başlanğıc/son', rect: 'addım', diamond: 'qərar', parallelogram: 'məlumat giriş/çıxışı',
   subprocess: 'alt proses', manualinput: 'əl ilə daxiletmə', document: 'sənəd', preparation: 'hazırlıq',
-  delay: 'gözləmə', trapezoid: 'mərhələ', triangledown: 'keçid nişanı', roundright: 'gecikmə',
+  delay: 'gözləmə', trapezoid: 'mərhələ', triangledown: 'keçid nişanı', roundright: 'saxlanılan məlumat',
   circle: 'istinad', offpage: 'başqa səhifəyə keçid', database: 'verilənlər bazası', documents: 'çoxlu sənəd',
   display: 'ekran', looplimit: 'dövr həddi', annotation: 'qeyd', extract: 'çıxarış', storage: 'daxili yaddaş'
 };

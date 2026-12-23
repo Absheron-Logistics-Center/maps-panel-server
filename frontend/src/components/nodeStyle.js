@@ -20,7 +20,7 @@ export const STYLES = ['solid', 'stroke', 'dashed'];
 // diamond/parallelogram were the original two; preparation, manualinput,
 // document, trapezoid and triangledown reuse the same overlay mechanism.
 export const SVG_SHAPES = ['diamond', 'parallelogram', 'preparation', 'manualinput', 'document', 'trapezoid', 'triangledown',
-  'circle', 'offpage', 'database', 'documents', 'display', 'looplimit', 'annotation', 'extract', 'storage'];
+  'circle', 'offpage', 'database', 'documents', 'display', 'looplimit', 'annotation', 'extract', 'storage', 'roundright'];
 
 export const SHAPE_LABEL = {
   pill: 'Başlıq',
@@ -34,7 +34,7 @@ export const SHAPE_LABEL = {
   delay: 'Gecikmə',
   trapezoid: 'Trapesiya',
   triangledown: 'Birləşdirmə',
-  roundright: 'Gecikmə',
+  roundright: 'Saxlanılan məlumat',   // 2.2.2: was a second "Gecikmə"
   circle: 'Dairə (istinad)',
   offpage: 'Başqa səhifəyə',
   database: 'Verilənlər bazası',

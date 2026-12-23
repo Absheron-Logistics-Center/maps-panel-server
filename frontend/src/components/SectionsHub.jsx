@@ -1,3 +1,5 @@
+import MobileBar from './mobile/MobileBar.jsx';
+import { Home as HomeIcon, Search as SearchIcon, Sparkles, User as UserIcon } from 'lucide-react';
 import { useState, useEffect } from 'react';
 import { LogoFull } from './Logo.jsx';
 import { api, setToken, logActivityLogout } from '../api/client.js';
@@ -104,6 +106,13 @@ export default function SectionsHub({ onPick, onLogout }) {
     <>
       {/* 1.9.31: the new hub bar (design A) with Light / Auto / Dark */}
       <HubHeader time={fmtTime(now)} date={fmtDate(now)} onLogout={logout} />
+      {/* 2.2: phone layout (components/mobile): Hub, Axtar, Gemini, Mən (the top-right controls) */}
+      <MobileBar items={[
+        { key: 'hub', icon: <HomeIcon size={20} />, label: 'Hub', on: true, onClick: () => window.scrollTo({ top: 0, behavior: 'smooth' }) },
+        { key: 'search', icon: <SearchIcon size={20} />, label: 'Axtar', onClick: () => { try { sessionStorage.setItem('mp-phone-search', '1'); } catch { /* private */ } onPick?.('diagrams'); } },
+        { key: 'ai', icon: <Sparkles size={20} />, label: 'Gemini', onClick: () => window.dispatchEvent(new Event('mp-ai-show')) },
+        { key: 'me', icon: <UserIcon size={20} />, label: 'Mən', kind: 'sheet' }
+      ]} />
 <br />
       <div className="home-wrap hub-wrap">
         <LogoFull size="large" />

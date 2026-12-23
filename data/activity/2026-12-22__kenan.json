@@ -137,6 +137,12 @@
       "type": "open",
       "ip": "172.25.51.230",
       "device": "Chrome, Windows"
+    },
+    {
+      "t": "2026-12-22T19:26:58.342Z",
+      "type": "close",
+      "ip": "172.25.51.230",
+      "device": "Chrome, Windows"
     }
   ],
   "lastMinute": 29966125,

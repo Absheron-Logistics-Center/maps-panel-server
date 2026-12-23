@@ -1,5 +1,23 @@
 [
   {
+    "at": 1798025856223,
+    "type": "scan",
+    "message": "130 diaqram öyrənildi (52 nümunə), 30061 ms",
+    "reason": "schedule"
+  },
+  {
+    "at": 1797981745904,
+    "type": "scan",
+    "message": "130 diaqram öyrənildi (52 nümunə), 9231 ms",
+    "reason": "server-start"
+  },
+  {
+    "at": 1798014443109,
+    "type": "scan",
+    "message": "130 diaqram öyrənildi (52 nümunə), 8573 ms",
+    "reason": "schedule"
+  },
+  {
     "at": 1797965826991,
     "type": "scan",
     "message": "130 diaqram öyrənildi (52 nümunə), 9292 ms",
@@ -1780,23 +1798,5 @@
     "type": "scan",
     "message": "111 diaqram öyrənildi (71 nümunə), 8239 ms",
     "reason": "diagrams-changed"
-  },
-  {
-    "at": 1794564754287,
-    "type": "scan",
-    "message": "110 diaqram öyrənildi (71 nümunə), 11479 ms",
-    "reason": "diagrams-changed"
-  },
-  {
-    "at": 1794563851550,
-    "type": "scan",
-    "message": "109 diaqram öyrənildi (71 nümunə), 8029 ms",
-    "reason": "diagrams-changed"
-  },
-  {
-    "at": 1794560250483,
-    "type": "scan",
-    "message": "108 diaqram öyrənildi (71 nümunə), 7717 ms",
-    "reason": "schedule"
   }
 ]

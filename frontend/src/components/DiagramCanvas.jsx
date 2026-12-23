@@ -2,12 +2,17 @@
 import { laneLabelLayout } from './laneLabelLayout.js';
 import { useRef, useState, useMemo, useEffect, useLayoutEffect } from 'react';
 import { nodeView, SVG_SHAPES } from './nodeStyle.js';
-import { NEW_SHAPES, NEW_SHAPE_POLY } from './shapes/newShapes.js';
+import { NEW_SHAPES, NEW_SHAPE_POLY, scalePath, layerD, storedDataPoly } from './shapes/newShapes.js';
+import { polyPx, roundedPolygonD, roundedPolygonPts, roundedPathD } from './shapes/roundedShape.js';
 import { deriveAccentVars } from './colorUtils.js';
-import { shapeTileUrl } from './shapes/ShapeTile.jsx';
 import { useLabels } from '../labels/LabelsContext.jsx';
 import { rerouteStale } from './ai/aiRoute.js';
 import CanvasAddMenu from './CanvasAddMenu.jsx';
+import { useLanePeek } from './lanePeek/useLanePeek.js';
+import { listKeyDown } from './textEdit/listTyping.js';
+import { cleanText } from './textEdit/cleanText.js';
+import { LanePeekBlur, LanePeekName } from './lanePeek/LanePeek.jsx';
+import DropGhost from './dropGhost/DropGhost.jsx';
 
 const SNAP_SIZE = 10;
 const RAIL_W = 56;
@@ -66,6 +71,21 @@ export default function DiagramCanvas({
   const { t } = useLabels();
   const canvasRef = useRef(null);
   const railLayerRef = useRef(null);
+  const peek = useLanePeek();   // 2.0: lane name on a 2 s hover (components/lanePeek)
+  // 2.3: where the view's top is (drawing units), so the big name stays on screen; follows scrolling
+  const [peekViewTop, setPeekViewTop] = useState(null);
+  useEffect(() => {
+    if (peek.idx == null) { setPeekViewTop(null); return undefined; }
+    const canvas = canvasRef.current, box = canvas?.parentElement;
+    if (!canvas || !box) return undefined;
+    const read = () => {
+      const z = Number(canvas.dataset.zoom) || 1;
+      setPeekViewTop((box.getBoundingClientRect().top - canvas.getBoundingClientRect().top) / z);
+    };
+    read();
+    box.addEventListener('scroll', read, { passive: true });
+    return () => box.removeEventListener('scroll', read);
+  }, [peek.idx]);
   const [drag, setDrag] = useState(null);
   const [resize, setResize] = useState(null);
   const [editingId, setEditingId] = useState(null);
@@ -288,7 +308,7 @@ export default function DiagramCanvas({
   }
 
   function commitEditText(nodeId) {
-    if (onNodeTextChange) onNodeTextChange(nodeId, editingText);
+    if (onNodeTextChange) onNodeTextChange(nodeId, cleanText(editingText));   // 2.1: extra blank lines / spaces go
     setEditingId(null);
     if (onNodeInteractionEnd) onNodeInteractionEnd();
   }
@@ -680,10 +700,16 @@ export default function DiagramCanvas({
   return (
     <div
       ref={canvasRef}
-      className={`diagram-canvas ${!editMode ? 'can-pan' : ''} ${link ? 'linking' : ''} ${dropPreview ? 'drop-active' : ''}`}
+      className={`diagram-canvas ${peek.idx != null && !editMode ? 'lane-peeking' : ''} ${!editMode ? 'can-pan' : ''} ${link ? 'linking' : ''} ${dropPreview ? 'drop-active' : ''}`}
       style={{ width: canvasW, height: canvasH, ...(zoom !== 1 ? { zoom } : {}) }}
       data-zoom={zoom}
       onMouseDownCapture={(e) => {
+        // 2.1: typing in a box and pressing anywhere else (left or right button) ends the typing and
+        // keeps the text: the press itself can stop the box losing focus, so let go of it here
+        if (editingId != null && !e.target.closest?.('.node-text-edit')) {
+          const ta = document.activeElement;
+          if (ta && ta.classList?.contains('node-text-edit')) ta.blur();
+        }
         // Space + drag or the middle button: move the view, also when the press is on a box
         if (e.button === 1 || (e.button === 0 && spaceRef.current)) {
           if (e.target.closest?.('input, textarea, select, button')) return;
@@ -739,6 +765,9 @@ export default function DiagramCanvas({
             onClick={(e) => { e.stopPropagation(); onLaneClick(idx, e.currentTarget.getBoundingClientRect()); }}
             onDoubleClick={(e) => { if (!editMode || !onLaneRename) return; e.stopPropagation(); onLaneRename(idx); }}
             title={editMode ? 'İki dəfə basın: adını dəyişin' : undefined}
+            onMouseEnter={() => { if (!editMode) peek.enter(idx); }}
+            onMouseLeave={peek.leave}
+            onMouseDown={peek.leave}
           >
             <LaneLabel label={lane.label} h={lane.h} />
             {editMode && onLaneResize && (
@@ -773,7 +802,10 @@ export default function DiagramCanvas({
             )}
           </div>
         ))}
+        {/* 2.0: the hovered lane's full name, large, beside its title (components/lanePeek) */}
+        <LanePeekName lane={peek.idx != null && !editMode ? process.lanes[peek.idx] : null} viewTop={peekViewTop} />
       </div>
+      <LanePeekBlur on={peek.idx != null && !editMode} />
 
       {process.lanes.map((lane) => (
         <div
@@ -855,14 +887,9 @@ export default function DiagramCanvas({
         />
       )}
 
-      {dropPreview && (
-        <img
-          className="drop-ghost"
-          src={shapeTileUrl(dropPreview.shape)}
-          alt=""
-          style={{ left: dropPreview.x, top: dropPreview.y }}
-        />
-      )}
+      {/* 2.2.3 (design A): the real shape where it will land, pale with a dashed outline */}
+      <DropGhost preview={dropPreview} nodes={process.nodes}
+        renderBg={(s, st, w, h) => <ShapeBg shape={s} style={st} w={w} h={h} />} />
 
       {marquee && (() => {
         const b = normRect(marquee);
@@ -910,7 +937,7 @@ export default function DiagramCanvas({
           isSelected ? 'selected' : '',
           isMultiSel ? 'multi-selected' : '',
           dimmed ? 'dimmed' : '',
-          focusNeighbor ? 'focus-neighbor' : '',
+          focusNeighbor && presentActiveId != null ? 'focus-neighbor' : '',   /* 2.0: in Baxış the neighbours blur too */
           isPresentSource ? 'present-source' : '',
           editMode ? 'editable' : '',
           drag?.nodeId === node.id ? 'dragging' : '',
@@ -925,6 +952,15 @@ export default function DiagramCanvas({
         const nodeStyle = { left: node.x, top: node.y, width: node.w, minHeight: node.h };
         // romb: keep the number and text inside its middle, away from the corners
         if (shape === 'delay') { const r = Math.round((node.h || 60) / 2); nodeStyle.borderRadius = `var(--r-sm) ${r}px ${r}px var(--r-sm)`; }
+        // 2.1: the wavy bottom edge of a document is kept free (the text centres in the part above it)
+        if (shape === 'document') nodeStyle.paddingBottom = Math.round((node.h || 85) * 0.18) + 6;
+        // the stack of documents: the content sits on the front sheet (left 86%, from 14% down to the wave)
+        if (shape === 'documents') Object.assign(nodeStyle, {
+          paddingTop: Math.round((node.h || 95) * 0.14) + 4, paddingBottom: Math.round((node.h || 95) * 0.2) + 6,
+          paddingRight: Math.round((node.w || 210) * 0.14) + 10, paddingLeft: 12
+        });
+        // 2.2.2: Stored data: the text keeps off the hollow right side (it is h * 0.2 deep)
+        if (shape === 'roundright') nodeStyle.paddingRight = Math.round((node.h || 60) * 0.2) + 14;
         if (shape === 'diamond') nodeStyle.padding = `${Math.round((node.h || 150) * 0.2)}px ${Math.round((node.w || 150) * 0.24)}px`;
         if (node.color) {
           const vars = deriveAccentVars(node.color);
@@ -974,7 +1010,7 @@ export default function DiagramCanvas({
               onNodeClick(node.id, rect, true);
             }}
           >
-            <ShapeBg shape={shape} style={style} />
+            <ShapeBg shape={shape} style={style} w={node.w} h={node.h} />
             {/* a shape the source file gave no number keeps its id hidden (imported page markers, data blocks) */}
             {!node.hideNum && <div className="num">{node.id}</div>}
             {isEditingText ? (
@@ -983,7 +1019,13 @@ export default function DiagramCanvas({
                 autoFocus
                 rows={1}
                 // as tall as the text (it grows line by line while typing), so it stays inside the shape
-                ref={(el) => { if (el) { el.style.height = 'auto'; el.style.height = `${el.scrollHeight}px`; } }}
+                ref={(el) => {
+                  if (!el) return;
+                  el.style.height = 'auto'; el.style.height = `${el.scrollHeight}px`;
+                  // 2.1: a document's bottom edge is a wave (the lowest ~14%): room under the box so the
+                  // text never runs into it, however long it gets while typing
+                  if (shape === 'document' || shape === 'documents') el.style.marginBottom = `${Math.round(el.scrollHeight * 0.2) + 6}px`;
+                }}
                 style={isSvgShape && editBoxW.current ? { width: Math.max(90, editBoxW.current + 14), flex: '0 0 auto', maxWidth: '100%' } : undefined}
                 value={editingText}
                 onMouseDown={(e) => e.stopPropagation()}
@@ -992,6 +1034,8 @@ export default function DiagramCanvas({
                 onFocus={(e) => e.target.select()}
                 onBlur={() => commitEditText(node.id)}
                 onKeyDown={(e) => {
+                  // 2.1: lists ("1. ", "* ", "- ") and Shift / Alt + Enter for a new line (textEdit/listTyping.js)
+                  if (listKeyDown(e, setEditingText)) return;
                   if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); commitEditText(node.id); }
                   if (e.key === 'Escape') {
                     e.preventDefault();
@@ -1002,7 +1046,7 @@ export default function DiagramCanvas({
               />
             ) : (
               <div
-                className="text"
+                className={`text ${String(node.text || '').includes('\n') ? 'multi' : ''}`}
                 onDoubleClick={(e) => startEditText(e, node)}
                 title={editMode ? 'İki dəfə klikləyin: mətni redaktə et' : undefined}
               >
@@ -1058,7 +1102,7 @@ function LaneLabel({ label, h }) {
   // eslint-disable-next-line react-hooks/exhaustive-deps
   const { size, lines } = useMemo(() => laneLabelLayout(label, h), [label, h, fontTick]);
   return (
-    <div className="lane-label" style={{ fontSize: size, whiteSpace: 'nowrap' }} title={label}>
+    <div className="lane-label" style={{ fontSize: size, whiteSpace: 'nowrap' }}>
       {lines.map((line, i) => (
         <span key={i}>{line}{i < lines.length - 1 && <br />}</span>
       ))}
@@ -1066,22 +1110,43 @@ function LaneLabel({ label, h }) {
   );
 }
 
-function ShapeBg({ shape, style }) {
-  const dash = style === 'dashed' ? '7 5' : undefined;
+// 2.2: the outline of each pointed shape (0..100); drawn with rounded corners in real pixels
+// (shapes/roundedShape.js), and arrows touch that same rounded outline (anchor)
+export const POLY_SHAPES = {
+  diamond: '50,2 98,50 50,98 2,50',
+  parallelogram: '20,5 98,5 80,95 2,95',
+  preparation: '25,2 75,2 98,50 75,98 25,98 2,50',
+  manualinput: '2,22 98,2 98,98 2,98',
+  trapezoid: '22,4 78,4 98,96 2,96',
+  triangledown: '3,6 97,6 50,97',
+};
+// the new shapes whose outline is straight lines only: their attach points follow the rounded tips too
+const ROUND_TOUCH = { ...POLY_SHAPES, offpage: '4,2 96,2 96,62 50,98 4,62', looplimit: '18,2 82,2 98,22 98,98 2,98 2,22', extract: '50,3 97,95 3,95' };
+export const DOCUMENT_D = 'M0,0 H100 V86 C78,99 64,99 50,88 C36,77 22,77 0,86 Z';
 
-  const POLY = {
-    diamond: '50,2 98,50 50,98 2,50',
-    parallelogram: '20,5 98,5 80,95 2,95',
-    preparation: '25,2 75,2 98,50 75,98 25,98 2,50',
-    manualinput: '2,22 98,2 98,98 2,98',
-    trapezoid: '22,4 78,4 98,96 2,96',
-    triangledown: '3,6 97,6 50,97',
-  };
-  if (POLY[shape]) {
+function ShapeBg({ shape, style, w, h }) {
+  const dash = style === 'dashed' ? '7 5' : undefined;
+  // the drawing follows the box's real size (it grows past its saved height while text is typed)
+  const ref = useRef(null);
+  const [sz, setSz] = useState(null);
+  useLayoutEffect(() => {
+    const el = ref.current;
+    if (!el || typeof ResizeObserver === 'undefined') return undefined;
+    const ro = new ResizeObserver(() => {
+      const ww = el.clientWidth, hh = el.clientHeight;
+      if (ww && hh) setSz(p => (p && Math.abs(p.w - ww) < 0.5 && Math.abs(p.h - hh) < 0.5 ? p : { w: ww, h: hh }));
+    });
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, [shape]);
+  const W = Math.max(1, sz?.w || w || 100), H = Math.max(1, sz?.h || h || 100);
+  const box = `0 0 ${f2(W)} ${f2(H)}`;
+
+  if (POLY_SHAPES[shape]) {
     return (
-      <svg className="shape-svg" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
-        <polygon
-          points={POLY[shape]}
+      <svg ref={ref} className="shape-svg" viewBox={box} preserveAspectRatio="none" aria-hidden="true">
+        <path
+          d={roundedPolygonD(polyPx(POLY_SHAPES[shape], W, H))}
           className="shape-fill"
           vectorEffect="non-scaling-stroke"
           strokeDasharray={dash}
@@ -1091,11 +1156,11 @@ function ShapeBg({ shape, style }) {
   }
   if (NEW_SHAPES[shape]) {
     return (
-      <svg className="shape-svg" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+      <svg ref={ref} className="shape-svg" viewBox={box} preserveAspectRatio="none" aria-hidden="true">
         {NEW_SHAPES[shape].map((l, i) => (
           <path
             key={i}
-            d={l.d}
+            d={l.kind === 'line' ? scalePath(l.d, 0, 0, W, H) : roundedPathD(layerD(l, W, H), W, H)}
             className={l.kind === 'fill' ? 'shape-fill' : `shape-${l.kind}`}
             vectorEffect="non-scaling-stroke"
             strokeDasharray={l.kind === 'line' ? undefined : dash}
@@ -1106,9 +1171,9 @@ function ShapeBg({ shape, style }) {
   }
   if (shape === 'document') {
     return (
-      <svg className="shape-svg" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+      <svg ref={ref} className="shape-svg" viewBox={box} preserveAspectRatio="none" aria-hidden="true">
         <path
-          d="M0,0 H100 V86 C78,99 64,99 50,88 C36,77 22,77 0,86 Z"
+          d={roundedPathD(DOCUMENT_D, W, H)}
           className="shape-fill"
           vectorEffect="non-scaling-stroke"
           strokeDasharray={dash}
@@ -1118,6 +1183,7 @@ function ShapeBg({ shape, style }) {
   }
   return null;
 }
+const f2 = n => +Number(n).toFixed(2);
 
 // How close two sides' distances need to be (in canvas px) before we treat
 // the drop point as "ambiguous" and fall back to the source-facing side.
@@ -1367,10 +1433,9 @@ function Edges({ process, width, height, editMode, selectedEdgeId, onEdgeClick, 
         // dim like every other edge.
         const presenting = presentActiveId != null;
         const flowIn = presenting && String(e.to) === String(presentActiveId);
-        // a box opened (its info window): only its own arrows stay clear
+        // a box opened (its info window): 2.0, every arrow fades and blurs, only the box stays clear
         const focusing = !presenting && focusId != null;
-        const touchesFocus = focusing && (String(e.from) === String(focusId) || String(e.to) === String(focusId));
-        const dimEdge = (presenting && !flowIn) || (focusing && !touchesFocus);
+        const dimEdge = (presenting && !flowIn) || focusing;
         return (
           <g
             key={i}
@@ -1681,13 +1746,17 @@ function dotAt(node, side) {
 export function anchor(node, side, offset = 0) {
   const base = rectAnchor(node, side, offset);
   const shape = node && node.type ? nodeView(node).shape : null;
-  const poly = shape && SHAPE_POLY[shape];
+  // 2.2.2: Stored data's outline follows the box size (half-round left end)
+  const poly = shape === 'roundright' && node.w && node.h ? storedDataPoly(node.w, node.h) : (shape && SHAPE_POLY[shape]);
   if (!poly || !node.w || !node.h) return base;
   // Pull the point in onto the real (slanted/curved) edge so the arrow touches
   // the shape, not the rectangle around it.
   const { x, y, w, h } = node;
   const center = { x: x + w / 2, y: y + h / 2 };
-  const abs = poly.map(([px, py]) => ({ x: x + (px / 100) * w, y: y + (py / 100) * h }));
+  // 2.2: a shape drawn with rounded corners is touched on that rounded outline (its tips too)
+  const abs = ROUND_TOUCH[shape]
+    ? roundedPolygonPts(polyPx(ROUND_TOUCH[shape], w, h)).map(([px, py]) => ({ x: x + px, y: y + py }))
+    : poly.map(([px, py]) => ({ x: x + (px / 100) * w, y: y + (py / 100) * h }));
   // 1.9.48: come in from just outside the box, straight across (the way the arrow leaves), and take
   // the first edge met: the point stays on the line of `offset`, so a moved point is still level
   // with its arrow (the old ray from the middle slanted, which left small steps in the arrow)

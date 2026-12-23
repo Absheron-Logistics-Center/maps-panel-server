@@ -1,3 +1,4 @@
+import { MoreVertical } from 'lucide-react';
 import { useState, useEffect, useRef } from 'react';
 import { LogoFull } from './Logo.jsx';
 import HubBar from './hubBar/HubBar.jsx';
@@ -1386,6 +1387,11 @@ export default function Home({ onOpen, onLogout, onBack, onOpenSheets, focusProc
           <span className="group-name">{g.name}{g.devOnly && <span className="test-tag" title="Yalnız developer görür">Test</span>}</span>
           <span className="group-count" title={total !== directCount ? `${directCount} bu qovluqda, ${total - directCount} alt qovluqlarda` : undefined}>{total}</span>
 
+          {/* 2.2: on a phone the folder's buttons wait behind ⋮ (mobile.css) */}
+          {!isViewer && (<button type="button" className="group-more-m" aria-label="Qovluğun düymələri"
+            onClick={e => { e.stopPropagation(); e.currentTarget.closest('.group-head')?.classList.toggle('acts-open'); }}>
+            <MoreVertical size={16} />
+          </button>)}
           {!isViewer && (
             <span className="group-actions" onClick={e => e.stopPropagation()}>
               {/* download (PDF / JSON / report): first of the four buttons, one group, 4 px apart */}
@@ -1560,6 +1566,8 @@ export default function Home({ onOpen, onLogout, onBack, onOpenSheets, focusProc
         showCollapse={groups.length > 0}
         allOpen={allOpen}
         onToggleCollapse={toggleCollapseAll}
+        onReport={(!isViewer || canHesabat('diagrams')) && onOpenSheets ? onOpenSheets : undefined}
+        onNew={!isViewer ? () => setModal({ type: 'group-create', parentId: null }) : undefined}
       />
       {saveError && (
         <div className="empty-state error" style={{ margin: '8px 24px 0' }}>

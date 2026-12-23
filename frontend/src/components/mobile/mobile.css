@@ -1,0 +1,115 @@
+/* mobile.css (2.2): the phone layout, design B of 23.12.2026 ("Alt zolaq").
+   Everything here is for screens 640px wide or less; wider screens are not touched. */
+.mb-bar, .mb-backdrop, .group-more-m, .hb-title-m { display: none; }
+
+@media (max-width: 640px) {
+  /* ---------- the bottom bar ---------- */
+  .mb-bar {
+    display: flex; position: fixed; left: 0; right: 0; bottom: 0; z-index: 130;
+    height: calc(58px + env(safe-area-inset-bottom, 0px)); padding: 0 4px env(safe-area-inset-bottom, 0px);
+    background: var(--surface); border-top: 1px solid var(--border); box-shadow: 0 -4px 16px rgba(20, 50, 70, .06);
+    justify-content: space-around; align-items: stretch;
+  }
+  .mb-item {
+    flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px;
+    background: transparent; border: 0; color: var(--text-muted); font-size: 11px; font-weight: 600; padding: 0 2px;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .mb-item .mb-ico { width: 40px; height: 26px; border-radius: 13px; display: grid; place-items: center; transition: background .15s var(--ease); }
+  .mb-item.on { color: var(--primary); }
+  .mb-item.on .mb-ico { background: var(--primary-soft); }
+  .mb-item:disabled { opacity: .4; }
+  .mb-lbl { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
+  body.mb-has-bar { padding-bottom: calc(58px + env(safe-area-inset-bottom, 0px)); }
+
+  /* ---------- the sheet (Mən / Daha): the page's own top-right controls ---------- */
+  .mb-backdrop { display: block; position: fixed; inset: 0; z-index: 129; background: rgba(12, 28, 38, .32); animation: fade-in .2s var(--ease); }
+  .topbar { backdrop-filter: none; -webkit-backdrop-filter: none; }
+  body.mb-sheet-open .topbar { z-index: 132; }
+  .topbar .top-right { display: none; }
+  body.mb-sheet-open .topbar .top-right {
+    display: flex; position: fixed; left: 8px; right: 8px; bottom: calc(66px + env(safe-area-inset-bottom, 0px));
+    flex-direction: column; align-items: stretch; gap: 8px; padding: 14px 12px;
+    max-height: 70vh; overflow: auto; background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
+    box-shadow: 0 12px 40px rgba(12, 28, 38, .22); animation: mb-up .22s var(--ease);
+  }
+  body.mb-sheet-open .topbar .top-right > * { max-width: none; }
+  body.mb-sheet-open .topbar .top-right > button,
+  body.mb-sheet-open .topbar .top-right > .pill-chip { justify-content: flex-start; width: 100%; height: 40px; }
+  body.mb-sheet-open .topbar .top-right .tb-sep { display: none; }
+  @keyframes mb-up { from { transform: translateY(14px); opacity: 0; } to { transform: none; opacity: 1; } }
+
+  /* ---------- top bars ---------- */
+  :root { --topbar-h: 52px; }
+  .topbar { padding: 0 10px; }
+  .topbar .top-left { min-width: 0; flex: 1; }
+
+  /* list pages: Geri and the section's name; the clock and the section switch step aside */
+  .hub-bar .hb-clock, .hub-bar .hb-hubs, .hub-bar .hb-comments { display: none; }
+  .hub-bar .hb-btn span { display: none; }
+  .hub-bar .hb-btn { width: 32px; padding: 0; justify-content: center; }
+  .hb-title-m { display: block; min-width: 0; font-size: 15px; font-weight: 700; color: var(--text-primary); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  /* the search field: opened by the bar's "Axtar", under the top bar */
+  .hub-bar .top-right { display: none; }
+  body.mb-search-open .hub-bar .top-right { display: block; position: fixed; left: 8px; right: 8px; top: calc(var(--topbar-h) + 6px); z-index: 60; }
+  body.mb-search-open .hub-bar .top-right > *:not(.hb-search) { display: none; }
+  body.mb-search-open .hub-bar .hb-search { width: 100%; height: 40px; box-shadow: 0 6px 20px rgba(12, 28, 38, .14); background: var(--surface); }
+
+  /* the page's big logo and title shrink */
+  .home-hero, .page-hero { transform: scale(.82); transform-origin: top center; }
+
+  /* ---------- folder rows: one line, the buttons behind ⋮ ---------- */
+  .group-head { flex-wrap: wrap; gap: 8px; padding: 12px 10px 12px 12px; }
+  .group-head .order-grip { display: none; }
+  .group-head .group-name { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .group-head .group-actions { display: none; }
+  .group-head.acts-open .group-actions { display: flex; flex-basis: 100%; justify-content: flex-end; gap: 8px; padding-top: 4px; }
+  .group-more-m {
+    display: grid; place-items: center; width: 30px; height: 30px; flex: none; border-radius: 6px;
+    border: 1px solid var(--border); background: var(--surface); color: var(--text-secondary);
+  }
+  .group-head.acts-open .group-more-m { color: var(--primary); border-color: var(--primary); }
+  .process-list, .home-wrap { max-width: 100vw; overflow-x: hidden; }
+
+  /* ---------- diagram page ---------- */
+  .tb-edit .center-logo, .tb-edit .logo-full, .topbar.tb-edit > a, .topbar.tb-edit .tb-logo { display: none; }
+  .tb-edit .dsw-title-btn { max-width: calc(100vw - 64px); }
+  .tb-edit .dsw-crumb { max-width: 30vw; }
+  .dsw-a .dsw-pop { position: fixed; left: 8px; right: 8px; top: calc(var(--topbar-h) + 4px); width: auto; max-height: calc(100vh - var(--topbar-h) - 80px); }
+  body.mb-has-bar .diagram-wrap { height: calc(100vh - 58px - env(safe-area-inset-bottom, 0px)); }
+  body.mb-has-bar .diagram-container { height: calc(100vh - var(--topbar-h) - 58px - env(safe-area-inset-bottom, 0px)); padding: 8px; }
+  .zoom-dock { transform: scale(.9); transform-origin: top right; }
+
+  /* ---------- report page ---------- */
+  body.mb-has-bar .hs-page { height: calc(100vh - 58px - env(safe-area-inset-bottom, 0px)); }
+  .hs-page .rsw-box { max-width: calc(100vw - 110px); }
+  .hs-page .rsw-box .rsw-crumb { display: none; }
+  .hs-page .rsw-box + .dsw-sep { display: none; }
+  .hs-page .rsw-box .rsw-name { overflow: hidden; text-overflow: ellipsis; flex: 1 1 auto; min-width: 0; }
+  .hs-page .hs-back span { display: none; }
+  .dsw-a .rsw-pop { position: fixed; left: 8px; right: 8px; top: calc(var(--topbar-h) + 4px); width: auto; }
+
+  /* ---------- Təqdimat bar on a phone: fits the width (no grip, no restart, no words) ---------- */
+  .present-bar.pb-b.pb-dock-bottom, .present-bar.pb-b.pb-dock-top { left: 8px; right: 8px; transform: none; }
+  .pb-b .present-grip, .pb-b .pb-row > .present-btn:first-of-type, .pb-b .pb-word { display: none; }
+  .pb-b .pb-row { justify-content: space-between; gap: 2px; }
+  .pb-b .pb-exit { padding: 0 8px; margin-left: 0; }
+
+  /* the windows fit the screen */
+  .modal-card, .pdf-modal-card, .hs-modal, .upd-card, .sc-card { max-width: calc(100vw - 16px) !important; }
+}
+
+/* ---------- the sheet: every control with its words, one per row ---------- */
+@media (max-width: 640px) {
+  body.mb-sheet-open .topbar .top-right :is(.hub-me, .logout-btn, .hs-btn, .pill-chip, .hub-me *) span { display: revert !important; }
+  body.mb-sheet-open .topbar .top-right .hub-me { padding: 6px 4px 10px; border-bottom: 1px solid var(--border); }
+  body.mb-sheet-open .topbar .top-right .theme-toggle { width: 100%; justify-content: flex-end; gap: 4px; }
+  body.mb-sheet-open .topbar .top-right .theme-toggle::before { content: 'Görünüş'; margin-right: auto; font-size: 13px; font-weight: 600; color: var(--text-primary); align-self: center; }
+  body.mb-sheet-open .topbar .top-right :is(.feel-toggle, .ai-trigger) { width: 100%; height: 40px; justify-content: flex-start; gap: 10px; padding: 0 12px; }
+  body.mb-sheet-open .topbar .top-right .feel-toggle::after { content: 'Səs və titrəmə'; font-size: 13px; font-weight: 600; color: var(--text-primary); }
+  body.mb-sheet-open .topbar .top-right .ai-trigger::after { content: 'Gemini'; font-size: 13px; font-weight: 600; color: var(--text-primary); }
+  body.mb-sheet-open .topbar .top-right .logout-btn { color: var(--danger); }
+  body.mb-sheet-open .topbar .top-right .hs-top-actions { display: flex; flex-direction: column; align-items: stretch; gap: 8px; }
+  body.mb-sheet-open .topbar .top-right .hs-top-actions .hs-btn { width: 100%; height: 40px; justify-content: flex-start; gap: 10px; }
+}
+@media (max-width: 640px) { body.mb-sheet-open .topbar .top-right .hub-me > * { flex: none; } body.mb-sheet-open .topbar .top-right .hub-me { gap: 8px; } }

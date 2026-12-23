@@ -1,0 +1,13 @@
+/* 2.2.3: the shape being dropped: pale accent fill (solid, so boxes under it do not show through),
+   dashed accent outline, never catches the mouse. Selectors carry .s-dashed so they win over the
+   normal dashed-style rules whatever order the style sheets load in. */
+.node.s-dashed.drop-ghost-node {
+  z-index: 45; pointer-events: none; transition: none; box-shadow: none; opacity: 1;
+  --ghost-fill: color-mix(in srgb, var(--primary) 12%, var(--surface, #fff));
+}
+.node.s-dashed.drop-ghost-node.box-shape { background: var(--ghost-fill); border: 1.5px dashed var(--primary); color: var(--primary-dark); }
+.node.s-dashed.drop-ghost-node.svg-shape .shape-fill,
+.node.s-dashed.drop-ghost-node.svg-shape .shape-back,
+.node.s-dashed.drop-ghost-node.svg-shape .shape-rim { fill: var(--ghost-fill); stroke: var(--primary); stroke-width: 1.5; }
+.node.s-dashed.drop-ghost-node .shape-bracket { stroke: var(--primary); }
+.node.s-dashed.drop-ghost-node .num, .node.s-dashed.drop-ghost-node .text { color: var(--primary-dark); opacity: 1; }

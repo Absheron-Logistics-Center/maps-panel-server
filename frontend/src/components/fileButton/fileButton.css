@@ -1,0 +1,55 @@
+/* fileButton.css (2.2): the file as a button in a document row (design C) */
+.fbtn {
+  display: inline-flex; align-items: center; height: 30px; max-width: 100%; min-width: 0;
+  border: 1px solid var(--border); border-radius: 6px; background: var(--surface); overflow: hidden;
+  transition: border-color .15s var(--ease), background .15s var(--ease);
+}
+.fbtn:hover { border-color: var(--primary-lighter, #9cc1d1); }
+.fb-main {
+  display: inline-flex; align-items: center; gap: 7px; height: 100%; min-width: 0; padding: 0 10px 0 8px;
+  background: transparent; border: 0; color: var(--text-primary); font-size: 12.5px; font-weight: 500; cursor: pointer; text-align: left;
+}
+.fb-main:hover:not(:disabled) { background: var(--bg-soft); }
+.fb-main:disabled { cursor: default; opacity: .6; }
+.fb-ico { flex: none; }
+.fb-name { min-width: 0; max-width: 260px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; text-align: left; }
+.fb-type { flex: none; font-size: 10.5px; font-weight: 700; letter-spacing: .04em; padding: 1px 6px; border-radius: 4px; }
+.fb-size { flex: none; font-size: 12px; font-weight: 500; color: var(--text-muted); font-family: var(--font-num); font-synthesis: none; }
+.fb-rename {
+  flex: none; width: 26px; height: 100%; display: grid; place-items: center; border: 0; border-left: 1px solid var(--border);
+  background: transparent; color: var(--text-muted); cursor: pointer;
+}
+.fb-rename:hover { color: var(--primary); background: var(--bg-soft); }
+.fbtn.saving { opacity: .6; }
+.fbtn.editing { padding: 0 8px; gap: 6px; border-color: var(--primary); box-shadow: var(--ring); }
+.fb-input { border: 0 !important; box-shadow: none !important; padding: 0 !important; height: 26px; min-height: 0; background: transparent !important; font-size: 12.5px; color: var(--text-primary); outline: none; }
+.fb-ext-txt { font-size: 12px; color: var(--text-muted); }
+
+/* the type's colour on the icon and the badge */
+.fb-pdf .fb-ico { color: #b4432c; }   .fb-pdf .fb-type { background: #fbe9e6; color: #a33a24; }
+.fb-word .fb-ico { color: #2b5fb4; }  .fb-word .fb-type { background: #e6eefb; color: #2b5296; }
+.fb-excel .fb-ico { color: #1d7a46; } .fb-excel .fb-type { background: #e4f4ea; color: #19693c; }
+.fb-other .fb-ico { color: var(--text-muted); }
+html[data-theme="dark"] .fb-pdf .fb-type { background: rgba(225, 110, 90, .16); color: #f0a291; }
+html[data-theme="dark"] .fb-word .fb-type { background: rgba(110, 150, 230, .16); color: #a9c2f2; }
+html[data-theme="dark"] .fb-excel .fb-type { background: rgba(90, 190, 130, .16); color: #96d9ae; }
+html[data-theme="dark"] .fb-pdf .fb-ico { color: #f0a291; }
+html[data-theme="dark"] .fb-word .fb-ico { color: #a9c2f2; }
+html[data-theme="dark"] .fb-excel .fb-ico { color: #96d9ae; }
+
+/* 2.3 (option 4): the bottom row spans the card: the file button fills the room up to the
+   buttons (no gap), a long name ends with "…", everything stays on one line */
+.pdf-item .pdf-actions { flex-basis: 100%; display: flex; flex-wrap: nowrap; align-items: center; gap: 6px; margin-left: 0; justify-content: flex-start; }
+.pdf-item .pdf-actions > * { flex: none; }
+/* the file button is as wide as its content (a short name leaves the gap before the buttons);
+   a long name grows it up to the buttons and then ends with "…" */
+.pdf-item .pdf-actions > .fbtn { flex: 0 1 auto; min-width: 120px; margin-right: auto; }
+.pdf-item .pdf-actions > .fbtn .fb-main { flex: 1 1 auto; min-width: 0; justify-content: flex-start; }
+.pdf-item .pdf-actions > .fbtn .fb-name { flex: 0 1 auto; max-width: none; }
+.pdf-item .pdf-actions > .pdf-nofile-badge, .pdf-item .pdf-actions > .archive-confirm { margin-left: auto; }
+/* no file: the buttons still sit on the right */
+.pdf-item .pdf-actions > .action-btn:first-child { margin-left: auto; }
+@media (max-width: 640px) {
+  .pdf-item .pdf-actions { flex-wrap: wrap; justify-content: flex-end; }
+  .pdf-item .pdf-actions > .fbtn { flex-basis: 100%; }
+}

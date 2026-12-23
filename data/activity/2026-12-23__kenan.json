@@ -1,16 +1,29 @@
 {
   "date": "2026-12-23",
   "username": "kenan",
-  "minutes": 4,
+  "minutes": 29,
   "pages": {
-    "hub": 2,
-    "diagrams": 1,
-    "diagram": 1
+    "hub": 7,
+    "diagrams": 3,
+    "diagram": 17,
+    "pdfs": 2
   },
   "sessions": [
     {
       "start": "2026-12-23T05:45:59.299Z",
-      "end": "2026-12-23T05:49:51.341Z"
+      "end": "2026-12-22T20:13:20.857Z"
+    },
+    {
+      "start": "2026-12-23T08:13:29.902Z",
+      "end": "2026-12-23T08:34:29.869Z"
+    },
+    {
+      "start": "2026-12-23T10:38:07.552Z",
+      "end": "2026-12-23T10:39:07.552Z"
+    },
+    {
+      "start": "2026-12-23T11:48:19.411Z",
+      "end": "2026-12-23T11:56:32.641Z"
     }
   ],
   "events": [
@@ -25,9 +38,69 @@
       "type": "open",
       "ip": "172.25.51.230",
       "device": "Chrome, Windows"
+    },
+    {
+      "t": "2026-12-22T20:13:12.174Z",
+      "type": "login",
+      "ip": "172.25.51.230",
+      "device": "Chrome, Windows"
+    },
+    {
+      "t": "2026-12-22T20:13:13.584Z",
+      "type": "open",
+      "ip": "172.25.51.230",
+      "device": "Chrome, Windows"
+    },
+    {
+      "t": "2026-12-23T08:42:36.827Z",
+      "type": "close",
+      "ip": "172.25.51.230",
+      "device": "Chrome, Windows"
+    },
+    {
+      "t": "2026-12-23T10:38:58.948Z",
+      "type": "login",
+      "ip": "172.25.51.230",
+      "device": "Chrome, Windows"
+    },
+    {
+      "t": "2026-12-23T10:38:59.711Z",
+      "type": "open",
+      "ip": "172.25.51.230",
+      "device": "Chrome, Windows"
+    },
+    {
+      "t": "2026-12-23T10:40:51.056Z",
+      "type": "logout",
+      "ip": "172.25.51.230",
+      "device": "Chrome, Windows"
+    },
+    {
+      "t": "2026-12-23T10:42:21.186Z",
+      "type": "close",
+      "ip": "172.25.51.230",
+      "device": "Chrome, Windows"
+    },
+    {
+      "t": "2026-12-23T11:49:10.818Z",
+      "type": "login",
+      "ip": "172.25.51.230",
+      "device": "Chrome, Windows"
+    },
+    {
+      "t": "2026-12-23T11:49:11.874Z",
+      "type": "open",
+      "ip": "172.25.51.230",
+      "device": "Chrome, Windows"
+    },
+    {
+      "t": "2026-12-23T11:58:46.467Z",
+      "type": "close",
+      "ip": "172.25.51.230",
+      "device": "Chrome, Windows"
     }
   ],
-  "lastMinute": 29966749,
+  "lastMinute": 29967116,
   "name": "Kenan Musali",
   "role": "admin"
 }

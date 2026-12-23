@@ -40,7 +40,6 @@ export const MASTERS = [
     R('M', '0', 'Height'), R('L', 'Width-MIN(Width,Height)*0.5', 'Height'),
     R('A', 'Width-MIN(Width,Height)*0.5', '0', '-MIN(Width,Height)*0.5'), R('L', '0', '0'), R('L', '0', 'Height')
   ] }] },
-  { key: 'roundright', nameU: 'Delay', alias: 'delay' },
   { key: 'trapezoid', nameU: 'Trapezoid', sections: [{ rows: poly([['Width*0.2', 'Height'], ['Width*0.8', 'Height'], ['Width', '0'], ['0', '0']]) }] },
   { key: 'triangledown', nameU: 'Merge', sections: [{ rows: poly([['0', 'Height'], ['Width', 'Height'], ['Width*0.5', '0']]) }] },
   { key: 'circle', nameU: 'On-page reference', sections: [{ rows: [
@@ -83,6 +82,10 @@ export const MASTERS = [
     R('M', 'MIN(Width*0.12,0.146)', 'Height'), R('L', '0', 'Height'), R('L', '0', '0'), R('L', 'MIN(Width*0.12,0.146)', '0')
   ], noFill: true }] },
   { key: 'extract', nameU: 'Extract', sections: [{ rows: poly([['Width*0.5', 'Height'], ['Width', '0'], ['0', '0']]) }] },
+  { key: 'roundright', nameU: 'Stored data', sections: [{ rows: [
+    R('M', 'Width*0.14', 'Height'), R('L', 'Width', 'Height'), R('A', 'Width', '0', 'Width*0.075'),
+    R('L', 'Width*0.14', '0'), R('A', 'Width*0.14', 'Height', '-Width*0.12')
+  ] }] },
   { key: 'storage', nameU: 'Internal storage', sections: [
     { rows: RECT },
     { rows: [R('M', 'MIN(Width*0.1,0.125)', 'Height'), R('L', 'MIN(Width*0.1,0.125)', '0')], noFill: true },

@@ -49,7 +49,7 @@ export const systemApi = {
   status: () => call('GET', '/api/system/update/status'),
   rollback: () => call('POST', '/api/system/update/rollback'),
   // a test version (only the developer has it): give it to everyone, or undo it
-  publish: (version) => call('POST', '/api/system/update/publish', { version }),
+  publish: (version, instant = false) => call('POST', '/api/system/update/publish', { version, instant }),
   cancelTest: (version) => call('POST', '/api/system/update/cancel', { version }),
   // the self-check after a new version (frontend/src/selfcheck/)
   selfChecks: () => call('GET', '/api/system/selfcheck'),

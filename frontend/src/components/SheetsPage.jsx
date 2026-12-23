@@ -1,3 +1,4 @@
+import MobileBar from './mobile/MobileBar.jsx';
 import { useState, useEffect, useRef, useMemo, useCallback, useDeferredValue, startTransition } from 'react';
 import { ChevronLeft, Download, Upload, Plus, Search, X, Archive, ArchiveRestore, Link2, Unlink, ExternalLink, Check, ArrowRight, ArrowLeft, FolderOpen, Trash2, AlertTriangle, Menu, Link2Off, MoreHorizontal, ListChecks, FileSpreadsheet, ChevronRight } from 'lucide-react';
 // 1.9.36: the app's own loader in place of the spinning circle
@@ -1196,6 +1197,13 @@ export default function SheetsPage({ kind = 'diagrams', onBack, onLogout, onOpen
 
   return (
     <div className="hs-page">
+      {/* 2.2: phone layout: Excel, Yeni sətir, Arxiv, Daha (the top bar's other actions) */}
+      <MobileBar items={[
+        { key: 'excel', icon: <Download size={20} />, label: 'Excel', onClick: () => handleExport() },
+        isAdmin && { key: 'new', icon: <Plus size={20} />, label: 'Yeni sətir', onClick: startDraft },
+        { key: 'archive', icon: <Archive size={20} />, label: 'Arxiv', onClick: () => setArchiveOpen(true) },
+        { key: 'more', icon: <MoreHorizontal size={20} />, label: 'Daha', kind: 'sheet' }
+      ]} />
       <div className="topbar tb-list">
         <div className="top-left">
           <button className="pill-chip back-chip hs-back" onClick={onBack}>

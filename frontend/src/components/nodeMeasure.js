@@ -63,7 +63,12 @@ export function autoNodeHeight(node, text) {
   el.textContent = text || '';
   const textH = el.offsetHeight || 0;
 
-  let h = Math.max(def.h, textH + py * 2 + 4);
+  let need = textH + py * 2 + 4;
+  // 2.1: a document's lowest ~15% is its wavy edge (the stack of documents also has the sheets
+  // behind it): the text must end above it
+  if (shape === 'document') need /= 0.8;
+  else if (shape === 'documents') need /= 0.62;
+  let h = Math.max(def.h, need);
   h = Math.ceil(h / SNAP) * SNAP;
   return h;
 }

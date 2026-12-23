@@ -140,3 +140,23 @@ html body .canvas-add-menu .cam-grid { flex: 1 1 auto; min-height: 0; overflow-y
 
 /* (1.8.37) the step's menus scroll inside themselves */
 html body .sel-ctx-flyout { overflow-y: auto; overscroll-behavior: contain; }
+
+/* 2.2: a long name (a panel's full title) stays inside the header: up to two lines, then "…" */
+html body .sel-ctx-menu .sel-ctx-header { height: auto; min-height: 40px; padding-top: 8px; padding-bottom: 8px; align-items: center; }
+html body .sel-ctx-menu .sel-ctx-header > span {
+  flex: 1; min-width: 0; line-height: 1.35; overflow: hidden; overflow-wrap: anywhere;
+  display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2;
+}
+html body .sel-ctx-menu .sel-ctx-header .sel-ctx-close { flex: none; align-self: flex-start; }
+
+/* 2.2.2: "Nömrəni şəkildə göstərmə" switch under the ID */
+.sm-hide-num {
+  display: flex; align-items: center; gap: 9px; width: 100%; height: 34px; margin: -2px 0 10px; padding: 0 10px;
+  border: 1px solid var(--border); border-radius: 6px; background: var(--surface); color: var(--text-secondary);
+  font-size: 12.5px; font-weight: 600; cursor: pointer; text-align: left;
+}
+.sm-hide-num.on { color: var(--primary-dark); border-color: var(--primary-lighter, #9cc1d1); background: var(--primary-soft); }
+.sm-switch { width: 28px; height: 16px; border-radius: 99px; background: var(--border-strong, #c9d3db); position: relative; flex: none; transition: background .15s var(--ease); }
+.sm-switch > span { position: absolute; top: 2px; left: 2px; width: 12px; height: 12px; border-radius: 50%; background: #fff; transition: transform .15s var(--ease); box-shadow: 0 1px 2px rgba(0,0,0,.2); }
+.sm-hide-num.on .sm-switch { background: var(--primary); }
+.sm-hide-num.on .sm-switch > span { transform: translateX(12px); }

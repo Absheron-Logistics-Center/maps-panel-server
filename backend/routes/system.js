@@ -194,9 +194,13 @@ router.post('/update/publish', express.json({ limit: '10kb' }), wrap(async (req,
   const hit = listUi().find(x => x.version === v);
   if (!hit) return res.status(404).json({ error: 'Bu versiya serverdə yoxdur.' });
   if (!hit.draft) { clearStaleDrafts(); return res.json({ ok: true, already: true }); }
-  setDraft(v, false);
+  const instant = req.body?.instant === true;
+  setDraft(v, false, { instant });
   clearStaleDrafts();   // older test versions are out of date now
-  res.json({ ok: true });
+  // 2.2.2: every open page hears it at once (not at its next minute check); with instant they
+  // move to it straight away, otherwise they show their usual countdown
+  try { broadcastAll('ui-published', { version: v, instant }); } catch { /* live notice is best-effort */ }
+  res.json({ ok: true, instant });
 }));
 router.post('/update/cancel', express.json({ limit: '10kb' }), wrap(async (req, res) => {
   const v = String(req.body?.version || '');

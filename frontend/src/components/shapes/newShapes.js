@@ -1,3 +1,4 @@
+import { roundedPathD } from './roundedShape.js';
 // newShapes.js: the nine shapes added from Visio's flowchart stencils (design "Proseslər: Tam,
 // Stroke, Kəsik + 9 yeni forma"), drawn the same way everywhere: the editor canvas (ShapeBg),
 // print / PDF (printDiagramSvg) and the SVG export (diagramExport).
@@ -25,6 +26,9 @@ export const NEW_SHAPES = {
   looplimit: [{ kind: 'fill', d: 'M18,2 H82 L98,22 V98 H2 V22 Z' }],
   annotation: [{ kind: 'bracket', d: 'M24,3 H5 V97 H24' }],
   extract: [{ kind: 'fill', d: 'M50,3 L97,95 H3 Z' }],
+  // 2.2.2: "roundright" is Visio's Stored data (Saxlanılan məlumat): a half round on the left like
+  // Gecikmə's round end, hollow on the right. Its outline depends on the box size: storedDataD().
+  roundright: [{ kind: 'fill', fn: 'storedData' }],
   storage: [
     { kind: 'fill', d: 'M2,2 H98 V98 H2 Z' },
     { kind: 'line', d: 'M15,2 V98 M2,20 H98' }
@@ -47,6 +51,33 @@ export const NEW_SHAPE_POLY = {
   // the whole stack (front sheet plus the two behind it), so arrows stop on the outermost edge
   documents: [[0, 14], [7, 14], [7, 7], [14, 7], [14, 0], [100, 0], [100, 70], [93, 70], [93, 77], [86, 77], [86, 86], [0, 88]]
 };
+
+// 2.2.2: Stored data in the 0..100 box for a w x h node: the left end is a true half circle
+// (radius h/2, like Gecikmə's round end); the right side is a shallow hollow (h * 0.2 deep), drawn
+// as short lines so only its two tips get the corner radius.
+const K = 0.5523;
+export function storedDataD(w, h) {
+  const rx = Math.min(45, (h / 2) / Math.max(1, w) * 100);
+  const dep = Math.min(20, (h * 0.2) / Math.max(1, w) * 100);
+  const f = (v) => +v.toFixed(2);
+  let d = `M${f(rx)},0 H100`;
+  for (let i = 1; i <= 12; i++) d += ` L${f(100 - dep * Math.sin(Math.PI * i / 12))},${f(100 * i / 12)}`;
+  d += ` H${f(rx)} C${f(rx - K * rx)},100 0,${f(50 + K * 50)} 0,50 C0,${f(50 - K * 50)} ${f(rx - K * rx)},0 ${f(rx)},0 Z`;
+  return d;
+}
+/** Where arrows touch Stored data (0..100 points), the same outline as storedDataD. */
+export function storedDataPoly(w, h) {
+  const rx = Math.min(45, (h / 2) / Math.max(1, w) * 100);
+  const dep = Math.min(20, (h * 0.2) / Math.max(1, w) * 100);
+  const pts = [];
+  for (let i = 0; i <= 12; i++) pts.push([100 - dep * Math.sin(Math.PI * i / 12), 100 * i / 12]);
+  for (let i = 0; i <= 12; i++) { const a = Math.PI / 2 + Math.PI * i / 12; pts.push([rx + rx * Math.cos(a), 50 + 50 * Math.sin(a)]); }
+  return pts;
+}
+/** A layer's outline in the 0..100 box (most are fixed; Stored data follows the box size). */
+export function layerD(l, w, h) {
+  return l.fn === 'storedData' ? storedDataD(w, h) : l.d;
+}
 
 /** A layer's path in page units: the 0..100 box stretched to x, y, w, h. */
 export function scalePath(d, x, y, w, h) {
@@ -73,17 +104,20 @@ export function newShapeMarkup(shape, c, x, y, w, h, solid) {
   if (!layers) return '';
   const dash = c.dash ? ` stroke-dasharray="${c.dash}"` : '';
   return layers.map(l => {
-    const d = scalePath(l.d, x, y, w, h);
+    const ld = layerD(l, w, h);
+    const d = scalePath(ld, x, y, w, h);
+    // 2.2: outlines get rounded corners like the editor (roundedShape.js); the guide lines stay straight
+    const at = `transform="translate(${+x.toFixed(2)},${+y.toFixed(2)})" d="${roundedPathD(ld, w, h)}"`;
     if (l.kind === 'line') {
       return `<path d="${d}" fill="none" stroke="${solid ? 'rgba(255,255,255,0.85)' : c.stroke}" stroke-width="${solid ? 1.6 : 2}" />`;
     }
     if (l.kind === 'bracket') {
-      return `<path d="${d}" fill="none" stroke="${solid ? c.fill : c.stroke}" stroke-width="2.5" stroke-linejoin="round"${dash} />`;
+      return `<path ${at} fill="none" stroke="${solid ? c.fill : c.stroke}" stroke-width="2.5" stroke-linejoin="round"${dash} />`;
     }
-    const edge = solid && (l.kind === 'back' || l.kind === 'rim')
+    const edge = solid && (l.kind === 'back' || l.kind === 'rim' || (shape === 'documents' && l.kind === 'fill'))   // 2.2.3: front sheet of the stack too
       ? ` stroke="#ffffff" stroke-width="1.6"`
       : ` stroke="${c.stroke}" stroke-width="${c.strokeWidth}"${dash}`;
-    return `<path d="${d}" fill="${c.fill}"${edge} stroke-linejoin="round" />`;
+    return `<path ${at} fill="${c.fill}"${edge} stroke-linejoin="round" />`;
   }).join('');
 }
 
@@ -101,7 +135,6 @@ export const SHAPE_TILES = {
   delay: { d: 'M6 8h34a12 12 0 0 1 0 24H6z' },
   trapezoid: { d: 'M17 8h30l11 24H6z' },
   triangledown: { d: 'M12 7h40L32 35z' },
-  roundright: { d: 'M14 8h42a7 12 0 0 0 0 24H14a7 12 0 0 1 0-24z' },
   circle: { d: 'M32 4a16 16 0 1 1 0 32a16 16 0 1 1 0-32z' },
   offpage: { d: 'M15 4h34v20L32 37 15 24z' },
   database: { d2: 'M11 10v20c0 4 9 6 21 6s21-2 21-6V10c0 4-9 6-21 6s-21-2-21-6z', d: 'M11 10c0-4 9-6 21-6s21 2 21 6-9 6-21 6-21-2-21-6z' },
@@ -110,5 +143,6 @@ export const SHAPE_TILES = {
   looplimit: { d: 'M15 7h34l8 8v18H7V15z' },
   annotation: { d: 'M20 6H11v28h9 M27 14h26 M27 20h21 M27 26h23', line: true },
   extract: { d: 'M32 5l21 30H11z' },
-  storage: { d: 'M8 6h48v28H8z M17 6v28 M8 14h48' }
+  storage: { d: 'M8 6h48v28H8z M17 6v28 M8 14h48' },
+  roundright: { d: 'M18 8h39c-3.5 6-3.5 18 0 24H18a12 12 0 0 1 0-24z' }
 };

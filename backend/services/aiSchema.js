@@ -121,7 +121,7 @@ SHAPE (node.type) — nə üçün istifadə olunur:
   delay         — gözləmə / gecikmə
   trapezoid     — mərhələ
   triangledown  — birləşdirmə / keçid nişanı (yalnız istifadəçi açıq istəsə)
-  roundright    — gecikmə (yuvarlaq sağ tərəf)
+  roundright    — saxlanılan məlumat (Stored data: sol tərəf yumru, sağ tərəf içəri əyik)
   circle        — dairə: eyni səhifədə istinad nöqtəsi (kiçik, mətn 1-2 simvol)
   offpage       — başqa səhifəyə keçid
   database      — verilənlər bazası / sistem

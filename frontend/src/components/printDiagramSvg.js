@@ -6,6 +6,7 @@
 // Word pictures, PDF files, AI previews etc. keep using buildDiagramSvg in diagramExport.js.
 import { nodeView, SVG_SHAPES } from './nodeStyle.js';
 import { NEW_SHAPES, newShapeMarkup } from './shapes/newShapes.js';
+import { polyPx, roundedPolygonD, roundedPathD } from './shapes/roundedShape.js';
 import { edgeGeometry, endpointOffsets, effectiveVia, stalePaths } from './DiagramCanvas.jsx';
 import { asColorString, contrastTextColor } from './colorUtils.js';
 import { laneLabelLayout, LANE_LINE_H } from './laneLabelLayout.js';
@@ -67,7 +68,6 @@ function boxRadii(shape, w, h) {
   if (shape === 'pill') return [c(999), c(999), c(999), c(999)];
   if (shape === 'subprocess') return [c(8), c(8), c(8), c(8)];
   if (shape === 'delay') return [c(8), { x: 999, y: h / 2 }, { x: 999, y: h / 2 }, c(8)];
-  if (shape === 'roundright') return [c(40), c(100), c(100), c(40)];
   return [c(10), c(10), c(10), c(10)];            // rect: --r-md
 }
 // A rounded box path: the same G2 corner as the editor (g2/g2Math.js); radii that don't fit
@@ -85,14 +85,11 @@ function shapeMarkup(node, c, x, y, w, h) {
   const sy = v => +(y + (v / 100) * h).toFixed(2);
   if (NEW_SHAPES[shape]) return newShapeMarkup(shape, c, x, y, w, h, nodeView(node).style === 'solid');
   if (POLY[shape]) {
-    const pts = POLY[shape].split(' ').map(pt => { const [px, py] = pt.split(',').map(Number); return `${sx(px)},${sy(py)}`; }).join(' ');
-    return `<polygon points="${pts}" ${common} />`;
+    // 2.2: rounded corners like the editor (shapes/roundedShape.js)
+    return `<path transform="translate(${+x.toFixed(2)},${+y.toFixed(2)})" d="${roundedPolygonD(polyPx(POLY[shape], w, h))}" ${common} />`;
   }
   if (shape === 'document') {
-    const d = `M ${sx(0)} ${sy(0)} L ${sx(100)} ${sy(0)} L ${sx(100)} ${sy(86)} ` +
-      `C ${sx(78)} ${sy(99)} ${sx(64)} ${sy(99)} ${sx(50)} ${sy(88)} ` +
-      `C ${sx(36)} ${sy(77)} ${sx(22)} ${sy(77)} ${sx(0)} ${sy(86)} Z`;
-    return `<path d="${d}" ${common} />`;
+    return `<path transform="translate(${+x.toFixed(2)},${+y.toFixed(2)})" d="${roundedPathD('M0,0 H100 V86 C78,99 64,99 50,88 C36,77 22,77 0,86 Z', w, h)}" ${common} />`;
   }
   // box shapes: a 2px CSS border lies INSIDE the box, so its centre line is 1px in
   const inset = c.strokeWidth ? c.strokeWidth / 2 : 0;
@@ -150,6 +147,12 @@ function measureNode(node) {
   const el = document.createElement('div');
   el.className = ['node', shape, `s-${style}`, isSvg ? 'svg-shape' : 'box-shape'].join(' ');
   Object.assign(el.style, { left: '0px', top: '0px', width: `${node.w}px`, minHeight: `${node.h}px`, transition: 'none', transform: 'none' });
+  if (shape === 'document') el.style.paddingBottom = `${Math.round((node.h || 85) * 0.18) + 6}px`;   // as the editor (2.1)
+  if (shape === 'documents') Object.assign(el.style, {   // as the editor (2.2): on the front sheet
+    paddingTop: `${Math.round((node.h || 95) * 0.14) + 4}px`, paddingBottom: `${Math.round((node.h || 95) * 0.2) + 6}px`,
+    paddingRight: `${Math.round((node.w || 210) * 0.14) + 10}px`, paddingLeft: '12px'
+  });
+  if (shape === 'roundright') el.style.paddingRight = `${Math.round((node.h || 60) * 0.2) + 14}px`;   // as the editor (2.2.2)
   if (shape === 'diamond') el.style.padding = `${Math.round((node.h || 150) * 0.2)}px ${Math.round((node.w || 150) * 0.24)}px`;
   const num = document.createElement('div'); num.className = 'num';
   const numProbe = document.createElement('span'); Object.assign(numProbe.style, { display: 'inline-block', width: '0', height: '0', verticalAlign: 'baseline' });

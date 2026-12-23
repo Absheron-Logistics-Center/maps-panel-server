@@ -23,3 +23,6 @@
 /* edit mode: both boxes at the right end of the pill row */
 .zoom-group { display: inline-flex; align-items: center; gap: 6px; margin-left: auto; }
 .zoom-group > .pill-zoom { margin-left: 0; }
+
+/* 2.2.2: while the side panel is open the zoom moves left, next to it, instead of under it */
+.zoom-group.beside-sidebar { margin-right: calc(min(400px, 100vw - 20px) - 6px); }

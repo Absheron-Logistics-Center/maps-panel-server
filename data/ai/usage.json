@@ -1,10 +1,10 @@
 {
   "total": {
-    "requests": 898,
-    "tokensIn": 20214282,
-    "tokensOut": 2645557,
+    "requests": 945,
+    "tokensIn": 20656081,
+    "tokensOut": 2794387,
     "errors": 30,
-    "failovers": 5526
+    "failovers": 5656
   },
   "days": {
     "2026-11-03": {
@@ -204,18 +204,25 @@
       "failovers": 21
     },
     "2026-12-22": {
-      "requests": 30,
-      "tokensIn": 261205,
-      "tokensOut": 65335,
+      "requests": 41,
+      "tokensIn": 354716,
+      "tokensOut": 100430,
       "errors": 0,
-      "failovers": 77
+      "failovers": 118
+    },
+    "2026-12-23": {
+      "requests": 36,
+      "tokensIn": 348288,
+      "tokensOut": 113735,
+      "errors": 0,
+      "failovers": 89
     }
   },
   "byModel": {
     "gemini:gemini-3.5-flash": {
-      "requests": 280,
-      "tokensIn": 7350587,
-      "tokensOut": 887949,
+      "requests": 282,
+      "tokensIn": 7365366,
+      "tokensOut": 892129,
       "errors": 0,
       "failovers": 0
     },
@@ -234,18 +241,18 @@
       "failovers": 114
     },
     "gemini:gemini-3-flash-preview": {
-      "requests": 210,
-      "tokensIn": 4807693,
-      "tokensOut": 490028,
+      "requests": 224,
+      "tokensIn": 4927794,
+      "tokensOut": 512320,
       "errors": 0,
-      "failovers": 1732
+      "failovers": 1820
     },
     "gemini:gemini-4-hydrogen": {
-      "requests": 139,
-      "tokensIn": 3457060,
-      "tokensOut": 607233,
+      "requests": 156,
+      "tokensIn": 3605132,
+      "tokensOut": 683607,
       "errors": 0,
-      "failovers": 415
+      "failovers": 437
     },
     "gemini:gemini-3.1-flash-lite": {
       "requests": 32,
@@ -276,11 +283,11 @@
       "failovers": 21
     },
     "gemini:gemini-4-helium": {
-      "requests": 30,
-      "tokensIn": 733420,
-      "tokensOut": 131715,
+      "requests": 44,
+      "tokensIn": 892267,
+      "tokensOut": 177699,
       "errors": 0,
-      "failovers": 82
+      "failovers": 102
     }
   },
   "byUser": {
@@ -320,12 +327,12 @@
       "failovers": 2795
     },
     "Gemini (fon)": {
-      "requests": 126,
-      "tokensIn": 745845,
-      "tokensOut": 277819,
+      "requests": 173,
+      "tokensIn": 1187644,
+      "tokensOut": 426649,
       "errors": 0,
-      "failovers": 620
+      "failovers": 750
     }
   },
-  "updatedAt": 1797966762050
+  "updatedAt": 1798024626135
 }

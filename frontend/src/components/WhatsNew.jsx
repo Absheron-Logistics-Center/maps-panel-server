@@ -13,6 +13,7 @@ import titleboxImg from '../assets/whatsnew/titlebox.jpg';
 import presentbarImg from '../assets/whatsnew/presentbar.jpg';
 import voiceImg from '../assets/whatsnew/voice.jpg';
 import reportswitchImg from '../assets/whatsnew/reportswitch.jpg';
+import lanepeekImg from '../assets/whatsnew/lanepeek.jpg';
 
 const TOUR_ID = 'v2.0';
 const KEY = u => `mp-whatsnew:${u || 'anon'}`;
@@ -36,6 +37,13 @@ const PAGES = [
     text: 'Diaqramın başlığı iki hissədir. Soldakı qovluq adına basın: bütün qovluqlar açılır, birini seçib içindəki diaqrama keçin. Sağdakı diaqram adına basın: həmin qovluğun diaqramları açılır, axtarışla tez tapın.'
   },
   {
+    id: 'lanepeek',
+    img: lanepeekImg,
+    who: 'admin',
+    title: 'Panelin tam adı',
+    text: 'Diaqrama baxanda (və Təqdimatda) siçanı soldakı panel adının üstündə 1 saniyə saxlayın: diaqram bulanıqlaşır və panelin tam adı böyük yazı ilə yanında görünür. Siçanı çəkəndə hər şey əvvəlki kimi olur. Redaktə rejimində bu işləmir.'
+  },
+  {
     id: 'reportswitch',
     img: reportswitchImg,
     who: 'admin',
@@ -46,8 +54,8 @@ const PAGES = [
     id: 'presentbar',
     img: presentbarImg,
     who: 'admin',
-    title: 'Təqdimat zolağı: istədiyiniz kənarda',
-    text: 'Təqdimat zolağını ⠿ tutacağından tutub ekranın istənilən kənarına sürükləyin: aşağı, yuxarı, sol və ya sağ. Yanlarda zolaq şaquli olur. Seçdiyiniz yer bu brauzerdə yadda qalır. Sürgü ilə hər addımın neçə saniyə göstəriləcəyini seçin.'
+    title: 'Təqdimat: tam ekran, zolaq istədiyiniz kənarda',
+    text: 'Təqdimatda yuxarı panel gizlənir, diaqram bütün ekranı tutur; Bitir basanda geri gəlir. Zolaq yenidir: altdakı xətt neçənci addımda olduğunuzu göstərir (bir hissəyə basın, o addıma keçin), Məlumat addımın kartını açıb-bağlayır, − və + ilə hər addımın neçə saniyə göstəriləcəyini seçin. Zolağı ⠿ tutacağından tutub aşağı, yuxarı və ya sağa aparın; sağda sütun olur.'
   },
   {
     id: 'voice',

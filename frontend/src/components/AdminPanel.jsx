@@ -49,6 +49,13 @@ function PillTab({ pid, icon, label, badge, openPill, setOpenPill }) {
   );
 }
 
+// 2.2.3: a see-through 1 px picture, so the dragged shape card is not drawn under the mouse
+let emptyDragImg = null;
+if (typeof Image !== 'undefined') {   // made up front so it is ready for the first drag
+  emptyDragImg = new Image();
+  emptyDragImg.src = 'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7';
+}
+
 export default function AdminPanel({ process, selection, setSelection, updateProcess, onClose, onHeightChange, onSidebarChange, addStyle, setAddStyle, onAddShape, onArchive, zoom = 1, onZoom }) {
   const [openPill, setOpenPill] = useState(null);
   const rootRef = useRef(null);
@@ -112,7 +119,7 @@ export default function AdminPanel({ process, selection, setSelection, updatePro
         ))}
         {onZoom && (
           // 1.9.32: the dark-mode background switch sits in its own box left of the zoom box
-          <div className="zoom-group">
+          <div className={`zoom-group ${openSection ? 'beside-sidebar' : ''}`}>
           <CanvasToggle />
           <div className="pill-zoom" title="Miqyas: yalnız diaqramı böyüdür/kiçildir (Ctrl + təkər)">
             <button className="pill-zoom-btn" onClick={() => onZoom(zoom - 0.1)} aria-label="Kiçilt"><Minus size={15} /></button>
@@ -499,6 +506,10 @@ function NodesSection({ process, selection, setSelection, updateProcess, addStyl
     // correct ghost while hovering (not just on drop).
     e.dataTransfer.setData(`application/x-map-shape-${shape}`, shape);
     e.dataTransfer.setData('text/plain', shape);
+    // 2.2.3 (design A): no card follows the mouse; the diagram shows the shape itself (DropGhost)
+    try {
+      if (emptyDragImg) e.dataTransfer.setDragImage(emptyDragImg, 0, 0);
+    } catch { /* the browser keeps its own drag image */ }
   }
 
   return (

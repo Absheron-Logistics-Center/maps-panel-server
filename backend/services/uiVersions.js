@@ -37,7 +37,7 @@ export function listUi() {
       const dir = path.join(VERSIONS_DIR, name);
       if (!validVersion(name) || !fs.existsSync(path.join(dir, 'index.html'))) continue;
       const info = readInfo(dir) || {};
-      out.push({ version: name, date: info.date || null, notes: Array.isArray(info.notes) ? info.notes : [], builtAt: info.builtAt || null, draft: !!info.draft });
+      out.push({ version: name, date: info.date || null, notes: Array.isArray(info.notes) ? info.notes : [], builtAt: info.builtAt || null, draft: !!info.draft, instant: !!info.instant });
     }
   } catch { /* no versions yet */ }
   // the build in dist/ (made before this system, or by an older updater)
@@ -53,12 +53,14 @@ export function listUi() {
 export function publicUi() { return listUi().filter(v => !v.draft); }
 
 /** mark an installed interface as test (draft) or published */
-export function setDraft(version, draft) {
+// instant (2.2.2): published with "Hamını dərhal yenilə": every open page moves to it at once,
+// without the 60 s countdown (also a page that was editing)
+export function setDraft(version, draft, { instant = false } = {}) {
   if (!validVersion(version)) return false;
   const file = path.join(VERSIONS_DIR, version, 'ui-version.json');
   const info = readInfo(path.join(VERSIONS_DIR, version));
   if (!info) return false;
-  if (draft) info.draft = true; else { delete info.draft; info.publishedAt = new Date().toISOString(); }
+  if (draft) info.draft = true; else { delete info.draft; info.publishedAt = new Date().toISOString(); if (instant) info.instant = true; else delete info.instant; }
   fs.writeFileSync(file, JSON.stringify(info, null, 2));
   return true;
 }
@@ -136,7 +138,7 @@ export async function forUser(username, { always = false } = {}) {
     auto: always,                      // everyone but the developer updates by itself (the developer's switch is gone)
     managed: always,                   // the screen shows no versions, updates come by themselves
     latest: list[0].version,
-    newer: newer.map(v => ({ version: v.version, date: v.date, notes: v.notes, draft: !!v.draft }))
+    newer: newer.map(v => ({ version: v.version, date: v.date, notes: v.notes, draft: !!v.draft, instant: !!v.instant }))
   };
 }
 

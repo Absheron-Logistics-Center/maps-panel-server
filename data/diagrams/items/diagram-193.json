@@ -123,48 +123,48 @@
       "id": "lane-mxzr4av7-gduq",
       "label": "Layihələrin İdarə Olunması Departamenti",
       "y": 3080,
-      "h": 160
+      "h": 170
     },
     {
       "id": "lane-mxzr4av7-hkgn",
       "label": "Risklərə Nəzarət və Monitorinq Şöbəsi",
-      "y": 3240,
-      "h": 160
+      "y": 3250,
+      "h": 170
     },
     {
       "id": "lane-mxzr4av7-ipp5",
       "label": "Təhlükəsizlik Şöbəsi",
-      "y": 3400,
+      "y": 3420,
       "h": 160
     },
     {
       "id": "lane-mxzr4av7-j33c",
       "label": "İnfrastruktur Şöbəsi",
-      "y": 3560,
+      "y": 3580,
       "h": 160
     },
     {
       "id": "lane-mxzr4av7-kq7f",
       "label": "Təmir və Texnikaya Nəzarət Şöbəsi",
-      "y": 3720,
+      "y": 3740,
       "h": 160
     },
     {
       "id": "lane-mxzr4av7-laqv",
       "label": "Tırpark və Dayanacaq Şöbəsi",
-      "y": 3880,
+      "y": 3900,
       "h": 160
     },
     {
       "id": "lane-mxzr4av7-mqbd",
       "label": "İctimaiyyətlə Əlaqələr və Marketinq Şöbəsi",
-      "y": 4040,
+      "y": 4060,
       "h": 160
     },
     {
       "id": "lane-mxzr4av7-n2qq",
       "label": "Subpodratçı / Kontragent",
-      "y": 4200,
+      "y": 4220,
       "h": 160
     }
   ],
@@ -417,7 +417,7 @@
       "y": 880,
       "laneId": "lane-mxzr4av7-2lw2",
       "w": 210,
-      "h": 75,
+      "h": 80,
       "text": "Yeni əl daxiletmə",
       "info": {
         "general": [
@@ -465,7 +465,7 @@
       "y": 1030,
       "laneId": "lane-mxzr4av7-3tvl",
       "w": 200,
-      "h": 85,
+      "h": 90,
       "text": "Yeni sənəd",
       "info": {
         "general": [
@@ -541,7 +541,7 @@
       "id": 24,
       "type": "preparation",
       "style": "dashed",
-      "x": 565,
+      "x": 575,
       "y": 1180,
       "laneId": "lane-mxzr4av7-4o7j",
       "w": 190,
@@ -658,6 +658,502 @@
       "laneId": "lane-mxzr4av7-7f5e",
       "w": 180,
       "h": 130,
+      "text": "Yeni addım",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 32,
+      "type": "triangledown",
+      "style": "stroke",
+      "x": 355,
+      "y": 1650,
+      "laneId": "lane-mxzr4av7-7f5e",
+      "w": 180,
+      "h": 130,
+      "text": "Yeni addım",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 33,
+      "type": "triangledown",
+      "style": "dashed",
+      "x": 595,
+      "y": 1650,
+      "laneId": "lane-mxzr4av7-7f5e",
+      "w": 180,
+      "h": 130,
+      "text": "Yeni addım",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 34,
+      "type": "roundright",
+      "style": "solid",
+      "x": 95,
+      "y": 1850,
+      "laneId": "lane-mxzr4av7-8tpr",
+      "w": 210,
+      "h": 60,
+      "text": "Yeni addım",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 35,
+      "type": "roundright",
+      "style": "stroke",
+      "x": 330,
+      "y": 1850,
+      "laneId": "lane-mxzr4av7-8tpr",
+      "w": 210,
+      "h": 60,
+      "text": "Yeni addım",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 36,
+      "type": "roundright",
+      "style": "dashed",
+      "x": 580,
+      "y": 1850,
+      "laneId": "lane-mxzr4av7-8tpr",
+      "w": 210,
+      "h": 60,
+      "text": "Yeni addım",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 37,
+      "type": "circle",
+      "style": "solid",
+      "x": 130,
+      "y": 1980,
+      "laneId": "lane-mxzr4av7-9e2l",
+      "w": 110,
+      "h": 110,
+      "text": "Yeni addım",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 38,
+      "type": "circle",
+      "style": "stroke",
+      "x": 405,
+      "y": 1980,
+      "laneId": "lane-mxzr4av7-9e2l",
+      "w": 110,
+      "h": 110,
+      "text": "Yeni addım",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 39,
+      "type": "circle",
+      "style": "dashed",
+      "x": 660,
+      "y": 1980,
+      "laneId": "lane-mxzr4av7-9e2l",
+      "w": 110,
+      "h": 110,
+      "text": "Yeni addım",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 40,
+      "type": "offpage",
+      "style": "solid",
+      "x": 120,
+      "y": 2150,
+      "laneId": "lane-mxzr4av7-al4b",
+      "w": 150,
+      "h": 110,
+      "text": "Yeni addım",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 41,
+      "type": "offpage",
+      "style": "stroke",
+      "x": 385,
+      "y": 2150,
+      "laneId": "lane-mxzr4av7-al4b",
+      "w": 150,
+      "h": 110,
+      "text": "Yeni addım",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 42,
+      "type": "offpage",
+      "style": "dashed",
+      "x": 625,
+      "y": 2150,
+      "laneId": "lane-mxzr4av7-al4b",
+      "w": 150,
+      "h": 110,
+      "text": "Yeni addım",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 43,
+      "type": "database",
+      "style": "solid",
+      "x": 115,
+      "y": 2300,
+      "laneId": "lane-mxzr4av7-b8oy",
+      "w": 170,
+      "h": 110,
+      "text": "Yeni addım",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 44,
+      "type": "database",
+      "style": "stroke",
+      "x": 365,
+      "y": 2300,
+      "laneId": "lane-mxzr4av7-b8oy",
+      "w": 170,
+      "h": 110,
+      "text": "Yeni addım",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 45,
+      "type": "database",
+      "style": "dashed",
+      "x": 615,
+      "y": 2300,
+      "laneId": "lane-mxzr4av7-b8oy",
+      "w": 170,
+      "h": 110,
+      "text": "Yeni addım",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 46,
+      "type": "documents",
+      "style": "solid",
+      "x": 95,
+      "y": 2480,
+      "laneId": "lane-mxzr4av7-cjbi",
+      "w": 210,
+      "h": 95,
+      "text": "Yeni addım",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 47,
+      "type": "documents",
+      "style": "stroke",
+      "x": 340,
+      "y": 2480,
+      "laneId": "lane-mxzr4av7-cjbi",
+      "w": 210,
+      "h": 100,
+      "text": "Yeni addım",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 48,
+      "type": "documents",
+      "style": "dashed",
+      "x": 595,
+      "y": 2475,
+      "laneId": "lane-mxzr4av7-cjbi",
+      "w": 210,
+      "h": 100,
+      "text": "Yeni addım",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 49,
+      "type": "display",
+      "style": "solid",
+      "x": 80,
+      "y": 2650,
+      "laneId": "lane-mxzr4av7-d1a9",
+      "w": 210,
+      "h": 80,
+      "text": "Yeni addım",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 50,
+      "type": "display",
+      "style": "stroke",
+      "x": 330,
+      "y": 2650,
+      "laneId": "lane-mxzr4av7-d1a9",
+      "w": 210,
+      "h": 80,
+      "text": "Yeni addım",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 51,
+      "type": "display",
+      "style": "dashed",
+      "x": 585,
+      "y": 2650,
+      "laneId": "lane-mxzr4av7-d1a9",
+      "w": 210,
+      "h": 80,
+      "text": "Yeni addım",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 52,
+      "type": "looplimit",
+      "style": "solid",
+      "x": 90,
+      "y": 2810,
+      "laneId": "lane-mxzr4av7-epmv",
+      "w": 200,
+      "h": 75,
+      "text": "Yeni addım",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 53,
+      "type": "looplimit",
+      "style": "stroke",
+      "x": 340,
+      "y": 2810,
+      "laneId": "lane-mxzr4av7-epmv",
+      "w": 200,
+      "h": 80,
+      "text": "Yeni addım",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 54,
+      "type": "looplimit",
+      "style": "dashed",
+      "x": 590,
+      "y": 2810,
+      "laneId": "lane-mxzr4av7-epmv",
+      "w": 200,
+      "h": 80,
+      "text": "Yeni addım",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 55,
+      "type": "annotation",
+      "style": "solid",
+      "x": 95,
+      "y": 2970,
+      "laneId": "lane-mxzr4av7-fjth",
+      "w": 200,
+      "h": 70,
+      "text": "Yeni addım",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 56,
+      "type": "annotation",
+      "style": "dashed",
+      "x": 350,
+      "y": 2970,
+      "laneId": "lane-mxzr4av7-fjth",
+      "w": 200,
+      "h": 70,
+      "text": "Yeni addım",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 57,
+      "type": "extract",
+      "style": "solid",
+      "x": 105,
+      "y": 3100,
+      "laneId": "lane-mxzr4av7-gduq",
+      "w": 180,
+      "h": 130,
+      "text": "Yeni addım",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 58,
+      "type": "extract",
+      "style": "stroke",
+      "x": 350,
+      "y": 3100,
+      "laneId": "lane-mxzr4av7-gduq",
+      "w": 180,
+      "h": 130,
+      "text": "Yeni addım",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 59,
+      "type": "extract",
+      "style": "dashed",
+      "x": 595,
+      "y": 3100,
+      "laneId": "lane-mxzr4av7-gduq",
+      "w": 180,
+      "h": 130,
+      "text": "Yeni addım",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 60,
+      "type": "storage",
+      "style": "solid",
+      "x": 110,
+      "y": 3310,
+      "laneId": "lane-mxzr4av7-hkgn",
+      "w": 200,
+      "h": 85,
+      "text": "Yeni addım",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 61,
+      "type": "storage",
+      "style": "stroke",
+      "x": 355,
+      "y": 3310,
+      "laneId": "lane-mxzr4av7-hkgn",
+      "w": 200,
+      "h": 90,
+      "text": "Yeni addım",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 62,
+      "type": "storage",
+      "style": "dashed",
+      "x": 600,
+      "y": 3310,
+      "laneId": "lane-mxzr4av7-hkgn",
+      "w": 200,
+      "h": 90,
       "text": "Yeni addım",
       "info": {
         "general": [
@@ -832,6 +1328,186 @@
     {
       "from": 26,
       "to": 27,
+      "s": "right",
+      "e": "left"
+    },
+    {
+      "from": 31,
+      "to": 32,
+      "s": "right",
+      "e": "left"
+    },
+    {
+      "from": 32,
+      "to": 33,
+      "s": "right",
+      "e": "left"
+    },
+    {
+      "from": 30,
+      "to": 31,
+      "s": "bottom",
+      "e": "top"
+    },
+    {
+      "from": 33,
+      "to": 34,
+      "s": "bottom",
+      "e": "top"
+    },
+    {
+      "from": 34,
+      "to": 35,
+      "s": "right",
+      "e": "left"
+    },
+    {
+      "from": 35,
+      "to": 36,
+      "s": "right",
+      "e": "left"
+    },
+    {
+      "from": 37,
+      "to": 38,
+      "s": "right",
+      "e": "left"
+    },
+    {
+      "from": 38,
+      "to": 39,
+      "s": "right",
+      "e": "left"
+    },
+    {
+      "from": 36,
+      "to": 37,
+      "s": "bottom",
+      "e": "top"
+    },
+    {
+      "from": 40,
+      "to": 41,
+      "s": "right",
+      "e": "left"
+    },
+    {
+      "from": 41,
+      "to": 42,
+      "s": "right",
+      "e": "left"
+    },
+    {
+      "from": 39,
+      "to": 40,
+      "s": "bottom",
+      "e": "top"
+    },
+    {
+      "from": 42,
+      "to": 43,
+      "s": "bottom",
+      "e": "top"
+    },
+    {
+      "from": 43,
+      "to": 44,
+      "s": "right",
+      "e": "left"
+    },
+    {
+      "from": 44,
+      "to": 45,
+      "s": "right",
+      "e": "left"
+    },
+    {
+      "from": 45,
+      "to": 46,
+      "s": "bottom",
+      "e": "top"
+    },
+    {
+      "from": 48,
+      "to": 49,
+      "s": "bottom",
+      "e": "top"
+    },
+    {
+      "from": 49,
+      "to": 50,
+      "s": "right",
+      "e": "left"
+    },
+    {
+      "from": 50,
+      "to": 51,
+      "s": "right",
+      "e": "left"
+    },
+    {
+      "from": 52,
+      "to": 53,
+      "s": "right",
+      "e": "left"
+    },
+    {
+      "from": 53,
+      "to": 54,
+      "s": "right",
+      "e": "left"
+    },
+    {
+      "from": 51,
+      "to": 52,
+      "s": "bottom",
+      "e": "top"
+    },
+    {
+      "from": 54,
+      "to": 55,
+      "s": "bottom",
+      "e": "top"
+    },
+    {
+      "from": 55,
+      "to": 56,
+      "s": "right",
+      "e": "left"
+    },
+    {
+      "from": 56,
+      "to": 57,
+      "s": "bottom",
+      "e": "top"
+    },
+    {
+      "from": 57,
+      "to": 58,
+      "s": "right",
+      "e": "left"
+    },
+    {
+      "from": 58,
+      "to": 59,
+      "s": "right",
+      "e": "left"
+    },
+    {
+      "from": 59,
+      "to": 60,
+      "s": "bottom",
+      "e": "top"
+    },
+    {
+      "from": 60,
+      "to": 61,
+      "s": "right",
+      "e": "left"
+    },
+    {
+      "from": 61,
+      "to": 62,
       "s": "right",
       "e": "left"
     }

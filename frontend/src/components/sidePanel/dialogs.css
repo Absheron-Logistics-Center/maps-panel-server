@@ -19,11 +19,15 @@ html body .hs-modal-backdrop,
 html body .upd-backdrop,
 html body .sc-backdrop,
 html body .lw-backdrop,
-html body .ai-popup-backdrop,
-html body .modal-backdrop {
+html body .ai-popup-backdrop {
   background: rgba(16, 38, 54, .32);
   backdrop-filter: blur(2px); -webkit-backdrop-filter: blur(2px);
 }
+/* 2.0: a step's info window (view mode) does not blur or grey the whole screen (top bar, lane
+   titles, the opened box): the other boxes fade by themselves (.node.dimmed), like in Təqdimat */
+html body .modal-backdrop { background: rgba(16, 38, 54, .05); backdrop-filter: none; -webkit-backdrop-filter: none; }
+html[data-theme="dark"] body .modal-backdrop { background: rgba(0, 0, 0, .12); }
+html body .modal-backdrop.present { background: transparent; }
 
 /* ---------- card ---------- */
 html body .pdf-modal-card,

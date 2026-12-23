@@ -18,6 +18,8 @@ import './sidePanel/menus.css';
 import { repackLanes } from './laneRepack.js';
 import { autoNodeHeight } from './nodeMeasure.js';
 import { useLabels } from '../labels/LabelsContext.jsx';
+import { listKeyDown } from './textEdit/listTyping.js';
+import { cleanText } from './textEdit/cleanText.js';
 
 const MENU_W = 230;
 const FLYOUT_W = 340;
@@ -41,6 +43,24 @@ function clampMenuPos(anchorRect) {
  * types/adds sections) and repositions itself with fixed viewport
  * coordinates so it can never be pushed off-screen — top, bottom, left
  * and right are all clamped, not just the left/right "side" flip. */
+// 2.1: the box's number: saved on Enter, when the field is left, and when the menu closes
+// (a click outside used to close the menu before the field could save)
+function IdField({ id, onCommit }) {
+  const [v, setV] = useState(String(id));
+  const latest = useRef({ v: String(id), id: String(id), onCommit });
+  latest.current = { v, id: String(id), onCommit };
+  useEffect(() => { setV(String(id)); }, [id]);
+  useEffect(() => () => {
+    const { v: last, id: cur, onCommit: save } = latest.current;
+    if (last.trim() && last.trim() !== cur) save(last.trim());
+  }, []);
+  const commit = () => { if (v.trim() && v.trim() !== String(id)) onCommit(v.trim()); };
+  return (
+    <input value={v} onChange={e => setV(e.target.value)} onBlur={commit}
+      onKeyDown={e => { if (e.key === 'Enter') { e.preventDefault(); commit(); e.currentTarget.blur(); } if (e.key === 'Escape') setV(String(id)); }} />
+  );
+}
+
 function MenuItem({ pid, icon, label, danger, action, openItem, setOpenItem, side, children }) {
   const btnRef = useRef(null);
   const flyoutRef = useRef(null);
@@ -175,7 +195,12 @@ export default function SelectionMenu({ selection, process, updateProcess, setSe
       // Grabbing an edge's endpoint circle (to drag/reconnect it) must NOT
       // deselect the edge — otherwise the handles vanish mid-drag.
       if (e.target.closest && e.target.closest('.edge-endpoint, .edge-grip')) return;
-      if (rootRef.current && !rootRef.current.contains(e.target)) setSelection(null);
+      if (rootRef.current && !rootRef.current.contains(e.target)) {
+        // 2.1: a field still being typed in keeps what was typed (its own save runs first)
+        const a = document.activeElement;
+        if (a && rootRef.current.contains(a) && typeof a.blur === 'function') a.blur();
+        setSelection(null);
+      }
     }
     document.addEventListener('mousedown', onDocDown);
     return () => document.removeEventListener('mousedown', onDocDown);
@@ -459,8 +484,15 @@ function NodeMenu({ node, process, updateProcess, openItem, setOpenItem, side, o
           <span className={`type-badge ${shape} s-${style}`}>{t(`shape.${shape}`, SHAPE_LABEL[shape])} · {t(`style.${style}`, STYLE_LABEL[style])}</span>
         </h4>
         <div className="field-row col">
-          <div><label>ID</label><input defaultValue={node.id} onBlur={e => changeId(e.target.value)} /></div>
+          <div><label>ID</label><IdField id={node.id} onCommit={changeId} /></div>
         </div>
+        {/* 2.2.2: the number stays in the data (arrows, reports, search), only the shape does not show it */}
+        <button type="button" role="switch" aria-checked={!!node.hideNum}
+          className={`sm-hide-num ${node.hideNum ? 'on' : ''}`}
+          onClick={() => patch('hideNum', node.hideNum ? undefined : true)}>
+          <span className="sm-switch" aria-hidden="true"><span /></span>
+          Nömrəni şəkildə göstərmə
+        </button>
         <div className="field-row col">
           <label>Sərhəd stili</label>
           <div className="seg-toggle">
@@ -521,7 +553,8 @@ function NodeMenu({ node, process, updateProcess, openItem, setOpenItem, side, o
       <MenuItem pid="text" icon={<Type size={14} />} label={t('nodemenu.text_tab', 'Mətn')} openItem={openItem} setOpenItem={setOpenItem} side={side}>
         <div className="field-row col">
           <label>Mətn</label>
-          <textarea rows={3} value={node.text} onChange={e => patchText(e.target.value)} />
+          <textarea rows={3} value={node.text} onChange={e => patchText(e.target.value)} onKeyDown={e => listKeyDown(e, patchText)}
+            onBlur={e => { const c = cleanText(e.target.value); if (c !== e.target.value) patchText(c); }} />
         </div>
         <div className="hint">En sabit qalır, hündürlük mətnə görə avtomatik artır. Canvas-da mətnə iki dəfə klikləyərək birbaşa da redaktə edə bilərsiniz.</div>
       </MenuItem>

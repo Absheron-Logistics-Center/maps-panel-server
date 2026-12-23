@@ -1,3 +1,5 @@
+import { MoreVertical } from 'lucide-react';
+import FileButton from '../fileButton/FileButton.jsx';
 import { useState, useEffect, useRef } from 'react';
 import { LogoFull } from '../Logo.jsx';
 import HubBar from '../hubBar/HubBar.jsx';
@@ -846,6 +848,11 @@ export default function PdfList({
           <span className="group-name">{g.name}{g.devOnly && <span className="test-tag" title="Yalnız developer görür">Test</span>}</span>
           <span className="group-count" title={total !== directCount ? `${directCount} bu qovluqda, ${total - directCount} alt qovluqlarda` : undefined}>{total}</span>
 
+          {/* 2.2: on a phone the folder's buttons wait behind ⋮ (mobile.css) */}
+          {isAdmin && (<button type="button" className="group-more-m" aria-label="Qovluğun düymələri"
+            onClick={e => { e.stopPropagation(); e.currentTarget.closest('.group-head')?.classList.toggle('acts-open'); }}>
+            <MoreVertical size={16} />
+          </button>)}
           {isAdmin && (
             <span className="group-actions" onClick={e => e.stopPropagation()}>
               {/* one "add" button: a small menu picks a PDF or a folder inside this one */}
@@ -914,26 +921,7 @@ export default function PdfList({
                   )}
                   <div className="num">{folderNo}.{itemNo}</div>
                   <div className="label">
-                    <span className="row-title">
-                      {p.title}
-                      {!p.noFile && p.filename && sheetsKind === 'jobs' ? (
-                        // Vəzifə Təlimatları: the file is named after the Vəzifə — only the type pill
-                        <button type="button" className="fn-pill" onClick={(e) => { e.stopPropagation(); viewPdf(p); }} title={`Aç: ${p.filename}`}>
-                          <FileTypePill filename={p.filename} />
-                        </button>
-                      ) : !p.noFile && p.filename ? (
-                        <FileNameEdit
-                          filename={p.filename}
-                          editable={isAdmin}
-                          onOpen={() => viewPdf(p)}
-                          onRename={async (name) => {
-                            const it = await apiClient.update(p.id, { filename: name });
-                            setPdfs(prev => prev.map(x => (x.id === p.id ? { ...x, filename: it?.filename || name } : x)));
-                          }}
-                        />
-                      ) : null}
-                      {p.size ? <span className="pdf-size">{fmtSize(p.size)}</span> : null}
-                    </span>
+                    <span className="row-title">{p.title}</span>
                     {p.subtitle ? <span className="row-subtitle">{p.subtitle}</span> : null}
                   </div>
 
@@ -968,6 +956,20 @@ export default function PdfList({
                   )}
 
                   <div className="pdf-actions">
+                    {/* 2.3 (design C, option 4): the file fills the row up to the buttons; a click opens it, the pencil renames it */}
+                    {!p.noFile && p.filename && (
+                      <FileButton
+                        filename={p.filename}
+                        size={p.size ? fmtSize(p.size) : ''}
+                        editable={isAdmin}
+                        hideName={sheetsKind === 'jobs'}
+                        onOpen={() => viewPdf(p)}
+                        onRename={async (name) => {
+                          const it = await apiClient.update(p.id, { filename: name });
+                          setPdfs(prev => prev.map(x => (x.id === p.id ? { ...x, filename: it?.filename || name } : x)));
+                        }}
+                      />
+                    )}
                     <button className="action-btn" onClick={() => viewPdf(p)} disabled={busy === p.id || p.noFile || !p.filename} title={rawByText('Bax')}>
                       {busy === p.id ? <Loader2 size={15} className="spin" /> : <Eye size={15} />}
                       <span>{tByText('Bax')}</span>
@@ -992,10 +994,10 @@ export default function PdfList({
                         ) : (
                           <>
                             {!p.noFile && p.filename && (
-                              <button className="action-btn action-btn-icon nospace" title="Faylı dəyiş (yenisini yüklə)"
+                              <button className="action-btn" title="Faylı dəyiş (yenisini yüklə)"
                                 disabled={busy === p.id}
                                 onClick={(e) => { e.stopPropagation(); replaceTargetRef.current = p; replaceInputRef.current?.click(); }}>
-                                <FileUp size={15} />
+                                <FileUp size={15} /><span>{tByText('Faylı dəyiş')}</span>
                               </button>
                             )}
                             <button className="action-btn action-btn-icon nospace"
@@ -1036,6 +1038,8 @@ export default function PdfList({
         showCollapse={groups.length > 0}
         allOpen={allOpen}
         onToggleCollapse={toggleCollapseAll}
+        onReport={(isAdmin || (role === 'viewer' && canHesabat(sheetsKind))) && onOpenSheets ? onOpenSheets : undefined}
+        onNew={isAdmin ? () => setGmodal({ type: 'create', parentId: null }) : undefined}
       />
       {saveError && (
         <div className="empty-state error" style={{ margin: '8px 24px 0' }}>

@@ -86,7 +86,8 @@ export function hostFor(anchor) {
   if (anchor.k === 'r') {
     const el = pageRoot();
     if (!el) return null;
-    return { el, left: `${anchor.x * 100}%`, top: `${anchor.y}px`, zoom: 1 };
+    // 2.2: kept inside the page (a pin saved on a wider window used to make the page scroll sideways)
+    return { el, left: `clamp(4px, ${anchor.x * 100}%, calc(100% - 32px))`, top: `${anchor.y}px`, zoom: 1 };
   }
   return null;
 }
