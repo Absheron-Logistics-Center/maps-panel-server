@@ -8,27 +8,18 @@
 // sends them nothing else).
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
-import { MessageCirclePlus, MessageCircle, Check, Trash2, X, Send, Eye, EyeOff, RotateCcw, Lock, Users } from 'lucide-react';
+import { MessageCirclePlus, MessageCircle, Check, Trash2, X, Send, Eye, EyeOff, RotateCcw, Lock } from 'lucide-react';
 import { anchorFromPoint, hostFor } from './anchors.js';
 import { listComments, addComment, replyComment, patchComment, deleteComment, deleteReply, listPeople } from './api.js';
-import MentionBox, { mentionsOf } from './MentionBox.jsx';
+import MentionBox from './MentionBox.jsx';
 // 1.9.33: "N açıq şərh" opens a list and jumps to the comment
 import OpenList from './jump/OpenList.jsx';
 import { jumpTo } from './jump/jumpTo.js';
+import { colorFor, textOn, initial } from './look.js';
+// 2.2.12: the new comment card (design B)
+import ComposeCard from './compose/ComposeCard.jsx';
 import './comments.css';
 
-const COLORS = ['#3a7894', '#D4537E', '#1D9E75', '#534AB7', '#BA7517', '#185FA5', '#993C1D', '#0F6E56'];
-function colorFor(name) {
-  let h = 0;
-  for (const ch of String(name || '')) h = (h * 31 + ch.charCodeAt(0)) >>> 0;
-  return COLORS[h % COLORS.length];
-}
-function textOn(hex) {
-  const h = String(hex || '#000').replace('#', '');
-  const r = parseInt(h.slice(0, 2), 16), g = parseInt(h.slice(2, 4), 16), b = parseInt(h.slice(4, 6), 16);
-  return (0.299 * r + 0.587 * g + 0.114 * b) > 160 ? '#1f2937' : '#ffffff';
-}
-const initial = n => String(n || '?').trim().charAt(0).toLocaleUpperCase('az');
 function when(iso) {
   const d = new Date(iso);
   if (Number.isNaN(d.getTime())) return '';
@@ -87,6 +78,7 @@ export default function CommentsLayer({ page, me }) {
   const pageRef = useRef(page);
   pageRef.current = page;
   const myColor = () => window.__mpMyColor || colorFor(me?.name || me?.username);
+  window.__mpCommentColor = colorFor(me?.name || me?.username);   // the Şərh cursor's colour until the presence colour is known
   const boss = !!me?.dev || me?.role === 'admin' || me?.role === 'superadmin';
   const viewer = me?.role === 'viewer';
 
@@ -332,8 +324,8 @@ export default function CommentsLayer({ page, me }) {
             ref={el => { if (el) pinEls.current.__draft = el; else delete pinEls.current.__draft; }}
             className="cm-pin draft movable"
             style={{ '--pc': c, '--pf': textOn(c), zoom: h.zoom !== 1 ? 1 / h.zoom : undefined, visibility: moving?.id === '__draft' ? 'hidden' : undefined }}
-            onMouseDown={e => startMove(e, null, { color: c, label: '+' })}
-          ><MessageCirclePlus size={13} /></span>
+            onMouseDown={e => startMove(e, null, { color: c, label: initial(me?.name || me?.username) })}
+          >{initial(me?.name || me?.username)}</span>
         </div>,
         h.el,
         'cm-draft'
@@ -355,12 +347,6 @@ export default function CommentsLayer({ page, me }) {
     );
   };
 
-  // under the box: who will see this comment
-  const whoSees = (named) => (
-    named.length
-      ? <div className="cm-who-sees private"><Lock size={12} />Yalnız siz və {named.map(p => `@${p.username}`).join(', ')} görəcək</div>
-      : <div className="cm-who-sees"><Users size={12} />Adminlər görəcək · İstifadəçiyə və ya bir nəfərə yazmaq üçün @ yazın</div>
-  );
   const nameOf = u => (u === me?.username ? 'siz' : `@${u}`);
   // "@kenan" in a comment shows as a tag
   const withTags = (text) => String(text).split(/(@[\w.-]{2,32})/g).map((part, i) => {
@@ -386,25 +372,14 @@ export default function CommentsLayer({ page, me }) {
           )}
 
           {draft && cardAt && (
-            <div ref={cardRef} className="cm-card" style={{ left: cardAt.left, top: cardAt.top }} role="dialog" aria-label="Yeni şərh" onMouseDown={e => e.stopPropagation()}>
-              <div className="cm-card-head">
-                {person(me?.name || me?.username, myColor(), new Date().toISOString())}
-                <button type="button" className="cm-ib" onClick={() => setDraft(null)} title="Bağla" aria-label="Bağla"><X size={15} /></button>
-              </div>
-              <MentionBox
-                autoFocus rows={3} placeholder="Şərhinizi yazın... (@ ilə kimə)"
-                value={draft.text} people={people}
-                onChange={v => setDraft(d => d && { ...d, text: v })}
-                onSubmit={sendDraft}
-                onEscape={() => setDraft(null)}
-              />
-              {whoSees(mentionsOf(draft.text, people))}
-              {draft.err && <div className="cm-err">{draft.err}</div>}
-              <div className="cm-actions">
-                <span className="cm-hint">Enter: göndər · Shift+Enter: yeni sətir</span>
-                <button type="button" className="cm-send" disabled={draft.busy || !draft.text.trim()} onClick={sendDraft}><Send size={13} />Göndər</button>
-              </div>
-            </div>
+            <ComposeCard
+              cardRef={cardRef} at={cardAt}
+              name={me?.name || me?.username} color={myColor()}
+              draft={draft} people={people}
+              onText={v => setDraft(d => d && { ...d, text: v })}
+              onSend={sendDraft}
+              onClose={() => setDraft(null)}
+            />
           )}
 
           {open && !draft && cardAt && (

@@ -1,0 +1,39 @@
+{
+  "id": "chat-my1akho4-0",
+  "title": "i want create 5/6 panels also 30 nodels diagram komplex one ",
+  "view": "Diaqram · Diagram Arrow Guide Testing",
+  "createdAt": 1798100489843,
+  "createdBy": "developer",
+  "updatedAt": 1798100510439,
+  "updatedBy": "developer",
+  "tokensIn": 0,
+  "tokensOut": 0,
+  "messages": [
+    {
+      "id": "u-my1altce-1",
+      "role": "user",
+      "content": "i want create 5/6 panels also 30 nodels diagram komplex one bu tnot use arrow",
+      "at": 1798100489678
+    },
+    {
+      "id": "a-my1altcs-2",
+      "role": "assistant",
+      "content": "Addım tapılmadı: 5.",
+      "quick": true,
+      "at": 1798100489692
+    },
+    {
+      "id": "u-my1am98x-4",
+      "role": "user",
+      "content": "i want create 5/6 panels also 30 nodels diagram komplex one bu tnot use arrow",
+      "at": 1798100510289
+    },
+    {
+      "id": "a-my1am992-5",
+      "role": "assistant",
+      "content": "Addım tapılmadı: 5.",
+      "quick": true,
+      "at": 1798100510294
+    }
+  ]
+}

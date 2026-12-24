@@ -1,0 +1,74 @@
+/* diagramSearch.css (2.2.23): the step search next to the zoom box (editor row and view mode) */
+.ds-wrap { position: relative; flex: none; }
+.ds-box {
+  height: 30px; box-sizing: border-box; width: 240px; display: inline-flex; align-items: center; gap: 7px;
+  padding: 0 6px 0 10px; border: 1px solid var(--border); border-radius: 5px; background: var(--surface);
+  color: var(--text-muted); cursor: text; transition: border-color .15s var(--ease), box-shadow .15s var(--ease);
+}
+.ds-box:focus-within { border-color: var(--primary); box-shadow: var(--ring); color: var(--primary); }
+.ds-box input {
+  flex: 1; min-width: 0; height: 100%; border: 0 !important; padding: 0 !important; background: transparent !important;
+  font: inherit; font-size: 12.5px; color: var(--text-primary); outline: none; box-shadow: none !important;
+}
+.ds-count { font-size: 11px; color: var(--text-muted); white-space: nowrap; }
+.ds-x { display: grid; place-items: center; width: 22px; height: 22px; padding: 0; border: 0; border-radius: 4px; background: none; color: var(--text-secondary); cursor: pointer; flex: none; }
+.ds-x:hover { background: var(--surface-soft); color: var(--primary); }
+.ds-list {
+  position: absolute; right: 0; top: calc(100% + 6px); z-index: 60; width: 320px; max-height: 320px; overflow-y: auto;
+  padding: 4px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px;
+  box-shadow: var(--sh-md, 0 12px 28px rgba(28, 75, 100, .16));
+}
+.ds-row {
+  display: flex; align-items: center; gap: 9px; width: 100%; padding: 7px 9px; border: 0; border-radius: 6px;
+  background: transparent; cursor: pointer; text-align: left; font: inherit; font-size: 12.5px; color: var(--text-primary);
+}
+.ds-row.on { background: var(--primary-soft); }
+.ds-num {
+  min-width: 26px; height: 20px; padding: 0 5px; border-radius: 4px; flex: none;
+  display: inline-flex; align-items: center; justify-content: center;
+  background: var(--primary); color: #fff; font-family: var(--font-num); font-size: 11px; font-weight: 700;
+}
+.ds-text { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ds-text mark { background: #fde68a; color: inherit; border-radius: 2px; padding: 0 1px; }
+.ds-text em { color: var(--text-muted); }
+.ds-row small { margin-left: auto; max-width: 90px; color: var(--text-muted); font-size: 10.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ds-none { padding: 8px 10px; font-size: 12.5px; color: var(--text-muted); }
+
+/* view mode: a faded button like the boxes beside it, opening into the same box */
+.ds-btn {
+  width: 30px; height: 30px; box-sizing: border-box; padding: 0; display: grid; place-items: center; flex: none;
+  border: 1px solid var(--border); border-radius: 5px; background: var(--surface); color: var(--text-secondary);
+  box-shadow: 0 4px 14px rgba(28, 75, 100, .08); cursor: pointer; opacity: .55; transition: opacity .18s ease, color .15s;
+}
+.ds-btn:hover, .ds-btn:focus-visible { opacity: 1; color: var(--primary); }
+.ds-wrap.float { width: 30px; height: 30px; }
+/* the opened box lies over what is on its left, so nothing beside it moves */
+.ds-wrap.float .ds-box { position: absolute; right: 0; top: 0; z-index: 61; box-shadow: 0 4px 14px rgba(28, 75, 100, .08); animation: dsOpen .16s var(--ease, ease-out); }
+@keyframes dsOpen { from { width: 30px; opacity: .6; } }
+
+/* the step that was found glows for 2 seconds */
+.node.ds-hit { animation: dsGlow 2s ease-out; z-index: 6; }
+@keyframes dsGlow {
+  0%, 60% { outline: 3px solid #f5b301; outline-offset: 5px; }
+  100% { outline: 3px solid transparent; outline-offset: 5px; }
+}
+@media print { .ds-wrap, .ds-btn { display: none !important; } }
+
+/* 2.2.23: the view-mode zoom box is the editor's zoom box: same button and percentage sizes */
+.zoom-dock .zoom-slider .zoom-btn { width: 24px; min-width: 24px; flex: none; }
+.zoom-dock .zoom-slider .zoom-pct { box-sizing: border-box; min-width: 50px; padding: 0 6px; flex: none; }
+.zoom-dock .zoom-slider .zoom-range { flex: none; width: 153px !important; margin: 0 4px; }   /* beats the global input width */
+
+/* 2.2.24 (design B): the editor with the side panel open: a button and a small panel under it */
+.ds-wrap.drop { width: 30px; height: 30px; }
+.ds-btn.on { opacity: 1; border-color: var(--primary); color: var(--primary); background: var(--surface-soft); box-shadow: none; }
+.ds-pop {
+  position: absolute; right: 0; top: calc(100% + 6px); z-index: 61; width: 330px; padding: 6px;
+  background: var(--surface); border: 1px solid var(--border); border-radius: 8px;
+  box-shadow: var(--sh-md, 0 12px 28px rgba(28, 75, 100, .16)); animation: dsPop .14s var(--ease, ease-out);
+}
+@keyframes dsPop { from { opacity: 0; transform: translateY(-4px); } }
+.ds-pop .ds-box { width: 100%; }
+.ds-pop .ds-list { position: static; width: auto; margin-top: 4px; padding: 0; border: 0; box-shadow: none; max-height: 300px; }
+/* inside the editor row the closed button is not faded (it is a row button, not floating) */
+.zoom-group .ds-btn { opacity: 1; box-shadow: none; }

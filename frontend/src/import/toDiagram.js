@@ -8,6 +8,7 @@
 //             side of each box from where the connector touches it, its text as the label
 //   numbers   the numbers written in the texts ("1. ..."), else the order of the flow
 // Free texts become the text of an empty shape next to them, an arrow's label, or a note.
+import { preferElbows } from './elbows.js';
 import { resolvePage, apply } from './visio/resolve.js';
 import { classify, innerText } from './visio/classify.js';
 import { repackLanes } from '../components/laneRepack.js';
@@ -427,6 +428,8 @@ export function convertPage(doc, page, opts = {}) {
     return o;
   }).sort((a, b) => String(a.id).localeCompare(String(b.id), undefined, { numeric: true }));
   const packed = repackLanes(lanesPx, nodesOut);
+  // 2.2.27: an L (one bend) instead of a Z where nothing is in the way: fewer crossings
+  preferElbows(packed.nodes, edgesOut);
   const right = packed.nodes.length ? Math.max(...packed.nodes.map(n => n.x + n.w)) : 1200;
   const bottom = packed.lanes.length ? Math.max(...packed.lanes.map(l => l.y + l.h)) : 600;
 

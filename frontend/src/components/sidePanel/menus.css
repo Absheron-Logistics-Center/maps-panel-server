@@ -160,3 +160,9 @@ html body .sel-ctx-menu .sel-ctx-header .sel-ctx-close { flex: none; align-self:
 .sm-switch > span { position: absolute; top: 2px; left: 2px; width: 12px; height: 12px; border-radius: 50%; background: #fff; transition: transform .15s var(--ease); box-shadow: 0 1px 2px rgba(0,0,0,.2); }
 .sm-hide-num.on .sm-switch { background: var(--primary); }
 .sm-hide-num.on .sm-switch > span { transform: translateX(12px); }
+
+/* 2.2.10: "Bu eni bütün ... tətbiq et": icon on the left, text left-aligned and wrapping neatly */
+.sm-apply-all { display: flex; align-items: center; justify-content: flex-start; gap: 9px; width: 100%;
+  padding: 8px 12px; text-align: left; line-height: 1.35; white-space: normal; }
+.sm-apply-all svg { flex: none; }
+.sm-apply-all span { flex: 1; min-width: 0; }

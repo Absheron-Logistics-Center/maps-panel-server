@@ -1,5 +1,6 @@
 import { MoreVertical } from 'lucide-react';
 import { useState, useEffect, useRef } from 'react';
+import ArchiveConfirm from './archiveConfirm/ArchiveConfirm.jsx';
 import { LogoFull } from './Logo.jsx';
 import HubBar from './hubBar/HubBar.jsx';
 import {
@@ -293,8 +294,11 @@ export default function Home({ onOpen, onLogout, onBack, onOpenSheets, focusProc
     setSettings(next);
   }
 
+  // 2.2.27: only the first load shows the loading screen; a reload after archiving, restoring,
+  // moving ... runs in the background, so the list never blinks or jumps
+  const loadedOnce = useRef(false);
   async function load() {
-    setLoading(true);
+    if (!loadedOnce.current) setLoading(true);
     setError('');
     try {
       const data = await api.listProcesses();
@@ -323,6 +327,7 @@ export default function Home({ onOpen, onLogout, onBack, onOpenSheets, focusProc
       setError(e.message);
       if (e.status === 401) onLogout();
     } finally {
+      loadedOnce.current = true;
       setLoading(false);
     }
   }
@@ -1515,30 +1520,18 @@ export default function Home({ onOpen, onLogout, onBack, onOpenSheets, focusProc
                   </div>
                   {!isViewer && (
                     <div className="row-actions" onClick={e => e.stopPropagation()}>
-                      {pendingArchive === p.id ? (
-                        <div className="archive-confirm">
-                          <span className="archive-confirm-q">Arxivə köçürülsün?</span>
-                          <button className="action-btn confirm-yes" title="Təsdiq et"
-                            onClick={(e) => confirmArchive(e, p)}>
-                            <Archive size={15} /><span>Təsdiq</span>
-                          </button>
-                          <button className="action-btn" title="Ləğv et"
-                            onClick={cancelArchive}>
-                            <span>Ləğv</span>
-                          </button>
-                        </div>
-                      ) : (
-                        <>
-                          <button className="action-btn" title="Redaktə et"
-                            onClick={() => setModal({ type: 'diagram-edit', proc: p })}>
-                            <Edit3 size={16} />
-                          </button>
-                          <button className="action-btn" title="Arxivə köçür"
-                            onClick={(e) => requestArchive(e, p)}>
-                            <Archive size={16} />
-                          </button>
-                        </>
-                      )}
+                      {/* 2.2.28 (design B): the buttons stay; the question opens under the archive button */}
+                      <button className="action-btn" title="Redaktə et"
+                        onClick={() => setModal({ type: 'diagram-edit', proc: p })}>
+                        <Edit3 size={16} />
+                      </button>
+                      <span className="ac-anchor">
+                        <button className={`action-btn ${pendingArchive === p.id ? 'ac-on' : ''}`} title="Arxivə köçür"
+                          onClick={(e) => (pendingArchive === p.id ? cancelArchive(e) : requestArchive(e, p))}>
+                          <Archive size={16} />
+                        </button>
+                        {pendingArchive === p.id && <ArchiveConfirm onYes={(e) => confirmArchive(e, p)} onNo={cancelArchive} />}
+                      </span>
                     </div>
                   )}
                 </div>

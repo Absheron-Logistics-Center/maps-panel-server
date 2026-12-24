@@ -531,6 +531,46 @@
       "groupId": 3,
       "groupName": "Beynəlxalq daşımalar departamenti",
       "archivedAt": "2026-12-23T06:46:57.159Z"
+    },
+    {
+      "id": 194,
+      "title": "ƏMƏKHAQQI hesablanamasi",
+      "subtitle": "RNMŞ-01 | 35 addım | 34 keçid",
+      "groupId": 15,
+      "groupName": "Risklərə nəzarət və monitorinq şöbəsi",
+      "archivedAt": "2026-12-24T05:40:41.694Z"
+    },
+    {
+      "id": 196,
+      "title": "BONUSLARIN DÜZGÜN HESABLANMASININ VƏ ÖDƏNİLMƏSİNİN YOXLANILMASI",
+      "subtitle": "RNMŞ-02",
+      "groupId": 15,
+      "groupName": "Risklərə nəzarət və monitorinq şöbəsi",
+      "archivedAt": "2026-12-24T06:12:51.586Z"
+    },
+    {
+      "id": 199,
+      "title": "DEBİTOR QALIQLARININ DÜZGÜNLÜYÜNÜN YOXLANILMASI",
+      "subtitle": "RNMŞ aylıq və rüblük yoxlama proseduru",
+      "groupId": 15,
+      "groupName": "Risklərə nəzarət və monitorinq şöbəsi",
+      "archivedAt": "2026-12-24T06:46:36.510Z"
+    },
+    {
+      "id": 201,
+      "title": "KASSA VƏ BANK SƏNƏDLƏRİNİN DÜZGÜN FORMALAŞDIRILMASININ YOXLANILMASI",
+      "subtitle": "RNMŞ-04",
+      "groupId": 15,
+      "groupName": "Risklərə nəzarət və monitorinq şöbəsi",
+      "archivedAt": "2026-12-24T07:46:33.629Z"
+    },
+    {
+      "id": 208,
+      "title": "Beynəlxalq daşıma çərçivəsində idxal əməliyyatlarına dair daxil olmuş müştəri sorğularının emalı və icrasına dair iş axını",
+      "subtitle": "",
+      "groupId": 18,
+      "groupName": "Təhlükəsizlik şöbəsi",
+      "archivedAt": "2026-12-24T10:21:47.843Z"
     }
   ]
 }

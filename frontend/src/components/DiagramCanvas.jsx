@@ -1,8 +1,15 @@
 // DiagramCanvas.jsx
+import GuideLines from './rulers/GuideLines.jsx';
+import { useRulers, guidesOf } from './rulers/rulerStore.js';
+import useGridBg from './rulers/useGridBg.js';
+// 2.2.30: the lane titles' soft edge
+import './railFade/railFade.css';
+import './selectBox/selectBox.css';
+import InkLayer from './ink/InkLayer.jsx';
 import { laneLabelLayout } from './laneLabelLayout.js';
 import { useRef, useState, useMemo, useEffect, useLayoutEffect } from 'react';
 import { nodeView, SVG_SHAPES } from './nodeStyle.js';
-import { NEW_SHAPES, NEW_SHAPE_POLY, scalePath, layerD, storedDataPoly } from './shapes/newShapes.js';
+import { NEW_SHAPES, NEW_SHAPE_POLY, scalePath, layerD, storedDataPoly, shapePadding } from './shapes/newShapes.js';
 import { polyPx, roundedPolygonD, roundedPolygonPts, roundedPathD } from './shapes/roundedShape.js';
 import { deriveAccentVars } from './colorUtils.js';
 import { useLabels } from '../labels/LabelsContext.jsx';
@@ -13,6 +20,8 @@ import { listKeyDown } from './textEdit/listTyping.js';
 import { cleanText } from './textEdit/cleanText.js';
 import { LanePeekBlur, LanePeekName } from './lanePeek/LanePeek.jsx';
 import DropGhost from './dropGhost/DropGhost.jsx';
+import { onlyLeft, withAnnotationSides } from './annotationSides/annotationSides.js';
+import { boxRadii, roundBoxPath } from './shapes/boxPath.js';
 
 const SNAP_SIZE = 10;
 const RAIL_W = 56;
@@ -30,7 +39,7 @@ const SIDES = ['top', 'right', 'bottom', 'left'];
 const CORNERS = ['nw', 'ne', 'sw', 'se'];
 
 export default function DiagramCanvas({
-  process,
+  process: processIn,
   selectedNodeId,
   selectedEdgeId,          // index of the selected edge
   modalNodeId,
@@ -64,12 +73,18 @@ export default function DiagramCanvas({
   zoom = 1,                // canvas zoom — scales ONLY the diagram
   extraW = 0,              // room added when the user scrolls to the right edge
   minW = 0,                // the visible width (in canvas px): lanes reach the right side of the screen
-  extraH = 0               // …and to the bottom edge
+  extraH = 0,              // …and to the bottom edge
+  onInk = null,            // 2.2.29: (updater(list) => list, undoTag) => void — the Çək drawings
+  onGuides = null          // 2.2.30: (updater({ v, h }) => { v, h }, undoTag) => void — the ruler guide lines
 }) {
+  const rulerSt = useRulers();   // 2.2.30: Maqnit / Tor / guides shown
+  // 2.2.8: arrows touch Qeyd mötərizəsi only on its left (open) side
+  const process = useMemo(() => withAnnotationSides(processIn), [processIn]);
   const zoomRef = useRef(zoom);
   zoomRef.current = zoom || 1;
   const { t } = useLabels();
   const canvasRef = useRef(null);
+  useGridBg(canvasRef, editMode && rulerSt.grid);   // 2.2.32: Tor fills the whole view
   const railLayerRef = useRef(null);
   const peek = useLanePeek();   // 2.0: lane name on a 2 s hover (components/lanePeek)
   // 2.3: where the view's top is (drawing units), so the big name stays on screen; follows scrolling
@@ -313,20 +328,36 @@ export default function DiagramCanvas({
     if (onNodeInteractionEnd) onNodeInteractionEnd();
   }
 
+  const edgeEditOpen = useRef(false);
   function startEdgeLabel(index, mid, curText) {
     if (!editMode) return;
     setEditingEdge({ index, x: mid.x, y: mid.y, text: curText || '' });
+    edgeEditOpen.current = true;
     if (onNodeInteractionStart) onNodeInteractionStart();
   }
   function commitEdgeLabel() {
+    if (!edgeEditOpen.current) return;   // closed already (outside click, then the box's blur)
+    edgeEditOpen.current = false;
     if (editingEdge && onEdgeLabelChange) onEdgeLabelChange(editingEdge.index, editingEdge.text);
     setEditingEdge(null);
     if (onNodeInteractionEnd) onNodeInteractionEnd();
   }
   function cancelEdgeLabel() {
+    edgeEditOpen.current = false;
     setEditingEdge(null);
     if (onNodeInteractionEnd) onNodeInteractionEnd();
   }
+  // 2.2.17: a click anywhere else closes the arrow-text box (keeps the text). The canvas stops
+  // the default action of its presses, so the box never lost focus and stayed open.
+  const edgeLabelRef = useRef(null);
+  const commitEdgeLabelRef = useRef(null);
+  commitEdgeLabelRef.current = commitEdgeLabel;
+  useEffect(() => {
+    if (!editingEdge) return undefined;
+    const away = (e) => { if (edgeLabelRef.current && !edgeLabelRef.current.contains(e.target)) commitEdgeLabelRef.current?.(); };
+    document.addEventListener('pointerdown', away, true);
+    return () => document.removeEventListener('pointerdown', away, true);
+  }, [editingEdge != null]);   // eslint-disable-line react-hooks/exhaustive-deps
 
   function onEdgeHandleMouseDown(e, edgeIndex, end, fromPoint) {
     if (!editMode) return;
@@ -409,6 +440,19 @@ export default function DiagramCanvas({
         [o.y + o.h - nh, o.y + o.h]
       ];
       for (const [cand, line] of yCands) {
+        const d = Math.abs(cand - rawY);
+        if (d < bestDY) { bestDY = d; alignY = cand; guideH = line; }
+      }
+    }
+
+    // 2.2.30: with the rulers and Maqnit on, the guide lines pull too (left / middle / right edge)
+    if (rulerSt.rulers && rulerSt.magnet) {
+      const gl = guidesOf(process);
+      for (const gx of gl.v) for (const [cand, line] of [[gx, gx], [gx - nw / 2, gx], [gx - nw, gx]]) {
+        const d = Math.abs(cand - rawX);
+        if (d < bestDX) { bestDX = d; alignX = cand; guideV = line; }
+      }
+      for (const gy of gl.h) for (const [cand, line] of [[gy, gy], [gy - nh / 2, gy], [gy - nh, gy]]) {
         const d = Math.abs(cand - rawY);
         if (d < bestDY) { bestDY = d; alignY = cand; guideH = line; }
       }
@@ -803,7 +847,7 @@ export default function DiagramCanvas({
           </div>
         ))}
         {/* 2.0: the hovered lane's full name, large, beside its title (components/lanePeek) */}
-        <LanePeekName lane={peek.idx != null && !editMode ? process.lanes[peek.idx] : null} viewTop={peekViewTop} />
+        <LanePeekName lane={peek.idx != null && !editMode ? process.lanes[peek.idx] : null} viewTop={peekViewTop} zoom={zoom || 1} />
       </div>
       <LanePeekBlur on={peek.idx != null && !editMode} />
 
@@ -870,6 +914,7 @@ export default function DiagramCanvas({
 
       {editingEdge && (
         <input
+          ref={edgeLabelRef}
           className="edge-label-edit"
           autoFocus
           value={editingEdge.text}
@@ -961,6 +1006,7 @@ export default function DiagramCanvas({
         });
         // 2.2.2: Stored data: the text keeps off the hollow right side (it is h * 0.2 deep)
         if (shape === 'roundright') nodeStyle.paddingRight = Math.round((node.h || 60) * 0.2) + 14;
+        { const pad = shapePadding(shape, node.w, node.h); if (pad) Object.assign(nodeStyle, pad); }   // 2.2.9
         if (shape === 'diamond') nodeStyle.padding = `${Math.round((node.h || 150) * 0.2)}px ${Math.round((node.w || 150) * 0.24)}px`;
         if (node.color) {
           const vars = deriveAccentVars(node.color);
@@ -1011,6 +1057,8 @@ export default function DiagramCanvas({
             }}
           >
             <ShapeBg shape={shape} style={style} w={node.w} h={node.h} />
+            {style !== 'solid' && !SVG_SHAPES.includes(shape) && <BoxDash shape={shape} w={node.w} h={node.h} />}
+            {style === 'solid' && shape === 'subprocess' && <SubLines />}
             {/* a shape the source file gave no number keeps its id hidden (imported page markers, data blocks) */}
             {!node.hideNum && <div className="num">{node.id}</div>}
             {isEditingText ? (
@@ -1054,7 +1102,7 @@ export default function DiagramCanvas({
               </div>
             )}
 
-            {showHandles && SIDES.map(side => (
+            {showHandles && (onlyLeft(node) ? ['left'] : SIDES).map(side => (
               <div
                 key={side}
                 className={`link-handle ${side} ${shape === 'diamond' ? 'on-diamond' : ''}`}
@@ -1084,6 +1132,11 @@ export default function DiagramCanvas({
           </div>
         );
       })}
+      {/* 2.2.30: guide lines dragged out of the rulers */}
+      {editMode && <GuideLines process={process} width={canvasW} height={canvasH} editable={!!onGuides} onGuides={onGuides} />}
+      {/* 2.2.29: free-hand drawing (the Çək tab), its own layer above the shapes */}
+      <InkLayer ink={process.ink} width={canvasW} height={canvasH} editable={editMode && !!onInk} onInk={onInk}
+        show={editMode || process.inkShow !== false} />
     </div>
   );
 }
@@ -1121,8 +1174,54 @@ export const POLY_SHAPES = {
   triangledown: '3,6 97,6 50,97',
 };
 // the new shapes whose outline is straight lines only: their attach points follow the rounded tips too
-const ROUND_TOUCH = { ...POLY_SHAPES, offpage: '4,2 96,2 96,62 50,98 4,62', looplimit: '18,2 82,2 98,22 98,98 2,98 2,22', extract: '50,3 97,95 3,95' };
+const ROUND_TOUCH = { ...POLY_SHAPES, offpage: '4,2 96,2 96,62 50,98 4,62', looplimit: '18,2 82,2 98,22 98,98 2,98 2,22', extract: '50,3 97,95 3,95', storage: '2,2 98,2 98,98 2,98',
+  card: '20,2 98,2 98,98 2,98 2,24', msgto: '22,2 98,2 98,98 22,98 2,50', msgfrom: '2,2 98,2 98,98 2,98 18,50' };
 export const DOCUMENT_D = 'M0,0 H100 V86 C78,99 64,99 50,88 C36,77 22,77 0,86 Z';
+
+// 2.2.10: the outline (Xətt / Kəsik) of a CSS-drawn box, drawn like the other shapes' outlines (same
+// width at every zoom, same 7/5 dashes) instead of the browser's border, which snaps to 1 px when
+// zoomed out and has its own small dashes
+function BoxDash({ shape, w, h }) {
+  const ref = useRef(null);
+  const [sz, setSz] = useState(null);
+  useLayoutEffect(() => {
+    const el = ref.current;
+    if (!el || typeof ResizeObserver === 'undefined') return undefined;
+    const ro = new ResizeObserver(() => {
+      const ww = el.clientWidth, hh = el.clientHeight;
+      if (ww && hh) setSz(p => (p && Math.abs(p.w - ww) < 0.5 && Math.abs(p.h - hh) < 0.5 ? p : { w: ww, h: hh }));
+    });
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, [shape]);
+  const W = Math.max(1, sz?.w || (w || 100) + 4), H = Math.max(1, sz?.h || (h || 60) + 4);
+  return (
+    <svg ref={ref} className="box-dash" viewBox={`0 0 ${f2(W)} ${f2(H)}`} aria-hidden="true">
+      <path d={roundBoxPath(0, 0, W, H, boxRadii(shape, W, H), 1)} className="box-dash-path" />
+      {/* Alt Proses's side lines, drawn here too so both are the same width at any zoom */}
+      {shape === 'subprocess' && <path d={`M15 0 V${f2(H)} M${f2(W - 15)} 0 V${f2(H)}`} className="box-dash-path sub-lines" />}
+    </svg>
+  );
+}
+
+// 2.2.10: Alt Proses's side lines on a filled box (CSS lines snapped to different widths when zoomed)
+function SubLines() {
+  const ref = useRef(null);
+  const [sz, setSz] = useState(null);
+  useLayoutEffect(() => {
+    const el = ref.current;
+    if (!el || typeof ResizeObserver === 'undefined') return undefined;
+    const ro = new ResizeObserver(() => { const ww = el.clientWidth, hh = el.clientHeight; if (ww && hh) setSz({ w: ww, h: hh }); });
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, []);
+  const W = sz?.w || 200, H = sz?.h || 60;
+  return (
+    <svg ref={ref} className="sub-lines-svg" viewBox={`0 0 ${f2(W)} ${f2(H)}`} aria-hidden="true">
+      <path d={`M12.8 0 V${f2(H)} M${f2(W - 12.8)} 0 V${f2(H)}`} className="sub-lines-solid" />
+    </svg>
+  );
+}
 
 function ShapeBg({ shape, style, w, h }) {
   const dash = style === 'dashed' ? '7 5' : undefined;
@@ -1148,7 +1247,6 @@ function ShapeBg({ shape, style, w, h }) {
         <path
           d={roundedPolygonD(polyPx(POLY_SHAPES[shape], W, H))}
           className="shape-fill"
-          vectorEffect="non-scaling-stroke"
           strokeDasharray={dash}
         />
       </svg>
@@ -1160,10 +1258,9 @@ function ShapeBg({ shape, style, w, h }) {
         {NEW_SHAPES[shape].map((l, i) => (
           <path
             key={i}
-            d={l.kind === 'line' ? scalePath(l.d, 0, 0, W, H) : roundedPathD(layerD(l, W, H), W, H)}
+            d={l.kind === 'line' ? scalePath(layerD(l, W, H), 0, 0, W, H) : roundedPathD(layerD(l, W, H), W, H)}
             className={l.kind === 'fill' ? 'shape-fill' : `shape-${l.kind}`}
-            vectorEffect="non-scaling-stroke"
-            strokeDasharray={l.kind === 'line' ? undefined : dash}
+            strokeDasharray={l.kind === 'line' && !l.dashWith ? undefined : dash}
           />
         ))}
       </svg>
@@ -1175,7 +1272,6 @@ function ShapeBg({ shape, style, w, h }) {
         <path
           d={roundedPathD(DOCUMENT_D, W, H)}
           className="shape-fill"
-          vectorEffect="non-scaling-stroke"
           strokeDasharray={dash}
         />
       </svg>
@@ -1190,6 +1286,7 @@ const f2 = n => +Number(n).toFixed(2);
 const SIDE_AMBIGUITY_PX = 16;
 
 function nearestSide(node, pt, fromPt) {
+  if (onlyLeft(node)) return 'left';   // 2.2.8: the note bracket takes arrows on its left only
   const dTop = Math.abs(pt.y - node.y);
   const dBottom = Math.abs(pt.y - (node.y + node.h));
   const dLeft = Math.abs(pt.x - node.x);

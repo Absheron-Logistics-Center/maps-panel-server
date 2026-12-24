@@ -6,7 +6,7 @@
 // No hard delete: switching an account off (disabled) keeps it in the file.
 import { Router } from 'express';
 import {
-  readAccounts, updateAccounts, hashPassword, publicUser, validUsername, developerOf, ROLES, DEV_USERNAME, SECTIONS, cleanAccess, cleanFolders
+  readAccounts, updateAccounts, hashPassword, publicUser, cleanName, validUsername, developerOf, ROLES, DEV_USERNAME, SECTIONS, cleanAccess, cleanFolders
 } from '../services/accounts.js';
 import { BUILTIN_USERS } from './auth.js';
 
@@ -44,7 +44,7 @@ router.get('/', async (_req, res, next) => {
 router.post('/', async (req, res, next) => {
   try {
     const username = String(req.body?.username || '').trim();
-    const name = String(req.body?.name || '').trim().slice(0, 60);
+    const name = cleanName(String(req.body?.name || '').trim()).slice(0, 60);
     const role = String(req.body?.role || 'admin');
     const password = String(req.body?.password || '');
     if (!validUsername(username)) return err(res, 400, 'İstifadəçi adı 3-32 simvol olmalıdır: hərf, rəqəm, nöqtə, tire.');
@@ -82,7 +82,7 @@ router.put('/:username', async (req, res, next) => {
     await updateAccounts(acc => {
       if (b) {
         const cur = acc.builtins[target] || {};
-        if (body.name !== undefined) cur.name = String(body.name).trim().slice(0, 60) || undefined;
+        if (body.name !== undefined) cur.name = cleanName(String(body.name).trim()).slice(0, 60) || undefined;
         if (body.disabled !== undefined) cur.disabled = !!body.disabled;
         if (body.access !== undefined && b.role === 'viewer') cur.access = cleanAccess(body.access) || [];
         if (body.folders !== undefined && b.role === 'viewer') cur.folders = cleanFolders(body.folders);
@@ -96,7 +96,7 @@ router.put('/:username', async (req, res, next) => {
       const u = acc.users.find(x => x.username === target);
       if (!u) { const e = new Error('Hesab tapılmadı.'); e.status = 404; throw e; }
       if (body.name !== undefined) {
-        const n = String(body.name).trim().slice(0, 60);
+        const n = cleanName(String(body.name).trim()).slice(0, 60);
         if (!n) { const e = new Error('Ad boş ola bilməz.'); e.status = 400; throw e; }
         u.name = n;
       }

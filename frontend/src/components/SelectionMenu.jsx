@@ -17,6 +17,7 @@ import ShapeTile from './shapes/ShapeTile.jsx';
 import './sidePanel/menus.css';
 import { repackLanes } from './laneRepack.js';
 import { autoNodeHeight } from './nodeMeasure.js';
+import ApplySize from './applySize/ApplySize.jsx';
 import { useLabels } from '../labels/LabelsContext.jsx';
 import { listKeyDown } from './textEdit/listTyping.js';
 import { cleanText } from './textEdit/cleanText.js';
@@ -438,17 +439,21 @@ function NodeMenu({ node, process, updateProcess, openItem, setOpenItem, side, o
 
   /** Uniform sizing: apply this node's width to every node of the same
    * shape; each one's height re-fits its own text. */
-  function applyWidthToAll() {
+  // 2.2.19: the width, the height or both, to every shape of this kind
+  function applySizeToAll(mode = 'w') {
     updateProcess(p => {
       const newNodes = p.nodes.map(n => {
         if (nodeView(n).shape !== shape) return n;
-        const resized = { ...n, w: node.w };
-        resized.h = Math.max(n.h || 0, autoNodeHeight(resized, resized.text));
+        const resized = { ...n };
+        if (mode === 'w' || mode === 'both') resized.w = node.w;
+        if (mode === 'h' || mode === 'both') resized.h = node.h;
+        // a box never gets shorter than its text needs
+        resized.h = Math.max(mode === 'w' ? (n.h || 0) : (resized.h || 0), autoNodeHeight(resized, resized.text));
         return resized;
       });
       const r = repackLanes(p.lanes, newNodes);
       return { ...p, nodes: r.nodes, lanes: r.lanes };
-    });
+    }, `apply-size-${mode}`);
   }
 
   function changeId(newId) {
@@ -530,9 +535,7 @@ function NodeMenu({ node, process, updateProcess, openItem, setOpenItem, side, o
         <div className="hint" style={{ margin: '8px 0' }}>
           Canvas-da node-un künclərindəki tutacaqları sürükləyərək ölçünü birbaşa dəyişə bilərsiniz.
         </div>
-        <button className="btn" style={{ marginBottom: 10 }} onClick={applyWidthToAll}>
-          <Maximize2 size={14} /> <span>Bu eni bütün "{t(`shape.${shape}`, SHAPE_LABEL[shape])}" node-lara tətbiq et</span>
-        </button>
+        <ApplySize shapeName={t(`shape.${shape}`, SHAPE_LABEL[shape])} w={node.w} h={node.h} onApply={applySizeToAll} />
         <div className="field-row col">
           <label>Panel</label>
           <select value={node.laneId || ''} onChange={e => patch('laneId', e.target.value)}>

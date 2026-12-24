@@ -785,7 +785,7 @@ top: 50px;
 .node.s-solid.svg-shape:hover .shape-back, .node.s-solid.svg-shape:hover .shape-rim { fill: var(--primary-hover); }
 .node.s-solid.svg-shape.selected .shape-back, .node.s-solid.svg-shape.selected .shape-rim { fill: var(--primary); }
 /* 2.2.3: solid Çoxlu sənəd: the front sheet gets the white edge too, so all three sheets show */
-.node.s-solid.documents .shape-fill { stroke: #fff; stroke-width: 1.6; }
+.node.s-solid.documents .shape-fill, .node.s-solid.processes .shape-fill { stroke: #fff; stroke-width: 1.6; }
 .node.s-stroke .shape-back, .node.s-dashed .shape-back,
 .node.s-stroke .shape-rim, .node.s-dashed .shape-rim { fill: var(--stroke-bg); stroke: var(--stroke-border); stroke-width: 2; }
 .node.s-stroke:hover .shape-back, .node.s-dashed:hover .shape-back,
@@ -799,11 +799,12 @@ top: 50px;
 .node.annotation { text-align: left; justify-content: flex-start; padding-left: 16px; }
 .node.annotation .text { max-width: 86%; }
 /* text room inside the tapered 1.8.25 shapes (max-width % is of the node, unlike padding %) */
-.node.extract { flex-direction: column; justify-content: flex-end; align-items: center; gap: 7px; padding-bottom: 12px; }
+/* 2.2.8: the text in the middle of the shape (a little low, where the triangle is wide) */
+.node.extract { flex-direction: column; justify-content: center; align-items: center; gap: 7px; padding: 34px 10px 6px; }
 .node.extract .num { min-width: 0; }
 .node.extract .text { max-width: 56%; overflow-wrap: anywhere; flex: 0 1 auto; }
 /* 1.9.48: the number up in the narrow tip, the text in the wide bottom (both inside the triangle) */
-.node.extract .num { position: absolute; left: 50%; top: 36%; transform: translate(-50%, -50%); }
+.node.extract .num { position: absolute; left: 50%; top: 30%; transform: translate(-50%, -50%); }
 .node.circle .text { max-width: 70%; }
 /* 2.2.3: the number at the top of the circle, the text centred below it (like the triangle) */
 .node.circle .num { position: absolute; left: 50%; top: 20%; transform: translate(-50%, -50%); min-width: 0; }
@@ -811,10 +812,13 @@ top: 50px;
 /* 2.2.3: Başqa səhifəyə: the number down in the point (the mirror of the triangle) */
 .node.offpage .num { position: absolute; left: 50%; top: 80%; transform: translate(-50%, -50%); min-width: 0; }
 .node.offpage .text { text-align: center; }
-.node.offpage { align-items: flex-start; padding-top: 16px; }
+.node.offpage { align-items: center; padding: 8px 10px 36px; }   /* 2.2.8: text in the middle of the box part */
 .node.offpage .text { max-width: 80%; }
 .node.display .text { max-width: 74%; }
 .node.documents .text { max-width: 74%; }
+/* 2.2.9: the new Visio shapes (their padding: shapePadding in shapes/newShapes.js) */
+.node.processes.svg-shape { justify-content: flex-start; }
+.node.processes.svg-shape .text, .node.directdata.svg-shape .text { flex: 1 1 auto; }
 .node.database { padding-top: 22px; }
 /* the slanted shapes: text stays inside the slanted sides (same widths nodeMeasure uses for height) */
 .node.parallelogram.svg-shape .text { max-width: 70%; overflow-wrap: anywhere; }
@@ -822,18 +826,28 @@ top: 50px;
 .node.preparation.svg-shape .text { max-width: 60%; overflow-wrap: anywhere; }
 /* Daxili yaddaş: keep the number and text right of / below the two guide lines (15% / 20%) */
 .node.storage { justify-content: flex-start; }
-.node.storage > .num { margin-left: calc(15% + 6px); }
+.node.storage > .num { margin-left: 14px; }   /* 2.2.8: just right of the side line */
 .node.storage > .num, .node.storage > .text { margin-top: 12px; }
 
 /* subprocess (alt-proses) — a rectangle with two inset vertical bars,
    drawn with plain CSS (no SVG needed) */
-.node.subprocess { border-radius: var(--r-sm); }
+.node.subprocess { border-radius: var(--r-sm); padding-left: 24px; padding-right: 24px; }   /* 2.2.10: room between the side lines and the number / text */
 .node.subprocess::before, .node.subprocess::after {
-  content: ""; position: absolute; top: 7px; bottom: 7px; width: 3px;
-  background: currentColor; opacity: 0.5; border-radius: 2px; pointer-events: none;
+  /* 2.2.8: full-height lines like Daxili yaddaş's: white on a filled box, the border colour otherwise */
+  content: ""; position: absolute; top: 0; bottom: 0; width: 1.6px;
+  background: rgba(255,255,255,0.85); pointer-events: none;
 }
-.node.subprocess::before { left: 8px; }
-.node.subprocess::after { right: 8px; }
+.node.subprocess.s-stroke::before, .node.subprocess.s-stroke::after,
+.node.subprocess.s-dashed::before, .node.subprocess.s-dashed::after { width: 2px; background: var(--stroke-border); }
+.node.subprocess.s-dashed::before, .node.subprocess.s-dashed::after {   /* 2.2.10: dashed like the border */
+  background: repeating-linear-gradient(to bottom, var(--stroke-border) 0 7px, transparent 7px 12px);
+}
+.node.subprocess.s-dashed:hover::before, .node.subprocess.s-dashed:hover::after {
+  background: repeating-linear-gradient(to bottom, var(--primary) 0 7px, transparent 7px 12px);
+}
+.node.subprocess.s-stroke:hover::before, .node.subprocess.s-stroke:hover::after { background: var(--primary); }
+.node.subprocess::before { left: 12px; }
+.node.subprocess::after { right: 12px; }
 
 /* delay (gecikmə) — a "D" shape: square corners on the left, fully
    rounded on the right — achieved with an asymmetric border-radius,
@@ -849,10 +863,10 @@ top: 50px;
 
 /* triangledown (tərs üçbucaq) — SVG-bodied; keep the label in the wide upper
    half so it stays readable as the shape narrows toward the bottom point. */
-.node.triangledown { align-items: flex-start; justify-content: center; padding-top: 12px; }
+.node.triangledown { align-items: center; justify-content: center; padding: 6px 10px 40px; }   /* 2.2.8: text in the middle, a little high where it is wide */
 .node.triangledown .text { flex: 0 1 auto; max-width: 66%; overflow-wrap: anywhere; text-align: center; }
 /* 1.9.48: the number down in the narrow tip (the mirror of the upward triangle) */
-.node.triangledown .num { position: absolute; left: 50%; top: 60%; transform: translate(-50%, -50%); min-width: 0; }
+.node.triangledown .num { position: absolute; left: 50%; top: 70%; transform: translate(-50%, -50%); min-width: 0; }
 
 /* connection handles — large hit area, small dot */
 .node .link-handle {
@@ -3978,6 +3992,7 @@ body.lane-resizing, body.lane-resizing * { cursor: ns-resize !important; user-se
 .cam-shape:hover { border-color: var(--primary); background: var(--primary-soft); }
 .cam-shape:focus-visible { outline: none; box-shadow: var(--ring); }
 .cam-thumb { width: 100%; height: 44px; display: grid; place-items: center; }
+.cam-shape { padding: 8px 4px; }   /* 2.2.10: shape-only tiles */
 .cam-thumb img { max-width: 90%; max-height: 40px; object-fit: contain; pointer-events: none; }
 .cam-thumb .shape-tile { width: 54px; height: 34px; overflow: visible; pointer-events: none; }
 .cam-label { font-size: 11px; font-weight: 600; line-height: 1.2; text-align: center; color: var(--text-secondary); }
@@ -4467,3 +4482,21 @@ html, body { overflow-x: clip; }
 .upd-instant-track > span { position: absolute; top: 2px; left: 2px; width: 12px; height: 12px; border-radius: 50%; background: #fff; transition: transform .15s var(--ease); box-shadow: 0 1px 2px rgba(0,0,0,.2); }
 .upd-instant.on .upd-instant-track { background: var(--primary); }
 .upd-instant.on .upd-instant-track > span { transform: translateX(12px); }
+
+/* 2.2.10: Xətt / Kəsik on the CSS-drawn boxes: the outline is an SVG (DiagramCanvas BoxDash) like every
+   other shape's (same width at any zoom, same 7/5 dashes); the border stays for the layout, unpainted */
+.node.box-shape.s-stroke, .node.box-shape.s-stroke:hover, .node.box-shape.s-stroke.selected, .node.box-shape.s-stroke.link-target,
+.node.box-shape.s-dashed, .node.box-shape.s-dashed:hover, .node.box-shape.s-dashed.selected, .node.box-shape.s-dashed.link-target { border-color: transparent; }
+.box-dash { position: absolute; inset: -2px; width: calc(100% + 4px); height: calc(100% + 4px); overflow: visible; pointer-events: none; z-index: 0; }
+.box-dash-path { fill: none; stroke: var(--stroke-border); stroke-width: 2; }
+.node.box-shape.s-dashed .box-dash-path { stroke-dasharray: 7 5; }
+.node.box-shape:hover .box-dash-path, .node.box-shape.link-target .box-dash-path { stroke: var(--primary); }
+.node.box-shape.selected .box-dash-path { stroke: var(--primary-darker); }
+.node.box-shape.s-stroke > .num, .node.box-shape.s-stroke > .text, .node.box-shape.s-stroke > .node-text-edit,
+.node.box-shape.s-dashed > .num, .node.box-shape.s-dashed > .text, .node.box-shape.s-dashed > .node-text-edit { position: relative; z-index: 1; }
+
+/* 2.2.10: Alt Proses's side lines are SVG now (DiagramCanvas SubLines / BoxDash), not the CSS lines */
+.node.subprocess::before, .node.subprocess::after { display: none; }
+.sub-lines-svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; z-index: 0; }
+.sub-lines-solid { fill: none; stroke: rgba(255,255,255,0.85); stroke-width: 1.6; }
+.node.box-shape.s-solid.subprocess > .num, .node.box-shape.s-solid.subprocess > .text, .node.box-shape.s-solid.subprocess > .node-text-edit { position: relative; z-index: 1; }

@@ -4,13 +4,16 @@
 // number sits on the left beside the text and the text wraps exactly as on the canvas; lane titles
 // are the editor's solid coloured rails; arrows use the editor's small arrowhead.
 // Word pictures, PDF files, AI previews etc. keep using buildDiagramSvg in diagramExport.js.
+import { inkMarkup } from './ink/inkSvg.js';
+import { withAnnotationSides } from './annotationSides/annotationSides.js';
 import { nodeView, SVG_SHAPES } from './nodeStyle.js';
-import { NEW_SHAPES, newShapeMarkup } from './shapes/newShapes.js';
+import { NEW_SHAPES, newShapeMarkup, shapePadding } from './shapes/newShapes.js';
 import { polyPx, roundedPolygonD, roundedPathD } from './shapes/roundedShape.js';
 import { edgeGeometry, endpointOffsets, effectiveVia, stalePaths } from './DiagramCanvas.jsx';
 import { asColorString, contrastTextColor } from './colorUtils.js';
 import { laneLabelLayout, LANE_LINE_H } from './laneLabelLayout.js';
 import { g2Path } from '../g2/g2Math.js';
+import { boxRadii, roundBoxPath } from './shapes/boxPath.js';
 
 /* ---- palette (mirrors the :root tokens in styles.css) ---- */
 const PRIMARY = '#3a7894';
@@ -62,20 +65,7 @@ const POLY = {
   triangledown: '3,6 97,6 50,97',
 };
 
-// CSS border-radius of each box shape (styles.css), as [tl, tr, br, bl] corners of {x, y} radii.
-function boxRadii(shape, w, h) {
-  const c = r => ({ x: r, y: r });
-  if (shape === 'pill') return [c(999), c(999), c(999), c(999)];
-  if (shape === 'subprocess') return [c(8), c(8), c(8), c(8)];
-  if (shape === 'delay') return [c(8), { x: 999, y: h / 2 }, { x: 999, y: h / 2 }, c(8)];
-  return [c(10), c(10), c(10), c(10)];            // rect: --r-md
-}
-// A rounded box path: the same G2 corner as the editor (g2/g2Math.js); radii that don't fit
-// are scaled down like CSS does.
-function roundBoxPath(x, y, w, h, radii, inset = 0) {
-  const r = radii.map(c => Math.max(0, Math.min(c.x, c.y) - inset));
-  return g2Path(x + inset, y + inset, w - inset * 2, h - inset * 2, r);
-}
+// box outlines: shapes/boxPath.js (2.2.10: shared with the editor's dashed outline)
 
 function shapeMarkup(node, c, x, y, w, h) {
   const { shape } = nodeView(node);
@@ -95,8 +85,9 @@ function shapeMarkup(node, c, x, y, w, h) {
   const inset = c.strokeWidth ? c.strokeWidth / 2 : 0;
   let out = `<path d="${roundBoxPath(x, y, w, h, boxRadii(shape, w, h), inset)}" ${common} />`;
   if (shape === 'subprocess') {
-    out += `<rect x="${x + 8}" y="${y + 7}" width="3" height="${Math.max(0, h - 14)}" rx="1.5" fill="${c.text}" opacity="0.5" />` +
-      `<rect x="${x + w - 11}" y="${y + 7}" width="3" height="${Math.max(0, h - 14)}" rx="1.5" fill="${c.text}" opacity="0.5" />`;
+    // 2.2.8: full-height lines like Daxili yaddaş's (white on a filled box, the border colour otherwise)
+    const lc = c.strokeWidth ? c.stroke : 'rgba(255,255,255,0.85)', lw = c.strokeWidth ? 2 : 1.6;
+    out += `<path d="M${x + 12.8} ${y} V${y + h} M${x + w - 12.8} ${y} V${y + h}" stroke="${lc}" stroke-width="${lw}" fill="none"${c.dash ? ` stroke-dasharray="${c.dash}"` : ''} />`;
   }
   return out;
 }
@@ -153,6 +144,7 @@ function measureNode(node) {
     paddingRight: `${Math.round((node.w || 210) * 0.14) + 10}px`, paddingLeft: '12px'
   });
   if (shape === 'roundright') el.style.paddingRight = `${Math.round((node.h || 60) * 0.2) + 14}px`;   // as the editor (2.2.2)
+  { const pad = shapePadding(shape, node.w, node.h); if (pad) for (const [k, v] of Object.entries(pad)) el.style[k] = `${v}px`; }   // 2.2.9
   if (shape === 'diamond') el.style.padding = `${Math.round((node.h || 150) * 0.2)}px ${Math.round((node.w || 150) * 0.24)}px`;
   const num = document.createElement('div'); num.className = 'num';
   const numProbe = document.createElement('span'); Object.assign(numProbe.style, { display: 'inline-block', width: '0', height: '0', verticalAlign: 'baseline' });
@@ -319,7 +311,7 @@ function printParts(process, padding) {
 
   return {
     W, H, markers, rails: laneSvg,
-    body: lineSvg + edgeSvg + drawn.map(d => d.svg).join('') + labelSvg,
+    body: lineSvg + edgeSvg + drawn.map(d => d.svg).join('') + labelSvg + inkMarkup(process),   // 2.2.29: Çək drawings on top
     spans: boxes.map(b => [b.x || 0, (b.x || 0) + (b.w || 0)]),
     rects: boxes.map(b => ({ x: b.x || 0, y: b.y || 0, w: b.w || 0, h: b.h || 0 }))
   };
@@ -330,6 +322,7 @@ function printParts(process, padding) {
  * Returns { svg, width, height }.
  */
 export function buildPrintSvg(process, { padding = 24 } = {}) {
+  process = withAnnotationSides(process);   // 2.2.8: note brackets take arrows on the left only
   const { W, H, markers, rails, body } = printParts(process, padding);
   const svg =
     `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}">` +
@@ -379,6 +372,7 @@ function cutNear(target, spans, lo, hi) {
  * Returns { pages: [svg, ...], orientation }.
  */
 export function buildPrintPages(process, { padding = 24, orientation = 'landscape', split = true } = {}) {
+  process = withAnnotationSides(process);   // 2.2.8: note brackets take arrows on the left only
   const { W, H, markers, rails, body, spans, rects } = printParts(process, padding);
   const chosen = PAGE_PX[orientation] ? orientation : 'landscape';
   // "Bütöv": the whole diagram on one sheet, never cut

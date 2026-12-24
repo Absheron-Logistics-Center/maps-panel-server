@@ -24,6 +24,7 @@ const MEDIA = new Set(['IMG', 'VIDEO', 'CANVAS', 'IFRAME', 'PICTURE']);
 const KEYWORD = /^(inherit|initial|unset|revert|revert-layer|currentcolor)$/i;
 const OWN_UI = '.pr-layer, .dnd-hand';      // live cursors move all the time; the drag copy is a snapshot
 const MAX_DESC = 400;                       // re-read at most this many inner elements per event
+const VARS = /--(?!g2-)[\w-]+\s*:/;          // an inline colour variable (not the engine's own --g2-*)
 
 let started = false;
 let candidateSel = '';                      // every selector that gives an element rounded corners
@@ -333,11 +334,15 @@ export function startG2Engine() {
       }
       if (t === document.documentElement || t === document.body) { for (const el of els.keys()) mark(el); continue; }   // theme
       // a class / state change can restyle what is inside; an inline style change only itself
+      // 2.2.14: an inline style with colour variables (the diagram's theme on .diagram-main) recolours
+      // everything inside it: redraw all of it (not only the element), or shapes keep the old colour.
+      // The old value counts too: taking the theme off (Standart) removes the variables.
+      if (m.attributeName === 'style' && !els.has(t) && (VARS.test(t.getAttribute('style') || '') || VARS.test(m.oldValue || ''))) { for (const d of t.querySelectorAll('[data-g2]')) mark(d); continue; }
       if (m.attributeName === 'style') touch(t, 0); else touch(t, 1, true);
     }
   });
   mo.observe(document.documentElement, {
-    subtree: true, childList: true, characterData: true, attributes: true,
+    subtree: true, childList: true, characterData: true, attributes: true, attributeOldValue: true,
     attributeFilter: ['class', 'style', 'disabled', 'checked', 'open', 'hidden', 'aria-selected', 'aria-pressed', 'aria-expanded', 'aria-checked', 'data-state', 'data-theme']
   });
   for (const ev of ['pointerover', 'pointerout', 'pointerdown', 'pointerup', 'focusin', 'focusout']) {

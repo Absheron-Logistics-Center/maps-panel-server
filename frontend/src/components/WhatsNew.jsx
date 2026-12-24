@@ -8,14 +8,16 @@
 import { useEffect, useMemo, useState, useCallback } from 'react';
 import { createPortal } from 'react-dom';
 import { X, ChevronLeft, ChevronRight, Sparkles } from 'lucide-react';
-import darkmodeImg from '../assets/whatsnew/darkmode.jpg';
-import titleboxImg from '../assets/whatsnew/titlebox.jpg';
-import presentbarImg from '../assets/whatsnew/presentbar.jpg';
-import voiceImg from '../assets/whatsnew/voice.jpg';
-import reportswitchImg from '../assets/whatsnew/reportswitch.jpg';
-import lanepeekImg from '../assets/whatsnew/lanepeek.jpg';
+import inkImg from '../assets/whatsnew/v23-ink.jpg';
+import rulersImg from '../assets/whatsnew/v23-rulers.jpg';
+import themesImg from '../assets/whatsnew/v23-themes.jpg';
+import autoArrowsImg from '../assets/whatsnew/v23-autoarrows.jpg';
+import alignImg from '../assets/whatsnew/v23-align.jpg';
+import searchImg from '../assets/whatsnew/v23-search.jpg';
+import commentsImg from '../assets/whatsnew/v23-comments.jpg';
+import shapesImg from '../assets/whatsnew/v23-shapes.jpg';
 
-const TOUR_ID = 'v2.0';
+const TOUR_ID = 'v2.3';
 const KEY = u => `mp-whatsnew:${u || 'anon'}`;
 
 // who: 'all' | 'admin' (admins and the developer) | a function(role) => bool
@@ -23,46 +25,60 @@ const KEY = u => `mp-whatsnew:${u || 'anon'}`;
 // accounts never see it (the pictures show the admin screen they do not have).
 const PAGES = [
   {
-    id: 'darkmode',
-    img: darkmodeImg,
+    id: 'ink',
+    img: inkImg,
     who: 'admin',
-    title: 'Qaranlıq görünüş: Açıq, Avto və ya Qaranlıq',
-    text: 'Yuxarı sağdakı üç düymə ilə görünüşü seçin: Açıq, Avto (kompüterinizin rejiminə uyğun) və ya Qaranlıq. Qaranlıqda diaqramın fonunu da seçə bilərsiniz: miqyas zolağının yanındakı "Fon" düyməsi ilə ağ və ya qara. Bu yalnız ekrana təsir edir: çap, PDF və ixrac həmişə ağ qalır.'
+    title: 'Çək: diaqramın üstündə sərbəst çəkin',
+    text: 'Redaktə rejimində "Çək" tabını açın: Qələm və Marker ilə diaqramın üstündə istədiyiniz kimi çəkin, dairəyə alın, ox çəkin, mətnin altından xətt keçin. Pozan ilə silin, Seç ilə çəkdiyinizi tutub aparın və ya Delete ilə silin. Rəngi və qalınlığı paneldən seçin. Çəkilənlər formaları dəyişmir; Baxışda və çapda / PDF-də göstərib-göstərməməyi özünüz seçirsiniz.'
   },
   {
-    id: 'titlebox',
-    img: titleboxImg,
+    id: 'rulers',
+    img: rulersImg,
     who: 'admin',
-    title: 'Diaqramın başlığı: qovluq və diaqram',
-    text: 'Diaqramın başlığı iki hissədir. Soldakı qovluq adına basın: bütün qovluqlar açılır, birini seçib içindəki diaqrama keçin. Sağdakı diaqram adına basın: həmin qovluğun diaqramları açılır, axtarışla tez tapın.'
+    title: 'Xətkeş, bələdçi xətlər və tor',
+    text: 'Yuxarıdakı zəngin yanındakı xətkeş düyməsini basın. Xətkeş: yuxarıda və solda ölçü xətləri, seçilmiş forma xətkeşdə işarələnir. Xətkeşdən dartıb bələdçi xətt çıxarın; geri xətkeşə sürükləsəniz silinir. Maqnit açıqdırsa, formanı xəttə yaxınlaşdıranda ona yapışır. Tor bütün kətana yardımçı damalar çəkir.'
   },
   {
-    id: 'lanepeek',
-    img: lanepeekImg,
+    id: 'themes',
+    img: themesImg,
     who: 'admin',
-    title: 'Panelin tam adı',
-    text: 'Diaqrama baxanda (və Təqdimatda) siçanı soldakı panel adının üstündə 1 saniyə saxlayın: diaqram bulanıqlaşır və panelin tam adı böyük yazı ilə yanında görünür. Siçanı çəkəndə hər şey əvvəlki kimi olur. Redaktə rejimində bu işləmir.'
+    title: 'Rəng Seçimi: hazır mövzular',
+    text: '"Rəng Seçimi" tabında 18 hazır mövzu var: Mavi, Firuzəyi, Lacivərd, Yaşıl və başqaları. Birinə basın: formaların, oxların və panellərin rəngi birdən dəyişir. Standart diaqramı əvvəlki rənglərinə qaytarır. İstəsəniz sonra rəngləri yenə tək-tək dəyişə bilərsiniz.'
   },
   {
-    id: 'reportswitch',
-    img: reportswitchImg,
+    id: 'autoarrows',
+    img: autoArrowsImg,
     who: 'admin',
-    title: 'Hesabatlar arasında keçid',
-    text: 'Hesabat səhifəsində yuxarıdakı başlığa basın: bütün bölmələrin hesabatları açılır (İş axışları, Normativ sənədlər, Şablonlar, Vəzifə təlimatları). Birini seçin, dərhal həmin hesabata keçin.'
+    title: 'Oxlar: avtomatik oxlar',
+    text: '"Oxlar" tabının yuxarısında Avtomatik oxlar var. Avtomatik: rəqəm və hərf nömrələrinə görə; Nömrə: 1 → 2 → 3, 3 → 3.1; Hərf: A → B → B.1. Neçə ox əlavə olunacağı görünür, "Oxları yarat" basın. Mövcud oxlar saxlanır; istəsəniz yalnız seçilmiş formalar üçün qurun. Geri al ilə bir addımda qaytarılır.'
   },
   {
-    id: 'presentbar',
-    img: presentbarImg,
+    id: 'align',
+    img: alignImg,
     who: 'admin',
-    title: 'Təqdimat: tam ekran, zolaq istədiyiniz kənarda',
-    text: 'Təqdimatda yuxarı panel gizlənir, diaqram bütün ekranı tutur; Bitir basanda geri gəlir. Zolaq yenidir: altdakı xətt neçənci addımda olduğunuzu göstərir (bir hissəyə basın, o addıma keçin), Məlumat addımın kartını açıb-bağlayır, − və + ilə hər addımın neçə saniyə göstəriləcəyini seçin. Zolağı ⠿ tutacağından tutub aşağı, yuxarı və ya sağa aparın; sağda sütun olur.'
+    title: 'Hizala: formaları düzləşdirin',
+    text: 'Bir neçə forma seçin (Shift ilə və ya siçanla çərçivə çəkib) və "Hizala" tabını açın. Sola, Ortaya, Sağa, Yuxarı, Aşağı düzləşdirin; Yana bərabər və Aşağı bərabər aralıqları eyniləşdirir; Eyni ölçü hamısını bir ölçüyə gətirir.'
   },
   {
-    id: 'voice',
-    img: voiceImg,
+    id: 'search',
+    img: searchImg,
     who: 'admin',
-    title: '"Hey Gemini": səslə idarə',
-    text: 'Panel açıq olanda "Hey Gemini" deyin: sağ yuxarıda halqa görünür və Gemini sizi dinləyir. Azərbaycanca danışın, məsələn "Anbar qovluğunu aç". Gemini səslə cavab verir; təsdiq lazım olanda "bəli" və ya "xeyr" deyin. Halqaya basmaq Gemini-ni dayandırır. Chrome brauzerində, https ünvanında və mikrofon icazəsi ilə işləyir.'
+    title: 'Diaqramda axtarış',
+    text: 'Miqyas zolağının yanındakı axtarışa addımın nömrəsini (məsələn 2.1) və ya mətnindən bir söz yazın, tapılanlar siyahıda görünür. Birinə basın (və ya ↑ ↓ ilə seçib Enter): diaqram həmin addıma sürüşür və o, işıqlanır. Ctrl+F da axtarışı açır. Yan panel açıq olanda axtarış kiçik düyməyə çevrilir.'
+  },
+  {
+    id: 'comments',
+    img: commentsImg,
+    who: 'admin',
+    title: 'Şərh: diaqramın istənilən yerinə',
+    text: '"Şərh" tabını basın: siçan sizin rənginizdə şərh işarəsinə çevrilir. Diaqramda harada kliksəniz orada şərh qutusu açılır. @ ilə birinə müraciət edin, "Kim görəcək" ilə şərhi Adminlərə və ya bir nəfərə göstərin, Göndər basın.'
+  },
+  {
+    id: 'shapes',
+    img: shapesImg,
+    who: 'admin',
+    title: 'Yeni formalar',
+    text: '"Proseslər" panelində Visio iş axını formaları əlavə olundu: Kart, Kağız lent, Birbaşa məlumat, Çoxlu proses, mesaj formaları və başqaları. Formanı diaqrama sürükləyin və ya klikləyin. Bir neçə forma seçəndə Tam / Xətt / Kəsik hamısına birdən tətbiq olunur.'
   }
 ];
 

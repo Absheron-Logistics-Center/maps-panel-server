@@ -1,10 +1,10 @@
 {
   "total": {
-    "requests": 945,
-    "tokensIn": 20656081,
-    "tokensOut": 2794387,
+    "requests": 1062,
+    "tokensIn": 23163969,
+    "tokensOut": 3151970,
     "errors": 30,
-    "failovers": 5656
+    "failovers": 6255
   },
   "days": {
     "2026-11-03": {
@@ -211,27 +211,34 @@
       "failovers": 118
     },
     "2026-12-23": {
-      "requests": 36,
-      "tokensIn": 348288,
-      "tokensOut": 113735,
+      "requests": 54,
+      "tokensIn": 544266,
+      "tokensOut": 148999,
       "errors": 0,
-      "failovers": 89
+      "failovers": 245
+    },
+    "2026-12-24": {
+      "requests": 99,
+      "tokensIn": 2311910,
+      "tokensOut": 322319,
+      "errors": 0,
+      "failovers": 443
     }
   },
   "byModel": {
     "gemini:gemini-3.5-flash": {
-      "requests": 282,
-      "tokensIn": 7365366,
-      "tokensOut": 892129,
+      "requests": 299,
+      "tokensIn": 7731312,
+      "tokensOut": 933163,
       "errors": 0,
       "failovers": 0
     },
     "gemini:gemini-3.5-flash-lite": {
-      "requests": 124,
-      "tokensIn": 2084270,
-      "tokensOut": 244977,
+      "requests": 167,
+      "tokensIn": 2989516,
+      "tokensOut": 361032,
       "errors": 0,
-      "failovers": 2283
+      "failovers": 2699
     },
     "gemini:gemini-3.6-flash": {
       "requests": 21,
@@ -241,39 +248,39 @@
       "failovers": 114
     },
     "gemini:gemini-3-flash-preview": {
-      "requests": 224,
-      "tokensIn": 4927794,
-      "tokensOut": 512320,
+      "requests": 238,
+      "tokensIn": 5149322,
+      "tokensOut": 535701,
       "errors": 0,
-      "failovers": 1820
+      "failovers": 1899
     },
     "gemini:gemini-4-hydrogen": {
-      "requests": 156,
-      "tokensIn": 3605132,
-      "tokensOut": 683607,
+      "requests": 174,
+      "tokensIn": 4127554,
+      "tokensOut": 775320,
       "errors": 0,
-      "failovers": 437
+      "failovers": 464
     },
     "gemini:gemini-3.1-flash-lite": {
-      "requests": 32,
-      "tokensIn": 302304,
-      "tokensOut": 83087,
+      "requests": 42,
+      "tokensIn": 503562,
+      "tokensOut": 114413,
       "errors": 0,
-      "failovers": 666
+      "failovers": 722
     },
     "gemini:gemini-3.7-flash": {
-      "requests": 6,
-      "tokensIn": 290905,
-      "tokensOut": 31046,
+      "requests": 7,
+      "tokensIn": 295361,
+      "tokensOut": 32646,
       "errors": 0,
-      "failovers": 36
+      "failovers": 42
     },
     "gemini:gemini-3.8-flash": {
-      "requests": 25,
-      "tokensIn": 486744,
-      "tokensOut": 77953,
+      "requests": 26,
+      "tokensIn": 491081,
+      "tokensOut": 79465,
       "errors": 0,
-      "failovers": 124
+      "failovers": 129
     },
     "gemini:gemini-3.1-flash-lite-preview": {
       "requests": 1,
@@ -283,11 +290,11 @@
       "failovers": 21
     },
     "gemini:gemini-4-helium": {
-      "requests": 44,
-      "tokensIn": 892267,
-      "tokensOut": 177699,
+      "requests": 57,
+      "tokensIn": 1174962,
+      "tokensOut": 228661,
       "errors": 0,
-      "failovers": 102
+      "failovers": 112
     }
   },
   "byUser": {
@@ -299,11 +306,11 @@
       "failovers": 529
     },
     "namig": {
-      "requests": 190,
-      "tokensIn": 9123428,
-      "tokensOut": 1203966,
+      "requests": 222,
+      "tokensIn": 10823795,
+      "tokensOut": 1350834,
       "errors": 3,
-      "failovers": 883
+      "failovers": 1079
     },
     "kenan": {
       "requests": 18,
@@ -313,9 +320,9 @@
       "failovers": 30
     },
     "developer": {
-      "requests": 137,
-      "tokensIn": 3970810,
-      "tokensOut": 126985,
+      "requests": 139,
+      "tokensIn": 4046806,
+      "tokensOut": 130414,
       "errors": 22,
       "failovers": 669
     },
@@ -327,12 +334,12 @@
       "failovers": 2795
     },
     "Gemini (fon)": {
-      "requests": 173,
-      "tokensIn": 1187644,
-      "tokensOut": 426649,
+      "requests": 256,
+      "tokensIn": 1919169,
+      "tokensOut": 633935,
       "errors": 0,
-      "failovers": 750
+      "failovers": 1153
     }
   },
-  "updatedAt": 1798024626135
+  "updatedAt": 1798119100781
 }

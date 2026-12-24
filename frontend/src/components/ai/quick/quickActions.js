@@ -285,6 +285,11 @@ export function matchAction(text, env = {}) {
   if ((!V.size || [...V].every(k => k === 'restore')) && toks.some(t => !t.num && !t.quoted && openWords().some(w => w.length > 1 && (t.w === w || (w.length > 3 && wordIs(t.w, w)))))) V.add('open');
   if (!V.size && !toks.some(t => t.roles.some(r => r.cat.startsWith('status:') || r.cat === 'order')) && !has('noun', 'text') && !(view0 === 'hesabat' && toks.some(t => /^(statusuz|temizle)/.test(t.w)))) return null;
 
+  // 2.2.26: a question ("... dublikat varmı? Arxivdə olanları nəzərə alma") or a "don't" never runs a
+  // change: Gemini answers it. ("Arxivdə" read as "arxivə" made it offer to archive a diagram.)
+  if ((V.has('create') || V.has('delete') || V.has('rename') || V.has('move') || V.has('archive') || V.has('merge')) &&
+      (QUESTION.test(` ${clean(text)} `) || DONT.test(` ${clean(text)} `))) return null;
+
   // log out (anywhere a page runs actions)
   if (V.has('logout') && toks.every(t => role(t, 'verb', 'logout') || isFiller(t.w) || role(t, 'helper'))) {
     if (!['list', 'diagram', 'hesabat'].includes(view)) return null;
@@ -640,7 +645,13 @@ function collectionIntent(toks, L, M, V, has, text, env) {
   return null;
 }
 
+// 2.2.26: questions and "don't / without" (folded text: ı->i, ə->e ...)
+const QUESTION = /\?| (var|yox)(mi|mu|dir|dur)? ?m[iu] | (nedir|nedi|hansi|hansilar|hansinda|nece|necedir|niye|neche|harada|neler|kimdir|ne qeder) | m[iu] /;
+const DONT = / (alma|almayin|nezere alma|etme|etmeyin|silme|silmeyin|toxunma|deyisme|not|dont|don t|without|olmadan|lazim deyil) /;
+
 /* ---------- the open diagram ---------- */
+// 2.2.18: "not / don't / without / istifadə etmə / olmadan / -sız" in the message: not a quick command
+const NEGATED = / (not|dont|don t|without|no|never|etme|etmeyin|istifade etme|olmadan|siz|suz|lazim deyil|yox) /;
 function diagramIntent(toks, L, ctx, V, has, text) {
   const d = ctx?.diagram;
   if (!d) return null;
@@ -660,9 +671,12 @@ function diagramIntent(toks, L, ctx, V, has, text) {
     return has('noun', 'edge') ? now([{ type: 'tidy_edges' }], 'Oxlar səliqəyə salınır.') : now([{ type: 'relayout' }], 'Diaqram səliqəyə salınır.');
   }
   // arrows: "1-dən 2-yə ox çək", "3 ilə 5-i bağla", "1 ilə 2 arasındakı oxu sil"
+  // 2.2.18: exactly two step numbers that are on this diagram; anything else ("5/6 panel, 30 addımlı diaqram
+  // qur, ox istifadə etmə") is a request for Gemini, not a quick arrow command
   if (nums.length >= 2 && (V.has('connect') || has('noun', 'edge') || V.has('merge'))) {
+    if (nums.length !== 2 || NEGATED.test(` ${clean(text)} `)) return null;
     const [a, b] = nums;
-    if (!node(a.no) || !node(b.no)) return info(`Addım tapılmadı: ${!node(a.no) ? a.no : b.no}.`);
+    if (!node(a.no) || !node(b.no)) return null;
     if (V.has('delete')) return confirmIt([{ type: 'delete_edge', from: node(a.no).id, to: node(b.no).id }], `${a.no} → ${b.no} oxu silinsin?`);
     // "2-yə 1-dən": the ablative one is where it starts
     const from = b.t.case === 'abl' && a.t.case !== 'abl' ? b : a, to = from === a ? b : a;
@@ -712,7 +726,7 @@ function diagramIntent(toks, L, ctx, V, has, text) {
   // delete steps: "3-cü addımı sil", "3 və 5-i sil"
   if (nums.length && V.has('delete') && !has('noun', 'edge')) {
     const ns = nums.map(n => node(n.no)).filter(Boolean);
-    if (!ns.length) return info(`Addım tapılmadı: ${nums.map(n => n.no).join(', ')}.`);
+    if (!ns.length) return null;   // 2.2.18: no such step: Gemini answers (it may be a different request)
     return confirmIt(ns.map(n => ({ type: 'delete_node', nodeId: n.id })), `${ns.map(n => `${n.id} "${String(n.text || '').slice(0, 40)}"`).join(', ')} silinsin?`);
   }
   // the diagram's own name: "adını Mal qəbulu et"

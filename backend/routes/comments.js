@@ -7,7 +7,7 @@
 import { Router } from 'express';
 import { getFile, putFile } from '../services/store.js';
 import { broadcastAll } from './presence.js';
-import { readAccounts, DEV_USERNAME } from '../services/accounts.js';
+import { readAccounts, DEV_USERNAME, cleanName } from '../services/accounts.js';
 import { BUILTIN_USERS } from './auth.js';
 
 const router = Router();
@@ -108,7 +108,9 @@ router.get('/', async (req, res, next) => {
   try {
     const pages = String(req.query.page || '').split(',').filter(Boolean).slice(0, 4);
     const all = await readAll();
-    res.json({ threads: all.filter(t => pages.includes(t.page) && sees(req.user, t)) });
+    // 2.2.16: names saved with a stray dot above "i" are shown clean
+    const clean = t => ({ ...t, name: cleanName(t.name), replies: (t.replies || []).map(r => ({ ...r, name: cleanName(r.name) })) });
+    res.json({ threads: all.filter(t => pages.includes(t.page) && sees(req.user, t)).map(clean) });
   } catch (e) { next(e); }
 });
 

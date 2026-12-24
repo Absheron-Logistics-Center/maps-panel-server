@@ -1,6 +1,7 @@
 import { useState, useEffect, useRef, useCallback } from 'react';
 import { Archive, Trash2, X, FileSpreadsheet, MessageCirclePlus } from 'lucide-react';
 import './marquee.css';
+import './selectBox/selectBox.css';   // 2.2.32: square corners
 
 /*
   Desktop-style selection for the Home pages (all sections).

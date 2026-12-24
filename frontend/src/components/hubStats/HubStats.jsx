@@ -1,7 +1,8 @@
 // HubStats.jsx: the (i) at the bottom left of the four section pages (admins and the developer;
 // HubBar does not show it to İstifadəçi / viewer logins). Hovering it shows the
 // numbers of the section you are in (only that one, not all four): folders, sub-folders,
-// items, each status and the archive. Plain text in SF Mono, labels lined up at the colon.
+// items, each status and the archive. 2.2.12: shown as a box in the side panel's style (design A2):
+// a head, four number tiles and the statuses as the list's status badges.
 // Not on the hesabat pages. Read when first hovered, then kept for a minute.
 import { useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
@@ -42,28 +43,23 @@ export async function loadSections(list) {
   return out;
 }
 
-function sectionLines(s, r, t) {
+// 2.2.12: the numbers of one section, for the box (design A2): four tiles and the statuses
+function sectionData(s, r, t) {
   const groups = Array.isArray(r?.groups) ? r.groups : [];
   const items = (Array.isArray(s.list(r)) ? s.list(r) : []).filter(x => !x?.archived);
   const top = groups.filter(g => g.parentId == null || g.parentId === 0).length;
-  const lines = [
-    ['Qrup sayı', top],
-    ['Alt qrup sayı', groups.length - top],
-    [s.items, items.length]
+  const tiles = [
+    [s.items, items.length],
+    ['Qrup', top],
+    ['Alt qrup', groups.length - top],
+    ['Arxivdə', Array.isArray(r?.archived) ? r.archived.length : 0, 'muted']
   ];
-  for (const k of s.order) {
+  const statuses = s.order.map(k => {
     const m = s.meta[k];
-    lines.push([t(m.id, m.default), items.filter(x => x.status === k).length]);
-  }
-  lines.push(['Statussuz', items.filter(x => !x.status || !s.meta[x.status]).length]);
-  lines.push(['Arxivdə', Array.isArray(r?.archived) ? r.archived.length : 0]);
-  return lines;
-}
-
-// SF Mono has no "ə": each one gets a box exactly one character wide, so the columns stay straight
-function Mono({ text }) {
-  const parts = String(text).split(/([əƏ])/);
-  return parts.map((p, i) => (/^[əƏ]$/.test(p) ? <span key={i} className="hs-ch">{p}</span> : p));
+    return { label: t(m.id, m.default), cls: m.cls, n: items.filter(x => x.status === k).length };
+  });
+  statuses.push({ label: 'Statussuz', cls: 'none', n: items.filter(x => !x.status || !s.meta[x.status]).length });
+  return { tiles, statuses };
 }
 
 export default function HubStats({ current }) {
@@ -82,20 +78,30 @@ export default function HubStats({ current }) {
   }
 
   const order = shownSections(current);
-  const blocks = data ? order.filter(s => data[s.kind]).map(s => ({ title: t(s.titleKey, s.title), lines: sectionLines(s, data[s.kind], t) })) : [];
-  const width = Math.max(0, ...blocks.flatMap(b => b.lines.map(([l]) => String(l).length)));
+  const blocks = data ? order.filter(s => data[s.kind]).map(s => ({ title: t(s.titleKey, s.title), ...sectionData(s, data[s.kind], t) })) : [];
 
   return createPortal(
     <div className="hub-stats">
       {open && (
-        <div className="hs-text" role="tooltip">
-          {!blocks.length && <div className="hs-line"><MpLoader size={13} label="Yüklənir…" /></div>}
+        <div className="hs-box" role="tooltip">
+          {!blocks.length && <div className="hs-wait"><MpLoader size={13} label="Yüklənir…" /></div>}
           {blocks.map((b, bi) => (
             <div key={bi} className="hs-block">
-              <div className="hs-title"><Mono text={`${b.title}:`} /></div>
-              {b.lines.map(([label, value], i) => (
-                <div key={i} className="hs-line"><Mono text={`${String(label).padStart(width, ' ')}: ${value}`} /></div>
-              ))}
+              <div className="hs-head">{b.title}<span>Statistika</span></div>
+              <div className="hs-sec">
+                <div className="hs-k">Ümumi</div>
+                <div className="hs-tiles">
+                  {b.tiles.map(([label, n, tone]) => (
+                    <div key={label} className="hs-tile"><div className={`hs-n ${tone || ''}`}>{n}</div><div className="hs-l">{label}</div></div>
+                  ))}
+                </div>
+              </div>
+              <div className="hs-sec">
+                <div className="hs-k">Status</div>
+                {b.statuses.map(x => (
+                  <div key={x.label} className="hs-row"><span className={`hs-badge st-${x.cls}`}>{x.label}</span><span className="hs-c">{x.n}</span></div>
+                ))}
+              </div>
             </div>
           ))}
         </div>

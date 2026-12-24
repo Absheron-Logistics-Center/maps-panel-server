@@ -33,13 +33,13 @@
       "id": "lane-1790926590840",
       "label": "ALM Hüquq departament",
       "y": 680,
-      "h": 160
+      "h": 170
     },
     {
       "id": "lane-1790926614049",
       "label": "RFQ və Əməliyyat Komandası",
-      "y": 840,
-      "h": 200
+      "y": 850,
+      "h": 180
     }
   ],
   "nodes": [
@@ -95,8 +95,8 @@
       "id": 4,
       "type": "rect",
       "style": "stroke",
-      "x": 460,
-      "y": 420,
+      "x": 450,
+      "y": 400,
       "laneId": "lane-1790926518848",
       "w": 200,
       "h": 70,
@@ -131,7 +131,7 @@
       "y": 730,
       "laneId": "lane-1790926590840",
       "w": 200,
-      "h": 80,
+      "h": 100,
       "text": "İmzalanmış müqavilənin Opera  proqramına əlavə edilməsi",
       "info": {
         "general": [
@@ -144,7 +144,7 @@
       "type": "rect",
       "style": "stroke",
       "x": 810,
-      "y": 900,
+      "y": 890,
       "laneId": "lane-1790926614049",
       "w": 200,
       "h": 120,
@@ -192,7 +192,7 @@
       "type": "pill",
       "style": "stroke",
       "x": 1615,
-      "y": 910,
+      "y": 900,
       "laneId": "lane-1790926614049",
       "w": 210,
       "h": 100,

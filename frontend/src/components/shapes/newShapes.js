@@ -29,13 +29,40 @@ export const NEW_SHAPES = {
   // 2.2.2: "roundright" is Visio's Stored data (Saxlanılan məlumat): a half round on the left like
   // Gecikmə's round end, hollow on the right. Its outline depends on the box size: storedDataD().
   roundright: [{ kind: 'fill', fn: 'storedData' }],
+  // 2.2.9: Visio workflow shapes (corners rounded like the others by roundedPathD)
+  card: [{ kind: 'fill', d: 'M20,2 H98 V98 H2 V24 Z' }],
+  papertape: [{ kind: 'fill', d: 'M2,12 C30,-4 70,28 98,10 V88 C70,104 30,72 2,90 Z' }],
+  directdata: [
+    { kind: 'fill', d: 'M12,2 H88 C93.5,2 98,23.5 98,50 C98,76.5 93.5,98 88,98 H12 C6.5,98 2,76.5 2,50 C2,23.5 6.5,2 12,2 Z' },
+    { kind: 'line', d: 'M88,2 C82.5,2 78,23.5 78,50 C78,76.5 82.5,98 88,98', dashWith: true }   // the rim is outline: dashed with Kəsik
+  ],
+  processes: [
+    { kind: 'back', d: 'M14,2 H98 V82 H14 Z' },
+    { kind: 'back', d: 'M8,9 H92 V90 H8 Z' },
+    { kind: 'fill', d: 'M2,16 H86 V98 H2 Z' }
+  ],
+  msgto: [{ kind: 'fill', d: 'M22,2 H98 V98 H22 L2,50 Z' }],
+  msgfrom: [{ kind: 'fill', d: 'M2,2 H98 V98 H2 L18,50 Z' }],
   storage: [
     { kind: 'fill', d: 'M2,2 H98 V98 H2 Z' },
-    { kind: 'line', d: 'M15,2 V98 M2,20 H98' }
+    { kind: 'line', fn: 'storageLines', dashWith: true }   // 2.2.8: the side line 12.8 px in, like Alt Proses's (layerD)
   ]
 };
 
 export const NEW_SHAPE_KEYS = Object.keys(NEW_SHAPES);
+
+/** 2.2.9: room kept free inside the new shapes, in px from the box size (editor and print alike) */
+export function shapePadding(shape, w = 200, h = 80) {
+  const r = Math.round;
+  switch (shape) {
+    case 'papertape': return { paddingTop: r(h * 0.12) + 4, paddingBottom: r(h * 0.12) + 4 };
+    case 'directdata': return { paddingLeft: r(w * 0.1) + 6, paddingRight: r(w * 0.2) + 10 };
+    case 'processes': return { paddingTop: r(h * 0.16) + 4, paddingBottom: 6, paddingLeft: 12, paddingRight: r(w * 0.14) + 10 };
+    case 'msgto': return { paddingLeft: r(w * 0.22) + 4 };
+    case 'msgfrom': return { paddingLeft: r(w * 0.18) + 8 };
+    default: return null;
+  }
+}
 
 // Where an arrow touches the shape (0..100 outline), like SHAPE_POLY in DiagramCanvas.
 const ring = (n) => Array.from({ length: n }, (_, i) => {
@@ -48,6 +75,17 @@ export const NEW_SHAPE_POLY = {
   display: [[20, 2], [80, 2], [94, 22], [98, 50], [94, 78], [80, 98], [20, 98], [2, 50]],
   looplimit: [[18, 2], [82, 2], [98, 22], [98, 98], [2, 98], [2, 22]],
   extract: [[50, 3], [97, 95], [3, 95]],
+  // 2.2.8: these are drawn 2% in from the box: arrows stop on the drawn edge, not 4 px before it
+  storage: [[2, 2], [98, 2], [98, 98], [2, 98]],
+  database: [[2, 14], [8, 6], [22, 1.5], [50, 0.2], [78, 1.5], [92, 6], [98, 14], [98, 86], [92, 94], [78, 98.5], [50, 99.8], [22, 98.5], [8, 94], [2, 86]],
+  annotation: [[5, 3], [100, 3], [100, 97], [5, 97]],
+  // 2.2.9
+  card: [[20, 2], [98, 2], [98, 98], [2, 98], [2, 24]],
+  papertape: [[2.0, 12.0], [13.0, 8.1], [24.9, 7.5], [37.3, 9.1], [50.0, 11.8], [62.7, 14.3], [75.1, 15.7], [87.0, 14.6], [98.0, 10.0], [98.0, 88.0], [87.0, 91.9], [75.1, 92.5], [62.7, 90.9], [50.0, 88.2], [37.3, 85.7], [24.9, 84.3], [13.0, 85.4], [2.0, 90.0]],
+  directdata: [[88.0, 2.0], [91.8, 5.7], [95.1, 16.1], [97.2, 31.6], [98.0, 50.0], [97.2, 68.4], [95.1, 83.9], [91.8, 94.3], [88.0, 98.0], [12.0, 98.0], [8.2, 94.3], [4.9, 83.9], [2.8, 68.4], [2.0, 50.0], [2.8, 31.6], [4.9, 16.1], [8.2, 5.7], [12.0, 2.0]],
+  processes: [[2, 16], [8, 16], [8, 9], [14, 9], [14, 2], [98, 2], [98, 82], [92, 82], [92, 90], [86, 90], [86, 98], [2, 98]],
+  msgto: [[22, 2], [98, 2], [98, 98], [22, 98], [2, 50]],
+  msgfrom: [[2, 2], [98, 2], [98, 98], [2, 98], [18, 50]],
   // the whole stack (front sheet plus the two behind it), so arrows stop on the outermost edge
   documents: [[0, 14], [7, 14], [7, 7], [14, 7], [14, 0], [100, 0], [100, 70], [93, 70], [93, 77], [86, 77], [86, 86], [0, 88]]
 };
@@ -76,6 +114,11 @@ export function storedDataPoly(w, h) {
 }
 /** A layer's outline in the 0..100 box (most are fixed; Stored data follows the box size). */
 export function layerD(l, w, h) {
+  if (l.fn === 'storageLines') {
+    // the same distance from the drawn edge (2% in) as Alt Proses's lines from its edge
+    const x = +(2 + 14 / Math.max(1, w) * 100).toFixed(2);
+    return `M${x},2 V98 M2,20 H98`;
+  }
   return l.fn === 'storedData' ? storedDataD(w, h) : l.d;
 }
 
@@ -109,12 +152,12 @@ export function newShapeMarkup(shape, c, x, y, w, h, solid) {
     // 2.2: outlines get rounded corners like the editor (roundedShape.js); the guide lines stay straight
     const at = `transform="translate(${+x.toFixed(2)},${+y.toFixed(2)})" d="${roundedPathD(ld, w, h)}"`;
     if (l.kind === 'line') {
-      return `<path d="${d}" fill="none" stroke="${solid ? 'rgba(255,255,255,0.85)' : c.stroke}" stroke-width="${solid ? 1.6 : 2}" />`;
+      return `<path d="${d}" fill="none" stroke="${solid ? 'rgba(255,255,255,0.85)' : c.stroke}" stroke-width="${solid ? 1.6 : 2}"${l.dashWith ? dash : ''} />`;
     }
     if (l.kind === 'bracket') {
       return `<path ${at} fill="none" stroke="${solid ? c.fill : c.stroke}" stroke-width="2.5" stroke-linejoin="round"${dash} />`;
     }
-    const edge = solid && (l.kind === 'back' || l.kind === 'rim' || (shape === 'documents' && l.kind === 'fill'))   // 2.2.3: front sheet of the stack too
+    const edge = solid && (l.kind === 'back' || l.kind === 'rim' || ((shape === 'documents' || shape === 'processes') && l.kind === 'fill'))   // 2.2.3: front sheet of the stack too
       ? ` stroke="#ffffff" stroke-width="1.6"`
       : ` stroke="${c.stroke}" stroke-width="${c.strokeWidth}"${dash}`;
     return `<path ${at} fill="${c.fill}"${edge} stroke-linejoin="round" />`;
@@ -122,13 +165,14 @@ export function newShapeMarkup(shape, c, x, y, w, h, solid) {
 }
 
 // The side panel's shape tiles (design "Yan panel: təklif"): flat drawings in a 64 x 40 box.
-// d2 is drawn first (behind), d over it; line = an outline in every style.
+// d2 is drawn first (behind), d over it; line = an outline in every style; rim = a line over the shape.
 export const SHAPE_TILES = {
   pill: { d: 'M14 8h36a12 12 0 0 1 0 24H14a12 12 0 0 1 0-24z' },
   rect: { d: 'M9 8h46a3 3 0 0 1 3 3v18a3 3 0 0 1-3 3H9a3 3 0 0 1-3-3V11a3 3 0 0 1 3-3z' },
   diamond: { d: 'M32 3l22 17-22 17-22-17z' },
   parallelogram: { d: 'M17 8h43l-13 24H4z' },
-  subprocess: { d: 'M6 8h52v24H6z M13 8v24 M51 8v24' },
+  // 2.2.8: rounded like the box on the diagram; the side lines run top to bottom, as close to the edge as Daxili yaddaş's
+  subprocess: { d: 'M9 8h46a3 3 0 0 1 3 3v18a3 3 0 0 1-3 3H9a3 3 0 0 1-3-3V11a3 3 0 0 1 3-3z M11 8v24 M53 8v24' },
   manualinput: { d: 'M6 15l52-7v24H6z' },
   document: { d: 'M6 8h52v20c-14 8-30-6-52 3z' },
   preparation: { d: 'M17 8h30l12 12-12 12H17L5 20z' },
@@ -143,6 +187,13 @@ export const SHAPE_TILES = {
   looplimit: { d: 'M15 7h34l8 8v18H7V15z' },
   annotation: { d: 'M20 6H11v28h9 M27 14h26 M27 20h21 M27 26h23', line: true },
   extract: { d: 'M32 5l21 30H11z' },
-  storage: { d: 'M8 6h48v28H8z M17 6v28 M8 14h48' },
-  roundright: { d: 'M18 8h39c-3.5 6-3.5 18 0 24H18a12 12 0 0 1 0-24z' }
+  storage: { d: 'M11 6h42a3 3 0 0 1 3 3v22a3 3 0 0 1-3 3H11a3 3 0 0 1-3-3V9a3 3 0 0 1 3-3z M13 6v28 M8 13h48' },
+  roundright: { d: 'M18 8h39c-3.5 6-3.5 18 0 24H18a12 12 0 0 1 0-24z' },
+  // 2.2.9
+  card: { d: 'M17 8h38a3 3 0 0 1 3 3v18a3 3 0 0 1-3 3H9a3 3 0 0 1-3-3V18z' },
+  papertape: { d: 'M7 10.9C21.6 7 42.4 14.7 57 10.4V29.1C42.4 33 21.6 25.3 7 29.6Z' },   // the diagram's wave, scaled
+  directdata: { d: 'M14 8h36c5 0 8 5 8 12s-3 12-8 12H14c-5 0-8-5-8-12S9 8 14 8z', rim: 'M50 8c-5 0-8 5-8 12s3 12 8 12' },   // rim: a line only
+  processes: { d2: 'M15 3h43v19H15z M11 7h43v19H11z', d: 'M7 11h43v19H7z' },
+  msgto: { d: 'M18 8h40v24H18L6 20z' },
+  msgfrom: { d: 'M6 8h52v24H6l9-12z' }
 };

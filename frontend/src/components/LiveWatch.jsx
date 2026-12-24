@@ -11,6 +11,7 @@ import { X, MonitorPlay, UserX } from 'lucide-react';
 import Loader2 from './loader/MpLoader.jsx';
 import { getToken } from '../api/client.js';
 import 'rrweb/dist/style.css';
+import './liveWatch/liveWatch.css';
 
 const API_URL = import.meta.env.VITE_API_URL || '';
 const META = 4, FULL = 2;
@@ -70,15 +71,30 @@ export default function LiveWatch({ target, myCid, onClose }) {
         showWarning: false,
         showDebug: false,
         triggerFocus: false,
-        UNSAFE_replayCanvas: false,
+        UNSAFE_replayCanvas: true,   // 2.3.1: the rulers (and other canvases) are drawn here too
         // their own live layer (other people's cursors) is left out of the recording:
         // its empty stand-in must not cover the page
         insertStyleRules: [
           '.pr-layer, .pr-watched, .lw-backdrop, .pr-pin, .pr-asks { display: none !important; }',
-          // a replay can hold CSS animations at their first frame (often invisible): show end states
-          '*, *::before, *::after { animation: none !important; transition: none !important; }'
+          // 2.3.1: the corner engine registers these two in JS as NOT inherited (g2Engine.js). Without the
+          // same rule here they leaked into every child in the replay and made buttons, chips and samples
+          // transparent ("missing buttons").
+          "@property --g2-bg { syntax: '*'; inherits: false; }",
+          "@property --g2-bgp { syntax: '*'; inherits: false; }"
+          // 2.3.1: animations and transitions are no longer switched off: panels slide, menus fade, as on their screen
         ]
       });
+      // the same registration in the replay window (insertStyleRules covers rebuilt pages; this covers browsers
+      // that skip @property inside a sandboxed frame)
+      const reg = () => {
+        try {
+          const w = replayer.iframe?.contentWindow;
+          if (!w?.CSS?.registerProperty) return;
+          for (const name of ['--g2-bg', '--g2-bgp']) { try { w.CSS.registerProperty({ name, syntax: '*', inherits: false }); } catch { /* already */ } }
+        } catch { /* ignore */ }
+      };
+      reg();
+      replayer.on('fullsnapshot-rebuilded', reg);
       if (import.meta.env.DEV || window.__lwDebug) window.__lwReplayer = replayer;
       replayer.on('resize', (d) => setSize({ w: d.width, h: d.height }));
       replayer.startLive(events[0].timestamp - 60);   // as little delay as possible

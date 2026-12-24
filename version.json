@@ -1,10 +1,10 @@
 {
-  "version": "2.2.4",
-  "date": "2026-12-23",
+  "version": "2.3.1",
+  "date": "2026-12-24",
   "title": null,
   "notes": [
-    "Forma sürükləmə: yalnız forma (dizayn A)"
+    "Live view fixes; drawing layer under the tab panel"
   ],
-  "installedAt": "2026-12-23T11:44:13.838Z",
+  "installedAt": "2026-12-24T13:35:32.079Z",
   "installedBy": "Developer"
 }

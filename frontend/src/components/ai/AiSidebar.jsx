@@ -18,7 +18,7 @@
 
 import { useState, useEffect, useRef, useCallback, useMemo } from 'react';
 import feel from '../../feel/feel.js';
-import { ArrowUp, Square, Paperclip, Camera, Brain, ChevronDown, Check, Copy, RotateCcw, History, SquarePen, Maximize2, Minimize2, FileText, FileSpreadsheet, X, Gauge, Trash2, AlertCircle, ChevronRight, Pencil, Search, RefreshCw, Eye, ListTree, Zap, ImagePlus, Cpu, ScanEye, GraduationCap, BookOpen, Plus, Stethoscope, PanelRight, AppWindow, ArrowDownToLine, ExternalLink, Mic, AudioLines, MessageSquare, FileInput, Route, Combine, FolderInput, Circle } from 'lucide-react';
+import { ArrowUp, Square, Paperclip, Camera, Brain, ChevronDown, Check, Copy, RotateCcw, History, SquarePen, Maximize2, Minimize2, FileText, FileSpreadsheet, X, Gauge, Trash2, AlertCircle, ChevronRight, Pencil, Search, RefreshCw, Eye, ListTree, Zap, ImagePlus, Cpu, ScanEye, GraduationCap, BookOpen, Plus, Stethoscope, PanelRight, AppWindow, ArrowDownToLine, ExternalLink, AudioLines, MessageSquare, FileInput, Route, Combine, FolderInput, Circle } from 'lucide-react';
 // 1.9.36: the app's own loader in place of the spinning circle
 import Loader2 from '../loader/MpLoader.jsx';
 import { aiApi, peekReply } from '../../api/aiClient.js';
@@ -1733,12 +1733,15 @@ export default function AiSidebar({ open, onClose, context, runActions, suggesti
                   )}
                 </div>}
               </div>
-              {shown('voice') && <button className={`aip-voice ${voice ? 'on' : ''}`} onClick={() => setVoice(v => (v ? false : 'panel'))} aria-pressed={!!voice}
-                title={voice ? 'Səsli söhbəti bitir' : 'Səsli söhbət: danışın, Gemini səslə cavab versin'}>
-                {voice ? <AudioLines size={16} /> : <Mic size={16} />}
-              </button>}
+              {/* 2.2.20 (design A): one round button. Empty box: the audio button (starts / ends the voice chat);
+                  as soon as there is text or a file: send. The mic beside the model is gone. */}
               {busy && !pending ? (
                 <button className="aip-send stop" onClick={stop} title="Dayandır (Esc)"><Square size={13} fill="currentColor" /></button>
+              ) : shown('voice') && !input.trim() && !draft.length ? (
+                <button className={`aip-send audio ${voice ? 'on' : ''}`} data-sound="off" onClick={() => setVoice(v => (v ? false : 'panel'))} aria-pressed={!!voice}
+                  title={voice ? 'Səsli söhbəti bitir' : 'Səsli söhbət: danışın, Gemini səslə cavab versin'}>
+                  <AudioLines size={17} />
+                </button>
               ) : (
                 <button className="aip-send" data-sound="off" onClick={() => send()} title="Göndər (Enter)"
                   disabled={busy || (!input.trim() && !draft.length) || draft.some(a => a.kind === 'loading')}>

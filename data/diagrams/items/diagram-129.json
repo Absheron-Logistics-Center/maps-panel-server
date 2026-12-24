@@ -9,19 +9,22 @@
       "id": "lane-1794662838245-0",
       "label": "İstifadəçilər \\ Əməkdaşlar",
       "y": 20,
-      "h": 160
+      "h": 150,
+      "minH": 60
     },
     {
       "id": "lane-1794662838245-1",
       "label": "Help desk üzrə əməkdaşlar",
-      "y": 180,
-      "h": 400
+      "y": 170,
+      "h": 450,
+      "minH": 60
     },
     {
       "id": "lane-1794662838245-2",
       "label": "İT struktur rəhbəri \\ Şöbə müdiri",
-      "y": 580,
-      "h": 290
+      "y": 620,
+      "h": 190,
+      "minH": 60
     }
   ],
   "nodes": [
@@ -46,7 +49,7 @@
       "type": "rect",
       "style": "solid",
       "x": 110,
-      "y": 200,
+      "y": 193,
       "laneId": "lane-1794662838245-1",
       "w": 260,
       "h": 90,
@@ -62,7 +65,7 @@
       "type": "rect",
       "style": "solid",
       "x": 110,
-      "y": 345,
+      "y": 335,
       "laneId": "lane-1794662838245-1",
       "w": 260,
       "h": 80,
@@ -77,11 +80,11 @@
       "id": 4,
       "type": "diamond",
       "style": "solid",
-      "x": 470,
-      "y": 300,
+      "x": 480,
+      "y": 270,
       "laneId": "lane-1794662838245-1",
-      "w": 250,
-      "h": 170,
+      "w": 200,
+      "h": 200,
       "text": "Sorğu ümumi sistem üçün riskli əhəmiyyət kəsb edirmi?",
       "info": {
         "general": [
@@ -93,8 +96,8 @@
       "id": "4.1",
       "type": "pill",
       "style": "stroke",
-      "x": 710,
-      "y": 740,
+      "x": 720,
+      "y": 675,
       "laneId": "lane-1794662838245-2",
       "w": 250,
       "h": 90,
@@ -110,7 +113,7 @@
       "type": "rect",
       "style": "solid",
       "x": 780,
-      "y": 490,
+      "y": 450,
       "laneId": "lane-1794662838245-1",
       "w": 240,
       "h": 70,
@@ -125,8 +128,8 @@
       "id": 6,
       "type": "diamond",
       "style": "solid",
-      "x": 1120,
-      "y": 310,
+      "x": 1135,
+      "y": 380,
       "laneId": "lane-1794662838245-1",
       "w": 220,
       "h": 220,
@@ -141,8 +144,8 @@
       "id": 7,
       "type": "rect",
       "style": "solid",
-      "x": 1430,
-      "y": 370,
+      "x": 1470,
+      "y": 440,
       "laneId": "lane-1794662838245-1",
       "w": 370,
       "h": 100,
@@ -157,8 +160,8 @@
       "id": 8,
       "type": "rect",
       "style": "solid",
-      "x": 1430,
-      "y": 600,
+      "x": 1470,
+      "y": 660,
       "laneId": "lane-1794662838245-2",
       "w": 360,
       "h": 120,
@@ -173,8 +176,8 @@
       "id": 9,
       "type": "pill",
       "style": "solid",
-      "x": 1860,
-      "y": 710,
+      "x": 1930,
+      "y": 650,
       "laneId": "lane-1794662838245-2",
       "w": 360,
       "h": 140,
@@ -253,7 +256,8 @@
           "y": 295
         }
       ],
-      "viaFor": "1700,615,240,70|2030,220,160,150|right|left"
+      "viaFor": "1700,615,240,70|2030,220,160,150|right|left",
+      "label": ""
     },
     {
       "from": 6,
@@ -295,7 +299,8 @@
         }
       ],
       "viaFor": "2030,220,160,150|2280,430,240,80|bottom|left",
-      "label": "Xeyr"
+      "label": "Xeyr",
+      "arrow": "end"
     },
     {
       "from": 7,
@@ -322,7 +327,7 @@
     {
       "from": 8,
       "to": 9,
-      "s": "bottom",
+      "s": "right",
       "e": "left"
     },
     {
@@ -343,5 +348,8 @@
       "s": "right",
       "e": "left"
     }
-  ]
+  ],
+  "ink": [],
+  "inkPrint": true,
+  "inkShow": true
 }

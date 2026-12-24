@@ -1,0 +1,1439 @@
+{
+  "id": 200,
+  "title": "DEBİTOR QALIQLARININ DÜZGÜNLÜYÜNÜN YOXLANILMASI",
+  "subtitle": "RNMŞ | Aylıq və rüblük yoxlama",
+  "width": 9055,
+  "height": 1550,
+  "lanes": [
+    {
+      "id": "lane-1798094889113-0",
+      "label": "RNMŞ-nin Baş mütəxəssisi",
+      "y": 20,
+      "h": 550
+    },
+    {
+      "id": "lane-1798094889113-1",
+      "label": "Maliyyə departamentinin məsul əməkdaşı",
+      "y": 570,
+      "h": 180
+    },
+    {
+      "id": "lane-1798094889113-2",
+      "label": "RNMŞ-nin müdiri",
+      "y": 750,
+      "h": 260
+    },
+    {
+      "id": "lane-1798094889113-3",
+      "label": "Maliyyə departamentinin direktoru",
+      "y": 1010,
+      "h": 160
+    },
+    {
+      "id": "lane-1798094889113-4",
+      "label": "ƏKTD-nin məsul əməkdaşı",
+      "y": 1170,
+      "h": 180
+    },
+    {
+      "id": "lane-1798094889113-5",
+      "label": "İdarə Heyətinin sədri",
+      "y": 1350,
+      "h": 180
+    }
+  ],
+  "nodes": [
+    {
+      "id": 1,
+      "type": "pill",
+      "style": "solid",
+      "x": 85,
+      "y": 90,
+      "laneId": "lane-1798094889113-0",
+      "w": 260,
+      "h": 90,
+      "text": "1C-dən hesablar planı üzrə aylıq debitor borcları və avans məlumatlarını yükləyir.",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 2,
+      "type": "rect",
+      "style": "solid",
+      "x": 95,
+      "y": 280,
+      "laneId": "lane-1798094889113-0",
+      "w": 240,
+      "h": 80,
+      "text": "Əldə etdiyi məlumatlar əsasında Excel-də aylıq yoxlama bazası hazırlayır.",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 3,
+      "type": "rect",
+      "style": "solid",
+      "x": 95,
+      "y": 445,
+      "laneId": "lane-1798094889113-0",
+      "w": 240,
+      "h": 70,
+      "text": "1C-dən aylıq debitor hesabatını yükləyir.",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 4,
+      "type": "rect",
+      "style": "solid",
+      "x": 523,
+      "y": 100,
+      "laneId": "lane-1798094889113-0",
+      "w": 240,
+      "h": 70,
+      "text": "1C-dən aylıq kassa mədaxil sənədlərini yükləyir.",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 5,
+      "type": "rect",
+      "style": "solid",
+      "x": 523,
+      "y": 285,
+      "laneId": "lane-1798094889113-0",
+      "w": 240,
+      "h": 70,
+      "text": "1C-dən aylıq bank mədaxil sənədlərini yükləyir.",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 6,
+      "type": "rect",
+      "style": "solid",
+      "x": 523,
+      "y": 445,
+      "laneId": "lane-1798094889113-0",
+      "w": 240,
+      "h": 70,
+      "text": "1C-dən 3PL üzrə aylıq satış hesabatını yükləyir.",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 7,
+      "type": "rect",
+      "style": "solid",
+      "x": 885,
+      "y": 95,
+      "laneId": "lane-1798094889113-0",
+      "w": 240,
+      "h": 80,
+      "text": "UDEPAS-dan müştərilərin debitor borcları üzrə aylıq hesabatı yükləyir.",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 8,
+      "type": "rect",
+      "style": "solid",
+      "x": 1219,
+      "y": 620,
+      "laneId": "lane-1798094889113-1",
+      "w": 240,
+      "h": 80,
+      "text": "Debitor borcları və avanslar üzrə aylıq hesabatı RNMŞ-yə təqdim edir.",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 9,
+      "type": "rect",
+      "style": "solid",
+      "x": 1581,
+      "y": 85,
+      "laneId": "lane-1798094889113-0",
+      "w": 240,
+      "h": 100,
+      "text": "1C-dəki debitor hesabatının göstəricilərini hesablar planı üzrə hazırladığı baza ilə tutuşdurur.",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 10,
+      "type": "rect",
+      "style": "solid",
+      "x": 1581,
+      "y": 270,
+      "laneId": "lane-1798094889113-0",
+      "w": 240,
+      "h": 100,
+      "text": "Ay ərzində göstərilmiş xidmətlərin məbləğini gəlir-xərc hesabatındakı məbləğlə müqayisə edir.",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 11,
+      "type": "rect",
+      "style": "solid",
+      "x": 1581,
+      "y": 430,
+      "laneId": "lane-1798094889113-0",
+      "w": 240,
+      "h": 100,
+      "text": "Cari ayın ilkin qalıqlarını əvvəlki ayın yoxlama bazasındakı yekun qalıqlarla müqayisə edir.",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 12,
+      "type": "rect",
+      "style": "solid",
+      "x": 1971,
+      "y": 75,
+      "laneId": "lane-1798094889113-0",
+      "w": 280,
+      "h": 120,
+      "text": "Hər müştərinin ayın sonuna borcunu hesablayır. UDEPAS hesabatını, 3PL üzrə dağıtım gəlirlərini və digər xidmət kateqoriyalarının qalıqlarını əsas götürür.",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 13,
+      "type": "rect",
+      "style": "solid",
+      "x": 1991,
+      "y": 280,
+      "laneId": "lane-1798094889113-0",
+      "w": 240,
+      "h": 80,
+      "text": "Hesabladığı yekun qalıqları 1C-nin debitor hesabatındakı qalıqlarla müqayisə edir.",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 14,
+      "type": "rect",
+      "style": "solid",
+      "x": 1991,
+      "y": 430,
+      "laneId": "lane-1798094889113-0",
+      "w": 240,
+      "h": 100,
+      "text": "Hesabladığı yekun qalıqları Maliyyə departamentinin aylıq debitor hesabatı ilə tutuşdurur.",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 15,
+      "type": "rect",
+      "style": "solid",
+      "x": 2401,
+      "y": 85,
+      "laneId": "lane-1798094889113-0",
+      "w": 280,
+      "h": 100,
+      "text": "UDEPAS-da terminal və 3PL xidmətləri üzrə məbləğləri 1C-nin hesablar planındakı müvafiq məbləğlərlə müqayisə edir.",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 16,
+      "type": "rect",
+      "style": "solid",
+      "x": 2421,
+      "y": 270,
+      "laneId": "lane-1798094889113-0",
+      "w": 240,
+      "h": 100,
+      "text": "Müştərilər üzrə ilkin qalıqları, xidmət məbləğlərini, kassa və bank mədaxillərini yoxlama bazasına daxil edir.",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 17,
+      "type": "rect",
+      "style": "solid",
+      "x": 2421,
+      "y": 440,
+      "laneId": "lane-1798094889113-0",
+      "w": 240,
+      "h": 80,
+      "text": "Ay ərzində müştərilər üzrə aparılmış digər əməliyyatları müəyyənləşdirir və qeydə alır.",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 18,
+      "type": "rect",
+      "style": "solid",
+      "x": 2831,
+      "y": 85,
+      "laneId": "lane-1798094889113-0",
+      "w": 240,
+      "h": 100,
+      "text": "İlkin qalıqları və aylıq əməliyyatları nəzərə alaraq hər müştərinin yekun debitor qalığını yenidən hesablayır.",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 19,
+      "type": "rect",
+      "style": "solid",
+      "x": 2831,
+      "y": 280,
+      "laneId": "lane-1798094889113-0",
+      "w": 240,
+      "h": 80,
+      "text": "Debitor borclarının və müştəri avanslarının düzgün təsnifləşdirilməsini yoxlayır.",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 20,
+      "type": "rect",
+      "style": "solid",
+      "x": 2831,
+      "y": 440,
+      "laneId": "lane-1798094889113-0",
+      "w": 240,
+      "h": 80,
+      "text": "Hesablanmış qalıqları müvafiq hesabatlarla tutuşdurur və fərqləri qeydə alır.",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 21,
+      "type": "diamond",
+      "style": "solid",
+      "x": 3193,
+      "y": 60,
+      "laneId": "lane-1798094889113-0",
+      "w": 160,
+      "h": 150,
+      "text": "Yoxlanılan ay rübün son ayıdırmı?",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 22,
+      "type": "rect",
+      "style": "solid",
+      "x": 3461,
+      "y": 85,
+      "laneId": "lane-1798094889113-0",
+      "w": 240,
+      "h": 100,
+      "text": "RNMŞ-nin bank mədaxilləri üzrə yoxlama bazasından həmin rübün məlumatlarını götürür.",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 23,
+      "type": "rect",
+      "style": "solid",
+      "x": 3461,
+      "y": 280,
+      "laneId": "lane-1798094889113-0",
+      "w": 240,
+      "h": 80,
+      "text": "1C-dən ödəniş edən müştərilərin VÖEN məlumatlarını əldə edir.",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 24,
+      "type": "rect",
+      "style": "solid",
+      "x": 3461,
+      "y": 430,
+      "laneId": "lane-1798094889113-0",
+      "w": 240,
+      "h": 100,
+      "text": "Kapital Bankın şəxsi kabinetindən rüb üzrə mədaxil əməliyyatlarının çıxarışını yükləyir.",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 25,
+      "type": "rect",
+      "style": "solid",
+      "x": 3823,
+      "y": 620,
+      "laneId": "lane-1798094889113-1",
+      "w": 240,
+      "h": 80,
+      "text": "ABB və Ziraat Bank üzrə rüblük hesab çıxarışlarını RNMŞ-yə təqdim edir.",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 26,
+      "type": "rect",
+      "style": "solid",
+      "x": 4185,
+      "y": 85,
+      "laneId": "lane-1798094889113-0",
+      "w": 240,
+      "h": 100,
+      "text": "E-taxes.gov.az portalından ƏDV depozit hesabı üzrə rüblük mədaxil çıxarışını yükləyir.",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 27,
+      "type": "rect",
+      "style": "solid",
+      "x": 4185,
+      "y": 270,
+      "laneId": "lane-1798094889113-0",
+      "w": 240,
+      "h": 100,
+      "text": "Bank və ƏDV hesablarına daxil olmuş ödənişləri VÖEN və məbləğ üzrə 1C məlumatları ilə müqayisə edir.",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 28,
+      "type": "rect",
+      "style": "solid",
+      "x": 4185,
+      "y": 430,
+      "laneId": "lane-1798094889113-0",
+      "w": 240,
+      "h": 100,
+      "text": "Yanlış müştəriyə aid edilmiş, təkrar qeydə alınmış və ya uçota alınmamış mədaxilləri müəyyənləşdirir.",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 29,
+      "type": "rect",
+      "style": "solid",
+      "x": 4547,
+      "y": 85,
+      "laneId": "lane-1798094889113-0",
+      "w": 240,
+      "h": 100,
+      "text": "Yoxlama zamanı yaranmış sualları və aşkarlanmış uyğunsuzluqları ümumiləşdirir.",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 30,
+      "type": "rect",
+      "style": "solid",
+      "x": 4867,
+      "y": 95,
+      "laneId": "lane-1798094889113-0",
+      "w": 240,
+      "h": 80,
+      "text": "İlkin yoxlama hesabatını RNMŞ-nin müdirinə təqdim edir.",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 31,
+      "type": "diamond",
+      "style": "solid",
+      "x": 5201,
+      "y": 790,
+      "laneId": "lane-1798094889113-2",
+      "w": 160,
+      "h": 180,
+      "text": "Uyğunsuzluq və ya dəqiqləşdirilməli məsələ aşkarlanıbmı?",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 32,
+      "type": "rect",
+      "style": "solid",
+      "x": 5441,
+      "y": 830,
+      "laneId": "lane-1798094889113-2",
+      "w": 240,
+      "h": 100,
+      "text": "Aşkarlanmış məsələləri araşdırmaq üçün Maliyyə departamentinin direktoruna göndərir.",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 33,
+      "type": "rect",
+      "style": "solid",
+      "x": 5775,
+      "y": 1050,
+      "laneId": "lane-1798094889113-3",
+      "w": 240,
+      "h": 80,
+      "text": "Uyğunsuzluqların araşdırılmasını məsul əməkdaşa tapşırır.",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 34,
+      "type": "rect",
+      "style": "solid",
+      "x": 6109,
+      "y": 620,
+      "laneId": "lane-1798094889113-1",
+      "w": 240,
+      "h": 80,
+      "text": "Debitor qalıqları və mədaxillər üzrə fərqlərin səbəblərini araşdırır.",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 35,
+      "type": "rect",
+      "style": "solid",
+      "x": 6443,
+      "y": 1210,
+      "laneId": "lane-1798094889113-4",
+      "w": 240,
+      "h": 100,
+      "text": "Zərurət olduqda xidmət və satış məlumatlarındakı fərqləri araşdırır. Nəticəni Maliyyə departamentinə bildirir.",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 36,
+      "type": "rect",
+      "style": "solid",
+      "x": 6777,
+      "y": 610,
+      "laneId": "lane-1798094889113-1",
+      "w": 240,
+      "h": 100,
+      "text": "Əsaslandırılmış düzəlişləri aparır və araşdırmanın nəticələrini RNMŞ-yə təqdim edir.",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 37,
+      "type": "rect",
+      "style": "solid",
+      "x": 7111,
+      "y": 95,
+      "laneId": "lane-1798094889113-0",
+      "w": 240,
+      "h": 80,
+      "text": "Təqdim edilmiş izahatları və aparılmış düzəlişləri təkrar yoxlayır.",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 38,
+      "type": "diamond",
+      "style": "solid",
+      "x": 7431,
+      "y": 60,
+      "laneId": "lane-1798094889113-0",
+      "w": 160,
+      "h": 150,
+      "text": "Aşkarlanmış uyğunsuzluqlar tam aradan qaldırılıbmı?",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 39,
+      "type": "rect",
+      "style": "solid",
+      "x": 7685,
+      "y": 270,
+      "laneId": "lane-1798094889113-0",
+      "w": 240,
+      "h": 100,
+      "text": "Həll edilməmiş uyğunsuzluqları, məbləğləri, səbəbləri və məsul tərəfləri qeydə alır.",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 40,
+      "type": "rect",
+      "style": "solid",
+      "x": 8033,
+      "y": 85,
+      "laneId": "lane-1798094889113-0",
+      "w": 240,
+      "h": 100,
+      "text": "Yoxlama nəticələrini və aparılmış düzəlişləri əks etdirən yekun hesabatı hazırlayır.",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 41,
+      "type": "rect",
+      "style": "solid",
+      "x": 8367,
+      "y": 100,
+      "laneId": "lane-1798094889113-0",
+      "w": 240,
+      "h": 70,
+      "text": "Yekun hesabatı RNMŞ-nin müdirinə təqdim edir.",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 42,
+      "type": "rect",
+      "style": "solid",
+      "x": 8367,
+      "y": 840,
+      "laneId": "lane-1798094889113-2",
+      "w": 240,
+      "h": 80,
+      "text": "Yekun hesabatı nəzərdən keçirir və İdarə Heyətinin sədrinə təqdim edir.",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 43,
+      "type": "pill",
+      "style": "solid",
+      "x": 8715,
+      "y": 1390,
+      "laneId": "lane-1798094889113-5",
+      "w": 260,
+      "h": 100,
+      "text": "Yoxlama nəticələrini nəzərdən keçirir. Zərurət olduqda aidiyyəti struktur rəhbərlərinə tapşırıqlar verir.",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    }
+  ],
+  "edges": [
+    {
+      "from": 1,
+      "to": 2,
+      "s": "bottom",
+      "e": "top",
+      "dashed": false,
+      "so": 0,
+      "eo": 0,
+      "offFor": "85,90,260,90|95,280,240,80|bottom|top"
+    },
+    {
+      "from": 2,
+      "to": 3,
+      "s": "bottom",
+      "e": "top",
+      "dashed": false,
+      "so": 0,
+      "eo": 0,
+      "offFor": "95,280,240,80|95,445,240,70|bottom|top"
+    },
+    {
+      "from": 3,
+      "to": 4,
+      "s": "right",
+      "e": "left",
+      "dashed": false,
+      "so": 0,
+      "eo": 0,
+      "offFor": "95,445,240,70|523,100,240,70|right|left",
+      "via": [
+        {
+          "x": 434,
+          "y": 480
+        },
+        {
+          "x": 434,
+          "y": 135
+        }
+      ],
+      "viaFor": "95,445,240,70|523,100,240,70|right|left"
+    },
+    {
+      "from": 4,
+      "to": 5,
+      "s": "bottom",
+      "e": "top",
+      "dashed": false,
+      "so": 0,
+      "eo": 0,
+      "offFor": "523,100,240,70|523,285,240,70|bottom|top"
+    },
+    {
+      "from": 5,
+      "to": 6,
+      "s": "bottom",
+      "e": "top",
+      "dashed": false,
+      "so": 0,
+      "eo": 0,
+      "offFor": "523,285,240,70|523,445,240,70|bottom|top"
+    },
+    {
+      "from": 6,
+      "to": 7,
+      "s": "right",
+      "e": "left",
+      "dashed": false,
+      "so": 0,
+      "eo": 0,
+      "offFor": "523,445,240,70|885,95,240,80|right|left",
+      "via": [
+        {
+          "x": 824,
+          "y": 480
+        },
+        {
+          "x": 824,
+          "y": 135
+        }
+      ],
+      "viaFor": "523,445,240,70|885,95,240,80|right|left"
+    },
+    {
+      "from": 7,
+      "to": 8,
+      "s": "right",
+      "e": "left",
+      "dashed": false,
+      "so": 0,
+      "eo": 0,
+      "offFor": "885,95,240,80|1219,620,240,80|right|left",
+      "via": [
+        {
+          "x": 1172,
+          "y": 135
+        },
+        {
+          "x": 1172,
+          "y": 660
+        }
+      ],
+      "viaFor": "885,95,240,80|1219,620,240,80|right|left"
+    },
+    {
+      "from": 8,
+      "to": 9,
+      "s": "right",
+      "e": "left",
+      "dashed": false,
+      "so": 0,
+      "eo": 0,
+      "offFor": "1219,620,240,80|1581,85,240,100|right|left",
+      "via": [
+        {
+          "x": 1520,
+          "y": 660
+        },
+        {
+          "x": 1520,
+          "y": 135
+        }
+      ],
+      "viaFor": "1219,620,240,80|1581,85,240,100|right|left"
+    },
+    {
+      "from": 9,
+      "to": 10,
+      "s": "bottom",
+      "e": "top",
+      "dashed": false,
+      "so": 0,
+      "eo": 0,
+      "offFor": "1581,85,240,100|1581,270,240,100|bottom|top"
+    },
+    {
+      "from": 10,
+      "to": 11,
+      "s": "bottom",
+      "e": "top",
+      "dashed": false,
+      "so": 0,
+      "eo": 0,
+      "offFor": "1581,270,240,100|1581,430,240,100|bottom|top"
+    },
+    {
+      "from": 11,
+      "to": 12,
+      "s": "right",
+      "e": "left",
+      "dashed": false,
+      "so": 0,
+      "eo": 0,
+      "offFor": "1581,430,240,100|1971,75,280,120|right|left",
+      "via": [
+        {
+          "x": 1896,
+          "y": 480
+        },
+        {
+          "x": 1896,
+          "y": 135
+        }
+      ],
+      "viaFor": "1581,430,240,100|1971,75,280,120|right|left"
+    },
+    {
+      "from": 12,
+      "to": 13,
+      "s": "bottom",
+      "e": "top",
+      "dashed": false,
+      "so": 0,
+      "eo": 0,
+      "offFor": "1971,75,280,120|1991,280,240,80|bottom|top"
+    },
+    {
+      "from": 13,
+      "to": 14,
+      "s": "bottom",
+      "e": "top",
+      "dashed": false,
+      "so": 0,
+      "eo": 0,
+      "offFor": "1991,280,240,80|1991,430,240,100|bottom|top"
+    },
+    {
+      "from": 14,
+      "to": 15,
+      "s": "right",
+      "e": "left",
+      "dashed": false,
+      "so": 0,
+      "eo": 0,
+      "offFor": "1991,430,240,100|2401,85,280,100|right|left",
+      "via": [
+        {
+          "x": 2326,
+          "y": 480
+        },
+        {
+          "x": 2326,
+          "y": 135
+        }
+      ],
+      "viaFor": "1991,430,240,100|2401,85,280,100|right|left"
+    },
+    {
+      "from": 15,
+      "to": 16,
+      "s": "bottom",
+      "e": "top",
+      "dashed": false,
+      "so": 0,
+      "eo": 0,
+      "offFor": "2401,85,280,100|2421,270,240,100|bottom|top"
+    },
+    {
+      "from": 16,
+      "to": 17,
+      "s": "bottom",
+      "e": "top",
+      "dashed": false,
+      "so": 0,
+      "eo": 0,
+      "offFor": "2421,270,240,100|2421,440,240,80|bottom|top"
+    },
+    {
+      "from": 17,
+      "to": 18,
+      "s": "right",
+      "e": "left",
+      "dashed": false,
+      "so": 0,
+      "eo": 0,
+      "offFor": "2421,440,240,80|2831,85,240,100|right|left",
+      "via": [
+        {
+          "x": 2756,
+          "y": 480
+        },
+        {
+          "x": 2756,
+          "y": 135
+        }
+      ],
+      "viaFor": "2421,440,240,80|2831,85,240,100|right|left"
+    },
+    {
+      "from": 18,
+      "to": 19,
+      "s": "bottom",
+      "e": "top",
+      "dashed": false,
+      "so": 0,
+      "eo": 0,
+      "offFor": "2831,85,240,100|2831,280,240,80|bottom|top"
+    },
+    {
+      "from": 19,
+      "to": 20,
+      "s": "bottom",
+      "e": "top",
+      "dashed": false,
+      "so": 0,
+      "eo": 0,
+      "offFor": "2831,280,240,80|2831,440,240,80|bottom|top"
+    },
+    {
+      "from": 20,
+      "to": 21,
+      "s": "right",
+      "e": "left",
+      "dashed": false,
+      "so": 0,
+      "eo": 0,
+      "offFor": "2831,440,240,80|3193,60,160,150|right|left",
+      "via": [
+        {
+          "x": 3132,
+          "y": 480
+        },
+        {
+          "x": 3132,
+          "y": 135
+        }
+      ],
+      "viaFor": "2831,440,240,80|3193,60,160,150|right|left"
+    },
+    {
+      "from": 21,
+      "to": 22,
+      "s": "right",
+      "e": "left",
+      "dashed": false,
+      "label": "Bəli",
+      "so": 0,
+      "eo": 0,
+      "offFor": "3193,60,160,150|3461,85,240,100|right|left"
+    },
+    {
+      "from": 21,
+      "to": 29,
+      "s": "top",
+      "e": "left",
+      "dashed": false,
+      "label": "Xeyr",
+      "so": 0,
+      "eo": -7,
+      "offFor": "3193,60,160,150|4547,85,240,100|top|left",
+      "via": [
+        {
+          "x": 3273,
+          "y": 38
+        },
+        {
+          "x": 4493,
+          "y": 38
+        },
+        {
+          "x": 4493,
+          "y": 128
+        }
+      ],
+      "viaFor": "3193,60,160,150|4547,85,240,100|top|left"
+    },
+    {
+      "from": 22,
+      "to": 23,
+      "s": "bottom",
+      "e": "top",
+      "dashed": false,
+      "so": 0,
+      "eo": 0,
+      "offFor": "3461,85,240,100|3461,280,240,80|bottom|top"
+    },
+    {
+      "from": 23,
+      "to": 24,
+      "s": "bottom",
+      "e": "top",
+      "dashed": false,
+      "so": 0,
+      "eo": 0,
+      "offFor": "3461,280,240,80|3461,430,240,100|bottom|top"
+    },
+    {
+      "from": 24,
+      "to": 25,
+      "s": "right",
+      "e": "left",
+      "dashed": false,
+      "so": 0,
+      "eo": 0,
+      "offFor": "3461,430,240,100|3823,620,240,80|right|left",
+      "via": [
+        {
+          "x": 3762,
+          "y": 480
+        },
+        {
+          "x": 3762,
+          "y": 660
+        }
+      ],
+      "viaFor": "3461,430,240,100|3823,620,240,80|right|left"
+    },
+    {
+      "from": 25,
+      "to": 26,
+      "s": "right",
+      "e": "left",
+      "dashed": false,
+      "so": 0,
+      "eo": 0,
+      "offFor": "3823,620,240,80|4185,85,240,100|right|left",
+      "via": [
+        {
+          "x": 4124,
+          "y": 660
+        },
+        {
+          "x": 4124,
+          "y": 135
+        }
+      ],
+      "viaFor": "3823,620,240,80|4185,85,240,100|right|left"
+    },
+    {
+      "from": 26,
+      "to": 27,
+      "s": "bottom",
+      "e": "top",
+      "dashed": false,
+      "so": 0,
+      "eo": 0,
+      "offFor": "4185,85,240,100|4185,270,240,100|bottom|top"
+    },
+    {
+      "from": 27,
+      "to": 28,
+      "s": "bottom",
+      "e": "top",
+      "dashed": false,
+      "so": 0,
+      "eo": 0,
+      "offFor": "4185,270,240,100|4185,430,240,100|bottom|top"
+    },
+    {
+      "from": 28,
+      "to": 29,
+      "s": "right",
+      "e": "left",
+      "dashed": false,
+      "so": 0,
+      "eo": 7,
+      "offFor": "4185,430,240,100|4547,85,240,100|right|left",
+      "via": [
+        {
+          "x": 4479,
+          "y": 480
+        },
+        {
+          "x": 4479,
+          "y": 142
+        }
+      ],
+      "viaFor": "4185,430,240,100|4547,85,240,100|right|left"
+    },
+    {
+      "from": 29,
+      "to": 30,
+      "s": "right",
+      "e": "left",
+      "dashed": false,
+      "so": 0,
+      "eo": 0,
+      "offFor": "4547,85,240,100|4867,95,240,80|right|left"
+    },
+    {
+      "from": 30,
+      "to": 31,
+      "s": "right",
+      "e": "left",
+      "dashed": false,
+      "so": 0,
+      "eo": 0,
+      "offFor": "4867,95,240,80|5201,790,160,180|right|left",
+      "via": [
+        {
+          "x": 5154,
+          "y": 135
+        },
+        {
+          "x": 5154,
+          "y": 880
+        }
+      ],
+      "viaFor": "4867,95,240,80|5201,790,160,180|right|left"
+    },
+    {
+      "from": 31,
+      "to": 32,
+      "s": "right",
+      "e": "left",
+      "dashed": false,
+      "label": "Bəli",
+      "so": 0,
+      "eo": 0,
+      "offFor": "5201,790,160,180|5441,830,240,100|right|left"
+    },
+    {
+      "from": 31,
+      "to": 40,
+      "s": "top",
+      "e": "left",
+      "dashed": false,
+      "label": "Xeyr",
+      "so": 0,
+      "eo": -14,
+      "offFor": "5201,790,160,180|8033,85,240,100|top|left",
+      "via": [
+        {
+          "x": 5281,
+          "y": 38
+        },
+        {
+          "x": 7812,
+          "y": 38
+        },
+        {
+          "x": 7812,
+          "y": 121
+        }
+      ],
+      "viaFor": "5201,790,160,180|8033,85,240,100|top|left"
+    },
+    {
+      "from": 32,
+      "to": 33,
+      "s": "right",
+      "e": "left",
+      "dashed": false,
+      "so": 0,
+      "eo": 0,
+      "offFor": "5441,830,240,100|5775,1050,240,80|right|left",
+      "via": [
+        {
+          "x": 5728,
+          "y": 880
+        },
+        {
+          "x": 5728,
+          "y": 1090
+        }
+      ],
+      "viaFor": "5441,830,240,100|5775,1050,240,80|right|left"
+    },
+    {
+      "from": 33,
+      "to": 34,
+      "s": "right",
+      "e": "left",
+      "dashed": false,
+      "so": 0,
+      "eo": 0,
+      "offFor": "5775,1050,240,80|6109,620,240,80|right|left",
+      "via": [
+        {
+          "x": 6062,
+          "y": 1090
+        },
+        {
+          "x": 6062,
+          "y": 660
+        }
+      ],
+      "viaFor": "5775,1050,240,80|6109,620,240,80|right|left"
+    },
+    {
+      "from": 34,
+      "to": 35,
+      "s": "right",
+      "e": "left",
+      "dashed": false,
+      "so": 0,
+      "eo": 0,
+      "offFor": "6109,620,240,80|6443,1210,240,100|right|left",
+      "via": [
+        {
+          "x": 6396,
+          "y": 660
+        },
+        {
+          "x": 6396,
+          "y": 1260
+        }
+      ],
+      "viaFor": "6109,620,240,80|6443,1210,240,100|right|left"
+    },
+    {
+      "from": 35,
+      "to": 36,
+      "s": "right",
+      "e": "left",
+      "dashed": false,
+      "so": 0,
+      "eo": 0,
+      "offFor": "6443,1210,240,100|6777,610,240,100|right|left",
+      "via": [
+        {
+          "x": 6730,
+          "y": 1260
+        },
+        {
+          "x": 6730,
+          "y": 660
+        }
+      ],
+      "viaFor": "6443,1210,240,100|6777,610,240,100|right|left"
+    },
+    {
+      "from": 36,
+      "to": 37,
+      "s": "right",
+      "e": "left",
+      "dashed": false,
+      "so": 0,
+      "eo": 0,
+      "offFor": "6777,610,240,100|7111,95,240,80|right|left",
+      "via": [
+        {
+          "x": 7064,
+          "y": 660
+        },
+        {
+          "x": 7064,
+          "y": 135
+        }
+      ],
+      "viaFor": "6777,610,240,100|7111,95,240,80|right|left"
+    },
+    {
+      "from": 37,
+      "to": 38,
+      "s": "right",
+      "e": "left",
+      "dashed": false,
+      "so": 0,
+      "eo": 0,
+      "offFor": "7111,95,240,80|7431,60,160,150|right|left"
+    },
+    {
+      "from": 38,
+      "to": 40,
+      "s": "right",
+      "e": "left",
+      "dashed": false,
+      "label": "Bəli",
+      "so": 0,
+      "eo": 0,
+      "offFor": "7431,60,160,150|8033,85,240,100|right|left"
+    },
+    {
+      "from": 38,
+      "to": 39,
+      "s": "bottom",
+      "e": "left",
+      "dashed": false,
+      "label": "Xeyr",
+      "so": 0,
+      "eo": 0,
+      "offFor": "7431,60,160,150|7685,270,240,100|bottom|left",
+      "via": [
+        {
+          "x": 7511,
+          "y": 320
+        }
+      ],
+      "viaFor": "7431,60,160,150|7685,270,240,100|bottom|left"
+    },
+    {
+      "from": 39,
+      "to": 40,
+      "s": "right",
+      "e": "left",
+      "dashed": false,
+      "so": 0,
+      "eo": 14,
+      "offFor": "7685,270,240,100|8033,85,240,100|right|left",
+      "via": [
+        {
+          "x": 7979,
+          "y": 320
+        },
+        {
+          "x": 7979,
+          "y": 149
+        }
+      ],
+      "viaFor": "7685,270,240,100|8033,85,240,100|right|left"
+    },
+    {
+      "from": 40,
+      "to": 41,
+      "s": "right",
+      "e": "left",
+      "dashed": false,
+      "so": 0,
+      "eo": 0,
+      "offFor": "8033,85,240,100|8367,100,240,70|right|left"
+    },
+    {
+      "from": 41,
+      "to": 42,
+      "s": "bottom",
+      "e": "top",
+      "dashed": false,
+      "so": 0,
+      "eo": 0,
+      "offFor": "8367,100,240,70|8367,840,240,80|bottom|top"
+    },
+    {
+      "from": 42,
+      "to": 43,
+      "s": "right",
+      "e": "left",
+      "dashed": false,
+      "so": 0,
+      "eo": 0,
+      "offFor": "8367,840,240,80|8715,1390,260,100|right|left",
+      "via": [
+        {
+          "x": 8661,
+          "y": 880
+        },
+        {
+          "x": 8661,
+          "y": 1440
+        }
+      ],
+      "viaFor": "8367,840,240,80|8715,1390,260,100|right|left"
+    }
+  ]
+}

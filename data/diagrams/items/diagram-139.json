@@ -50,7 +50,7 @@
       "x": 110,
       "y": 60,
       "laneId": "lane-1795672827546-0",
-      "w": 260,
+      "w": 250,
       "h": 90,
       "text": "Kontragentlə danışıqların tamamlanması, müqavilə şərtlərinin müəyyən edilməsi",
       "info": {
@@ -63,8 +63,8 @@
       "id": 2,
       "type": "rect",
       "style": "solid",
-      "x": 460,
-      "y": 70,
+      "x": 470,
+      "y": 67,
       "laneId": "lane-1795672827546-0",
       "w": 260,
       "h": 70,
@@ -79,7 +79,7 @@
       "id": 3,
       "type": "rect",
       "style": "solid",
-      "x": 460,
+      "x": 470,
       "y": 430,
       "laneId": "lane-1795672827546-1",
       "w": 260,
@@ -792,5 +792,9 @@
       ],
       "viaHand": true
     }
-  ]
+  ],
+  "guides": {
+    "v": [],
+    "h": []
+  }
 }

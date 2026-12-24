@@ -86,6 +86,26 @@ export const MASTERS = [
     R('M', 'Width*0.14', 'Height'), R('L', 'Width', 'Height'), R('A', 'Width', '0', 'Width*0.075'),
     R('L', 'Width*0.14', '0'), R('A', 'Width*0.14', 'Height', '-Width*0.12')
   ] }] },
+  // 2.2.9
+  { key: 'card', nameU: 'Card', sections: [{ rows: poly([['0', '0'], ['Width', '0'], ['Width', 'Height'], ['Width*0.2', 'Height'], ['0', 'Height*0.76']]) }] },
+  { key: 'papertape', nameU: 'Paper tape', sections: [{ rows: [
+    R('M', '0', 'Height*0.1'), R('A', 'Width*0.5', 'Height*0.1', 'Height*0.08'), R('A', 'Width', 'Height*0.1', '-Height*0.08'),
+    R('L', 'Width', 'Height*0.9'), R('A', 'Width*0.5', 'Height*0.9', 'Height*0.08'), R('A', '0', 'Height*0.9', '-Height*0.08'), R('L', '0', 'Height*0.1')
+  ] }] },
+  { key: 'directdata', nameU: 'Direct data', sections: [
+    { rows: [
+      R('M', 'Width*0.1', 'Height'), R('L', 'Width*0.9', 'Height'), R('A', 'Width*0.9', '0', '-Width*0.1'),
+      R('L', 'Width*0.1', '0'), R('A', 'Width*0.1', 'Height', '-Width*0.1')
+    ] },
+    { rows: [R('M', 'Width*0.9', 'Height'), R('A', 'Width*0.9', '0', 'Width*0.1')], noFill: true }
+  ] },
+  { key: 'processes', nameU: 'Multiple process', sections: [
+    { rows: poly([['Width*0.12', 'Height'], ['Width', 'Height'], ['Width', 'Height*0.16'], ['Width*0.12', 'Height*0.16']]) },
+    { rows: poly([['Width*0.06', 'Height*0.92'], ['Width*0.94', 'Height*0.92'], ['Width*0.94', 'Height*0.08'], ['Width*0.06', 'Height*0.08']]) },
+    { rows: poly([['0', 'Height*0.84'], ['Width*0.88', 'Height*0.84'], ['Width*0.88', '0'], ['0', '0']]) }
+  ] },
+  { key: 'msgto', nameU: 'Message to user', sections: [{ rows: poly([['Width*0.2', 'Height'], ['Width', 'Height'], ['Width', '0'], ['Width*0.2', '0'], ['0', 'Height*0.5']]) }] },
+  { key: 'msgfrom', nameU: 'Message from user', sections: [{ rows: poly([['0', 'Height'], ['Width', 'Height'], ['Width', '0'], ['0', '0'], ['Width*0.16', 'Height*0.5']]) }] },
   { key: 'storage', nameU: 'Internal storage', sections: [
     { rows: RECT },
     { rows: [R('M', 'MIN(Width*0.1,0.125)', 'Height'), R('L', 'MIN(Width*0.1,0.125)', '0')], noFill: true },

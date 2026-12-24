@@ -12,13 +12,14 @@
 .diagram-canvas.lane-peeking .node { z-index: 2 !important; }
 
 .lane-peek-name {
-  position: absolute; left: calc(100% + 18px); width: max-content; max-width: min(520px, 60vw);
+  position: absolute; left: calc(100% + 18px); width: max-content;
   display: flex; flex-direction: column; gap: 6px; pointer-events: none;
   animation: lpn-in .3s var(--ease, ease) both;
 }
 .lpn-text {
   font-family: var(--font-shape, inherit); font-size: 24px; font-weight: 700; line-height: 1.25;
   color: color-mix(in srgb, var(--lane-accent, var(--primary)) 78%, #000); letter-spacing: -0.005em; white-space: normal;
+  display: block; max-width: min(520px, 60vw);
 }
 .lpn-hint { font-size: 12px; font-weight: 600; color: var(--text-muted); }
 @keyframes lpn-in { from { opacity: 0; transform: translateX(-6px); } to { opacity: 1; transform: none; } }

@@ -3,6 +3,10 @@
 // Click a pill -> its editor opens in a SIDEBAR docked to the right edge
 // (not a dropdown). Click the pill again, another pill, or the sidebar's
 // X to close/switch. Only one section is open at a time.
+import AlignSection from './alignTab/AlignSection.jsx';
+import SelectedText from './metaText/SelectedText.jsx';
+import { AlignCenterVertical, MessageCirclePlus, PenLine } from 'lucide-react';
+import { useCommentMode } from './commentMode/useCommentMode.js';
 import { useState, useRef, useEffect, Fragment } from 'react';
 import {
   Plus, Trash2, Pill as PillIcon, Square, Diamond, Shapes, GripVertical, Eye, X
@@ -27,6 +31,11 @@ import { repackLanes as repackLanesNodes, newLaneId } from './laneRepack.js';
 import { autoNodeHeight } from './nodeMeasure.js';
 import ShapeTile from './shapes/ShapeTile.jsx';
 import './sidePanel/sidePanel.css';
+import ThemePresets from './themePresets/ThemePresets.jsx';
+import AutoArrows from './autoArrows/AutoArrows.jsx';
+import DiagramSearch from './diagramSearch/DiagramSearch.jsx';
+import InkSection from './ink/InkSection.jsx';
+import { inkSet } from './ink/inkStore.js';
 import { useLabels } from '../labels/LabelsContext.jsx';
 import { tidyEdges } from './ai/aiRoute.js';
 import { tidyEdgesAvoid } from './ai/avoidRoute.js';
@@ -56,8 +65,9 @@ if (typeof Image !== 'undefined') {   // made up front so it is ready for the fi
   emptyDragImg.src = 'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7';
 }
 
-export default function AdminPanel({ process, selection, setSelection, updateProcess, onClose, onHeightChange, onSidebarChange, addStyle, setAddStyle, onAddShape, onArchive, zoom = 1, onZoom }) {
+export default function AdminPanel({ process, selection, setSelection, updateProcess, onClose, onHeightChange, onSidebarChange, addStyle, setAddStyle, onAddShape, onArchive, zoom = 1, onZoom, alignCount = 0, onAlign, selectedIds = [], clearMulti }) {
   const [openPill, setOpenPill] = useState(null);
+  const [commenting, setCommenting] = useCommentMode();   // 2.2.10: the Şərh tab
   const rootRef = useRef(null);
   const { t } = useLabels();
 
@@ -79,22 +89,40 @@ export default function AdminPanel({ process, selection, setSelection, updatePro
 
   const SECTIONS = [
     { pid: 'diagram', icon: <Layers size={14} />, label: t('panel.tab.diagram', 'Başliq'),
-      content: <DiagramMetaSection process={process} updateProcess={updateProcess} onArchive={onArchive} /> },
+      content: <DiagramMetaSection process={process} updateProcess={updateProcess} onArchive={onArchive} selection={selection} selectedIds={selectedIds} /> },
     { pid: 'theme', icon: <Palette size={14} />, label: t('panel.tab.theme', 'Rəng Seçimi'),
       content: <ThemeSection process={process} updateProcess={updateProcess} /> },
     { pid: 'panels', icon: <LayoutList size={14} />, label: t('panel.tab.panels', 'Sütunlar'), badge: process.lanes.length,
       content: <PanelsSection process={process} selection={selection} setSelection={setSelection} updateProcess={updateProcess} /> },
     { pid: 'addnode', icon: <Shapes size={14} />, label: t('panel.tab.addnode', 'Proseslər'),
       content: <NodesSection process={process} selection={selection} setSelection={setSelection}
-        updateProcess={updateProcess} addStyle={addStyle} setAddStyle={setAddStyle} onAddShape={onAddShape} /> },
+        updateProcess={updateProcess} addStyle={addStyle} setAddStyle={setAddStyle} onAddShape={onAddShape}
+        selectedIds={selectedIds} clearMulti={clearMulti} /> },
     { pid: 'arrows', icon: <Waypoints size={14} />, label: t('panel.tab.arrows', 'Oxlar'), badge: process.edges.length,
-      content: <ArrowsSection process={process} updateProcess={updateProcess} /> },
+      content: <ArrowsSection process={process} updateProcess={updateProcess} selectedIds={selectedIds} /> },
+    // 2.2.10: line up the selected boxes (components/alignTab)
+    { pid: 'align', icon: <AlignCenterVertical size={14} />, label: t('panel.tab.align', 'Hizala'),
+      content: <AlignSection count={alignCount} onAlign={onAlign} /> },
+    // 2.2.29: free-hand drawing on the diagram (components/ink)
+    { pid: 'draw', icon: <PenLine size={14} />, label: t('panel.tab.draw', 'Çək'),
+      content: <InkSection process={process} updateProcess={updateProcess} /> },
     { pid: 'export', icon: <Share2 size={14} />, label: t('panel.tab.export', 'Paylaş'),
       content: <ExportShareSection process={process} /> },
     // { pid: 'canvas', icon: <SlidersHorizontal size={14} />, label: 'Canvas ölçüsü',
     //   content: <CanvasSection process={process} updateProcess={updateProcess} /> },
   ];
   const openSection = SECTIONS.find(s => s.pid === openPill) || null;
+  // 2.2.25: the search folds into its button at once when a side panel opens, but opens out again only
+  // after the panel has slid away (feel.css: .24s), or the row wraps while the panel is still leaving
+  // 2.2.29: drawing on the canvas only while the Çək panel is open
+  useEffect(() => { inkSet({ active: openPill === 'draw' }); }, [openPill]);
+  useEffect(() => () => inkSet({ active: false }), []);
+  const [searchCompact, setSearchCompact] = useState(!!openSection);
+  useEffect(() => {
+    if (openSection) { setSearchCompact(true); return undefined; }
+    const t = setTimeout(() => setSearchCompact(false), 280);
+    return () => clearTimeout(t);
+  }, [!!openSection]);   // eslint-disable-line react-hooks/exhaustive-deps
 
   return (
     <aside className="admin-panel" ref={rootRef}>
@@ -115,11 +143,21 @@ export default function AdminPanel({ process, selection, setSelection, updatePro
             {s.pid === 'export' && <span className="tb-sep" aria-hidden="true" />}
             <PillTab pid={s.pid} icon={s.icon} label={s.label} badge={s.badge}
               openPill={openPill} setOpenPill={setOpenPill} />
+            {s.pid === 'export' && (
+              // 2.2.10: Şərh (after Paylaş): the next click on the diagram opens a comment there
+              <button type="button" className={`pill-tab ${commenting ? 'open' : ''}`} aria-pressed={commenting}
+                title="Diaqramda bir yerə klikləyin: orada şərh yazılır (Esc: ləğv)"
+                onClick={() => setCommenting(v => !v)}>
+                <MessageCirclePlus size={14} /><span>Şərh</span>
+              </button>
+            )}
           </Fragment>
         ))}
         {onZoom && (
           // 1.9.32: the dark-mode background switch sits in its own box left of the zoom box
           <div className={`zoom-group ${openSection ? 'beside-sidebar' : ''}`}>
+          {/* 2.2.23: find a step by number or text */}
+          <DiagramSearch process={process} variant={searchCompact ? 'drop' : 'bar'} />
           <CanvasToggle />
           <div className="pill-zoom" title="Miqyas: yalnız diaqramı böyüdür/kiçildir (Ctrl + təkər)">
             <button className="pill-zoom-btn" onClick={() => onZoom(zoom - 0.1)} aria-label="Kiçilt"><Minus size={15} /></button>
@@ -152,7 +190,7 @@ export default function AdminPanel({ process, selection, setSelection, updatePro
 }
 
 /* ===================== Oxlar: tidy every arrow ===================== */
-function ArrowsSection({ process, updateProcess }) {
+function ArrowsSection({ process, updateProcess, selectedIds = [] }) {
   const [msg, setMsg] = useState('');
   const routed = process.edges.filter(e => e.via?.length).length;
   async function tidy() {
@@ -171,6 +209,8 @@ function ArrowsSection({ process, updateProcess }) {
   }
   return (
     <>
+      {/* 2.2.21 (design B): join the shapes by number, letter or place */}
+      <AutoArrows process={process} updateProcess={updateProcess} selectedIds={selectedIds} />
       <div className="sp-sec">
         <p className="sp-lbl">Səliqə</p>
         <p className="sp-hint">
@@ -247,7 +287,7 @@ export function ColorField({ label, value, onChange, onClear, placeholder = 'Sta
 }
 
 /* ===================== DİAQRAM meta ===================== */
-function DiagramMetaSection({ process, updateProcess, onArchive }) {
+function DiagramMetaSection({ process, updateProcess, onArchive, selection, selectedIds = [] }) {
   const { t } = useLabels();
   return (
     <div className="sp-fill">
@@ -262,6 +302,9 @@ function DiagramMetaSection({ process, updateProcess, onArchive }) {
           placeholder="məs. ALM-X1-2-3S" />
         <p className="sp-hint">{t('meta.save_hint', 'Dəyişikliklər "Yadda saxla" düyməsi ilə qeyd olunur.')}</p>
       </div>
+      {/* 2.2.10: the selected shapes' text, editable here */}
+      <SelectedText process={process} updateProcess={updateProcess}
+        ids={selectedIds.length ? selectedIds : (selection?.kind === 'node' ? [selection.id] : [])} />
       {onArchive && (
         <div className="sp-foot">
           <button className="sp-btn wide" onClick={onArchive}>
@@ -305,28 +348,24 @@ function ThemeSection({ process, updateProcess }) {
   function setTheme(patch) {
     updateProcess(p => ({ ...p, theme: { ...(p.theme || {}), ...patch } }), 'theme');
   }
-  function applyAll(color) {
-    if (!color) return;
-    updateProcess(p => ({ ...p, theme: { node: color, edge: color, lane: color } }), 'theme-all');
-  }
   function resetAll() {
     updateProcess(p => { const { theme, ...rest } = p; return rest; });
   }
-  const same = theme.node && theme.node === theme.edge && theme.node === theme.lane ? theme.node : '';
+  // 2.2.14 (design A): ready-made themes on top; "Hamısına birdən" is replaced by them
+  function applyPreset(pr) {
+    if (!pr.node) { resetAll(); return; }
+    updateProcess(p => ({ ...p, theme: { node: pr.node, edge: pr.edge, lane: pr.lane } }), 'theme-preset');
+  }
 
   return (
     <>
-      <div className="sp-sec">
-        <p className="sp-hint">{t('theme.hint', 'Bütün diaqrama tətbiq olunan rənglər. Ayrı-ayrı node və oxlar öz rənglərini üstələyə bilər.')}</p>
-      </div>
+      <ThemePresets theme={theme} onApply={applyPreset} label={t('theme.presets', 'Hazır mövzular')} />
       <SwatchGroup label={t('theme.group_node', 'Proseslər')} value={theme.node}
         onPick={c => setTheme({ node: c })} onStd={() => setTheme({ node: '' })} />
       <SwatchGroup label={t('theme.group_edge', 'Oxlar')} value={theme.edge}
         onPick={c => setTheme({ edge: c })} onStd={() => setTheme({ edge: '' })} />
       <SwatchGroup label={t('theme.group_lane', 'Sütunlar')} value={theme.lane}
         onPick={c => setTheme({ lane: c })} onStd={() => setTheme({ lane: '' })} />
-      <SwatchGroup label={t('theme.group_all', 'Hamısına birdən')} value={same} emptyName="Bir rəng seç"
-        onPick={applyAll} onStd={resetAll} stdTitle={t('theme.reset_btn', 'Standart rəngə qaytar')} />
     </>
   );
 }
@@ -460,27 +499,34 @@ function PanelsSection({ process, selection, setSelection, updateProcess }) {
 }
 
 /* ===================== NODE ƏLAVƏ ET ===================== */
-function NodesSection({ process, selection, setSelection, updateProcess, addStyle, setAddStyle, onAddShape }) {
+function NodesSection({ process, selection, setSelection, updateProcess, addStyle, setAddStyle, onAddShape, selectedIds = [], clearMulti }) {
   const { t } = useLabels();
   // If a single node is selected, this panel edits THAT node (change its shape
   // or border) instead of adding a brand-new one.
-  const selectedNode = selection?.kind === 'node'
+  // 2.2.10: with several boxes selected it edits all of them (border and shape)
+  const multi = selectedIds.length >= 2
+    ? process.nodes.filter(n => selectedIds.map(String).includes(String(n.id)))
+    : [];
+  const selectedNode = multi.length ? multi[0] : (selection?.kind === 'node'
     ? process.nodes.find(n => String(n.id) === String(selection.id))
-    : null;
-
-  const style = selectedNode ? nodeView(selectedNode).style : addStyle;
+    : null);
+  const targets = multi.length ? multi : (selectedNode ? [selectedNode] : []);
+  const targetIds = new Set(targets.map(n => String(n.id)));
+  // the border shown as chosen: theirs if they all have the same one
+  const styles = new Set(targets.map(n => nodeView(n).style));
+  const style = targets.length ? (styles.size === 1 ? [...styles][0] : null) : addStyle;
   function setStyle(s) {
-    if (selectedNode) applyToSelected({ style: s });
+    if (targets.length) applyToSelected({ style: s });
     else setAddStyle(s);
   }
 
   // Apply a shape/style change to the selected node, re-fitting its height so
   // the lane doesn't jump (same behaviour as the context menu).
   function applyToSelected(patch) {
-    if (!selectedNode) return;
+    if (!targets.length) return;
     updateProcess(p => {
       const newNodes = p.nodes.map(n => {
-        if (String(n.id) !== String(selectedNode.id)) return n;
+        if (!targetIds.has(String(n.id))) return n;
         const next = { ...n, ...patch };
         if (patch.type) next.dash = undefined;
         const def = nodeDefaults(patch.type || nodeView(next).shape);
@@ -489,11 +535,11 @@ function NodesSection({ process, selection, setSelection, updateProcess, addStyl
       });
       const r = repackLanesNodes(p.lanes, newNodes);
       return { ...p, nodes: r.nodes, lanes: r.lanes };
-    }, `node-${selectedNode.id}-addpanel`);
+    }, multi.length ? 'nodes-multi-addpanel' : `node-${selectedNode.id}-addpanel`);
   }
 
   function pickShape(shape) {
-    if (selectedNode) applyToSelected({ type: shape, style });
+    if (targets.length) applyToSelected(style ? { type: shape, style } : { type: shape });
     else onAddShape(shape, style);
   }
 
@@ -516,8 +562,10 @@ function NodesSection({ process, selection, setSelection, updateProcess, addStyl
     <>
       {selectedNode && (
         <div className="sp-banner">
-          <span><Wrench size={14} /> Seçili node redaktə olunur: <b>#{selectedNode.id}</b></span>
-          <button type="button" className="sp-btn" onClick={() => setSelection(null)}
+          <span><Wrench size={14} /> {multi.length
+            ? <>Seçili <b>{multi.length}</b> forma redaktə olunur</>
+            : <>Seçili node redaktə olunur: <b>#{selectedNode.id}</b></>}</span>
+          <button type="button" className="sp-btn" onClick={() => { clearMulti?.(); setSelection(null); }}
             title="Seçimi ləğv et, yeni node əlavə et">
             <X size={13} /> <span>Yeni əlavə et</span>
           </button>
@@ -534,7 +582,9 @@ function NodesSection({ process, selection, setSelection, updateProcess, addStyl
           ))}
         </div>
         <p className="sp-hint">
-          {selectedNode
+          {multi.length
+            ? <>Sərhəd və ya forma seçin: seçili <b>{multi.length}</b> formanın hamısı dəyişəcək (yeni node əlavə olunmayacaq).</>
+            : selectedNode
             ? <>Aşağıdan forma seçin: seçili <b>#{selectedNode.id}</b> node-un forması dəyişəcək (yeni node əlavə olunmayacaq).</>
             : t('shapes.drag_hint', 'Formanı diaqrama sürükləyin, ya da klikləyin: ekranda görünən panelə əlavə olunur.')}
         </p>
@@ -543,7 +593,7 @@ function NodesSection({ process, selection, setSelection, updateProcess, addStyl
         <p className="sp-lbl">Formalar</p>
         <div className="sp-tiles">
           {SHAPES.map(shape => {
-            const isCur = selectedNode && nodeView(selectedNode).shape === shape;
+            const isCur = targets.length > 0 && targets.every(n => nodeView(n).shape === shape);
             const shapeLabel = t(`shape.${shape}`, SHAPE_LABEL[shape]);
             return (
               <button

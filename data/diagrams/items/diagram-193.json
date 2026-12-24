@@ -1,6 +1,6 @@
 {
   "id": 193,
-  "title": "Diagrams",
+  "title": "Diagrams Shape Type Testing",
   "subtitle": "",
   "width": 2200,
   "height": 900,
@@ -525,7 +525,7 @@
       "id": 23,
       "type": "preparation",
       "style": "stroke",
-      "x": 330,
+      "x": 345,
       "y": 1180,
       "laneId": "lane-mxzr4av7-4o7j",
       "w": 190,
@@ -541,7 +541,7 @@
       "id": 24,
       "type": "preparation",
       "style": "dashed",
-      "x": 575,
+      "x": 588,
       "y": 1180,
       "laneId": "lane-mxzr4av7-4o7j",
       "w": 190,
@@ -573,7 +573,7 @@
       "id": 26,
       "type": "delay",
       "style": "stroke",
-      "x": 340,
+      "x": 345,
       "y": 1370,
       "laneId": "lane-mxzr4av7-5kgk",
       "w": 190,
@@ -589,7 +589,7 @@
       "id": 27,
       "type": "delay",
       "style": "dashed",
-      "x": 580,
+      "x": 588,
       "y": 1370,
       "laneId": "lane-mxzr4av7-5kgk",
       "w": 190,
@@ -621,7 +621,7 @@
       "id": 29,
       "type": "trapezoid",
       "style": "stroke",
-      "x": 340,
+      "x": 335,
       "y": 1520,
       "laneId": "lane-mxzr4av7-6h1f",
       "w": 210,
@@ -637,7 +637,7 @@
       "id": 30,
       "type": "trapezoid",
       "style": "dashed",
-      "x": 580,
+      "x": 578,
       "y": 1520,
       "laneId": "lane-mxzr4av7-6h1f",
       "w": 210,
@@ -669,7 +669,7 @@
       "id": 32,
       "type": "triangledown",
       "style": "stroke",
-      "x": 355,
+      "x": 350,
       "y": 1650,
       "laneId": "lane-mxzr4av7-7f5e",
       "w": 180,
@@ -685,7 +685,7 @@
       "id": 33,
       "type": "triangledown",
       "style": "dashed",
-      "x": 595,
+      "x": 593,
       "y": 1650,
       "laneId": "lane-mxzr4av7-7f5e",
       "w": 180,
@@ -717,7 +717,7 @@
       "id": 35,
       "type": "roundright",
       "style": "stroke",
-      "x": 330,
+      "x": 338,
       "y": 1850,
       "laneId": "lane-mxzr4av7-8tpr",
       "w": 210,
@@ -897,7 +897,7 @@
       "y": 2480,
       "laneId": "lane-mxzr4av7-cjbi",
       "w": 210,
-      "h": 95,
+      "h": 100,
       "text": "Yeni addım",
       "info": {
         "general": [
@@ -993,7 +993,7 @@
       "y": 2810,
       "laneId": "lane-mxzr4av7-epmv",
       "w": 200,
-      "h": 75,
+      "h": 80,
       "text": "Yeni addım",
       "info": {
         "general": [
@@ -1037,7 +1037,7 @@
       "id": 55,
       "type": "annotation",
       "style": "solid",
-      "x": 95,
+      "x": 240,
       "y": 2970,
       "laneId": "lane-mxzr4av7-fjth",
       "w": 200,
@@ -1053,7 +1053,7 @@
       "id": 56,
       "type": "annotation",
       "style": "dashed",
-      "x": 350,
+      "x": 470,
       "y": 2970,
       "laneId": "lane-mxzr4av7-fjth",
       "w": 200,
@@ -1121,7 +1121,7 @@
       "y": 3310,
       "laneId": "lane-mxzr4av7-hkgn",
       "w": 200,
-      "h": 85,
+      "h": 90,
       "text": "Yeni addım",
       "info": {
         "general": [
@@ -1154,6 +1154,294 @@
       "laneId": "lane-mxzr4av7-hkgn",
       "w": 200,
       "h": 90,
+      "text": "Yeni addım",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 63,
+      "type": "card",
+      "style": "solid",
+      "x": 101.01041603088379,
+      "y": 3468,
+      "laneId": "lane-mxzr4av7-ipp5",
+      "w": 200,
+      "h": 80,
+      "text": "Yeni addım",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 64,
+      "type": "papertape",
+      "style": "solid",
+      "x": 101.01041603088379,
+      "y": 3630,
+      "laneId": "lane-mxzr4av7-j33c",
+      "w": 200,
+      "h": 90,
+      "text": "Yeni addım",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 65,
+      "type": "directdata",
+      "style": "solid",
+      "x": 100,
+      "y": 3778,
+      "laneId": "lane-mxzr4av7-kq7f",
+      "w": 210,
+      "h": 100,
+      "text": "Yeni addım",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 66,
+      "type": "processes",
+      "style": "solid",
+      "x": 95,
+      "y": 3936,
+      "laneId": "lane-mxzr4av7-laqv",
+      "w": 210,
+      "h": 100,
+      "text": "Yeni addım",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 67,
+      "type": "msgto",
+      "style": "solid",
+      "x": 95,
+      "y": 4090,
+      "laneId": "lane-mxzr4av7-mqbd",
+      "w": 210,
+      "h": 100,
+      "text": "Yeni addım",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 68,
+      "type": "msgfrom",
+      "style": "solid",
+      "x": 95,
+      "y": 4250,
+      "laneId": "lane-mxzr4av7-n2qq",
+      "w": 210,
+      "h": 100,
+      "text": "Yeni addım",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 69,
+      "type": "card",
+      "style": "stroke",
+      "x": 355,
+      "y": 3468,
+      "laneId": "lane-mxzr4av7-ipp5",
+      "w": 200,
+      "h": 80,
+      "text": "Yeni addım",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 70,
+      "type": "card",
+      "style": "dashed",
+      "x": 600,
+      "y": 3468,
+      "laneId": "lane-mxzr4av7-ipp5",
+      "w": 200,
+      "h": 80,
+      "text": "Yeni addım",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 71,
+      "type": "papertape",
+      "style": "stroke",
+      "x": 350,
+      "y": 3630,
+      "laneId": "lane-mxzr4av7-j33c",
+      "w": 200,
+      "h": 90,
+      "text": "Yeni addım",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 72,
+      "type": "papertape",
+      "style": "dashed",
+      "x": 605,
+      "y": 3630,
+      "laneId": "lane-mxzr4av7-j33c",
+      "w": 200,
+      "h": 90,
+      "text": "Yeni addım",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 73,
+      "type": "directdata",
+      "style": "stroke",
+      "x": 355,
+      "y": 3788,
+      "laneId": "lane-mxzr4av7-kq7f",
+      "w": 210,
+      "h": 80,
+      "text": "Yeni addım",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 74,
+      "type": "directdata",
+      "style": "dashed",
+      "x": 610,
+      "y": 3788,
+      "laneId": "lane-mxzr4av7-kq7f",
+      "w": 210,
+      "h": 80,
+      "text": "Yeni addım",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 75,
+      "type": "processes",
+      "style": "stroke",
+      "x": 360,
+      "y": 3930,
+      "laneId": "lane-mxzr4av7-laqv",
+      "w": 200,
+      "h": 100,
+      "text": "Yeni addım",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 76,
+      "type": "processes",
+      "style": "dashed",
+      "x": 610,
+      "y": 3930,
+      "laneId": "lane-mxzr4av7-laqv",
+      "w": 200,
+      "h": 100,
+      "text": "Yeni addım",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 77,
+      "type": "msgto",
+      "style": "stroke",
+      "x": 350,
+      "y": 4100,
+      "laneId": "lane-mxzr4av7-mqbd",
+      "w": 200,
+      "h": 80,
+      "text": "Yeni addım",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 78,
+      "type": "msgto",
+      "style": "dashed",
+      "x": 605,
+      "y": 4090,
+      "laneId": "lane-mxzr4av7-mqbd",
+      "w": 200,
+      "h": 80,
+      "text": "Yeni addım",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 79,
+      "type": "msgfrom",
+      "style": "stroke",
+      "x": 360,
+      "y": 4260,
+      "laneId": "lane-mxzr4av7-n2qq",
+      "w": 200,
+      "h": 80,
+      "text": "Yeni addım",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": 80,
+      "type": "msgfrom",
+      "style": "dashed",
+      "x": 615,
+      "y": 4260,
+      "laneId": "lane-mxzr4av7-n2qq",
+      "w": 200,
+      "h": 80,
       "text": "Yeni addım",
       "info": {
         "general": [
@@ -1464,24 +1752,6 @@
       "e": "top"
     },
     {
-      "from": 54,
-      "to": 55,
-      "s": "bottom",
-      "e": "top"
-    },
-    {
-      "from": 55,
-      "to": 56,
-      "s": "right",
-      "e": "left"
-    },
-    {
-      "from": 56,
-      "to": 57,
-      "s": "bottom",
-      "e": "top"
-    },
-    {
       "from": 57,
       "to": 58,
       "s": "right",
@@ -1510,6 +1780,137 @@
       "to": 62,
       "s": "right",
       "e": "left"
+    },
+    {
+      "from": 62,
+      "to": 63,
+      "s": "bottom",
+      "e": "top"
+    },
+    {
+      "from": 63,
+      "to": 69,
+      "s": "right",
+      "e": "left"
+    },
+    {
+      "from": 69,
+      "to": 70,
+      "s": "right",
+      "e": "left"
+    },
+    {
+      "from": 70,
+      "to": 64,
+      "s": "bottom",
+      "e": "top"
+    },
+    {
+      "from": 64,
+      "to": 71,
+      "s": "right",
+      "e": "left"
+    },
+    {
+      "from": 71,
+      "to": 72,
+      "s": "right",
+      "e": "left"
+    },
+    {
+      "from": 72,
+      "to": 65,
+      "s": "bottom",
+      "e": "top"
+    },
+    {
+      "from": 65,
+      "to": 73,
+      "s": "right",
+      "e": "left"
+    },
+    {
+      "from": 73,
+      "to": 74,
+      "s": "right",
+      "e": "left"
+    },
+    {
+      "from": 74,
+      "to": 66,
+      "s": "bottom",
+      "e": "top"
+    },
+    {
+      "from": 66,
+      "to": 75,
+      "s": "right",
+      "e": "left"
+    },
+    {
+      "from": 75,
+      "to": 76,
+      "s": "right",
+      "e": "left"
+    },
+    {
+      "from": 76,
+      "to": 67,
+      "s": "bottom",
+      "e": "top"
+    },
+    {
+      "from": 67,
+      "to": 77,
+      "s": "right",
+      "e": "left"
+    },
+    {
+      "from": 77,
+      "to": 78,
+      "s": "right",
+      "e": "left"
+    },
+    {
+      "from": 78,
+      "to": 68,
+      "s": "bottom",
+      "e": "top"
+    },
+    {
+      "from": 68,
+      "to": 79,
+      "s": "right",
+      "e": "left"
+    },
+    {
+      "from": 79,
+      "to": 80,
+      "s": "right",
+      "e": "left"
+    },
+    {
+      "from": 55,
+      "to": 57,
+      "s": "left",
+      "e": "top"
+    },
+    {
+      "from": 53,
+      "to": 56,
+      "s": "bottom",
+      "e": "left",
+      "via": [
+        {
+          "x": 440,
+          "y": 2956
+        },
+        {
+          "x": 440,
+          "y": 3005
+        }
+      ],
+      "viaHand": true
     }
   ]
 }

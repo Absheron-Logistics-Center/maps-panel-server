@@ -1,0 +1,69 @@
+/* rulers.css (2.2.30): the ruler button + menu, the rulers, the guide lines, the grid */
+.rb-wrap { position: relative; display: inline-flex; }
+.topbar.tb-edit .hist-btn.rb-btn.on, .rb-btn.on { border-color: var(--primary); color: var(--primary); background: var(--surface-soft); }
+.rb-menu {
+  position: absolute; right: 0; top: calc(100% + 8px); z-index: 300; width: 250px; padding: 6px;
+  background: var(--surface); border: 1px solid var(--border); border-radius: 10px; box-shadow: var(--sh-md, 0 12px 28px rgba(28, 75, 100, .16));
+}
+.rb-menu > button {
+  display: flex; align-items: center; gap: 9px; width: 100%; padding: 8px 9px; border: 0; border-radius: 6px;
+  background: transparent; color: var(--text-primary); font: inherit; font-size: 12.5px; font-weight: 600; cursor: pointer; text-align: left;
+}
+.rb-menu > button:hover:not(:disabled) { background: var(--surface-soft); }
+.rb-menu > button:disabled { opacity: .5; cursor: default; }
+.rb-menu > button svg { color: var(--text-secondary); flex: none; }
+.rb-menu > button > span:not(.rb-sw) { flex: 1; }
+.rb-menu > button > small { color: var(--text-muted); font-size: 11px; font-weight: 600; }
+.rb-sep { height: 1px; background: var(--border); margin: 4px 2px; }
+.rb-hint { margin: 2px 9px 4px; font-size: 11px; line-height: 1.45; color: var(--text-muted); }
+.rb-menu > button > .rb-sw, .rb-sw { position: relative; width: 28px; min-width: 28px; max-width: 28px; height: 16px; border-radius: 9px; background: var(--border-strong, #cbd5dc); flex: none; transition: background .15s; }
+.rb-sw > span { position: absolute; left: 2px; top: 2px; width: 12px; height: 12px; border-radius: 50%; background: #fff; box-shadow: 0 1px 2px rgba(0, 0, 0, .2); transition: transform .15s; }
+.rb-menu > button > .rb-sw.on, .rb-sw.on { background: var(--primary); }
+.rb-sw.on > span { transform: translateX(12px); }
+
+.rulers { position: fixed; inset: 0; pointer-events: none; z-index: 45; }
+.ruler-top, .ruler-left, .ruler-corner { position: fixed; pointer-events: auto; background: var(--surface-soft, #f7f9fb); }
+.ruler-top { border-bottom: 1px solid var(--border); }
+.ruler-left { border-right: 1px solid var(--border); }
+.ruler-top.can-drag { cursor: ns-resize; }
+.ruler-left.can-drag { cursor: ew-resize; }
+.ruler-corner { width: 20px; height: 20px; display: grid; place-items: center; color: var(--text-muted); border-right: 1px solid var(--border); border-bottom: 1px solid var(--border); box-sizing: border-box; }
+.ruler-corner .on { color: var(--primary); }
+
+.guide-layer { position: absolute; left: 0; top: 0; z-index: 23; /* 2.3.1: under the tab panel */ pointer-events: none; }
+.guide { position: absolute; pointer-events: none; }
+.guide-v { top: 0; width: 0; border-left: 1.5px dashed #e11d74; }
+.guide-h { left: 0; height: 0; border-top: 1.5px dashed #e11d74; }
+.guide.can-drag { pointer-events: auto; }
+.guide-v.can-drag { cursor: ew-resize; }
+.guide-h.can-drag { cursor: ns-resize; }
+.guide.can-drag::before { content: ''; position: absolute; }
+.guide-v.can-drag::before { left: -5px; top: 0; bottom: 0; width: 9px; }
+.guide-h.can-drag::before { top: -5px; left: 0; right: 0; height: 9px; }
+.guide.preview { opacity: .9; }
+.guide-tag { position: absolute; left: 4px; top: 4px; background: #e11d74; color: #fff; font: 700 10px/1 system-ui, sans-serif; padding: 2px 4px; border-radius: 3px; white-space: nowrap; }
+
+/* Tor (2.2.32): one light grid over the whole view (see useGridBg.js), lane dividers drawn darker on top */
+.diagram-container.show-grid {
+  --g-line: color-mix(in srgb, var(--primary) 7%, transparent);
+  background-image: linear-gradient(to right, var(--g-line) 1px, transparent 1px), linear-gradient(to bottom, var(--g-line) 1px, transparent 1px);
+  background-size: var(--g-size, 20px) var(--g-size, 20px);
+  background-position: var(--g-x, 0) var(--g-y, 0);
+  background-attachment: local;
+}
+.diagram-container.show-grid .rail-layer,
+.diagram-container.show-grid .rail-layer::before {
+  background-color: var(--surface, #fff);
+  background-image: linear-gradient(to right, var(--g-line) 1px, transparent 1px), linear-gradient(to bottom, var(--g-line) 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+.diagram-container.show-grid .rail-layer { background-position: calc(var(--g-off, 0px) * -1) 0; }
+.diagram-container.show-grid .rail-layer::before { background-position: right var(--g-off, 0px) top 0; }
+.diagram-container.show-grid .lane-row { border-bottom-color: color-mix(in srgb, var(--primary) 38%, transparent); }
+html[data-theme="dark"] .diagram-container.show-grid { --g-line: rgba(255, 255, 255, .06); }
+html[data-theme="dark"] .diagram-container.show-grid .lane-row { border-bottom-color: rgba(255, 255, 255, .28); }
+@media print { .rulers, .guide-layer { display: none !important; } }
+
+/* with the rulers on, the view moves over by the ruler's width only, so the diagram keeps
+   the same 16px gap to the ruler that it has to the window edge without rulers */
+.diagram-container.has-rulers { padding-left: 36px; }

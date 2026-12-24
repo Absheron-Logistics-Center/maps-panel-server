@@ -1,0 +1,29 @@
+/* autoArrows.css (2.2.21): the "Avtomatik oxlar" tiles in the Oxlar panel (design B) */
+.aa-tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.aa-tile {
+  display: flex; flex-direction: column; align-items: center; gap: 2px; min-width: 0;
+  padding: 6px 4px 7px; border: 1px solid var(--border, #e3e9ee); border-radius: var(--r-sm, 8px);
+  background: var(--surface, #fff); cursor: pointer; font: inherit; text-align: center;
+  transition: border-color .15s, box-shadow .15s;
+}
+.aa-tile svg { width: 100%; height: auto; display: block; border-radius: 5px; background: var(--bg-soft, #f4f7fa); margin-bottom: 4px; }
+.aa-tile b { font-size: 12px; font-weight: 650; color: var(--text-primary); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
+.aa-tile span { font-size: 10px; color: var(--text-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
+.aa-tile:hover { border-color: var(--primary-light, #adc8d3); }
+.aa-tile.on { border-color: var(--primary, #3a7894); box-shadow: var(--ring, 0 0 0 3px rgba(58, 120, 148, .16)); }
+.aa-node { fill: var(--primary, #3a7894); }
+.aa-t { font-size: 7px; font-weight: 700; fill: #fff; text-anchor: middle; font-family: var(--font-num); }
+.aa-line { fill: none; stroke: var(--text-secondary, #5b7385); stroke-width: 1.2; }
+.aa-head { fill: var(--text-secondary, #5b7385); }
+.aa-chk { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--text-primary); cursor: pointer; margin-top: 2px; }
+.aa-chk input { width: 15px; height: 15px; accent-color: var(--primary); margin: 0; }
+.aa-chk.off { color: var(--text-muted); cursor: default; }
+.aa-go { display: flex; align-items: center; gap: 10px; margin-top: 4px; }
+.aa-count { flex: 1; font-size: 12.5px; color: var(--text-secondary); }
+.aa-count b { color: var(--text-primary); font-weight: 700; }
+.aa-go .sp-btn { flex: none; }
+/* the panel styles every input at full width: a checkbox stays a checkbox */
+.admin-panel .editor-sidebar.sp .editor-sidebar-body .aa-chk input[type="checkbox"],
+.aa-chk input[type="checkbox"] { width: 15px; height: 15px; min-width: 0; flex: none; padding: 0; border: 0; box-shadow: none; }
+.aa-chk { justify-content: flex-start; }
+.aa-chk > span { flex: 1; min-width: 0; }

@@ -11,7 +11,9 @@ export const SHAPES = [
   'subprocess', 'manualinput', 'document', 'preparation', 'delay', 'trapezoid',
   'triangledown', 'roundright',
   // 1.8.25: nine shapes from Visio's flowchart stencils (shapes/newShapes.js)
-  'circle', 'offpage', 'database', 'documents', 'display', 'looplimit', 'annotation', 'extract', 'storage'
+  'circle', 'offpage', 'database', 'documents', 'display', 'looplimit', 'annotation', 'extract', 'storage',
+  // 2.2.9: six more from Visio's workflow shapes (shapes/newShapes.js)
+  'card', 'papertape', 'directdata', 'processes', 'msgto', 'msgfrom'
 ];
 export const STYLES = ['solid', 'stroke', 'dashed'];
 
@@ -20,7 +22,8 @@ export const STYLES = ['solid', 'stroke', 'dashed'];
 // diamond/parallelogram were the original two; preparation, manualinput,
 // document, trapezoid and triangledown reuse the same overlay mechanism.
 export const SVG_SHAPES = ['diamond', 'parallelogram', 'preparation', 'manualinput', 'document', 'trapezoid', 'triangledown',
-  'circle', 'offpage', 'database', 'documents', 'display', 'looplimit', 'annotation', 'extract', 'storage', 'roundright'];
+  'circle', 'offpage', 'database', 'documents', 'display', 'looplimit', 'annotation', 'extract', 'storage', 'roundright',
+  'card', 'papertape', 'directdata', 'processes', 'msgto', 'msgfrom'];
 
 export const SHAPE_LABEL = {
   pill: 'Başlıq',
@@ -44,6 +47,12 @@ export const SHAPE_LABEL = {
   annotation: 'Qeyd mötərizəsi',
   extract: 'Çıxarış',
   storage: 'Daxili yaddaş',
+  card: 'Kart',
+  papertape: 'Kağız lent',
+  directdata: 'Birbaşa məlumat',
+  processes: 'Çoxlu proses',
+  msgto: 'İstifadəçiyə mesaj',
+  msgfrom: 'İstifadəçidən mesaj',
 };
 
 export const STYLE_LABEL = {
@@ -95,6 +104,12 @@ export function nodeDefaults(shape) {
     case 'annotation': return { w: 200, h: 70 };
     case 'extract': return { w: 180, h: 130 };
     case 'storage': return { w: 200, h: 85 };
+    case 'card': return { w: 200, h: 80 };
+    case 'papertape': return { w: 200, h: 84 };
+    case 'directdata': return { w: 210, h: 80 };
+    case 'processes': return { w: 200, h: 92 };
+    case 'msgto': return { w: 200, h: 80 };
+    case 'msgfrom': return { w: 200, h: 80 };
     default: return { w: 200, h: 70 };
   }
 }

@@ -10,6 +10,8 @@
 import { Fragment, useEffect, useLayoutEffect, useMemo, useRef, useState, useCallback, lazy, Suspense } from 'react';
 import { createPortal } from 'react-dom';
 import { X, MessageCircle, MonitorPlay, Send, CornerDownRight } from 'lucide-react';
+// 2.2.23: the message box in the new comment card's look
+import './presenceWrite/presenceWrite.css';
 import { getToken } from '../api/client.js';
 
 const API_URL = import.meta.env.VITE_API_URL || '';
@@ -267,15 +269,18 @@ export default function PresenceLayer({ page, me }) {
       r.stop = r.rrweb.record({
         emit(e) {
           r.buf.push(e);
-          if (!r.timer) r.timer = setTimeout(flushRecording, 25);   // send almost at once: the watcher sees it live
+          if (!r.timer) r.timer = setTimeout(flushRecording, 16);   // 2.3.1: every 16 ms (one frame; was 25) so the watcher is closer behind
         },
         blockClass: 'pr-layer',
         blockSelector: '.pr-layer, .lw-backdrop, .pr-watched, .pr-pin, .pr-asks, .pr-msgs, .pr-peer',
         maskInputOptions: { password: true },
         // the pointer every 40 ms (rrweb's default holds it 500 ms, which made it lag and jump)
-        sampling: { mousemove: 16, mousemoveCallback: 30, scroll: 50, input: 'last' },
+        // 2.3.1: scroll every 16 ms (was 50: the watcher saw the page jump while it scrolled)
+        sampling: { mousemove: 16, mousemoveCallback: 16, scroll: 16, input: 'last', canvas: 8 },
         inlineStylesheet: true,
-        recordCanvas: false,
+        // 2.3.1: canvases (the rulers) are sent as small pictures, 8 times a second at most, only when they change
+        recordCanvas: true,
+        dataURLOptions: { type: 'image/webp', quality: 0.7 },
         collectFonts: false
       }) || null;
     } catch (e) { console.warn('[live view]', e); }
@@ -863,24 +868,29 @@ export default function PresenceLayer({ page, me }) {
             </>
           )}
           {peer.mode === 'write' && (
-            <div className="pr-peer-write" role="dialog" aria-label={`${peer.name} üçün mesaj`}>
-              <div className="pr-peer-to"><span className="pr-msg-av">{String(peer.name || '?').trim().charAt(0).toLocaleUpperCase('az')}</span><b>{peer.name}</b><small>ekranında göstəriləcək</small>
-                <button type="button" className="pr-msg-x" onClick={() => setPeer(null)} aria-label="Bağla" title="Bağla"><X size={14} /></button>
+            <div className="pr-peer-write pw-b" role="dialog" aria-label={`${peer.name} üçün mesaj`}>
+              {/* 2.2.23: the new comment card's look (design B): head, writing area, foot with Göndər */}
+              <div className="pw-head">
+                <span className="pr-msg-av">{String(peer.name || '?').trim().charAt(0).toLocaleUpperCase('az')}</span>
+                <span className="pw-who"><b>{peer.name}</b><small>ekranında göstəriləcək</small></span>
+                <button type="button" className="pr-msg-x pw-x" onClick={() => setPeer(null)} aria-label="Bağla" title="Bağla"><X size={15} /></button>
               </div>
-              <textarea
-                autoFocus rows={3} maxLength={500} placeholder="Mesajınız..."
-                value={peer.text}
-                onChange={e => setPeer(p => p && { ...p, text: e.target.value })}
-                onKeyDown={e => {
-                  e.stopPropagation();
-                  if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); sendPeer(); }
-                  if (e.key === 'Escape') setPeer(null);
-                }}
-              />
-              {peer.err && <div className="pr-msg-err">{peer.err}</div>}
-              <div className="pr-msg-actions">
-                <span className="pr-peer-hint">Enter: göndər · Shift+Enter: yeni sətir</span>
-                <button type="button" className="pr-msg-send" disabled={peer.busy || !peer.text.trim()} onClick={sendPeer}><Send size={13} />Göndər</button>
+              <div className="pw-body">
+                <textarea
+                  autoFocus rows={3} maxLength={500} placeholder="Mesajınızı yazın..."
+                  value={peer.text}
+                  onChange={e => setPeer(p => p && { ...p, text: e.target.value })}
+                  onKeyDown={e => {
+                    e.stopPropagation();
+                    if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); sendPeer(); }
+                    if (e.key === 'Escape') setPeer(null);
+                  }}
+                />
+                {peer.err && <div className="pr-msg-err">{peer.err}</div>}
+              </div>
+              <div className="pw-foot">
+                <span className="pw-count">{peer.text.length ? `${peer.text.length} / 500` : 'Enter: göndər'}</span>
+                <button type="button" className="pw-send" disabled={peer.busy || !peer.text.trim()} onClick={sendPeer} title="Enter: göndər · Shift+Enter: yeni sətir"><Send size={13} />Göndər</button>
               </div>
             </div>
           )}

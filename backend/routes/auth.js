@@ -2,7 +2,7 @@ import express from 'express';
 import jwt from 'jsonwebtoken';
 import { logActivity } from './activity.js';
 import {
-  readAccounts, updateAccounts, developerOf, checkPassword, hashPassword, isDisabled, accessOf, foldersOf, DEV_USERNAME
+  readAccounts, updateAccounts, developerOf, checkPassword, hashPassword, isDisabled, accessOf, foldersOf, DEV_USERNAME, cleanName
 } from '../services/accounts.js';
 
 const router = express.Router();
@@ -59,6 +59,7 @@ export function requireAuth(req, res, next) {
     );
 
     req.user = decoded;
+    if (typeof decoded?.name === 'string') req.user.name = cleanName(decoded.name);   // 2.2.16: old tokens too
 
   } catch (e) {
 
@@ -90,7 +91,7 @@ function sign(user, { builtin = false } = {}) {
     username: user.username,
     // the developer is an admin everywhere; `dev` unlocks the developer-only parts
     role: dev ? 'admin' : user.role,
-    name: user.name || user.username,
+    name: cleanName(user.name) || user.username,
     ...(dev ? { dev: true } : {}),
     ...(builtin ? { builtin: true } : {})
   };

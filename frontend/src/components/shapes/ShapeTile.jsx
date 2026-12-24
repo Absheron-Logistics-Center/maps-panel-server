@@ -25,6 +25,9 @@ export default function ShapeTile({ shape, style = 'solid', color = 'var(--prima
     <svg className={className} viewBox="0 0 64 40" aria-hidden="true">
       {t.d2 && <path d={t.d2} style={st} {...rest} strokeLinejoin="round" />}
       <path d={t.d} style={st} {...rest} strokeLinejoin="round" />
+      {/* 2.2.9: a line drawn over the shape (Birbaşa məlumat's end): white on Tam, the colour otherwise */}
+      {t.rim && <path d={t.rim} style={{ fill: 'none', stroke: style === 'solid' ? PAPER : color }} strokeWidth={style === 'solid' ? 1.6 : 2}
+        strokeDasharray={style === 'dashed' ? '4 3' : undefined} strokeLinecap="round" />}
     </svg>
   );
 }
@@ -36,6 +39,7 @@ export function shapeTileUrl(shape, style = 'solid', color = PRIMARY) {
   const attr = `fill="${a.fill}" stroke="${a.stroke}" stroke-width="${a.strokeWidth}"` +
     (a.strokeDasharray ? ` stroke-dasharray="${a.strokeDasharray}"` : '') + ' stroke-linejoin="round"';
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="-2 -2 68 44" width="136" height="88">` +
-    (t.d2 ? `<path d="${t.d2}" ${attr}/>` : '') + `<path d="${t.d}" ${attr}/></svg>`;
+    (t.d2 ? `<path d="${t.d2}" ${attr}/>` : '') + `<path d="${t.d}" ${attr}/>` +
+    (t.rim ? `<path d="${t.rim}" fill="none" stroke="${style === 'solid' ? paperNow() : color}" stroke-width="${style === 'solid' ? 1.6 : 2}"${style === 'dashed' ? ' stroke-dasharray="4 3"' : ''}/>` : '') + '</svg>';
   return `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`;
 }

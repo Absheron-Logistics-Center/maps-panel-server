@@ -1,0 +1,14 @@
+/* themePresets.css (2.2.14): the ready-made theme tiles (Rəng Seçimi, design A) */
+.tp-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.tp-tile {
+  display: flex; flex-direction: column; align-items: stretch; gap: 5px; min-width: 0;
+  padding: 6px; border: 1px solid var(--border, #e3e9ee); border-radius: var(--r-sm, 8px);
+  background: var(--surface, #fff); cursor: pointer; font: inherit;
+  transition: border-color .15s, box-shadow .15s;
+}
+.tp-tile svg { display: block; width: 100%; height: auto; border-radius: 5px; }
+.tp-bg { fill: var(--bg-soft, #f4f7fa); }
+.tp-tile > span { font-size: 11.5px; font-weight: 600; color: var(--text-secondary); text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.tp-tile:hover { border-color: var(--primary-light, #adc8d3); }
+.tp-tile.on { border-color: var(--primary, #3a7894); box-shadow: var(--ring, 0 0 0 3px rgba(58, 120, 148, .16)); }
+.tp-tile.on > span { color: var(--text-primary); }

@@ -5,7 +5,6 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { X } from './icons.jsx';
-import { MessageCirclePlus } from 'lucide-react';
 import { SHAPES, STYLES, SHAPE_LABEL, STYLE_LABEL } from './nodeStyle.js';
 import ShapeTile from './shapes/ShapeTile.jsx';
 import './sidePanel/menus.css';
@@ -78,11 +77,7 @@ export default function CanvasAddMenu({ at, onPick, onClose }) {
         <span>{t('canvasadd.title', 'Bura əlavə et')}</span>
         <button className="sel-ctx-close" onClick={onClose} title="Bağla"><X size={13} /></button>
       </div>
-      {/* a comment pinned to this spot (comments/CommentsLayer.jsx) */}
-      <button type="button" className="cam-comment" role="menuitem"
-        onClick={() => { window.dispatchEvent(new CustomEvent('mp-comment-new', { detail: { x: at.sx, y: at.sy } })); onClose(); }}>
-        <MessageCirclePlus size={15} />{t('canvasadd.comment', 'Şərh yaz')}
-      </button>
+      {/* 2.2.10: comments are written with the Şərh tab in the top bar now */}
       <div className="seg-toggle cam-styles">
         {STYLES.map(s => (
           <button key={s} type="button" className={style === s ? 'on' : ''}
@@ -97,8 +92,8 @@ export default function CanvasAddMenu({ at, onPick, onClose }) {
           return (
             <button key={shape} type="button" className="cam-shape" role="menuitem" title={label}
               onClick={() => { onPick(shape, style); onClose(); }}>
+              {/* 2.2.10: the shape only; its name shows on hover */}
               <span className="cam-thumb"><ShapeTile shape={shape} style={style} /></span>
-              <span className="cam-label">{label}</span>
             </button>
           );
         })}

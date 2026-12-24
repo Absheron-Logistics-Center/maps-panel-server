@@ -544,6 +544,10 @@ router.post('/chat', async (req, res, next) => {
       // counts ("20 qovluq" but 12 made)… go back to the model once or twice
       // instead of letting a folder land in the wrong place.
       lintProblems = lintActions((parsed.actions || []).filter(a => a.type !== 'read_diagram' && a.type !== 'read_data'), context, last.content);
+      // 2.2.15: an answer cut off at the length limit loses its last part (the arrows of a long diagram)
+      if (out.truncated && (parsed.actions || []).some(a => a.type === 'create_diagram' || a.type === 'generate_diagram')) {
+        lintProblems.unshift('Cavab uzunluq limitinə görə KƏSİLDİ — diaqramın sonu (oxlar) itdi. "general" və "risks" mətnlərini qısalt (hər biri ən çox 1 qısa cümlə) və TAM cavabı (bütün nodes VƏ edges) yenidən yaz.');
+      }
       if (lintProblems.length && lintRounds < 2 && round < 3) {
         lintRounds++;
         send('reset', {});

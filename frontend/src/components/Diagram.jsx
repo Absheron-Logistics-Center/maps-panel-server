@@ -28,6 +28,7 @@ import SaveReminder from './SaveReminder.jsx';
 import SaveStatus from './SaveStatus.jsx';
 import NameModal from './NameModal.jsx';
 import { repackLanes, newLaneId } from './laneRepack.js';
+import { alignNodes } from './alignTab/align.js';
 import { copyBoxes, pasteBoxes, hasClip } from './clipboard/diagramClipboard.js';
 import { buildFromSpec, findLane, nextNodeId as nextFreeNodeId, portsFor, safeShape, safeStyle } from './ai/aiBuild.js';
 import { buildDiagramSvg } from './diagramExport.js';
@@ -39,6 +40,12 @@ import { exportDiagramToJson, exportDiagramToPdf } from './diagramExport.js';
 import CanvasToggle from '../theme/CanvasToggle.jsx';
 // 1.9.34: presentation bar, design A (square buttons)
 import './presentBar/presentBar.css';
+// 2.2.12: the canvas makes room for the side panel as it slides in
+import './panelSlide/panelSlide.css';
+import DiagramSearch from './diagramSearch/DiagramSearch.jsx';
+import RulerButton from './rulers/RulerButton.jsx';
+import Rulers from './rulers/Rulers.jsx';
+import { useRulers, guidesOf } from './rulers/rulerStore.js';
 import { usePresentDock } from './presentBar/usePresentDock.js';
 import { downloadBlob, safeFileName } from './pdfFiles.js';
 import { diagramToVsdx } from './export/vsdxWriter.js';
@@ -725,6 +732,53 @@ export default function Diagram({ processId, focusNodeId, onBack, onLogout, onOp
       const r = repackLanes(p.lanes, nodes);
       return { ...p, lanes: r.lanes, nodes: r.nodes };
     }, 'nudge-nodes');
+  }, []);
+
+  /** 2.2.10: Hizala: line up the selected boxes (alignTab/align.js), then put each box in the lane its
+   *  middle is in and repack the lanes, like a move. One undo step. */
+  const alignSelected = useCallback((op) => {
+    const sel = selectionRef.current;
+    const ids = selectedIdsRef.current.length ? selectedIdsRef.current
+      : (sel && sel.kind === 'node' ? [sel.id] : []);
+    if (!ids.length) return;
+    updateProcess(p => {
+      const moved = alignNodes(p.nodes, ids, op);
+      if (moved === p.nodes) return p;
+      const idSet = new Set(ids.map(String));
+      const nodes = moved.map(n => {
+        if (!idSet.has(String(n.id))) return n;
+        const cy = (n.y || 0) + (n.h || 100) / 2;
+        let laneId = n.laneId, best = Infinity, contained = false;
+        for (const lane of p.lanes) {
+          if (cy >= lane.y && cy < lane.y + lane.h) { laneId = lane.id; contained = true; break; }
+          const dist = Math.min(Math.abs(cy - lane.y), Math.abs(cy - (lane.y + lane.h)));
+          if (!contained && dist < best) { best = dist; laneId = lane.id; }
+        }
+        return laneId === n.laneId ? n : { ...n, laneId };
+      });
+      // the lanes are fitted again only when a box went to another lane or out of its lane;
+      // otherwise nothing but the selected boxes moves
+      const outside = nodes.some((n, i) => {
+        if (!idSet.has(String(n.id))) return false;
+        if (n.laneId !== p.nodes[i].laneId) return true;
+        const lane = p.lanes.find(l => l.id === n.laneId);
+        return !lane || n.y < lane.y || n.y + (n.h || 100) > lane.y + lane.h;
+      });
+      if (!outside) return { ...p, nodes };
+      const r = repackLanes(p.lanes, nodes);
+      // fitting the lanes can shift the boxes a little (each with its lane): line them up again,
+      // and fit once more only if that took a box out of its lane
+      const again = alignNodes(r.nodes, ids, op);
+      if (again === r.nodes) return { ...p, lanes: r.lanes, nodes: r.nodes };
+      const out2 = again.some(n => {
+        if (!idSet.has(String(n.id))) return false;
+        const lane = r.lanes.find(l => l.id === n.laneId);
+        return !lane || n.y < lane.y || n.y + (n.h || 100) > lane.y + lane.h;
+      });
+      if (!out2) return { ...p, lanes: r.lanes, nodes: again };
+      const r2 = repackLanes(r.lanes, again);
+      return { ...p, lanes: r2.lanes, nodes: r2.nodes };
+    }, `align-${op}`);
   }, []);
 
   /** Apply a patch (color/style) to all selected nodes at once. */
@@ -1770,6 +1824,8 @@ export default function Diagram({ processId, focusNodeId, onBack, onLogout, onOp
     return Math.max(0.1, Math.floor(Math.min(1, availW / dims.w, availH / dims.h) * 100) / 100);
   })();
   const viewZoom = fitZoom ?? zoom;
+  const rulerState = useRulers();
+  const showRulers = !isViewer && editMode && !!process && rulerState.rulers;   // 2.2.30
   zoomRef.current = viewZoom;
   // after a zoom step, put the anchored point back under the pointer / top-left corner
   // before the screen is drawn
@@ -1864,6 +1920,11 @@ export default function Diagram({ processId, focusNodeId, onBack, onLogout, onOp
           {/* the notification bell sits with the AI button (icon tools), before the text buttons */}
           {!isViewer && editMode && (
             <SaveReminder editMode={editMode} dirty={dirty} onSave={save} />
+          )}
+          {/* 2.2.30: rulers, guide lines, magnet, grid */}
+          {!isViewer && editMode && process && (
+            <RulerButton guideCount={guidesOf(process).v.length + guidesOf(process).h.length}
+              onClearGuides={() => updateProcess(p => ({ ...p, guides: { v: [], h: [] } }), 'guides-clear')} />
           )}
 
           <span className="tb-sep" aria-hidden="true" />
@@ -1986,10 +2047,17 @@ export default function Diagram({ processId, focusNodeId, onBack, onLogout, onOp
 
       <div className={`diagram-wrap ${editMode ? 'edit-mode' : ''} ${presenting ? 'presenting' : ''}`}>
         <div className="diagram-main" style={themeVars(process)}>
+          {showRulers && (
+            <Rulers containerRef={containerRef} topInset={panelOpen ? navbarH - 60 : 0} zoom={viewZoom} editable
+              selRect={selection?.kind === 'node' ? (process.nodes.find(n => String(n.id) === String(selection.id)) || null) : null}
+              onAddGuide={(axis, pos) => updateProcess(p => { const g = guidesOf(p); return { ...p, guides: { ...g, [axis]: [...g[axis], pos] } }; }, `guide-add-${Date.now()}`)} />
+          )}
           <div
-            className={`diagram-container ${fitWidth && !editMode ? 'fit' : ''}`}
+            className={`diagram-container ${fitWidth && !editMode ? 'fit' : ''} ${!isViewer && editMode && panelOpen ? (sidebarOpen ? 'sb-open' : 'sb-shut') : ''} ${showRulers ? 'has-rulers' : ''}`}
             ref={containerRef}
-            style={!isViewer && editMode && panelOpen ? { paddingTop: navbarH - 60, marginRight: sidebarOpen ? 400 : undefined } : undefined}
+            style={!isViewer && editMode && panelOpen
+              ? { paddingTop: navbarH - 60 + (showRulers ? 21 : 0), marginRight: sidebarOpen ? 400 : undefined }
+              : (showRulers ? { paddingTop: 37 } : undefined)}
           >
             {loading && (
               <div className="empty-state"><Loader2 size="page" label="Yüklənir..." /></div>
@@ -2002,6 +2070,8 @@ export default function Diagram({ processId, focusNodeId, onBack, onLogout, onOp
               const canvas = (
                 <DiagramCanvas
                   process={process}
+                  onGuides={(fn, tag) => updateProcess(p => ({ ...p, guides: fn(guidesOf(p)) }), tag)}
+                  onInk={(fn, tag) => updateProcess(p => ({ ...p, ink: fn(Array.isArray(p.ink) ? p.ink : []) }), tag)}
                   selectedNodeId={editMode && selection?.kind === 'node' ? selection.id : null}
                   selectedEdgeId={editMode && selection?.kind === 'edge' ? selection.id : null}
                   modalNodeId={!editMode && selection?.kind === 'node' ? selection.id : null}
@@ -2042,7 +2112,7 @@ export default function Diagram({ processId, focusNodeId, onBack, onLogout, onOp
             })()}
           </div>
           {!loading && !error && process && !(!isViewer && editMode && panelOpen) && (
-            <ZoomSlider zoom={viewZoom} onZoom={(z) => zoomAround(z)}
+            <ZoomSlider zoom={viewZoom} onZoom={(z) => zoomAround(z)} process={process}
               shifted={!isViewer && editMode && panelOpen && sidebarOpen} />
           )}
         </div>
@@ -2063,6 +2133,10 @@ export default function Diagram({ processId, focusNodeId, onBack, onLogout, onOp
             onArchive={onArchiveDiagram}
             zoom={zoom}
             onZoom={zoomAround}
+            alignCount={selectedIds.length || (selection && selection.kind === 'node' ? 1 : 0)}
+            onAlign={alignSelected}
+            selectedIds={selectedIds}
+            clearMulti={() => setSelectedIds([])}
           />
           </ErrorBoundary>
         )}
@@ -2276,11 +2350,13 @@ function normalizeProcess(p) {
 
 /* Top-right zoom control (view mode): semi-transparent, floats over the canvas, only
    scales the diagram. 25%–200%, starts at 100%, click the % to reset. */
-function ZoomSlider({ zoom, onZoom, shifted }) {
+function ZoomSlider({ zoom, onZoom, shifted, process }) {
   const pct = Math.round(zoom * 100);
   return (
     // 1.9.32: a dock holds the dark-mode background switch (its own box) and the zoom box side by side
     <div className={`zoom-dock ${shifted ? 'shifted' : ''}`} onMouseDown={e => e.stopPropagation()}>
+    {/* 2.2.23: find a step (a faded button that opens into the search box) */}
+    {process && <DiagramSearch process={process} variant="float" />}
     <CanvasToggle />
     <div className="zoom-slider">
       <button className="zoom-btn" onClick={() => onZoom(zoom - 0.1)} title="Kiçilt (Ctrl + təkər)" aria-label="Kiçilt"><Minus size={15} /></button>

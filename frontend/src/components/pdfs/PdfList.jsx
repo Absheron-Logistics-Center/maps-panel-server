@@ -1,6 +1,7 @@
 import { MoreVertical } from 'lucide-react';
 import FileButton from '../fileButton/FileButton.jsx';
 import { useState, useEffect, useRef } from 'react';
+import ArchiveConfirm from '../archiveConfirm/ArchiveConfirm.jsx';
 import { LogoFull } from '../Logo.jsx';
 import HubBar from '../hubBar/HubBar.jsx';
 import { useAi } from '../ai/AiHost.jsx';
@@ -314,8 +315,10 @@ export default function PdfList({
     setSettings(next);
   }
 
+  // 2.2.27: only the first load shows the loading screen; later reloads (after archiving ...) are quiet
+  const loadedOnce = useRef(false);
   async function load() {
-    setLoading(true);
+    if (!loadedOnce.current) setLoading(true);
     setError('');
     try {
       const data = await apiClient.list();
@@ -344,6 +347,7 @@ export default function PdfList({
       setError(e.message);
       if (e.status === 401) onLogout();
     } finally {
+      loadedOnce.current = true;
       setLoading(false);
     }
   }
@@ -979,20 +983,8 @@ export default function PdfList({
                     </button>
                     {isAdmin && (
                       <>
-                        {pendingArchive === p.id ? (
-                          <div className="archive-confirm">
-                            <span className="archive-confirm-q"> </span>
-                            <button className="action-btn confirm-yes" title="Təsdiq et"
-                              onClick={(e) => confirmArchive(e, p)}>
-                              <Archive size={15} /><span>Təsdiq</span>
-                            </button>
-                            <button className="action-btn" title="Ləğv et"
-                              onClick={cancelArchive}>
-                              <span>Ləğv</span>
-                            </button>
-                          </div>
-                        ) : (
-                          <>
+                        {/* 2.2.28 (design B): the buttons stay; the question opens under the archive button */}
+                        <>
                             {!p.noFile && p.filename && (
                               <button className="action-btn" title="Faylı dəyiş (yenisini yüklə)"
                                 disabled={busy === p.id}
@@ -1004,12 +996,14 @@ export default function PdfList({
                               onClick={(e) => { e.stopPropagation(); setModal({ mode: 'edit', pdf: p }); }} title="Redaktə et">
                               <Edit3 size={15} />
                             </button>
-                            <button className="action-btn action-btn-icon nospace"
-                              onClick={(e) => requestArchive(e, p)} title="Arxivə köçür">
-                              <Archive size={15} />
-                            </button>
-                          </>
-                        )}
+                            <span className="ac-anchor">
+                              <button className={`action-btn action-btn-icon nospace ${pendingArchive === p.id ? 'ac-on' : ''}`}
+                                onClick={(e) => (pendingArchive === p.id ? cancelArchive(e) : requestArchive(e, p))} title="Arxivə köçür">
+                                <Archive size={15} />
+                              </button>
+                              {pendingArchive === p.id && <ArchiveConfirm onYes={(e) => confirmArchive(e, p)} onNo={cancelArchive} />}
+                            </span>
+                        </>
                       </>
                     )}
                   </div>

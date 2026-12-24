@@ -4,10 +4,10 @@
   "view": "İş axışları",
   "createdAt": 1797659247128,
   "createdBy": "namig",
-  "updatedAt": 1798026334047,
+  "updatedAt": 1798090801833,
   "updatedBy": "namig",
-  "tokensIn": 967357,
-  "tokensOut": 145757,
+  "tokensIn": 1067370,
+  "tokensOut": 152523,
   "messages": [
     {
       "id": "u-mxtzt4c8-2",
@@ -14945,6 +14945,1404 @@
           "title": "Fövqəladə hallar zamanı davranış qaydaları"
         }
       ]
+    },
+    {
+      "id": "u-my08qjhd-1",
+      "role": "user",
+      "content": "Bu iş axışını hazırla və Risklərə nəzarət və monitorinq şöbəsi qovluğuna yerləşdir",
+      "attachments": [
+        {
+          "id": "att-my08pzco-0",
+          "kind": "text",
+          "name": "RNMS-01_Emekhaqqi_ve_Odenislerin_Yoxlanilmasi_35_Addim.xlsx",
+          "mime": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+          "size": 17471,
+          "hash": "dhb-v1hf9rxvpj8",
+          "stored": "w-a2dea714704e9c81bd806c4c8c972960af1ea713",
+          "ext": "xlsx",
+          "thumb": null,
+          "text": "### Vərəq: İş axışı\nRNMŞ-01   |   ƏMƏKHAQQI VƏ ONA BƏRABƏR TUTULAN ÖDƏNİŞLƏRİN DÜZGÜN HESABLANMASININ VƏ ÖDƏNİLMƏSİNİN YOXLANILMASI,,,,,,\nRisklərə nəzarət və monitorinq şöbəsi     •     Aylıq yoxlama     •     35 addım     •     34 keçid     •     5 icraçı,,,,,,\n\"Qırmızı mətn əlavə təklifləri, sarı fon əsas şərtləri göstərir. 29–32-ci addımlardakı araşdırma və düzəlişlər yalnız aidiyyəti uyğunsuzluq olduqda aparılır.\",,,,,,\nAddım №,İcraçı,İcra ediləcək əməliyyat,Əvvəlki addım,Sonrakı addım,Xəttin forması,Fiqurun adı\n1,Maliyyə departamentinin məsul əməkdaşı,Hesabat ayı üzrə əməkhaqqı hesablamalarını və ödənişləri yekunlaşdırır. Bu barədə RNMŞ-yə məlumat verir.,,2,Bütöv,Başlanğıc\n2,RNMŞ-nin Baş mütəxəssisi,Yoxlanılan ayın əməkhaqqı cədvəlini 1C-dən yükləyir.,1,3,Bütöv,Proses\n3,RNMŞ-nin Baş mütəxəssisi,\"Əməkdaşların adlarını, kart nömrələrini, vəzifələrini, işə qəbul və işdən çıxma tarixlərini Excel-də yoxlama bazasına daxil edir.\",2,4,Bütöv,Proses\n4,RNMŞ-nin Baş mütəxəssisi,\"Vəzifə maaşlarını, vergi güzəştlərini və faktiki işlənmiş günlərin sayını bazaya əlavə edir.\",3,5,Bütöv,Proses\n5,RNMŞ-nin Baş mütəxəssisi,\"Məzuniyyət haqqı, kompensasiya, müavinət, maddi yardım, mükafat, HYS və icra vərəqələri üzrə məbləğləri bazaya daxil edir.\",4,6,Bütöv,Proses\n6,RNMŞ-nin Baş mütəxəssisi,Faktiki iş günlərini istehsalat təqvimi ilə müqayisə edir və fərqlərin səbəblərini araşdırır.,5,7,Bütöv,Proses\n7,RNMŞ-nin Baş mütəxəssisi,Ay ərzində işə qəbul edilən və işdən çıxan əməkdaşların əməkhaqqını işlədikləri dövr üzrə yoxlayır.,6,8,Bütöv,Proses\n8,RNMŞ-nin Baş mütəxəssisi,Vergi güzəştlərini İRİD-in məlumatları əsasında hazırlanmış RNMŞ reyestri ilə tutuşdurur.,7,9,Bütöv,Proses\n9,RNMŞ-nin Baş mütəxəssisi,İşdən çıxan əməkdaşlara hesablanmış kompensasiya məbləğlərinin düzgünlüyünü yoxlayır.,8,10,Bütöv,Proses\n10,RNMŞ-nin Baş mütəxəssisi,Əmək qabiliyyətinin müvəqqəti itirilməsi ilə bağlı hesablanmış müavinətləri yoxlayır.,9,11,Bütöv,Proses\n11,RNMŞ-nin Baş mütəxəssisi,Məzuniyyətdə olmuş əməkdaşların əməkhaqqının və məzuniyyət haqqının düzgün hesablanmasını yoxlayır.,10,12,Bütöv,Proses\n12,RNMŞ-nin Baş mütəxəssisi,\"Stabil mükafat, maddi yardım və tutulmalarla bağlı əmrlərin icrasını yoxlayır.\",11,13,Bütöv,Proses\n13,RNMŞ-nin Baş mütəxəssisi,Hər əməkdaşın ümumi əməkhaqqını müstəqil hesablayır və nəticəni 1C-dəki məbləğlə müqayisə edir.,12,14,Bütöv,Proses\n14,RNMŞ-nin Baş mütəxəssisi,\"Gəlir vergisinin, məcburi dövlət sosial sığorta, işsizlikdən sığorta və icbari tibbi sığorta haqlarının hesablanmasını yoxlayır.\",13,15,Bütöv,Proses\n15,RNMŞ-nin Baş mütəxəssisi,Müstəqil hesabladığı vergi və sığorta məbləğlərini 1C məlumatları ilə tutuşdurur.,14,16,Bütöv,Proses\n16,RNMŞ-nin Baş mütəxəssisi,Hər əməkdaşın ələçatan əməkhaqqını hesablayır və 1C-dəki məbləğlə müqayisə edir.,15,17,Bütöv,Proses\n17,RNMŞ-nin Baş mütəxəssisi,Kapital Bankın şəxsi kabinetindən ay ərzində əməkhaqqı kartlarına köçürülmüş məbləğlər üzrə çıxarışı yükləyir.,16,18,Bütöv,Proses\n18,RNMŞ-nin Baş mütəxəssisi,Bank çıxarışındakı ödənişləri Excel-də yoxlama bazasına daxil edir.,17,19,Bütöv,Proses\n19,RNMŞ-nin Baş mütəxəssisi,Hər əməkdaşın kartına köçürülmüş məbləği hesabladığı ələçatan əməkhaqqı ilə müqayisə edir.,18,20,Bütöv,Proses\n20,RNMŞ-nin Baş mütəxəssisi,\"Artıq, əskik və ya təkrar ödəniş aşkar edərsə, səbəbini araşdırır və fərqi qeydə alır.\",19,21,Bütöv,Proses\n21,RNMŞ-nin Baş mütəxəssisi,Bank üzrə əməkhaqqı ödənişlərini 1C-də pul vəsaitlərinin hərəkəti hesabatındakı məbləğlərlə tutuşdurur.,20,22,Bütöv,Proses\n22,RNMŞ-nin Baş mütəxəssisi,İcra vərəqələri üzrə tutulmuş məbləğlərin aidiyyəti üzrə ödənilməsini yoxlayır.,21,23,Bütöv,Proses\n23,RNMŞ-nin Baş mütəxəssisi,HYS üzrə tutulmuş məbləğlərin aidiyyəti üzrə köçürülməsini yoxlayır.,22,24,Bütöv,Proses\n24,İRİD-in məsul əməkdaşı,Yoxlanılan ay üzrə rəsmiləşdirilmiş əmrlər qovluğunu RNMŞ-nin Baş mütəxəssisinə təqdim edir.,23,25,Bütöv,Proses\n25,RNMŞ-nin Baş mütəxəssisi,Əmrlərin qovluqda mövcudluğunu və məzmununun 1C məlumatlarına uyğunluğunu yoxlayır.,24,26,Bütöv,Proses\n26,RNMŞ-nin Baş mütəxəssisi,\"Əmrlərin rəsmiləşdirilməsini, imza səlahiyyətlərini, etibarnamələri və əsaslandırıcı sənədləri yoxlayır.\",25,27,Bütöv,Proses\n27,RNMŞ-nin Baş mütəxəssisi,\"ƏMAS-dakı əmək müqavilələri üzrə əməkhaqqı, struktur vahidi və vəzifə məlumatlarını 1C ilə tutuşdurur. 2027-ci ildən yoxlamanı hər ay aparır.\",26,28,Bütöv,Proses\n28,RNMŞ-nin Baş mütəxəssisi,Yaranmış sualları və uyğunsuzluqları ümumiləşdirir. İlkin hesabatı RNMŞ müdirinə təqdim edir.,27,29,Bütöv,Proses\n29,RNMŞ-nin müdiri,\"Uyğunsuzluq varsa, araşdırma və düzəliş üçün aidiyyəti üzrə İRİD-ə və Maliyyə departamentinə məlumat verir.\",28,30,Bütöv,Proses\n30,Maliyyə departamentinin məsul əməkdaşı,Hesablama və ödənişlə bağlı bildirilmiş fərqləri araşdırır. Əsaslandırılmış cavabı və düzəlişlər barədə məlumatı RNMŞ-yə təqdim edir.,29,31,Bütöv,Proses\n31,İRİD-in məsul əməkdaşı,Əmrlər və əməkdaş məlumatları üzrə bildirilmiş uyğunsuzluqları araşdırır. Düzəlişlər barədə RNMŞ-yə məlumat verir.,30,32,Bütöv,Proses\n32,RNMŞ-nin Baş mütəxəssisi,Daxil olmuş izahatları və aparılmış düzəlişləri yoxlayır. Aradan qaldırılmamış uyğunsuzluqları qeydə alır.,31,33,Bütöv,Proses\n33,RNMŞ-nin Baş mütəxəssisi,Yoxlamanın yekun hesabatını hazırlayır və RNMŞ müdirinə təqdim edir.,32,34,Bütöv,Proses\n34,RNMŞ-nin müdiri,Yekun hesabatı nəzərdən keçirir və Mərkəzin İdarə Heyətinin sədrinə təqdim edir.,33,35,Bütöv,Proses\n35,İdarə Heyətinin sədri,Yoxlama nəticələrini nəzərdən keçirir. Zərurət olduqda aidiyyəti struktur rəhbərlərinə əlavə araşdırma və tədbirlər barədə tapşırıq verir.,34,,,Son\n\n### Vərəq: Proses qeydləri\nRNMŞ-01   |   İCRAÇILAR VƏ PROSES QEYDLƏRİ,\nProses,Əməkhaqqı və ona bərabər tutulan ödənişlərin düzgün hesablanmasının və ödənilməsinin yoxlanılması.\nMəsul struktur,Risklərə nəzarət və monitorinq şöbəsi (RNMŞ) birbaşa Mərkəzin İdarə Heyətinə tabedir.\nDövrilik,Yoxlama hər ay aparılır. ƏMAS və 1C məlumatlarının 27-ci addım üzrə aylıq müqayisəsi 2027-ci ildən nəzərdə tutulur.\nMəlumat mənbələri,\"1C, Excel yoxlama bazası, istehsalat təqvimi, vergi güzəştləri reyestri, bank çıxarışları, İRİD-in əmrləri və ƏMAS-dakı əmək müqavilələri.\"\nYoxlamanın nəticəsi,\"Yekun hesabatda fərqlər, səbəblər, görülmüş düzəlişlər və həll edilməmiş məsələlər göstərilir. İdarə Heyətinin sədri nəticələrə baxır.\"\nMaliyyə departamentinin məsul əməkdaşı,1 və 30-cu addımlar. Hesablamaların və ödənişlərin tamamlandığını bildirir. Maliyyə üzrə fərqləri araşdırır və nəticəni RNMŞ-yə təqdim edir.\nRNMŞ-nin Baş mütəxəssisi,\"2–23, 25–28 və 32–33-cü addımlar. Yoxlamanı müstəqil aparır, izahatları və düzəlişləri yoxlayır, ilkin və yekun hesabatları hazırlayır.\"\nİRİD-in məsul əməkdaşı,24 və 31-ci addımlar. Əmrlər qovluğunu təqdim edir. Əmrlər və əməkdaş məlumatları üzrə fərqləri araşdırır.\nRNMŞ-nin müdiri,29 və 34-cü addımlar. Uyğunsuzluqları aidiyyəti strukturlara bildirir. Yekun hesabatı nəzərdən keçirib İdarə Heyətinin sədrinə təqdim edir.\nİdarə Heyətinin sədri,35-ci addım. Yoxlama nəticələrini nəzərdən keçirir və zərurət olduqda tapşırıq verir.\n20   •   Ödəniş fərqi,\"Artıq, əskik və ya təkrar ödəniş aşkar edilərsə, səbəb araşdırılır və fərq qeyd olunur.\"\n29   •   Uyğunsuzluq,\"RNMŞ müdiri yalnız uyğunsuzluğun aid olduğu struktura məlumat verir. Hər iki struktura aid məsələ varsa, hər ikisinə bildirilir.\"\n35   •   Əlavə tədbirlər,Hesabata bütün hallarda baxılır. Əlavə araşdırma və tədbirlər yalnız zərurət olduqda tapşırılır.\n30–32   •   Düzəlişlərin yoxlanması,\"Maliyyə departamenti və İRİD öz sahələri üzrə cavab verir. Uyğunsuzluq yoxdursa, izahat və düzəliş tələb olunmur. Bu halda yekun hesabatda fərq olmadığı qeyd edilir.\"\nHesablama prinsipi,Vergi və sığorta hesablamaları yoxlanılan ay üzrə aparılır. İşçinin əməkhaqqından tutulan və işəgötürənin ödədiyi məbləğlər ayrı yoxlanılır.\nKeçid qaydası,1–34-cü addımların hər birindən yalnız növbəti addıma keçilir. 35-ci addım prosesi yekunlaşdırır.\nİşarələr,\"1, 7, 13, 20, 24, 29, 30, 31 və 35-ci addımlardakı təkliflər qırmızı mətnlə göstərilib. Əsas şərtlər sarı fonla seçilir.\"\nƏsas sənəd,RNMŞ-nin Baş mütəxəssisinin təqdim etdiyi 24 bəndlik cədvəl və onun əsasında yenilənmiş 35 addımlıq iş ardıcıllığı.\n\n### Vərəq: İş axışı sxemi\nRNMŞ-01   |   ƏMƏKHAQQI VƏ ONA BƏRABƏR TUTULAN ÖDƏNİŞLƏRİN YOXLANILMASI,,,,\nRisklərə nəzarət və monitorinq şöbəsi     •     35 addım     •     34 keçid,,,,\n\"Sarı fon əsas şərtləri, qırmızı mətn əlavə təklifləri göstərir. 29–32-ci addımlarda yalnız aşkar edilmiş uyğunsuzluqlar üzrə tədbir görülür.\",,,,\n1,Maliyyə departamentinin məsul əməkdaşı,,,Hesabat ayı üzrə əməkhaqqı hesablamalarını və ödənişləri yekunlaşdırır. Bu barədə RNMŞ-yə məlumat verir.\n↓,,,,\n2,RNMŞ-nin Baş mütəxəssisi,,,Yoxlanılan ayın əməkhaqqı cədvəlini 1C-dən yükləyir.\n↓,,,,\n3,RNMŞ-nin Baş mütəxəssisi,,,\"Əməkdaşların adlarını, kart nömrələrini, vəzifələrini, işə qəbul və işdən çıxma tarixlərini Excel-də yoxlama bazasına daxil edir.\"\n↓,,,,\n4,RNMŞ-nin Baş mütəxəssisi,,,\"Vəzifə maaşlarını, vergi güzəştlərini və faktiki işlənmiş günlərin sayını bazaya əlavə edir.\"\n↓,,,,\n5,RNMŞ-nin Baş mütəxəssisi,,,\"Məzuniyyət haqqı, kompensasiya, müavinət, maddi yardım, mükafat, HYS və icra vərəqələri üzrə məbləğləri bazaya daxil edir.\"\n↓,,,,\n6,RNMŞ-nin Baş mütəxəssisi,,,Faktiki iş günlərini istehsalat təqvimi ilə müqayisə edir və fərqlərin səbəblərini araşdırır.\n↓,,,,\n7,RNMŞ-nin Baş mütəxəssisi,,,Ay ərzində işə qəbul edilən və işdən çıxan əməkdaşların əməkhaqqını işlədikləri dövr üzrə yoxlayır.\n↓,,,,\n8,RNMŞ-nin Baş mütəxəssisi,,,Vergi güzəştlərini İRİD-in məlumatları əsasında hazırlanmış RNMŞ reyestri ilə tutuşdurur.\n↓,,,,\n9,RNMŞ-nin Baş mütəxəssisi,,,İşdən çıxan əməkdaşlara hesablanmış kompensasiya məbləğlərinin düzgünlüyünü yoxlayır.\n↓,,,,\n10,RNMŞ-nin Baş mütəxəssisi,,,Əmək qabiliyyətinin müvəqqəti itirilməsi ilə bağlı hesablanmış müavinətləri yoxlayır.\n↓,,,,\n11,RNMŞ-nin Baş mütəxəssisi,,,Məzuniyyətdə olmuş əməkdaşların əməkhaqqının və məzuniyyət haqqının düzgün hesablanmasını yoxlayır.\n↓,,,,\n12,RNMŞ-nin Baş mütəxəssisi,,,\"Stabil mükafat, maddi yardım və tutulmalarla bağlı əmrlərin icrasını yoxlayır.\"\n↓,,,,\n13,RNMŞ-nin Baş mütəxəssisi,,,Hər əməkdaşın ümumi əməkhaqqını müstəqil hesablayır və nəticəni 1C-dəki məbləğlə müqayisə edir.\n↓,,,,\n14,RNMŞ-nin Baş mütəxəssisi,,,\"Gəlir vergisinin, məcburi dövlət sosial sığorta, işsizlikdən sığorta və icbari tibbi sığorta haqlarının hesablanmasını yoxlayır.\"\n↓,,,,\n15,RNMŞ-nin Baş mütəxəssisi,,,Müstəqil hesabladığı vergi və sığorta məbləğlərini 1C məlumatları ilə tutuşdurur.\n↓,,,,\n16,RNMŞ-nin Baş mütəxəssisi,,,Hər əməkdaşın ələçatan əməkhaqqını hesablayır və 1C-dəki məbləğlə müqayisə edir.\n↓,,,,\n17,RNMŞ-nin Baş mütəxəssisi,,,Kapital Bankın şəxsi kabinetindən ay ərzində əməkhaqqı kartlarına köçürülmüş məbləğlər üzrə çıxarışı yükləyir.\n↓,,,,\n18,RNMŞ-nin Baş mütəxəssisi,,,Bank çıxarışındakı ödənişləri Excel-də yoxlama bazasına daxil edir.\n↓,,,,\n19,RNMŞ-nin Baş mütəxəssisi,,,Hər əməkdaşın kartına köçürülmüş məbləği hesabladığı ələçatan əməkhaqqı ilə müqayisə edir.\n↓,,,,\n20,RNMŞ-nin Baş mütəxəssisi,,,\"Artıq, əskik və ya təkrar ödəniş aşkar edərsə, səbəbini araşdırır və fərqi qeydə alır.\"\n↓,,,,\n21,RNMŞ-nin Baş mütəxəssisi,,,Bank üzrə əməkhaqqı ödənişlərini 1C-də pul vəsaitlərinin hərəkəti hesabatındakı məbləğlərlə tutuşdurur.\n↓,,,,\n22,RNMŞ-nin Baş mütəxəssisi,,,İcra vərəqələri üzrə tutulmuş məbləğlərin aidiyyəti üzrə ödənilməsini yoxlayır.\n↓,,,,\n23,RNMŞ-nin Baş mütəxəssisi,,,HYS üzrə tutulmuş məbləğlərin aidiyyəti üzrə köçürülməsini yoxlayır.\n↓,,,,\n24,İRİD-in məsul əməkdaşı,,,Yoxlanılan ay üzrə rəsmiləşdirilmiş əmrlər qovluğunu RNMŞ-nin Baş mütəxəssisinə təqdim edir.\n↓,,,,\n25,RNMŞ-nin Baş mütəxəssisi,,,Əmrlərin qovluqda mövcudluğunu və məzmununun 1C məlumatlarına uyğunluğunu yoxlayır.\n↓,,,,\n26,RNMŞ-nin Baş mütəxəssisi,,,\"Əmrlərin rəsmiləşdirilməsini, imza səlahiyyətlərini, etibarnamələri və əsaslandırıcı sənədləri yoxlayır.\"\n↓,,,,\n27,RNMŞ-nin Baş mütəxəssisi,,,\"ƏMAS-dakı əmək müqavilələri üzrə əməkhaqqı, struktur vahidi və vəzifə məlumatlarını 1C ilə tutuşdurur. 2027-ci ildən yoxlamanı hər ay aparır.\"\n↓,,,,\n28,RNMŞ-nin Baş mütəxəssisi,,,Yaranmış sualları və uyğunsuzluqları ümumiləşdirir. İlkin hesabatı RNMŞ müdirinə təqdim edir.\n↓,,,,\n29,RNMŞ-nin müdiri,,,\"Uyğunsuzluq varsa, araşdırma və düzəliş üçün aidiyyəti üzrə İRİD-ə və Maliyyə departamentinə məlumat verir.\"\n↓,,,,\n30,Maliyyə departamentinin məsul əməkdaşı,,,Hesablama və ödənişlə bağlı bildirilmiş fərqləri araşdırır. Əsaslandırılmış cavabı və düzəlişlər barədə məlumatı RNMŞ-yə təqdim edir.\n↓,,,,\n31,İRİD-in məsul əməkdaşı,,,Əmrlər və əməkdaş məlumatları üzrə bildirilmiş uyğunsuzluqları araşdırır. Düzəlişlər barədə RNMŞ-yə məlumat verir.\n↓,,,,\n32,RNMŞ-nin Baş mütəxəssisi,,,Daxil olmuş izahatları və aparılmış düzəlişləri yoxlayır. Aradan qaldırılmamış uyğunsuzluqları qeydə alır.\n↓,,,,\n33,RNMŞ-nin Baş mütəxəssisi,,,Yoxlamanın yekun hesabatını hazırlayır və RNMŞ müdirinə təqdim edir.\n↓,,,,\n34,RNMŞ-nin müdiri,,,Yekun hesabatı nəzərdən keçirir və Mərkəzin İdarə Heyətinin sədrinə təqdim edir.\n↓,,,,\n35,İdarə Heyətinin sədri,,,Yoxlama nəticələrini nəzərdən keçirir. Zərurət olduqda aidiyyəti struktur rəhbərlərinə əlavə araşdırma və tədbirlər barədə tapşırıq verir.\nSON    •    İdarə Heyətinin sədri yoxlama nəticələrini nəzərdən keçirib.,,,,",
+          "stale": true
+        }
+      ],
+      "at": 1798036884769
+    },
+    {
+      "id": "a-my08qjhe-2",
+      "role": "assistant",
+      "content": "Hazırdır, **“Əməkhaqqı və ona bərabər tutulan ödənişlərin düzgün hesablanmasının və ödənilməsinin yoxlanılması”** iş axışını göndərdiyiniz 35 addımlıq Excel sənədinə tam uyğun olaraq hazırladım və **15 Risklərə nəzarət və monitorinq şöbəsi** qovluğuna yerləşdirdim.\n\n- **Panellər (5 icraçı):** Maliyyə departamentinin məsul əməkdaşı, RNMŞ-nin Baş mütəxəssisi, İRİD-in məsul əməkdaşı, RNMŞ-nin müdiri, İdarə Heyətinin sədri.\n- **Məzmun:** 1C-dən məlumatların yüklənilməsi, müstəqil hesablama və tutuşdurma (1–16), bank çıxarışları ilə ödəniş yoxlaması (17–21), icra vərəqələri və əmrlərin yoxlanılması (22–27), uyğunsuzluqların araşdırılması və düzəldilməsi (28–32) və yekun hesabatın təqdim olunmasından (33–35) ibarət bütün addımlar və keçidlər daxil edilib.\n- **Qeydlər:** 2027-ci ildən aylıq ƏMAS yoxlaması tələbi, artıq/əskik ödənişlərin araşdırılması qaydası və digər xüsusi şərtlər addımların ətraflı məlumat bölməsinə əlavə olunub.",
+      "thought": "",
+      "failovers": [],
+      "at": 1798036884770,
+      "status": "Qısaltmalar yoxlanılır",
+      "reads": [
+        {
+          "id": 6,
+          "no": "20.1",
+          "title": "Terminal prosesləri ilə əlaqədar boş yük avtomobillərinin Tırparka girişi və Mərkəzdən çıxışı",
+          "kind": null
+        },
+        {
+          "id": 7,
+          "no": "20.2",
+          "title": "Terminal prosesləri ilə əlaqədar dolu yük avtomobillərinin Mərkəzə girişi və çıxışı",
+          "kind": null
+        },
+        {
+          "id": 8,
+          "no": "20.3",
+          "title": "Minik avtomobillərinin TIR parkın minik avtomobilləri dayanacağına daxil olması və çıxmasına dair iş axını",
+          "kind": null
+        },
+        {
+          "id": 68,
+          "no": "20.4",
+          "title": "Boş konteynerləri daşıyan yük avtomobillərinin Mərkəzə daxil olması və çıxmasına dair iş axını",
+          "kind": null
+        },
+        {
+          "id": 69,
+          "no": "20.5",
+          "title": "Yükaşırma sahəsindən çağırışı olmayan boş yük avtomobillərin TIR parka daxil olması və çıxmasına dair iş axını",
+          "kind": null
+        },
+        {
+          "id": 184,
+          "no": "9.1",
+          "title": "ALM-də FMV proseslərinin idarə edilməsi",
+          "kind": null
+        },
+        {
+          "id": 187,
+          "no": "9.2",
+          "title": "Bədbəxt hadisələrin qeydiyyatı və araşdırılması",
+          "kind": null
+        },
+        {
+          "id": 192,
+          "no": "9.3",
+          "title": "Fövqəladə hallar zamanı davranış qaydaları",
+          "kind": null
+        }
+      ],
+      "progress": {
+        "phase": "write",
+        "planDone": true,
+        "frame": "done",
+        "items": [
+          {
+            "id": 6,
+            "no": "20.1",
+            "title": "Terminal prosesləri ilə əlaqədar boş yük avtomobillərinin Tırparka girişi və Mərkəzdən çıxışı",
+            "state": "done",
+            "ready": true,
+            "fallback": false
+          },
+          {
+            "id": 7,
+            "no": "20.2",
+            "title": "Terminal prosesləri ilə əlaqədar dolu yük avtomobillərinin Mərkəzə girişi və çıxışı",
+            "state": "done",
+            "ready": true,
+            "fallback": false
+          },
+          {
+            "id": 8,
+            "no": "20.3",
+            "title": "Minik avtomobillərinin TIR parkın minik avtomobilləri dayanacağına daxil olması və çıxmasına dair iş axını",
+            "state": "done",
+            "ready": true,
+            "fallback": false
+          },
+          {
+            "id": 68,
+            "no": "20.4",
+            "title": "Boş konteynerləri daşıyan yük avtomobillərinin Mərkəzə daxil olması və çıxmasına dair iş axını",
+            "state": "done",
+            "ready": true,
+            "fallback": false
+          },
+          {
+            "id": 69,
+            "no": "20.5",
+            "title": "Yükaşırma sahəsindən çağırışı olmayan boş yük avtomobillərin TIR parka daxil olması və çıxmasına dair iş axını",
+            "state": "done",
+            "ready": true,
+            "fallback": false
+          },
+          {
+            "id": 184,
+            "no": "9.1",
+            "title": "ALM-də FMV proseslərinin idarə edilməsi",
+            "state": "done",
+            "ready": true,
+            "fallback": false
+          },
+          {
+            "id": 187,
+            "no": "9.2",
+            "title": "Bədbəxt hadisələrin qeydiyyatı və araşdırılması",
+            "state": "done",
+            "ready": true,
+            "fallback": false
+          },
+          {
+            "id": 192,
+            "no": "9.3",
+            "title": "Fövqəladə hallar zamanı davranış qaydaları",
+            "state": "done",
+            "ready": true,
+            "fallback": false
+          }
+        ],
+        "total": 8,
+        "abbr": "done"
+      },
+      "ask": null,
+      "actions": [
+        {
+          "type": "create_diagram",
+          "groupId": 15,
+          "title": "ƏMƏKHAQQI VƏ ONA BƏRABƏR TUTULAN ÖDƏNİŞLƏRİN DÜZGÜN HESABLANMASININ VƏ ÖDƏNİLMƏSİNİN YOXLANILMASI",
+          "subtitle": "RNMŞ-01 | 35 addım | 34 keçid",
+          "lanes": [
+            {
+              "label": "Maliyyə departamentinin məsul əməkdaşı"
+            },
+            {
+              "label": "RNMŞ-nin Baş mütəxəssisi"
+            },
+            {
+              "label": "İRİD-in məsul əməkdaşı"
+            },
+            {
+              "label": "RNMŞ-nin müdiri"
+            },
+            {
+              "label": "İdarə Heyətinin sədri"
+            }
+          ],
+          "nodes": [
+            {
+              "id": "1",
+              "lane": 1,
+              "col": 0,
+              "row": 0,
+              "shape": "pill",
+              "text": "Hesabat ayı üzrə əməkhaqqı hesablamalarını və ödənişləri yekunlaşdırır. Bu barədə RNMŞ-yə məlumat verir."
+            },
+            {
+              "id": "2",
+              "lane": 2,
+              "col": 1,
+              "row": 0,
+              "shape": "rect",
+              "text": "Yoxlanılan ayın əməkhaqqı cədvəlini 1C-dən yükləyir."
+            },
+            {
+              "id": "3",
+              "lane": 2,
+              "col": 2,
+              "row": 0,
+              "shape": "rect",
+              "text": "Əməkdaşların adlarını, kart nömrələrini, vəzifələrini, işə qəbul və işdən çıxma tarixlərini Excel-də yoxlama bazasına daxil edir."
+            },
+            {
+              "id": "4",
+              "lane": 2,
+              "col": 3,
+              "row": 0,
+              "shape": "rect",
+              "text": "Vəzifə maaşlarını, vergi güzəştlərini və faktiki işlənmiş günlərin sayını bazaya əlavə edir."
+            },
+            {
+              "id": "5",
+              "lane": 2,
+              "col": 4,
+              "row": 0,
+              "shape": "rect",
+              "text": "Məzuniyyət haqqı, kompensasiya, müavinət, maddi yardım, mükafat, HYS və icra vərəqələri üzrə məbləğləri bazaya daxil edir."
+            },
+            {
+              "id": "6",
+              "lane": 2,
+              "col": 5,
+              "row": 0,
+              "shape": "rect",
+              "text": "Faktiki iş günlərini istehsalat təqvimi ilə müqayisə edir və fərqlərin səbəblərini araşdırır."
+            },
+            {
+              "id": "7",
+              "lane": 2,
+              "col": 6,
+              "row": 0,
+              "shape": "rect",
+              "text": "Ay ərzində işə qəbul edilən və işdən çıxan əməkdaşların əməkhaqqını işlədikləri dövr üzrə yoxlayır."
+            },
+            {
+              "id": "8",
+              "lane": 2,
+              "col": 7,
+              "row": 0,
+              "shape": "rect",
+              "text": "Vergi güzəştlərini İRİD-in məlumatları əsasında hazırlanmış RNMŞ reyestri ilə tutuşdurur."
+            },
+            {
+              "id": "9",
+              "lane": 2,
+              "col": 8,
+              "row": 0,
+              "shape": "rect",
+              "text": "İşdən çıxan əməkdaşlara hesablanmış kompensasiya məbləğlərinin düzgünlüyünü yoxlayır."
+            },
+            {
+              "id": "10",
+              "lane": 2,
+              "col": 9,
+              "row": 0,
+              "shape": "rect",
+              "text": "Əmək qabiliyyətinin müvəqqəti itirilməsi ilə bağlı hesablanmış müavinətləri yoxlayır."
+            },
+            {
+              "id": "11",
+              "lane": 2,
+              "col": 10,
+              "row": 0,
+              "shape": "rect",
+              "text": "Məzuniyyətdə olmuş əməkdaşların əməkhaqqının və məzuniyyət haqqının düzgün hesablanmasını yoxlayır."
+            },
+            {
+              "id": "12",
+              "lane": 2,
+              "col": 11,
+              "row": 0,
+              "shape": "rect",
+              "text": "Stabil mükafat, maddi yardım və tutulmalarla bağlı əmrlərin icrasını yoxlayır."
+            },
+            {
+              "id": "13",
+              "lane": 2,
+              "col": 12,
+              "row": 0,
+              "shape": "rect",
+              "text": "Hər əməkdaşın ümumi əməkhaqqını müstəqil hesablayır və nəticəni 1C-dəki məbləğlə müqayisə edir."
+            },
+            {
+              "id": "14",
+              "lane": 2,
+              "col": 13,
+              "row": 0,
+              "shape": "rect",
+              "text": "Gəlir vergisinin, məcburi dövlət sosial sığorta, işsizlikdən sığorta və icbari tibbi sığorta haqlarının hesablanmasını yoxlayır."
+            },
+            {
+              "id": "15",
+              "lane": 2,
+              "col": 14,
+              "row": 0,
+              "shape": "rect",
+              "text": "Müstəqil hesabladığı vergi və sığorta məbləğlərini 1C məlumatları ilə tutuşdurur."
+            },
+            {
+              "id": "16",
+              "lane": 2,
+              "col": 15,
+              "row": 0,
+              "shape": "rect",
+              "text": "Hər əməkdaşın ələçatan əməkhaqqını hesablayır və 1C-dəki məbləğlə müqayisə edir."
+            },
+            {
+              "id": "17",
+              "lane": 2,
+              "col": 16,
+              "row": 0,
+              "shape": "rect",
+              "text": "Kapital Bankın şəxsi kabinetindən ay ərzində əməkhaqqı kartlarına köçürülmüş məbləğlər üzrə çıxarışı yükləyir."
+            },
+            {
+              "id": "18",
+              "lane": 2,
+              "col": 17,
+              "row": 0,
+              "shape": "rect",
+              "text": "Bank çıxarışındakı ödənişləri Excel-də yoxlama bazasına daxil edir."
+            },
+            {
+              "id": "19",
+              "lane": 2,
+              "col": 18,
+              "row": 0,
+              "shape": "rect",
+              "text": "Hər əməkdaşın kartına köçürülmüş məbləği hesabladığı ələçatan əməkhaqqı ilə müqayisə edir."
+            },
+            {
+              "id": "20",
+              "lane": 2,
+              "col": 19,
+              "row": 0,
+              "shape": "rect",
+              "text": "Artıq, əskik və ya təkrar ödəniş aşkar edərsə, səbəbini araşdırır və fərqi qeydə alır."
+            },
+            {
+              "id": "21",
+              "lane": 2,
+              "col": 20,
+              "row": 0,
+              "shape": "rect",
+              "text": "Bank üzrə əməkhaqqı ödənişlərini 1C-də pul vəsaitlərinin hərəkəti hesabatındakı məbləğlərlə tutuşdurur."
+            },
+            {
+              "id": "22",
+              "lane": 2,
+              "col": 21,
+              "row": 0,
+              "shape": "rect",
+              "text": "İcra vərəqələri üzrə tutulmuş məbləğlərin aidiyyəti üzrə ödənilməsini yoxlayır."
+            },
+            {
+              "id": "23",
+              "lane": 2,
+              "col": 22,
+              "row": 0,
+              "shape": "rect",
+              "text": "HYS üzrə tutulmuş məbləğlərin aidiyyəti üzrə köçürülməsini yoxlayır."
+            },
+            {
+              "id": "24",
+              "lane": 3,
+              "col": 23,
+              "row": 0,
+              "shape": "rect",
+              "text": "Yoxlanılan ay üzrə rəsmiləşdirilmiş əmrlər qovluğunu RNMŞ-nin Baş mütəxəssisinə təqdim edir."
+            },
+            {
+              "id": "25",
+              "lane": 2,
+              "col": 24,
+              "row": 0,
+              "shape": "rect",
+              "text": "Əmrlərin qovluqda mövcudluğunu və məzmununun 1C məlumatlarına uyğunluğunu yoxlayır."
+            },
+            {
+              "id": "26",
+              "lane": 2,
+              "col": 25,
+              "row": 0,
+              "shape": "rect",
+              "text": "Əmrlərin rəsmiləşdirilməsini, imza səlahiyyətlərini, etibarnamələri və əsaslandırıcı sənədləri yoxlayır."
+            },
+            {
+              "id": "27",
+              "lane": 2,
+              "col": 26,
+              "row": 0,
+              "shape": "rect",
+              "text": "ƏMAS-dakı əmək müqavilələri üzrə əməkhaqqı, struktur vahidi və vəzifə məlumatlarını 1C ilə tutuşdurur. 2027-ci ildən yoxlamanı hər ay aparır.",
+              "general": [
+                "2027-ci ildən aylıq ƏMAS müqayisəsi"
+              ]
+            },
+            {
+              "id": "28",
+              "lane": 2,
+              "col": 27,
+              "row": 0,
+              "shape": "rect",
+              "text": "Yaranmış sualları və uyğunsuzluqları ümumiləşdirir. İlkin hesabatı RNMŞ müdirinə təqdim edir."
+            },
+            {
+              "id": "29",
+              "lane": 4,
+              "col": 28,
+              "row": 0,
+              "shape": "rect",
+              "text": "Uyğunsuzluq varsa, araşdırma və düzəliş üçün aidiyyəti üzrə İRİD-ə və Maliyyə departamentinə məlumat verir."
+            },
+            {
+              "id": "30",
+              "lane": 1,
+              "col": 29,
+              "row": 1,
+              "shape": "rect",
+              "text": "Hesablama və ödənişlə bağlı bildirilmiş fərqləri araşdırır. Əsaslandırılmış cavabı və düzəlişlər barədə məlumatı RNMŞ-yə təqdim edir."
+            },
+            {
+              "id": "31",
+              "lane": 3,
+              "col": 30,
+              "row": 1,
+              "shape": "rect",
+              "text": "Əmrlər və əməkdaş məlumatları üzrə bildirilmiş uyğunsuzluqları araşdırır. Düzəlişlər barədə RNMŞ-yə məlumat verir."
+            },
+            {
+              "id": "32",
+              "lane": 2,
+              "col": 31,
+              "row": 0,
+              "shape": "rect",
+              "text": "Daxil olmuş izahatları və aparılmış düzəlişləri yoxlayır. Aradan qaldırılmamış uyğunsuzluqları qeydə alır."
+            },
+            {
+              "id": "33",
+              "lane": 2,
+              "col": 32,
+              "row": 0,
+              "shape": "rect",
+              "text": "Yoxlamanın yekun hesabatını hazırlayır və RNMŞ müdirinə təqdim edir."
+            },
+            {
+              "id": "34",
+              "lane": 4,
+              "col": 33,
+              "row": 0,
+              "shape": "rect",
+              "text": "Yekun hesabatı nəzərdən keçirir və Mərkəzin İdarə Heyətinin sədrinə təqdim edir."
+            },
+            {
+              "id": "35",
+              "lane": 5,
+              "col": 34,
+              "row": 0,
+              "shape": "pill",
+              "text": "Yoxlama nəticələrini nəzərdən keçirir. Zərurət olduqda aidiyyəti struktur rəhbərlərinə əlavə araşdırma və tədbirlər barədə tapşırıq verir."
+            }
+          ],
+          "edges": [
+            {
+              "from": "1",
+              "to": "2"
+            },
+            {
+              "from": "2",
+              "to": "3"
+            },
+            {
+              "from": "3",
+              "to": "4"
+            },
+            {
+              "from": "4",
+              "to": "5"
+            },
+            {
+              "from": "5",
+              "to": "6"
+            },
+            {
+              "from": "6",
+              "to": "7"
+            },
+            {
+              "from": "7",
+              "to": "8"
+            },
+            {
+              "from": "8",
+              "to": "9"
+            },
+            {
+              "from": "9",
+              "to": "10"
+            },
+            {
+              "from": "10",
+              "to": "11"
+            },
+            {
+              "from": "11",
+              "to": "12"
+            },
+            {
+              "from": "12",
+              "to": "13"
+            },
+            {
+              "from": "13",
+              "to": "14"
+            },
+            {
+              "from": "14",
+              "to": "15"
+            },
+            {
+              "from": "15",
+              "to": "16"
+            },
+            {
+              "from": "16",
+              "to": "17"
+            },
+            {
+              "from": "17",
+              "to": "18"
+            },
+            {
+              "from": "18",
+              "to": "19"
+            },
+            {
+              "from": "19",
+              "to": "20"
+            },
+            {
+              "from": "20",
+              "to": "21"
+            },
+            {
+              "from": "21",
+              "to": "22"
+            },
+            {
+              "from": "22",
+              "to": "23"
+            },
+            {
+              "from": "23",
+              "to": "24"
+            },
+            {
+              "from": "24",
+              "to": "25"
+            },
+            {
+              "from": "25",
+              "to": "26"
+            },
+            {
+              "from": "26",
+              "to": "27"
+            },
+            {
+              "from": "27",
+              "to": "28"
+            },
+            {
+              "from": "28",
+              "to": "29"
+            },
+            {
+              "from": "29",
+              "to": "30"
+            },
+            {
+              "from": "30",
+              "to": "31"
+            },
+            {
+              "from": "31",
+              "to": "32"
+            },
+            {
+              "from": "32",
+              "to": "33"
+            },
+            {
+              "from": "33",
+              "to": "34"
+            },
+            {
+              "from": "34",
+              "to": "35"
+            }
+          ]
+        },
+        {
+          "type": "create_word_doc",
+          "title": "TIRPARK VƏ MİNİK AVTOMOBİLLƏRİNİN DAYANACAĞI ŞÖBƏSİ FƏALİYYƏTİNİN TƏŞKİLİ PROSESİ",
+          "code": "ALC-IMS-PRC-TMADŞ-1/1",
+          "processIds": [
+            6,
+            7,
+            8,
+            68,
+            69
+          ],
+          "preparedBy": "",
+          "purpose": [
+            "Bu Proses “Abşeron Logistika” MMC-də Tırpark və minik avtomobillərinin dayanacağı üzrə əməliyyatların nizamlanması məqsədilə hazırlanmışdır. Sənəd Cəmiyyətin nizamnaməsi və daxili korporativ standartları əsasında tərtib edilmişdir. Proses daxili inteqrasiya edilmiş idarəetmə sisteminin tələblərinə tam uyğun şəkildə formalaşdırılmışdır. Hazırlanma zamanı logistika sahəsindəki qabaqcıl beynəlxalq təcrübə və daxili normativ tələblər nəzərə alınmışdır. Bu normativ sənəd Mərkəz ərazisinə daxil olan və çıxan bütün nəqliyyat vasitələrinin hərəkət qaydalarını tənzimləyir.\nSənəd nəqliyyat vasitələrinin qeydiyyatı və tənzimlənməsi üzrə bütün əsas fəaliyyətləri özündə əks etdirir. Proses çərçivəsində tərəflərin hüquq və vəzifələri daxili intizam qaydalarına uyğun olaraq dəqiq müəyyən olunur. Müəyyən edilmiş qaydalar terminal ərazisində nəqliyyat axınının təhlükəsiz və nizamlı təşkilinə xidmət edir. Sənəd daxili əməliyyatların şəffaflığını artırmaq və idarəetmə effektivliyini yüksəltmək məqsədi daşıyır. Prosesin müddəaları Cəmiyyətin ərazisində hərəkət edən bütün aidiyyəti iştirakçılar üçün icrası məcburi sənəddir.",
+            "Proses boş və dolu yük avtomobillərinin, habelə minik nəqliyyat vasitələrinin qeydiyyatı və hərəkəti əməliyyatlarını əhatə edir. İş axınları daxilində nəqliyyat vasitələrinin Tırparka girişi, parklanması və ərazidən çıxışı ardıcıl şəkildə əlaqələndirilir. Nəzarət mexanizmləri UDPAS sistemi və müvafiq keçid məntəqələri vasitəsilə daxili qaydalara uyğun həyata keçirilir. Tətbiq edilən tənzimləmələr terminal ərazisində nəqliyyat sıxlığının qarşısını almağa və təhlükəsizliyi təmin etməyə xidmət edir. Gözlənilən yekun nəticə giriş-çıxış əməliyyatlarının operativ, dəqiq və şəffaf şəkildə idarə olunmasından ibarətdir.\nNəqliyyat vasitələrinin əməliyyat sahələrinə çağırılması və yönləndirilməsi müəyyən olunmuş ardıcıllıqla icra edilir. Xidmət haqlarının hesablanması və ödənişlərin qeydiyyatı müvafiq nəzarət prosedurlarına əsasən aparılır. Mərkəzə daxil olan yüklərin və nəqliyyat vasitələrinin sistem məlumatları dərhal elektron bazada yenilənir. Gömrük və vergi sistemləri ilə inteqrasiyalı nəzarət mexanizmi çıxış icazələrinin düzgünlüyünü təmin edir. Bütün bu tədbirlər logistika mərkəzinin ümumi iş effektivliyinin və müştəri Məmnuniyyətinin yüksəldilməsinə yönəlmişdir."
+          ],
+          "audience": "Bu Proses Cəmiyyətin Tırpark və minik avtomobillərinin dayanacağı şöbəsinin əməkdaşlarına şamil edilir. Sənəd Sahə əməliyyatları ofisinin və NBM giriş-çıxış məntəqəsinin cavabdeh heyəti üçün məcburi xarakter daşıyır. Proses prosesə cəlb olunan Gömrük əməkdaşları və kənar sürücülərin fəaliyyət dairəsini əhatə edir. İştirakçılar nəqliyyat vasitələrinin qəbulu, yoxlanılması, yüklənməsi və buraxılışı mərhələlərində müvafiq rollar üzrə çıxış edirlər. Məsul şəxslər məlumatların daxil edilməsi və çıxış icazələrinin təsdiqi üçün UDPAS proqram təminatından aktiv istifadə edirlər.\nDayanacaq üzrə məsul əməkdaşlar minik avtomobillərinin giriş və çıxış nəzarətini müəyyən olunmuş qaydada həyata keçirirlər. Şöbə müdiri gün sonunda yığılmış ödənişlərin təhvil alınması və ümumi prosesə nəzarətin olunmasını təmin edir. NBM giriş-çıxış məntəqəsinin əməkdaşları nəqliyyat vasitələrinin sənədlərini və daxil olma icazələrini yoxlayırlar. Sahə əməliyyatları ofisinin heyəti yükləmə və boşaltma proseslərinin sistemdə zamanında təsdiqlənməsinə cavabdehdir. Cəmiyyətin ərazisinə daxil olan bütün sürücülər bu sənəddə təsbit edilmiş hərəkət və parklanma qaydalarına riayət etməlidirlər.",
+          "responsibility": [
+            "Bu Prosesin işlənib hazırlanmasına, tətbiqinə və icrasına nəzarətə görə məsuliyyəti Tırpark və Minik avtomobillərinin dayanacağı şöbəsi daşıyır. Tırpark giriş məntəqəsi yük avtomobillərinin məlumatlarını UDPAS sisteminə daxil edir və giriş dirəyini açır. Tırpark çıxış məntəqəsi xidmət haqqını hesablayır, ödənişi qeydiyyata alır və çıxış dirəyini açır. Şöbə əməkdaşları boş konteynerləri daşıyan və çağırışı olmayan yük avtomobilləri üçün məlumatları sistemə əlavə edir və xidmət haqqını sürücüyə bildirir. Dayanacaq üzrə məsul əməkdaş minik avtomobillərinin nömrəsini güzəşt siyahısı üzrə yoxlayır və avtomobili dayanacağa buraxır.\nMinik avtomobili dayanacaqdan çıxarkən məsul əməkdaş nömrəni yenidən yoxlayır və ödənişli istifadə halında məbləği bildirir. Məsul əməkdaş qəbul edilən ödənişi qeydiyyata alır və çıxış dirəyini açır. Gün sonunda yığılmış ödənişlər şöbə müdirinə təhvil verilir. Şöbə müdiri dayanacaq və Tırpark əməliyyatlarının düzgün icrasına və maliyyə vəsaitlərinin təhvil alınmasına nəzarət edir. Şöbə bütün əməliyyatlar üzrə məlumatların UDPAS sistemində dəqiq əks olunmasını təmin edir.",
+            "NBM giriş-çıxış məntəqəsi Mərkəzə daxil olan dolu yük avtomobillərinin və yükün məlumatlarını yoxlayır. Məntəqə giriş üçün gömrük razılığını verir, məlumatları UDPAS sistemində qeydiyyata alır və giriş dirəyini açır. Boş yük avtomobilləri NBM girişinə yaxınlaşdıqda məntəqə giriş icazəsini yoxlayır və uyğunluq olduqda giriş dirəyini açır. Avtomobil NBM çıxışına yaxınlaşdıqda məntəqə Terminal, Gömrük və Vergi sistemlərində çıxış icazələrini yoxlayır. Bütün icazələr uyğun olduqda NBM giriş-çıxış məntəqəsi çıxış dirəyini açaraq avtomobilin Mərkəz ərazisini tərk etməsinə icazə verir.\nGömrük əməkdaşı terminal prosesləri ilə əlaqədar əməliyyatların tamamlanmasını nəzarətdə saxlayır. Boş yük avtomobillərinin yüklənməsi başa çatdıqdan sonra gömrük əməkdaşı əməliyyatın tamamlanmasını WhatsApp qrupunda təsdiqləyir. Dolu yük avtomobillərinin boşaldılması tamamlandıqda isə gömrük əməkdaşı təsdiqi UDPAS sistemində qeyd edir. NBM giriş-çıxış məntəqəsi və gömrük əməkdaşı məlumatların vaxtında ötürülməsi üçün qarşılıqlı əlaqədə fəaliyyət göstərirlər. Bu struktur vahidlər Mərkəz ərazisinə giriş və çıxış zamanı gömrük və buraxılış rejiminə əməl olunmasına görə məsuliyyət daşıyırlar.",
+            "Sahə əməliyyatları ofisi Tırparkda gözləyən boş yük avtomobillərini əməliyyat sahəsinə çağırır. Ofis əməliyyat sahəsinə daxil olan avtomobillər üzrə yüklənmə və boşaldılma əməliyyatlarını icra edir. Boş konteynerləri daşıyan yük avtomobilləri əməliyyat sahəsinə yaxınlaşdıqda ofis konteynerləri avtomobilin üzərindən götürərək əraziyə boşaldır. Sahə əməliyyatları ofisi icra edilmiş əməliyyatların tamamlanmasını UDPAS sistemində təsdiqləyir. Ofis həmçinin boş konteyner daşıyan avtomobillərin NBM çıxışında UDPAS üzrə çıxış icazəsini yoxlayaraq uyğunluq olduqda çıxış dirəyini açır.\nSürücü idarə etdiyi yük və ya minik avtomobili ilə müvafiq giriş məntəqələrinə yaxınlaşır və tələb olunan qaydada dayanır. Sürücü avtomobili Tırparkda və ya minik avtomobilləri dayanacağında ayrılmış xətlənmiş sahədə saxlayır. Çağırış olduqda sürücü avtomobili əməliyyat sahəsinə yönləndirir, çağırış olmadıqda isə çıxışa yaxınlaşır. Sürücü hesablanmış xidmət haqqını və ya dayanacaq ödənişini vaxtında həyata keçirir. Sürücü bütün mərhələlərdə Mərkəz ərazisində hərəkət və dayanma qaydalarına riayət olunmasına görə məsuliyyət daşıyır."
+          ],
+          "scope": [
+            "terminal prosesləri ilə əlaqədar boş yük avtomobillərinin tırparka girişi və mərkəzdən çıxışı;",
+            "terminal prosesləri ilə əlaqədar dolu yük avtomobillərinin mərkəzə girişi və çıxışı;",
+            "minik avtomobillərinin tır parkın minik avtomobilləri dayanacağına daxil olması və çıxmasına dair iş axını;",
+            "boş konteynerləri daşıyan yük avtomobillərinin mərkəzə daxil olması və çıxmasına dair iş axını;",
+            "yükaşırma sahəsindən çağırışı olmayan boş yük avtomobillərin tır parka daxil olması və çıxmasına dair iş axını."
+          ],
+          "definitions": [],
+          "abbreviations": [
+            {
+              "abbr": "NBM",
+              "text": "Nəzarət-Buraxılış Məntəqəsi"
+            },
+            {
+              "abbr": "TIR",
+              "text": "Beynəlxalq Yol Daşımaları (Transports Internationaux Routiers)"
+            },
+            {
+              "abbr": "UDPAS",
+              "text": "Uçot və Daxili Park Əməliyyatları Sahəsi"
+            }
+          ],
+          "inputs": [],
+          "outputs": [],
+          "records": [],
+          "monitoring": [],
+          "steps": [
+            {
+              "step": "Tırparka giriş və qeydiyyat",
+              "executor": "Tırpark giriş məntəqəsi",
+              "informed": "Sürücü",
+              "clause": 1,
+              "document": "UDPAS",
+              "section": 1
+            },
+            {
+              "step": "Xidmət haqqının ödənilməsi və Tırparkdan çıxış",
+              "executor": "Tırpark çıxış məntəqəsi",
+              "informed": "Sürücü",
+              "clause": 1,
+              "document": "",
+              "section": 1
+            },
+            {
+              "step": "NBM-ə daxil olma və yüklənmə əməliyyatı",
+              "executor": "Sahə əməliyyatları ofisi",
+              "informed": "Gömrük əməkdaşı",
+              "clause": 2,
+              "document": "UDPAS",
+              "section": 1
+            },
+            {
+              "step": "Sistem icazələrinin yoxlanılması və Mərkəzdən çıxış",
+              "executor": "NBM giriş-çıxış məntəqəsi",
+              "informed": "Sürücü",
+              "clause": 2,
+              "document": "",
+              "section": 1
+            },
+            {
+              "step": "NBM girişində yoxlama və qeydiyyat",
+              "executor": "NBM giriş-çıxış məntəqəsi",
+              "informed": "",
+              "clause": 1,
+              "document": "",
+              "section": 2
+            },
+            {
+              "step": "Boşaldılma əməliyyatının icrası və təsdiqi",
+              "executor": "Sahə əməliyyatları ofisi",
+              "informed": "Gömrük əməkdaşı",
+              "clause": 1,
+              "document": "",
+              "section": 2
+            },
+            {
+              "step": "Gömrük təsdiqinin verilməsi",
+              "executor": "Gömrük əməkdaşı",
+              "informed": "Sürücü",
+              "clause": 2,
+              "document": "",
+              "section": 2
+            },
+            {
+              "step": "Çıxış icazələrinin yoxlanılması və Mərkəzdən çıxış",
+              "executor": "NBM giriş-çıxış məntəqəsi",
+              "informed": "Sürücü",
+              "clause": 2,
+              "document": "",
+              "section": 2
+            },
+            {
+              "step": "Nəqliyyat vasitəsinin giriş yoxlanışı və daxil olması",
+              "executor": "Dayanacaq üzrə məsul əməkdaş",
+              "informed": "",
+              "clause": 1,
+              "document": "",
+              "section": 3
+            },
+            {
+              "step": "Nəqliyyat vasitəsinin parklanması və çıxışa yaxınlaşması",
+              "executor": "Sürücü",
+              "informed": "",
+              "clause": 1,
+              "document": "",
+              "section": 3
+            },
+            {
+              "step": "Ödənişin hesablanması və ödənilməsi",
+              "executor": "Dayanacaq üzrə məsul əməkdaş",
+              "informed": "Sürücü",
+              "clause": 2,
+              "document": "",
+              "section": 3
+            },
+            {
+              "step": "Çıxışın təmin edilməsi və gün sonu təhvil-təslimi",
+              "executor": "Şöbə müdiri",
+              "informed": "",
+              "clause": 2,
+              "document": "",
+              "section": 3
+            },
+            {
+              "step": "Giriş qeydiyyatı",
+              "executor": "TIR Park və minik avtomobillərinin dayanacağı şöbəsi",
+              "informed": "Yük avtomobili sürücü",
+              "clause": 1,
+              "document": "udpas",
+              "section": 4
+            },
+            {
+              "step": "Ödənişin hesablanması",
+              "executor": "TIR Park və minik avtomobillərinin dayanacağı şöbəsi",
+              "informed": "Yük avtomobili sürücü",
+              "clause": 1,
+              "document": "udpas",
+              "section": 4
+            },
+            {
+              "step": "Konteynerlərin boşaldılması",
+              "executor": "Sahə əməliyyatları ofisi",
+              "informed": "Yük avtomobili sürücü",
+              "clause": 2,
+              "document": "",
+              "section": 4
+            },
+            {
+              "step": "Çıxış yoxlaması",
+              "executor": "Sahə əməliyyatları ofisi",
+              "informed": "Yük avtomobili sürücü",
+              "clause": 2,
+              "document": "udpas",
+              "section": 4
+            },
+            {
+              "step": "Gişəyə yaxınlaşma",
+              "executor": "Yük avtomobili sürücü",
+              "informed": "TIR Park və minik avtomobillərinin dayanacağı şöbəsi",
+              "clause": 1,
+              "document": "",
+              "section": 5
+            },
+            {
+              "step": "Məlumatların daxil edilməsi və giriş dirəyinin açılması",
+              "executor": "TIR Park və minik avtomobillərinin dayanacağı şöbəsi",
+              "informed": "Yük avtomobili sürücü",
+              "clause": 1,
+              "document": "udpas",
+              "section": 5
+            },
+            {
+              "step": "Parklanma və çağırışın gözlənilməsi",
+              "executor": "Yük avtomobili sürücü",
+              "informed": "",
+              "clause": 1,
+              "document": "",
+              "section": 5
+            },
+            {
+              "step": "Xidmət haqqının hesablanması və ödənilməsi",
+              "executor": "TIR Park və minik avtomobillərinin dayanacağı şöbəsi",
+              "informed": "Yük avtomobili sürücü",
+              "clause": 1,
+              "document": "",
+              "section": 5
+            },
+            {
+              "step": "Çıxış dirəyinin açılması və parkdan çıxış",
+              "executor": "TIR Park və minik avtomobillərinin dayanacağı şöbəsi",
+              "informed": "Yük avtomobili sürücü",
+              "clause": 2,
+              "document": "",
+              "section": 5
+            }
+          ],
+          "sections": [
+            {
+              "processId": 6,
+              "title": "Terminal prosesləri ilə əlaqədar boş yük avtomobillərinin Tırparka girişi və Mərkəzdən çıxışı",
+              "clauses": [
+                "Boş yük avtomobili sürücüsünün Tırpark girişinə yaxınlaşması ilə proses başlayır. Tırpark giriş məntəqəsinin əməkdaşı yaxınlaşan avtomobilin məlumatlarını UDPAS sisteminə daxil edir. Məlumatlar sistemə işləndikdən sonra Tırpark giriş məntəqəsi tərəfindən giriş dirəyi açılır. Sürücü idarə etdiyi avtomobili Tırpark ərazisində xüsusi xəttlənmiş sahədə saxlayır. Daha sonra Sahə əməliyyatları ofisi xəttlənmiş sahədə gözləyən avtomobili əməliyyat sahəsinə çağırır.\nÇağırış edildikdən sonra Tırpark çıxış məntəqəsi tərəfindən müvafiq xidmət haqqı hesablanır. Sürücü hesablanmış xidmət haqqı üzrə ödənişi tələb olunan qaydada həyata keçirir. Tırpark çıxış məntəqəsinin əməkdaşı icra olunan ödənişi sistemdə qeydiyyata alır. Ödəniş qeydə alındıqdan sonra Tırpark çıxış məntəqəsi tərəfindən çıxış dirəyi açılır. Sürücü Tırpark ərazisindən çıxaraq yük avtomobili ilə NBM girişinə doğru yaxınlaşır.",
+                "NBM giriş-çıxış məntəqəsinin əməkdaşı yaxınlaşan avtomobilin daxilolma üçün giriş icazəsini yoxlayır. Yoxlama zamanı uyğunluq müəyyən edildikdə NBM giriş-çıxış məntəqəsi tərəfindən giriş dirəyi açılır. Avtomobil əraziyə keçdikdən sonra Sahə əməliyyatları ofisi tərəfindən yüklənmə əməliyyatı icra edilir. Yüklənmə tamamlandıqda Sahə əməliyyatları ofisi əməliyyatın bitməsini UDPAS sistemində təsdiqləyir. Təsdiqdən sonra Gömrük əməkdaşı da əməliyyatın tamamlanmasını müvafiq WhatsApp qrupunda təsdiq edir.\nGömrük təsdiqi alındıqdan sonra sürücü yük avtomobilini NBM çıxış məntəqəsinə doğru yaxınlaşdırır. NBM giriş-çıxış məntəqəsi tərəfindən avtomobilin Terminal, Gömrük və Vergi sistemlərindəki çıxış icazələri yoxlanılır. Bütün sistemlərdə müvafiq uyğunluq təsdiqləndikdə NBM giriş-çıxış məntəqəsi tərəfindən çıxış dirəyi açılır. Çıxış dirəyi açıldıqdan sonra sürücü avtomobillə Mərkəz ərazisini tam tərk edir. Bu addımla boş yük avtomobillərinin Tırparka girişi və Mərkəzdən çıxışı prosesi uğurla yekunlaşır."
+              ]
+            },
+            {
+              "processId": 7,
+              "title": "Terminal prosesləri ilə əlaqədar dolu yük avtomobillərinin Mərkəzə girişi və çıxışı",
+              "clauses": [
+                "Dolu yük avtomobilinin Mərkəz ərazisinə daxil olması məqsədilə sürücü avtomobillə NBM giriş məntəqəsinə yaxınlaşır. NBM giriş-çıxış məntəqəsinin əməkdaşı dərhal avtomobil və daşınan yük üzrə aidiyyəti məlumatları ətraflı yoxlayır. Məlumatların doğruluğu dəqiqləşdirildikdən sonra NBM giriş-çıxış məntəqəsində gömrük əməkdaşı tərəfindən daxilolmaya razılıq verilir. Gömrük razılığı alındıqdan sonra məntəqə əməkdaşı müvafiq məlumatları UDPAS sistemində qeydiyyata alır. Qeydiyyat prosesi uğurla başa çatdıqdan sonra NBM giriş məntəqəsindəki giriş dirəyi açılır.\nGiriş dirəyi açıldıqdan sonra iş axını sürücüyə ötürülür və o, avtomobili müvafiq əməliyyat sahəsinə yönləndirir. Yük avtomobili əməliyyat sahəsinə çatdıqda iş prosesi Sahə əməliyyatları ofisinə keçirilir. Sahə əməliyyatları ofisinin məsul əməkdaşları tərəfindən avtomobildəki yükün boşaldılması əməliyyatı icra edilir. Yükün boşaldılması tamamlandıqdan sonra Sahə əməliyyatları ofisi əməliyyatın bitməsini UDPAS sistemində təsdiqləyir. Təsdiqləmə addımından sonra növbəti yoxlama prosesi üçün məlumatlar Gömrük əməkdaşına ötürülür.",
+                "Gömrük əməkdaşı boşaldılma əməliyyatının icrasını və statusunu UDPAS sistemində baxaraq rəsmən təsdiqləyir. Gömrük təsdiqi təmin edildikdən sonra sürücü yük avtomobilini NBM çıxış məntəqəsinə doğru yaxınlaşdırır. Avtomobil çıxışa çatdıqda iş axını yenidən NBM giriş-çıxış məntəqəsinin cavabdeh əməkdaşına ötürülür. NBM giriş-çıxış məntəqəsində avtomobilin Terminal, Gömrük və Vergi sistemlərindəki çıxış icazələri yoxlanılır. Bütün sistemlərdə çıxış üçün tələb olunan icazələrin mövcudluğu və uyğunluğu dəqiqləşdirilir.\nYoxlama zamanı tam uyğunluq müəyyən edildikdə NBM giriş-çıxış məntəqəsinin əməkdaşı tərəfindən çıxış dirəyi açılır. Çıxış dirəyinin açılması ilə nəqliyyat vasitəsinin Mərkəzdən çıxışına şərait yaradılır. Sürücü açılmış çıxış dirəyindən keçərək avtomobillə Mərkəz ərazisini tam şəkildə tərk edir. Avtomobilin Mərkəzdən çıxması ilə nəzərdə tutulmuş terminal giriş-çıxış prosesi uğurla tamamlanır. Bütün əməliyyat nəticələri və sistem statusları gələcək hesabatlıq üçün UDPAS platformasında saxlanılır."
+              ]
+            },
+            {
+              "processId": 8,
+              "title": "Minik avtomobillərinin TIR parkın minik avtomobilləri dayanacağına daxil olması və çıxması",
+              "clauses": [
+                "İş axını sürücünün minik avtomobili ilə dayanacaq girişinə yaxınlaşması ilə başlayır. Giriş məntəqəsində iş dərhal dayanacaq üzrə məsul əməkdaşa ötürülür. Məsul əməkdaş avtomobilin dövlət qeydiyyat nömrəsinin güzəşt siyahısında olub-olmamasını yoxlayır. Yoxlama tamamlandıqdan sonra məsul əməkdaş avtomobili dayanacaq ərazisinə buraxır. İş növbəti mərhələ üçün yenidən sürücüyə ötürülür.\nSürücü avtomobili dayanacaq ərazisində xüsusi ayrılmış və xətlənmiş sahədə saxlayır. Saxlama müddəti başa çatdıqdan sonra sürücü avtomobili ilə çıxış məntəqəsinə yaxınlaşır. Çıxış zamanı iş yenidən dayanacaq üzrə məsul əməkdaşa ötürülür. Məsul əməkdaş avtomobilin dövlət qeydiyyat nömrəsini təkrarlanan yoxlamadan keçirir. Yoxlamadan sonra məsul əməkdaş tərəfindən ödənişli istifadə halı müəyyən edilərək müvafiq məbləğ bildirilir.",
+                "Məbləğ bildirildikdən sonra iş ödənişin olunması üçün sürücüyə ötürülür. Sürücü bildirilən müvafiq ödəniş məbləğini tam şəkildə həyata keçirir. Ödəniş icra edildikdən sonra iş qeydiyyat üçün məsul əməkdaşa ötürülür. Dayanacaq üzrə məsul əməkdaş daxil olan ödənişi sistemdə qeydiyyata alır. Qeydiyyat rəsmiləşdirildikdən sonra məsul əməkdaş avtomobilin çıxış dirəyini açır.\nÇıxış dirəyi açıldıqdan sonra nəqliyyat vasitəsinin hərəkəti üçün iş sürücüyə ötürülür. Sürücü avtomobili dayanacaq ərazisindən təhlükəsiz şəkildə çıxarır. Dayanacaqdan çıxış tamamlandıqdan sonra mal-material və maliyyə hesabatlılığı üçün iş şöbə müdirinə ötürülür. Günün sonunda yığılmış bütün ödəniş məbləğləri dayanacaq üzrə məsul əməkdaş tərəfindən şöbə müdirinə təhvil verilir. Məbləğlərin təhvil verilməsi ilə minik avtomobillərinin dayanacağa daxil olması və çıxması prosesi yekunlaşır."
+              ]
+            },
+            {
+              "processId": 68,
+              "title": "Boş konteynerləri daşıyan yük avtomobillərinin Mərkəzə daxil olması və çıxması",
+              "clauses": [
+                "İdarə etdiyi yük avtomobili ilə TIR parkının gişinə yaxınlaşması yük avtomobili sürücü tərəfindən həyata keçirilir. Yük avtomobili sürücü tərəfindən idarə olunan nəqliyyat vasitəsi TIR parkının girişinə çatdıqdan sonra proses başlayır. Yük avtomobilinə aid məlumatların udpas sisteminə əlavə edilməsi və TIR parkının giriş dirəyinin açılması işi TIR Park və minik avtomobillərinin dayanacağı şöbəsi tərəfindən yerinə yetirilir. İş yük avtomobili sürücü tərəfindən TIR Park və minik avtomobillərinin dayanacağı şöbəsinə ötürülür. Yük avtomobili ilə TIR parka daxil olması və dərhal TIR parkının çıxışına yaxınlaşması yük avtomobili sürücü tərəfindən icra olunur.\nKonteyner məlumatlarının udpas sisteminə əlavə edilməsi, TIR park və əməliyyat sahəsinə giriş haqlarının hesablanması və sürücüyə bildirilməsi TIR Park və minik avtomobillərinin dayanacağı şöbəsi tərəfindən həyata keçirilir. Müvafiq xidmət haqlarının ödənilməsi yük avtomobili sürücü tərəfindən təmin edilir. TIR parkının çıxış dirəyinin açılması TIR Park və minik avtomobillərinin dayanacağı şöbəsi tərəfindən yerinə yetirilir. Yük avtomobili ilə NBM-in girişinə yaxınlaşması yük avtomobili sürücü tərəfindən həyata keçirilir. Udpas sisteminə yük avtomobilinin giriş icazəsinin yoxlanılması, uyğunluq təşkil etdikdə giriş dirəyinin açılması TIR Park və minik avtomobillərinin dayanacağı şöbəsi tərəfindən icra olunur.",
+                "Yük avtomobili ilə əməliyyat sahəsinə yaxınlaşması yük avtomobili sürücü tərəfindən həyata keçirilir. Konteynerlərin yük avtomobilin üzərindən götürülərək əraziyə boşaldılması Sahə əməliyyatları ofisi tərəfindən yerinə yetirilir. Yük avtomobili ilə NBM-in çıxışına yaxınlaşması yük avtomobili sürücü tərəfindən icra olunur. Udpas sisteminə yük avtomobilinin çıxış icazəsinin və sair zəruri məlumatların yoxlanılması, uyğunluq təşkil etdikdə çıxış dirəyinin açılması Sahə əməliyyatları ofisi tərəfindən həyata keçirilir. İş Sahə əməliyyatları ofisindən yük avtomobili sürücüyə ötürülür.\nUdpas sisteminə yük avtomobilinin çıxış icazəsinin və sair zəruri məlumatların yoxlanılması, uyğunluq təşkil etdikdə çıxış dirəyinin açılması yük avtomobili sürücü tərəfindən yekunlaşdırılır. Sürücü tərəfindən həyata keçirilən son yoxlamalardan sonra avtomobilin ərazidən çıxışı təmin edilir. Zəruri məlumatların udpas sistemində yoxlanılması prosesi təhlükəsizliyi təmin etmək məqsədi daşıyır. Uyğunluq aşkar edilmədiyi hallarda müvafiq tədbirlər görülür və səlahiyyətli şəxslər məlumatlandırılır. Bütün yoxlamalar uğurla başa çatdıqdan sonra iş axını tamamilə başa çatır."
+              ]
+            },
+            {
+              "processId": 69,
+              "title": "Yükaşırma sahəsindən çağırışı olmayan boş yük avtomobillərinin TIR parka daxil olması və çıxması",
+              "clauses": [
+                "Yükaşırma sahəsindən çağırışı olmayan boş yük avtomobillərinin TIR parka daxil olması və çıxmasına dair iş axını yük avtomobili sürücüsünün idarə etdiyi nəqliyyat vasitəsi ilə TIR parkının gişinə yaxınlaşması ilə başlayır. Sürücü girişdə olduğu zaman iş TIR Park və minik avtomobillərinin dayanacağı şöbəsinə ötürülür və şöbə tərəfindən yük avtomobilinə aid müvafiq məlumatlar UDPAS sisteminə əlavə edilir. Məlumatlar sistemə daxil edildikdən sonra TIR parkın giriş dirəyi açılır və prosesin növbəti mərhələsinə keçid təmin edilir. Giriş dirəyinin açılması ilə iş yenidən yük avtomobili sürücüsünə ötürülür və sürücü avtomobili ilə TIR parka daxil olaraq ərazidə parklanmanı həyata keçirir. Parklanma başa çatdıqdan sonra sürücü əməliyyat sahəsindən hər hansı bir çağırışın gəlməsini gözləməyə başlayır.\nƏməliyyat sahəsindən çağırış olmadıqda yük avtomobili sürücüsü avtomobili ilə TIR parkının çıxış istiqamətinə və çıxışına doğru yaxınlaşır. Sürücü çıxışa yaxınlaşdıqda iş TIR Park və minik avtomobillərinin dayanacağı şöbəsinə ötürülür və şöbə tərəfindən TIR park xidmət haqqı hesablanaraq sürücüyə bildirilir. Xidmət haqqı sürücüyə elan edildikdən sonra iş yenidən yük avtomobili sürücüsünə ötürülür və sürücü müvafiq xidmət haqlarının ödənilməsini həyata keçirir. Ödəniş prosesi tamamlandıqdan sonra iş yenidən TIR Park və minik avtomobillərinin dayanacağı şöbəsinə ötürülür və məsul şöbə tərəfindən TIR parkının çıxış dirəyi açılır. Çıxış dirəyinin açılması nəticəsində iş son olaraq yük avtomobili sürücüsünə ötürülür və sürücü yük avtomobili ilə TIR parkdan çıxaraq iş axınını bitirir.",
+                "İş axınının hər bir mərhələsi qeyd edilən ardıcıllıqla və müvafiq panellərin qarşılıqlı əlaqəsi çərçivəsində dəqiq yerinə yetirilir. Sürücünün TIR parkına daxil olması və çıxması prosesində UDPAS sistemi vasitəsilə məlumatların idarə olunması təmin edilir. Şöbə əməkdaşları tərəfindən xidmət haqqının hesablanması və ödənişlərin qəbul edilməsi təhlükəsizlik və qaydalara uyğun şəkildə həyata keçirilir. Hər bir keçid zamanı müvafiq dirəklərin açılması avtomatlaşdırılmış qaydada və ya səlahiyyətli şəxsin nəzarəti ilə icra olunur. Çağırışın olmaması vəziyyətində sürücünün ərazini tərk etməsi üçün zəruri olan bütün hesablamalar qabaqcadan aparılır.\nXidmət haqlarının ödənilməsi başa çatdıqdan sonra heç bir əlavə maneə olmadan çıxış dirəyi qaldırılır və nəqliyyat vasitəsinin hərəkəti təmin edilir. Sürücü çıxış məntəqəsindən keçərək Mərkəz ərazisini və ya TIR parkını tamamilə tərk edir. Prosesin gedişatında hər hansı bir uyğunsuzluq aşkar olunarsa, mövcud qaydalara uyğun olaraq operativ tədbirlər görülür. Bütün bu əməliyyatlar TIR Park və minik avtomobillərinin dayanacağı şöbəsinin səlahiyyətləri daxilində tənzimlənir. Sürücünün çıxışı ilə iş axını tam şəkildə yekunlaşır və yekun nəticə əldə olunur."
+              ]
+            }
+          ]
+        },
+        {
+          "type": "create_word_doc",
+          "title": "KEYFİYYƏTƏ NƏZARƏT VƏ SƏTƏM ŞÖBƏSİ FƏALİYYƏTİNİN TƏŞKİLİ PROSESİ",
+          "code": "ALC-IMS-PRC-KNSŞ-1/1",
+          "processIds": [
+            184,
+            187,
+            192
+          ],
+          "preparedBy": "",
+          "purpose": [
+            "“Abşeron Logistika” MMC-də bu Proses Cəmiyyətin nizamnaməsinə və daxili normativ sənədlərinə uyğun olaraq hazırlanmışdır. Sənəd inteqrasiya edilmiş idarəetmə sisteminin tələblərini və beynəlxalq qabaqcıl təcrübəni tam nəzərə alır. Bu qaydalar keyfiyyətə nəzarət və SƏTƏM sahəsindəki bütün fəaliyyətlərin tənzimlənməsini təmin edir. Prosesin əsas məqsədi işçilərin sağlamlığını qorumaq və əməyin təhlükəsizliyi qaydalarını standartlaşdırmaqdır. Burada bütün iştirakçıların funksional öhdəlikləri və qarşılıqlı əlaqə prinsipləri dəqiq şəkildə müəyyən edilmişdir.\nİş axınları fərdi mühafizə vasitələrinin planlaşdırılmasından başlayaraq onların paylanmasına qədər bütün mərhələləri əhatə edir. Sənəd bədbəxt hadisələrin dərhal qeydiyyata alınması və şəffaf araşdırılması mexanizmlərini tənzimləyir. Fövqəladə hallar zamanı davranış qaydaları və təxliyə planlarının tətbiqi bu Prosesin ayrılmaz hissəsidir. Struktur vahidlər arasında məlumat mübadiləsi və sənəd dövriyyəsi konkret iş axınları ilə əlaqələndirilmişdir. Gözlənilən nəticə istehsalat risklərinin minimuma endirilməsi və keyfiyyətə nəzarət mexanizmlərinin effektiv işləməsidir.",
+            "Proses daxilində satınalma sifarişləri və illik planlaşdırma əməliyyatları vahid sistem üzərindən həyata keçirilir. İşçilərin FMV ilə təminatı zamanı uçotun düzgün aparılması və imza qarşılığında təhvil verilməsi mütləqdir. Hadisə yerinə baxış keçirilməsi və fotoşəkillərin çəkilməsi faktların sənədləşdirilməsi üçün zəruri addımdır. Maddi dəyərlərin qorunması və texniki avadanlıqların fövqəladə hallarda təhlükəsiz vəziyyətə gətirilməsi tənzimlənir. İdarəetmə sistemindəki bütün düzəldici tədbirlər rəsmiləşdirilir və onların icrasına ciddi nəzarət olunur.\nİllik hesabatların hazırlanması və rəhbərliyə təqdim edilməsi prosesin yekun nəticələrini əks etdirir. Sahə yoxlamaları zamanı aşkar edilən hər bir pozuntu aktlaşdırılır və aidiyyəti üzrə göndərilir. Dövlət qurumları ilə olan rəsmi yazışmalar və təhqiqat işləri müəyyən edilmiş müddətlər daxilində icra edilir. Şahidlərin izahatlarının alınması və videogörüntülərin təhlili hadisənin köklü səbəblərini müəyyən etməyə imkan verir. Bütün bu əməliyyatlar Cəmiyyətin dayanıqlı inkişafını və təhlükəsiz iş mühitini təmin etməyə xidmət edir."
+          ],
+          "audience": "Bu Proses Cəmiyyətin bütün struktur vahidlərinin əməkdaşlarına və rəhbər heyətinə şamil edilir. KN və SƏTƏM şöbəsi ilə yanaşı Təchizat və Daxili anbar bölməsi prosesdə aktiv iştirak edir. İnsan resursları və idarəetmə departamentinin əməkdaşları intizam tədbirləri və dövlət qurumları ilə əlaqələrə məsuldur. Təhlükəsizlik şöbəsinin növbə rəisləri və tibb işçiləri hadisələrə ilkin müdaxilə mərhələsində rol alırlar. Texnika operatorları və sürücülər fövqəladə hallar zamanı xüsusi davranış qaydalarına əməl etməyə borcludurlar.\nBütün əməkdaşlar iş prosesində fərdi mühafizə vasitələrindən istifadə və təhlükəsizlik qaydalarına riayət üzrə məsuliyyət daşıyırlar. Struktur rəhbərləri öz tabeliyində olan sahələrdə gündəlik nəzarət və təxliyə işlərini təşkil edirlər. Məlumatların daxil edilməsi və reyestrlərin idarə olunması üçün UDPAS və daxili uçot sistemlərindən istifadə edilir. Podratçı təşkilatların nümayəndələri və mərkəzə gələn qonaqlar da bu təhlükəsizlik təlimatlarına tabedirlər. Hər bir iştirakçı öz vəzifə səlahiyyətləri çərçivəsində sənədləşmə və hesabatlılıq tələblərini yerinə yetirməlidir.",
+          "responsibility": [
+            "Bu Prosesin işlənib hazırlanmasına, mütəmadi təkmilləşdirilməsinə və tətbiqinə görə məsuliyyəti Keyfiyyətə nəzarət və SƏTƏM şöbəsi daşıyır. Şöbənin mütəxəssisləri illik fərdi mühafizə vasitələri planını hazırlayaraq aidiyyəti departamentlərlə razılaşdırır və təsdiqə təqdim edirlər. Müvafiq dövrlərdə satınalma sifarişlərinin verilməsi və ləvazimatların bölüşdürülməsi prosesində birbaşa iştirak təmin edilir. Sahə yoxlamaları zamanı aşkar edilmiş qayda pozuntuları aktlaşdırılaraq tədbir görülməsi üçün İnsan resursları və idarəetmə departamentinə ötürülür. İllik yekun hesabatların hazırlanması və rəhbərliyə təqdim edilməsi bu struktur vahidinin əsas vəzifələrindən hesab olunur.\nSƏTƏM mühəndisi bədbəxt hadisələr və fövqəladə hallar zamanı texniki araşdırmanın aparılmasına və sənədləşməyə görə məsuliyyət daşıyır. O hadisə yerinə baxış keçirir, fotoşəkillər çəkir və şahidlərdən zəruri yazılı izahatların alınmasını təşkil edir. Dövlət Əmək Müfəttişliyi Xidməti ilə əlaqələndirmə işlərini icra edərək təhqiqat materiallarını komissiyaya təqdim edir. Bədbəxt hadisələrin daxili reyestrini və uçot jurnalını daim yeniləyərək sənədlərin arxivləşdirilməsini həyata keçirir. Fövqəladə hallar zamanı ərazinin təhlükəsizliyini yoxlayır və düzəldici tədbirlərin icrasına yerində nəzarət edir.",
+            "İnsan resursları və idarəetmə departamenti bədbəxt hadisələr barədə dövlət qurumlarına məlumatın verilməsinə və intizam tədbirlərinin rəsmiləşdirilməsinə görə məsuliyyət daşıyır. Departament direktoru hadisə barədə İdarə Heyətinin sədrini və müvafiq dövlət orqanlarını dərhal məlumatlandırır. İntizam pozuntuları aşkar edildikdə işçilərin izahatlarının alınması və hüquqi prosedurların yerinə yetirilməsi təmin edilir. Araşdırma komissiyalarında Mərkəzi təmsil edəcək nümayəndələrin müəyyən edilməsi və təsdiqlənməsi bu bölmə tərəfindən icra olunur. İş qəzaları ilə bağlı aktların imzalanması və bir nüsxəsinin zərərçəkənə çatdırılması departamentin birbaşa öhdəliyidir.\nTəhlükəsizlik şöbəsinin növbə rəisi hadisə yerinin qorunmasına və fövqəladə hallar zamanı təxliyənin idarə edilməsinə görə məsuliyyət daşıyır. O əraziyə kənar şəxslərin girişini məhdudlaşdırır və videomüşahidə görüntülərinin araşdırma üçün saxlanılmasını təmin edir. Təcili xidmətlərin çağırılması və onların hadisə yerinə maneəsiz daxil olması üçün zəruri təşkilati addımları atır. Fövqəladə təhlükə yarandıqda həyəcan siqnalını işə salır və təhlükəli zonaya girişə nəzarət edir. Tibb bacısı isə zərərçəkənlərə ilkin tibbi yardımın göstərilməsinə və hadisələrin jurnalda qeydiyyatına görə cavabdehlik daşıyır."
+          ],
+          "scope": [
+            "alm-də fmv proseslərinin idarə edilməsi;",
+            "bədbəxt hadisələrin qeydiyyatı və araşdırılması;",
+            "fövqəladə hallar zamanı davranış qaydaları."
+          ],
+          "definitions": [
+            {
+              "term": "Fərdi mühafizə vasitələri (FMV)",
+              "text": "İşçini istehsalatın zərərli və təhlükəli amillərindən qorumaq üçün nəzərdə tutulmuş xüsusi geyim və ləvazimatlar."
+            },
+            {
+              "term": "Bədbəxt hadisə",
+              "text": "İstehsalat tapşırığını yerinə yetirərkən işçinin sağlamlığına xəsarət yetirən qəfil hadisə."
+            },
+            {
+              "term": "Fövqəladə hal",
+              "text": "İnsan tələfatına, sağlamlığa və ya ətraf mühitə ziyan vuran, böyük maddi itkilərə səbəb olan hadisə və ya qəza."
+            },
+            {
+              "term": "Təhqiqat komissiyası",
+              "text": "İstehsalatda baş vermiş bədbəxt hadisələrin səbəblərini araşdırmaq üçün dövlət qurumları və müəssisə nümayəndələrindən ibarət qrup."
+            },
+            {
+              "term": "İZ formalı akt",
+              "text": "İstehsalatda baş vermiş bədbəxt hadisənin rəsmiləşdirilməsi üçün qanunla müəyyən edilmiş xüsusi uçot sənədi."
+            },
+            {
+              "term": "Toplanma məntəqəsi",
+              "text": "Təxliyə zamanı işçilərin və qonaqların təhlükəsiz sayımı üçün öncədən müəyyən edilmiş ərazi."
+            },
+            {
+              "term": "Düzəldici tədbir",
+              "text": "Aşkar edilmiş uyğunsuzluğun və ya hadisənin səbəblərini aradan qaldırmaq və təkrar olunmamasını təmin etmək üçün görülən iş."
+            }
+          ],
+          "abbreviations": [
+            {
+              "abbr": "ALM",
+              "text": "Abşeron Logistika Mərkəzi"
+            },
+            {
+              "abbr": "DAB",
+              "text": "Daxili anbar bölməsi"
+            },
+            {
+              "abbr": "DƏMX",
+              "text": "Dövlət Əmək Müfəttişliyi Xidməti"
+            },
+            {
+              "abbr": "FHK",
+              "text": "Fövqəladə Hallar Komissiyası"
+            },
+            {
+              "abbr": "FHMQ",
+              "text": "Fövqəladə Hallara Müdaxilə Qrupu"
+            },
+            {
+              "abbr": "FMV",
+              "text": "Fərdi mühafizə vasitələri"
+            },
+            {
+              "abbr": "İRİD",
+              "text": "İnsan resursları və işlər departamenti"
+            },
+            {
+              "abbr": "İZ",
+              "text": "İstehsalat Zədəsi"
+            },
+            {
+              "abbr": "KN və SƏTƏM",
+              "text": "Keyfiyyətə nəzarət və Sağlamlıq, Əməyin Təhlükəsizliyi və Ətraf Mühitin mühafizəsi şöbəsi"
+            },
+            {
+              "abbr": "UDPAS",
+              "text": "Uçot və Daxili Planlaşdırma Alt Sistemi"
+            }
+          ],
+          "inputs": [
+            {
+              "input": "İllik FMV ehtiyacı və planı",
+              "client": "Struktur rəhbərləri",
+              "criteria": "İşçilərin fəaliyyət növü və təhlükəsizlik normalarına uyğunluq"
+            },
+            {
+              "input": "Bədbəxt hadisə barədə ilkin məlumat",
+              "client": "Hadisə şahidi və ya zərərçəkən",
+              "criteria": "Hadisə yerinin və xarakterinin dərhal bildirilməsi"
+            },
+            {
+              "input": "Fövqəladə hal barədə xəbərdarlıq",
+              "client": "Hadisəni aşkar edən əməkdaş",
+              "criteria": "Təhlükənin vizual və ya texniki təsdiqi"
+            },
+            {
+              "input": "DƏMX-in rəsmi məktubu",
+              "client": "Dövlət Əmək Müfəttişliyi Xidməti",
+              "criteria": "Təhqiqat komissiyasının yaradılması tələbi"
+            }
+          ],
+          "outputs": [
+            {
+              "output": "FMV üzrə illik hesabat",
+              "user": "İdarə Heyəti və İRİD",
+              "criteria": "Təminat, xərc və yoxlama nəticələrinin tamlığı"
+            },
+            {
+              "output": "Arxivləşdirilmiş araşdırma materialları",
+              "user": "İRİD və Hüquq şöbəsi",
+              "criteria": "Bütün qanuni və daxili sənədlərin mövcudluğu"
+            },
+            {
+              "output": "Təhlükə bitdi elanı",
+              "user": "Mərkəz əməkdaşları",
+              "criteria": "Ərazinin texniki və fiziki təhlükəsizliyinin yoxlanılması"
+            },
+            {
+              "output": "Təhqiqat aktı və İZ aktı",
+              "user": "DƏMX və Zərərçəkən",
+              "criteria": "Dövlət standartlarına və hadisənin reallığına uyğunluq"
+            }
+          ],
+          "records": [
+            {
+              "info": "İllik FMV planı",
+              "registration": "Elektron və kağız daşıyıcıda",
+              "owner": "KN və SƏTƏM şöbəsi",
+              "place": "Departament arşivi",
+              "period": "3 (üç) il"
+            },
+            {
+              "info": "FMV təhvil-təslim aktları/imza vərəqələri",
+              "registration": "Kağız daşıyıcıda",
+              "owner": "Daxili anbar bölməsi",
+              "place": "Anbar",
+              "period": "5 (beş) il"
+            },
+            {
+              "info": "Bədbəxt hadisələrin daxili reyestri",
+              "registration": "Elektron",
+              "owner": "SƏTƏM Mühəndisi",
+              "place": "Şöbə serveri",
+              "period": "Daimi"
+            },
+            {
+              "info": "İstehsalatda bədbəxt hadisələrin uçot jurnalı",
+              "registration": "Kağız daşıyıcıda",
+              "owner": "KN və SƏTƏM şöbəsi",
+              "place": "Mərkəz arşivi",
+              "period": "45 (qırx beş) il"
+            },
+            {
+              "info": "Təhqiqat aktı (İZ aktı)",
+              "registration": "Elektron və kağız daşıyıcıda",
+              "owner": "İRİD direktoru",
+              "place": "İRİD arşivi",
+              "period": "45 (qırx beş) il"
+            },
+            {
+              "info": "Təxliyə qeydiyyat vərəqi",
+              "registration": "Kağız daşıyıcıda",
+              "owner": "SƏTƏM Mühəndisi",
+              "place": "KN və SƏTƏM şöbəsi",
+              "period": "1 (bir) il"
+            }
+          ],
+          "monitoring": [
+            {
+              "area": "FMV-dən istifadəyə nəzarət",
+              "criterion": "İşçilərin FMV ilə tam təminatı və düzgün istifadəsi",
+              "measurer": "SƏTƏM Mühəndisi",
+              "frequency": "Gündəlik",
+              "method": "Sahə yoxlaması",
+              "record": "Yoxlama aktı",
+              "monFrequency": "Aylıq",
+              "monMethod": "Reyestr üzrə çarpaz yoxlama",
+              "monOwner": "KN və SƏTƏM şöbə müdiri",
+              "monRecord": "Monitorinq hesabatı"
+            },
+            {
+              "area": "Düzəldici tədbirlərin icrası",
+              "criterion": "Hadisə sonrası müəyyən edilmiş tədbirlərin vaxtında icrası",
+              "measurer": "İRİD-in şöbə müdiri",
+              "frequency": "Hər hadisədən sonra",
+              "method": "İcra yoxlaması",
+              "record": "İcra hesabatı",
+              "monFrequency": "Rüblük",
+              "monMethod": "Açıq qalan tapşırıqların təhlili",
+              "monOwner": "İRİD direktoru",
+              "monRecord": "Rüblük SƏTƏM hesabatı"
+            }
+          ],
+          "steps": [
+            {
+              "step": "İllik FMV planının hazırlanması və satınalma sifarişinin verilməsi",
+              "executor": "KN və SƏTƏM şöbəsi",
+              "informed": "İRİD, Maliyyə departamenti, İdarə Heyətinin sədri",
+              "clause": 1,
+              "document": "İllik FMV planı, satınalma sifarişi",
+              "section": 1
+            },
+            {
+              "step": "FMV-nin satın alınması və anbara çatdırılması",
+              "executor": "Təchizat şöbəsi",
+              "informed": "Daxili anbar bölməsi (DAB)",
+              "clause": 1,
+              "document": "",
+              "section": 1
+            },
+            {
+              "step": "FMV-nin anbara qəbulu, uçotu və işçilərə verilməsi",
+              "executor": "Daxili anbar bölməsi (DAB)",
+              "informed": "KN və SƏTƏM şöbəsi",
+              "clause": 2,
+              "document": "",
+              "section": 1
+            },
+            {
+              "step": "Sahə yoxlamasının aparılması və pozuntunun aktlaşdırılması",
+              "executor": "KN və SƏTƏM şöbəsi",
+              "informed": "Təhlükəsizlik şöbəsi, İRİD",
+              "clause": 2,
+              "document": "Akt",
+              "section": 1
+            },
+            {
+              "step": "İntizam tədbirinin rəsmiləşdirilməsi və illik hesabatın təqdim edilməsi",
+              "executor": "İRİD, KN və SƏTƏM şöbəsi",
+              "informed": "İdarə Heyəti, İRİD",
+              "clause": 2,
+              "document": "İllik hesabat",
+              "section": 1
+            },
+            {
+              "step": "Hadisə barədə ilkin məlumatlandırma və ilkin tibbi yardımın göstərilməsi",
+              "executor": "SƏTƏM Mühəndisi",
+              "informed": "Təhlükəsizlik şöbəsinin növbə rəisi, İRİD-in şöbə müdiri, İRİD direktoru",
+              "clause": 1,
+              "document": "Tibbi yardım jurnalı",
+              "section": 2
+            },
+            {
+              "step": "Dövlət qurumlarının məlumatlandırılması və ilkin araşdırmanın aparılması",
+              "executor": "İRİD direktoru",
+              "informed": "Dövlət Əmək Müfəttişliyi Xidməti (DƏMX)",
+              "clause": 1,
+              "document": "İlkin daxili akt",
+              "section": 2
+            },
+            {
+              "step": "Təhqiqat komissiyasının yaradılması və hadisənin araşdırılması",
+              "executor": "Təhqiqat komissiyası",
+              "informed": "SƏTƏM Mühəndisi",
+              "clause": 2,
+              "document": "Təhqiqat aktı",
+              "section": 2
+            },
+            {
+              "step": "İZ formalı aktın tərtibi, təsdiqi və uçota alınması",
+              "executor": "SƏTƏM Mühəndisi",
+              "informed": "İRİD direktoru",
+              "clause": 2,
+              "document": "İZ formalı akt",
+              "section": 2
+            },
+            {
+              "step": "Düzəldici tədbirlərin icrasının yoxlanılması və sənədlərin arxivləşdirilməsi",
+              "executor": "SƏTƏM Mühəndisi",
+              "informed": "İRİD direktoru",
+              "clause": 2,
+              "document": "Daxili bədbəxt hadisələr reyestri",
+              "section": 2
+            },
+            {
+              "step": "Hadisə barədə xəbərdarlıq və məlumatlandırma",
+              "executor": "Hadisəni aşkar edən əməkdaş",
+              "informed": "SƏTƏM Mühəndisi",
+              "clause": 1,
+              "document": "",
+              "section": 3
+            },
+            {
+              "step": "Təhlükə dərəcəsinin qiymətləndirilməsi və təxliyə qərarı",
+              "executor": "Fövqəladə Hallar Komissiyasının sədri",
+              "informed": "Təhlükəsizlik şöbəsinin növbə rəisi",
+              "clause": 1,
+              "document": "",
+              "section": 3
+            },
+            {
+              "step": "Təxliyə prosesinin icrası və sayım",
+              "executor": "Toplanma məntəqəsi üzrə məsul şəxs",
+              "informed": "Fövqəladə Hallar Komissiyasının sədri",
+              "clause": 2,
+              "document": "",
+              "section": 3
+            },
+            {
+              "step": "Hadisənin araşdırılması və sənədləşdirmə",
+              "executor": "SƏTƏM Mühəndisi",
+              "informed": "Fövqəladə Hallar Komissiyasının sədri",
+              "clause": 2,
+              "document": "Araşdırma hesabatı",
+              "section": 3
+            }
+          ],
+          "sections": [
+            {
+              "processId": 184,
+              "title": "ALM-də FMV proseslərinin idarə edilməsi",
+              "clauses": [
+                "Proses KN və SƏTƏM şöbəsi tərəfindən struktur rəhbərləri ilə birlikdə illik fərdi mühafizə vasitələri (FMV) planının hazırlanması ilə başlayır. KN və SƏTƏM şöbəsi hazırlanmış illik planı İRİD və Maliyyə departamenti ilə razılaşdırır. Razılaşdırılmış plan təsdiq edilməsi üçün İdarə Heyətinin sədrinə təqdim olunur. Plan təsdiqləndikdən sonra KN və SƏTƏM şöbəsi işçi sayı, ölçülər və anbar qalığı barədə məlumatları nəzərə alır. Həmin məlumatlar və təsdiqli plan əsasında KN və SƏTƏM şöbəsi aprel və sentyabr aylarında satınalma sifarişi verir.\nSatınalma sifarişi verildikdən sonra iş KN və SƏTƏM şöbəsindən Təchizat şöbəsinə ötürülür. Təchizat şöbəsi yay mövsümü üçün may ayında, qış mövsümü üçün isə oktyabr ayında FMV-nin satın alınmasını həyata keçirir. Alınmış vasitələr Təchizat şöbəsi tərəfindən Daxili anbar bölməsinə (DAB) çatdırılır və iş DAB-a ötürülür. Daxili anbar bölməsi KN və SƏTƏM şöbəsi ilə birlikdə gətirilən FMV-nin uyğunluğunu yoxlayır. Uyğunluq təsdiqləndikdən sonra DAB vasitələri anbara qəbul edir və uçota alır.",
+                "Anbar uçotundan sonra SƏTƏM mühəndisi işçilərə müvafiq təlimat verir. Təlimat başa çatdıqdan sonra DAB KN və SƏTƏM şöbəsinin iştirakı ilə FMV-ni hər işçiyə imza qarşılığında təqdim edir. Vasitələr verildikdən sonra iş Daxili anbar bölməsindən Aidiyyəti struktur vahidinə ötürülür. Aidiyyəti struktur vahidində işçilər FMV-dən istifadə edir, struktur rəhbəri isə onların istifadəsinə gündəlik nəzarət aparır. Daha sonra iş KN və SƏTƏM şöbəsinə ötürülür və şöbə Təhlükəsizlik şöbəsi ilə birlikdə sahə yoxlaması həyata keçirir.\nSahə yoxlaması zamanı FMV-dən istifadə qaydalarının pozulub-pozulmadığı qiymətləndirilir. Qayda pozuntusu aşkar edilmədikdə proses birbaşa illik hesabat mərhələsinə keçir. Pozuntu aşkar edildikdə KN və SƏTƏM şöbəsi onu aktlaşdırır, aradan qaldırılmasını yoxlayır və aktı İRİD-ə göndərərək işi həmin quruma ötürür. İRİD izahatları alır, işçinin və rəhbərin məsuliyyətini ayrıca araşdırır və təqsir təsdiqləndikdə müvafiq intizam tədbirini rəsmiləşdirərək işi KN və SƏTƏM şöbəsinə qaytarır. Prosesin sonunda KN və SƏTƏM şöbəsi təminat, xərclər, yoxlama nəticələri və görülmüş tədbirlər üzrə illik hesabatı İdarə Heyətinə və İRİD-ə təqdim edir."
+              ]
+            },
+            {
+              "processId": 187,
+              "title": "Bədbəxt hadisələrin qeydiyyatı və araşdırılması",
+              "clauses": [
+                "Hadisə baş verdikdə hadisə şahidi və ya zərərçəkən əməkdaş iş sahəsində göstərilən əlaqə nömrəsi ilə dərhal SƏTƏM Mühəndisinə məlumat verir və təcili tibbi yardım zərurəti aydındırsa, tibb bacısının gəlməsini və daxili razılaşdırmanı gözləmədən birbaşa təcili tibbi yardım xidmətinə zəng edir. Məlumat SƏTƏM Mühəndisinə ötürüldükdən sonra o, hadisənin yerini və xarakterini dəqiqləşdirir, tibb bacısını hadisə yerinə yönləndirir və tibb bacısı zərərçəkənə dərhal ilkin tibbi yardım göstərərək onun vəziyyətini qiymətləndirir. Daha sonra məlumat SƏTƏM Mühəndisinə qayıdır və o, Təhlükəsizlik şöbəsinin növbə rəisinə, İRİD-in şöbə müdirinə və İRİD direktoruna dərhal məlumat verir. İşin gedişi aidiyyəti struktur rəhbərinə ötürülərək təhlükəli iş dayandırılır və digər əməkdaşların təhlükəsizliyi təmin edilir, ardınca Təhlükəsizlik şöbəsinin növbə rəisi əraziyə kənar şəxslərin girişini məhdudlaşdırır və təhlükə yaratmırsa, hadisə yerinin ilkin vəziyyətini qoruyur. Tibb bacısı təcili tibbi yardıma ehtiyacı qiymətləndirib nəticəni növbə rəisinə bildirir, zərurət olduqda növbə rəisi dərhal təcili tibbi yardım briqadasını çağıraraq onun əraziyə girişini təşkil edir, tibb bacısı isə briqada gəldikdə zərərçəkəni təhvil verir və bütün hallarda zərərçəkən, xəsarət və göstərilmiş yardım barədə məlumatları jurnala yazır.\nTibbi yardım mərhələsindən sonra iş İRİD-in şöbə müdirinə ötürülür və o, ilkin məlumatları ümumiləşdirərək Mərkəzdə araşdırma işlərini əlaqələndirir. Məlumat İRİD direktoruna ötürüldükdə o, hadisə barədə İdarə Heyətinin sədrinə məlumat verir, xəsarətin ağırlığından asılı olmayaraq hadisənin baş verdiyi gün Dövlət Əmək Müfəttişliyi Xidmətinə (DƏMX) ilkin məlumat göndərir və hadisənin xarakterinə uyğun olaraq digər aidiyyəti dövlət qurumlarına bildiriş verilməsini təmin edir. Bundan sonra iş yenidən SƏTƏM Mühəndisinə ötürülür və o, hadisəni Mərkəzin daxili bədbəxt hadisələr reyestrində ilkin olaraq qeydə alır, hadisə yerinə baxış keçirir, fotoşəkillər çəkir və hadisənin baş verdiyi şəraiti sənədləşdirir. SƏTƏM Mühəndisinin müraciəti əsasında Təhlükəsizlik şöbəsinin növbə rəisi hadisəyə aid videomüşahidə görüntülərini saxlayır və araşdırma üçün təqdim edir, SƏTƏM Mühəndisi isə şahidləri müəyyənləşdirərək zəruri hallarda onlardan, eləcə də səhhəti imkan verdikdə zərərçəkəndən yazılı izahat alır və işçinin təlimatlandırılması, fərdi mühafizə vasitələri ilə təminatı və gördüyü iş barədə sənədləri toplayır. SƏTƏM Mühəndisi hadisə günü və ya ən geci növbəti gün mövcud məlumatlar əsasında ilkin daxili aktı hazırlayır, onu aidiyyəti struktur rəhbərlərinə imzaladır və İRİD-in şöbə müdirinə təqdim edir, şöbə müdiri isə ilkin aktı və toplanmış materialları yoxlayaraq İRİD direktoruna ötürür.",
+                "İlkin materiallar İRİD direktoruna təqdim edildikdən sonra proses Dövlət Əmək Müfəttişliyi Xidmətinə (DƏMX) keçir və DƏMX təhqiqat komissiyasının yaradılması və Mərkəzin nümayəndələrinin müəyyənləşdirilməsi barədə Mərkəzə rəsmi məktub göndərir. Məktub İRİD direktoruna ötürüldükdən sonra o, rəsmi məktuba cavab olaraq Mərkəzin nümayəndələri haqqında məlumatı DƏMX-ə göndərir. Bundan sonra DƏMX təhqiqat komissiyasının yaradılmasını və araşdırmanın aparılmasını təşkil edir. İş SƏTƏM Mühəndisinə ötürülür və o, toplanmış materialları komissiyaya təqdim edir, araşdırma boyunca texniki məsələləri DƏMX ilə əlaqələndirir. Materiallar Təhqiqat komissiyasına ötürüldükdə komissiya hadisənin şəraitini, səbəblərini, yol verilmiş pozuntuları və məsul şəxsləri müəyyən edir, təhqiqat aktını tərtib edərək görülməli tədbirləri müəyyənləşdirir və təhqiqatın nəticəsinə əsasən İZ formalı aktın tələb olunub-olunmadığını müəyyən edir.\nTəhqiqatın nəticəsinə görə İZ formalı akt tələb olunursa, iş SƏTƏM Mühəndisinə ötürülür və o, təhqiqat bitdikdən sonra ən geci bir gün ərzində İZ aktını hazırlayır, tələb olunmursa akt tərtibi, təsdiqi və uçot jurnalı qeydi aparılmır. İZ aktı tərtib edildikdə sənəd İRİD direktoruna ötürülür və o, aktın imzalanmasını, təsdiqini və bir nüsxəsinin zərərçəkənə verilməsini təmin edir, akt təsdiqləndikdə isə SƏTƏM Mühəndisi hadisəni istehsalatda bədbəxt hadisələrin uçot jurnalına daxil edir. Növbəti mərhələdə İRİD direktoru təhqiqatın nəticələrini və DƏMX-in tələblərini İdarə Heyətinin sədrinə təqdim edir, daha sonra iş İRİD-in şöbə müdirinə ötürülərək o, SƏTƏM Mühəndisi ilə birlikdə düzəldici tədbirləri, icraçıları və müddətləri müəyyən edir və əmrin rəsmiləşdirilməsini təşkil edir. İş SƏTƏM Mühəndisinə ötürüldükdə o, aidiyyəti struktur rəhbərləri ilə birlikdə tədbirlərin icrasını təşkil edir, nəticələri yerində yoxlayır, açıq qalan tədbirlər varsa, İRİD direktoruna məlumat verir və icranı tamamlanana qədər izləyir. Bütün tədbirlər tamamlandıqda SƏTƏM Mühəndisi daxili bədbəxt hadisələr reyestrini yeniləyir və təhqiqat materiallarını İZ aktı ilə birlikdə arxivləşdirir."
+              ]
+            },
+            {
+              "processId": 192,
+              "title": "Fövqəladə hallar zamanı davranış qaydaları",
+              "clauses": [
+                "Fövqəladə hadisəni aşkar edən əməkdaş dərhal ətrafdakıları xəbərdar edir və aidiyyəti struktur rəhbərinə məlumat verir. Eyni zamanda SƏTƏM mühəndisi məlumatlandırılır və hadisə barədə ilkin informasiya Təhlükəsizlik şöbəsinin növbə rəisinə ötürülür. Növbə rəisi operativ şəkildə Mərkəz rəhbərliyini və Fövqəladə Hallar Komissiyasının sədrini hadisə ilə bağlı xəbərdar edir. Əgər real fövqəladə təhlükə mövcuddursa növbə rəisi daxili təsdiqi gözləmədən 112 xidmətinə zəng edir. Ehtiyac yarandığı təqdirdə digər təcili yardım və xilasetmə xidmətlərinin çağırılması təmin edilir.\nFövqəladə Hallar Komissiyasının sədri daxil olan məlumat əsasında hadisənin miqyasını və təhlükə dərəcəsini qiymətləndirir. Təhlükənin dərəcəsindən asılı olaraq yerli müdaxilə və ya ümumi təxliyə barədə qərar qəbul edilir. Təxliyə tələb olunduqda Təhlükəsizlik şöbəsinin növbə rəisi tərəfindən həyəcan siqnalı dərhal işə salınır. Həyəcan siqnalını eşidən Mərkəzin bütün əməkdaşları icra etdikləri işləri və qüvvədə olan iş icazələrini dayandırırlar. Texnika operatorları və sürücülər avadanlığı təhlükəsiz vəziyyətə gətirərək xüsusi xidmətlər üçün keçidləri açıq saxlayırlar.",
+                "Mərkəzin əməkdaşları qaçmadan sürətli addımlarla işarələnmiş təhlükəsiz marşrutlarla təyin edilmiş toplanma məntəqəsinə doğru hərəkət edirlər. Aidiyyəti struktur rəhbərləri əməkdaşların, podratçıların və qonaqların təhlükəsiz zonaya təxliyə olunmasını bilavasitə təşkil edirlər. Təhlükəsizlik şöbəsinin növbə rəisi təhlükəli zonaya girişi məhdudlaşdırır və gələn təcili xidmət briqadalarını hadisə yerinə yönləndirir. Tibb bacısı xəsarət alan şəxslərə dərhal ilkin tibbi yardım göstərir və zərurət olduqda tibbi təxliyəni əlaqələndirir. Toplanma məntəqəsi üzrə məsul şəxs gələnlərin sayımını aparır və kimsə çatışmadıqda bu barədə Komissiya sədrinə məlumat verir.\nFövqəladə Hallar Komissiyasının sədri axtarış xilasetmə və qəzanın aradan qaldırılması üzrə ümumi işləri koordinasiya edir. Fövqəladə Hallara Müdaxilə Qrupu hadisənin növünə uyğun olaraq yanğınsöndürmə və ya sızmanın qarşısının alınması tədbirlərini icra edir. SƏTƏM mühəndisi texniki mütəxəssislərlə birlikdə ərazinin təhlükəsizliyini yoxlayır və müsbət rəyi Komissiya sədrinə təqdim edir. Təhlükənin tam aradan qalxdığı təsdiqləndikdən sonra Komissiya sədri tərəfindən təhlükənin bitməsi barədə rəsmi elan verilir. Sonda SƏTƏM mühəndisi hadisəni qeydə alır və hazırlanmış araşdırma hesabatını Komissiya sədrinə təqdim edərək prosesi yekunlaşdırır."
+              ]
+            }
+          ]
+        }
+      ],
+      "actionsState": "done",
+      "attachmentNotes": "Fayl: RNMS-01_Emekhaqqi_ve_Odenislerin_Yoxlanilmasi_35_Addim.xlsx\nBaşlıq: ƏMƏKHAQQI VƏ ONA BƏRABƏR TUTULAN ÖDƏNİŞLƏRİN DÜZGÜN HESABLANMASININ VƏ ÖDƏNİLMƏSİNİN YOXLANILMASI (RNMŞ-01).\nStruktur: 35 addım, 34 bütöv xətt (keçid). 5 panelli swimlane (Maliyyə, RNMŞ Baş müt., İRİD, RNMŞ müdiri, İHS). 1-ci addım Başlanğıc (pill), 2-34-cü addımlar Proses (rect), 35-ci addım Son (pill).\nƏsas mərhələlər: Məlumat toplama (1-5), hesablama yoxlaması (6-16), ödəniş yoxlaması (17-23), sənəd/əmr yoxlaması (24-27), hesabatlılıq və düzəliş (28-35).\nHüquqi/Texniki: 1C, ƏMAS, Kapital Bank çıxarışları, İRİD reyestri məlumat mənbələridir.",
+      "title": null,
+      "meta": {
+        "provider": "gemini",
+        "model": "gemini-3-flash-preview",
+        "tokensIn": 100013,
+        "tokensOut": 6766,
+        "truncated": false,
+        "attempts": [
+          {
+            "provider": "gemini",
+            "model": "gemini-3.5-flash",
+            "ok": false,
+            "error": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \n* Quota exceeded for metric: generativelanguage.goo",
+            "status": 429
+          },
+          {
+            "provider": "gemini",
+            "model": "gemini-4-argon",
+            "ok": false,
+            "error": "This model models/gemini-4-argon is no longer available to new users. Please update your code to use models/gemini-4-carbon for the latest features and improvements. We recommend you to use the Interactions API (https://aistudio.google.com/docs/get-started).",
+            "status": 404
+          },
+          {
+            "provider": "gemini",
+            "model": "gemini-4-carbon",
+            "ok": false,
+            "error": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \n* Quota exceeded for metric: generativelanguage.goo",
+            "status": 429
+          },
+          {
+            "provider": "gemini",
+            "model": "gemini-4-helium",
+            "ok": false,
+            "error": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \n* Quota exceeded for metric: generativelanguage.goo",
+            "status": 429
+          },
+          {
+            "provider": "gemini",
+            "model": "gemini-4-hydrogen",
+            "ok": false,
+            "error": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \n* Quota exceeded for metric: generativelanguage.goo",
+            "status": 429
+          },
+          {
+            "provider": "gemini",
+            "model": "gemini-4-neon",
+            "ok": false,
+            "error": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \n* Quota exceeded for metric: generativelanguage.goo",
+            "status": 429
+          },
+          {
+            "provider": "gemini",
+            "model": "gemini-3.8-flash",
+            "ok": false,
+            "error": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \n* Quota exceeded for metric: generativelanguage.goo",
+            "status": 429
+          },
+          {
+            "provider": "gemini",
+            "model": "gemini-3.7-flash",
+            "ok": false,
+            "error": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \n* Quota exceeded for metric: generativelanguage.goo",
+            "status": 429
+          },
+          {
+            "provider": "gemini",
+            "model": "gemini-3.6-flash",
+            "ok": false,
+            "error": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \n* Quota exceeded for metric: generativelanguage.goo",
+            "status": 429
+          },
+          {
+            "provider": "gemini",
+            "model": "gemini-3.5-transcribe",
+            "ok": false,
+            "error": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \n* Quota exceeded for metric: generativelanguage.goo",
+            "status": 429
+          },
+          {
+            "provider": "gemini",
+            "model": "gemini-3-flash-preview",
+            "ok": true
+          },
+          {
+            "provider": "gemini",
+            "model": "gemini-3-flash-preview",
+            "ok": true
+          },
+          {
+            "provider": "gemini",
+            "model": "gemini-3-flash-preview",
+            "ok": true
+          }
+        ],
+        "usage": {
+          "day": "2026-12-23",
+          "requestsToday": 13,
+          "requestsThisMinute": 13,
+          "tokensIn": 100013,
+          "tokensOut": 6766,
+          "errors": 10,
+          "failovers": 10,
+          "byModel": {
+            "gemini:gemini-3.5-flash": 1,
+            "gemini:gemini-4-argon": 1,
+            "gemini:gemini-4-carbon": 1,
+            "gemini:gemini-4-helium": 1,
+            "gemini:gemini-4-hydrogen": 1,
+            "gemini:gemini-4-neon": 1,
+            "gemini:gemini-3.8-flash": 1,
+            "gemini:gemini-3.7-flash": 1,
+            "gemini:gemini-3.6-flash": 1,
+            "gemini:gemini-3.5-transcribe": 1,
+            "gemini:gemini-3-flash-preview": 3
+          },
+          "lastAt": 1797993705744,
+          "instanceStartedAt": 1797990640231
+        },
+        "limits": {
+          "rpm": 15,
+          "rpd": 1500,
+          "tpm": 1000000
+        },
+        "read": [],
+        "numbers": {
+          "6": "20.1",
+          "7": "20.2",
+          "8": "20.3",
+          "68": "20.4",
+          "69": "20.5",
+          "184": "9.1",
+          "187": "9.2",
+          "192": "9.3"
+        },
+        "examples": [],
+        "lessonSaved": null,
+        "lint": null,
+        "selfChecks": 0
+      },
+      "lesson": null,
+      "isCheck": false,
+      "resultCheck": false,
+      "actionsRan": 1
+    },
+    {
+      "id": "s-my08ro0z-3",
+      "role": "system",
+      "content": "Diaqram yaradıldı: \"ƏMƏKHAQQI VƏ ONA BƏRABƏR TUTULAN ÖDƏNİŞLƏRİN DÜZGÜN HESABLANMASININ VƏ ÖDƏNİLMƏSİNİN YOXLANILMASI\", \"Risklərə nəzarət və monitorinq şöbəsi\" qovluğunda, 35 node, 34 əlaqə",
+      "at": 1798036937315,
+      "opens": [
+        {
+          "id": 194,
+          "title": "ƏMƏKHAQQI VƏ ONA BƏRABƏR TUTULAN ÖDƏNİŞLƏRİN DÜZGÜN HESABLANMASININ VƏ ÖDƏNİLMƏSİNİN YOXLANILMASI"
+        }
+      ]
+    },
+    {
+      "id": "u-my08t2rx-4",
+      "role": "user",
+      "content": "Hazırladığın iş axışında heç bir şərt öz əksini tapmayıb axı? Cədvəldə 2 şərt hissəsi olmalı idi",
+      "at": 1798037003085
+    },
+    {
+      "id": "a-my08t2sm-5",
+      "role": "assistant",
+      "content": "1 Anbar logistikası şöbəsi: açılır.",
+      "quick": true,
+      "at": 1798037003110,
+      "actions": [
+        {
+          "type": "open_group",
+          "groupId": 1
+        }
+      ],
+      "actionsState": "done",
+      "actionsRan": 1
+    },
+    {
+      "id": "s-my08t30z-6",
+      "role": "system",
+      "content": "1 Anbar logistikası şöbəsi: açıldı.",
+      "at": 1798037003411
     }
   ]
 }

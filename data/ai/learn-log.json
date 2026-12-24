@@ -1,5 +1,119 @@
 [
   {
+    "at": 1798108472662,
+    "type": "scan",
+    "message": "139 diaqram öyrənildi (53 nümunə), 20059 ms",
+    "reason": "diagrams-changed"
+  },
+  {
+    "at": 1798107560230,
+    "type": "scan",
+    "message": "140 diaqram öyrənildi (53 nümunə), 10150 ms",
+    "reason": "diagrams-changed"
+  },
+  {
+    "at": 1798106660184,
+    "type": "scan",
+    "message": "139 diaqram öyrənildi (53 nümunə), 9801 ms",
+    "reason": "diagrams-changed"
+  },
+  {
+    "at": 1798105759772,
+    "type": "scan",
+    "message": "138 diaqram öyrənildi (53 nümunə), 9414 ms",
+    "reason": "diagrams-changed"
+  },
+  {
+    "at": 1798103067166,
+    "type": "scan",
+    "message": "137 diaqram öyrənildi (53 nümunə), 17101 ms",
+    "reason": "diagrams-changed"
+  },
+  {
+    "at": 1798101265730,
+    "type": "scan",
+    "message": "136 diaqram öyrənildi (53 nümunə), 15136 ms",
+    "reason": "diagrams-changed"
+  },
+  {
+    "at": 1798100371405,
+    "type": "scan",
+    "message": "136 diaqram öyrənildi (53 nümunə), 17697 ms",
+    "reason": "schedule"
+  },
+  {
+    "at": 1798099490310,
+    "type": "scan",
+    "message": "135 diaqram öyrənildi (53 nümunə), 43228076 ms",
+    "reason": "server-start"
+  },
+  {
+    "at": 1798098951674,
+    "type": "scan",
+    "message": "135 diaqram öyrənildi (53 nümunə), 12562 ms",
+    "reason": "server-start"
+  },
+  {
+    "at": 1798098695250,
+    "type": "scan",
+    "message": "135 diaqram öyrənildi (53 nümunə), 11118 ms",
+    "reason": "diagrams-changed"
+  },
+  {
+    "at": 1798095093206,
+    "type": "scan",
+    "message": "134 diaqram öyrənildi (52 nümunə), 9784 ms",
+    "reason": "diagrams-changed"
+  },
+  {
+    "at": 1798094196217,
+    "type": "scan",
+    "message": "132 diaqram öyrənildi (52 nümunə), 10366 ms",
+    "reason": "schedule"
+  },
+  {
+    "at": 1798050111006,
+    "type": "scan",
+    "message": "131 diaqram öyrənildi (52 nümunə), 12241 ms",
+    "reason": "server-start"
+  },
+  {
+    "at": 1798091499788,
+    "type": "scan",
+    "message": "131 diaqram öyrənildi (52 nümunə), 35902 ms",
+    "reason": "schedule"
+  },
+  {
+    "at": 1798037450883,
+    "type": "scan",
+    "message": "131 diaqram öyrənildi (52 nümunə), 8350 ms",
+    "reason": "schedule"
+  },
+  {
+    "at": 1798015850597,
+    "type": "scan",
+    "message": "131 diaqram öyrənildi (52 nümunə), 8507 ms",
+    "reason": "schedule"
+  },
+  {
+    "at": 1797994251530,
+    "type": "scan",
+    "message": "131 diaqram öyrənildi (52 nümunə), 9011 ms",
+    "reason": "diagrams-changed"
+  },
+  {
+    "at": 1797990680510,
+    "type": "scan",
+    "message": "130 diaqram öyrənildi (52 nümunə), 8504 ms",
+    "reason": "server-start"
+  },
+  {
+    "at": 1797989849203,
+    "type": "scan",
+    "message": "130 diaqram öyrənildi (52 nümunə), 8779 ms",
+    "reason": "server-start"
+  },
+  {
     "at": 1798025856223,
     "type": "scan",
     "message": "130 diaqram öyrənildi (52 nümunə), 30061 ms",
@@ -1683,120 +1797,6 @@
     "at": 1794767252089,
     "type": "scan",
     "message": "125 diaqram öyrənildi (71 nümunə), 8103 ms",
-    "reason": "diagrams-changed"
-  },
-  {
-    "at": 1794766352251,
-    "type": "scan",
-    "message": "125 diaqram öyrənildi (71 nümunə), 8047 ms",
-    "reason": "diagrams-changed"
-  },
-  {
-    "at": 1794764551980,
-    "type": "scan",
-    "message": "125 diaqram öyrənildi (71 nümunə), 8108 ms",
-    "reason": "diagrams-changed"
-  },
-  {
-    "at": 1794751052098,
-    "type": "scan",
-    "message": "125 diaqram öyrənildi (71 nümunə), 8266 ms",
-    "reason": "diagrams-changed"
-  },
-  {
-    "at": 1794750152105,
-    "type": "scan",
-    "message": "125 diaqram öyrənildi (71 nümunə), 8286 ms",
-    "reason": "schedule"
-  },
-  {
-    "at": 1794728552600,
-    "type": "scan",
-    "message": "125 diaqram öyrənildi (71 nümunə), 8523 ms",
-    "reason": "schedule"
-  },
-  {
-    "at": 1794706951774,
-    "type": "scan",
-    "message": "125 diaqram öyrənildi (71 nümunə), 8397 ms",
-    "reason": "schedule"
-  },
-  {
-    "at": 1794685351753,
-    "type": "scan",
-    "message": "125 diaqram öyrənildi (71 nümunə), 8491 ms",
-    "reason": "schedule"
-  },
-  {
-    "at": 1794663752114,
-    "type": "scan",
-    "message": "125 diaqram öyrənildi (71 nümunə), 8923 ms",
-    "reason": "diagrams-changed"
-  },
-  {
-    "at": 1794661952088,
-    "type": "scan",
-    "message": "124 diaqram öyrənildi (71 nümunə), 8861 ms",
-    "reason": "diagrams-changed"
-  },
-  {
-    "at": 1794661051916,
-    "type": "scan",
-    "message": "121 diaqram öyrənildi (71 nümunə), 8744 ms",
-    "reason": "diagrams-changed"
-  },
-  {
-    "at": 1794652051758,
-    "type": "scan",
-    "message": "119 diaqram öyrənildi (71 nümunə), 8609 ms",
-    "reason": "diagrams-changed"
-  },
-  {
-    "at": 1794651152131,
-    "type": "scan",
-    "message": "119 diaqram öyrənildi (71 nümunə), 8987 ms",
-    "reason": "diagrams-changed"
-  },
-  {
-    "at": 1794645752108,
-    "type": "scan",
-    "message": "117 diaqram öyrənildi (71 nümunə), 8453 ms",
-    "reason": "diagrams-changed"
-  },
-  {
-    "at": 1794636750713,
-    "type": "scan",
-    "message": "116 diaqram öyrənildi (71 nümunə), 7748 ms",
-    "reason": "diagrams-changed"
-  },
-  {
-    "at": 1794635851106,
-    "type": "scan",
-    "message": "114 diaqram öyrənildi (71 nümunə), 8060 ms",
-    "reason": "diagrams-changed"
-  },
-  {
-    "at": 1794634950984,
-    "type": "scan",
-    "message": "112 diaqram öyrənildi (71 nümunə), 7904 ms",
-    "reason": "diagrams-changed"
-  },
-  {
-    "at": 1794620550914,
-    "type": "scan",
-    "message": "111 diaqram öyrənildi (71 nümunə), 7494 ms",
-    "reason": "schedule"
-  },
-  {
-    "at": 1794598950681,
-    "type": "scan",
-    "message": "111 diaqram öyrənildi (71 nümunə), 8027 ms",
-    "reason": "schedule"
-  },
-  {
-    "at": 1794577350792,
-    "type": "scan",
-    "message": "111 diaqram öyrənildi (71 nümunə), 8239 ms",
     "reason": "diagrams-changed"
   }
 ]

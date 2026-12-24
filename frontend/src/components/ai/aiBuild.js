@@ -181,7 +181,9 @@ function buildFromSpecRaw(spec) {
     ? spec.lanes
     : [{ label: 'Proses' }];
   const specNodes = Array.isArray(spec?.nodes) ? spec.nodes : [];
-  const specEdges = Array.isArray(spec?.edges) ? spec.edges : [];
+  // 2.2.15: arrows under another name, and from/to written as source/target, are read too
+  const specEdges = (['edges', 'arrows', 'connections', 'links'].map(k => spec?.[k]).find(v => Array.isArray(v) && v.length) || [])
+    .map(e => ({ ...e, from: e?.from ?? e?.source ?? e?.src ?? e?.fromId, to: e?.to ?? e?.target ?? e?.dst ?? e?.toId }));
 
   const base = Date.now();
   const lanes = specLanes.map((l, i) => ({

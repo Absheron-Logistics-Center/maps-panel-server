@@ -1,0 +1,6 @@
+/* 2.2.12: the cursor is drawn in the user's own colour (useCommentMode sets --cm-cursor) */
+/* commentMode.css (2.2.10): the comment cursor over the diagram while the Şərh tab is on.
+   Its tip is the speech bubble's tail (bottom left), where the comment is pinned. */
+body.mp-commenting .diagram-container,
+body.mp-commenting .diagram-container * { cursor: var(--cm-cursor, crosshair), crosshair !important; }
+body.mp-commenting .diagram-container .cm-card, body.mp-commenting .diagram-container .cm-card * { cursor: auto !important; }

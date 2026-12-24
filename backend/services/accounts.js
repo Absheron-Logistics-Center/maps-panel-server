@@ -82,6 +82,13 @@ export function checkPassword(pw, stored) {
   return got.length === want.length && crypto.timingSafeEqual(got, want);
 }
 
+/** 2.2.16: a name with a stray dot above "i" ("Şi̇ri̇n": i + U+0307, what a capital "İ" becomes when it is
+ *  lower-cased without the Azerbaijani rule) shows as "i" with two dots. Clean it everywhere it is read or saved. */
+export function cleanName(v) {
+  if (typeof v !== 'string') return v;
+  return v.normalize('NFC').replace(/i\u0307/g, 'i').replace(/I\u0307/g, 'İ').replace(/ı\u0307/g, 'i');
+}
+
 let cache = null, cacheAt = 0;
 let chain = Promise.resolve();
 
@@ -90,9 +97,10 @@ export async function readAccounts({ fresh = false } = {}) {
   let doc = null;
   try { doc = (await getFile(PATH()))?.content || null; } catch { doc = cache; }
   const out = {
-    users: Array.isArray(doc?.users) ? doc.users : [],
+    users: (Array.isArray(doc?.users) ? doc.users : []).map(u => (u && typeof u.name === 'string' ? { ...u, name: cleanName(u.name) } : u)),
     builtins: doc?.builtins && typeof doc.builtins === 'object' ? doc.builtins : {}
   };
+  for (const b of Object.values(out.builtins)) if (b && typeof b.name === 'string') b.name = cleanName(b.name);
   cache = out; cacheAt = Date.now();
   return out;
 }
@@ -127,7 +135,7 @@ export function validUsername(u) {
 export function publicUser(u) {
   return {
     username: u.username,
-    name: u.name || u.username,
+    name: cleanName(u.name) || u.username,
     role: u.role,
     disabled: !!u.disabled,
     createdAt: u.createdAt || null,

@@ -103,6 +103,20 @@
       "createdBy": "developer",
       "updatedAt": "2026-12-18T13:00:26.995Z",
       "updatedBy": "developer"
+    },
+    {
+      "username": "narmin.g",
+      "name": "Narmin Gadirova",
+      "role": "viewer",
+      "hash": "scrypt$uFkP8Tw7Ju7ctpAXhiUWZA==$TQZt8XP9c/YkvLgGiS0Ro0irT3LCZhLR+uXZIaHl9ko=",
+      "mustChange": false,
+      "disabled": false,
+      "createdAt": "2026-12-24T07:51:46.833Z",
+      "createdBy": "developer",
+      "access": [
+        "diagrams",
+        "diagrams-hesabat"
+      ]
     }
   ],
   "builtins": {
@@ -120,5 +134,5 @@
       "disabled": true
     }
   },
-  "updatedAt": "2026-12-18T13:00:37.218Z"
+  "updatedAt": "2026-12-24T07:51:46.833Z"
 }

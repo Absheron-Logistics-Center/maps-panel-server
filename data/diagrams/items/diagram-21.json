@@ -92,22 +92,6 @@
       }
     },
     {
-      "id": 4,
-      "type": "rect",
-      "style": "solid",
-      "x": 380,
-      "y": 280,
-      "laneId": "lane-1785483043034",
-      "w": 200,
-      "h": 80,
-      "text": "Məlumatların Logistika üzrə mütəxsisə ötürülməsi",
-      "info": {
-        "general": [
-          ""
-        ]
-      }
-    },
-    {
       "id": 5,
       "type": "rect",
       "style": "solid",
@@ -124,9 +108,9 @@
       }
     },
     {
-      "id": "4.1",
-      "type": "subprocess",
-      "style": "stroke",
+      "id": 4,
+      "type": "rect",
+      "style": "solid",
       "x": 345,
       "y": 410,
       "laneId": "lane-1785483057442",
@@ -223,10 +207,10 @@
       "id": 10,
       "type": "rect",
       "style": "solid",
-      "x": 1340,
+      "x": 1310,
       "y": 110,
       "laneId": "lane-1785483027682",
-      "w": 200,
+      "w": 240,
       "h": 80,
       "text": "Yükün qəbulu və yol qaiməsinin imzalanması",
       "info": {
@@ -259,8 +243,8 @@
       "y": 280,
       "laneId": "lane-1785483043034",
       "w": 280,
-      "h": 80,
-      "text": "Qaimənin toplanması və Data baza adminə təhvili",
+      "h": 70,
+      "text": "Qaimənin toplanması və Logistika üzrə mütəxəssisə təhvili",
       "info": {
         "general": [
           ""
@@ -383,12 +367,28 @@
       "id": "9.1",
       "type": "subprocess",
       "style": "stroke",
-      "x": 1345,
+      "x": 1320,
       "y": 280,
       "laneId": "lane-1785483043034",
-      "w": 190,
+      "w": 220,
       "h": 70,
-      "text": "Yükün ünvana çatmasına nəzarət",
+      "text": "Yükün ünvana çatmasına GPS vasitəsiylə nəzarət",
+      "info": {
+        "general": [
+          ""
+        ]
+      }
+    },
+    {
+      "id": "12.1",
+      "type": "document",
+      "style": "dashed",
+      "x": 1820,
+      "y": 70,
+      "laneId": "lane-1785483027682",
+      "w": 270,
+      "h": 90,
+      "text": "Müştəri tələbinə uyğun olaraq",
       "info": {
         "general": [
           ""
@@ -475,19 +475,6 @@
       "e": "left"
     },
     {
-      "from": 3,
-      "to": 4,
-      "s": "bottom",
-      "e": "top"
-    },
-    {
-      "from": 4,
-      "to": "4.1",
-      "s": "bottom",
-      "e": "top",
-      "dashed": true
-    },
-    {
       "from": 5,
       "to": 6,
       "s": "bottom",
@@ -533,10 +520,22 @@
       "dashed": true
     },
     {
-      "from": "4.1",
+      "from": 4,
       "to": 5,
       "s": "right",
       "e": "left"
+    },
+    {
+      "from": 12,
+      "to": "12.1",
+      "s": "top",
+      "e": "bottom"
+    },
+    {
+      "from": 3,
+      "to": 4,
+      "s": "bottom",
+      "e": "top"
     }
   ]
 }

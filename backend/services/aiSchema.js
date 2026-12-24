@@ -11,7 +11,7 @@ export const SHAPES = [
   'pill', 'rect', 'diamond', 'parallelogram', 'subprocess',
   'manualinput', 'document', 'preparation', 'delay', 'trapezoid',
   'triangledown', 'roundright',
-  'circle', 'offpage', 'database', 'documents', 'display', 'looplimit', 'annotation', 'extract', 'storage'
+  'circle', 'offpage', 'database', 'documents', 'display', 'looplimit', 'annotation', 'extract', 'storage', 'card', 'papertape', 'directdata', 'processes', 'msgto', 'msgfrom'
 ];
 export const STYLES = ['solid', 'stroke', 'dashed'];
 
@@ -131,6 +131,12 @@ SHAPE (node.type) — nə üçün istifadə olunur:
   annotation    — qeyd mötərizəsi: addıma şərh (həmişə çərçivə, dolu olmur)
   extract       — çıxarış / seçmə
   storage       — daxili yaddaş
+  card          — kart (sol üst küncü kəsik)
+  papertape     — kağız lent (yuxarısı və aşağısı dalğalı)
+  directdata    — birbaşa məlumat (yan yatmış silindr)
+  processes     — çoxlu proses (üst-üstə üç düzbucaq)
+  msgto         — istifadəçiyə mesaj (sola baxan ox ucu)
+  msgfrom       — istifadəçidən mesaj (solda çentik)
 
 STYLE (node.style): solid (tam dolu), stroke (ağ fon, tam çərçivə), dashed (ağ fon, kəsik çərçivə)
 PORT (edge.s / edge.e): top | right | bottom | left
@@ -404,6 +410,9 @@ Piksel koordinatı (x, y, w, h) YAZMA — ölçüləri proqram hesablayır. Amma
   - edges "s"/"e" = oxun çıxdığı və girdiyi TƏRƏF (top|right|bottom|left) — sənəddə necədirsə.
     Səhifələrarası keçidi əvəz edən oxda "s"/"e" YAZMA (proqram özü seçir).
   - Edges id-lərə istinad edir. Köhnə "ref" sahəsi də qəbul olunur.
+  - OXLAR MÜTLƏQDİR: "edges" massivi HƏR create_diagram / generate_diagram-da olmalıdır; hər addıma ən azı bir ox
+    girir və ya çıxır (N addımda ən azı N-1 ox). Uzun diaqramda (20+ addım) "general"/"risks" mətnlərini QISA yaz
+    (1 cümlə), ki cavab kəsilməsin və oxlar itməsin. Proqram oxsuz və ya yanlış id-li oxu geri qaytarır.
   - Proses məntiqli olsun: pill ilə başla, addımlar rect, qərarlar diamond, sonda pill.
     diamond-dan çıxan hər budağa "label" yaz ("Bəli"/"Xeyr", "Mümkündür"/"Mümkün deyil").
   - Node mətnləri və bütün info mətnləri Azərbaycan dilində olsun.
@@ -779,6 +788,45 @@ function normalize(obj) {
  * ------------------------------------------------------------------ */
 const NUM_WORDS = { bir: 1, iki: 2, 'üç': 3, 'dörd': 4, 'beş': 5, 'altı': 6, yeddi: 7, 'səkkiz': 8, doqquz: 9, on: 10 };
 
+/** 2.2.15: the arrows of a create_diagram / generate_diagram spec (not a ready, converted diagram) */
+const SPEC_EDGE_KEYS = ['edges', 'arrows', 'connections', 'links'];
+const NO_ARROW_SHAPES = new Set(['annotation', 'note', 'bracket', 'comment']);
+const specId = v => { const t = String(v ?? '').trim().replace(/[.)]$/, ''); return /^\d+$/.test(t) ? String(Number(t)) : t; };
+export function diagramSpecProblems(a, i = 0) {
+  if (a?.diagram?.nodes?.length) return [];
+  const nodes = Array.isArray(a?.nodes) ? a.nodes : [];
+  if (nodes.length < 2) return [];
+  const label = `#${i + 1} ${a.type}${a.title ? ` "${String(a.title).slice(0, 60)}"` : ''}`;
+  const ids = new Map();
+  nodes.forEach((n, k) => {
+    const key = specId(n?.id ?? n?.num ?? n?.number ?? n?.ref ?? (k + 1));
+    ids.set(key, n);
+    if (n?.ref != null) ids.set(specId(n.ref), n);
+  });
+  const edges = SPEC_EDGE_KEYS.map(k => a[k]).find(v => Array.isArray(v) && v.length) || [];
+  const end = (e, ...keys) => { for (const k of keys) if (e?.[k] != null && e[k] !== '') return e[k]; return undefined; };
+  const out = [];
+  if (!edges.length) {
+    out.push(`${label}: ${nodes.length} addım var, amma "edges" (oxlar) YOXDUR — diaqram oxsuz qalır. Hər addımı növbəti addımla { "from": id, "to": id } oxu ilə bağla, qərarın (diamond) hər budağına "label" yaz. "edges" massivini nodes-dan sonra MÜTLƏQ yaz.`);
+    return out;
+  }
+  const bad = [];
+  const touched = new Set();
+  for (const e of edges) {
+    const f = end(e, 'from', 'source', 'src', 'fromId'), t = end(e, 'to', 'target', 'dst', 'toId');
+    const fk = specId(f), tk = specId(t);
+    if (f === undefined || t === undefined || !ids.has(fk) || !ids.has(tk)) { bad.push(`${f ?? '?'}→${t ?? '?'}`); continue; }
+    touched.add(fk); touched.add(tk);
+  }
+  if (bad.length) out.push(`${label}: bu oxlar mövcud olmayan addıma istinad edir: ${bad.slice(0, 12).join(', ')}${bad.length > 12 ? ` (+${bad.length - 12})` : ''}. "from"/"to" addımın "id"-si ilə EYNİ olmalıdır.`);
+  const lonely = nodes
+    .map((n, k) => ({ n, key: specId(n?.id ?? n?.num ?? n?.number ?? n?.ref ?? (k + 1)) }))
+    .filter(x => !NO_ARROW_SHAPES.has(String(x.n?.shape ?? x.n?.type ?? '')) && !touched.has(x.key))
+    .map(x => x.key);
+  if (lonely.length) out.push(`${label}: bu addımlara heç bir ox girmir və çıxmır: ${lonely.slice(0, 15).join(', ')}${lonely.length > 15 ? ` (+${lonely.length - 15})` : ''}. Sənədə görə onları oxlarla bağla.`);
+  return out;
+}
+
 /** "20 qovluq", "add 15 folders", "beş qrup" -> 20 / 15 / 5 (or null) */
 export function requestedFolderCount(text) {
   const t = String(text || '').toLowerCase();
@@ -792,6 +840,10 @@ export function lintActions(actions, context, lastUserText = '') {
   const problems = [];
   const view = context?.view;
   const list = Array.isArray(actions) ? actions : [];
+
+  // 2.2.15: a diagram built by the assistant must have its arrows (a long answer came back with
+  // 40 steps and no edges). Every edge must point at a step id; every step needs an arrow.
+  list.forEach((a, i) => { if (a?.type === 'create_diagram' || a?.type === 'generate_diagram') problems.push(...diagramSpecProblems(a, i)); });
 
   if (view === 'list') {
     const groups = Array.isArray(context?.groups) ? context.groups : [];

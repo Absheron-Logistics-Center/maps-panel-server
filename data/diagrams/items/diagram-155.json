@@ -103,7 +103,7 @@
     },
     {
       "id": 13,
-      "type": "rect",
+      "type": "pill",
       "style": "solid",
       "x": 1160,
       "y": 225,

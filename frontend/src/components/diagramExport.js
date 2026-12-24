@@ -8,6 +8,8 @@
 // The SVG mirrors DiagramCanvas: same shapes, same edge routing (edgeGeometry
 // is imported so arrows are identical), colours resolved to concrete hex so the
 // print window needs no CSS variables.
+import { inkMarkup } from './ink/inkSvg.js';
+import { withAnnotationSides } from './annotationSides/annotationSides.js';
 import { nodeView, SVG_SHAPES } from './nodeStyle.js';
 import { NEW_SHAPES, newShapeMarkup } from './shapes/newShapes.js';
 import { polyPx, roundedPolygonD, roundedPathD } from './shapes/roundedShape.js';
@@ -136,9 +138,10 @@ function shapeMarkup(node, c) {
     return `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${h / 2}" ry="${h / 2}" ${common} />`;
   }
   if (shape === 'subprocess') {
-    const bar1 = `<rect x="${x + 8}" y="${y + 7}" width="3" height="${h - 14}" rx="1.5" fill="${c.text}" opacity="0.5" />`;
-    const bar2 = `<rect x="${x + w - 11}" y="${y + 7}" width="3" height="${h - 14}" rx="1.5" fill="${c.text}" opacity="0.5" />`;
-    return `<path d="${g2Path(x, y, w, h, 8)}" ${common} />${bar1}${bar2}`;
+    // 2.2.8: full-height lines like Daxili yaddaş's
+    const lc = c.strokeWidth ? c.stroke : 'rgba(255,255,255,0.85)', lw = c.strokeWidth ? 2 : 1.6;
+    const bars = `<path d="M${x + 12.8} ${y} V${y + h} M${x + w - 12.8} ${y} V${y + h}" stroke="${lc}" stroke-width="${lw}" fill="none"${c.dash ? ` stroke-dasharray="${c.dash}"` : ''} />`;
+    return `<path d="${g2Path(x, y, w, h, 8)}" ${common} />${bars}`;
   }
   // rect (default)
   return `<path d="${g2Path(x, y, w, h, 8)}" ${common} />`;
@@ -184,6 +187,7 @@ function nodeTextMarkup(node, c) {
  * Returns { svg, width, height }.
  */
 export function buildDiagramSvg(process, { padding = 24 } = {}) {
+  process = withAnnotationSides(process);   // 2.2.8: note brackets take arrows on the left only
   const nodes = process.nodes || [];
   const lanes = process.lanes || [];
   const theme = process.theme || {};
@@ -257,7 +261,7 @@ export function buildDiagramSvg(process, { padding = 24 } = {}) {
     `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}">` +
     `<defs>${markers}</defs>` +
     `<rect x="0" y="0" width="${W}" height="${H}" fill="#ffffff" />` +
-    laneSvg + edgeSvg + nodeSvg +
+    laneSvg + edgeSvg + nodeSvg + inkMarkup(process) +   // 2.2.29: Çək drawings on top
     `</svg>`;
   return { svg, width: W, height: H };
 }

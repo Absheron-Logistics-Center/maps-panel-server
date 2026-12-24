@@ -982,3 +982,12 @@ body.aip-resizing-win, body.aip-resizing-win * { user-select: none !important; }
 .aip-box { position: relative; }
 .aip-box .aip-model-wrap { position: static; }
 .aip-box .aip-menu { left: 0; right: 0; width: auto; max-width: none; }
+
+/* 2.2.20 (design A): the round button is the audio button while the box is empty (the mic beside
+   the model is gone); while the voice chat is on it pulses gently, a click ends it */
+.aip-send.audio.on { animation: aipAudioPulse 1.6s ease-in-out infinite; }
+@keyframes aipAudioPulse {
+  0%, 100% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--primary) 45%, transparent); }
+  50% { box-shadow: 0 0 0 6px color-mix(in srgb, var(--primary) 0%, transparent); }
+}
+@media (prefers-reduced-motion: reduce) { .aip-send.audio.on { animation: none; } }

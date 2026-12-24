@@ -308,7 +308,7 @@ const SHAPE_AZ = {
   subprocess: 'alt proses', manualinput: 'əl ilə daxiletmə', document: 'sənəd', preparation: 'hazırlıq',
   delay: 'gözləmə', trapezoid: 'mərhələ', triangledown: 'keçid nişanı', roundright: 'saxlanılan məlumat',
   circle: 'istinad', offpage: 'başqa səhifəyə keçid', database: 'verilənlər bazası', documents: 'çoxlu sənəd',
-  display: 'ekran', looplimit: 'dövr həddi', annotation: 'qeyd', extract: 'çıxarış', storage: 'daxili yaddaş'
+  display: 'ekran', looplimit: 'dövr həddi', annotation: 'qeyd', extract: 'çıxarış', storage: 'daxili yaddaş', card: 'kart', papertape: 'kağız lent', directdata: 'birbaşa məlumat', processes: 'çoxlu proses', msgto: 'istifadəçiyə mesaj', msgfrom: 'istifadəçidən mesaj'
 };
 const oneLine = t => String(t || '').replace(/\s*\n\s*/g, ' ').replace(/\s+/g, ' ').trim();
 const idKey = v => String(v).split('.').map(x => (Number.isFinite(Number(x)) ? Number(x) : 1e6));

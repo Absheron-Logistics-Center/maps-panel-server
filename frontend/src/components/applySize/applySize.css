@@ -1,0 +1,14 @@
+/* applySize.css (2.2.19): En / Hündürlük / Hər ikisi + apply button in the shape menu */
+.as-box { margin-bottom: 10px; }
+.as-k { font-size: 10.5px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--text-muted); margin: 2px 0 7px; }
+.as-seg { display: flex; border: 1px solid var(--border); border-radius: 6px; overflow: hidden; }
+.as-seg > button {
+  flex: 1; min-width: 0; height: 30px; border: 0; background: var(--surface); color: var(--text-secondary);
+  font: inherit; font-size: 12px; font-weight: 600; cursor: pointer; white-space: nowrap;
+}
+.as-seg > button + button { border-left: 1px solid var(--border); }
+.as-seg > button:hover { color: var(--text-primary); }
+.as-seg > button.on { background: var(--primary-soft); color: var(--text-primary); }
+.btn.sm-apply-all.as-go { margin-top: 8px; width: 100%; }
+/* 2.2.30: the menu's own button rule (html body .sel-ctx-flyout .btn) took the gap away */
+html body .sel-ctx-flyout .as-box .btn.as-go, html body .as-box .btn.as-go { margin-top: 8px !important; }

@@ -5,7 +5,7 @@
 import { askLLM } from './aiProvider.js';
 
 export const SHAPES = ['pill', 'rect', 'diamond', 'parallelogram', 'subprocess', 'manualinput', 'document', 'preparation', 'delay', 'trapezoid', 'triangledown', 'roundright',
-  'circle', 'offpage', 'database', 'documents', 'display', 'looplimit', 'annotation', 'extract', 'storage'];
+  'circle', 'offpage', 'database', 'documents', 'display', 'looplimit', 'annotation', 'extract', 'storage', 'card', 'papertape', 'directdata', 'processes', 'msgto', 'msgfrom'];
 
 const SYSTEM = `Sən Map-Panel-in Gemini köməkçisisən. Bir proses xəritəsi Visio (və ya JSON / Excel) faylından avtomatik çevrilib.
 Sənə çevrilmiş qaralama (addımlar, panellər/zolaqlar, oxlar) və mümkünsə orijinal səhifənin şəkli verilir.

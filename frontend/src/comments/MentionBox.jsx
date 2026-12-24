@@ -1,6 +1,7 @@
 // MentionBox.jsx: the comment text box. Typing "@" opens the list of people (login names);
 // "@k" narrows it to names starting with k. ↑ ↓ to move, Enter / Tab to pick, Esc to close the list.
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { colorFor, textOn, initial } from './look.js';
 
 const TOKEN = /(^|\s)@([\w.-]*)$/;
 // (an İstifadəçi / viewer is in the list too: an @ comment is the only kind they ever see)
@@ -16,7 +17,7 @@ export function mentionsOf(text, people) {
   return out;
 }
 
-export default function MentionBox({ value, onChange, onSubmit, onEscape, people, placeholder, rows = 2, autoFocus, className }) {
+export default function MentionBox({ value, onChange, onSubmit, onEscape, people, placeholder, rows = 2, autoFocus, className, api, header = 'Kimə yazırsınız' }) {
   const ref = useRef(null);
   const [q, setQ] = useState(null);      // the "@..." being typed, or null
   const [hi, setHi] = useState(0);
@@ -50,6 +51,27 @@ export default function MentionBox({ value, onChange, onSubmit, onEscape, people
     setQ(null);
   };
 
+  // 2.2.12: the compose card's @ button and "who sees it" menu
+  if (api) api.current = {
+    insertAt() {
+      const el = ref.current;
+      if (!el) return;
+      const at = el.selectionStart ?? el.value.length;
+      const head = el.value.slice(0, at);
+      const ins = (head && !/\s$/.test(head) ? ' ' : '') + '@';
+      caret.current = at + ins.length;
+      onChange(head + ins + el.value.slice(at));
+      setQ('');
+    },
+    stripMentions() {
+      const known = u => people.some(p => p.username.toLowerCase() === u.toLowerCase().replace(/[._-]+$/, ''));
+      const next = String(value).replace(/@([\w.-]{2,32})\s?/g, (m, u) => (known(u) ? '' : m)).replace(/ {2,}/g, ' ');
+      caret.current = next.length;
+      onChange(next);
+      setQ(null);
+    },
+  };
+
   return (
     <div className={`cm-mbox ${className || ''}`}>
       <textarea
@@ -58,7 +80,7 @@ export default function MentionBox({ value, onChange, onSubmit, onEscape, people
         value={value}
         onChange={e => { onChange(e.target.value); look(e.target); }}
         onClick={e => look(e.target)}
-        onBlur={() => setTimeout(() => setQ(null), 150)}
+        onBlur={() => setTimeout(() => { if (document.activeElement !== ref.current) setQ(null); }, 150)}
         onKeyDown={e => {
           e.stopPropagation();
           if (list.length) {
@@ -74,6 +96,7 @@ export default function MentionBox({ value, onChange, onSubmit, onEscape, people
       />
       {q != null && people.length > 0 && (
         <div className="cm-mlist" role="listbox" aria-label="Kimə">
+          {header && <div className="cm-mhead">{header}</div>}
           {list.length ? list.map((p, i) => (
             <button
               key={p.username} type="button" role="option" aria-selected={i === hi}
@@ -81,7 +104,8 @@ export default function MentionBox({ value, onChange, onSubmit, onEscape, people
               onMouseDown={e => { e.preventDefault(); pick(p); }}
               onMouseEnter={() => setHi(i)}
             >
-              <b>@{p.username}</b><span>{p.name}</span>{p.role === 'viewer' && <em>İstifadəçi</em>}
+              {(() => { const c = colorFor(p.name || p.username); return <span className="cm-av" style={{ background: c, color: textOn(c) }}>{initial(p.name || p.username)}</span>; })()}
+              <b>{p.name || p.username}</b><span>@{p.username}</span>{p.role === 'viewer' && <em>İstifadəçi</em>}
             </button>
           )) : <div className="cm-mnone">Belə ad yoxdur</div>}
         </div>
