@@ -159,7 +159,7 @@ export function MarqueeLayer({ m, itemWord = 'element', onArchive, onDelete, onE
         <div className="sel-bar" role="toolbar">
           <span className="sel-bar-count"><b>{total}</b> seçildi <em>{label}</em></span>
           <i className="sel-bar-sep" />
-          {onExcel && <button className="sel-btn" disabled={busy} onClick={onExcel} title="Seçilənlərin hesabatı, bir Excel faylında"><FileSpreadsheet size={15} /> Hesabat (Excel)</button>}
+          {onExcel && <button className="sel-btn" disabled={busy} onClick={onExcel} title="Seçilənlərin siyahısı, ekrandakı kimi, bir Excel faylında"><FileSpreadsheet size={15} /> Hesabat (Excel)</button>}
           <button className="sel-btn" disabled={busy} onClick={onArchive}><Archive size={15} /> Arxivlə</button>
           <button className="sel-btn danger" disabled={busy} onClick={onDelete}><Trash2 size={15} /> Sil</button>
           <button className="sel-x" title="Seçimi ləğv et (Esc)" onClick={m.clear}><X size={16} /></button>

@@ -17,7 +17,7 @@ import { useMarquee, MarqueeLayer } from './MarqueeSelect.jsx';
 import GroupExportDialog from './GroupExportDialog.jsx';
 import { canHesabat } from '../access.js';
 import { leave, expectArrival } from '../lib/motion.js';
-import { loadGroupHesabat, downloadGroupHesabatExcel, downloadGroupHesabatWord } from './groupHesabat.js';
+import { loadScreenReport, downloadGroupHesabatExcel, downloadGroupHesabatWord } from './groupHesabat.js';
 import { api, setToken, logActivityLogout } from '../api/client.js';
 import NameModal from './NameModal.jsx';
 import TitleEditButton from './TitleEditButton.jsx';
@@ -212,6 +212,12 @@ export default function Home({ onOpen, onLogout, onBack, onOpenSheets, focusProc
     } catch (err) { moves.forEach(m => m.undo()); alert('Arxivə köçürülə bilmədi: ' + err.message); load(); }
     finally { setMqBusy(false); }
   }
+  // 2.3.2: the number a diagram's card shows (folder number . position in the folder), as on the page
+  function screenNumber(p) {
+    const g = groups.find(x => Number(x.id) === Number(p.groupId));
+    if (!g) return '';
+    return `${groupNumber(g)}.${itemsOfGroup(g.id).indexOf(p) + 1}`;
+  }
   // every diagram in the order the page shows them: a folder's subfolders first, then its own diagrams
   function diagramsInScreenOrder() {
     const out = [];
@@ -228,8 +234,8 @@ export default function Home({ onOpen, onLogout, onBack, onOpenSheets, focusProc
       const picked = new Set([...sc.folderItems, ...sc.items].map(p => p.id));
       const diagrams = diagramsInScreenOrder().filter(p => picked.has(p.id));
       const folders = groups.filter(g => diagrams.some(p => Number(p.groupId) === Number(g.id)));
-      const data = await loadGroupHesabat({ folders, diagrams, t, tByText });
-      if (!data.rows.length) { alert('Seçilənlər üçün hesabatda sətir tapılmadı.'); return; }
+      const data = loadScreenReport({ folders, diagrams, numberOf: screenNumber, t, tByText });   // 2.3.2: only what the cards show
+      if (!data.rows.length) { alert('Seçilənlərdə diaqram yoxdur.'); return; }
       const one = sc.roots.length === 1 && !sc.items.length ? groups.find(g => g.id === sc.roots[0]) : null;
       await downloadGroupHesabatExcel({ name: one ? one.name : `Seçilmiş ${sc.roots.length + sc.items.length}` }, data);
     } catch (err) { alert('Hesabat yüklənmədi: ' + (err.message || err)); }
@@ -1319,8 +1325,8 @@ export default function Home({ onOpen, onLogout, onBack, onOpenSheets, focusProc
       const ids = new Set(collectDescendantGroupIds(g.id, groups).map(Number));
       const folders = groups.filter(x => ids.has(Number(x.id)));
       const diagrams = diagramsInScreenOrder().filter(p => ids.has(Number(p.groupId)));
-      const data = await loadGroupHesabat({ folders, diagrams, t, tByText });
-      if (!data.rows.length) { alert(`"${g.name}" qovluğu üçün hesabatda sətir tapılmadı.`); return; }
+      const data = loadScreenReport({ folders, diagrams, numberOf: screenNumber, t, tByText });   // 2.3.2: only what the cards show
+      if (!data.rows.length) { alert(`"${g.name}" qovluğunda diaqram yoxdur.`); return; }
       if (format === 'word') await downloadGroupHesabatWord(g, data);
       else await downloadGroupHesabatExcel(g, data);
     } catch (e) {
@@ -1420,10 +1426,10 @@ export default function Home({ onOpen, onLogout, onBack, onOpenSheets, focusProc
                       <>
                         <i className="gm-sep" />
                         <button onClick={() => exportGroupHesabat(g, 'excel')}>
-                          <FileSpreadsheet size={16} /><span>Hesabatı Excel olaraq yüklə<small>Yalnız bu qovluğun hesabatı</small></span>
+                          <FileSpreadsheet size={16} /><span>Hesabatı Excel olaraq yüklə<small>Bu qovluğun diaqramları, ekrandakı kimi</small></span>
                         </button>
                         <button onClick={() => exportGroupHesabat(g, 'word')}>
-                          <WordIcon /><span>Hesabatı Word olaraq yüklə<small>Yalnız bu qovluğun hesabatı</small></span>
+                          <WordIcon /><span>Hesabatı Word olaraq yüklə<small>Bu qovluğun diaqramları, ekrandakı kimi</small></span>
                         </button>
                       </>
                     )}

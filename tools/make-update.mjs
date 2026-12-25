@@ -18,7 +18,7 @@ if (!version || !/^\d+\.\d+(\.\d+)?/.test(version)) {
   process.exit(1);
 }
 
-const SKIP_DIR = new Set(['node_modules', '.git', 'dist', 'dist-next', 'dist-prev', 'dist-broken', '.updates', 'data', 'restore', 'updates']);
+const SKIP_DIR = new Set(['node_modules', '.git', 'dist', 'dist-next', 'dist-prev', 'dist-broken', '.updates', 'data', 'restore', 'updates', 'ai-brain']);
 const ROOT_FILES = ['package.json', 'package-lock.json', 'vercel.json', '.gitignore', 'README.md', 'DEPLOY-MAPS-PANEL.md', 'DATA-LAYOUT.md', 'UPDATES.md'];
 const files = [];
 function walk(rel) {
@@ -34,6 +34,8 @@ function walk(rel) {
 ROOT_FILES.forEach(f => fs.existsSync(path.join(ROOT, f)) && files.push(f));
 
 const manifest = { version, date: new Date().toISOString().slice(0, 10), notes };
+// files the update deletes on the server (comma list in MP_REMOVE, paths from the app's root)
+if (process.env.MP_REMOVE) manifest.remove = process.env.MP_REMOVE.split(',').map(s => s.trim()).filter(Boolean);
 fs.writeFileSync(path.join(ROOT, 'version.json'), JSON.stringify({ version, date: manifest.date, notes }, null, 2) + '\n');
 files.push('version.json');
 

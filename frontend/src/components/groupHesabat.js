@@ -65,9 +65,36 @@ export async function loadGroupHesabat({ folders, diagrams, t, tByText }) {
   return { rows, homeTitle, statusLabel, L };
 }
 
+/**
+ * 2.3.2: the report downloaded from the İş axışları main screen (selected items, or a folder's
+ * download button) is made ONLY from what the cards show: the screen number (1.1, 1.2 ...), name,
+ * folder, number (code) and status. Nothing is taken from the İş axışların hesabatı table: that
+ * table is kept on its own and may differ.
+ * diagrams: already in screen order; numberOf(d) gives the number shown on its card.
+ */
+export function loadScreenReport({ folders, diagrams, numberOf, t, tByText }) {
+  const folderName = new Map(folders.map(f => [Number(f.id), f.name]));
+  const rows = diagrams.map(d => ({
+    no: numberOf ? numberOf(d) : '',
+    title: d.title || '',
+    strukturAdi: folderName.get(Number(d.groupId)) || '',
+    subtitle: d.subtitle || '',
+    status: d.status || null
+  }));
+  const statusLabel = (k) => (PROCESS_STATUS_META[k] ? t(PROCESS_STATUS_META[k].id, PROCESS_STATUS_META[k].default) : '');
+  const L = (s) => (tByText ? tByText(s) : s);
+  return { rows, statusLabel, L, screen: true };
+}
+
 export async function downloadGroupHesabatExcel(group, data) {
   const { rows, homeTitle, statusLabel, L } = data;
-  const columns = [
+  const columns = data.screen ? [
+    { label: '№', get: (r) => r.no },
+    { label: L('İş axışının adı'), get: (r) => r.title || '' },
+    { label: L('Struktur adı'), get: (r) => r.strukturAdi || '' },
+    { label: L('İş axışının nömrəsi'), get: (r) => r.subtitle || '' },
+    { label: L('Status'), get: (r) => (r.status ? statusLabel(r.status) : '') }
+  ] : [
     { label: '№', get: (_r, i) => i + 1 },
     { label: L('İş axışının adı'), get: (r) => r.title || '' },
     { label: L('Struktur adı'), get: (r) => r.strukturAdi || '' },
@@ -109,7 +136,13 @@ function cell(text, width, { head = false, align = null } = {}) {
 export async function downloadGroupHesabatWord(group, data) {
   const { rows, statusLabel, L } = data;
   // A4 landscape, 1.27 cm margins: 16838 - 2 * 720 = 15398 twips of table
-  const cols = [
+  const cols = data.screen ? [
+    { label: '№', w: 900, get: (r) => String(r.no || ''), align: 'center' },
+    { label: L('İş axışının adı'), w: 6400, get: (r) => r.title },
+    { label: L('Struktur adı'), w: 3300, get: (r) => r.strukturAdi },
+    { label: L('İş axışının nömrəsi'), w: 2798, get: (r) => r.subtitle },
+    { label: L('Status'), w: 2000, get: (r) => (r.status ? statusLabel(r.status) : '') }
+  ] : [
     { label: '№', w: 620, get: (_r, i) => String(i + 1), align: 'center' },
     { label: L('İş axışının adı'), w: 5600, get: (r) => r.title },
     { label: L('Struktur adı'), w: 3000, get: (r) => r.strukturAdi },
@@ -131,7 +164,7 @@ export async function downloadGroupHesabatWord(group, data) {
   const today = fmtDate(new Date().toISOString());
   const body =
     para(`${group.name}`, { bold: true, size: 32, color: '1F4E78' }, { after: 60 }) +
-    para(`İş axışların hesabatı · ${rows.length} sətir · ${today}`, { size: 20, color: '6B7280' }, { after: 240 }) +
+    para(`${data.screen ? 'İş axışları' : 'İş axışların hesabatı'} · ${rows.length} sətir · ${today}`, { size: 20, color: '6B7280' }, { after: 240 }) +
     table +
     '<w:p/>' +
     '<w:sectPr><w:pgSz w:w="16838" w:h="11906" w:orient="landscape"/>' +

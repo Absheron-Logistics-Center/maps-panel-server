@@ -1,10 +1,7 @@
 {
-  "version": "2.3.1",
-  "date": "2026-12-24",
-  "title": null,
+  "version": "2.3.2",
+  "date": "2026-12-25",
   "notes": [
-    "Live view fixes; drawing layer under the tab panel"
-  ],
-  "installedAt": "2026-12-24T13:35:32.079Z",
-  "installedBy": "Developer"
+    "Main-screen report only from the cards"
+  ]
 }
