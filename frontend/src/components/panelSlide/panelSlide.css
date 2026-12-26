@@ -1,9 +1,0 @@
-/* panelSlide.css (2.2.12): when a tab opens the side panel, the canvas makes room for it at the
-   same speed the panel slides in (feel.css: .46s in, .24s out), so no empty gap shows first. */
-.diagram-container.sb-open { transition: margin-right .46s var(--feel-out, ease-out); }
-.diagram-container.sb-shut { transition: margin-right .24s var(--feel-in, ease-in); }
-.zoom-group { transition: margin-right .24s var(--feel-in, ease-in); }
-.zoom-group.beside-sidebar { transition: margin-right .46s var(--feel-out, ease-out); }
-@media (prefers-reduced-motion: reduce) {
-  .diagram-container.sb-open, .diagram-container.sb-shut, .zoom-group, .zoom-group.beside-sidebar { transition: none; }
-}

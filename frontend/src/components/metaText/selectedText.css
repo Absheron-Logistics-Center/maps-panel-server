@@ -1,5 +1,0 @@
-/* selectedText.css (2.2.10): the selected shapes' text boxes in the Başlıq panel */
-.st-item { display: grid; gap: 5px; }
-.st-head { font-size: 11.5px; color: var(--text-secondary); }
-.st-head b { color: var(--primary-dark); font-weight: 700; margin-right: 2px; }
-.st textarea.sp-in { resize: vertical; min-height: 44px; }

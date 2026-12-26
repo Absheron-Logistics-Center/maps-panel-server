@@ -1,3 +1,0 @@
-/* selectBox.css (2.2.32): the drag-selection box has square corners, in the diagram editor
-   and on all 4 hubs (MarqueeSelect) */
-html body .marquee-box, html body .home-marquee-box { border-radius: 0 !important; border-image: none !important; }

@@ -1,3 +1,0 @@
-/* liveWatch.css (2.3.1): the watched person's pointer stays hidden until it has really moved
-   (before that rrweb leaves it in the top-left corner of the picture) */
-.lw-stage .replayer-mouse:not([style*="left"]) { display: none !important; }

@@ -1,13 +1,6 @@
 {
+  "name": "maps-panel-forward",
+  "private": true,
   "type": "module",
-  "dependencies": {
-    "express": "^4.21.2",
-    "cors": "^2.8.5",
-    "dotenv": "^16.5.0",
-    "jsonwebtoken": "^9.0.2",
-    "mongodb": "^6.21.0"
-  },
-  "engines": {
-    "node": "22.x"
-  }
+  "description": "Vercel only forwards visitors to the Map-Panel server (the panel and all data live on the server)"
 }

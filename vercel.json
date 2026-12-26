@@ -1,21 +1,11 @@
 {
-  "installCommand": "npm install",
-  "buildCommand": "cd frontend && npm install && npm run build",
-  "outputDirectory": "frontend/dist",
+  "installCommand": "echo no packages needed",
+  "buildCommand": "echo Vercel only forwards to the server, see api/go.js",
+  "outputDirectory": "api/forward",
   "functions": {
-    "api/index.js": {
-      "maxDuration": 120,
-      "includeFiles": "version.json"
-    }
+    "api/go.js": { "maxDuration": 10 }
   },
   "rewrites": [
-    {
-      "source": "/api/(.*)",
-      "destination": "/api/index.js"
-    },
-    {
-      "source": "/((?!api/).*)",
-      "destination": "/index.html"
-    }
+    { "source": "/(.*)", "destination": "/api/go?p=/$1" }
   ]
 }

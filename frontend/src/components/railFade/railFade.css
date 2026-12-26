@@ -1,7 +1,0 @@
-/* railFade.css (2.2.32): option B. Boxes and arrows sliding under the lane titles are cut cleanly
-   (no white fade over them); only the lane title panels themselves cast a soft shadow to the right,
-   so the empty strip above, between and below the panels stays plain. */
-.rail-layer::after { content: none; }
-.rail-layer .lane-rail { box-shadow: 3px 0 7px rgba(28, 75, 100, .22); }
-html[data-theme="dark"] .rail-layer .lane-rail { box-shadow: 3px 0 9px rgba(0, 0, 0, .7); }
-@media print { .rail-layer .lane-rail { box-shadow: none !important; } }
